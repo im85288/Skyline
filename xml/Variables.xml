@@ -2397,7 +2397,7 @@
         <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5552] + Integer.IsGreater(Container(5552).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] + ![$EXP[SiloRow5551] + Integer.IsGreater(Container(5551).NumItems,0)] + ![$EXP[SiloRow5502] + Integer.IsGreater(Container(5502).NumItems,0)]">$INFO[Container(5552).ListItem.DBID]</value>
     </variable>
     <variable name="SiloHeroArt">
-        <value condition="String.IsEqual(Window(Home).Property(silo.page),tv) + Player.HasVideo + [ControlGroup(4820).HasFocus() | String.IsEmpty(Window(Home).Property(silo.row))]"></value>
+        <value condition="String.IsEqual(Window(Home).Property(silo.page),tv) + Player.HasVideo + [ControlGroup(4820).HasFocus() | String.IsEmpty(Window(Home).Property(silo.row))]">$INFO[Window(Home).Property(silokodi.tv.banner_picture)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.row),5001) + [!String.IsEmpty(Container(5001).ListItem.Property(home.type))]">$INFO[Container(5001).ListItem.Property(home.art.fanart)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.row),5001) + [!String.IsEmpty(Container(5001).ListItem.Art(fanart)) + !String.Contains(Container(5001).ListItem.Art(fanart),addons/)]">$INFO[Container(5001).ListItem.Art(fanart)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.row),5001) + [!String.IsEmpty(Container(5001).ListItem.Art(tvshow.fanart))]">$INFO[Container(5001).ListItem.Art(tvshow.fanart)]</value>

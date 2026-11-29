@@ -461,7 +461,14 @@ def tv_logo(card, near=None):
     if near:
         shown += ' + ' + near
         badge += ' + ' + near
-    return '''
+    # The playing channel's card plays it (Sky Stream's Recent channels), the logo over it.
+    video = '''
+                        <control type="videowindow">
+                            <left>6</left><top>6</top>
+                            <width>%d</width><height>%d</height>
+                            <visible>%s</visible>
+                        </control>''' % (card['width'], card['height'], TV_CARD_PLAYING % TV_PAGE)
+    return video + '''
                         <control type="image">
                             <left>6</left><top>6</top>
                             <width>%(w)d</width><height>%(h)d</height>
@@ -1771,28 +1778,22 @@ TV_HERO_PLAYING = '%s + [ControlGroup(%d).HasFocus() | String.IsEmpty(Window(Hom
 TV_HERO = {'SiloTvLogo': '$INFO[Player.Icon]',
            'SiloTitle': '$INFO[Window(Home).Property(silokodi.tv.playing_title)]',
            'SiloHeroFacts': '$INFO[VideoPlayer.ChannelName]$INFO[VideoPlayer.StartTime,  ·  ,]$INFO[VideoPlayer.EndTime, – ,]',
-           'SiloPlot': '$INFO[VideoPlayer.Plot]', 'SiloDetail': '', 'SiloLogoArt': '', 'SiloHeroArt': ''}
+           'SiloPlot': '$INFO[VideoPlayer.Plot]', 'SiloDetail': '', 'SiloLogoArt': '',
+           # The programme's picture (KodiConnectForSilo's): the channel itself plays in
+           # its Recent channels card (tv_logo), as Sky Stream's.
+           'SiloHeroArt': '$INFO[Window(Home).Property(silokodi.tv.banner_picture)]'}
+# A TV card whose channel is the one playing (KodiConnectForSilo's tv.playing_id).
+TV_CARD_PLAYING = ('VideoPlayer.Content(LiveTV) + %s + !String.IsEmpty(ListItem.Property(home.tv.recent)) + '
+                   'String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id))')
 
 
 def tv_backdrop():
     """The TV page's backdrop, as Netflix's hero trailer: the channel playing
     (the last watched starts as the page opens: the TV tab's tv_preview), in
     the art's place, faded into the page as the art's mask fades it."""
-    return '''
-        <!-- The TV page: what's playing, as the backdrop. -->
-        <control type="group">
-            <left>576</left><top>0</top>
-            <visible>%(playing)s</visible>
-            <animation effect="fade" start="0" end="100" time="320">Visible</animation>
-            <control type="videowindow">
-                <width>1344</width><height>756</height>
-            </control>
-            <control type="image">
-                <width>1344</width><height>756</height>
-                <aspectratio>stretch</aspectratio>
-                <texture colordiffuse="%(background)s">silo/hero_cover.png</texture>
-            </control>
-        </control>''' % {'playing': TV_PLAYING, 'background': BACKGROUND}
+    # Since 2026-11-29 the channel plays in its Recent channels card, as Sky Stream's
+    # (tv_logo); the backdrop is the programme's picture (TV_HERO's SiloHeroArt).
+    return ''
 
 
 def hero_pill(control_id, label, icon, clicks, width, moves, visible=None):
@@ -2253,7 +2254,6 @@ def build():
                  hidden while the row moves (each Left or Right, and a held
                  key's fast scroll), Kodi loads none of the backdrops passed. -->
             <visible>!Container.Scrolling + !Container.OnNext + !Container.OnPrevious</visible>
-            <visible>![%(tv_playing)s]</visible>
             <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
             <animation effect="fade" start="0" end="100" time="320">Visible</animation>
             <!-- Apple TV's slow drift: a gentle zoom from the top right, there and back. -->

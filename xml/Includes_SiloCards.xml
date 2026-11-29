@@ -633,6 +633,11 @@
                             <aspectratio>scale</aspectratio>
                             <visible>$PARAM[near] + [String.IsEmpty(ListItem.Property(home.tv.logo)) | !String.IsEmpty(ListItem.Property(home.art.landscape))]</visible>
                         </control>
+                        <control type="videowindow">
+                            <left>6</left><top>6</top>
+                            <width>360</width><height>202</height>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id))</visible>
+                        </control>
                         <control type="image">
                             <left>6</left><top>6</top>
                             <width>360</width><height>202</height>
@@ -796,6 +801,11 @@
                             <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="silo/card_empty.png">$VAR[SiloLandscapeArt]</texture>
                             <aspectratio>scale</aspectratio>
                             <visible>$PARAM[near] + [String.IsEmpty(ListItem.Property(home.tv.logo)) | !String.IsEmpty(ListItem.Property(home.art.landscape))]</visible>
+                        </control>
+                        <control type="videowindow">
+                            <left>6</left><top>6</top>
+                            <width>360</width><height>202</height>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id))</visible>
                         </control>
                         <control type="image">
                             <left>6</left><top>6</top>

@@ -40,26 +40,11 @@
                  hidden while the row moves (each Left or Right, and a held
                  key's fast scroll), Kodi loads none of the backdrops passed. -->
             <visible>!Container.Scrolling + !Container.OnNext + !Container.OnPrevious</visible>
-            <visible>![String.IsEqual(Window(Home).Property(silo.page),tv) + Player.HasVideo]</visible>
             <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
             <animation effect="fade" start="0" end="100" time="320">Visible</animation>
             <!-- Apple TV's slow drift: a gentle zoom from the top right, there and back. -->
             <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
                        pulse="true" condition="true">Conditional</animation>
-        </control>
-        <!-- The TV page: what's playing, as the backdrop. -->
-        <control type="group">
-            <left>576</left><top>0</top>
-            <visible>String.IsEqual(Window(Home).Property(silo.page),tv) + Player.HasVideo</visible>
-            <animation effect="fade" start="0" end="100" time="320">Visible</animation>
-            <control type="videowindow">
-                <width>1344</width><height>756</height>
-            </control>
-            <control type="image">
-                <width>1344</width><height>756</height>
-                <aspectratio>stretch</aspectratio>
-                <texture colordiffuse="SkylineBackground">silo/hero_cover.png</texture>
-            </control>
         </control>
 
         <!-- Marquee: never focusable; follows whichever card has focus (on
