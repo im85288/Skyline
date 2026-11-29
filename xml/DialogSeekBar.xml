@@ -270,6 +270,26 @@
                     <label>Earlier, later</label>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.banner.title))</visible>
                 </control>
+                    <control type="button">
+                        <top>4</top><width>auto</width><height>30</height>
+                        <label>Menu</label>
+                        <font>silo_badge</font>
+                        <textoffsetx>8</textoffsetx>
+                        <aligny>center</aligny>
+                        <enable>false</enable>
+                        <disabledcolor>FFEDEDED</disabledcolor>
+                        <texturenofocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturenofocus>
+                        <texturefocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturefocus>
+                        <visible>[!String.IsEmpty(Window(Home).Property(silokodi.banner.title)) + !String.IsEmpty(Window(Home).Property(silokodi.banner.fromstart))] | [String.IsEmpty(Window(Home).Property(silokodi.banner.title)) + !String.IsEmpty(Window(Home).Property(silokodi.tv.fromstart))]</visible>
+                    </control>
+                <control type="label">
+                    <width>auto</width><height>38</height>
+                    <aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
+                    <label>From the beginning</label>
+                    <visible>[!String.IsEmpty(Window(Home).Property(silokodi.banner.title)) + !String.IsEmpty(Window(Home).Property(silokodi.banner.fromstart))] | [String.IsEmpty(Window(Home).Property(silokodi.banner.title)) + !String.IsEmpty(Window(Home).Property(silokodi.tv.fromstart))]</visible>
+                </control>
             </control>
             <control type="group">
                 <left>1594</left><top>764</top>

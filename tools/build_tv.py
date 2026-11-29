@@ -1040,7 +1040,11 @@ def sky_keys():
                     <label>Not on catch-up</label>
                     <visible>%s + String.IsEqual(%s,Not on catch-up)</visible>
                 </control>""" % (BANNER_STEPPED, HINT) +
-            sky_key('◀ ▶', 'Earlier, later', BANNER_STEPPED))
+            sky_key('◀ ▶', 'Earlier, later', BANNER_STEPPED) +
+            # Menu: from the beginning (KodiConnectForSilo's from_start): the stepped
+            # programme's (banner.fromstart), else the channel shown's (tv.fromstart).
+            sky_key('Menu', 'From the beginning', '[%s + !String.IsEmpty(Window(Home).Property(silokodi.banner.fromstart))] | '
+                    '[!%s + !String.IsEmpty(Window(Home).Property(silokodi.tv.fromstart))]' % (BANNER_STEPPED, BANNER_STEPPED)))
 
 
 def sky_banner():
@@ -1423,6 +1427,27 @@ TIMERS = '''    <!-- Left and Right in Live TV (KodiConnectForSilo's keymap sets
         <onstart condition="!%(grid_iplayer)s">Action(Select)</onstart>
         <stop>true</stop>
     </timer>
+    <!-- Menu, as Sky's red button (KodiConnectForSilo's keymaps set silo.live.menu and
+         silo.guide.menu; its from_start plays): from the beginning, without tuning in
+         live first. In Live TV the banner's stepped programme, else the one on now on
+         the channel shown (browsing) or playing; in the guide the programme focused
+         (one not started gets Kodi's own menu). -->
+    <timer>
+        <name>silo_live_menu</name>
+        <start reset="true">String.IsEqual(Window(Home).Property(silo.live.menu),1)</start>
+        <onstart>ClearProperty(silo.live.menu,home)</onstart>
+        <onstart condition="%(stepped)s">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=from_start&amp;stepped=1)</onstart>
+        <onstart condition="!%(stepped)s + !Window.IsActive(%(window)d) + !Window.IsActive(%(mini)d)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=from_start)</onstart>
+        <stop>true</stop>
+    </timer>
+    <timer>
+        <name>silo_guide_menu</name>
+        <start reset="true">String.IsEqual(Window(Home).Property(silo.guide.menu),1)</start>
+        <onstart>ClearProperty(silo.guide.menu,home)</onstart>
+        <onstart condition="Control.HasFocus(%(grid)d)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=from_start&amp;channel=$INFO[ListItem.ChannelName]&amp;date=$INFO[ListItem.Date])</onstart>
+        <onstart condition="!Control.HasFocus(%(grid)d)">Action(ContextMenu)</onstart>
+        <stop>true</stop>
+    </timer>
     <!-- Held Left / Right (silo.live.step -2 / 2): skip 5 minutes back or on, as Sky's.
          Every Live TV seek goes through KodiConnectForSilo's tv_seek, which lands on
          a whole minute: the provider's catch-up starts only on whole minutes, and a
@@ -1548,7 +1573,7 @@ def add_timers():
     text = open(path, encoding='utf-8').read()
     if TIMER_START in text:
         text = text[:text.index(TIMER_START)] + text[text.index(TIMER_END) + len(TIMER_END):]
-    text = text.replace('</timers>', TIMER_START + TIMERS % {'grid': GRID_ID, 'banner_up': BANNER_UP, 'rail': RAIL_ID, 'banner_window': BANNER_WINDOW, 'window': OK_ID, 'list': RECENT_LIST, 'idle': OVERLAY_IDLE, 'play': PLAY_PAUSE, 'mini': MINI_ID, 'mini_list': MINI_LIST, 'mini_idle': MINI_IDLE, 'sched': SCHEDULE_ID, 'days': DAYS_ID, 'controls': CONTROLS, 'behind': BEHIND_LIVE,
+    text = text.replace('</timers>', TIMER_START + TIMERS % {'grid': GRID_ID, 'banner_up': BANNER_UP, 'stepped': BANNER_STEPPED, 'rail': RAIL_ID, 'banner_window': BANNER_WINDOW, 'window': OK_ID, 'list': RECENT_LIST, 'idle': OVERLAY_IDLE, 'play': PLAY_PAUSE, 'mini': MINI_ID, 'mini_list': MINI_LIST, 'mini_idle': MINI_IDLE, 'sched': SCHEDULE_ID, 'days': DAYS_ID, 'controls': CONTROLS, 'behind': BEHIND_LIVE,
         # The selected programme is ListItem: in the guide's grid Container(51).ListItem is the
         # channel's programme on now, not the one selected.
         'grid_iplayer': '[Control.HasFocus(%d) + %s]' % (GRID_ID, IPLAYER_ONLY)}

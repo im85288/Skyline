@@ -402,6 +402,27 @@
         <onstart condition="![Control.HasFocus(51) + Integer.IsEqual(ListItem.Progress,100) + !ListItem.IsPlayable + [System.AddonIsEnabled(plugin.video.iplayerwww) + [String.IsEqual(ListItem.ChannelName,BBC One) | String.IsEqual(ListItem.ChannelName,BBC Two) | String.IsEqual(ListItem.ChannelName,BBC News) | String.IsEqual(ListItem.ChannelName,BBC Three) | String.IsEqual(ListItem.ChannelName,BBC Four)]]]">Action(Select)</onstart>
         <stop>true</stop>
     </timer>
+    <!-- Menu, as Sky's red button (KodiConnectForSilo's keymaps set silo.live.menu and
+         silo.guide.menu; its from_start plays): from the beginning, without tuning in
+         live first. In Live TV the banner's stepped programme, else the one on now on
+         the channel shown (browsing) or playing; in the guide the programme focused
+         (one not started gets Kodi's own menu). -->
+    <timer>
+        <name>silo_live_menu</name>
+        <start reset="true">String.IsEqual(Window(Home).Property(silo.live.menu),1)</start>
+        <onstart>ClearProperty(silo.live.menu,home)</onstart>
+        <onstart condition="!String.IsEmpty(Window(Home).Property(silokodi.banner.title))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=from_start&amp;stepped=1)</onstart>
+        <onstart condition="String.IsEmpty(Window(Home).Property(silokodi.banner.title)) + !Window.IsActive(1198) + !Window.IsActive(1199)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=from_start)</onstart>
+        <stop>true</stop>
+    </timer>
+    <timer>
+        <name>silo_guide_menu</name>
+        <start reset="true">String.IsEqual(Window(Home).Property(silo.guide.menu),1)</start>
+        <onstart>ClearProperty(silo.guide.menu,home)</onstart>
+        <onstart condition="Control.HasFocus(51)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=from_start&amp;channel=$INFO[ListItem.ChannelName]&amp;date=$INFO[ListItem.Date])</onstart>
+        <onstart condition="!Control.HasFocus(51)">Action(ContextMenu)</onstart>
+        <stop>true</stop>
+    </timer>
     <!-- Held Left / Right (silo.live.step -2 / 2): skip 5 minutes back or on, as Sky's.
          Every Live TV seek goes through KodiConnectForSilo's tv_seek, which lands on
          a whole minute: the provider's catch-up starts only on whole minutes, and a
