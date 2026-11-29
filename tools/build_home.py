@@ -68,7 +68,9 @@ PAGE_FIELDS = {
            'percent', 'left', 'tint',
            'art.landscape', 'art.fanart', 'tv.play', 'tv.logo', 'tv.recent', 'tv.tag',
            # an iPlayer Continue watching card's programme: its menu's Remove (KodiConnectForSilo)
-           'tv.iplayer'),
+           'tv.iplayer',
+           # an iPlayer card Kodi has played: the watched tick (KodiConnectForSilo's iplayer.watched)
+           'playcount'),
 }
 # Rows a page can show; Requests has Silo's Discover rows (six title rows,
 # then Studios, Networks and Genres), and every slot costs Home.xml size.
