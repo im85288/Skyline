@@ -1,3 +1,8 @@
+[B]0.40.0[/B]
+• Custom menu pages open at once: their add-on lists and folders come from KodiConnectForSilo, listed in the background
+• Custom menu pages: landscape cards and the hero show an item's own picture (its thumbnail, poster or icon) when it has no backdrop, and skip the add-on's shared background picture
+• Needs KodiConnectForSilo 0.44.0
+
 [B]0.39.0[/B]
 • Live TV: every skip (Left / Right while behind live, held, and the overlay's bar) lands on a whole minute, so catch-up jumps without a long black screen
 • Live TV overlay: the progress bar scrubs: Left / Right move a marker ("Go to 41:00"), OK or a 2 s pause jumps there
