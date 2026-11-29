@@ -2559,11 +2559,12 @@ HERO = [
     # The hero's title for its Play and More info buttons (a library title's).
     ('SiloHeroType', [(None, '$INFO[LI.DBType]')]),
     ('SiloHeroDbid', [(None, '$INFO[LI.DBID]')]),
-    # A custom menu's widget items often have only a thumb (an add-on's lists) or an icon.
+    # A custom menu's widget items often have only a thumb, a poster (an add-on's lists) or an icon.
     ('SiloHeroArt', [('!String.IsEmpty(LI.Art(fanart))', '$INFO[LI.Art(fanart)]'),
                      ('!String.IsEmpty(LI.Art(tvshow.fanart))', '$INFO[LI.Art(tvshow.fanart)]'),
                      ('!String.IsEmpty(LI.Art(landscape))', '$INFO[LI.Art(landscape)]'),
                      ('!String.IsEmpty(LI.Art(thumb))', '$INFO[LI.Art(thumb)]'),
+                     ('!String.IsEmpty(LI.Art(poster))', '$INFO[LI.Art(poster)]'),
                      ('!String.StartsWith(LI.Art(icon),Default)', '$INFO[LI.Art(icon)]')]),
     ('SiloLogoArt', [('!String.IsEmpty(LI.Art(clearlogo))', '$INFO[LI.Art(clearlogo)]'),
                      (None, '$INFO[LI.Art(tvshow.clearlogo)]')]),
