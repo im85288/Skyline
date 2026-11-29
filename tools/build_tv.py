@@ -2644,21 +2644,41 @@ OPTIONS_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <texture colordiffuse="%(solid)s">colors/white.png</texture>
                 <visible>!Window.IsActive(fullscreenvideo)</visible>
             </control>
-            <control type="label">
-                <left>%(tx)d</left><top>110</top><width>%(tw)d</width><height>36</height>
-                <font>silo_meta</font>
-                <textcolor>BEEDEDED</textcolor>
-                <label>$INFO[%(p)schannel)]</label>
+            <!-- The programme's picture, rounded as the cards, the channel's logo on it as theirs. -->
+            <control type="group">
+                <left>%(tx)d</left><top>56</top>
+                <control type="image">
+                    <width>%(tw)d</width><height>%(ph_pic)d</height>
+                    <texture diffuse="silo/card_landscape_mask.png" colordiffuse="FF1C2433">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <width>%(tw)d</width><height>%(ph_pic)d</height>
+                    <aspectratio>scale</aspectratio>
+                    <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[%(p)spicture)]</texture>
+                </control>
+                <control type="image">
+                    <left>22</left><top>18</top><width>170</width><height>56</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[%(p)slogo)]</texture>
+                    <visible>!String.IsEmpty(%(p)spicture))</visible>
+                </control>
+                <control type="image">
+                    <left>%(lgx)d</left><top>%(lgy)d</top><width>%(lgw)d</width><height>%(lgh)d</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[%(p)slogo)]</texture>
+                    <visible>String.IsEmpty(%(p)spicture))</visible>
+                </control>
             </control>
+            <!-- No channel name: the logo on the picture says it. -->
             <control type="textbox">
-                <left>%(tx)d</left><top>150</top><width>%(tw)d</width><height>120</height>
+                <left>%(tx)d</left><top>376</top><width>%(tw)d</width><height>92</height>
                 <font>silo_tab</font>
                 <textcolor>%(text)s</textcolor>
                 <label>$INFO[%(p)stitle)]</label>
                 <autoscroll>false</autoscroll>
             </control>
             <control type="grouplist">
-                <left>%(tx)d</left><top>278</top><width>%(tw)d</width><height>40</height>
+                <left>%(tx)d</left><top>470</top><width>%(tw)d</width><height>40</height>
                 <orientation>horizontal</orientation>
                 <itemgap>14</itemgap>
                 <usecontrolcoords>true</usecontrolcoords>%(live)s
@@ -2671,14 +2691,14 @@ OPTIONS_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 </control>
             </control>
             <control type="textbox">
-                <left>%(tx)d</left><top>334</top><width>%(tw)d</width><height>150</height>
+                <left>%(tx)d</left><top>518</top><width>%(tw)d</width><height>88</height>
                 <font>silo_detail</font>
                 <textcolor>CCEDEDED</textcolor>
                 <label>$INFO[%(p)splot)]</label>
                 <autoscroll>false</autoscroll>
             </control>
             <control type="list" id="%(list)d">
-                <left>%(lx)d</left><top>520</top><width>%(lw)d</width><height>%(lh)d</height>
+                <left>%(lx)d</left><top>640</top><width>%(lw)d</width><height>%(lh)d</height>
                 <orientation>vertical</orientation>
                 <scrolltime tween="cubic" easing="out">160</scrolltime>
                 <onleft>Dialog.Close(%(id)d)</onleft><onright>noop</onright>
@@ -2716,7 +2736,7 @@ OPTIONS_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 </focusedlayout>
             </control>
             <control type="label">
-                <left>%(tx)d</left><top>1000</top><width>%(tw)d</width><height>36</height>
+                <left>%(tx)d</left><top>1020</top><width>%(tw)d</width><height>36</height>
                 <font>silo_detail</font>
                 <textcolor>BEEDEDED</textcolor>
                 <label>$INFO[%(p)snote)]</label>
@@ -2758,7 +2778,10 @@ def build_options():
                         <top>6</top>%s
                     </control>
                 </control>''' % live_badge('true', indent='                        '),
-                          'lx': OPTIONS_X + 40, 'lw': w - 80, 'lh': OPTIONS_ROW * OPTIONS_SLOTS, 'row': OPTIONS_ROW,
+                          # 16:9 across the text's width; with no picture, the logo centred on its tile.
+                          'ph_pic': (w - 112) * 9 // 16, 'lgx': (w - 112) // 4, 'lgy': (w - 112) * 9 // 16 // 4,
+                          'lgw': (w - 112) // 2, 'lgh': (w - 112) * 9 // 32,
+                          'lx': OPTIONS_X + 40, 'lw': w - 80, 'lh': OPTIONS_ROW * 4, 'row': OPTIONS_ROW,
                           'ph': 64, 'iy': 16, 'lbw': w - 80 - 100, 'items': options_items()}
 
 

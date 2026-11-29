@@ -19,21 +19,41 @@
                 <texture colordiffuse="F2485A78">colors/white.png</texture>
                 <visible>!Window.IsActive(fullscreenvideo)</visible>
             </control>
-            <control type="label">
-                <left>1336</left><top>110</top><width>528</width><height>36</height>
-                <font>silo_meta</font>
-                <textcolor>BEEDEDED</textcolor>
-                <label>$INFO[Window(Home).Property(silokodi.opt.channel)]</label>
+            <!-- The programme's picture, rounded as the cards, the channel's logo on it as theirs. -->
+            <control type="group">
+                <left>1336</left><top>56</top>
+                <control type="image">
+                    <width>528</width><height>297</height>
+                    <texture diffuse="silo/card_landscape_mask.png" colordiffuse="FF1C2433">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <width>528</width><height>297</height>
+                    <aspectratio>scale</aspectratio>
+                    <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[Window(Home).Property(silokodi.opt.picture)]</texture>
+                </control>
+                <control type="image">
+                    <left>22</left><top>18</top><width>170</width><height>56</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.opt.logo)]</texture>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.opt.picture))</visible>
+                </control>
+                <control type="image">
+                    <left>132</left><top>74</top><width>264</width><height>148</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.opt.logo)]</texture>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.opt.picture))</visible>
+                </control>
             </control>
+            <!-- No channel name: the logo on the picture says it. -->
             <control type="textbox">
-                <left>1336</left><top>150</top><width>528</width><height>120</height>
+                <left>1336</left><top>376</top><width>528</width><height>92</height>
                 <font>silo_tab</font>
                 <textcolor>FFEDEDED</textcolor>
                 <label>$INFO[Window(Home).Property(silokodi.opt.title)]</label>
                 <autoscroll>false</autoscroll>
             </control>
             <control type="grouplist">
-                <left>1336</left><top>278</top><width>528</width><height>40</height>
+                <left>1336</left><top>470</top><width>528</width><height>40</height>
                 <orientation>horizontal</orientation>
                 <itemgap>14</itemgap>
                 <usecontrolcoords>true</usecontrolcoords>
@@ -66,14 +86,14 @@
                 </control>
             </control>
             <control type="textbox">
-                <left>1336</left><top>334</top><width>528</width><height>150</height>
+                <left>1336</left><top>518</top><width>528</width><height>88</height>
                 <font>silo_detail</font>
                 <textcolor>CCEDEDED</textcolor>
                 <label>$INFO[Window(Home).Property(silokodi.opt.plot)]</label>
                 <autoscroll>false</autoscroll>
             </control>
             <control type="list" id="5690">
-                <left>1320</left><top>520</top><width>560</width><height>480</height>
+                <left>1320</left><top>640</top><width>560</width><height>320</height>
                 <orientation>vertical</orientation>
                 <scrolltime tween="cubic" easing="out">160</scrolltime>
                 <onleft>Dialog.Close(1181)</onleft><onright>noop</onright>
@@ -147,7 +167,7 @@
                 </focusedlayout>
             </control>
             <control type="label">
-                <left>1336</left><top>1000</top><width>528</width><height>36</height>
+                <left>1336</left><top>1020</top><width>528</width><height>36</height>
                 <font>silo_detail</font>
                 <textcolor>BEEDEDED</textcolor>
                 <label>$INFO[Window(Home).Property(silokodi.opt.note)]</label>
