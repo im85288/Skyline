@@ -900,8 +900,11 @@ def row(page, page_index, slot, landscape):
         # path its style has (the others are empty).
         path = '$INFO[%s]$INFO[%s]$INFO[%s]' % (prop(key + '.poster'), prop(key + '.landscape'), prop(key + '.ranked'))
     if page == 'custom':
-        # A Skin Shortcuts widget: any Kodi path, used as it is.
-        path = '$INFO[%s]' % prop(key + '.path')
+        # A Skin Shortcuts widget: Kodi's library rows as they are; add-on lists and
+        # folders through KodiConnectForSilo's custom_row (kept listed in the
+        # background), the row's own path after it so each path is its own listing.
+        path = '$INFO[%s]$INFO[%s,plugin://plugin.video.kodiconnectforsilo/?custom_row=%d&amp;p=,]' % (
+            prop(key + '.native'), prop(key + '.cached'), slot)
     # Home's, Movies', Series' and Requests' rows: the cards KodiConnectForSilo
     # publishes, in Silo's order, so a row draws at once (no plugin, no
     # Python) and keeps Silo's ranking. A custom page's widgets are any
@@ -2083,6 +2086,17 @@ def custom_items():
             for key, field in (('title', 'widgetName'), ('path', 'widgetPath')):
                 actions += ('\n                    <onclick condition="%s">SetProperty(silo.custom.%d.%s,$INFO[%s],home)'
                             '</onclick>' % (go, n, key, shortcut(slot, 'Property(%s%s)' % (field, suffix))))
+            # The row loads its path itself (.native: Kodi's library, quick, its items' ids
+            # needed) or through KodiConnectForSilo, which keeps add-on lists and folders
+            # listed in the background (.cached: its custom_row, at once).
+            widget = shortcut(slot, 'Property(widgetPath%s)' % suffix)
+            kept = ('[[String.StartsWith(%s,plugin://) | String.StartsWith(%s,nfs://) | String.StartsWith(%s,smb://) | '
+                    'String.StartsWith(%s,/)] + System.AddonIsEnabled(plugin.video.kodiconnectforsilo)]'
+                    % (widget, widget, widget, widget))
+            for prop_name, when in (('cached', kept), ('native', '!' + kept)):
+                actions += ('\n                    <onclick condition="%s + %s">SetProperty(silo.custom.%d.%s,$INFO[%s],home)'
+                            '</onclick>\n                    <onclick condition="%s + !%s">ClearProperty(silo.custom.%d.%s,home)'
+                            '</onclick>' % (go, when, n, prop_name, widget, go, when, n, prop_name))
             # The card style chosen in the menu editor, else from what it lists.
             chosen = shortcut(slot, 'Property(widgetStyle%s)' % suffix)
             wide = ('[String.IsEqual(%s,landscape) | [String.IsEmpty(%s) + String.IsEqual(%s,episodes)]]'
