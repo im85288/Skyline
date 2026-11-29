@@ -19,10 +19,11 @@
                 <texture colordiffuse="F2485A78">colors/white.png</texture>
                 <visible>!Window.IsActive(fullscreenvideo) + !String.IsEqual(Window(Home).Property(silokodi.opt.style),home)</visible>
             </control>
-            <!-- Silo's cards (KodiConnectForSilo's style home): Home's menu colour, the theme's. -->
+            <!-- Silo's cards (KodiConnectForSilo's style home): Home's pop-up menu's colour, the
+                 theme's: its menu_panel.png's grey (flat here) tinted SkylineGlass, as that menu. -->
             <control type="image">
                 <left>1280</left><top>0</top><width>640</width><height>1080</height>
-                <texture colordiffuse="SkylineGlass">colors/white.png</texture>
+                <texture colordiffuse="SkylineGlass">silo/menu_panel_flat.png</texture>
                 <visible>String.IsEqual(Window(Home).Property(silokodi.opt.style),home)</visible>
             </control>
             <!-- The programme's picture, rounded as the cards, the channel's logo on it as theirs. -->
