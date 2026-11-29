@@ -1,3 +1,9 @@
+[B]0.43.0[/B]
+• Menus as a side panel down the right in Home's colour: Kodi's context menu and its lists (versions, channels, skin options, multiple choice)
+• Silo cards, the info page's episodes and films, and iPlayer cards open the options panel: Resume, Play from the beginning, Watchlist, Rate, Mark as watched, More options
+• iPlayer cards show the watched tick
+• Needs KodiConnectForSilo 0.48.0
+
 [B]0.42.0[/B]
 • Live TV: Menu opens an options panel, as Sky's sidebar, from the banner, the guide or a TV page card: the programme's picture and logo, Start from the beginning, Watch live, Watch on iPlayer, reminders
 • The banner shows Menu  Options
