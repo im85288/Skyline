@@ -2560,12 +2560,15 @@ HERO = [
     ('SiloHeroType', [(None, '$INFO[LI.DBType]')]),
     ('SiloHeroDbid', [(None, '$INFO[LI.DBID]')]),
     # A custom menu's widget items often have only a thumb, a poster (an add-on's lists) or an icon.
-    ('SiloHeroArt', [('!String.IsEmpty(LI.Art(fanart))', '$INFO[LI.Art(fanart)]'),
+    # An add-on often gives every item its own fanart.jpg (the same picture for the whole
+    # row, so the hero never changed): skipped for the item's own picture.
+    ('SiloHeroArt', [('!String.IsEmpty(LI.Art(fanart)) + !String.Contains(LI.Art(fanart),addons/)', '$INFO[LI.Art(fanart)]'),
                      ('!String.IsEmpty(LI.Art(tvshow.fanart))', '$INFO[LI.Art(tvshow.fanart)]'),
                      ('!String.IsEmpty(LI.Art(landscape))', '$INFO[LI.Art(landscape)]'),
                      ('!String.IsEmpty(LI.Art(thumb))', '$INFO[LI.Art(thumb)]'),
                      ('!String.IsEmpty(LI.Art(poster))', '$INFO[LI.Art(poster)]'),
-                     ('!String.StartsWith(LI.Art(icon),Default)', '$INFO[LI.Art(icon)]')]),
+                     ('!String.StartsWith(LI.Art(icon),Default)', '$INFO[LI.Art(icon)]'),
+                     (None, '$INFO[LI.Art(fanart)]')]),
     ('SiloLogoArt', [('!String.IsEmpty(LI.Art(clearlogo))', '$INFO[LI.Art(clearlogo)]'),
                      (None, '$INFO[LI.Art(tvshow.clearlogo)]')]),
     # Empty when there is a logo: the logo stands in for the title.
@@ -2677,12 +2680,14 @@ CARDS = '''
         <value condition="Window.IsActive(home) + !Skin.HasSetting(SkylineEpisodeStills) + String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
         <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
-        <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+        <!-- Not an add-on's own fanart.jpg, which it gives every item: the item's own picture. -->
+        <value condition="!String.IsEmpty(ListItem.Art(fanart)) + !String.Contains(ListItem.Art(fanart),addons/)">$INFO[ListItem.Art(fanart)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
         <!-- A custom menu's widgets (an add-on's lists, a folder of files) often have only a
              thumb, or an icon: as the poster cards, which fall back to the thumb. -->
         <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
         <value condition="!String.StartsWith(ListItem.Art(icon),Default)">$INFO[ListItem.Art(icon)]</value>
+        <value>$INFO[ListItem.Art(fanart)]</value>
     </variable>
 '''
 
