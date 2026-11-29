@@ -1,3 +1,7 @@
+[B]0.41.0[/B]
+• TV page: the channel playing plays in its Recent channels card, rounded like the others, as Sky Stream's; the hero keeps the programme's picture
+• Needs KodiConnectForSilo 0.45.0
+
 [B]0.40.0[/B]
 • Custom menu pages open at once: their add-on lists and folders come from KodiConnectForSilo, listed in the background
 • Custom menu pages: landscape cards and the hero show an item's own picture (its thumbnail, poster or icon) when it has no backdrop, and skip the add-on's shared background picture
