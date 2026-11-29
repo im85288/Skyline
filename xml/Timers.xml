@@ -402,19 +402,22 @@
         <onstart condition="![Control.HasFocus(51) + Integer.IsEqual(ListItem.Progress,100) + !ListItem.IsPlayable + [System.AddonIsEnabled(plugin.video.iplayerwww) + [String.IsEqual(ListItem.ChannelName,BBC One) | String.IsEqual(ListItem.ChannelName,BBC Two) | String.IsEqual(ListItem.ChannelName,BBC News) | String.IsEqual(ListItem.ChannelName,BBC Three) | String.IsEqual(ListItem.ChannelName,BBC Four)]]]">Action(Select)</onstart>
         <stop>true</stop>
     </timer>
-    <!-- Held Left / Right (silo.live.step -2 / 2): skip 5 minutes back or on, as Sky's. -->
+    <!-- Held Left / Right (silo.live.step -2 / 2): skip 5 minutes back or on, as Sky's.
+         Every Live TV seek goes through KodiConnectForSilo's tv_seek, which lands on
+         a whole minute: the provider's catch-up starts only on whole minutes, and a
+         seek between them reopened the stream two or three times, black meanwhile. -->
     <timer>
         <name>silo_live_skip_back</name>
         <start reset="true">String.IsEqual(Window(Home).Property(silo.live.step),-2)</start>
         <onstart>ClearProperty(silo.live.step,home)</onstart>
-        <onstart>Seek(-300)</onstart>
+        <onstart>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_seek&amp;by=-300)</onstart>
         <stop>true</stop>
     </timer>
     <timer>
         <name>silo_live_skip_on</name>
         <start reset="true">String.IsEqual(Window(Home).Property(silo.live.step),2)</start>
         <onstart>ClearProperty(silo.live.step,home)</onstart>
-        <onstart>Seek(300)</onstart>
+        <onstart>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_seek&amp;by=300)</onstart>
         <stop>true</stop>
     </timer>
     <!-- Back hid Kodi's banner (window 1188 or 1183 noted the channel in
@@ -471,7 +474,7 @@
         <onstart>ClearProperty(silo.live.step,home)</onstart>
         <onstart condition="![Window.IsActive(1183) | [[Player.ShowInfo | Player.ChannelPreviewActive | Window.IsActive(fullscreeninfo)] + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))]]] + ![!String.IsEmpty(PVR.TimeShiftOffset) + !String.StartsWith(PVR.TimeShiftOffset,00:)]">SetProperty(silo.ok.from,row,home)</onstart>
         <onstart condition="![Window.IsActive(1183) | [[Player.ShowInfo | Player.ChannelPreviewActive | Window.IsActive(fullscreeninfo)] + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))]]] + ![!String.IsEmpty(PVR.TimeShiftOffset) + !String.StartsWith(PVR.TimeShiftOffset,00:)]">ActivateWindow(1198)</onstart>
-        <onstart condition="![Window.IsActive(1183) | [[Player.ShowInfo | Player.ChannelPreviewActive | Window.IsActive(fullscreeninfo)] + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))]]] + [!String.IsEmpty(PVR.TimeShiftOffset) + !String.StartsWith(PVR.TimeShiftOffset,00:)] + !Window.IsActive(1198)">Seek(-10)</onstart>
+        <onstart condition="![Window.IsActive(1183) | [[Player.ShowInfo | Player.ChannelPreviewActive | Window.IsActive(fullscreeninfo)] + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))]]] + [!String.IsEmpty(PVR.TimeShiftOffset) + !String.StartsWith(PVR.TimeShiftOffset,00:)] + !Window.IsActive(1198)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_seek&amp;by=-10)</onstart>
         <onstart condition="[Window.IsActive(1183) | [[Player.ShowInfo | Player.ChannelPreviewActive | Window.IsActive(fullscreeninfo)] + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))]]] + !Window.IsActive(1183)">SetProperty(silo.live.for,$INFO[VideoPlayer.ChannelName],home)</onstart>
         <onstart condition="[Window.IsActive(1183) | [[Player.ShowInfo | Player.ChannelPreviewActive | Window.IsActive(fullscreeninfo)] + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))]]] + !Window.IsActive(1183)">ActivateWindow(1183)</onstart>
         <onstart condition="[Window.IsActive(1183) | [[Player.ShowInfo | Player.ChannelPreviewActive | Window.IsActive(fullscreeninfo)] + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))]]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=banner_step&amp;dir=-1)</onstart>
@@ -482,7 +485,7 @@
         <start reset="true">String.IsEqual(Window(Home).Property(silo.live.step),1)</start>
         <onstart>ClearProperty(silo.live.step,home)</onstart>
         <onstart condition="![Window.IsActive(1183) | [[Player.ShowInfo | Player.ChannelPreviewActive | Window.IsActive(fullscreeninfo)] + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))]]] + ![!String.IsEmpty(PVR.TimeShiftOffset) + !String.StartsWith(PVR.TimeShiftOffset,00:)]">ActivateWindow(1199)</onstart>
-        <onstart condition="![Window.IsActive(1183) | [[Player.ShowInfo | Player.ChannelPreviewActive | Window.IsActive(fullscreeninfo)] + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))]]] + [!String.IsEmpty(PVR.TimeShiftOffset) + !String.StartsWith(PVR.TimeShiftOffset,00:)] + !Window.IsActive(1199)">Seek(30)</onstart>
+        <onstart condition="![Window.IsActive(1183) | [[Player.ShowInfo | Player.ChannelPreviewActive | Window.IsActive(fullscreeninfo)] + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))]]] + [!String.IsEmpty(PVR.TimeShiftOffset) + !String.StartsWith(PVR.TimeShiftOffset,00:)] + !Window.IsActive(1199)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_seek&amp;by=30)</onstart>
         <onstart condition="[Window.IsActive(1183) | [[Player.ShowInfo | Player.ChannelPreviewActive | Window.IsActive(fullscreeninfo)] + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))]]] + !Window.IsActive(1183)">SetProperty(silo.live.for,$INFO[VideoPlayer.ChannelName],home)</onstart>
         <onstart condition="[Window.IsActive(1183) | [[Player.ShowInfo | Player.ChannelPreviewActive | Window.IsActive(fullscreeninfo)] + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))]]] + !Window.IsActive(1183)">ActivateWindow(1183)</onstart>
         <onstart condition="[Window.IsActive(1183) | [[Player.ShowInfo | Player.ChannelPreviewActive | Window.IsActive(fullscreeninfo)] + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))]]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=banner_step&amp;dir=1)</onstart>

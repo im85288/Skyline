@@ -174,7 +174,7 @@
             <control type="button" id="5630">
                 <left>88</left><top>701</top><width>1744</width><height>30</height>
                 <texturefocus /><texturenofocus /><label />
-                <onleft>Seek(-10)</onleft><onright>Seek(10)</onright>
+                <onleft>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_seek&amp;by=-10)</onleft><onright>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_seek&amp;by=10)</onright>
                 <onup>noop</onup><ondown>5613</ondown>
             </control>
             <control type="group">

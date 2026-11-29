@@ -1423,19 +1423,22 @@ TIMERS = '''    <!-- Left and Right in Live TV (KodiConnectForSilo's keymap sets
         <onstart condition="!%(grid_iplayer)s">Action(Select)</onstart>
         <stop>true</stop>
     </timer>
-    <!-- Held Left / Right (silo.live.step -2 / 2): skip 5 minutes back or on, as Sky's. -->
+    <!-- Held Left / Right (silo.live.step -2 / 2): skip 5 minutes back or on, as Sky's.
+         Every Live TV seek goes through KodiConnectForSilo's tv_seek, which lands on
+         a whole minute: the provider's catch-up starts only on whole minutes, and a
+         seek between them reopened the stream two or three times, black meanwhile. -->
     <timer>
         <name>silo_live_skip_back</name>
         <start reset="true">String.IsEqual(Window(Home).Property(silo.live.step),-2)</start>
         <onstart>ClearProperty(silo.live.step,home)</onstart>
-        <onstart>Seek(-300)</onstart>
+        <onstart>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_seek&amp;by=-300)</onstart>
         <stop>true</stop>
     </timer>
     <timer>
         <name>silo_live_skip_on</name>
         <start reset="true">String.IsEqual(Window(Home).Property(silo.live.step),2)</start>
         <onstart>ClearProperty(silo.live.step,home)</onstart>
-        <onstart>Seek(300)</onstart>
+        <onstart>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_seek&amp;by=300)</onstart>
         <stop>true</stop>
     </timer>
     <!-- Back hid Kodi's banner (window 1188 or 1183 noted the channel in
@@ -1492,7 +1495,7 @@ TIMERS = '''    <!-- Left and Right in Live TV (KodiConnectForSilo's keymap sets
         <onstart>ClearProperty(silo.live.step,home)</onstart>
         <onstart condition="!%(banner_up)s + !%(behind)s">SetProperty(silo.ok.from,row,home)</onstart>
         <onstart condition="!%(banner_up)s + !%(behind)s">ActivateWindow(%(window)d)</onstart>
-        <onstart condition="!%(banner_up)s + %(behind)s + !Window.IsActive(%(window)d)">Seek(-10)</onstart>
+        <onstart condition="!%(banner_up)s + %(behind)s + !Window.IsActive(%(window)d)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_seek&amp;by=-10)</onstart>
         <onstart condition="%(banner_up)s + !Window.IsActive(%(banner_window)d)">SetProperty(silo.live.for,$INFO[VideoPlayer.ChannelName],home)</onstart>
         <onstart condition="%(banner_up)s + !Window.IsActive(%(banner_window)d)">ActivateWindow(%(banner_window)d)</onstart>
         <onstart condition="%(banner_up)s">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=banner_step&amp;dir=-1)</onstart>
@@ -1503,7 +1506,7 @@ TIMERS = '''    <!-- Left and Right in Live TV (KodiConnectForSilo's keymap sets
         <start reset="true">String.IsEqual(Window(Home).Property(silo.live.step),1)</start>
         <onstart>ClearProperty(silo.live.step,home)</onstart>
         <onstart condition="!%(banner_up)s + !%(behind)s">ActivateWindow(%(mini)d)</onstart>
-        <onstart condition="!%(banner_up)s + %(behind)s + !Window.IsActive(%(mini)d)">Seek(30)</onstart>
+        <onstart condition="!%(banner_up)s + %(behind)s + !Window.IsActive(%(mini)d)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_seek&amp;by=30)</onstart>
         <onstart condition="%(banner_up)s + !Window.IsActive(%(banner_window)d)">SetProperty(silo.live.for,$INFO[VideoPlayer.ChannelName],home)</onstart>
         <onstart condition="%(banner_up)s + !Window.IsActive(%(banner_window)d)">ActivateWindow(%(banner_window)d)</onstart>
         <onstart condition="%(banner_up)s">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=banner_step&amp;dir=1)</onstart>
@@ -2140,7 +2143,7 @@ OK_XML = """<?xml version="1.0" encoding="UTF-8"?>
             <control type="button" id="%(bar)d">
                 <left>%(x)d</left><top>%(bfy)d</top><width>%(bw)d</width><height>30</height>
                 <texturefocus /><texturenofocus /><label />
-                <onleft>Seek(-10)</onleft><onright>Seek(10)</onright>
+                <onleft>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_seek&amp;by=-10)</onleft><onright>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_seek&amp;by=10)</onright>
                 <onup>noop</onup><ondown>%(play)d</ondown>
             </control>%(pills)s%(transport)s
 %(chips)s
