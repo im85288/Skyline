@@ -93,7 +93,7 @@
                 <autoscroll>false</autoscroll>
             </control>
             <control type="list" id="5690">
-                <left>1320</left><top>640</top><width>560</width><height>320</height>
+                <left>1320</left><top>640</top><width>560</width><height>400</height>
                 <orientation>vertical</orientation>
                 <scrolltime tween="cubic" easing="out">160</scrolltime>
                 <onleft>Dialog.Close(1181)</onleft><onright>noop</onright>

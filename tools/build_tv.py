@@ -2781,7 +2781,7 @@ def build_options():
                           # 16:9 across the text's width; with no picture, the logo centred on its tile.
                           'ph_pic': (w - 112) * 9 // 16, 'lgx': (w - 112) // 4, 'lgy': (w - 112) * 9 // 16 // 4,
                           'lgw': (w - 112) // 2, 'lgh': (w - 112) * 9 // 32,
-                          'lx': OPTIONS_X + 40, 'lw': w - 80, 'lh': OPTIONS_ROW * 4, 'row': OPTIONS_ROW,
+                          'lx': OPTIONS_X + 40, 'lw': w - 80, 'lh': OPTIONS_ROW * 5, 'row': OPTIONS_ROW,
                           'ph': 64, 'iy': 16, 'lbw': w - 80 - 100, 'items': options_items()}
 
 
