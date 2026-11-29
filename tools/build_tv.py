@@ -2645,7 +2645,7 @@ OPTIONS_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <visible>!Window.IsActive(fullscreenvideo) + !%(home)s</visible>
             </control>
             <!-- Silo's cards (KodiConnectForSilo's style home): Home's pop-up menu's colour, the
-                 theme's: its menu_panel.png's grey (flat and solid here: nothing shows through) tinted SkylineGlass. -->
+                 theme's: its menu_panel.png's grey (flat here) tinted SkylineGlass, as that menu. -->
             <control type="image">
                 <left>%(x)d</left><top>0</top><width>%(w)d</width><height>1080</height>
                 <texture colordiffuse="SkylineGlass">silo/menu_panel_flat.png</texture>
