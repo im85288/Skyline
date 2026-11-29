@@ -280,15 +280,15 @@
                         <disabledcolor>FFEDEDED</disabledcolor>
                         <texturenofocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturenofocus>
                         <texturefocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturefocus>
-                        <visible>[!String.IsEmpty(Window(Home).Property(silokodi.banner.title)) + !String.IsEmpty(Window(Home).Property(silokodi.banner.fromstart))] | [String.IsEmpty(Window(Home).Property(silokodi.banner.title)) + !String.IsEmpty(Window(Home).Property(silokodi.tv.fromstart))]</visible>
+                        <visible>!String.IsEmpty(Window(Home).Property(silokodi.banner.title)) | !String.IsEmpty(VideoPlayer.ChannelName)</visible>
                     </control>
                 <control type="label">
                     <width>auto</width><height>38</height>
                     <aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
-                    <label>From the beginning</label>
-                    <visible>[!String.IsEmpty(Window(Home).Property(silokodi.banner.title)) + !String.IsEmpty(Window(Home).Property(silokodi.banner.fromstart))] | [String.IsEmpty(Window(Home).Property(silokodi.banner.title)) + !String.IsEmpty(Window(Home).Property(silokodi.tv.fromstart))]</visible>
+                    <label>Options</label>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.banner.title)) | !String.IsEmpty(VideoPlayer.ChannelName)</visible>
                 </control>
             </control>
             <control type="group">
