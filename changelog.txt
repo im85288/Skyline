@@ -1,3 +1,8 @@
+[B]0.39.0[/B]
+• Live TV: every skip (Left / Right while behind live, held, and the overlay's bar) lands on a whole minute, so catch-up jumps without a long black screen
+• Live TV overlay: the progress bar scrubs: Left / Right move a marker ("Go to 41:00"), OK or a 2 s pause jumps there
+• Needs KodiConnectForSilo 0.43.0
+
 [B]0.38.0[/B]
 • TV page: an Ultra HD on iPlayer row (with the iPlayer WWW add-on)
 • TV page: the BBC iPlayer logo above an iPlayer programme's title
