@@ -1434,6 +1434,14 @@ TIMERS = '''    <!-- Left and Right in Live TV (KodiConnectForSilo's keymap sets
         <onstart>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_seek&amp;by=-300)</onstart>
         <stop>true</stop>
     </timer>
+    <!-- The overlay bar's scrub target (KodiConnectForSilo's tv_scrub): jump there
+         once keys stop for 2 s (OK jumps at once). -->
+    <timer>
+        <name>silo_scrub_go</name>
+        <start reset="true">!String.IsEmpty(Window(Home).Property(silo.scrub)) + System.IdleTime(2)</start>
+        <onstart>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_scrub&amp;go=1)</onstart>
+        <stop>true</stop>
+    </timer>
     <timer>
         <name>silo_live_skip_on</name>
         <start reset="true">String.IsEqual(Window(Home).Property(silo.live.step),2)</start>
@@ -2113,6 +2121,16 @@ OK_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <font>silo_detail</font>
                 <textcolor>%(text)s</textcolor>
                 <label>$INFO[PVR.EpgEventElapsedTime]$INFO[PVR.EpgEventDuration,[COLOR 99EDEDED] / ,[/COLOR]]</label>
+                <visible>String.IsEmpty(Window(Home).Property(silo.scrub))</visible>
+            </control>
+            <!-- Scrubbing (the bar's Left / Right, KodiConnectForSilo's tv_scrub): where OK,
+                 or a pause, will jump to; the marker on the bar shows it. -->
+            <control type="label">
+                <left>%(x)d</left><top>%(tly)d</top><width>600</width><height>34</height>
+                <font>silo_detail</font>
+                <textcolor>%(text)s</textcolor>
+                <label>[COLOR %(accent)s]Go to $INFO[Window(Home).Property(silo.scrub.label)][/COLOR]$INFO[PVR.EpgEventDuration,[COLOR 99EDEDED] / ,[/COLOR]]</label>
+                <visible>!String.IsEmpty(Window(Home).Property(silo.scrub))</visible>
             </control>
             <!-- LIVE ends where the bar does (the tag is 60 wide), level with the time. -->
             <control type="group">
@@ -2143,9 +2161,10 @@ OK_XML = """<?xml version="1.0" encoding="UTF-8"?>
             <control type="button" id="%(bar)d">
                 <left>%(x)d</left><top>%(bfy)d</top><width>%(bw)d</width><height>30</height>
                 <texturefocus /><texturenofocus /><label />
-                <onleft>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_seek&amp;by=-10)</onleft><onright>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_seek&amp;by=10)</onright>
+                <onleft>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_scrub&amp;dir=-1)</onleft><onright>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_scrub&amp;dir=1)</onright>
+                <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_scrub&amp;go=1)</onclick>
                 <onup>noop</onup><ondown>%(play)d</ondown>
-            </control>%(pills)s%(transport)s
+            </control>%(scrub_marks)s%(pills)s%(transport)s
 %(chips)s
         </control>
         <control type="group">
@@ -2350,7 +2369,19 @@ def build_ok():
                      'by': BAR_Y, 'by2': BAR_Y - 3, 'bfy': BAR_Y - 12, 'bw': 1920 - 2 * SAFE_X, 'bar': SEEK_BAR,
                      'play': PLAY_PAUSE, 'pills': pills, 'transport': transport, 'osd_anim': osd_anim, 'chips': chips,
                      'rows': rows, 'badges': overlay_badges(), 'top_h': TITLE_Y + 76 + 40 + 140, 'hair_y': BAR_Y - 62, 'solid_y': BAR_Y - 60,
-                     'solid_h': 1080 - (BAR_Y - 60)}
+                     'solid_h': 1080 - (BAR_Y - 60), 'accent': ACCENT, 'scrub_marks': scrub_marks()}
+
+
+def scrub_marks():
+    """The scrub target's marker on the overlay's bar: one per percent (Kodi
+    can't place a control from a property), shown for silo.scrub.pct."""
+    width = 1920 - 2 * SAFE_X
+    return ''.join('''
+            <control type="image">
+                <left>%d</left><top>%d</top><width>6</width><height>28</height>
+                <texture colordiffuse="%s">colors/white.png</texture>
+                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),%d)</visible>
+            </control>''' % (SAFE_X + width * n // 100 - 3, BAR_Y - 11, ACCENT, n) for n in range(101))
 
 
 # Right in Live TV (2026-11-27), as Sky OS 2's Mini TV Guide: a panel on the right

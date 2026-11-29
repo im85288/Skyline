@@ -413,6 +413,14 @@
         <onstart>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_seek&amp;by=-300)</onstart>
         <stop>true</stop>
     </timer>
+    <!-- The overlay bar's scrub target (KodiConnectForSilo's tv_scrub): jump there
+         once keys stop for 2 s (OK jumps at once). -->
+    <timer>
+        <name>silo_scrub_go</name>
+        <start reset="true">!String.IsEmpty(Window(Home).Property(silo.scrub)) + System.IdleTime(2)</start>
+        <onstart>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_scrub&amp;go=1)</onstart>
+        <stop>true</stop>
+    </timer>
     <timer>
         <name>silo_live_skip_on</name>
         <start reset="true">String.IsEqual(Window(Home).Property(silo.live.step),2)</start>
