@@ -639,6 +639,46 @@
                             <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id))</visible>
                         </control>
                         <control type="image">
+                            <left>6</left><top>6</top><width>20</width><height>20</height>
+                            <texture colordiffuse="SkylineBackground">silo/video_corner_tl.png</texture>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id))</visible>
+                        </control>
+                        <control type="image">
+                            <left>6</left><top>6</top><width>20</width><height>20</height>
+                            <texture colordiffuse="$VAR[SiloHeroTint]">silo/video_corner_wash_left_tl.png</texture>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id)) + $EXP[HasSiloTint]</visible>
+                        </control>
+                        <control type="image">
+                            <left>346</left><top>6</top><width>20</width><height>20</height>
+                            <texture colordiffuse="SkylineBackground">silo/video_corner_tr.png</texture>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id))</visible>
+                        </control>
+                        <control type="image">
+                            <left>346</left><top>6</top><width>20</width><height>20</height>
+                            <texture colordiffuse="$VAR[SiloHeroTint]">silo/video_corner_wash_right_tr.png</texture>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id)) + $EXP[HasSiloTint]</visible>
+                        </control>
+                        <control type="image">
+                            <left>6</left><top>188</top><width>20</width><height>20</height>
+                            <texture colordiffuse="SkylineBackground">silo/video_corner_bl.png</texture>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id))</visible>
+                        </control>
+                        <control type="image">
+                            <left>6</left><top>188</top><width>20</width><height>20</height>
+                            <texture colordiffuse="$VAR[SiloHeroTint]">silo/video_corner_wash_left_bl.png</texture>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id)) + $EXP[HasSiloTint]</visible>
+                        </control>
+                        <control type="image">
+                            <left>346</left><top>188</top><width>20</width><height>20</height>
+                            <texture colordiffuse="SkylineBackground">silo/video_corner_br.png</texture>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id))</visible>
+                        </control>
+                        <control type="image">
+                            <left>346</left><top>188</top><width>20</width><height>20</height>
+                            <texture colordiffuse="$VAR[SiloHeroTint]">silo/video_corner_wash_right_br.png</texture>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id)) + $EXP[HasSiloTint]</visible>
+                        </control>
+                        <control type="image">
                             <left>6</left><top>6</top>
                             <width>360</width><height>202</height>
                             <texture diffuse="silo/card_landscape_mask.png" colordiffuse="FF24262B">colors/white.png</texture>
@@ -806,6 +846,46 @@
                             <left>6</left><top>6</top>
                             <width>360</width><height>202</height>
                             <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id))</visible>
+                        </control>
+                        <control type="image">
+                            <left>6</left><top>6</top><width>20</width><height>20</height>
+                            <texture colordiffuse="SkylineBackground">silo/video_corner_tl.png</texture>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id))</visible>
+                        </control>
+                        <control type="image">
+                            <left>6</left><top>6</top><width>20</width><height>20</height>
+                            <texture colordiffuse="$VAR[SiloHeroTint]">silo/video_corner_wash_left_tl.png</texture>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id)) + $EXP[HasSiloTint]</visible>
+                        </control>
+                        <control type="image">
+                            <left>346</left><top>6</top><width>20</width><height>20</height>
+                            <texture colordiffuse="SkylineBackground">silo/video_corner_tr.png</texture>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id))</visible>
+                        </control>
+                        <control type="image">
+                            <left>346</left><top>6</top><width>20</width><height>20</height>
+                            <texture colordiffuse="$VAR[SiloHeroTint]">silo/video_corner_wash_right_tr.png</texture>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id)) + $EXP[HasSiloTint]</visible>
+                        </control>
+                        <control type="image">
+                            <left>6</left><top>188</top><width>20</width><height>20</height>
+                            <texture colordiffuse="SkylineBackground">silo/video_corner_bl.png</texture>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id))</visible>
+                        </control>
+                        <control type="image">
+                            <left>6</left><top>188</top><width>20</width><height>20</height>
+                            <texture colordiffuse="$VAR[SiloHeroTint]">silo/video_corner_wash_left_bl.png</texture>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id)) + $EXP[HasSiloTint]</visible>
+                        </control>
+                        <control type="image">
+                            <left>346</left><top>188</top><width>20</width><height>20</height>
+                            <texture colordiffuse="SkylineBackground">silo/video_corner_br.png</texture>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id))</visible>
+                        </control>
+                        <control type="image">
+                            <left>346</left><top>188</top><width>20</width><height>20</height>
+                            <texture colordiffuse="$VAR[SiloHeroTint]">silo/video_corner_wash_right_br.png</texture>
+                            <visible>VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEmpty(ListItem.Property(home.tv.recent)) + String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id)) + $EXP[HasSiloTint]</visible>
                         </control>
                         <control type="image">
                             <left>6</left><top>6</top>

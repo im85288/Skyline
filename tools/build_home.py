@@ -462,12 +462,32 @@ def tv_logo(card, near=None):
         shown += ' + ' + near
         badge += ' + ' + near
     # The playing channel's card plays it (Sky Stream's Recent channels), the logo over it.
+    playing = TV_CARD_PLAYING % TV_PAGE
     video = '''
                         <control type="videowindow">
                             <left>6</left><top>6</top>
                             <width>%d</width><height>%d</height>
                             <visible>%s</visible>
-                        </control>''' % (card['width'], card['height'], TV_CARD_PLAYING % TV_PAGE)
+                        </control>''' % (card['width'], card['height'], playing)
+    # Kodi can't round a video window: its corners are covered with the page as it
+    # is there, the page's colour and over it the tint wash at its strength under
+    # the row (tint_wash.png: about 58 left, 79 right), so the card stays rounded.
+    r = 20
+    for corner, x, y, side in (('tl', 6, 6, 'left'), ('tr', 6 + card['width'] - r, 6, 'right'),
+                               ('bl', 6, 6 + card['height'] - r, 'left'),
+                               ('br', 6 + card['width'] - r, 6 + card['height'] - r, 'right')):
+        video += '''
+                        <control type="image">
+                            <left>%(x)d</left><top>%(y)d</top><width>%(r)d</width><height>%(r)d</height>
+                            <texture colordiffuse="%(bg)s">silo/video_corner_%(c)s.png</texture>
+                            <visible>%(playing)s</visible>
+                        </control>
+                        <control type="image">
+                            <left>%(x)d</left><top>%(y)d</top><width>%(r)d</width><height>%(r)d</height>
+                            <texture colordiffuse="$VAR[SiloHeroTint]">silo/video_corner_wash_%(side)s_%(c)s.png</texture>
+                            <visible>%(playing)s + $EXP[HasSiloTint]</visible>
+                        </control>''' % {'x': x, 'y': y, 'r': r, 'c': corner, 'side': side, 'bg': BACKGROUND,
+                                         'playing': playing}
     return video + '''
                         <control type="image">
                             <left>6</left><top>6</top>
