@@ -12,12 +12,18 @@
             <control type="image">
                 <left>1280</left><top>0</top><width>640</width><height>1080</height>
                 <texture colordiffuse="B3485A78">colors/white.png</texture>
-                <visible>Window.IsActive(fullscreenvideo)</visible>
+                <visible>Window.IsActive(fullscreenvideo) + !String.IsEqual(Window(Home).Property(silokodi.opt.style),home)</visible>
             </control>
             <control type="image">
                 <left>1280</left><top>0</top><width>640</width><height>1080</height>
                 <texture colordiffuse="F2485A78">colors/white.png</texture>
-                <visible>!Window.IsActive(fullscreenvideo)</visible>
+                <visible>!Window.IsActive(fullscreenvideo) + !String.IsEqual(Window(Home).Property(silokodi.opt.style),home)</visible>
+            </control>
+            <!-- Silo's cards (KodiConnectForSilo's style home): Home's menu colour, the theme's. -->
+            <control type="image">
+                <left>1280</left><top>0</top><width>640</width><height>1080</height>
+                <texture colordiffuse="SkylineGlass">colors/white.png</texture>
+                <visible>String.IsEqual(Window(Home).Property(silokodi.opt.style),home)</visible>
             </control>
             <!-- The programme's picture, rounded as the cards, the channel's logo on it as theirs. -->
             <control type="group">

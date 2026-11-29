@@ -2637,12 +2637,18 @@ OPTIONS_XML = """<?xml version="1.0" encoding="UTF-8"?>
             <control type="image">
                 <left>%(x)d</left><top>0</top><width>%(w)d</width><height>1080</height>
                 <texture colordiffuse="%(panel)s">colors/white.png</texture>
-                <visible>Window.IsActive(fullscreenvideo)</visible>
+                <visible>Window.IsActive(fullscreenvideo) + !%(home)s</visible>
             </control>
             <control type="image">
                 <left>%(x)d</left><top>0</top><width>%(w)d</width><height>1080</height>
                 <texture colordiffuse="%(solid)s">colors/white.png</texture>
-                <visible>!Window.IsActive(fullscreenvideo)</visible>
+                <visible>!Window.IsActive(fullscreenvideo) + !%(home)s</visible>
+            </control>
+            <!-- Silo's cards (KodiConnectForSilo's style home): Home's menu colour, the theme's. -->
+            <control type="image">
+                <left>%(x)d</left><top>0</top><width>%(w)d</width><height>1080</height>
+                <texture colordiffuse="SkylineGlass">colors/white.png</texture>
+                <visible>%(home)s</visible>
             </control>
             <!-- The programme's picture, rounded as the cards, the channel's logo on it as theirs. -->
             <control type="group">
@@ -2769,6 +2775,7 @@ def build_options():
                           'panel': MINI_PANEL, 'tx': OPTIONS_X + 56, 'tw': w - 112, 'text': TEXT,
                           'p': 'Window(Home).Property(silokodi.opt.',
                           'solid': 'F2' + LIVE_GLASS[2:],
+                          'home': 'String.IsEqual(Window(Home).Property(silokodi.opt.style),home)',
                           # live_badge's image and label in one place: a grouplist lays them side by side.
                           'live': '''
                 <control type="group">
