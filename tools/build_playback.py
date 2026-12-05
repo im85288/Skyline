@@ -378,6 +378,61 @@ VARIABLES = """
 """ % {'list': LIST_ID, 'dark': DARK, 'text': TEXT, 'dim': TEXT_DIM}
 
 
+# Where a held Left / Right winds (silo_trick_*): the video, or on the OSD where a
+# tap skips (VideoOSD.xml): its seek bar (87) and, in the Showcase style, its
+# Play/Pause (602); never Live TV's.
+WIND = ('[!Window.IsActive(videoosd) | [!VideoPlayer.Content(LiveTV) + '
+        '[Control.HasFocus(87) | [Control.HasFocus(602) + !Skin.HasSetting(SkylineSiloOSD)]]]]')
+TRICK = '''    <!-- Held Left / Right in the player (KodiConnectForSilo's player keymap sets
+         silo.trick): rewind / fast forward, each hold faster (2x to 32x), from the
+         video or where a tap skips on the OSD (WIND); on the OSD's other buttons, and anywhere
+         in Live TV's OSD, a held key only moves, as before. OK (silo.trick ok)
+         while winding plays on; otherwise it opens Kodi's OSD, as before. -->
+    <timer>
+        <name>silo_trick_on</name>
+        <start reset="true">String.IsEqual(Window(Home).Property(silo.trick),on) + %(wind)s</start>
+        <onstart>ClearProperty(silo.trick,home)</onstart>
+        <onstart condition="Player.Paused">PlayerControl(Play)</onstart>
+        <onstart>PlayerControl(Forward)</onstart>
+        <stop>true</stop>
+    </timer>
+    <timer>
+        <name>silo_trick_back</name>
+        <start reset="true">String.IsEqual(Window(Home).Property(silo.trick),back) + %(wind)s</start>
+        <onstart>ClearProperty(silo.trick,home)</onstart>
+        <onstart condition="Player.Paused">PlayerControl(Play)</onstart>
+        <onstart>PlayerControl(Rewind)</onstart>
+        <stop>true</stop>
+    </timer>
+    <timer>
+        <name>silo_trick_move_right</name>
+        <start reset="true">String.IsEqual(Window(Home).Property(silo.trick),on) + !%(wind)s</start>
+        <onstart>ClearProperty(silo.trick,home)</onstart>
+        <onstart>Action(Right)</onstart>
+        <stop>true</stop>
+    </timer>
+    <timer>
+        <name>silo_trick_move_left</name>
+        <start reset="true">String.IsEqual(Window(Home).Property(silo.trick),back) + !%(wind)s</start>
+        <onstart>ClearProperty(silo.trick,home)</onstart>
+        <onstart>Action(Left)</onstart>
+        <stop>true</stop>
+    </timer>
+    <timer>
+        <name>silo_trick_play</name>
+        <start reset="true">String.IsEqual(Window(Home).Property(silo.trick),ok) + [Player.Forwarding | Player.Rewinding]</start>
+        <onstart>ClearProperty(silo.trick,home)</onstart>
+        <onstart>PlayerControl(Play)</onstart>
+        <stop>true</stop>
+    </timer>
+    <timer>
+        <name>silo_trick_osd</name>
+        <start reset="true">String.IsEqual(Window(Home).Property(silo.trick),ok) + !Player.Forwarding + !Player.Rewinding</start>
+        <onstart>ClearProperty(silo.trick,home)</onstart>
+        <onstart>Action(OSD)</onstart>
+        <stop>true</stop>
+    </timer>
+'''
 TIMER_START, TIMER_END = '    <!-- Silo Skyline playback (tools/build_playback.py) -->\n', '    <!-- end Silo Skyline playback -->\n'
 TIMER = TIMER_START + """    <timer>
         <name>silo_chapters_focus</name>
@@ -386,7 +441,7 @@ TIMER = TIMER_START + """    <timer>
         <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(silo_chapters_focus),0)</stop>
         <onstop condition="Window.IsActive(videobookmarks)">SetFocus(%(list)d)</onstop>
     </timer>
-""" % {'list': LIST_ID, 'buttons': BUTTONS_ID} + TIMER_END
+""" % {'list': LIST_ID, 'buttons': BUTTONS_ID} + TRICK % {'wind': WIND} + TIMER_END
 
 
 def add_timer():

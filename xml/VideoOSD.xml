@@ -144,9 +144,13 @@
 							<onleft condition="$EXP[SiloVideoPlayer] + !$EXP[ShowcaseOSD]">609</onleft>
 							<onright condition="!$EXP[SiloVideoPlayer]">603</onright>
 							<onright condition="$EXP[SiloVideoPlayer] + !$EXP[ShowcaseOSD]">610</onright>
-							<!-- Showcase: Left and Right skip, as on Netflix's bar; Down to the buttons. -->
-							<onleft condition="$EXP[ShowcaseOSD]">StepBack</onleft>
-							<onright condition="$EXP[ShowcaseOSD]">StepForward</onright>
+							<!-- Showcase: Left and Right skip, as on Netflix's bar; Down to the buttons.
+							     While winding (a held Left / Right, timers silo_trick_*) a tap changes
+							     the speed; the plain skip comes first, as it can't start winding. -->
+							<onleft condition="$EXP[ShowcaseOSD] + !Player.Forwarding + !Player.Rewinding">StepBack</onleft>
+							<onleft condition="$EXP[ShowcaseOSD] + [Player.Forwarding | Player.Rewinding]">PlayerControl(Rewind)</onleft>
+							<onright condition="$EXP[ShowcaseOSD] + !Player.Forwarding + !Player.Rewinding">StepForward</onright>
+							<onright condition="$EXP[ShowcaseOSD] + [Player.Forwarding | Player.Rewinding]">PlayerControl(Forward)</onright>
 							<onup>87</onup>
 							<ondown condition="!$EXP[ShowcaseOSD]">noop</ondown>
 							<ondown condition="$EXP[ShowcaseOSD]">203</ondown>
@@ -521,9 +525,15 @@
 					<include>HiddenObject</include>
 					<onup>200</onup>
 					<ondown>200</ondown>
-					<onleft>StepBack</onleft>
-					<onright condition="!Player.Paused">StepForward</onright>
+					<!-- While winding (a held Left / Right, timers silo_trick_*): a tap
+					     changes the speed, OK plays on. The plain actions come first:
+					     a speed change can end the winding before the next condition. -->
+					<onleft condition="!Player.Forwarding + !Player.Rewinding">StepBack</onleft>
+					<onleft condition="Player.Forwarding | Player.Rewinding">PlayerControl(Rewind)</onleft>
 					<onright condition="Player.Paused">PlayerControl(FrameAdvance(1))</onright>
+					<onright condition="!Player.Paused + !Player.Forwarding + !Player.Rewinding">StepForward</onright>
+					<onright condition="Player.Forwarding | Player.Rewinding">PlayerControl(Forward)</onright>
+					<onclick condition="Player.Forwarding | Player.Rewinding">PlayerControl(Play)</onclick>
 				</control>
 				<control type="slider">
 					<top>-5</top>

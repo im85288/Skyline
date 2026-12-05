@@ -1299,7 +1299,25 @@
 					<control type="image">
 						<width>74</width><height>74</height>
 						<texture colordiffuse="FFEDEDED">$VAR[SiloOSDPlayIcon]</texture>
+						<visible>!Player.Forwarding + !Player.Rewinding</visible>
 					</control>
+					<control type="label">
+						<width>74</width><height>74</height>
+						<align>center</align><aligny>center</aligny>
+						<font>silo_detail</font>
+						<textcolor>FFEDEDED</textcolor>
+						<label>$VAR[SiloOSDWindSpeed]</label>
+						<visible>Player.Forwarding | Player.Rewinding</visible>
+					</control>
+				</control>
+				<control type="label">
+					<left>96</left><top>974</top><width>600</width><height>36</height>
+					<aligny>center</aligny>
+					<font>silo_detail</font>
+					<textcolor>FFEDEDED</textcolor>
+					<label>$VAR[SiloOSDWindName]</label>
+					<shadowcolor>99000000</shadowcolor>
+					<visible>Player.Forwarding | Player.Rewinding</visible>
 				</control>
 			</control>
 			<!-- end Silo Skyline Showcase bar -->
