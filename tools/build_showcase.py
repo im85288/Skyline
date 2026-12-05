@@ -124,11 +124,6 @@ def variables():
         (None, '$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Duration(mins), · , min]')])
     # The player's Play/Pause in Skyline's line (Kodi's Estuary icon elsewhere).
     out += variable('SiloOSDPlayIcon', [('Player.Playing', 'silo/osd_pause.png'), (None, 'silo/osd_play.png')])
-    # Fast forward or rewind (a held Left / Right, Timers.xml's silo_trick_*): the
-    # speed in the Play/Pause circle, and which way under the bar's left end.
-    out += variable('SiloOSDWindSpeed', [('Player.Forwarding%(x)dx | Player.Rewinding%(x)dx' % {'x': x}, '%d×' % x)
-                                         for x in (2, 4, 8, 16, 32)])
-    out += variable('SiloOSDWindName', [('Player.Forwarding', 'Fast forward'), ('Player.Rewinding', 'Rewind')])
     # The focused player button's name, under its row (VideoOSD.xml).
     out += variable('SiloOSDLeftName', [
         ('Control.HasFocus(609)', 'Back 10 seconds'),
@@ -403,28 +398,10 @@ def bar():
 					<control type="image">
 						<width>%(s)d</width><height>%(s)d</height>
 						<texture colordiffuse="FFEDEDED">$VAR[SiloOSDPlayIcon]</texture>
-						<visible>!Player.Forwarding + !Player.Rewinding</visible>
 					</control>
-					<control type="label">
-						<width>%(s)d</width><height>%(s)d</height>
-						<align>center</align><aligny>center</aligny>
-						<font>silo_detail</font>
-						<textcolor>FFEDEDED</textcolor>
-						<label>$VAR[SiloOSDWindSpeed]</label>
-						<visible>Player.Forwarding | Player.Rewinding</visible>
-					</control>
-				</control>
-				<control type="label">
-					<left>%(bar)d</left><top>%(ends)d</top><width>600</width><height>36</height>
-					<aligny>center</aligny>
-					<font>silo_detail</font>
-					<textcolor>FFEDEDED</textcolor>
-					<label>$VAR[SiloOSDWindName]</label>
-					<shadowcolor>99000000</shadowcolor>
-					<visible>Player.Forwarding | Player.Rewinding</visible>
 				</control>
 			</control>
-			''' % {'x': PLAY_X, 'y': middle - PLAY_SIZE // 2, 's': PLAY_SIZE, 'bar': PLAY_X, 'ends': ENDS_TOP}
+			''' % {'x': PLAY_X, 'y': middle - PLAY_SIZE // 2, 's': PLAY_SIZE}
     return out
 
 
