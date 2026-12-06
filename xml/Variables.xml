@@ -10283,8 +10283,12 @@
         <value condition="Integer.IsEqual(ListItem.Season,0)">Specials</value>
         <value>Season $INFO[ListItem.Season]</value>
     </variable>
+    <!-- A season pill: its number, as Netflix's and Apple TV's, not the name
+         TVDB may give it (Strike's are its books', The Cuckoo's Calling...). -->
     <variable name="SiloSeasonLabel">
         <value condition="String.StartsWith(ListItem.Label,*)">All episodes</value>
+        <value condition="Integer.IsEqual(ListItem.Season,0)">Specials</value>
+        <value condition="Integer.IsGreater(ListItem.Season,0)">Season $INFO[ListItem.Season]</value>
         <value>$INFO[ListItem.Label]</value>
     </variable>
     <!-- end Silo Skyline detail -->
