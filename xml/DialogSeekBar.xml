@@ -1082,6 +1082,10 @@
 				</control>
 				<control type="label">
 					<left>1424</left><top>40</top><width>400</width><height>60</height>
+					<!-- The window slides down as it closes (Animation_BottomSlide); the clock,
+					     at the top, stays put and only fades. -->
+					<animation type="WindowOpen" reversible="False"><effect type="slide" start="0,-200" end="0,0" time="300" tween="cubic" easing="out" /></animation>
+					<animation type="WindowClose" reversible="False"><effect type="slide" start="0,0" end="0,-200" time="300" tween="cubic" easing="out" /></animation>
 					<align>right</align>
 					<font>silo_osd_title</font>
 					<textcolor>FFEDEDED</textcolor>
