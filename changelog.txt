@@ -1,3 +1,9 @@
+[B]0.43.1[/B]
+• Home and the TV page keep their colour behind the side panel instead of going dark, with no flash as it opens or closes
+• Live TV: the OK screen's channel menu uses Live TV's blue glass and no longer dims the picture
+• The player's clock stays at the top as the controls close, instead of sliding down
+• Needs KodiConnectForSilo 0.48.4
+
 [B]0.43.0[/B]
 • Menus as a side panel down the right in Home's colour: Kodi's context menu and its lists (versions, channels, skin options, multiple choice)
 • Silo cards, the info page's episodes and films, and iPlayer cards open the options panel: Resume, Play from the beginning, Watchlist, Rate, Mark as watched, More options
