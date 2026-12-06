@@ -103,6 +103,7 @@ PLOT = '8AEDEDED'          # its plot: 54%
 CAST = '73EDEDED'          # its cast line: 45%
 BACKGROUND = 'FF0D0F12'     # Silo's near-black page
 ROWS_TOP = 592             # row titles sit where Silo's do (Silo TV, October 2026)
+HERO_ROOM = 80             # the rows slide down this far while the hero's buttons have focus
 # As in Silo, the row band shows the focused row and a sliver of the next
 # row's title, never its cards. Each row is the band's full height with its
 # content in the top ROW_PITCH, and rows overlap by the rest (a negative
@@ -1978,8 +1979,10 @@ def hero_buttons():
                                      'left': sides[control_id][0], 'right': sides[control_id][1], 'ups': ups}
     return '''
             <!-- The hero's Play and More info (Up from the top row of Home, Movies or Series), in the badges' place. -->
+            <!-- 16 px under the cast line (504-538); the rows slide down HERO_ROOM
+                 meanwhile, as Netflix's billboard grows when it has focus. -->
             <control type="grouplist" id="%(id)d">
-                <top>540</top>
+                <top>554</top>
                 <width>1000</width><height>56</height>
                 <orientation>horizontal</orientation>
                 <itemgap>14</itemgap>
@@ -2488,6 +2491,8 @@ def build():
             <orientation>vertical</orientation>
             <itemgap>%(row_overlap)d</itemgap>
             <scrolltime tween="cubic" easing="out">300</scrolltime>
+            <!-- Room for the hero's Play and More info while they have focus. -->
+            <animation effect="slide" end="0,%(hero_room)d" time="300" tween="cubic" easing="out" condition="ControlGroup(%(hero_buttons)d).HasFocus()">Conditional</animation>
             <onup>9000</onup>%(rows)s
         </control>
 
@@ -2525,7 +2530,7 @@ def build():
         <include>SiloTrailerCover</include>
     </controls>
 </window>
-''' % {'x': SAFE_X, 'text': TEXT, 'dim': TEXT_DIM, 'meta': HERO_META, 'plot': PLOT, 'cast': CAST, 'rows_top': ROWS_TOP, 'rows_h': BAND_H,
+''' % {'x': SAFE_X, 'text': TEXT, 'dim': TEXT_DIM, 'meta': HERO_META, 'plot': PLOT, 'cast': CAST, 'rows_top': ROWS_TOP, 'rows_h': BAND_H, 'hero_room': HERO_ROOM,
        'row_overlap': ROW_PITCH - BAND_H,
        'rows': rows, 'no_rows': no_rows, 'tabs_top': BAR_TOP + 2, 'tabs': tabs,
        'bar_down': bar_down(), 'avatar': avatar(), 'custom': shortcuts_list,

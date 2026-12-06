@@ -312,8 +312,10 @@
                 <visible>!ControlGroup(4800).HasFocus()</visible>
             </control>
             <!-- The hero's Play and More info (Up from the top row of Home, Movies or Series), in the badges' place. -->
+            <!-- 16 px under the cast line (504-538); the rows slide down HERO_ROOM
+                 meanwhile, as Netflix's billboard grows when it has focus. -->
             <control type="grouplist" id="4800">
-                <top>540</top>
+                <top>554</top>
                 <width>1000</width><height>56</height>
                 <orientation>horizontal</orientation>
                 <itemgap>14</itemgap>
@@ -591,6 +593,8 @@
             <orientation>vertical</orientation>
             <itemgap>-24</itemgap>
             <scrolltime tween="cubic" easing="out">300</scrolltime>
+            <!-- Room for the hero's Play and More info while they have focus. -->
+            <animation effect="slide" end="0,80" time="300" tween="cubic" easing="out" condition="ControlGroup(4800).HasFocus()">Conditional</animation>
             <onup>9000</onup>
             <control type="group">
                 <height>488</height>
