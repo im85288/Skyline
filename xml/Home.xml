@@ -23,7 +23,7 @@
             <texture colordiffuse="$VAR[SiloHeroTint]">silo/tint_wash.png</texture>
             <!-- Hidden under a dialog: Kodi then reads the colour from the dialog's
                  window, finds no row and draws the wash white. -->
-            <visible>$EXP[HasSiloTint] + !System.HasActiveModalDialog + !Window.IsVisible(shutdownmenu) + !Window.IsVisible(contextmenu)</visible>
+            <visible>$EXP[HasSiloTint] + !System.HasActiveModalDialog + !Window.IsVisible(shutdownmenu) + !Window.IsVisible(contextmenu) + !Window.IsVisible(1181)</visible>
             <!-- No fade out: as it fades, the dialog is up and the wash is white (a
                  flash). No fade back in after Silo's card menu: its own wash, the
                  same colour, hands straight back (silokodi.opt.tint set). -->
@@ -35,7 +35,9 @@
         <control type="image">
             <left>0</left><top>0</top><width>1920</width><height>1080</height>
             <texture colordiffuse="$INFO[Window(Home).Property(silokodi.opt.tint)]">silo/tint_wash.png</texture>
-            <visible>System.HasActiveModalDialog + Window.IsVisible(1181) + String.IsEqual(Window(Home).Property(silokodi.opt.style),home) + !String.IsEmpty(Window(Home).Property(silokodi.opt.tint))</visible>
+            <!-- Window.IsVisible, not a modal dialog: while the menu slides out Kodi no
+                 longer counts it as one, but still reads the row from it. -->
+            <visible>Window.IsVisible(1181) + String.IsEqual(Window(Home).Property(silokodi.opt.style),home) + !String.IsEmpty(Window(Home).Property(silokodi.opt.tint))</visible>
         </control>
         <!-- The focused title's artwork, crisp at the top right, fading left and down. -->
         <control type="image">
