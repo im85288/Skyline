@@ -2265,7 +2265,7 @@ def build():
                  same colour, hands straight back (silokodi.opt.tint set). -->
             <animation effect="fade" start="0" end="100" time="400" condition="String.IsEmpty(Window(Home).Property(silokodi.opt.tint))">Visible</animation>
         </control>
-        <!-- The same wash under Silo's card menu (1181, style home), in the colour
+        <!-- The same wash under the side panel (1181: Silo's card menu, the TV page's), in the colour
              KodiConnectForSilo read from the card as it opened it: without it
              Home's left side went near black behind the panel. -->
         <control type="image">
@@ -2273,7 +2273,7 @@ def build():
             <texture colordiffuse="$INFO[Window(Home).Property(silokodi.opt.tint)]">silo/tint_wash.png</texture>
             <!-- Window.IsVisible, not a modal dialog: while the menu slides out Kodi no
                  longer counts it as one, but still reads the row from it. -->
-            <visible>Window.IsVisible(1181) + String.IsEqual(Window(Home).Property(silokodi.opt.style),home) + !String.IsEmpty(Window(Home).Property(silokodi.opt.tint))</visible>
+            <visible>Window.IsVisible(1181) + !String.IsEmpty(Window(Home).Property(silokodi.opt.tint))</visible>
         </control>
         <!-- The focused title's artwork, crisp at the top right, fading left and down. -->
         <control type="image">
