@@ -1,3 +1,7 @@
+[B]0.43.4[/B]
+• A show's season tabs are always in season order (a season added later, as Strike's Career of Evil, no longer comes last)
+• Season tabs say Season 1, Season 2... (Specials for season 0) instead of names that were cut short
+
 [B]0.43.3[/B]
 • A request's info page lists its cast
 • Home's hero: a request shows its dot and phrase (Queued for download...) without the four progress bars under the description
