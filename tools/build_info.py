@@ -641,7 +641,7 @@ def build():
                 <control type="list" id="70">
                     <!-- Not Kodi's cast list (control 50), which searches the library for a
                          chosen name: KodiConnectForSilo's, so a name opens the person page. -->
-                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=cast&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID]</content>
+                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=cast&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID]&amp;rtype=$INFO[ListItem.Property(silo.request.type)]&amp;tmdb=$INFO[ListItem.Property(silo.request.tmdb)]</content>
                     <left>%(lx)d</left><top>60</top>
                     <width>%(lw)d</width><height>280</height>
                     <orientation>horizontal</orientation>
