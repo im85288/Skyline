@@ -247,22 +247,6 @@
                     <textcolor>73EDEDED</textcolor>
                     <label>$VAR[SiloStatusDot]$VAR[SiloDetail]</label>
                 </control>
-                <control type="image">
-                    <top>15</top><width>36</width><height>4</height>
-                    <texture colordiffuse="$VAR[SiloStatusSeg1]">$VAR[SiloStatusBar]</texture>
-                </control>
-                <control type="image">
-                    <top>15</top><width>36</width><height>4</height>
-                    <texture colordiffuse="$VAR[SiloStatusSeg2]">$VAR[SiloStatusBar]</texture>
-                </control>
-                <control type="image">
-                    <top>15</top><width>36</width><height>4</height>
-                    <texture colordiffuse="$VAR[SiloStatusSeg3]">$VAR[SiloStatusBar]</texture>
-                </control>
-                <control type="image">
-                    <top>15</top><width>36</width><height>4</height>
-                    <texture colordiffuse="$VAR[SiloStatusSeg4]">$VAR[SiloStatusBar]</texture>
-                </control>
             </control>
             <!-- Quality badges. -->
             <control type="grouplist">

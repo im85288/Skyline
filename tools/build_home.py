@@ -2473,7 +2473,7 @@ def build():
                     <font>silo_detail</font>
                     <textcolor>%(cast)s</textcolor>
                     <label>$VAR[SiloStatusDot]$VAR[SiloDetail]</label>
-                </control>%(status_track)s
+                </control>
             </control>
             <!-- Quality badges. -->
             <control type="grouplist">
@@ -2542,13 +2542,7 @@ def build():
            '<width>auto</width><height>34</height>', '<top>3</top><width>auto</width><height>34</height>', 1),
        'hero_buttons': HERO_BUTTONS, 'hero_buttons_xml': hero_buttons(), 'tv_hero': tv_hero(),
        'tv_backdrop': tv_backdrop(), 'tv_playing': TV_PLAYING, 'tv_page': TV_PAGE,
-       'quality_badges': ''.join(badge('$VAR[SiloBadge%d]' % n, 36, 'silo_badge') for n in (1, 2, 3)),
-       # Silo's request stage track: four short bars, empty for anything else.
-       'status_track': ''.join('''
-                <control type="image">
-                    <top>15</top><width>36</width><height>4</height>
-                    <texture colordiffuse="$VAR[SiloStatusSeg%d]">$VAR[SiloStatusBar]</texture>
-                </control>''' % n for n in range(1, 5))}
+       'quality_badges': ''.join(badge('$VAR[SiloBadge%d]' % n, 36, 'silo_badge') for n in (1, 2, 3))}
 
 
 # The hero and marquee read from the row that last had focus (silo.row), so
@@ -2660,15 +2654,12 @@ HERO = [
                     (None, '$INFO[LI.Art(silocast)]')]),
     ('SiloMpaa', [('!String.IsEmpty(LI.Property(silo.mpaa))', '$INFO[LI.Property(silo.mpaa)]'),
                   (None, '$INFO[LI.Mpaa]')]),
-    # A request's dot before its phrase, and Silo's four-step track after it.
+    # A request's dot before its phrase.
     ('SiloStatusDot', [(HOME_CARD + ' + !String.IsEmpty(LI.Property(home.status.tint))',
                         '[COLOR $INFO[LI.Property(home.status.tint)]]•[/COLOR]  '),
                        ('!String.IsEmpty(LI.Property(silo.request.tint))',
                         '[COLOR $INFO[LI.Property(silo.request.tint)]]•[/COLOR]  ')]),
-    # A request's progress, as Silo: not for a title already in the library.
-    ('SiloStatusBar', [(HOME_CARD + ' + !String.IsEmpty(LI.Property(home.status.seg1)) + '
-                        'String.IsEmpty(LI.Property(home.request.library))', 'colors/white.png')]),
-] + [('SiloStatusSeg%d' % n, [(HOME_CARD, '$INFO[LI.Property(home.status.seg%d)]' % n)]) for n in range(1, 5)] + [
+] + [
     # A title from one of Kodi's own lists (Movies' Recently Added...) has no
     # silo.* properties: KodiConnectForSilo keeps its genre, cast, badges and tint
     # in the library as text in art entries (silogenre...), read only as text.
