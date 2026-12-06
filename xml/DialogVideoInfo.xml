@@ -1120,7 +1120,7 @@
                     <onup>5000</onup>
                     <ondown>61</ondown>
                     <scrolltime tween="cubic" easing="out">200</scrolltime>
-                    <content target="videos">videodb://tvshows/titles/$INFO[ListItem.DBID]/</content>
+                    <content target="videos" sortby="episode" sortorder="ascending">videodb://tvshows/titles/$INFO[ListItem.DBID]/</content>
                     <itemlayout width="184" height="56">
                         <control type="image">
                             <width>168</width><height>56</height>

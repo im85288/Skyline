@@ -513,7 +513,7 @@ def build():
                     <onup>5000</onup>
                     <ondown>61</ondown>
                     <scrolltime tween="cubic" easing="out">200</scrolltime>
-                    <content target="videos">videodb://tvshows/titles/$INFO[ListItem.DBID]/</content>
+                    <content target="videos" sortby="episode" sortorder="ascending">videodb://tvshows/titles/$INFO[ListItem.DBID]/</content>
                     <itemlayout width="%(pill_item)d" height="56">%(season)s
                     </itemlayout>
                     <focusedlayout width="%(pill_item)d" height="56">%(season_focused)s
