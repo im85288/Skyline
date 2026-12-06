@@ -1,3 +1,8 @@
+[B]0.43.3[/B]
+• A request's info page lists its cast
+• Home's hero: a request shows its dot and phrase (Queued for download...) without the four progress bars under the description
+• Needs KodiConnectForSilo 0.48.6
+
 [B]0.43.2[/B]
 • Home, Movies and Series: Play and More info have room under the description; the rows slide down while they have focus, as Netflix's
 • TV page: Watch and Guide no longer touch the row titles below
