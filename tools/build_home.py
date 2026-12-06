@@ -1906,9 +1906,10 @@ def tv_hero():
                       190, guide_moves)
     return '''
         <!-- The TV page's Watch, Start again and Guide (Up from its top row),
-             where the other pages' Play and More info sit. -->
+             always shown: 16 px under the description (424-500), 20 px above
+             the row titles (592), where 540 left them touching. -->
         <control type="grouplist" id="%(id)d">
-            <left>%(x)d</left><top>540</top>
+            <left>%(x)d</left><top>516</top>
             <width>1000</width><height>56</height>
             <orientation>horizontal</orientation>
             <itemgap>14</itemgap>
