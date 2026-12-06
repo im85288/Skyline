@@ -24,8 +24,18 @@
             <!-- Hidden under a dialog: Kodi then reads the colour from the dialog's
                  window, finds no row and draws the wash white. -->
             <visible>$EXP[HasSiloTint] + !System.HasActiveModalDialog + !Window.IsVisible(shutdownmenu) + !Window.IsVisible(contextmenu)</visible>
-            <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
-            <animation effect="fade" start="0" end="100" time="400">Visible</animation>
+            <!-- No fade out: as it fades, the dialog is up and the wash is white (a
+                 flash). No fade back in after Silo's card menu: its own wash, the
+                 same colour, hands straight back (silokodi.opt.tint set). -->
+            <animation effect="fade" start="0" end="100" time="400" condition="String.IsEmpty(Window(Home).Property(silokodi.opt.tint))">Visible</animation>
+        </control>
+        <!-- The same wash under Silo's card menu (1181, style home), in the colour
+             KodiConnectForSilo read from the card as it opened it: without it
+             Home's left side went near black behind the panel. -->
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="$INFO[Window(Home).Property(silokodi.opt.tint)]">silo/tint_wash.png</texture>
+            <visible>System.HasActiveModalDialog + Window.IsVisible(1181) + String.IsEqual(Window(Home).Property(silokodi.opt.style),home) + !String.IsEmpty(Window(Home).Property(silokodi.opt.tint))</visible>
         </control>
         <!-- The focused title's artwork, crisp at the top right, fading left and down. -->
         <control type="image">
