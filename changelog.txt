@@ -1,3 +1,7 @@
+[B]0.43.2[/B]
+• Home, Movies and Series: Play and More info have room under the description; the rows slide down while they have focus, as Netflix's
+• TV page: Watch and Guide no longer touch the row titles below
+
 [B]0.43.1[/B]
 • Home and the TV page keep their colour behind the side panel instead of going dark, with no flash as it opens or closes
 • Live TV: the OK screen's channel menu uses Live TV's blue glass and no longer dims the picture
