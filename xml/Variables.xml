@@ -10612,7 +10612,7 @@
         <value condition="[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/) + !String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/sets/)]]">$INFO[ListItem.Set]</value>
         <value>$INFO[ListItem.Label]</value>
     </variable>
-    <variable name="SiloBrowsePoster">
+    <variable name="SiloLibraryPoster">
         <value condition="[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/) + !String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/sets/)]] + !String.IsEmpty(ListItem.Art(set.poster))">$INFO[ListItem.Art(set.poster)]</value>
         <value>$INFO[ListItem.Art(poster)]</value>
     </variable>
