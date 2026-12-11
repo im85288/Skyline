@@ -20,33 +20,6 @@
 		<radioposx>1</radioposx>
 		<radioposy>0</radioposy>
 	</include>
-	<include name="InfoDialogMetadata">
-		<param name="onclick_condition">false</param>
-		<param name="onclick">noop</param>
-		<param name="altclick_condition">false</param>
-		<param name="altclick">noop</param>
-		<definition>
-			<control type="togglebutton" id="$PARAM[control_id]">
-				<width>472</width>
-				<height>49</height>
-				<textoffsetx>16</textoffsetx>
-				<aligny>center</aligny>
-				<font>font12</font>
-				<texturefocus border="14" colordiffuse="2EFFFFFF">silo/card_landscape_mask.png</texturefocus>
-				<alttexturefocus border="14" colordiffuse="2EFFFFFF">silo/card_landscape_mask.png</alttexturefocus>
-				<texturenofocus />
-				<alttexturenofocus />
-				<onclick>noop</onclick>
-				<onclick condition="$PARAM[onclick_condition]">$PARAM[onclick]</onclick>
-				<altclick>noop</altclick>
-				<altclick condition="$PARAM[altclick_condition]">$PARAM[altclick]</altclick>
-				<label>$PARAM[label]</label>
-				<altlabel>$PARAM[altlabel]</altlabel>
-				<usealttexture>Control.HasFocus($PARAM[control_id])</usealttexture>
-				<visible>$PARAM[visible]</visible>
-			</control>
-		</definition>
-	</include>
 	<include name="DefaultSettingButton">
 		<param name="height">70</param>
 		<param name="textoffsetx">24</param>
@@ -172,38 +145,6 @@
 			</control>
 		</definition>
 	</include>
-	<include name="DialogToggleButton">
-		<param name="width">300</param>
-		<param name="height">100</param>
-		<param name="wrapmultiline">false</param>
-		<param name="font">font25_title</param>
-		<param name="onclick"></param>
-		<param name="visible">true</param>
-		<param name="enable">true</param>
-		<param name="usealttexture">false</param>
-		<definition>
-			<control type="togglebutton" id="$PARAM[id]">
-				<width>$PARAM[width]</width>
-				<height>$PARAM[height]</height>
-				<label>$PARAM[label]</label>
-				<font>$PARAM[font]</font>
-				<textoffsetx>20</textoffsetx>
-				<onclick>noop</onclick>
-				<wrapmultiline>$PARAM[wrapmultiline]</wrapmultiline>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textcolor>FFEDEDED</textcolor>
-				<focusedcolor>SkylineFocusText</focusedcolor>
-				<texturefocus border="46" colordiffuse="SkylineFocus">silo/dialog_button.png</texturefocus>
-				<texturenofocus border="46" colordiffuse="1FFFFFFF">silo/dialog_button.png</texturenofocus>
-				<alttexturefocus border="46" colordiffuse="SkylineFocus">silo/dialog_button.png</alttexturefocus>
-				<alttexturenofocus border="46" colordiffuse="66FFFFFF">silo/dialog_button.png</alttexturenofocus>
-				<usealttexture>$PARAM[usealttexture]</usealttexture>
-				<visible>$PARAM[visible]</visible>
-				<enable>$PARAM[enable]</enable>
-			</control>
-		</definition>
-	</include>
 	<include name="KeyboardButton">
 		<width>120</width>
 		<height>120</height>
@@ -216,24 +157,6 @@
 		<align>center</align>
 		<aligny>top</aligny>
 		<font>silo_key</font>
-	</include>
-	<include name="PlaylistWindowButton">
-		<param name="width">100%</param>
-		<definition>
-			<control type="button" id="$PARAM[control_id]">
-				<width>$PARAM[width]</width>
-				<height>110</height>
-				<align>left</align>
-				<aligny>top</aligny>
-				<texturefocus border="14" colordiffuse="2EFFFFFF">silo/card_landscape_mask.png</texturefocus>
-				<texturenofocus />
-				<textoffsetx>40</textoffsetx>
-				<textoffsety>35</textoffsety>
-				<label>$PARAM[label]</label>
-				<onclick>$PARAM[onclick]</onclick>
-				<selectedcolor>white</selectedcolor>
-			</control>
-		</definition>
 	</include>
 	<include name="IconButton">
 		<param name="height">120</param>
@@ -342,37 +265,6 @@
 				<onclick condition="$PARAM[onclick_3_condition]">$PARAM[onclick_3]</onclick>
 				<visible>$PARAM[visible]</visible>
 				<animation effect="fade" start="100" end="0" time="300" delay="300">Hidden</animation>
-			</control>
-		</definition>
-	</include>
-	<include name="InfoDialogToggleButton">
-		<param name="width">230</param>
-		<definition>
-			<control type="radiobutton" id="$PARAM[id]">
-				<width>$PARAM[width]</width>
-				<height>142</height>
-				<align>center</align>
-				<aligny>top</aligny>
-				<texturefocus border="24" colordiffuse="SkylineFocus">silo/card_landscape_mask.png</texturefocus>
-				<focusedcolor>SkylineFocusText</focusedcolor>
-				<texturenofocus border="24" colordiffuse="14FFFFFF">silo/card_landscape_mask.png</texturenofocus>
-				<textoffsetx>35</textoffsetx>
-				<textoffsety>78</textoffsety>
-				<radioposx>91</radioposx>
-				<radioposy>16</radioposy>
-				<radiowidth>48</radiowidth>
-				<font>silo_detail</font>
-				<textureradioonfocus colordiffuse="SkylineFocusText">$PARAM[icon_on]</textureradioonfocus>
-				<textureradioonnofocus colordiffuse="D0FFFFFF">$PARAM[icon_on]</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="SkylineFocusText">$PARAM[icon_off]</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="D0FFFFFF">$PARAM[icon_off]</textureradiooffnofocus>
-				<textureradiooffdisabled colordiffuse="disabled">$PARAM[icon_off]</textureradiooffdisabled>
-				<textureradioondisabled colordiffuse="disabled">$PARAM[icon_on]</textureradioondisabled>
-				<selected>$PARAM[selected]</selected>
-				<label>$PARAM[label]</label>
-				<onclick>$PARAM[onclick_1]</onclick>
-				<onclick>$PARAM[onclick_2]</onclick>
-				<visible>$PARAM[visible]</visible>
 			</control>
 		</definition>
 	</include>

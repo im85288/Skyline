@@ -21,8 +21,6 @@
 	<include file="View_55_WideList.xml" />
 	<include file="View_503_NowPlaying.xml" />
 	<include file="View_500_Wall.xml" />
-	<include file="View_501_Banner.xml" />
-	<include file="View_502_FanArt.xml" />
 	<include file="Variables.xml" />
 	<constant name="DepthDialog">0.50</constant>
 	<constant name="DepthDialog+">0.52</constant>
@@ -579,27 +577,6 @@
 			</control>
 		</definition>
 	</include>
-	<include name="WeatherIconHome">
-		<control type="group">
-			<width>268</width>
-			<visible>!String.IsEmpty($PARAM[label])</visible>
-			<control type="image">
-				<left>40</left>
-				<width>80</width>
-				<height>80</height>
-				<texture colordiffuse="D0FFFFFF">$PARAM[texture]</texture>
-			</control>
-			<control type="textbox">
-				<top>110</top>
-				<width>160</width>
-				<height>63</height>
-				<font>font27_narrow</font>
-				<align>center</align>
-				<aligny>center</aligny>
-				<label>$INFO[$PARAM[label]]</label>
-			</control>
-		</control>
-	</include>
 	<include name="WeatherIconMyWeather">
 		<control type="group">
 			<width>268</width>
@@ -778,38 +755,6 @@
 						<param name="visible" value="![Integer.IsGreater(Container($PARAM[group_id]50).NumItems,0) | Container($PARAM[group_id]50).IsUpdating]"/>
 						<param name="button2_onclick" value="Skin.SetBool(HomeMenuNoTVShowButton)"/>
 					</include>
-				</control>
-			</control>
-		</definition>
-	</include>
-	<include name="LeftAlignedInfo">
-		<param name="id">33333</param>
-		<definition>
-			<control type="grouplist">
-				<left>20</left>
-				<top>5</top>
-				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
-				<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
-				<width>1400</width>
-				<height>80</height>
-				<itemgap>0</itemgap>
-				<orientation>vertical</orientation>
-				<control type="label">
-					<width>1400</width>
-					<label>$PARAM[main_label]</label>
-					<font>font30_title</font>
-					<shadowcolor>text_shadow</shadowcolor>
-					<height>35</height>
-					<scroll>true</scroll><scrollsuffix>     ·     </scrollsuffix>
-					<animation effect="slide" start="0,0" end="0,15" time="0" condition="String.IsEmpty(Control.GetLabel($PARAM[id]))">Conditional</animation>
-				</control>
-				<control type="label" id="$PARAM[id]">
-					<label>$PARAM[sub_label]</label>
-					<font>font12</font>
-					<left>85</left>
-					<shadowcolor>text_shadow</shadowcolor>
-					<height>100</height>
-					<width>1400</width>
 				</control>
 			</control>
 		</definition>
@@ -1084,49 +1029,6 @@
 			<include>SiloClock</include>
 			<include condition="Skin.HasSetting(touchmode) + !Window.IsActive(home)">TouchBackButton</include>
 		</definition>
-	</include>
-	<include name="TopBarLabels">
-		<left>35</left>
-		<description>Left side of top bar</description>
-		<top>-7</top>
-		<height>100</height>
-		<orientation>horizontal</orientation>
-		<usecontrolcoords>true</usecontrolcoords>
-		<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
-		<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
-		<animation effect="slide" end="0,16" time="200" reversible="true" condition="String.IsEmpty(Control.GetLabel(18900))">Conditional</animation>
-		<animation effect="slide" end="70,0" time="200" reversible="true" condition="Control.IsVisible(799)">Conditional</animation>
-		<control type="label">
-			<label>$PARAM[breadcrumbs_label]</label>
-			<include>BreadcrumbsLabel</include>
-		</control>
-		<control type="label">
-			<label>$INFO[Container.ShowTitle, / ]</label>
-			<include>BreadcrumbsLabel</include>
-			<visible>!String.IsEmpty(Container.ShowTitle) + !String.IsEqual(Container.ShowTitle,Container.FolderName)</visible>
-		</control>
-		<control type="label">
-			<label>$INFO[Container.FolderName, / ]</label>
-			<include>BreadcrumbsLabel</include>
-			<visible>![Container.Content() + Window.IsActive(videos)]</visible>
-			<visible>![Window.IsActive(MyPVRChannels.xml) | Window.IsActive(MyPVRTimers.xml) | Window.IsActive(MyPVRRecordings.xml) | Window.IsActive(MyPVRSearch.xml)]</visible>
-		</control>
-		<control type="label">
-			<label>$INFO[Container.PluginCategory, / ]</label>
-			<include>BreadcrumbsLabel</include>
-			<visible>!String.isempty(Container.PluginCategory)</visible>
-		</control>
-		<control type="label">
-			<label>$INFO[Control.GetLabel(10),: ]</label>
-			<include>BreadcrumbsLabel</include>
-			<visible>!String.IsEqual(Control.GetLabel(10),$LOCALIZE[16100]) + Window.IsActive(videos)</visible>
-		</control>
-		<control type="label">
-			<left>10</left>
-			<label>($LOCALIZE[31052])</label>
-			<include>BreadcrumbsLabel</include>
-			<visible>Container.Filtered</visible>
-		</control>
 	</include>
 	<include name="BreadcrumbsLabel">
 		<font>silo_wordmark</font>
@@ -1512,88 +1414,6 @@
 			<textureradiooffnofocus colordiffuse="grey">icons/back.png</textureradiooffnofocus>
 			<visible>!Window.IsVisible(PictureInfo)</visible>
 		</control>
-	</include>
-	<include name="SettingsPanel">
-		<!-- Silo Skyline: Silo's rounded cards; the focused one white with a dark icon and label. -->
-		<itemlayout height="260" width="400">
-				<control type="image">
-					<left>10</left><top>10</top>
-					<width>380</width><height>240</height>
-					<texture border="14" colordiffuse="14FFFFFF">silo/card_landscape_mask.png</texture>
-				</control>
-				<control type="image">
-					<centerleft>50%</centerleft>
-					<top>48</top>
-					<width>210</width>
-					<height>120</height>
-					<texture colordiffuse="D9EDEDED">$INFO[ListItem.Icon]</texture>
-					<aspectratio>keep</aspectratio>
-				</control>
-				<control type="label">
-					<left>25</left>
-					<top>184</top>
-					<width>350</width>
-					<height>44</height>
-					<font>silo_meta</font>
-					<textcolor>D9EDEDED</textcolor>
-					<label>$INFO[ListItem.Label]</label>
-					<align>center</align>
-				</control>
-		</itemlayout>
-		<focusedlayout height="260" width="400">
-				<control type="image">
-					<left>10</left><top>10</top>
-					<width>380</width><height>240</height>
-					<texture border="14" colordiffuse="SkylineFocus">silo/card_landscape_mask.png</texture>
-					<visible>Control.HasFocus(9000) | Control.HasFocus(9001)</visible>
-				</control>
-				<control type="image">
-					<centerleft>50%</centerleft>
-					<top>48</top>
-					<width>210</width>
-					<height>120</height>
-					<texture colordiffuse="SkylineFocusText">$INFO[ListItem.Icon]</texture>
-					<aspectratio>keep</aspectratio>
-					<visible>Control.HasFocus(9000) | Control.HasFocus(9001)</visible>
-				</control>
-				<control type="label">
-					<left>25</left>
-					<top>184</top>
-					<width>350</width>
-					<height>44</height>
-					<font>silo_meta</font>
-					<textcolor>SkylineFocusText</textcolor>
-					<label>$INFO[ListItem.Label]</label>
-					<align>center</align>
-					<visible>Control.HasFocus(9000) | Control.HasFocus(9001)</visible>
-				</control>
-				<control type="image">
-					<left>10</left><top>10</top>
-					<width>380</width><height>240</height>
-					<texture border="14" colordiffuse="14FFFFFF">silo/card_landscape_mask.png</texture>
-					<visible>!Control.HasFocus(9000) + !Control.HasFocus(9001)</visible>
-				</control>
-				<control type="image">
-					<centerleft>50%</centerleft>
-					<top>48</top>
-					<width>210</width>
-					<height>120</height>
-					<texture colordiffuse="D9EDEDED">$INFO[ListItem.Icon]</texture>
-					<aspectratio>keep</aspectratio>
-					<visible>!Control.HasFocus(9000) + !Control.HasFocus(9001)</visible>
-				</control>
-				<control type="label">
-					<left>25</left>
-					<top>184</top>
-					<width>350</width>
-					<height>44</height>
-					<font>silo_meta</font>
-					<textcolor>D9EDEDED</textcolor>
-					<label>$INFO[ListItem.Label]</label>
-					<align>center</align>
-					<visible>!Control.HasFocus(9000) + !Control.HasFocus(9001)</visible>
-				</control>
-		</focusedlayout>
 	</include>
 	<include name="MediaInfoListLayout">
 		<param name="height">125</param>

@@ -1152,9 +1152,9 @@ INFO_BUTTON_W = 230  # seven to a row with gaps between, as Silo's cards
 
 
 def info_buttons(text):
-    """The info pages' tall buttons (InfoDialogButton, InfoDialogToggleButton):
-    rounded Silo cards, white with a black icon and label when focused."""
-    for name in ('InfoDialogButton', 'InfoDialogToggleButton'):
+    """The info pages' tall buttons (InfoDialogButton): rounded Silo cards,
+    white with a black icon and label when focused."""
+    for name in ('InfoDialogButton',):
         start = text.index('\n\t<include name="%s">' % name)
         end = text.index('\n\t</include>\n', start)
         block = text[start:end]

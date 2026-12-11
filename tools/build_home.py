@@ -406,20 +406,8 @@ def published_item(prefix, page):
 
 
 def write_card_includes():
-    """The card includes every row (Home, Search, More Like This) uses, and
-    a Home card: one item of KodiConnectForSilo's published rows."""
-    home_card = '''
-    <include name="SiloHomeCard">
-        <param name="p" />
-        <definition>
-            <item>
-                <label>$INFO[Window(Home).Property($PARAM[p].label)]</label>%s
-                <visible>!String.IsEmpty(Window(Home).Property($PARAM[p].type))</visible>
-            </item>
-        </definition>
-    </include>''' % ''.join('\n                <property name="home.%s">$INFO[Window(Home).Property($PARAM[p].%s)]</property>'
-                            % (field, field) for field in HOME_CARD_FIELDS)
-    includes = home_card + ''.join('''
+    """The card includes every row (Home, Search, More Like This) uses."""
+    includes = ''.join('''
     <include name="SiloCard%(name)s">
         <param name="near" default="true" />
         <definition>%(normal)s
