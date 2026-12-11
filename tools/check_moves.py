@@ -12,10 +12,10 @@ import glob
 import os
 import re
 import sys
+import xml.etree.ElementTree as ElementTree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ID = re.compile(r'<control[^>]*\bid="(\d+)"')
-INCLUDE_DEF = re.compile(r'<include name="([^"]+)"[^>]*>(.*?)</include>', re.S)
 INCLUDE_USE = re.compile(r'<include(?:\s+content="([^"]+)")?[^>]*>([^<]*)</include>|<include content="([^"]+)"')
 MOVE = re.compile(r'<on(left|right|up|down|back)(?: condition="[^"]*")?>\s*(\d+)\s*</on\1>')
 SET_FOCUS = re.compile(r'SetFocus\((\d+)')
@@ -24,11 +24,14 @@ LANDS_IN = re.compile(r'<!-- focus lands in ([\w.-]+\.xml) -->')
 
 
 def includes():
-    """{include name: its XML}, from every xml file (skins define them anywhere)."""
+    """{include name: its XML}, from every xml file (skins define them anywhere).
+    Parsed, not matched: an include's body can hold <include> tags of its own."""
     found = {}
-    for path in glob.glob(os.path.join(ROOT, 'xml', '*.xml')):
-        for name, body in INCLUDE_DEF.findall(open(path, encoding='utf-8').read()):
-            found.setdefault(name, body)
+    for path in sorted(glob.glob(os.path.join(ROOT, 'xml', '*.xml'))):
+        for include in ElementTree.parse(path).getroot().iter('include'):
+            if include.get('name'):
+                found.setdefault(include.get('name'), ''.join(ElementTree.tostring(child, encoding='unicode')
+                                                              for child in include))
     return found
 
 
