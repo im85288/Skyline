@@ -45,6 +45,10 @@ FOCUS_TEXTURES = ('silo/pill.png', 'silo/pill_18.png', 'silo/pill_20.png', 'silo
                   'silo/card_landscape_focus.png', 'silo/card_poster_focus.png', 'silo/season_ring.png',
                   'silo/avatar_ring.png', 'silo/person_ring.png', 'buttons/thumbnail_focused.png',
                   'silo/round_button.png')
+# Textures that are focus only when drawn as a control's focus texture: the
+# round focus disc of the OSD, number pad and OSDButton buttons. As a plain
+# <texture> the same mask is an avatar, a backing disc or a letter dot.
+FOCUS_ONLY_TEXTURES = ('silo/avatar_mask.png',)
 KEEP_BLACK = ('OverlayWatched.png',)  # the watched tick on its white disc
 GLASS_TEXTURES = ('silo/menu_panel.png', 'silo/glass_pill.png')
 
@@ -58,6 +62,8 @@ def themed(text):
                   r'<\1\2 colordiffuse="SkylineGlass">\3<', text)
     # The focus: Silo's white on the shapes that show it.
     text = re.sub(r'(<((?:alt)?texture\w*)( [^>]*)?) colordiffuse="FFEDEDED"([^>]*>)(%s)<' % '|'.join(map(re.escape, FOCUS_TEXTURES)),
+                  r'\1 colordiffuse="SkylineFocus"\4\5<', text)
+    text = re.sub(r'(<((?:alt)?texturefocus)( [^>]*)?) colordiffuse="FFEDEDED"([^>]*>)(%s)<' % '|'.join(map(re.escape, FOCUS_ONLY_TEXTURES)),
                   r'\1 colordiffuse="SkylineFocus"\4\5<', text)
     # What's drawn on the focus: black text and icons.
     text = re.sub(r'<(textcolor|focusedcolor|selectedcolor)>FF000000<', r'<\1>SkylineFocusText<', text)

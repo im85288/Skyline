@@ -78,7 +78,7 @@
 							<height>74</height>
 							<label></label>
 							<font></font>
-							<texturefocus colordiffuse="FFEDEDED">silo/avatar_mask.png</texturefocus>
+							<texturefocus colordiffuse="SkylineFocus">silo/avatar_mask.png</texturefocus>
 							<texturenofocus>silo/osd_button_rest.png</texturenofocus>
 							<onleft>202</onleft>
 							<onright>602</onright>
@@ -138,7 +138,7 @@
 							<height>74</height>
 							<label></label>
 							<font></font>
-							<texturefocus colordiffuse="FFEDEDED">silo/avatar_mask.png</texturefocus>
+							<texturefocus colordiffuse="SkylineFocus">silo/avatar_mask.png</texturefocus>
 							<texturenofocus>silo/osd_button_rest.png</texturenofocus>
 							<onleft condition="!$EXP[SiloVideoPlayer]">601</onleft>
 							<onleft condition="$EXP[SiloVideoPlayer] + !$EXP[ShowcaseOSD]">609</onleft>
@@ -171,7 +171,7 @@
 							<height>74</height>
 							<label></label>
 							<font></font>
-							<texturefocus colordiffuse="FFEDEDED">silo/avatar_mask.png</texturefocus>
+							<texturefocus colordiffuse="SkylineFocus">silo/avatar_mask.png</texturefocus>
 							<texturenofocus>silo/osd_button_rest.png</texturenofocus>
 							<onleft>602</onleft>
 							<onright>202</onright>

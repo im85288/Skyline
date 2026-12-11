@@ -171,7 +171,7 @@
 						<description>prev button</description>
 						<width>125</width>
 						<height>125</height>
-						<texturefocus colordiffuse="FFEDEDED">silo/avatar_mask.png</texturefocus>
+						<texturefocus colordiffuse="SkylineFocus">silo/avatar_mask.png</texturefocus>
 						<focusedcolor>SkylineFocusText</focusedcolor>
 						<texturenofocus />
 						<textureradioonfocus colordiffuse="FFFFFFFF">icons/keyboard/arrowleft.png</textureradioonfocus>
@@ -195,7 +195,7 @@
 						<description>next button</description>
 						<width>125</width>
 						<height>125</height>
-						<texturefocus colordiffuse="FFEDEDED">silo/avatar_mask.png</texturefocus>
+						<texturefocus colordiffuse="SkylineFocus">silo/avatar_mask.png</texturefocus>
 						<focusedcolor>SkylineFocusText</focusedcolor>
 						<texturenofocus />
 						<textureradioonfocus colordiffuse="FFFFFFFF">icons/keyboard/arrowright.png</textureradioonfocus>
