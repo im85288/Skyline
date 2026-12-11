@@ -1,3 +1,8 @@
+[B]0.43.5[/B]
+• Library, Collection and person pages: a collapsed box set shows the set's own poster (the rule was hidden by a duplicate name)
+• Zephyr theme: the focused round buttons in the player and on the number pad use the theme's focus colour, no longer white on white
+• Tidier inside: the Library and Collection windows share one include, the builders share one section writer and one palette, and about 2,000 lines nothing used are gone
+
 [B]0.43.4[/B]
 • A show's season tabs are always in season order (a season added later, as Strike's Career of Evil, no longer comes last)
 • Season tabs say Season 1, Season 2... (Specials for season 0) instead of names that were cut short
