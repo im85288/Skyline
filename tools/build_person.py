@@ -15,6 +15,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import BACKGROUND, ROOT, TEXT  # noqa: E402
 from build_library import card, COLS, ITEM_H, ITEM_W  # noqa: E402
+from skyline_common import write_section  # noqa: E402
 
 WINDOW_ID = 1195
 PILLS_ID, GRID_ID = 5300, 5301
@@ -223,13 +224,8 @@ def build():
 
 
 def add_variables():
-    path = os.path.join(ROOT, 'xml', 'Variables.xml')
-    text = open(path, encoding='utf-8').read()
-    start, end = '    <!-- Silo Skyline person (tools/build_person.py) -->', '    <!-- end Silo Skyline person -->\n'
-    if start in text:
-        text = text[:text.index(start)] + text[text.index(end) + len(end):]
-    text = text.replace('</includes>', variables() + '</includes>')
-    open(path, 'w', encoding='utf-8').write(text)
+    write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), '<!-- Silo Skyline person (tools/build_person.py) -->', '<!-- end Silo Skyline person -->',
+                  variables(), '</includes>')
 
 
 if __name__ == '__main__':

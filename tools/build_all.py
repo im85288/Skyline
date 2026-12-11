@@ -4,9 +4,9 @@
     python3 tools/build_all.py
 
 Each builder writes its own XML and its own section of the shared files
-(xml/Variables.xml, Timers.xml, Font.xml): it takes its section out and adds
-it back at the end, so running them all in this fixed order gives the same
-files whatever state they start in. build_colours goes next to last, as it
+(xml/Variables.xml, Timers.xml, Font.xml), between its marker comments
+(tools/skyline_common.py): a section is replaced where it is, so a builder
+run alone touches only its own lines. build_colours goes next to last, as it
 rewrites colour values across everything the others wrote; scroll_gaps last,
 giving every scrolling label a gap. Then every file must parse, and every
 move must name a control in its window (check_moves.py). Textures (make_textures.py,

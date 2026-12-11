@@ -23,6 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM  # noqa: E402
+from skyline_common import write_section  # noqa: E402
 
 LIST_ID = 50
 MENU_ID, MENU_W = 9000, 560
@@ -477,13 +478,8 @@ VARIABLES = '''
 
 
 def add_variables():
-    path = os.path.join(ROOT, 'xml', 'Variables.xml')
-    text = open(path, encoding='utf-8').read()
-    start, end = '    <!-- Silo Skyline add-ons (tools/build_addons.py) -->', '    <!-- end Silo Skyline add-ons -->\n'
-    if start in text:
-        text = text[:text.index(start) - 1] + text[text.index(end) + len(end):]
-    text = text.replace('</includes>', VARIABLES + '</includes>')
-    open(path, 'w', encoding='utf-8').write(text)
+    write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), '<!-- Silo Skyline add-ons (tools/build_addons.py) -->', '<!-- end Silo Skyline add-ons -->',
+                  VARIABLES, '</includes>')
 
 
 if __name__ == '__main__':

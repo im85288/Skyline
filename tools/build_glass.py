@@ -8,6 +8,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import ROOT  # noqa: E402
+from skyline_common import write_section  # noqa: E402
 from glass import GLASS, GLASS_TEXT, LIVE, raised_glass  # noqa: E402
 
 # Channel number entry: the number on a small card in the middle of the screen.
@@ -25,16 +26,8 @@ NOTICE = ('\n\t\t\t<!-- Silo glass: notice -->' +
 
 def patch(name, key, piece, anchor):
     """Puts piece between its markers, or the first time right after anchor."""
-    path = os.path.join(ROOT, 'xml', name)
-    text = open(path, encoding='utf-8').read()
-    start, end = '<!-- Silo glass: %s -->' % key, '<!-- end Silo glass: %s -->' % key
-    if start in text:
-        a = text.rindex('\n', 0, text.index(start))
-        text = text[:a] + text[text.index(end) + len(end):]
-    if anchor not in text:
-        sys.exit('build_glass: %s has no %r' % (name, anchor))
-    text = text.replace(anchor, anchor + piece, 1)
-    open(path, 'w', encoding='utf-8').write(text)
+    write_section(os.path.join(ROOT, 'xml', name), '<!-- Silo glass: %s -->' % key, '<!-- end Silo glass: %s -->' % key,
+                  piece, anchor, before=False)
 
 
 if __name__ == '__main__':

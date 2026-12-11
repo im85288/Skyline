@@ -23,6 +23,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import art_badge_variables, rt_list_marks, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP  # noqa: E402
+from skyline_common import write_section  # noqa: E402
 
 WINDOW_ID = 1191
 TYPE = 'Window(Home).Property(silo.browse.type)'
@@ -1323,14 +1324,11 @@ def filter_variables():
 
 
 def add_variables():
-    path = os.path.join(ROOT, 'xml', 'Variables.xml')
-    text = open(path, encoding='utf-8').read()
-    start, end = '    <!-- Silo Skyline library (tools/build_library.py) -->', '    <!-- end Silo Skyline library -->\n'
-    if start in text:
-        text = text[:text.index(start) - 1] + text[text.index(end) + len(end):]
-    text = text.replace('</includes>', VARIABLES.replace(start + '\n', start + '\n' + filter_variables()
-                                                    + art_badge_variables('SiloLibraryBadge', 'Container(%d).ListItem' % LIST_VIEW_ID), 1) + '</includes>')
-    open(path, 'w', encoding='utf-8').write(text)
+    start, end = '    <!-- Silo Skyline library (tools/build_library.py) -->', '    <!-- end Silo Skyline library -->'
+    write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), start, end,
+                  VARIABLES.replace(start + '\n', start + '\n' + filter_variables()
+                                    + art_badge_variables('SiloLibraryBadge', 'Container(%d).ListItem' % LIST_VIEW_ID), 1),
+                  '</includes>')
 
 
 TIMER_START, TIMER_END = '    <!-- Silo Skyline library (tools/build_library.py) -->\n', '    <!-- end Silo Skyline library -->\n'
@@ -1376,12 +1374,7 @@ TIMERS += ''.join('''    <timer>
 
 
 def add_timers():
-    path = os.path.join(ROOT, 'xml', 'Timers.xml')
-    text = open(path, encoding='utf-8').read()
-    if TIMER_START in text:
-        text = text[:text.index(TIMER_START)] + text[text.index(TIMER_END) + len(TIMER_END):]
-    text = text.replace('</timers>', TIMER_START + TIMERS + TIMER_END + '</timers>')
-    open(path, 'w', encoding='utf-8').write(text)
+    write_section(os.path.join(ROOT, 'xml', 'Timers.xml'), TIMER_START, TIMER_END, TIMER_START + TIMERS + TIMER_END, '</timers>')
 
 
 if __name__ == '__main__':

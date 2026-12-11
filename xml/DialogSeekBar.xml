@@ -785,7 +785,7 @@
 				</control>
 			</control>
 		</control>
-<!-- Silo Skyline Showcase pause screen (tools/build_showcase.py) -->
+		<!-- Silo Skyline Showcase pause screen (tools/build_showcase.py) -->
 		<control type="group">
 			<visible>$EXP[SiloVideoPlayer]</visible>
 			<visible>$EXP[SiloPauseScreen]</visible>
@@ -914,7 +914,8 @@
 				<label>$INFO[Player.FinishTime,Ends ,]</label>
 			</control>
 		</control>
-		<!-- end Silo Skyline Showcase pause screen -->		<!-- Silo Skyline: Silo's player chrome for video. Bottom-up, as in Silo's TV
+		<!-- end Silo Skyline Showcase pause screen -->
+		<!-- Silo Skyline: Silo's player chrome for video. Bottom-up, as in Silo's TV
 		     app at 1080p: buttons (VideoOSD) from 950, the clock row, the bar with a
 		     round handle, the title and an uppercase eyebrow, over a gradient. -->
 		<control type="group">
@@ -947,7 +948,7 @@
 				<shadowcolor>99000000</shadowcolor>
 				<visible>Skin.HasSetting(SkylineSiloOSD)</visible>
 			</control>
-<!-- Silo Skyline Showcase overlay (tools/build_showcase.py) -->
+			<!-- Silo Skyline Showcase overlay (tools/build_showcase.py) -->
 			<control type="group">
 				<visible>!Skin.HasSetting(SkylineSiloOSD)</visible>
 				<control type="image">
@@ -1093,7 +1094,8 @@
 					<shadowcolor>99000000</shadowcolor>
 				</control>
 			</control>
-			<!-- end Silo Skyline Showcase overlay -->			<!-- The bar: track, buffered, played. -->
+			<!-- end Silo Skyline Showcase overlay -->
+			<!-- The bar: track, buffered, played. -->
 			<!-- Silo's player style; Showcase has its own bar after this group. -->
 			<control type="group">
 			<visible>Skin.HasSetting(SkylineSiloOSD)</visible>
@@ -1191,7 +1193,8 @@
 				<shadowcolor>99000000</shadowcolor>
 			</control>
 			</control>
-			<!-- Showcase's bar. --><!-- Silo Skyline Showcase bar (tools/build_showcase.py) -->
+			<!-- Showcase's bar. -->
+			<!-- Silo Skyline Showcase bar (tools/build_showcase.py) -->
 			<control type="group">
 				<visible>!Skin.HasSetting(SkylineSiloOSD)</visible>
 				<control type="image">

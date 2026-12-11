@@ -26,6 +26,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import LANDSCAPE, ROOT, TEXT, card_body  # noqa: E402
+from skyline_common import write_section  # noqa: E402
 
 UPNEXT = 'service.upnext'
 SILO = 'Skin.HasSetting(SkylineSiloOSD)'      # Silo's player style chosen
@@ -471,23 +472,11 @@ TIMERS = '''    <timer>
 
 
 def add_timers():
-    path = os.path.join(ROOT, 'xml', 'Timers.xml')
-    text = open(path, encoding='utf-8').read()
-    if TIMER_START in text:
-        text = text[:text.index(TIMER_START)] + text[text.index(TIMER_END) + len(TIMER_END):]
-    text = text.replace('</timers>', TIMER_START + TIMERS + TIMER_END + '</timers>')
-    with open(path, 'w', encoding='utf-8') as handle:
-        handle.write(text)
+    write_section(os.path.join(ROOT, 'xml', 'Timers.xml'), TIMER_START, TIMER_END, TIMER_START + TIMERS + TIMER_END, '</timers>')
 
 
 def add_variables():
-    path = os.path.join(ROOT, 'xml', 'Variables.xml')
-    text = open(path, encoding='utf-8').read()
-    if START in text:
-        text = text[:text.index(START)] + text[text.index(END) + len(END):]
-    text = text.replace('</includes>', START + VARIABLES + END + '</includes>')
-    with open(path, 'w', encoding='utf-8') as handle:
-        handle.write(text)
+    write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), START, END, START + VARIABLES + END, '</includes>')
 
 
 if __name__ == '__main__':

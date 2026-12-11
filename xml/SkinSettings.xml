@@ -228,14 +228,15 @@
 				<pagecontrol>60</pagecontrol>
 				<ondown>610</ondown>
 				<visible>Container(9000).HasFocus(4)</visible>
-<!-- Silo Skyline player style (tools/build_showcase.py) -->
+				<!-- Silo Skyline player style (tools/build_showcase.py) -->
 				<control type="button" id="793">
 					<label>Player style</label>
 					<label2>$VAR[SkylinePlayerStyle]</label2>
 					<include>DefaultSettingButton</include>
 					<onclick>Skin.ToggleSetting(SkylineSiloOSD)</onclick>
 				</control>
-				<!-- end Silo Skyline player style -->				<control type="radiobutton" id="623">
+				<!-- end Silo Skyline player style -->
+				<control type="radiobutton" id="623">
 					<label>$LOCALIZE[31172]</label>
 					<include>DefaultSettingButton</include>
 					<selected>Skin.HasSetting(OSDAutoClose)</selected>

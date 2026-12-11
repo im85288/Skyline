@@ -17,6 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import BACKGROUND, ROOT, SAFE_X, TEXT, focus_zoom  # noqa: E402
+from skyline_common import remove_section, write_section  # noqa: E402
 
 GROUPS_ID, GRID_ID = 11, 51
 DIM = '99EDEDED'
@@ -215,12 +216,8 @@ def variables():
 
 
 def add_variables():
-    path = os.path.join(ROOT, 'xml', 'Variables.xml')
-    text = open(path, encoding='utf-8').read()
-    start, end = '    <!-- Silo Skyline TV guide (tools/build_tv.py) -->', '    <!-- end Silo Skyline TV guide -->\n'
-    if start in text:
-        text = text[:text.index(start)] + text[text.index(end) + len(end):]
-    open(path, 'w', encoding='utf-8').write(text.replace('</includes>', variables() + '</includes>'))
+    write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), '<!-- Silo Skyline TV guide (tools/build_tv.py) -->',
+                  '<!-- end Silo Skyline TV guide -->', variables(), '</includes>')
 
 
 def group_pill(focused, width=290):
@@ -1567,24 +1564,17 @@ TIMERS = '''    <!-- Left and Right in Live TV (KodiConnectForSilo's keymap sets
 
 
 def add_timers():
-    path = os.path.join(ROOT, 'xml', 'Timers.xml')
-    text = open(path, encoding='utf-8').read()
-    if TIMER_START in text:
-        text = text[:text.index(TIMER_START)] + text[text.index(TIMER_END) + len(TIMER_END):]
-    text = text.replace('</timers>', TIMER_START + TIMERS % {'grid': GRID_ID, 'banner_up': BANNER_UP, 'stepped': BANNER_STEPPED, 'rail': RAIL_ID, 'banner_window': BANNER_WINDOW, 'window': OK_ID, 'list': RECENT_LIST, 'idle': OVERLAY_IDLE, 'play': PLAY_PAUSE, 'mini': MINI_ID, 'mini_list': MINI_LIST, 'mini_idle': MINI_IDLE, 'sched': SCHEDULE_ID, 'days': DAYS_ID, 'controls': CONTROLS, 'behind': BEHIND_LIVE,
-        # The selected programme is ListItem: in the guide's grid Container(51).ListItem is the
-        # channel's programme on now, not the one selected.
-        'grid_iplayer': '[Control.HasFocus(%d) + %s]' % (GRID_ID, IPLAYER_ONLY)}
-                        + TIMER_END + '</timers>')
-    open(path, 'w', encoding='utf-8').write(text)
+    write_section(os.path.join(ROOT, 'xml', 'Timers.xml'), TIMER_START, TIMER_END,
+                  TIMER_START + TIMERS % {'grid': GRID_ID, 'banner_up': BANNER_UP, 'stepped': BANNER_STEPPED, 'rail': RAIL_ID, 'banner_window': BANNER_WINDOW, 'window': OK_ID, 'list': RECENT_LIST, 'idle': OVERLAY_IDLE, 'play': PLAY_PAUSE, 'mini': MINI_ID, 'mini_list': MINI_LIST, 'mini_idle': MINI_IDLE, 'sched': SCHEDULE_ID, 'days': DAYS_ID, 'controls': CONTROLS, 'behind': BEHIND_LIVE,
+                  # The selected programme is ListItem: in the guide's grid Container(51).ListItem is the
+                  # channel's programme on now, not the one selected.
+                  'grid_iplayer': '[Control.HasFocus(%d) + %s]' % (GRID_ID, IPLAYER_ONLY)}
+                  + TIMER_END, '</timers>')
 
 
 def add_banner():
-    path = os.path.join(ROOT, 'xml', 'DialogSeekBar.xml')
-    text = open(path, encoding='utf-8').read()
-    start, end = '\t\t<!-- Silo Skyline Live TV banner (tools/build_tv.py) -->', '\t\t<!-- end Silo Skyline Live TV banner -->\n'
-    text = text[:text.index(start)] + banner() + text[text.index(end) + len(end):]
-    open(path, 'w', encoding='utf-8').write(text)
+    write_section(os.path.join(ROOT, 'xml', 'DialogSeekBar.xml'), '<!-- Silo Skyline Live TV banner (tools/build_tv.py) -->',
+                  '<!-- end Silo Skyline Live TV banner -->', banner(), '\t<controls>', before=False)
 
 
 PANEL = '272A30'             # the panels' grey: the programme card's (silo/menu_panel.png), as TiviMate's match
@@ -1857,11 +1847,8 @@ def live_notes():
 
 
 def add_live_notes():
-    path = os.path.join(ROOT, 'xml', 'VideoFullScreen.xml')
-    text = open(path, encoding='utf-8').read()
-    if NOTES_START in text:
-        text = text[:text.index(NOTES_START)] + text[text.index(NOTES_END) + len(NOTES_END):]
-    open(path, 'w', encoding='utf-8').write(text)  # once drawn here: Kodi's player window drew none of it
+    # Once drawn in VideoFullScreen.xml: Kodi's player window drew none of it.
+    remove_section(os.path.join(ROOT, 'xml', 'VideoFullScreen.xml'), NOTES_START, NOTES_END)
     with open(os.path.join(ROOT, 'xml', 'Custom_%d_SiloLiveNotes.xml' % NOTES_ID), 'w', encoding='utf-8') as handle:
         handle.write(live_notes())
 

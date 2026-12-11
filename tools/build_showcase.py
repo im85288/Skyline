@@ -26,6 +26,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import property_badge_variables, RATING_SHOWN, ROOT, TEXT, TEXT_DIM  # noqa: E402
+from skyline_common import drop_section, put_section  # noqa: E402
 
 # Showcase is the default: the setting (off until chosen) picks Silo's player.
 SETTING = 'SkylineSiloOSD'
@@ -55,18 +56,17 @@ def block(name):
 
 def drop(text, name):
     """text without name's block, if it has one."""
-    start, end = block(name)
-    return text[:text.index(start)] + text[text.index(end) + len(end):] if start in text else text
+    return drop_section(text, *block(name))
 
 
 def put(text, name, content, anchor, before=True):
-    """text with name's block (content) in place of the old one, or next to anchor."""
+    """text with name's block (content) in place of the old one, or next to anchor.
+    Both markers take the indent content ends with (its last line's)."""
     start, end = block(name)
-    if start in text:
-        text = text[:text.index(start)] + text[text.index(end) + len(end):]
-    piece = start + content + end
-    index = text.index(anchor)
-    return text[:index] + piece + text[index:] if before else text[:index + len(anchor)] + piece + text[index + len(anchor):]
+    indent = content[content.rfind('\n') + 1:]
+    indent = '' if indent.strip() else indent
+    piece = indent + start + content.rstrip(' \t') + indent + end
+    return put_section(text, start, end, piece, anchor, before=before)
 
 
 # Kodi's own names for what's playing, as KodiConnectForSilo's badges name them

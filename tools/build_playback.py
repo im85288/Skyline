@@ -21,6 +21,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import ROOT, TEXT, TEXT_DIM  # noqa: E402
+from skyline_common import write_section  # noqa: E402
 
 DARK = 'FF000000'
 PANEL_X, PANEL_W = 180, 1560
@@ -390,22 +391,12 @@ TIMER = TIMER_START + """    <timer>
 
 
 def add_timer():
-    path = os.path.join(ROOT, 'xml', 'Timers.xml')
-    text = open(path, encoding='utf-8').read()
-    if TIMER_START in text:
-        text = text[:text.index(TIMER_START)] + text[text.index(TIMER_END) + len(TIMER_END):]
-    text = text.replace('</timers>', TIMER + '</timers>')
-    open(path, 'w', encoding='utf-8').write(text)
+    write_section(os.path.join(ROOT, 'xml', 'Timers.xml'), TIMER_START, TIMER_END, TIMER, '</timers>')
 
 
 def add_variables():
-    path = os.path.join(ROOT, 'xml', 'Variables.xml')
-    text = open(path, encoding='utf-8').read()
-    start, end = '    <!-- Silo Skyline playback (tools/build_playback.py) -->', '    <!-- end Silo Skyline playback -->\n'
-    if start in text:
-        text = text[:text.index(start) - 1] + text[text.index(end) + len(end):]
-    text = text.replace('</includes>', VARIABLES + '</includes>')
-    open(path, 'w', encoding='utf-8').write(text)
+    write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), '<!-- Silo Skyline playback (tools/build_playback.py) -->', '<!-- end Silo Skyline playback -->',
+                  VARIABLES, '</includes>')
 
 
 if __name__ == '__main__':

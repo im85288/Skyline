@@ -14,6 +14,8 @@ Layout (Silo TV's 960-unit grid doubled to 1920x1080):
 import os
 import re
 
+from skyline_common import write_section
+
 ROOT =os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Pages with a tab in the bar, then 'custom': the rows of a custom menu item
 # (Skin Shortcuts) the user opened.
@@ -2944,26 +2946,16 @@ def variables():
 
 
 def add_fonts():
-    path = os.path.join(ROOT, 'xml', 'Font.xml')
-    text = open(path, encoding='utf-8').read()
     start, end = '\t\t<!-- Silo Skyline: Inter, as the Silo TV apps use -->\n', '\t\t<!-- end Silo Skyline -->\n'
-    while start in text:
-        text = text[:text.index(start)] + text[text.index(end, text.index(start)) + len(end):] \
-            if end in text[text.index(start):] else text.replace(start, '', 1)
     block = start + ''.join('\t\t<font>\n\t\t\t<name>%s</name>\n\t\t\t<filename>%s</filename>\n'
                             '\t\t\t<size>%d</size>\n\t\t</font>\n' % font for font in FONTS) + end
-    text = text.replace('\t</fontset>', block + '\t</fontset>')
-    open(path, 'w', encoding='utf-8').write(text)
+    # One copy in each fontset.
+    write_section(os.path.join(ROOT, 'xml', 'Font.xml'), start, end, block, '\t</fontset>', every=True)
 
 
 def add_variables():
-    path = os.path.join(ROOT, 'xml', 'Variables.xml')
-    text = open(path, encoding='utf-8').read()
-    start, end = '    <!-- Silo Skyline (tools/build_home.py) -->', '    <!-- end Silo Skyline -->\n'
-    if start in text:
-        text = text[:text.index(start) - 1] + text[text.index(end) + len(end):]
-    text = text.replace('</includes>', variables() + '</includes>')
-    open(path, 'w', encoding='utf-8').write(text)
+    write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), '<!-- Silo Skyline (tools/build_home.py) -->', '<!-- end Silo Skyline -->',
+                  variables(), '</includes>')
 
 
 def first_row_timer():
@@ -3072,12 +3064,7 @@ TIMER_START, TIMER_END = '    <!-- Silo Skyline (tools/build_home.py) -->\n', ' 
 
 
 def add_timer():
-    path = os.path.join(ROOT, 'xml', 'Timers.xml')
-    text = open(path, encoding='utf-8').read()
-    if TIMER_START in text:
-        text = text[:text.index(TIMER_START)] + text[text.index(TIMER_END) + len(TIMER_END):]
-    text = text.replace('</timers>', first_row_timer() + '</timers>')
-    open(path, 'w', encoding='utf-8').write(text)
+    write_section(os.path.join(ROOT, 'xml', 'Timers.xml'), TIMER_START, TIMER_END, first_row_timer(), '</timers>')
 
 
 if __name__ == '__main__':

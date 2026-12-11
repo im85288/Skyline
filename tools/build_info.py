@@ -19,6 +19,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import dv_variable, property_badge_variables, DV_PROFILE, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, POSTER, ROOT, SAFE_X, TEXT, TEXT_DIM, card_layout  # noqa: E402
+from skyline_common import write_section  # noqa: E402
 
 # Silo's detail hero: 100 px down (tvOS 100pt on a 1080pt canvas).
 TOP = 100
@@ -1451,13 +1452,8 @@ VARIABLES = VARIABLES.replace('    <variable name="SiloDetailHdr">', property_ba
 
 
 def add_variables():
-    path = os.path.join(ROOT, 'xml', 'Variables.xml')
-    text = open(path, encoding='utf-8').read()
-    start, end = '    <!-- Silo Skyline detail (tools/build_info.py) -->', '    <!-- end Silo Skyline detail -->\n'
-    if start in text:
-        text = text[:text.index(start) - 1] + text[text.index(end) + len(end):]
-    text = text.replace('</includes>', split_ratings(VARIABLES)[0] + '</includes>')
-    open(path, 'w', encoding='utf-8').write(text)
+    write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), '<!-- Silo Skyline detail (tools/build_info.py) -->', '<!-- end Silo Skyline detail -->',
+                  split_ratings(VARIABLES)[0], '</includes>')
 
 
 JUMP = 'Window(movieinformation).Property(silo.jump)'
@@ -1523,12 +1519,7 @@ TIMER_START, TIMER_END = '    <!-- Silo Skyline detail (tools/build_info.py) -->
 
 
 def add_timers():
-    path = os.path.join(ROOT, 'xml', 'Timers.xml')
-    text = open(path, encoding='utf-8').read()
-    if TIMER_START in text:
-        text = text[:text.index(TIMER_START)] + text[text.index(TIMER_END) + len(TIMER_END):]
-    text = text.replace('</timers>', jump_timers() + '</timers>')
-    open(path, 'w', encoding='utf-8').write(text)
+    write_section(os.path.join(ROOT, 'xml', 'Timers.xml'), TIMER_START, TIMER_END, jump_timers(), '</timers>')
 
 
 # The action row's buttons in order, with the control whose visibility counts

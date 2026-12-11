@@ -17,6 +17,7 @@ from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import focus_sheen, focus_zoom, BACKGROUND, POSTER, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, card_layout, GRID_BACKDROP  # noqa: E402
 from build_library import box_set_marks, BOX_SET_MEMBER  # noqa: E402
+from skyline_common import write_section  # noqa: E402
 
 WINDOW_ID = 1190
 QUERY = 'Skin.String(silo.search)'
@@ -109,13 +110,7 @@ def live_rows():
 
 
 def add_live_rows():
-    path = os.path.join(ROOT, 'xml', 'DialogKeyboard.xml')
-    text = open(path, encoding='utf-8').read()
-    if LIVE_START in text:
-        text = text[:text.index(LIVE_START)] + text[text.index(LIVE_END) + len(LIVE_END):]
-    last = text.rindex('\t</controls>')
-    text = text[:last] + live_rows() + text[last:]
-    open(path, 'w', encoding='utf-8').write(text)
+    write_section(os.path.join(ROOT, 'xml', 'DialogKeyboard.xml'), LIVE_START, LIVE_END, live_rows(), '\t</controls>', last=True)
 
 
 def box_set_card(focused, list_id):
@@ -347,13 +342,8 @@ VARIABLES = '''
 
 
 def add_variables():
-    path = os.path.join(ROOT, 'xml', 'Variables.xml')
-    text = open(path, encoding='utf-8').read()
-    start, end = '    <!-- Silo Skyline search (tools/build_search.py) -->', '    <!-- end Silo Skyline search -->\n'
-    if start in text:
-        text = text[:text.index(start) - 1] + text[text.index(end) + len(end):]
-    text = text.replace('</includes>', VARIABLES + '</includes>')
-    open(path, 'w', encoding='utf-8').write(text)
+    write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), '<!-- Silo Skyline search (tools/build_search.py) -->', '<!-- end Silo Skyline search -->',
+                  VARIABLES, '</includes>')
 
 
 if __name__ == '__main__':

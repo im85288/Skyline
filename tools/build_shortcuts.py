@@ -15,6 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import CUSTOM_SLOTS, ROOT, TEXT, TEXT_DIM, WIDGETS  # noqa: E402
+from skyline_common import put_section  # noqa: E402
 
 ITEM = 'Container(211).ListItem'
 WIDGET_BUTTON = 9450   # + n: choose widget n
@@ -326,9 +327,7 @@ def add_variables():
     if old >= 0:
         end = text.index('\t</variable>\n', text.index('name="SiloShortcutWidget4"', old)) + len('\t</variable>\n')
         text = text[:old] + text[end:]
-    if START in text:
-        text = text[:text.index(START)] + text[text.index(END) + len(END):]
-    text = text.replace('</includes>', START + variables() + END + '</includes>')
+    text = put_section(text, START, END, START + variables() + END, '</includes>')
     with open(path, 'w', encoding='utf-8') as handle:
         handle.write(text)
 

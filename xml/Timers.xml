@@ -540,7 +540,7 @@
         <stop>true</stop>
     </timer>
     <!-- end Silo Skyline TV -->
-<!-- Silo Skyline Showcase timer (tools/build_showcase.py) -->
+    <!-- Silo Skyline Showcase timer (tools/build_showcase.py) -->
     <timer>
         <name>silo_pause_screen</name>
         <description>Showcase's pause screen: ten seconds paused with no key pressed closes the OSD so it can show (tools/build_showcase.py)</description>
@@ -554,7 +554,8 @@
         <start reset="true">!Skin.HasSetting(SkylineSiloOSD) + Window.IsActive(fullscreenvideo) + !VideoPlayer.Content(LiveTV) + !Player.HasGame + Player.Paused + !Window.IsActive(videoosd) + System.IdleTime(10)</start>
         <stop>!Player.Paused | Window.IsActive(videoosd)</stop>
     </timer>
-    <!-- end Silo Skyline Showcase timer -->    <!-- Silo Skyline playback (tools/build_playback.py) -->
+    <!-- end Silo Skyline Showcase timer -->
+    <!-- Silo Skyline playback (tools/build_playback.py) -->
     <timer>
         <name>silo_chapters_focus</name>
         <description>Focus the chapter list: Kodi fills it after choosing the window's focus, so its default control can't take it</description>

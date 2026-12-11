@@ -10965,7 +10965,7 @@
         <value>12FFFFFF</value>
     </variable>
     <!-- end Silo Skyline request browse -->
-<!-- Silo Skyline Showcase (tools/build_showcase.py) -->
+    <!-- Silo Skyline Showcase (tools/build_showcase.py) -->
     <variable name="SiloShowcaseBadge1">
         <value condition="!Skin.HasSetting(SkylineHideDVProfile) + String.IsEqual(Window(Home).Property(silokodi.playing.badge1),DOLBY VISION) + !String.IsEmpty(Window(Home).Property(silokodi.playing.dv))">$INFO[Window(Home).Property(silokodi.playing.badge1)] $INFO[Window(Home).Property(silokodi.playing.dv)]</value>
         <value>$INFO[Window(Home).Property(silokodi.playing.badge1)]</value>

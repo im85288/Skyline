@@ -16,6 +16,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import ROOT, TEXT, TEXT_DIM  # noqa: E402
 from glass import GLASS_TEXT, LIVE, raised_glass  # noqa: E402
+from skyline_common import write_section  # noqa: E402
 
 WINDOW_ID = 1180
 TAB = 'Window(Home).Property(silo.options.tab)'
@@ -350,13 +351,8 @@ VARIABLES = '''
 
 
 def add_variables():
-    path = os.path.join(ROOT, 'xml', 'Variables.xml')
-    text = open(path, encoding='utf-8').read()
-    start, end = '    <!-- Silo Skyline options (tools/build_options.py) -->', '    <!-- end Silo Skyline options -->\n'
-    if start in text:
-        text = text[:text.index(start) - 1] + text[text.index(end) + len(end):]
-    text = text.replace('</includes>', VARIABLES + '</includes>')
-    open(path, 'w', encoding='utf-8').write(text)
+    write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), '<!-- Silo Skyline options (tools/build_options.py) -->', '<!-- end Silo Skyline options -->',
+                  VARIABLES, '</includes>')
 
 
 if __name__ == '__main__':
