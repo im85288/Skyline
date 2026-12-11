@@ -25,8 +25,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_home import property_badge_variables, RATING_SHOWN, ROOT, TEXT, TEXT_DIM  # noqa: E402
-from skyline_common import drop_section, put_section  # noqa: E402
+from skyline_common import property_badge_variables, RATING_SHOWN, ROOT, TEXT, TEXT_DIM, drop_section, put_section  # noqa: E402
 
 # Showcase is the default: the setting (off until chosen) picks Silo's player.
 SETTING = 'SkylineSiloOSD'

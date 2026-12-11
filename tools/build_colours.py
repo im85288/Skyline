@@ -25,7 +25,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_home import ROOT  # noqa: E402
+from skyline_common import ROOT  # noqa: E402
 
 THEMED = {
     'FF0D0F12': 'SkylineBackground',

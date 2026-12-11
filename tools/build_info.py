@@ -18,8 +18,8 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_home import dv_variable, property_badge_variables, DV_PROFILE, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, POSTER, ROOT, SAFE_X, TEXT, TEXT_DIM, card_layout  # noqa: E402
-from skyline_common import write_section  # noqa: E402
+from build_home import POSTER, card_layout  # noqa: E402
+from skyline_common import dv_variable, property_badge_variables, DV_PROFILE, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, write_section  # noqa: E402
 
 # Silo's detail hero: 100 px down (tvOS 100pt on a 1080pt canvas).
 TOP = 100
@@ -1443,7 +1443,7 @@ def split_ratings(variables):
 
 
 # The badges and the Version line from KodiConnectForSilo's properties, with
-# Dolby Vision's profile (silo.dv) when the skin setting says (build_home.dv_values).
+# Dolby Vision's profile (silo.dv) when the skin setting says (skyline_common.dv_values).
 VARIABLES = VARIABLES.replace('    <variable name="SiloDetailHdr">', property_badge_variables(
     'SiloInfoBadge', 'ListItem.Property(silo.badge%d)', 'ListItem.Property(silo.dv)') + dv_variable('SiloInfoVersion', [
         ('%s + String.Contains(ListItem.Property(silo.version),Dolby Vision) + !String.IsEmpty(ListItem.Property(silo.dv))'

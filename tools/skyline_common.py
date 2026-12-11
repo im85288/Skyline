@@ -1,4 +1,6 @@
-"""The one way a builder writes its section of a shared skin file.
+"""What every builder shares: the skin's folder, Silo's palette, the card
+widgets and badge variables more than one window draws, and the one way a
+builder writes its section of a shared skin file.
 
 A section is a run of whole lines from a start marker comment to its end
 marker comment (Variables.xml, Timers.xml, Font.xml and the hand-written
@@ -8,6 +10,202 @@ their places whatever order the builders run in; a section not there yet
 goes next to its anchor. drop_section takes one out.
 """
 import os
+
+
+# The skin's folder (the builders write into its xml/).
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Silo's palette and margins, as its TV apps draw them.
+SAFE_X = 88
+TEXT = 'FFEDEDED'
+TEXT_DIM = 'BFEDEDED'      # Silo's secondary text: 75%
+TAB_DIM = 'B3EDEDED'       # Silo's dimmed bar items: 70%
+# Measured on Silo's Apple TV app (October 2026) against Kodi on the SHIELD.
+TITLE_DIM = '66EDEDED'     # a card's title until it has focus: 40%
+SUB_DIM = '4AEDEDED'       # its second line until it has focus: 29%
+HERO_META = '87EDEDED'     # the hero's info line: 53%
+GRID_BACKDROP = '40FFFFFF'  # the focused title's backdrop behind a grid or list page: 25%
+PLOT = '8AEDEDED'          # its plot: 54%
+CAST = '73EDEDED'          # its cast line: 45%
+BACKGROUND = 'FF0D0F12'     # Silo's near-black page
+
+
+# Focus as Silo's Apple TV app shows it: the card grows, with no ring.
+FOCUS_ZOOM = 110
+
+
+def focus_zoom(condition, indent=24):
+    return ('\n%s<animation effect="zoom" start="100" end="%d" time="180" tween="sine" easing="out" '
+            'center="auto" condition="%s">Conditional</animation>' % (' ' * indent, FOCUS_ZOOM, condition))
+
+
+def focus_sheen(width, height, mask, rim, condition, indent=24):
+    """Silo's Apple TV focus over the art, as measured there: a 6% white veil
+    and a hairline rim at 20%."""
+    pad = ' ' * indent
+    return '''
+%(p)s<control type="group">
+%(p)s    <left>6</left><top>6</top>
+%(p)s    <visible>%(condition)s</visible>
+%(p)s    <control type="image">
+%(p)s        <width>%(w)d</width><height>%(h)d</height>
+%(p)s        <texture diffuse="%(mask)s" colordiffuse="0FFFFFFF">colors/white.png</texture>
+%(p)s    </control>
+%(p)s    <control type="image">
+%(p)s        <width>%(w)d</width><height>%(h)d</height>
+%(p)s        <texture colordiffuse="33FFFFFF">%(rim)s</texture>
+%(p)s    </control>
+%(p)s</control>''' % {'p': pad, 'w': width, 'h': height, 'mask': mask, 'rim': rim, 'condition': condition}
+
+
+def watched_disc(x, y, visible, indent=24):
+    """Silo's watched mark: a black tick on an off-white disc, inside the poster's corner."""
+    pad = ' ' * indent
+    return '''
+%(p)s<control type="group">
+%(p)s    <left>%(x)d</left><top>%(y)d</top>
+%(p)s    <visible>%(visible)s</visible>
+%(p)s    <control type="image">
+%(p)s        <width>40</width><height>40</height>
+%(p)s        <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
+%(p)s    </control>
+%(p)s    <control type="image">
+%(p)s        <left>9</left><top>9</top><width>22</width><height>22</height>
+%(p)s        <texture colordiffuse="FF000000">OverlayWatched.png</texture>
+%(p)s    </control>
+%(p)s</control>''' % {'p': pad, 'x': x, 'y': y, 'visible': visible}
+
+
+# A show you've started and not finished: its episodes left, from Home's
+# cards (KodiConnectForSilo's home.episodes_left) or Kodi's own counts (the
+# library's lists and the add-on's, which carry them). A show not started
+# has none, as Silo's apps: the count would be on every new show.
+EPISODES_LEFT = (
+    ('ListItem.Property(home.episodes_left)', '!String.IsEmpty(ListItem.Property(home.episodes_left))'),
+    ('ListItem.Property(UnWatchedEpisodes)',
+     'String.IsEmpty(ListItem.Property(home.episodes_left)) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)'
+     ' + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)'))
+
+
+def episodes_left(right, y, indent=24):
+    """Silo's watch-status corner on a started show: the episodes left in a
+    dark disc where a watched title has its tick, a pill when the number is
+    wider. right: the disc's right edge."""
+    pad = ' ' * indent
+    groups = ''
+    for count, shown in EPISODES_LEFT:
+        for width, digits in ((40, 'Integer.IsLess(%s,10)'),
+                              (50, 'Integer.IsGreater(%s,9) + Integer.IsLess(%s,100)'),
+                              (62, 'Integer.IsGreater(%s,99) + Integer.IsLess(%s,1000)'),
+                              (74, 'Integer.IsGreater(%s,999)')):
+            groups += '''
+%(p)s<control type="group">
+%(p)s    <left>%(x)d</left><top>%(y)d</top>
+%(p)s    <visible>%(visible)s</visible>
+%(p)s    <control type="image">
+%(p)s        <width>%(w)d</width><height>40</height>
+%(p)s        <texture border="20,0,20,0">silo/count_disc.png</texture>
+%(p)s    </control>
+%(p)s    <control type="label">
+%(p)s        <width>%(w)d</width><height>40</height>
+%(p)s        <align>center</align><aligny>center</aligny>
+%(p)s        <font>silo_badge</font>
+%(p)s        <textcolor>%(text)s</textcolor>
+%(p)s        <label>$INFO[%(count)s]</label>
+%(p)s    </control>
+%(p)s</control>''' % {'p': pad, 'x': right - width, 'y': y, 'w': width, 'text': TEXT, 'count': count,
+                       'visible': '%s + %s' % (shown, digits.replace('%s', count))}
+    return groups
+
+
+def watched_mark(width, height, mask, visible, focus='', indent=24, left=False):
+    """Every card's watched look, as Home's: the card dimmed (lifting while it
+    has focus) under Silo's tick disc in its top right corner. left: a show
+    card, which has its episodes left there while started."""
+    pad = ' ' * indent
+    veil = '''
+%(p)s<control type="image">
+%(p)s    <left>6</left><top>6</top>
+%(p)s    <width>%(w)d</width><height>%(h)d</height>
+%(p)s    <texture diffuse="%(mask)s" colordiffuse="99000000">colors/white.png</texture>
+%(p)s    <visible>%(v)s</visible>
+%(p)s    <animation effect="fade" time="160">VisibleChange</animation>
+%(p)s</control>''' % {'p': pad, 'w': width, 'h': height, 'mask': mask,
+                       'v': '[%s]' % visible + (' + !%s' % focus if focus else '')}
+    return veil + watched_disc(width - 44, 16, visible, indent) + (episodes_left(width - 4, 16, indent) if left else '')
+
+
+# The skin setting (off unless chosen) for Dolby Vision's profile beside its
+# name: DOLBY VISION 7.6. KodiConnectForSilo (0.22.0+) sends badges without it
+# and the profile apart (silo.dv, home.dv, the silodv extra), so the skin
+# joins them here, and the setting changes every screen at once.
+DV_PROFILE = '!Skin.HasSetting(SkylineHideDVProfile)'  # on unless turned off
+
+
+def dv_values(badge, dv, plain=None):
+    """[(condition, value)] for a badge (an info label): with the profile dv
+    after it when the setting is on and the badge is Dolby Vision's; else
+    the badge alone, under the condition plain (None: none)."""
+    return [('%s + String.IsEqual(%s,DOLBY VISION) + !String.IsEmpty(%s)' % (DV_PROFILE, badge, dv),
+             '$INFO[%s] $INFO[%s]' % (badge, dv)),
+            (plain, '$INFO[%s]' % badge)]
+
+
+def dv_variable(name, values):
+    out = '    <variable name="%s">\n' % name
+    for condition, value in values:
+        out += ('        <value condition="%s">%s</value>\n' % (condition, value) if condition
+                else '        <value>%s</value>\n' % value)
+    return out + '    </variable>\n'
+
+
+def art_badge_values(item, n):
+    """A title's stored badge n (silobadge<n>), with its profile (silodv) when the setting is on."""
+    return dv_values('%s.Art(silobadge%d)' % (item, n), '%s.Art(silodv)' % item)
+
+
+def art_badge_variables(prefix, item):
+    """Variables <prefix>1..3: the stored badges of item (art_badge_values)."""
+    return ''.join(dv_variable('%s%d' % (prefix, n), art_badge_values(item, n)) for n in (1, 2, 3))
+
+
+def property_badge_variables(prefix, badge, dv):
+    """Variables <prefix>1..3: badges sent as properties, badge % n, with the profile dv."""
+    return ''.join(dv_variable('%s%d' % (prefix, n), dv_values(badge % n, dv)) for n in (1, 2, 3))
+
+
+# Each rating source shown unless turned off (Skin settings > General): by Kodi's rating name.
+RATING_SHOWN = {'imdb': '!Skin.HasSetting(SkylineHideImdb)', 'themoviedb': '!Skin.HasSetting(SkylineHideTmdb)',
+                'rottentomatoes': '!Skin.HasSetting(SkylineHideRt)'}
+# Rotten Tomatoes' critics' mark: (variable, score, art extra, 60% and up, under).
+RT_MARKS = (('SiloHeroRtCriticMark', 'rating.rtcritic', 'silortcritic', 'silo/rt_fresh.png', 'silo/rt_rotten.png'),)
+
+
+def rt_list_marks(item, indent, colour):
+    """Rotten Tomatoes' critics' mark with its score for a title in a list (Browse,
+    Kodi's own lists), from KodiConnectForSilo's art extras: Kodi's lists load
+    only a title's default rating."""
+    out = ''
+    for _, score, art, fresh, rotten in RT_MARKS:
+        value = '%s.Art(%s)' % (item, art)
+        for mark, condition in ((fresh, 'Integer.IsGreaterOrEqual(%s,60)' % value),
+                                (rotten, '!Integer.IsGreaterOrEqual(%s,60)' % value)):
+            out += """
+%(i)s<control type="image">
+%(i)s    <top>4</top><width>32</width><height>32</height>
+%(i)s    <texture>%(mark)s</texture>
+%(i)s    <visible>!String.IsEmpty(%(v)s) + %(c)s + %(on)s</visible>
+%(i)s</control>""" % {'i': indent, 'mark': mark, 'v': value, 'c': condition, 'on': RATING_SHOWN['rottentomatoes']}
+        out += """
+%(i)s<control type="label">
+%(i)s    <width>auto</width><height>40</height>
+%(i)s    <aligny>center</aligny>
+%(i)s    <font>silo_meta</font>
+%(i)s    <textcolor>%(colour)s</textcolor>
+%(i)s    <label> [B]$INFO[%(v)s]%%[/B]   </label>
+%(i)s    <visible>!String.IsEmpty(%(v)s) + %(on)s</visible>
+%(i)s</control>""" % {'i': indent, 'v': value, 'colour': colour, 'on': RATING_SHOWN['rottentomatoes']}
+    return out
 
 
 def _comment(marker):

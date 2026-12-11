@@ -14,9 +14,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_home import ROOT, TEXT, TEXT_DIM  # noqa: E402
 from glass import GLASS_TEXT, LIVE, raised_glass  # noqa: E402
-from skyline_common import write_section  # noqa: E402
+from skyline_common import ROOT, TEXT, TEXT_DIM, write_section  # noqa: E402
 
 WINDOW_ID = 1180
 TAB = 'Window(Home).Property(silo.options.tab)'

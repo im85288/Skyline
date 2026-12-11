@@ -13,9 +13,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_home import BACKGROUND, ROOT, TEXT  # noqa: E402
 from build_library import card, COLS, ITEM_H, ITEM_W  # noqa: E402
-from skyline_common import write_section  # noqa: E402
+from skyline_common import BACKGROUND, ROOT, TEXT, write_section  # noqa: E402
 
 WINDOW_ID = 1195
 PILLS_ID, GRID_ID = 5300, 5301

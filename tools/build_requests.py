@@ -13,8 +13,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_home import GRID_POSTER, ROOT, TEXT, TAB_DIM, REQUEST_BROWSE, GRID_BACKDROP  # noqa: E402
-from skyline_common import write_section  # noqa: E402
+from build_home import GRID_POSTER, REQUEST_BROWSE  # noqa: E402
+from skyline_common import ROOT, TEXT, TAB_DIM, GRID_BACKDROP, write_section  # noqa: E402
 
 GRID = 50
 MOVIES, SERIES = 70, 71

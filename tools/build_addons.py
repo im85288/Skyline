@@ -22,8 +22,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_home import BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM  # noqa: E402
-from skyline_common import write_section  # noqa: E402
+from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, write_section  # noqa: E402
 
 LIST_ID = 50
 MENU_ID, MENU_W = 9000, 560

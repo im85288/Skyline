@@ -22,7 +22,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_home import BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM  # noqa: E402
+from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM  # noqa: E402
 
 CARD = 'F21C1F24'
 FACTS = 'Window(Home).Property(silo.library.facts)'

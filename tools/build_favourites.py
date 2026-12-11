@@ -14,7 +14,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_home import BACKGROUND, ROOT, SAFE_X, TEXT, TITLE_DIM, focus_sheen, focus_zoom  # noqa: E402
+from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, TITLE_DIM, focus_sheen, focus_zoom  # noqa: E402
 from build_browse import VIDEO_GAP, VIDEO_H, VIDEO_W  # noqa: E402
 
 LIST_ID = 50

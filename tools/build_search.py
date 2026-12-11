@@ -15,9 +15,9 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_home import focus_sheen, focus_zoom, BACKGROUND, POSTER, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, card_layout, GRID_BACKDROP  # noqa: E402
+from build_home import POSTER, card_layout  # noqa: E402
 from build_library import box_set_marks, BOX_SET_MEMBER  # noqa: E402
-from skyline_common import write_section  # noqa: E402
+from skyline_common import focus_sheen, focus_zoom, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
 
 WINDOW_ID = 1190
 QUERY = 'Skin.String(silo.search)'

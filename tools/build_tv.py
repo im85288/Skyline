@@ -16,8 +16,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_home import BACKGROUND, ROOT, SAFE_X, TEXT, focus_zoom  # noqa: E402
-from skyline_common import remove_section, write_section  # noqa: E402
+from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, focus_zoom, remove_section, write_section  # noqa: E402
 
 GROUPS_ID, GRID_ID = 11, 51
 DIM = '99EDEDED'
@@ -1669,7 +1668,7 @@ def recent_card(focused, list_id=None, w=None):
     channel's logo at the top left, LIVE at the top right, and what's on over
     a dark foot shade above how far through; with no picture, the logo on
     the panel."""
-    from build_home import focus_sheen, focus_zoom
+    from skyline_common import focus_sheen, focus_zoom
     w = w or TILE_W  # the card's width; its picture is 16:9
     LOGO_H = 52 if w >= 500 else 40  # the channel's logo, larger on the overlay's big cards
     ph = w * 9 // 16

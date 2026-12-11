@@ -7,8 +7,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_home import ROOT  # noqa: E402
-from skyline_common import write_section  # noqa: E402
+from skyline_common import ROOT, write_section  # noqa: E402
 from glass import GLASS, GLASS_TEXT, LIVE, raised_glass  # noqa: E402
 
 # Channel number entry: the number on a small card in the middle of the screen.

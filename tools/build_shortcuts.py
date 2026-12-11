@@ -14,8 +14,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_home import CUSTOM_SLOTS, ROOT, TEXT, TEXT_DIM, WIDGETS  # noqa: E402
-from skyline_common import put_section  # noqa: E402
+from build_home import CUSTOM_SLOTS, WIDGETS  # noqa: E402
+from skyline_common import ROOT, TEXT, TEXT_DIM, put_section  # noqa: E402
 
 ITEM = 'Container(211).ListItem'
 WIDGET_BUTTON = 9450   # + n: choose widget n
