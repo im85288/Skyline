@@ -55,9 +55,6 @@ ACCENT = 'FF3A9DFF'
 # Progress bars white, as the player's (DialogSeekBar's SkylineFocus).
 PROGRESS = 'FFEDEDED'
 PLAYING = 'ListItem.IsPlaying'
-# The guide's playing channel: its tile in the accent, softer as one of the
-# rows, stronger with focus on it (over the lighter focused tile).
-PLAYING_TILE, PLAYING_TILE_LIT = '523A9DFF', '993A9DFF'
 # Kodi's Live TV banner hidden: Back hid it (silo.live.hidden, the channel it
 # hid), or it's the one Kodi shows as a channel starts (KodiConnectForSilo's
 # live.switched; Skyline's timers end it as the viewer browses, or once Kodi's
@@ -161,11 +158,6 @@ def variables():
     the grid has focus, as the others otherwise."""
     lit = 'Control.HasFocus(%d)' % GRID_ID
     return ('    <!-- Silo Skyline TV guide (tools/build_tv.py) -->\n'
-            # The theme's names: tools/build_colours.py doesn't reach a variable's values.
-            '    <variable name="SiloGuidePlaying">\n'
-            '        <value condition="%(lit)s">%(playing_lit)s</value>\n'
-            '        <value>%(playing)s</value>\n'
-            '    </variable>\n'
             '    <variable name="SiloGuideCell">\n'
             '        <value condition="%(lit)s">FFFFFFFF</value>\n'
             '        <value>%(divider)s</value>\n'
@@ -212,7 +204,7 @@ def variables():
             '        <value condition="Integer.IsGreater(ListItem.Progress,0)">Started at $INFO[ListItem.StartTime]</value>\n'
             '        <value condition="!String.IsEmpty(ListItem.StartTime)">Starts at $INFO[ListItem.StartTime]</value>\n'
             '    </variable>\n'
-            ) % {'lit': lit, 'divider': DIVIDER, 'no_catchup': NO_CATCHUP, 'playing': PLAYING_TILE, 'playing_lit': PLAYING_TILE_LIT, 'ended': ENDED, 'on_rail': ON_RAIL, 'rail': RAIL_ID} + stream_variables() + banner_variables() + '    <!-- end Silo Skyline TV guide -->\n'
+            ) % {'lit': lit, 'divider': DIVIDER, 'no_catchup': NO_CATCHUP, 'ended': ENDED, 'on_rail': ON_RAIL, 'rail': RAIL_ID} + stream_variables() + banner_variables() + '    <!-- end Silo Skyline TV guide -->\n'
 
 
 def add_variables():
@@ -1319,10 +1311,7 @@ def banner_variables():
             '        <value condition="Integer.IsGreater(PVR.EpgEventRemainingTime(h),0) + Integer.IsGreater(PVR.EpgEventRemainingTime(m),0)">$INFO[PVR.EpgEventRemainingTime(h)]h $INFO[PVR.EpgEventRemainingTime(m)]m left</value>\n'
             '        <value condition="Integer.IsGreater(PVR.EpgEventRemainingTime(h),0)">$INFO[PVR.EpgEventRemainingTime(h)]h left</value>\n'
             '        <value condition="!String.IsEmpty(PVR.EpgEventRemainingTime(m))">$INFO[PVR.EpgEventRemainingTime(m)]m left</value>\n'
-            '    </variable>\n' +
-            '    <variable name="SiloBannerChannel">\n        <value condition="%s">$INFO[%s,,  ]$INFO[%s]</value>\n'
-            '        <value>$INFO[VideoPlayer.ChannelNumberLabel,,  ]$INFO[VideoPlayer.ChannelName]</value>\n'
-            '    </variable>\n' % (BANNER_STEPPED, STEPPED % 'number', STEPPED % 'channel'))
+            '    </variable>\n')
 
 
 def stream_variables():
@@ -1337,12 +1326,6 @@ def stream_variables():
             '        <value condition="String.IsEqual(VideoPlayer.VideoResolution,4K)">UHD</value>\n'
             '        <value condition="String.IsEqual(VideoPlayer.VideoResolution,1080) | String.IsEqual(VideoPlayer.VideoResolution,720)">HD</value>\n'
             '        <value>SD</value>\n'
-            '    </variable>\n'
-            '    <variable name="SiloLiveResolution">\n'
-            '        <value condition="String.IsEqual(VideoPlayer.VideoResolution,1080)">FHD</value>\n'
-            '        <value condition="String.IsEqual(VideoPlayer.VideoResolution,720)">HD</value>\n'
-            '        <value condition="String.IsEqual(VideoPlayer.VideoResolution,576) | String.IsEqual(VideoPlayer.VideoResolution,540) | String.IsEqual(VideoPlayer.VideoResolution,480)">SD</value>\n'
-            '        <value>$INFO[VideoPlayer.VideoResolution]</value>\n'
             '    </variable>\n'
             '    <variable name="SiloLiveFps">\n' + fps + '    </variable>\n'
             '    <variable name="SiloLiveHdr">\n'

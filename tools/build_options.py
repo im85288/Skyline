@@ -338,10 +338,6 @@ VARIABLES = '''
         <value condition="!VideoPlayer.SubtitlesEnabled">Off</value>
         <value>$INFO[VideoPlayer.SubtitlesLanguage]</value>
     </variable>
-    <variable name="SiloOptionsSubtitlesOnOff">
-        <value condition="VideoPlayer.SubtitlesEnabled">On</value>
-        <value>Off</value>
-    </variable>
 %(tab_vars)s    <!-- end Silo Skyline options -->
 ''' % {'tab_vars': ''.join('''    <variable name="SiloOptionsTab%(name)s">
         <value condition="%(visible)s">33FFFFFF</value>

@@ -2613,11 +2613,6 @@ HERO = [
     ('SiloTitle', [('!String.IsEmpty(LI.Art(clearlogo)) | !String.IsEmpty(LI.Art(tvshow.clearlogo))', ''),
                    ('String.IsEqual(LI.DBType,episode)', '$INFO[LI.TVShowTitle]'),
                    (None, '$INFO[LI.Label]')]),
-    # Silo: "S02E02 · Song 2" for an episode, "2005 · Horror · IMDb 8.4" otherwise.
-    ('SiloMetaLine', [('String.IsEqual(LI.DBType,episode)', '$INFO[LI.Property(silo.code)]$INFO[LI.Title, · ,]'),
-                      ('!String.IsEmpty(LI.Property(silo.genre))', '$INFO[LI.Year]$INFO[LI.Property(silo.genre), · ,]'
-                       '$INFO[LI.Property(silo.rating), · ,]'),
-                      (None, '$INFO[LI.Year]$INFO[LI.Art(silogenre), · ,]$INFO[LI.Property(silo.rating), · ,]')]),
     # The info line in parts, with the ratings' marks between them (IMDb's badge,
     # TMDB's wordmark, as the info page): an episode's has no ratings.
     ('SiloHeroFacts', [('String.IsEqual(LI.DBType,episode)', '$INFO[LI.Property(silo.code)]$INFO[LI.Title, · ,]'),

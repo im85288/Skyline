@@ -1213,12 +1213,6 @@ VARIABLES = '''
         <value condition="String.IsEqual(%(type)s,collection)">$INFO[Container(55).NumItems,, titles]</value>
 %(view_subs)s        <value>$INFO[Container(%(grid)d).NumItems,, titles]$INFO[%(letter)s,  ·  ,]</value>
     </variable>
-    <variable name="SiloBrowseSort">
-%(sort_values)s        <value>title</value>
-    </variable>
-    <variable name="SiloBrowseOrder">
-%(order_values)s        <value>ascending</value>
-    </variable>
     <variable name="SiloSortLabel">
 %(label_values)s        <value>Title</value>
     </variable>
@@ -1254,11 +1248,6 @@ VARIABLES = '''
                        '$INFO[Container(%d).NumItems,, %s]</value>\n        <value condition="%s"></value>\n'
                        % (is_list(key), list_id, list_id, 'box sets' if key == 'boxsets' else 'titles', is_list(key))
                        for key, (_, list_id) in PERSONAL.items()),
-       'sort_values': ''.join('        <value condition="String.IsEqual(%s,%s) + !String.IsEmpty(Skin.String(silo.sort.%s))">'
-                              '$INFO[Skin.String(silo.sort.%s)]</value>\n' % (TYPE, kind, kind, kind)
-                              for kind in ('movies', 'tvshows')),
-       'order_values': ''.join('        <value condition="String.IsEqual(%s,%s) + Skin.HasSetting(silo.sort.%s.desc)">'
-                               'descending</value>\n' % (TYPE, kind, kind) for kind in ('movies', 'tvshows')),
        'label_values': ''.join('        <value condition="String.IsEqual(%s,%s) + String.IsEqual(Skin.String(silo.sort.%s),%s)">'
                                '%s</value>\n' % (TYPE, kind, kind, value, label)
                                for kind in KINDS for label, value, _, kinds, _ in SORTS if kind in kinds),

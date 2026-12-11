@@ -33,10 +33,6 @@
 		<value condition="VideoPlayer.Content(livetv)">$INFO[VideoPlayer.ChannelName]</value>
 		<value condition="Player.HasAudio">$INFO[MusicPlayer.Artist]$INFO[MusicPlayer.Album, - ]</value>
 	</variable>
-	<variable name="NowPlayingIconVar">
-		<value condition="Player.Paused">icons/now-playing/pause.png</value>
-		<value>icons/now-playing/play.png</value>
-	</variable>
 	<variable name="NowPlayingPosterVar">
 		<value condition="!String.IsEmpty(Player.Art(poster))">$INFO[Player.Art(poster)]</value>
 		<value condition="!String.IsEmpty(Player.Art(tvshow.poster))">$INFO[Player.Art(tvshow.poster)]</value>
@@ -124,16 +120,6 @@
 		<value condition="Control.IsVisible(450)">[COLOR=button_focus]$INFO[Container(450).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR=button_focus]$INFO[Container(450).CurrentPage]/$INFO[Container(450).NumPages][/COLOR]</value>
 		<value>[COLOR=button_focus]$INFO[Container(451).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR=button_focus]$INFO[Container(451).CurrentPage]/$INFO[Container(451).NumPages][/COLOR]</value>
 	</variable>
-	<variable name="BannerArtVar">
-		<value condition="ListItem.IsParentFolder">DefaultBackBanner.png</value>
-		<value condition="!String.IsEmpty(ListItem.Art(banner))">$INFO[ListItem.Art(banner)]</value>
-		<value condition="!String.isempty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
-		<value>dialogs/dialog-bg-nobo.png</value>
-	</variable>
-	<variable name="FanartImageVar">
-		<value condition="ListItem.IsParentFolder">special://skin/extras/home-images/movie.jpg</value>
-		<value>$INFO[ListItem.Art(fanart)]</value>
-	</variable>
 	<variable name="ListBoxInfoVar">
 		<value condition="String.IsEqual(Container.FolderPath,addons://outdated/) + !String.IsEmpty(ListItem.Addonnews)">$INFO[ListItem.Addonnews]</value>
 		<value condition="Container.Content(addons)">$INFO[ListItem.AddonDescription]</value>
@@ -161,88 +147,11 @@
 		<value condition="MusicPlayer.IsMultiDisc + Window.IsActive(visualisation)">$INFO[MusicPlayer.DiscNumber, - [$LOCALIZE[427] ,] ]$INFO[MusicPlayer.DiscTitle]</value>
 		<value condition="MusicPlayer.IsMultiDisc">$INFO[MusicPlayer.DiscNumber]$INFO[MusicPlayer.DiscTitle, - ]</value>
 	</variable>
-	<variable name="WidgetGenreIconVar">
-		<value condition="String.IsEqual(ListItem.Property(node.type),target_folder)">$INFO[ListItem.Icon]</value>
-		<value condition="System.AddonIsEnabled(resource.images.moviegenreicons.transparent)">$INFO[ListItem.Label,resource://resource.images.moviegenreicons.transparent/,.png]</value>
-		<value>DefaultGenre.png</value>
-	</variable>
-	<variable name="WidgetStudioIconVar">
-		<value condition="String.IsEqual(ListItem.Property(node.type),target_folder)">$INFO[ListItem.Icon]</value>
-		<value condition="System.AddonIsEnabled(resource.images.studios.white)">$INFO[ListItem.Label,resource://resource.images.studios.white/,.png]</value>
-		<value>DefaultStudios.png</value>
-	</variable>
-	<variable name="WidgetPlaylistIconVar">
-		<value condition="String.IsEqual(ListItem.Property(node.type),target_folder)">$INFO[ListItem.Icon]</value>
-		<value>DefaultPlaylist.png</value>
-	</variable>
 	<variable name="AddonsLabel2Var">
 		<value condition="ListItem.Property(addon.downloading)">$INFO[ListItem.Property(addon.status)]</value>
 		<value condition="!Container.SortMethod(1)">$INFO[ListItem.Label2]</value>
 		<value condition="String.IsEqual(ListItem.Path,addons://all/)">$INFO[ListItem.AddonOrigin,, - ]$INFO[ListItem.AddonVersion]</value>
 		<value>$INFO[ListItem.AddonCreator,, - ]$INFO[ListItem.AddonVersion]</value>
-	</variable>
-	<variable name="RatingSettingLabel2Var">
-		<value condition="Skin.HasSetting(circle_rating)">$LOCALIZE[563]</value>
-		<value condition="Skin.HasSetting(circle_userrating)">$LOCALIZE[38018]</value>
-		<value>$LOCALIZE[16018]</value>
-	</variable>
-	<variable name="ProfileIdentificationLabel2Var">
-		<value condition="Skin.HasSetting(show_profilename)">$LOCALIZE[31165]</value>
-		<value condition="Skin.HasSetting(show_profileavatar)">$LOCALIZE[31166]</value>
-		<value>$LOCALIZE[16018]</value>
-	</variable>
-	<variable name="AlbumOnClickActionLabel2Var">
-		<value condition="Skin.HasSetting(album_onclick_browse)">$LOCALIZE[37015]</value>
-		<value condition="Skin.HasSetting(album_onclick_play)">$LOCALIZE[208]</value>
-		<value condition="Skin.HasSetting(album_onclick_playnext)">$LOCALIZE[10008]</value>
-		<value condition="Skin.HasSetting(album_onclick_queue)">$LOCALIZE[13347]</value>
-		<value>$LOCALIZE[37015]</value>
-	</variable>
-	<variable name="AlbumOnClickActionVar">
-		<value condition="String.IsEqual(ListItem.Property(node.type),target_folder)">ActivateWindow(music,$INFO[ListItem.FilenameAndPath],return)</value>
-		<value condition="Skin.HasSetting(album_onclick_browse)">ActivateWindow(music,musicdb://albums/$INFO[ListItem.DBID]/,return)</value>
-		<value condition="Skin.HasSetting(album_onclick_play)">PlayMedia(musicdb://albums/$INFO[ListItem.DBID]/)</value>
-		<value condition="Skin.HasSetting(album_onclick_playnext)">QueueMedia(musicdb://albums/$INFO[ListItem.DBID]/,playnext)</value>
-		<value condition="Skin.HasSetting(album_onclick_queue)">QueueMedia(musicdb://albums/$INFO[ListItem.DBID]/)</value>
-		<value>ActivateWindow(music,musicdb://albums/$INFO[ListItem.DBID]/,return)</value>
-	</variable>
-	<variable name="TVShowOnClickActionLabel2Var">
-		<value condition="Skin.HasSetting(tvshow_onclick_browse)">$LOCALIZE[37015]</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_continuewatching)">$LOCALIZE[13362]</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_playfrombeginning)">$LOCALIZE[12021]</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_playnext)">$LOCALIZE[10008]</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_queue)">$LOCALIZE[13347]</value>
-		<value>$LOCALIZE[37015]</value>
-	</variable>
-	<variable name="TVShowOnClickActionVar">
-		<value condition="String.IsEqual(ListItem.Property(node.type),target_folder)">ActivateWindow(videos,$INFO[ListItem.FilenameAndPath],return)</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_browse)">ActivateWindow(videos,videodb://tvshows/titles/$INFO[ListItem.DBID]/,return)</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_continuewatching)">PlayMedia(videodb://tvshows/titles/$INFO[ListItem.DBID]/,resume)</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_playfrombeginning)">PlayMedia(videodb://tvshows/titles/$INFO[ListItem.DBID]/,noresume)</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_playnext)">QueueMedia(videodb://tvshows/titles/$INFO[ListItem.DBID]/,playnext)</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_queue)">QueueMedia(videodb://tvshows/titles/$INFO[ListItem.DBID]/)</value>
-		<value>ActivateWindow(videos,videodb://tvshows/titles/$INFO[ListItem.DBID]/,return)</value>
-	</variable>
-	<variable name="MovieSetOnClickActionLabel2Var">
-		<value condition="Skin.HasSetting(movieset_onclick_browse)">$LOCALIZE[37015]</value>
-		<value condition="Skin.HasSetting(movieset_onclick_continuewatching)">$LOCALIZE[13362]</value>
-		<value condition="Skin.HasSetting(movieset_onclick_playfrombeginning)">$LOCALIZE[12021]</value>
-		<value condition="Skin.HasSetting(movieset_onclick_playnext)">$LOCALIZE[10008]</value>
-		<value condition="Skin.HasSetting(movieset_onclick_queue)">$LOCALIZE[13347]</value>
-		<value>$LOCALIZE[37015]</value>
-	</variable>
-	<variable name="MovieSetOnClickActionVar">
-		<value condition="String.IsEqual(ListItem.Property(node.type),target_folder)">ActivateWindow(videos,$INFO[ListItem.FilenameAndPath],return)</value>
-		<value condition="Skin.HasSetting(movieset_onclick_browse)">ActivateWindow(videos,videodb://movies/sets/$INFO[ListItem.DBID]/,return)</value>
-		<value condition="Skin.HasSetting(movieset_onclick_continuewatching)">PlayMedia(videodb://movies/sets/$INFO[ListItem.DBID]/,resume)</value>
-		<value condition="Skin.HasSetting(movieset_onclick_playfrombeginning)">PlayMedia(videodb://movies/sets/$INFO[ListItem.DBID]/,noresume)</value>
-		<value condition="Skin.HasSetting(movieset_onclick_playnext)">QueueMedia(videodb://movies/sets/$INFO[ListItem.DBID]/,playnext)</value>
-		<value condition="Skin.HasSetting(movieset_onclick_queue)">QueueMedia(videodb://movies/sets/$INFO[ListItem.DBID]/)</value>
-		<value>ActivateWindow(videos,videodb://movies/sets/$INFO[ListItem.DBID]/,return)</value>
-	</variable>
-	<variable name="AddonLifecycleType">
-		<value condition="String.IsEqual(ListItem.AddonLifecycleType,$LOCALIZE[24170])">[COLOR button_focus]$LOCALIZE[24170][/COLOR][CR]$INFO[ListItem.AddonLifecycleDesc]</value> <!-- Deprecated -->
-		<value condition="String.IsEqual(ListItem.AddonLifecycleType,$LOCALIZE[24171])">[COLOR button_focus]$LOCALIZE[24171][/COLOR][CR]$INFO[ListItem.AddonLifecycleDesc]</value> <!-- Broken -->
 	</variable>
 	<variable name="AddonsListIconVar">
 		<value condition="[String.IsEqual(ListItem.AddonLifecycleType,$LOCALIZE[24170]) | String.IsEqual(ListItem.AddonLifecycleType,$LOCALIZE[24171])] + !ListItem.Property(addon.isenabled)">icons/addonstatus/disable.png</value>
@@ -267,14 +176,6 @@
 		<value condition="ListItem.IsStereoscopic">flags/videoresolution/3D.png</value>
 		<value>$INFO[ListItem.VideoResolution,flags/videoresolution/,.png]</value>
 	</variable>
-	<variable name="ContainerResolutionFlagVar">
-		<value condition="Container.ListItem.IsStereoscopic">flags/videoresolution/3D.png</value>
-		<value>$INFO[Container.ListItem.VideoResolution,flags/videoresolution/,.png]</value>
-	</variable>
-	<variable name="BannerVar">
-		<value condition="!String.IsEmpty(ListItem.Art(banner))">$INFO[ListItem.Art(banner)]</value>
-		<value>$INFO[ListItem.Art(tvshow.banner)]</value>
-	</variable>
 	<variable name="PosterVar">
 		<value condition="ListItem.IsParentFolder">DefaultFolderBackPoster.png</value>
 		<value condition="!String.IsEmpty(Container.Art(season.poster)) + Container.Content(episodes)">$INFO[Container.Art(season.poster)]</value>
@@ -283,11 +184,6 @@
 		<value condition="Container.Content(actors) | Container.Content(directors)">$INFO[Container.ListItem.Art(thumb)]</value>
 		<value condition="!String.IsEmpty(ListItem.Art(tvshow.poster)) + !String.IsEqual(listitem.dbtype,season)">$INFO[ListItem.Art(tvshow.poster)]</value>
 		<value>$INFO[ListItem.Art(poster)]</value>
-	</variable>
-	<variable name="InfoDialogPosterVar">
-		<value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
-		<value condition="!String.IsEmpty(ListItem.Art(season.poster))">$INFO[ListItem.Art(season.poster)]</value>
-		<value condition="!String.IsEmpty(ListItem.Art(tvshow.poster))">$INFO[ListItem.Art(tvshow.poster)]</value>
 	</variable>
 	<variable name="WatchedStatusVar">
 		<value condition="String.IsEqual(Listitem.DBType,tvshow) | String.IsEqual(Listitem.DBType,season)">$INFO[ListItem.Property(WatchedEpisodes)]$INFO[ListItem.Property(TotalEpisodes), / ,]</value>
@@ -401,26 +297,6 @@
 		<value condition="ListItem.IsCollection"></value>
 		<value>[COLOR grey]$INFO[ListItem.Year, (,)][/COLOR]</value>
 	</variable>
-	<variable name="VideoInfoMainLabelVar">
-		<value condition="String.IsEqual(ListItem.DBType,set)">$INFO[ListItem.Title]</value>
-		<value condition="!String.IsEmpty(ListItem.TVShowTitle)">$INFO[ListItem.TVShowTitle]$INFO[ListItem.Year, ([COLOR grey],[/COLOR])]</value>
-		<value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]$INFO[ListItem.Year, ([COLOR grey],[/COLOR])]</value>
-		<value>$INFO[ListItem.Label]$INFO[ListItem.Year, ([COLOR grey],[/COLOR])]</value>
-	</variable>
-	<variable name="VideoInfoPlayButtonLabelVar">
-		<value condition="String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,set)">$LOCALIZE[1024]</value>
-		<value>$LOCALIZE[208]</value>
-	</variable>
-	<variable name="VideoInfoSubLabelVar">
-		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season]$INFO[ListItem.Episode,[COLOR grey]x[/COLOR],: ]$INFO[ListItem.Title]</value>
-		<value condition="String.IsEqual(ListItem.DBType,season)">$INFO[ListItem.Label]</value>
-		<value condition="String.IsEqual(ListItem.DBType,movie)">$INFO[ListItem.Tagline,[I],[/I]]</value>
-		<value>$INFO[ListItem.Genre]</value>
-	</variable>
-	<variable name="VideoInfoBottomLabelVar">
-		<value condition="Control.HasFocus(8)">$INFO[ListItem.LastPlayed,$LOCALIZE[568]: ]</value>
-		<value condition="Control.HasFocus(6)">$INFO[ListItem.FileNameAndPath]</value>
-	</variable>
 	<variable name="PictureInfoMainLabelVar">
 		<value condition="Window.IsActive(Slideshow)">$INFO[SlideShow.Filename]</value>
 		<value>$INFO[ListItem.Label]</value>
@@ -462,17 +338,6 @@
 		<value condition="Skin.HasSetting(no_fanart)"></value>
 		<value condition="Window.IsActive(musicinformation) | Window.IsActive(movieinformation) | Window.IsActive(addoninformation) | Window.IsActive(pvrguideinfo) | Window.IsActive(pvrrecordinginfo) | Window.IsActive(pictureinfo)">$INFO[Window(home).Property(infobackground)]</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Art(fanart))">$INFO[Container.ListItem.Art(fanart)]</value>
-		<value condition="!String.IsEmpty(Skin.String(HomeFanart.path))">$INFO[Skin.String(HomeFanart.path)]$INFO[Container(9000).ListItem.Property(id)]$INFO[Skin.String(HomeFanart.ext)]</value>
-	</variable>
-	<variable name="HomeFanartVar">
-		<value condition="Skin.HasSetting(no_fanart)"></value>
-		<value condition="Window.IsActive(musicinformation) | Window.IsActive(movieinformation) | Window.IsActive(addoninformation) | Window.IsActive(pvrguideinfo) | Window.IsActive(pvrrecordinginfo) | Window.IsActive(pictureinfo)">$INFO[Window(home).Property(infobackground)]</value>
-		<value condition="!String.IsEmpty(Container.ListItem.Art(fanart))">$INFO[Container.ListItem.Art(fanart)]</value>
-		<value condition="!String.IsEmpty(Container.ListItem.Property(FanartCode))">$INFO[Skin.String(WeatherFanart.path)]$INFO[Container.ListItem.Property(FanartCode)]$INFO[Skin.String(WeatherFanart.ext)]</value>
-		<value condition="!String.IsEmpty(Skin.String(HomeFanart.path)) + Control.HasFocus(804)">$INFO[Skin.String(HomeFanart.path)]power$INFO[Skin.String(HomeFanart.ext)]</value>
-		<value condition="!String.IsEmpty(Skin.String(HomeFanart.path)) + Control.HasFocus(802)">$INFO[Skin.String(HomeFanart.path)]settings$INFO[Skin.String(HomeFanart.ext)]</value>
-		<value condition="!String.IsEmpty(Skin.String(HomeFanart.path)) + Control.HasFocus(803)">$INFO[Skin.String(HomeFanart.path)]favorites$INFO[Skin.String(HomeFanart.ext)]</value>
-		<value condition="!String.IsEmpty(Skin.String(HomeFanart.path)) + Control.HasFocus(801)">$INFO[Skin.String(HomeFanart.path)]search$INFO[Skin.String(HomeFanart.ext)]</value>
 		<value condition="!String.IsEmpty(Skin.String(HomeFanart.path))">$INFO[Skin.String(HomeFanart.path)]$INFO[Container(9000).ListItem.Property(id)]$INFO[Skin.String(HomeFanart.ext)]</value>
 	</variable>
 	<variable name="MediaFanartVar">
@@ -529,21 +394,9 @@
 		<value>icons/pvr/timers/recording.png</value>
   </variable>
 	<!-- Breadcrumbs -->
-	<variable name="BreadcrumbsVideoVar">
-		<value condition="Container.Content(movies) | String.StartsWith(container.folderpath,library://video/movies/) | String.StartsWith(container.folderpath,videodb://movies)">$LOCALIZE[20342]</value>
-		<value condition="Container.Content(musicvideos) | String.StartsWith(container.folderpath,library://video/musicvideos/) | String.StartsWith(container.folderpath,videodb://musicvideos)">$LOCALIZE[20389]</value>
-		<value condition="Container.Content(tvshows) | String.StartsWith(container.folderpath,library://video/tvshows/) | String.StartsWith(container.folderpath,videodb://tvshows)">$LOCALIZE[20343]</value>
-		<value condition="Container.Content(seasons)">$LOCALIZE[20343]</value>
-		<value condition="Container.Content(episodes)">$LOCALIZE[20343]</value>
-		<value>$LOCALIZE[3]</value>
-	</variable>
 	<variable name="BreadcrumbsPVRChannelsVar">
 		<value condition="Window.IsActive(TVChannels)">$LOCALIZE[19020] / $LOCALIZE[19019] / $INFO[Control.GetLabel(29)]</value>
 		<value>$LOCALIZE[19021] / $LOCALIZE[19019] / $INFO[Control.GetLabel(29)]</value>
-	</variable>
-	<variable name="BreadcrumbsPVRGuideVar">
-		<value condition="Window.IsActive(TVGuide)">$LOCALIZE[19020] / $LOCALIZE[19069] / $INFO[Control.GetLabel(30)]</value>
-		<value>$LOCALIZE[19021] / $LOCALIZE[19069] / $INFO[Control.GetLabel(30)]</value>
 	</variable>
 	<variable name="BreadcrumbsPVRRecordingsVar">
 		<value condition="Window.IsActive(TVRecordings) + String.Contains(Control.GetLabel(7),*)">$LOCALIZE[19020] / $LOCALIZE[19017]$INFO[Control.GetLabel(30), / ] - $LOCALIZE[19179]</value>
@@ -561,17 +414,8 @@
 		<value condition="Window.IsActive(TVSearch)">$LOCALIZE[19020] / $LOCALIZE[137]$INFO[Control.GetLabel(29), / ]$INFO[Control.GetLabel(30), ]</value>
 		<value>$LOCALIZE[19021] / $LOCALIZE[137]$INFO[Control.GetLabel(29), / ]$INFO[Control.GetLabel(30), ]</value>
 	</variable>
-	<variable name="BreadcrumbsPVRChannelsOSDVar">
-		<value condition="PVR.IsPlayingTV">$LOCALIZE[19020] / $LOCALIZE[19019] / $INFO[VideoPlayer.ChannelGroup]</value>
-		<value condition="PVR.IsPlayingRadio">$LOCALIZE[19021] / $LOCALIZE[19019] / $INFO[VideoPlayer.ChannelGroup]</value>
-		<value>$LOCALIZE[19019] / $INFO[VideoPlayer.ChannelGroup]</value>
-	</variable>
 	<variable name="BreadcrumbsGameVar">
 		<value>$LOCALIZE[15016]</value>
-	</variable>
-	<variable name="RepeatButtonColordiffuseVar">
-		<value condition="Control.HasFocus(704)">button_focus</value>
-		<value>FFFFFFFF</value>
 	</variable>
 	<variable name="PVRChannelMgrHeader">
 		<value condition="!String.IsEmpty(Window.Property(IsRadio))">$LOCALIZE[19199] - $LOCALIZE[19024]</value>
@@ -617,46 +461,15 @@
 		<value condition="VideoPlayer.Content(movies) | VideoPlayer.Content(livetv)">$INFO[VideoPlayer.Genre]</value>
 		<value condition="Player.HasAudio">$INFO[MusicPlayer.TrackNumber,,: ][COLOR=grey]$INFO[Player.Title][/COLOR]</value>
 	</variable>
-	<variable name="PVRTimerIcon">
-		<value condition="ListItem.IsRecording">icons/pvr/PVR-IsRecording.png</value>
-		<value condition="ListItem.HasReminder">icons/pvr/timers/bell.png</value>
-		<value condition="ListItem.HasTimerSchedule + ListItem.TimerHasError">icons/pvr/PVR-HasTimerScheduleError.png</value>
-		<value condition="ListItem.HasTimer + ListItem.TimerHasError">icons/pvr/PVR-HasTimerError.png</value>
-		<value condition="ListItem.HasTimerSchedule + ListItem.TimerHasConflict">icons/pvr/PVR-HasTimerScheduleConflict.png</value>
-		<value condition="ListItem.HasTimer + ListItem.TimerHasConflict">icons/pvr/PVR-HasTimerConflict.png</value>
-		<value condition="ListItem.HasRecording">icons/pvr/PVR-HasRecording.png</value>
-		<value condition="ListItem.HasTimerSchedule + !ListItem.TimerIsActive">icons/pvr/PVR-HasTimerScheduleDisabled.png</value>
-		<value condition="ListItem.HasTimer + !ListItem.TimerIsActive">icons/pvr/PVR-HasTimerDisabled.png</value>
-		<value condition="ListItem.HasTimerSchedule">icons/pvr/PVR-HasTimerSchedule.png</value>
-		<value condition="ListItem.HasTimer">icons/pvr/PVR-HasTimer.png</value>
-		<value condition="ListItem.IsPlayable">icons/pvr/PVR-HasArchive.png</value>
-	</variable>
 	<variable name="SeasonEpisodeLabel">
 		<value condition="String.IsEmpty(ListItem.EpisodeName)">$INFO[ListItem.Season,S]$INFO[ListItem.Episode,E]</value>
 		<value>$INFO[ListItem.Season,S]$INFO[ListItem.Episode,E,: ]</value>
-	</variable>
-	<variable name="FirstAiredLabel">
-		<value condition="String.IsEqual(ListItem.DBType,movie)">$LOCALIZE[20473]</value>
-		<value>$LOCALIZE[20416]</value>
-	</variable>
-	<variable name="PremieredLabel">
-		<value>$INFO[ListItem.Premiered,[COLOR grey]$LOCALIZE[20416]:[/COLOR] ,[CR]]</value>
 	</variable>
 	<variable name="FlagLabel">
 		<value condition="ListItem.IsPremiere">[B][COLOR button_focus]$LOCALIZE[838][/COLOR][/B]</value>
 		<value condition="ListItem.IsFinale">[B][COLOR button_focus]$LOCALIZE[849][/COLOR][/B]</value>
 		<value condition="ListItem.IsLive">[B][COLOR button_focus]$LOCALIZE[839][/COLOR][/B]</value>
 		<value condition="ListItem.IsNew">[B][COLOR button_focus]$LOCALIZE[842][/COLOR][/B]</value>
-	</variable>
-	<variable name="FlagDashLabel">
-		<value condition="ListItem.IsPremiere + String.IsEmpty(ListItem.Season) + String.IsEmpty(ListItem.Episode) + String.IsEmpty(ListItem.EpisodeName)">[B][COLOR button_focus]$LOCALIZE[838][/COLOR][/B]</value>
-		<value condition="ListItem.IsPremiere">[B][COLOR button_focus]$LOCALIZE[838][/COLOR][/B] - </value>
-		<value condition="ListItem.IsFinale + String.IsEmpty(ListItem.Season) + String.IsEmpty(ListItem.Episode) + String.IsEmpty(ListItem.EpisodeName)">[B][COLOR button_focus]$LOCALIZE[849][/COLOR][/B]</value>
-		<value condition="ListItem.IsFinale">[B][COLOR button_focus]$LOCALIZE[849][/COLOR][/B] - </value>
-		<value condition="ListItem.IsLive + String.IsEmpty(ListItem.Season) + String.IsEmpty(ListItem.Episode) + String.IsEmpty(ListItem.EpisodeName)">[B][COLOR button_focus]$LOCALIZE[839][/COLOR][/B]</value>
-		<value condition="ListItem.IsLive">[B][COLOR button_focus]$LOCALIZE[839][/COLOR][/B] - </value>
-		<value condition="ListItem.IsNew + String.IsEmpty(ListItem.Season) + String.IsEmpty(ListItem.Episode) + String.IsEmpty(ListItem.EpisodeName)">[B][COLOR button_focus]$LOCALIZE[842][/COLOR][/B]</value>
-		<value condition="ListItem.IsNew">[B][COLOR button_focus]$LOCALIZE[842][/COLOR][/B] - </value>
 	</variable>
 	<variable name="RecordingSizeLabel">
 		<value condition="!String.IsEmpty(ListItem.Size) + !String.IsEqual(ListItem.Size,0.00 B)">$INFO[ListItem.Size,[COLOR grey]$LOCALIZE[22031]:[/COLOR] ,[CR]]</value>
@@ -671,9 +484,6 @@
 	<variable name="VideoHWDecoder">
 		<value condition="Player.Process(videohwdecoder)">HW</value>
 		<value>SW</value>
-	</variable>
-	<variable name="AddonNewsVar">
-		<value condition="!String.IsEmpty(ListItem.AddonNews)">$LOCALIZE[31136]</value>
 	</variable>
 	<variable name="PVRNextProgrammeLabel">
 		<value condition="!String.IsEmpty(ListItem.NextStartTime) + !String.IsEmpty(ListItem.NextTitle)">[COLOR grey]$LOCALIZE[19031]:[/COLOR] $INFO[ListItem.NextStartTime]: $INFO[ListItem.NextTitle]</value>
@@ -694,10 +504,6 @@
 	<variable name="PVRInfoPanelDateDurationLabel">
 		<value condition="!String.IsEmpty(ListItem.StartDate) + !String.IsEmpty(ListItem.StartTime)">$INFO[ListItem.StartDate,[COLOR grey]$LOCALIZE[552]:[/COLOR] ,[CR]]$INFO[ListItem.StartTime,[COLOR grey]$LOCALIZE[555]:[/COLOR] ,[CR]]$INFO[ListItem.Duration,[COLOR grey]$LOCALIZE[180]:[/COLOR] ]</value>
 		<value>$INFO[ListItem.Date,[COLOR grey]$LOCALIZE[552]:[/COLOR] ,[CR]]$INFO[ListItem.Duration,[COLOR grey]$LOCALIZE[180]:[/COLOR] ]</value>
-	</variable>
-	<variable name="BackgroundOverlayTypeVar">
-		<value condition="String.IsEqual(Skin.String(background_overlay),0)">$LOCALIZE[231]</value>
-		<value>$INFO[Skin.String(background_overlay),$LOCALIZE[467] ]</value>
 	</variable>
 	<variable name="MasterModeLabel">
 		<value condition="!System.IsMaster">$LOCALIZE[20045]</value>
@@ -4045,446 +3851,6 @@
         <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5552] + Integer.IsGreater(Container(5552).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] + ![$EXP[SiloRow5551] + Integer.IsGreater(Container(5551).NumItems,0)] + ![$EXP[SiloRow5502] + Integer.IsGreater(Container(5502).NumItems,0)] + [!String.IsEmpty(Container(5552).ListItem.Art(clearlogo)) | !String.IsEmpty(Container(5552).ListItem.Art(tvshow.clearlogo))]"></value>
         <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5552] + Integer.IsGreater(Container(5552).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] + ![$EXP[SiloRow5551] + Integer.IsGreater(Container(5551).NumItems,0)] + ![$EXP[SiloRow5502] + Integer.IsGreater(Container(5502).NumItems,0)] + [String.IsEqual(Container(5552).ListItem.DBType,episode)]">$INFO[Container(5552).ListItem.TVShowTitle]</value>
         <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5552] + Integer.IsGreater(Container(5552).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] + ![$EXP[SiloRow5551] + Integer.IsGreater(Container(5551).NumItems,0)] + ![$EXP[SiloRow5502] + Integer.IsGreater(Container(5502).NumItems,0)]">$INFO[Container(5552).ListItem.Label]</value>
-    </variable>
-    <variable name="SiloMetaLine">
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5001) + [!String.IsEmpty(Container(5001).ListItem.Property(home.type))]">$INFO[Container(5001).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5001) + [String.IsEqual(Container(5001).ListItem.DBType,episode)]">$INFO[Container(5001).ListItem.Property(silo.code)]$INFO[Container(5001).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5001) + [!String.IsEmpty(Container(5001).ListItem.Property(silo.genre))]">$INFO[Container(5001).ListItem.Year]$INFO[Container(5001).ListItem.Property(silo.genre), · ,]$INFO[Container(5001).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5001)">$INFO[Container(5001).ListItem.Year]$INFO[Container(5001).ListItem.Art(silogenre), · ,]$INFO[Container(5001).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5002) + [!String.IsEmpty(Container(5002).ListItem.Property(home.type))]">$INFO[Container(5002).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5002) + [String.IsEqual(Container(5002).ListItem.DBType,episode)]">$INFO[Container(5002).ListItem.Property(silo.code)]$INFO[Container(5002).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5002) + [!String.IsEmpty(Container(5002).ListItem.Property(silo.genre))]">$INFO[Container(5002).ListItem.Year]$INFO[Container(5002).ListItem.Property(silo.genre), · ,]$INFO[Container(5002).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5002)">$INFO[Container(5002).ListItem.Year]$INFO[Container(5002).ListItem.Art(silogenre), · ,]$INFO[Container(5002).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5003) + [!String.IsEmpty(Container(5003).ListItem.Property(home.type))]">$INFO[Container(5003).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5003) + [String.IsEqual(Container(5003).ListItem.DBType,episode)]">$INFO[Container(5003).ListItem.Property(silo.code)]$INFO[Container(5003).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5003) + [!String.IsEmpty(Container(5003).ListItem.Property(silo.genre))]">$INFO[Container(5003).ListItem.Year]$INFO[Container(5003).ListItem.Property(silo.genre), · ,]$INFO[Container(5003).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5003)">$INFO[Container(5003).ListItem.Year]$INFO[Container(5003).ListItem.Art(silogenre), · ,]$INFO[Container(5003).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5004) + [!String.IsEmpty(Container(5004).ListItem.Property(home.type))]">$INFO[Container(5004).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5004) + [String.IsEqual(Container(5004).ListItem.DBType,episode)]">$INFO[Container(5004).ListItem.Property(silo.code)]$INFO[Container(5004).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5004) + [!String.IsEmpty(Container(5004).ListItem.Property(silo.genre))]">$INFO[Container(5004).ListItem.Year]$INFO[Container(5004).ListItem.Property(silo.genre), · ,]$INFO[Container(5004).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5004)">$INFO[Container(5004).ListItem.Year]$INFO[Container(5004).ListItem.Art(silogenre), · ,]$INFO[Container(5004).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5005) + [!String.IsEmpty(Container(5005).ListItem.Property(home.type))]">$INFO[Container(5005).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5005) + [String.IsEqual(Container(5005).ListItem.DBType,episode)]">$INFO[Container(5005).ListItem.Property(silo.code)]$INFO[Container(5005).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5005) + [!String.IsEmpty(Container(5005).ListItem.Property(silo.genre))]">$INFO[Container(5005).ListItem.Year]$INFO[Container(5005).ListItem.Property(silo.genre), · ,]$INFO[Container(5005).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5005)">$INFO[Container(5005).ListItem.Year]$INFO[Container(5005).ListItem.Art(silogenre), · ,]$INFO[Container(5005).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5006) + [!String.IsEmpty(Container(5006).ListItem.Property(home.type))]">$INFO[Container(5006).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5006) + [String.IsEqual(Container(5006).ListItem.DBType,episode)]">$INFO[Container(5006).ListItem.Property(silo.code)]$INFO[Container(5006).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5006) + [!String.IsEmpty(Container(5006).ListItem.Property(silo.genre))]">$INFO[Container(5006).ListItem.Year]$INFO[Container(5006).ListItem.Property(silo.genre), · ,]$INFO[Container(5006).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5006)">$INFO[Container(5006).ListItem.Year]$INFO[Container(5006).ListItem.Art(silogenre), · ,]$INFO[Container(5006).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5007) + [!String.IsEmpty(Container(5007).ListItem.Property(home.type))]">$INFO[Container(5007).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5007) + [String.IsEqual(Container(5007).ListItem.DBType,episode)]">$INFO[Container(5007).ListItem.Property(silo.code)]$INFO[Container(5007).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5007) + [!String.IsEmpty(Container(5007).ListItem.Property(silo.genre))]">$INFO[Container(5007).ListItem.Year]$INFO[Container(5007).ListItem.Property(silo.genre), · ,]$INFO[Container(5007).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5007)">$INFO[Container(5007).ListItem.Year]$INFO[Container(5007).ListItem.Art(silogenre), · ,]$INFO[Container(5007).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5008) + [!String.IsEmpty(Container(5008).ListItem.Property(home.type))]">$INFO[Container(5008).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5008) + [String.IsEqual(Container(5008).ListItem.DBType,episode)]">$INFO[Container(5008).ListItem.Property(silo.code)]$INFO[Container(5008).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5008) + [!String.IsEmpty(Container(5008).ListItem.Property(silo.genre))]">$INFO[Container(5008).ListItem.Year]$INFO[Container(5008).ListItem.Property(silo.genre), · ,]$INFO[Container(5008).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5008)">$INFO[Container(5008).ListItem.Year]$INFO[Container(5008).ListItem.Art(silogenre), · ,]$INFO[Container(5008).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5009) + [!String.IsEmpty(Container(5009).ListItem.Property(home.type))]">$INFO[Container(5009).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5009) + [String.IsEqual(Container(5009).ListItem.DBType,episode)]">$INFO[Container(5009).ListItem.Property(silo.code)]$INFO[Container(5009).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5009) + [!String.IsEmpty(Container(5009).ListItem.Property(silo.genre))]">$INFO[Container(5009).ListItem.Year]$INFO[Container(5009).ListItem.Property(silo.genre), · ,]$INFO[Container(5009).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5009)">$INFO[Container(5009).ListItem.Year]$INFO[Container(5009).ListItem.Art(silogenre), · ,]$INFO[Container(5009).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5010) + [!String.IsEmpty(Container(5010).ListItem.Property(home.type))]">$INFO[Container(5010).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5010) + [String.IsEqual(Container(5010).ListItem.DBType,episode)]">$INFO[Container(5010).ListItem.Property(silo.code)]$INFO[Container(5010).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5010) + [!String.IsEmpty(Container(5010).ListItem.Property(silo.genre))]">$INFO[Container(5010).ListItem.Year]$INFO[Container(5010).ListItem.Property(silo.genre), · ,]$INFO[Container(5010).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5010)">$INFO[Container(5010).ListItem.Year]$INFO[Container(5010).ListItem.Art(silogenre), · ,]$INFO[Container(5010).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5011) + [!String.IsEmpty(Container(5011).ListItem.Property(home.type))]">$INFO[Container(5011).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5011) + [String.IsEqual(Container(5011).ListItem.DBType,episode)]">$INFO[Container(5011).ListItem.Property(silo.code)]$INFO[Container(5011).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5011) + [!String.IsEmpty(Container(5011).ListItem.Property(silo.genre))]">$INFO[Container(5011).ListItem.Year]$INFO[Container(5011).ListItem.Property(silo.genre), · ,]$INFO[Container(5011).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5011)">$INFO[Container(5011).ListItem.Year]$INFO[Container(5011).ListItem.Art(silogenre), · ,]$INFO[Container(5011).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5012) + [!String.IsEmpty(Container(5012).ListItem.Property(home.type))]">$INFO[Container(5012).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5012) + [String.IsEqual(Container(5012).ListItem.DBType,episode)]">$INFO[Container(5012).ListItem.Property(silo.code)]$INFO[Container(5012).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5012) + [!String.IsEmpty(Container(5012).ListItem.Property(silo.genre))]">$INFO[Container(5012).ListItem.Year]$INFO[Container(5012).ListItem.Property(silo.genre), · ,]$INFO[Container(5012).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5012)">$INFO[Container(5012).ListItem.Year]$INFO[Container(5012).ListItem.Art(silogenre), · ,]$INFO[Container(5012).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5013) + [!String.IsEmpty(Container(5013).ListItem.Property(home.type))]">$INFO[Container(5013).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5013) + [String.IsEqual(Container(5013).ListItem.DBType,episode)]">$INFO[Container(5013).ListItem.Property(silo.code)]$INFO[Container(5013).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5013) + [!String.IsEmpty(Container(5013).ListItem.Property(silo.genre))]">$INFO[Container(5013).ListItem.Year]$INFO[Container(5013).ListItem.Property(silo.genre), · ,]$INFO[Container(5013).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5013)">$INFO[Container(5013).ListItem.Year]$INFO[Container(5013).ListItem.Art(silogenre), · ,]$INFO[Container(5013).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5014) + [!String.IsEmpty(Container(5014).ListItem.Property(home.type))]">$INFO[Container(5014).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5014) + [String.IsEqual(Container(5014).ListItem.DBType,episode)]">$INFO[Container(5014).ListItem.Property(silo.code)]$INFO[Container(5014).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5014) + [!String.IsEmpty(Container(5014).ListItem.Property(silo.genre))]">$INFO[Container(5014).ListItem.Year]$INFO[Container(5014).ListItem.Property(silo.genre), · ,]$INFO[Container(5014).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5014)">$INFO[Container(5014).ListItem.Year]$INFO[Container(5014).ListItem.Art(silogenre), · ,]$INFO[Container(5014).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5015) + [!String.IsEmpty(Container(5015).ListItem.Property(home.type))]">$INFO[Container(5015).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5015) + [String.IsEqual(Container(5015).ListItem.DBType,episode)]">$INFO[Container(5015).ListItem.Property(silo.code)]$INFO[Container(5015).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5015) + [!String.IsEmpty(Container(5015).ListItem.Property(silo.genre))]">$INFO[Container(5015).ListItem.Year]$INFO[Container(5015).ListItem.Property(silo.genre), · ,]$INFO[Container(5015).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5015)">$INFO[Container(5015).ListItem.Year]$INFO[Container(5015).ListItem.Art(silogenre), · ,]$INFO[Container(5015).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5016) + [!String.IsEmpty(Container(5016).ListItem.Property(home.type))]">$INFO[Container(5016).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5016) + [String.IsEqual(Container(5016).ListItem.DBType,episode)]">$INFO[Container(5016).ListItem.Property(silo.code)]$INFO[Container(5016).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5016) + [!String.IsEmpty(Container(5016).ListItem.Property(silo.genre))]">$INFO[Container(5016).ListItem.Year]$INFO[Container(5016).ListItem.Property(silo.genre), · ,]$INFO[Container(5016).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5016)">$INFO[Container(5016).ListItem.Year]$INFO[Container(5016).ListItem.Art(silogenre), · ,]$INFO[Container(5016).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5017) + [!String.IsEmpty(Container(5017).ListItem.Property(home.type))]">$INFO[Container(5017).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5017) + [String.IsEqual(Container(5017).ListItem.DBType,episode)]">$INFO[Container(5017).ListItem.Property(silo.code)]$INFO[Container(5017).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5017) + [!String.IsEmpty(Container(5017).ListItem.Property(silo.genre))]">$INFO[Container(5017).ListItem.Year]$INFO[Container(5017).ListItem.Property(silo.genre), · ,]$INFO[Container(5017).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5017)">$INFO[Container(5017).ListItem.Year]$INFO[Container(5017).ListItem.Art(silogenre), · ,]$INFO[Container(5017).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5018) + [!String.IsEmpty(Container(5018).ListItem.Property(home.type))]">$INFO[Container(5018).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5018) + [String.IsEqual(Container(5018).ListItem.DBType,episode)]">$INFO[Container(5018).ListItem.Property(silo.code)]$INFO[Container(5018).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5018) + [!String.IsEmpty(Container(5018).ListItem.Property(silo.genre))]">$INFO[Container(5018).ListItem.Year]$INFO[Container(5018).ListItem.Property(silo.genre), · ,]$INFO[Container(5018).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5018)">$INFO[Container(5018).ListItem.Year]$INFO[Container(5018).ListItem.Art(silogenre), · ,]$INFO[Container(5018).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5101) + [!String.IsEmpty(Container(5101).ListItem.Property(home.type))]">$INFO[Container(5101).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5101) + [String.IsEqual(Container(5101).ListItem.DBType,episode)]">$INFO[Container(5101).ListItem.Property(silo.code)]$INFO[Container(5101).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5101) + [!String.IsEmpty(Container(5101).ListItem.Property(silo.genre))]">$INFO[Container(5101).ListItem.Year]$INFO[Container(5101).ListItem.Property(silo.genre), · ,]$INFO[Container(5101).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5101)">$INFO[Container(5101).ListItem.Year]$INFO[Container(5101).ListItem.Art(silogenre), · ,]$INFO[Container(5101).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5151) + [!String.IsEmpty(Container(5151).ListItem.Property(home.type))]">$INFO[Container(5151).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5151) + [String.IsEqual(Container(5151).ListItem.DBType,episode)]">$INFO[Container(5151).ListItem.Property(silo.code)]$INFO[Container(5151).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5151) + [!String.IsEmpty(Container(5151).ListItem.Property(silo.genre))]">$INFO[Container(5151).ListItem.Year]$INFO[Container(5151).ListItem.Property(silo.genre), · ,]$INFO[Container(5151).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5151)">$INFO[Container(5151).ListItem.Year]$INFO[Container(5151).ListItem.Art(silogenre), · ,]$INFO[Container(5151).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5102) + [!String.IsEmpty(Container(5102).ListItem.Property(home.type))]">$INFO[Container(5102).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5102) + [String.IsEqual(Container(5102).ListItem.DBType,episode)]">$INFO[Container(5102).ListItem.Property(silo.code)]$INFO[Container(5102).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5102) + [!String.IsEmpty(Container(5102).ListItem.Property(silo.genre))]">$INFO[Container(5102).ListItem.Year]$INFO[Container(5102).ListItem.Property(silo.genre), · ,]$INFO[Container(5102).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5102)">$INFO[Container(5102).ListItem.Year]$INFO[Container(5102).ListItem.Art(silogenre), · ,]$INFO[Container(5102).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5152) + [!String.IsEmpty(Container(5152).ListItem.Property(home.type))]">$INFO[Container(5152).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5152) + [String.IsEqual(Container(5152).ListItem.DBType,episode)]">$INFO[Container(5152).ListItem.Property(silo.code)]$INFO[Container(5152).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5152) + [!String.IsEmpty(Container(5152).ListItem.Property(silo.genre))]">$INFO[Container(5152).ListItem.Year]$INFO[Container(5152).ListItem.Property(silo.genre), · ,]$INFO[Container(5152).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5152)">$INFO[Container(5152).ListItem.Year]$INFO[Container(5152).ListItem.Art(silogenre), · ,]$INFO[Container(5152).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5103) + [!String.IsEmpty(Container(5103).ListItem.Property(home.type))]">$INFO[Container(5103).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5103) + [String.IsEqual(Container(5103).ListItem.DBType,episode)]">$INFO[Container(5103).ListItem.Property(silo.code)]$INFO[Container(5103).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5103) + [!String.IsEmpty(Container(5103).ListItem.Property(silo.genre))]">$INFO[Container(5103).ListItem.Year]$INFO[Container(5103).ListItem.Property(silo.genre), · ,]$INFO[Container(5103).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5103)">$INFO[Container(5103).ListItem.Year]$INFO[Container(5103).ListItem.Art(silogenre), · ,]$INFO[Container(5103).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5153) + [!String.IsEmpty(Container(5153).ListItem.Property(home.type))]">$INFO[Container(5153).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5153) + [String.IsEqual(Container(5153).ListItem.DBType,episode)]">$INFO[Container(5153).ListItem.Property(silo.code)]$INFO[Container(5153).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5153) + [!String.IsEmpty(Container(5153).ListItem.Property(silo.genre))]">$INFO[Container(5153).ListItem.Year]$INFO[Container(5153).ListItem.Property(silo.genre), · ,]$INFO[Container(5153).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5153)">$INFO[Container(5153).ListItem.Year]$INFO[Container(5153).ListItem.Art(silogenre), · ,]$INFO[Container(5153).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5104) + [!String.IsEmpty(Container(5104).ListItem.Property(home.type))]">$INFO[Container(5104).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5104) + [String.IsEqual(Container(5104).ListItem.DBType,episode)]">$INFO[Container(5104).ListItem.Property(silo.code)]$INFO[Container(5104).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5104) + [!String.IsEmpty(Container(5104).ListItem.Property(silo.genre))]">$INFO[Container(5104).ListItem.Year]$INFO[Container(5104).ListItem.Property(silo.genre), · ,]$INFO[Container(5104).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5104)">$INFO[Container(5104).ListItem.Year]$INFO[Container(5104).ListItem.Art(silogenre), · ,]$INFO[Container(5104).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5154) + [!String.IsEmpty(Container(5154).ListItem.Property(home.type))]">$INFO[Container(5154).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5154) + [String.IsEqual(Container(5154).ListItem.DBType,episode)]">$INFO[Container(5154).ListItem.Property(silo.code)]$INFO[Container(5154).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5154) + [!String.IsEmpty(Container(5154).ListItem.Property(silo.genre))]">$INFO[Container(5154).ListItem.Year]$INFO[Container(5154).ListItem.Property(silo.genre), · ,]$INFO[Container(5154).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5154)">$INFO[Container(5154).ListItem.Year]$INFO[Container(5154).ListItem.Art(silogenre), · ,]$INFO[Container(5154).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5105) + [!String.IsEmpty(Container(5105).ListItem.Property(home.type))]">$INFO[Container(5105).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5105) + [String.IsEqual(Container(5105).ListItem.DBType,episode)]">$INFO[Container(5105).ListItem.Property(silo.code)]$INFO[Container(5105).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5105) + [!String.IsEmpty(Container(5105).ListItem.Property(silo.genre))]">$INFO[Container(5105).ListItem.Year]$INFO[Container(5105).ListItem.Property(silo.genre), · ,]$INFO[Container(5105).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5105)">$INFO[Container(5105).ListItem.Year]$INFO[Container(5105).ListItem.Art(silogenre), · ,]$INFO[Container(5105).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5155) + [!String.IsEmpty(Container(5155).ListItem.Property(home.type))]">$INFO[Container(5155).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5155) + [String.IsEqual(Container(5155).ListItem.DBType,episode)]">$INFO[Container(5155).ListItem.Property(silo.code)]$INFO[Container(5155).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5155) + [!String.IsEmpty(Container(5155).ListItem.Property(silo.genre))]">$INFO[Container(5155).ListItem.Year]$INFO[Container(5155).ListItem.Property(silo.genre), · ,]$INFO[Container(5155).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5155)">$INFO[Container(5155).ListItem.Year]$INFO[Container(5155).ListItem.Art(silogenre), · ,]$INFO[Container(5155).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5106) + [!String.IsEmpty(Container(5106).ListItem.Property(home.type))]">$INFO[Container(5106).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5106) + [String.IsEqual(Container(5106).ListItem.DBType,episode)]">$INFO[Container(5106).ListItem.Property(silo.code)]$INFO[Container(5106).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5106) + [!String.IsEmpty(Container(5106).ListItem.Property(silo.genre))]">$INFO[Container(5106).ListItem.Year]$INFO[Container(5106).ListItem.Property(silo.genre), · ,]$INFO[Container(5106).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5106)">$INFO[Container(5106).ListItem.Year]$INFO[Container(5106).ListItem.Art(silogenre), · ,]$INFO[Container(5106).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5156) + [!String.IsEmpty(Container(5156).ListItem.Property(home.type))]">$INFO[Container(5156).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5156) + [String.IsEqual(Container(5156).ListItem.DBType,episode)]">$INFO[Container(5156).ListItem.Property(silo.code)]$INFO[Container(5156).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5156) + [!String.IsEmpty(Container(5156).ListItem.Property(silo.genre))]">$INFO[Container(5156).ListItem.Year]$INFO[Container(5156).ListItem.Property(silo.genre), · ,]$INFO[Container(5156).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5156)">$INFO[Container(5156).ListItem.Year]$INFO[Container(5156).ListItem.Art(silogenre), · ,]$INFO[Container(5156).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5107) + [!String.IsEmpty(Container(5107).ListItem.Property(home.type))]">$INFO[Container(5107).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5107) + [String.IsEqual(Container(5107).ListItem.DBType,episode)]">$INFO[Container(5107).ListItem.Property(silo.code)]$INFO[Container(5107).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5107) + [!String.IsEmpty(Container(5107).ListItem.Property(silo.genre))]">$INFO[Container(5107).ListItem.Year]$INFO[Container(5107).ListItem.Property(silo.genre), · ,]$INFO[Container(5107).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5107)">$INFO[Container(5107).ListItem.Year]$INFO[Container(5107).ListItem.Art(silogenre), · ,]$INFO[Container(5107).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5157) + [!String.IsEmpty(Container(5157).ListItem.Property(home.type))]">$INFO[Container(5157).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5157) + [String.IsEqual(Container(5157).ListItem.DBType,episode)]">$INFO[Container(5157).ListItem.Property(silo.code)]$INFO[Container(5157).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5157) + [!String.IsEmpty(Container(5157).ListItem.Property(silo.genre))]">$INFO[Container(5157).ListItem.Year]$INFO[Container(5157).ListItem.Property(silo.genre), · ,]$INFO[Container(5157).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5157)">$INFO[Container(5157).ListItem.Year]$INFO[Container(5157).ListItem.Art(silogenre), · ,]$INFO[Container(5157).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5108) + [!String.IsEmpty(Container(5108).ListItem.Property(home.type))]">$INFO[Container(5108).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5108) + [String.IsEqual(Container(5108).ListItem.DBType,episode)]">$INFO[Container(5108).ListItem.Property(silo.code)]$INFO[Container(5108).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5108) + [!String.IsEmpty(Container(5108).ListItem.Property(silo.genre))]">$INFO[Container(5108).ListItem.Year]$INFO[Container(5108).ListItem.Property(silo.genre), · ,]$INFO[Container(5108).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5108)">$INFO[Container(5108).ListItem.Year]$INFO[Container(5108).ListItem.Art(silogenre), · ,]$INFO[Container(5108).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5158) + [!String.IsEmpty(Container(5158).ListItem.Property(home.type))]">$INFO[Container(5158).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5158) + [String.IsEqual(Container(5158).ListItem.DBType,episode)]">$INFO[Container(5158).ListItem.Property(silo.code)]$INFO[Container(5158).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5158) + [!String.IsEmpty(Container(5158).ListItem.Property(silo.genre))]">$INFO[Container(5158).ListItem.Year]$INFO[Container(5158).ListItem.Property(silo.genre), · ,]$INFO[Container(5158).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5158)">$INFO[Container(5158).ListItem.Year]$INFO[Container(5158).ListItem.Art(silogenre), · ,]$INFO[Container(5158).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5201) + [!String.IsEmpty(Container(5201).ListItem.Property(home.type))]">$INFO[Container(5201).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5201) + [String.IsEqual(Container(5201).ListItem.DBType,episode)]">$INFO[Container(5201).ListItem.Property(silo.code)]$INFO[Container(5201).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5201) + [!String.IsEmpty(Container(5201).ListItem.Property(silo.genre))]">$INFO[Container(5201).ListItem.Year]$INFO[Container(5201).ListItem.Property(silo.genre), · ,]$INFO[Container(5201).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5201)">$INFO[Container(5201).ListItem.Year]$INFO[Container(5201).ListItem.Art(silogenre), · ,]$INFO[Container(5201).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5251) + [!String.IsEmpty(Container(5251).ListItem.Property(home.type))]">$INFO[Container(5251).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5251) + [String.IsEqual(Container(5251).ListItem.DBType,episode)]">$INFO[Container(5251).ListItem.Property(silo.code)]$INFO[Container(5251).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5251) + [!String.IsEmpty(Container(5251).ListItem.Property(silo.genre))]">$INFO[Container(5251).ListItem.Year]$INFO[Container(5251).ListItem.Property(silo.genre), · ,]$INFO[Container(5251).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5251)">$INFO[Container(5251).ListItem.Year]$INFO[Container(5251).ListItem.Art(silogenre), · ,]$INFO[Container(5251).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5202) + [!String.IsEmpty(Container(5202).ListItem.Property(home.type))]">$INFO[Container(5202).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5202) + [String.IsEqual(Container(5202).ListItem.DBType,episode)]">$INFO[Container(5202).ListItem.Property(silo.code)]$INFO[Container(5202).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5202) + [!String.IsEmpty(Container(5202).ListItem.Property(silo.genre))]">$INFO[Container(5202).ListItem.Year]$INFO[Container(5202).ListItem.Property(silo.genre), · ,]$INFO[Container(5202).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5202)">$INFO[Container(5202).ListItem.Year]$INFO[Container(5202).ListItem.Art(silogenre), · ,]$INFO[Container(5202).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5252) + [!String.IsEmpty(Container(5252).ListItem.Property(home.type))]">$INFO[Container(5252).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5252) + [String.IsEqual(Container(5252).ListItem.DBType,episode)]">$INFO[Container(5252).ListItem.Property(silo.code)]$INFO[Container(5252).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5252) + [!String.IsEmpty(Container(5252).ListItem.Property(silo.genre))]">$INFO[Container(5252).ListItem.Year]$INFO[Container(5252).ListItem.Property(silo.genre), · ,]$INFO[Container(5252).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5252)">$INFO[Container(5252).ListItem.Year]$INFO[Container(5252).ListItem.Art(silogenre), · ,]$INFO[Container(5252).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5203) + [!String.IsEmpty(Container(5203).ListItem.Property(home.type))]">$INFO[Container(5203).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5203) + [String.IsEqual(Container(5203).ListItem.DBType,episode)]">$INFO[Container(5203).ListItem.Property(silo.code)]$INFO[Container(5203).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5203) + [!String.IsEmpty(Container(5203).ListItem.Property(silo.genre))]">$INFO[Container(5203).ListItem.Year]$INFO[Container(5203).ListItem.Property(silo.genre), · ,]$INFO[Container(5203).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5203)">$INFO[Container(5203).ListItem.Year]$INFO[Container(5203).ListItem.Art(silogenre), · ,]$INFO[Container(5203).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5253) + [!String.IsEmpty(Container(5253).ListItem.Property(home.type))]">$INFO[Container(5253).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5253) + [String.IsEqual(Container(5253).ListItem.DBType,episode)]">$INFO[Container(5253).ListItem.Property(silo.code)]$INFO[Container(5253).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5253) + [!String.IsEmpty(Container(5253).ListItem.Property(silo.genre))]">$INFO[Container(5253).ListItem.Year]$INFO[Container(5253).ListItem.Property(silo.genre), · ,]$INFO[Container(5253).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5253)">$INFO[Container(5253).ListItem.Year]$INFO[Container(5253).ListItem.Art(silogenre), · ,]$INFO[Container(5253).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5204) + [!String.IsEmpty(Container(5204).ListItem.Property(home.type))]">$INFO[Container(5204).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5204) + [String.IsEqual(Container(5204).ListItem.DBType,episode)]">$INFO[Container(5204).ListItem.Property(silo.code)]$INFO[Container(5204).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5204) + [!String.IsEmpty(Container(5204).ListItem.Property(silo.genre))]">$INFO[Container(5204).ListItem.Year]$INFO[Container(5204).ListItem.Property(silo.genre), · ,]$INFO[Container(5204).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5204)">$INFO[Container(5204).ListItem.Year]$INFO[Container(5204).ListItem.Art(silogenre), · ,]$INFO[Container(5204).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5254) + [!String.IsEmpty(Container(5254).ListItem.Property(home.type))]">$INFO[Container(5254).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5254) + [String.IsEqual(Container(5254).ListItem.DBType,episode)]">$INFO[Container(5254).ListItem.Property(silo.code)]$INFO[Container(5254).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5254) + [!String.IsEmpty(Container(5254).ListItem.Property(silo.genre))]">$INFO[Container(5254).ListItem.Year]$INFO[Container(5254).ListItem.Property(silo.genre), · ,]$INFO[Container(5254).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5254)">$INFO[Container(5254).ListItem.Year]$INFO[Container(5254).ListItem.Art(silogenre), · ,]$INFO[Container(5254).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5205) + [!String.IsEmpty(Container(5205).ListItem.Property(home.type))]">$INFO[Container(5205).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5205) + [String.IsEqual(Container(5205).ListItem.DBType,episode)]">$INFO[Container(5205).ListItem.Property(silo.code)]$INFO[Container(5205).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5205) + [!String.IsEmpty(Container(5205).ListItem.Property(silo.genre))]">$INFO[Container(5205).ListItem.Year]$INFO[Container(5205).ListItem.Property(silo.genre), · ,]$INFO[Container(5205).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5205)">$INFO[Container(5205).ListItem.Year]$INFO[Container(5205).ListItem.Art(silogenre), · ,]$INFO[Container(5205).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5255) + [!String.IsEmpty(Container(5255).ListItem.Property(home.type))]">$INFO[Container(5255).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5255) + [String.IsEqual(Container(5255).ListItem.DBType,episode)]">$INFO[Container(5255).ListItem.Property(silo.code)]$INFO[Container(5255).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5255) + [!String.IsEmpty(Container(5255).ListItem.Property(silo.genre))]">$INFO[Container(5255).ListItem.Year]$INFO[Container(5255).ListItem.Property(silo.genre), · ,]$INFO[Container(5255).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5255)">$INFO[Container(5255).ListItem.Year]$INFO[Container(5255).ListItem.Art(silogenre), · ,]$INFO[Container(5255).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5206) + [!String.IsEmpty(Container(5206).ListItem.Property(home.type))]">$INFO[Container(5206).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5206) + [String.IsEqual(Container(5206).ListItem.DBType,episode)]">$INFO[Container(5206).ListItem.Property(silo.code)]$INFO[Container(5206).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5206) + [!String.IsEmpty(Container(5206).ListItem.Property(silo.genre))]">$INFO[Container(5206).ListItem.Year]$INFO[Container(5206).ListItem.Property(silo.genre), · ,]$INFO[Container(5206).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5206)">$INFO[Container(5206).ListItem.Year]$INFO[Container(5206).ListItem.Art(silogenre), · ,]$INFO[Container(5206).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5256) + [!String.IsEmpty(Container(5256).ListItem.Property(home.type))]">$INFO[Container(5256).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5256) + [String.IsEqual(Container(5256).ListItem.DBType,episode)]">$INFO[Container(5256).ListItem.Property(silo.code)]$INFO[Container(5256).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5256) + [!String.IsEmpty(Container(5256).ListItem.Property(silo.genre))]">$INFO[Container(5256).ListItem.Year]$INFO[Container(5256).ListItem.Property(silo.genre), · ,]$INFO[Container(5256).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5256)">$INFO[Container(5256).ListItem.Year]$INFO[Container(5256).ListItem.Art(silogenre), · ,]$INFO[Container(5256).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5207) + [!String.IsEmpty(Container(5207).ListItem.Property(home.type))]">$INFO[Container(5207).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5207) + [String.IsEqual(Container(5207).ListItem.DBType,episode)]">$INFO[Container(5207).ListItem.Property(silo.code)]$INFO[Container(5207).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5207) + [!String.IsEmpty(Container(5207).ListItem.Property(silo.genre))]">$INFO[Container(5207).ListItem.Year]$INFO[Container(5207).ListItem.Property(silo.genre), · ,]$INFO[Container(5207).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5207)">$INFO[Container(5207).ListItem.Year]$INFO[Container(5207).ListItem.Art(silogenre), · ,]$INFO[Container(5207).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5257) + [!String.IsEmpty(Container(5257).ListItem.Property(home.type))]">$INFO[Container(5257).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5257) + [String.IsEqual(Container(5257).ListItem.DBType,episode)]">$INFO[Container(5257).ListItem.Property(silo.code)]$INFO[Container(5257).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5257) + [!String.IsEmpty(Container(5257).ListItem.Property(silo.genre))]">$INFO[Container(5257).ListItem.Year]$INFO[Container(5257).ListItem.Property(silo.genre), · ,]$INFO[Container(5257).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5257)">$INFO[Container(5257).ListItem.Year]$INFO[Container(5257).ListItem.Art(silogenre), · ,]$INFO[Container(5257).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5208) + [!String.IsEmpty(Container(5208).ListItem.Property(home.type))]">$INFO[Container(5208).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5208) + [String.IsEqual(Container(5208).ListItem.DBType,episode)]">$INFO[Container(5208).ListItem.Property(silo.code)]$INFO[Container(5208).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5208) + [!String.IsEmpty(Container(5208).ListItem.Property(silo.genre))]">$INFO[Container(5208).ListItem.Year]$INFO[Container(5208).ListItem.Property(silo.genre), · ,]$INFO[Container(5208).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5208)">$INFO[Container(5208).ListItem.Year]$INFO[Container(5208).ListItem.Art(silogenre), · ,]$INFO[Container(5208).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5258) + [!String.IsEmpty(Container(5258).ListItem.Property(home.type))]">$INFO[Container(5258).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5258) + [String.IsEqual(Container(5258).ListItem.DBType,episode)]">$INFO[Container(5258).ListItem.Property(silo.code)]$INFO[Container(5258).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5258) + [!String.IsEmpty(Container(5258).ListItem.Property(silo.genre))]">$INFO[Container(5258).ListItem.Year]$INFO[Container(5258).ListItem.Property(silo.genre), · ,]$INFO[Container(5258).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5258)">$INFO[Container(5258).ListItem.Year]$INFO[Container(5258).ListItem.Art(silogenre), · ,]$INFO[Container(5258).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5301) + [!String.IsEmpty(Container(5301).ListItem.Property(home.type))]">$INFO[Container(5301).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5301) + [String.IsEqual(Container(5301).ListItem.DBType,episode)]">$INFO[Container(5301).ListItem.Property(silo.code)]$INFO[Container(5301).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5301) + [!String.IsEmpty(Container(5301).ListItem.Property(silo.genre))]">$INFO[Container(5301).ListItem.Year]$INFO[Container(5301).ListItem.Property(silo.genre), · ,]$INFO[Container(5301).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5301)">$INFO[Container(5301).ListItem.Year]$INFO[Container(5301).ListItem.Art(silogenre), · ,]$INFO[Container(5301).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5302) + [!String.IsEmpty(Container(5302).ListItem.Property(home.type))]">$INFO[Container(5302).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5302) + [String.IsEqual(Container(5302).ListItem.DBType,episode)]">$INFO[Container(5302).ListItem.Property(silo.code)]$INFO[Container(5302).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5302) + [!String.IsEmpty(Container(5302).ListItem.Property(silo.genre))]">$INFO[Container(5302).ListItem.Year]$INFO[Container(5302).ListItem.Property(silo.genre), · ,]$INFO[Container(5302).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5302)">$INFO[Container(5302).ListItem.Year]$INFO[Container(5302).ListItem.Art(silogenre), · ,]$INFO[Container(5302).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5303) + [!String.IsEmpty(Container(5303).ListItem.Property(home.type))]">$INFO[Container(5303).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5303) + [String.IsEqual(Container(5303).ListItem.DBType,episode)]">$INFO[Container(5303).ListItem.Property(silo.code)]$INFO[Container(5303).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5303) + [!String.IsEmpty(Container(5303).ListItem.Property(silo.genre))]">$INFO[Container(5303).ListItem.Year]$INFO[Container(5303).ListItem.Property(silo.genre), · ,]$INFO[Container(5303).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5303)">$INFO[Container(5303).ListItem.Year]$INFO[Container(5303).ListItem.Art(silogenre), · ,]$INFO[Container(5303).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5304) + [!String.IsEmpty(Container(5304).ListItem.Property(home.type))]">$INFO[Container(5304).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5304) + [String.IsEqual(Container(5304).ListItem.DBType,episode)]">$INFO[Container(5304).ListItem.Property(silo.code)]$INFO[Container(5304).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5304) + [!String.IsEmpty(Container(5304).ListItem.Property(silo.genre))]">$INFO[Container(5304).ListItem.Year]$INFO[Container(5304).ListItem.Property(silo.genre), · ,]$INFO[Container(5304).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5304)">$INFO[Container(5304).ListItem.Year]$INFO[Container(5304).ListItem.Art(silogenre), · ,]$INFO[Container(5304).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5305) + [!String.IsEmpty(Container(5305).ListItem.Property(home.type))]">$INFO[Container(5305).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5305) + [String.IsEqual(Container(5305).ListItem.DBType,episode)]">$INFO[Container(5305).ListItem.Property(silo.code)]$INFO[Container(5305).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5305) + [!String.IsEmpty(Container(5305).ListItem.Property(silo.genre))]">$INFO[Container(5305).ListItem.Year]$INFO[Container(5305).ListItem.Property(silo.genre), · ,]$INFO[Container(5305).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5305)">$INFO[Container(5305).ListItem.Year]$INFO[Container(5305).ListItem.Art(silogenre), · ,]$INFO[Container(5305).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5306) + [!String.IsEmpty(Container(5306).ListItem.Property(home.type))]">$INFO[Container(5306).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5306) + [String.IsEqual(Container(5306).ListItem.DBType,episode)]">$INFO[Container(5306).ListItem.Property(silo.code)]$INFO[Container(5306).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5306) + [!String.IsEmpty(Container(5306).ListItem.Property(silo.genre))]">$INFO[Container(5306).ListItem.Year]$INFO[Container(5306).ListItem.Property(silo.genre), · ,]$INFO[Container(5306).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5306)">$INFO[Container(5306).ListItem.Year]$INFO[Container(5306).ListItem.Art(silogenre), · ,]$INFO[Container(5306).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5307) + [!String.IsEmpty(Container(5307).ListItem.Property(home.type))]">$INFO[Container(5307).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5307) + [String.IsEqual(Container(5307).ListItem.DBType,episode)]">$INFO[Container(5307).ListItem.Property(silo.code)]$INFO[Container(5307).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5307) + [!String.IsEmpty(Container(5307).ListItem.Property(silo.genre))]">$INFO[Container(5307).ListItem.Year]$INFO[Container(5307).ListItem.Property(silo.genre), · ,]$INFO[Container(5307).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5307)">$INFO[Container(5307).ListItem.Year]$INFO[Container(5307).ListItem.Art(silogenre), · ,]$INFO[Container(5307).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5308) + [!String.IsEmpty(Container(5308).ListItem.Property(home.type))]">$INFO[Container(5308).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5308) + [String.IsEqual(Container(5308).ListItem.DBType,episode)]">$INFO[Container(5308).ListItem.Property(silo.code)]$INFO[Container(5308).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5308) + [!String.IsEmpty(Container(5308).ListItem.Property(silo.genre))]">$INFO[Container(5308).ListItem.Year]$INFO[Container(5308).ListItem.Property(silo.genre), · ,]$INFO[Container(5308).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5308)">$INFO[Container(5308).ListItem.Year]$INFO[Container(5308).ListItem.Art(silogenre), · ,]$INFO[Container(5308).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5309) + [!String.IsEmpty(Container(5309).ListItem.Property(home.type))]">$INFO[Container(5309).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5309) + [String.IsEqual(Container(5309).ListItem.DBType,episode)]">$INFO[Container(5309).ListItem.Property(silo.code)]$INFO[Container(5309).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5309) + [!String.IsEmpty(Container(5309).ListItem.Property(silo.genre))]">$INFO[Container(5309).ListItem.Year]$INFO[Container(5309).ListItem.Property(silo.genre), · ,]$INFO[Container(5309).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5309)">$INFO[Container(5309).ListItem.Year]$INFO[Container(5309).ListItem.Art(silogenre), · ,]$INFO[Container(5309).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5310) + [!String.IsEmpty(Container(5310).ListItem.Property(home.type))]">$INFO[Container(5310).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5310) + [String.IsEqual(Container(5310).ListItem.DBType,episode)]">$INFO[Container(5310).ListItem.Property(silo.code)]$INFO[Container(5310).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5310) + [!String.IsEmpty(Container(5310).ListItem.Property(silo.genre))]">$INFO[Container(5310).ListItem.Year]$INFO[Container(5310).ListItem.Property(silo.genre), · ,]$INFO[Container(5310).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5310)">$INFO[Container(5310).ListItem.Year]$INFO[Container(5310).ListItem.Art(silogenre), · ,]$INFO[Container(5310).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5311) + [!String.IsEmpty(Container(5311).ListItem.Property(home.type))]">$INFO[Container(5311).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5311) + [String.IsEqual(Container(5311).ListItem.DBType,episode)]">$INFO[Container(5311).ListItem.Property(silo.code)]$INFO[Container(5311).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5311) + [!String.IsEmpty(Container(5311).ListItem.Property(silo.genre))]">$INFO[Container(5311).ListItem.Year]$INFO[Container(5311).ListItem.Property(silo.genre), · ,]$INFO[Container(5311).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5311)">$INFO[Container(5311).ListItem.Year]$INFO[Container(5311).ListItem.Art(silogenre), · ,]$INFO[Container(5311).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5312) + [!String.IsEmpty(Container(5312).ListItem.Property(home.type))]">$INFO[Container(5312).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5312) + [String.IsEqual(Container(5312).ListItem.DBType,episode)]">$INFO[Container(5312).ListItem.Property(silo.code)]$INFO[Container(5312).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5312) + [!String.IsEmpty(Container(5312).ListItem.Property(silo.genre))]">$INFO[Container(5312).ListItem.Year]$INFO[Container(5312).ListItem.Property(silo.genre), · ,]$INFO[Container(5312).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5312)">$INFO[Container(5312).ListItem.Year]$INFO[Container(5312).ListItem.Art(silogenre), · ,]$INFO[Container(5312).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5401) + [!String.IsEmpty(Container(5401).ListItem.Property(home.type))]">$INFO[Container(5401).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5401) + [String.IsEqual(Container(5401).ListItem.DBType,episode)]">$INFO[Container(5401).ListItem.Property(silo.code)]$INFO[Container(5401).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5401) + [!String.IsEmpty(Container(5401).ListItem.Property(silo.genre))]">$INFO[Container(5401).ListItem.Year]$INFO[Container(5401).ListItem.Property(silo.genre), · ,]$INFO[Container(5401).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5401)">$INFO[Container(5401).ListItem.Year]$INFO[Container(5401).ListItem.Art(silogenre), · ,]$INFO[Container(5401).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5402) + [!String.IsEmpty(Container(5402).ListItem.Property(home.type))]">$INFO[Container(5402).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5402) + [String.IsEqual(Container(5402).ListItem.DBType,episode)]">$INFO[Container(5402).ListItem.Property(silo.code)]$INFO[Container(5402).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5402) + [!String.IsEmpty(Container(5402).ListItem.Property(silo.genre))]">$INFO[Container(5402).ListItem.Year]$INFO[Container(5402).ListItem.Property(silo.genre), · ,]$INFO[Container(5402).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5402)">$INFO[Container(5402).ListItem.Year]$INFO[Container(5402).ListItem.Art(silogenre), · ,]$INFO[Container(5402).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5403) + [!String.IsEmpty(Container(5403).ListItem.Property(home.type))]">$INFO[Container(5403).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5403) + [String.IsEqual(Container(5403).ListItem.DBType,episode)]">$INFO[Container(5403).ListItem.Property(silo.code)]$INFO[Container(5403).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5403) + [!String.IsEmpty(Container(5403).ListItem.Property(silo.genre))]">$INFO[Container(5403).ListItem.Year]$INFO[Container(5403).ListItem.Property(silo.genre), · ,]$INFO[Container(5403).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5403)">$INFO[Container(5403).ListItem.Year]$INFO[Container(5403).ListItem.Art(silogenre), · ,]$INFO[Container(5403).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5404) + [!String.IsEmpty(Container(5404).ListItem.Property(home.type))]">$INFO[Container(5404).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5404) + [String.IsEqual(Container(5404).ListItem.DBType,episode)]">$INFO[Container(5404).ListItem.Property(silo.code)]$INFO[Container(5404).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5404) + [!String.IsEmpty(Container(5404).ListItem.Property(silo.genre))]">$INFO[Container(5404).ListItem.Year]$INFO[Container(5404).ListItem.Property(silo.genre), · ,]$INFO[Container(5404).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5404)">$INFO[Container(5404).ListItem.Year]$INFO[Container(5404).ListItem.Art(silogenre), · ,]$INFO[Container(5404).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5405) + [!String.IsEmpty(Container(5405).ListItem.Property(home.type))]">$INFO[Container(5405).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5405) + [String.IsEqual(Container(5405).ListItem.DBType,episode)]">$INFO[Container(5405).ListItem.Property(silo.code)]$INFO[Container(5405).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5405) + [!String.IsEmpty(Container(5405).ListItem.Property(silo.genre))]">$INFO[Container(5405).ListItem.Year]$INFO[Container(5405).ListItem.Property(silo.genre), · ,]$INFO[Container(5405).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5405)">$INFO[Container(5405).ListItem.Year]$INFO[Container(5405).ListItem.Art(silogenre), · ,]$INFO[Container(5405).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5406) + [!String.IsEmpty(Container(5406).ListItem.Property(home.type))]">$INFO[Container(5406).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5406) + [String.IsEqual(Container(5406).ListItem.DBType,episode)]">$INFO[Container(5406).ListItem.Property(silo.code)]$INFO[Container(5406).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5406) + [!String.IsEmpty(Container(5406).ListItem.Property(silo.genre))]">$INFO[Container(5406).ListItem.Year]$INFO[Container(5406).ListItem.Property(silo.genre), · ,]$INFO[Container(5406).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5406)">$INFO[Container(5406).ListItem.Year]$INFO[Container(5406).ListItem.Art(silogenre), · ,]$INFO[Container(5406).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5407) + [!String.IsEmpty(Container(5407).ListItem.Property(home.type))]">$INFO[Container(5407).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5407) + [String.IsEqual(Container(5407).ListItem.DBType,episode)]">$INFO[Container(5407).ListItem.Property(silo.code)]$INFO[Container(5407).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5407) + [!String.IsEmpty(Container(5407).ListItem.Property(silo.genre))]">$INFO[Container(5407).ListItem.Year]$INFO[Container(5407).ListItem.Property(silo.genre), · ,]$INFO[Container(5407).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5407)">$INFO[Container(5407).ListItem.Year]$INFO[Container(5407).ListItem.Art(silogenre), · ,]$INFO[Container(5407).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5408) + [!String.IsEmpty(Container(5408).ListItem.Property(home.type))]">$INFO[Container(5408).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5408) + [String.IsEqual(Container(5408).ListItem.DBType,episode)]">$INFO[Container(5408).ListItem.Property(silo.code)]$INFO[Container(5408).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5408) + [!String.IsEmpty(Container(5408).ListItem.Property(silo.genre))]">$INFO[Container(5408).ListItem.Year]$INFO[Container(5408).ListItem.Property(silo.genre), · ,]$INFO[Container(5408).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5408)">$INFO[Container(5408).ListItem.Year]$INFO[Container(5408).ListItem.Art(silogenre), · ,]$INFO[Container(5408).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5409) + [!String.IsEmpty(Container(5409).ListItem.Property(home.type))]">$INFO[Container(5409).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5409) + [String.IsEqual(Container(5409).ListItem.DBType,episode)]">$INFO[Container(5409).ListItem.Property(silo.code)]$INFO[Container(5409).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5409) + [!String.IsEmpty(Container(5409).ListItem.Property(silo.genre))]">$INFO[Container(5409).ListItem.Year]$INFO[Container(5409).ListItem.Property(silo.genre), · ,]$INFO[Container(5409).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5409)">$INFO[Container(5409).ListItem.Year]$INFO[Container(5409).ListItem.Art(silogenre), · ,]$INFO[Container(5409).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5410) + [!String.IsEmpty(Container(5410).ListItem.Property(home.type))]">$INFO[Container(5410).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5410) + [String.IsEqual(Container(5410).ListItem.DBType,episode)]">$INFO[Container(5410).ListItem.Property(silo.code)]$INFO[Container(5410).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5410) + [!String.IsEmpty(Container(5410).ListItem.Property(silo.genre))]">$INFO[Container(5410).ListItem.Year]$INFO[Container(5410).ListItem.Property(silo.genre), · ,]$INFO[Container(5410).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5410)">$INFO[Container(5410).ListItem.Year]$INFO[Container(5410).ListItem.Art(silogenre), · ,]$INFO[Container(5410).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5411) + [!String.IsEmpty(Container(5411).ListItem.Property(home.type))]">$INFO[Container(5411).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5411) + [String.IsEqual(Container(5411).ListItem.DBType,episode)]">$INFO[Container(5411).ListItem.Property(silo.code)]$INFO[Container(5411).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5411) + [!String.IsEmpty(Container(5411).ListItem.Property(silo.genre))]">$INFO[Container(5411).ListItem.Year]$INFO[Container(5411).ListItem.Property(silo.genre), · ,]$INFO[Container(5411).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5411)">$INFO[Container(5411).ListItem.Year]$INFO[Container(5411).ListItem.Art(silogenre), · ,]$INFO[Container(5411).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5412) + [!String.IsEmpty(Container(5412).ListItem.Property(home.type))]">$INFO[Container(5412).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5412) + [String.IsEqual(Container(5412).ListItem.DBType,episode)]">$INFO[Container(5412).ListItem.Property(silo.code)]$INFO[Container(5412).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5412) + [!String.IsEmpty(Container(5412).ListItem.Property(silo.genre))]">$INFO[Container(5412).ListItem.Year]$INFO[Container(5412).ListItem.Property(silo.genre), · ,]$INFO[Container(5412).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5412)">$INFO[Container(5412).ListItem.Year]$INFO[Container(5412).ListItem.Art(silogenre), · ,]$INFO[Container(5412).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5413) + [!String.IsEmpty(Container(5413).ListItem.Property(home.type))]">$INFO[Container(5413).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5413) + [String.IsEqual(Container(5413).ListItem.DBType,episode)]">$INFO[Container(5413).ListItem.Property(silo.code)]$INFO[Container(5413).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5413) + [!String.IsEmpty(Container(5413).ListItem.Property(silo.genre))]">$INFO[Container(5413).ListItem.Year]$INFO[Container(5413).ListItem.Property(silo.genre), · ,]$INFO[Container(5413).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5413)">$INFO[Container(5413).ListItem.Year]$INFO[Container(5413).ListItem.Art(silogenre), · ,]$INFO[Container(5413).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5414) + [!String.IsEmpty(Container(5414).ListItem.Property(home.type))]">$INFO[Container(5414).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5414) + [String.IsEqual(Container(5414).ListItem.DBType,episode)]">$INFO[Container(5414).ListItem.Property(silo.code)]$INFO[Container(5414).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5414) + [!String.IsEmpty(Container(5414).ListItem.Property(silo.genre))]">$INFO[Container(5414).ListItem.Year]$INFO[Container(5414).ListItem.Property(silo.genre), · ,]$INFO[Container(5414).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5414)">$INFO[Container(5414).ListItem.Year]$INFO[Container(5414).ListItem.Art(silogenre), · ,]$INFO[Container(5414).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5415) + [!String.IsEmpty(Container(5415).ListItem.Property(home.type))]">$INFO[Container(5415).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5415) + [String.IsEqual(Container(5415).ListItem.DBType,episode)]">$INFO[Container(5415).ListItem.Property(silo.code)]$INFO[Container(5415).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5415) + [!String.IsEmpty(Container(5415).ListItem.Property(silo.genre))]">$INFO[Container(5415).ListItem.Year]$INFO[Container(5415).ListItem.Property(silo.genre), · ,]$INFO[Container(5415).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5415)">$INFO[Container(5415).ListItem.Year]$INFO[Container(5415).ListItem.Art(silogenre), · ,]$INFO[Container(5415).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5501) + [!String.IsEmpty(Container(5501).ListItem.Property(home.type))]">$INFO[Container(5501).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5501) + [String.IsEqual(Container(5501).ListItem.DBType,episode)]">$INFO[Container(5501).ListItem.Property(silo.code)]$INFO[Container(5501).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5501) + [!String.IsEmpty(Container(5501).ListItem.Property(silo.genre))]">$INFO[Container(5501).ListItem.Year]$INFO[Container(5501).ListItem.Property(silo.genre), · ,]$INFO[Container(5501).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5501)">$INFO[Container(5501).ListItem.Year]$INFO[Container(5501).ListItem.Art(silogenre), · ,]$INFO[Container(5501).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5551) + [!String.IsEmpty(Container(5551).ListItem.Property(home.type))]">$INFO[Container(5551).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5551) + [String.IsEqual(Container(5551).ListItem.DBType,episode)]">$INFO[Container(5551).ListItem.Property(silo.code)]$INFO[Container(5551).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5551) + [!String.IsEmpty(Container(5551).ListItem.Property(silo.genre))]">$INFO[Container(5551).ListItem.Year]$INFO[Container(5551).ListItem.Property(silo.genre), · ,]$INFO[Container(5551).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5551)">$INFO[Container(5551).ListItem.Year]$INFO[Container(5551).ListItem.Art(silogenre), · ,]$INFO[Container(5551).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5502) + [!String.IsEmpty(Container(5502).ListItem.Property(home.type))]">$INFO[Container(5502).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5502) + [String.IsEqual(Container(5502).ListItem.DBType,episode)]">$INFO[Container(5502).ListItem.Property(silo.code)]$INFO[Container(5502).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5502) + [!String.IsEmpty(Container(5502).ListItem.Property(silo.genre))]">$INFO[Container(5502).ListItem.Year]$INFO[Container(5502).ListItem.Property(silo.genre), · ,]$INFO[Container(5502).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5502)">$INFO[Container(5502).ListItem.Year]$INFO[Container(5502).ListItem.Art(silogenre), · ,]$INFO[Container(5502).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5552) + [!String.IsEmpty(Container(5552).ListItem.Property(home.type))]">$INFO[Container(5552).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5552) + [String.IsEqual(Container(5552).ListItem.DBType,episode)]">$INFO[Container(5552).ListItem.Property(silo.code)]$INFO[Container(5552).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5552) + [!String.IsEmpty(Container(5552).ListItem.Property(silo.genre))]">$INFO[Container(5552).ListItem.Year]$INFO[Container(5552).ListItem.Property(silo.genre), · ,]$INFO[Container(5552).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5552)">$INFO[Container(5552).ListItem.Year]$INFO[Container(5552).ListItem.Art(silogenre), · ,]$INFO[Container(5552).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5503) + [!String.IsEmpty(Container(5503).ListItem.Property(home.type))]">$INFO[Container(5503).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5503) + [String.IsEqual(Container(5503).ListItem.DBType,episode)]">$INFO[Container(5503).ListItem.Property(silo.code)]$INFO[Container(5503).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5503) + [!String.IsEmpty(Container(5503).ListItem.Property(silo.genre))]">$INFO[Container(5503).ListItem.Year]$INFO[Container(5503).ListItem.Property(silo.genre), · ,]$INFO[Container(5503).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5503)">$INFO[Container(5503).ListItem.Year]$INFO[Container(5503).ListItem.Art(silogenre), · ,]$INFO[Container(5503).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5553) + [!String.IsEmpty(Container(5553).ListItem.Property(home.type))]">$INFO[Container(5553).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5553) + [String.IsEqual(Container(5553).ListItem.DBType,episode)]">$INFO[Container(5553).ListItem.Property(silo.code)]$INFO[Container(5553).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5553) + [!String.IsEmpty(Container(5553).ListItem.Property(silo.genre))]">$INFO[Container(5553).ListItem.Year]$INFO[Container(5553).ListItem.Property(silo.genre), · ,]$INFO[Container(5553).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5553)">$INFO[Container(5553).ListItem.Year]$INFO[Container(5553).ListItem.Art(silogenre), · ,]$INFO[Container(5553).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5504) + [!String.IsEmpty(Container(5504).ListItem.Property(home.type))]">$INFO[Container(5504).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5504) + [String.IsEqual(Container(5504).ListItem.DBType,episode)]">$INFO[Container(5504).ListItem.Property(silo.code)]$INFO[Container(5504).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5504) + [!String.IsEmpty(Container(5504).ListItem.Property(silo.genre))]">$INFO[Container(5504).ListItem.Year]$INFO[Container(5504).ListItem.Property(silo.genre), · ,]$INFO[Container(5504).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5504)">$INFO[Container(5504).ListItem.Year]$INFO[Container(5504).ListItem.Art(silogenre), · ,]$INFO[Container(5504).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5554) + [!String.IsEmpty(Container(5554).ListItem.Property(home.type))]">$INFO[Container(5554).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5554) + [String.IsEqual(Container(5554).ListItem.DBType,episode)]">$INFO[Container(5554).ListItem.Property(silo.code)]$INFO[Container(5554).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5554) + [!String.IsEmpty(Container(5554).ListItem.Property(silo.genre))]">$INFO[Container(5554).ListItem.Year]$INFO[Container(5554).ListItem.Property(silo.genre), · ,]$INFO[Container(5554).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5554)">$INFO[Container(5554).ListItem.Year]$INFO[Container(5554).ListItem.Art(silogenre), · ,]$INFO[Container(5554).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5505) + [!String.IsEmpty(Container(5505).ListItem.Property(home.type))]">$INFO[Container(5505).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5505) + [String.IsEqual(Container(5505).ListItem.DBType,episode)]">$INFO[Container(5505).ListItem.Property(silo.code)]$INFO[Container(5505).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5505) + [!String.IsEmpty(Container(5505).ListItem.Property(silo.genre))]">$INFO[Container(5505).ListItem.Year]$INFO[Container(5505).ListItem.Property(silo.genre), · ,]$INFO[Container(5505).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5505)">$INFO[Container(5505).ListItem.Year]$INFO[Container(5505).ListItem.Art(silogenre), · ,]$INFO[Container(5505).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5555) + [!String.IsEmpty(Container(5555).ListItem.Property(home.type))]">$INFO[Container(5555).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5555) + [String.IsEqual(Container(5555).ListItem.DBType,episode)]">$INFO[Container(5555).ListItem.Property(silo.code)]$INFO[Container(5555).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5555) + [!String.IsEmpty(Container(5555).ListItem.Property(silo.genre))]">$INFO[Container(5555).ListItem.Year]$INFO[Container(5555).ListItem.Property(silo.genre), · ,]$INFO[Container(5555).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5555)">$INFO[Container(5555).ListItem.Year]$INFO[Container(5555).ListItem.Art(silogenre), · ,]$INFO[Container(5555).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5506) + [!String.IsEmpty(Container(5506).ListItem.Property(home.type))]">$INFO[Container(5506).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5506) + [String.IsEqual(Container(5506).ListItem.DBType,episode)]">$INFO[Container(5506).ListItem.Property(silo.code)]$INFO[Container(5506).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5506) + [!String.IsEmpty(Container(5506).ListItem.Property(silo.genre))]">$INFO[Container(5506).ListItem.Year]$INFO[Container(5506).ListItem.Property(silo.genre), · ,]$INFO[Container(5506).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5506)">$INFO[Container(5506).ListItem.Year]$INFO[Container(5506).ListItem.Art(silogenre), · ,]$INFO[Container(5506).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5556) + [!String.IsEmpty(Container(5556).ListItem.Property(home.type))]">$INFO[Container(5556).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5556) + [String.IsEqual(Container(5556).ListItem.DBType,episode)]">$INFO[Container(5556).ListItem.Property(silo.code)]$INFO[Container(5556).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5556) + [!String.IsEmpty(Container(5556).ListItem.Property(silo.genre))]">$INFO[Container(5556).ListItem.Year]$INFO[Container(5556).ListItem.Property(silo.genre), · ,]$INFO[Container(5556).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5556)">$INFO[Container(5556).ListItem.Year]$INFO[Container(5556).ListItem.Art(silogenre), · ,]$INFO[Container(5556).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5149) + [!String.IsEmpty(Container(5149).ListItem.Property(home.type))]">$INFO[Container(5149).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5149) + [String.IsEqual(Container(5149).ListItem.DBType,episode)]">$INFO[Container(5149).ListItem.Property(silo.code)]$INFO[Container(5149).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5149) + [!String.IsEmpty(Container(5149).ListItem.Property(silo.genre))]">$INFO[Container(5149).ListItem.Year]$INFO[Container(5149).ListItem.Property(silo.genre), · ,]$INFO[Container(5149).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5149)">$INFO[Container(5149).ListItem.Year]$INFO[Container(5149).ListItem.Art(silogenre), · ,]$INFO[Container(5149).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5249) + [!String.IsEmpty(Container(5249).ListItem.Property(home.type))]">$INFO[Container(5249).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5249) + [String.IsEqual(Container(5249).ListItem.DBType,episode)]">$INFO[Container(5249).ListItem.Property(silo.code)]$INFO[Container(5249).ListItem.Title, · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5249) + [!String.IsEmpty(Container(5249).ListItem.Property(silo.genre))]">$INFO[Container(5249).ListItem.Year]$INFO[Container(5249).ListItem.Property(silo.genre), · ,]$INFO[Container(5249).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.row),5249)">$INFO[Container(5249).ListItem.Year]$INFO[Container(5249).ListItem.Art(silogenre), · ,]$INFO[Container(5249).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + [String.IsEqual(Window(Home).Property(silo.page),home) | String.IsEmpty(Window(Home).Property(silo.page))] + Integer.IsGreater(Window(Home).Property(silo.home.1.cards),0)">$INFO[Window(Home).Property(silo.home.1.1.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + [String.IsEqual(Window(Home).Property(silo.page),home) | String.IsEmpty(Window(Home).Property(silo.page))] + Integer.IsGreater(Window(Home).Property(silo.home.2.cards),0) + !Integer.IsGreater(Window(Home).Property(silo.home.1.cards),0)">$INFO[Window(Home).Property(silo.home.2.1.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0) + [!String.IsEmpty(Container(5101).ListItem.Property(home.type))]">$INFO[Container(5101).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0) + [String.IsEqual(Container(5101).ListItem.DBType,episode)]">$INFO[Container(5101).ListItem.Property(silo.code)]$INFO[Container(5101).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0) + [!String.IsEmpty(Container(5101).ListItem.Property(silo.genre))]">$INFO[Container(5101).ListItem.Year]$INFO[Container(5101).ListItem.Property(silo.genre), · ,]$INFO[Container(5101).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)">$INFO[Container(5101).ListItem.Year]$INFO[Container(5101).ListItem.Art(silogenre), · ,]$INFO[Container(5101).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5151] + Integer.IsGreater(Container(5151).NumItems,0) + ![$EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)] + [!String.IsEmpty(Container(5151).ListItem.Property(home.type))]">$INFO[Container(5151).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5151] + Integer.IsGreater(Container(5151).NumItems,0) + ![$EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)] + [String.IsEqual(Container(5151).ListItem.DBType,episode)]">$INFO[Container(5151).ListItem.Property(silo.code)]$INFO[Container(5151).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5151] + Integer.IsGreater(Container(5151).NumItems,0) + ![$EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)] + [!String.IsEmpty(Container(5151).ListItem.Property(silo.genre))]">$INFO[Container(5151).ListItem.Year]$INFO[Container(5151).ListItem.Property(silo.genre), · ,]$INFO[Container(5151).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5151] + Integer.IsGreater(Container(5151).NumItems,0) + ![$EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)]">$INFO[Container(5151).ListItem.Year]$INFO[Container(5151).ListItem.Art(silogenre), · ,]$INFO[Container(5151).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5102] + Integer.IsGreater(Container(5102).NumItems,0) + ![$EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)] + ![$EXP[SiloRow5151] + Integer.IsGreater(Container(5151).NumItems,0)] + [!String.IsEmpty(Container(5102).ListItem.Property(home.type))]">$INFO[Container(5102).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5102] + Integer.IsGreater(Container(5102).NumItems,0) + ![$EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)] + ![$EXP[SiloRow5151] + Integer.IsGreater(Container(5151).NumItems,0)] + [String.IsEqual(Container(5102).ListItem.DBType,episode)]">$INFO[Container(5102).ListItem.Property(silo.code)]$INFO[Container(5102).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5102] + Integer.IsGreater(Container(5102).NumItems,0) + ![$EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)] + ![$EXP[SiloRow5151] + Integer.IsGreater(Container(5151).NumItems,0)] + [!String.IsEmpty(Container(5102).ListItem.Property(silo.genre))]">$INFO[Container(5102).ListItem.Year]$INFO[Container(5102).ListItem.Property(silo.genre), · ,]$INFO[Container(5102).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5102] + Integer.IsGreater(Container(5102).NumItems,0) + ![$EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)] + ![$EXP[SiloRow5151] + Integer.IsGreater(Container(5151).NumItems,0)]">$INFO[Container(5102).ListItem.Year]$INFO[Container(5102).ListItem.Art(silogenre), · ,]$INFO[Container(5102).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5152] + Integer.IsGreater(Container(5152).NumItems,0) + ![$EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)] + ![$EXP[SiloRow5151] + Integer.IsGreater(Container(5151).NumItems,0)] + ![$EXP[SiloRow5102] + Integer.IsGreater(Container(5102).NumItems,0)] + [!String.IsEmpty(Container(5152).ListItem.Property(home.type))]">$INFO[Container(5152).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5152] + Integer.IsGreater(Container(5152).NumItems,0) + ![$EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)] + ![$EXP[SiloRow5151] + Integer.IsGreater(Container(5151).NumItems,0)] + ![$EXP[SiloRow5102] + Integer.IsGreater(Container(5102).NumItems,0)] + [String.IsEqual(Container(5152).ListItem.DBType,episode)]">$INFO[Container(5152).ListItem.Property(silo.code)]$INFO[Container(5152).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5152] + Integer.IsGreater(Container(5152).NumItems,0) + ![$EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)] + ![$EXP[SiloRow5151] + Integer.IsGreater(Container(5151).NumItems,0)] + ![$EXP[SiloRow5102] + Integer.IsGreater(Container(5102).NumItems,0)] + [!String.IsEmpty(Container(5152).ListItem.Property(silo.genre))]">$INFO[Container(5152).ListItem.Year]$INFO[Container(5152).ListItem.Property(silo.genre), · ,]$INFO[Container(5152).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5152] + Integer.IsGreater(Container(5152).NumItems,0) + ![$EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)] + ![$EXP[SiloRow5151] + Integer.IsGreater(Container(5151).NumItems,0)] + ![$EXP[SiloRow5102] + Integer.IsGreater(Container(5102).NumItems,0)]">$INFO[Container(5152).ListItem.Year]$INFO[Container(5152).ListItem.Art(silogenre), · ,]$INFO[Container(5152).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0) + [!String.IsEmpty(Container(5201).ListItem.Property(home.type))]">$INFO[Container(5201).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0) + [String.IsEqual(Container(5201).ListItem.DBType,episode)]">$INFO[Container(5201).ListItem.Property(silo.code)]$INFO[Container(5201).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0) + [!String.IsEmpty(Container(5201).ListItem.Property(silo.genre))]">$INFO[Container(5201).ListItem.Year]$INFO[Container(5201).ListItem.Property(silo.genre), · ,]$INFO[Container(5201).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)">$INFO[Container(5201).ListItem.Year]$INFO[Container(5201).ListItem.Art(silogenre), · ,]$INFO[Container(5201).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5251] + Integer.IsGreater(Container(5251).NumItems,0) + ![$EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)] + [!String.IsEmpty(Container(5251).ListItem.Property(home.type))]">$INFO[Container(5251).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5251] + Integer.IsGreater(Container(5251).NumItems,0) + ![$EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)] + [String.IsEqual(Container(5251).ListItem.DBType,episode)]">$INFO[Container(5251).ListItem.Property(silo.code)]$INFO[Container(5251).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5251] + Integer.IsGreater(Container(5251).NumItems,0) + ![$EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)] + [!String.IsEmpty(Container(5251).ListItem.Property(silo.genre))]">$INFO[Container(5251).ListItem.Year]$INFO[Container(5251).ListItem.Property(silo.genre), · ,]$INFO[Container(5251).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5251] + Integer.IsGreater(Container(5251).NumItems,0) + ![$EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)]">$INFO[Container(5251).ListItem.Year]$INFO[Container(5251).ListItem.Art(silogenre), · ,]$INFO[Container(5251).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5202] + Integer.IsGreater(Container(5202).NumItems,0) + ![$EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)] + ![$EXP[SiloRow5251] + Integer.IsGreater(Container(5251).NumItems,0)] + [!String.IsEmpty(Container(5202).ListItem.Property(home.type))]">$INFO[Container(5202).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5202] + Integer.IsGreater(Container(5202).NumItems,0) + ![$EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)] + ![$EXP[SiloRow5251] + Integer.IsGreater(Container(5251).NumItems,0)] + [String.IsEqual(Container(5202).ListItem.DBType,episode)]">$INFO[Container(5202).ListItem.Property(silo.code)]$INFO[Container(5202).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5202] + Integer.IsGreater(Container(5202).NumItems,0) + ![$EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)] + ![$EXP[SiloRow5251] + Integer.IsGreater(Container(5251).NumItems,0)] + [!String.IsEmpty(Container(5202).ListItem.Property(silo.genre))]">$INFO[Container(5202).ListItem.Year]$INFO[Container(5202).ListItem.Property(silo.genre), · ,]$INFO[Container(5202).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5202] + Integer.IsGreater(Container(5202).NumItems,0) + ![$EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)] + ![$EXP[SiloRow5251] + Integer.IsGreater(Container(5251).NumItems,0)]">$INFO[Container(5202).ListItem.Year]$INFO[Container(5202).ListItem.Art(silogenre), · ,]$INFO[Container(5202).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5252] + Integer.IsGreater(Container(5252).NumItems,0) + ![$EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)] + ![$EXP[SiloRow5251] + Integer.IsGreater(Container(5251).NumItems,0)] + ![$EXP[SiloRow5202] + Integer.IsGreater(Container(5202).NumItems,0)] + [!String.IsEmpty(Container(5252).ListItem.Property(home.type))]">$INFO[Container(5252).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5252] + Integer.IsGreater(Container(5252).NumItems,0) + ![$EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)] + ![$EXP[SiloRow5251] + Integer.IsGreater(Container(5251).NumItems,0)] + ![$EXP[SiloRow5202] + Integer.IsGreater(Container(5202).NumItems,0)] + [String.IsEqual(Container(5252).ListItem.DBType,episode)]">$INFO[Container(5252).ListItem.Property(silo.code)]$INFO[Container(5252).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5252] + Integer.IsGreater(Container(5252).NumItems,0) + ![$EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)] + ![$EXP[SiloRow5251] + Integer.IsGreater(Container(5251).NumItems,0)] + ![$EXP[SiloRow5202] + Integer.IsGreater(Container(5202).NumItems,0)] + [!String.IsEmpty(Container(5252).ListItem.Property(silo.genre))]">$INFO[Container(5252).ListItem.Year]$INFO[Container(5252).ListItem.Property(silo.genre), · ,]$INFO[Container(5252).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5252] + Integer.IsGreater(Container(5252).NumItems,0) + ![$EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)] + ![$EXP[SiloRow5251] + Integer.IsGreater(Container(5251).NumItems,0)] + ![$EXP[SiloRow5202] + Integer.IsGreater(Container(5202).NumItems,0)]">$INFO[Container(5252).ListItem.Year]$INFO[Container(5252).ListItem.Art(silogenre), · ,]$INFO[Container(5252).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0) + [!String.IsEmpty(Container(5301).ListItem.Property(home.type))]">$INFO[Container(5301).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0) + [String.IsEqual(Container(5301).ListItem.DBType,episode)]">$INFO[Container(5301).ListItem.Property(silo.code)]$INFO[Container(5301).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0) + [!String.IsEmpty(Container(5301).ListItem.Property(silo.genre))]">$INFO[Container(5301).ListItem.Year]$INFO[Container(5301).ListItem.Property(silo.genre), · ,]$INFO[Container(5301).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)">$INFO[Container(5301).ListItem.Year]$INFO[Container(5301).ListItem.Art(silogenre), · ,]$INFO[Container(5301).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] + [!String.IsEmpty(Container(5302).ListItem.Property(home.type))]">$INFO[Container(5302).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] + [String.IsEqual(Container(5302).ListItem.DBType,episode)]">$INFO[Container(5302).ListItem.Property(silo.code)]$INFO[Container(5302).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] + [!String.IsEmpty(Container(5302).ListItem.Property(silo.genre))]">$INFO[Container(5302).ListItem.Year]$INFO[Container(5302).ListItem.Property(silo.genre), · ,]$INFO[Container(5302).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)]">$INFO[Container(5302).ListItem.Year]$INFO[Container(5302).ListItem.Art(silogenre), · ,]$INFO[Container(5302).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5303] + Integer.IsGreater(Container(5303).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] + ![$EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0)] + [!String.IsEmpty(Container(5303).ListItem.Property(home.type))]">$INFO[Container(5303).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5303] + Integer.IsGreater(Container(5303).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] + ![$EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0)] + [String.IsEqual(Container(5303).ListItem.DBType,episode)]">$INFO[Container(5303).ListItem.Property(silo.code)]$INFO[Container(5303).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5303] + Integer.IsGreater(Container(5303).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] + ![$EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0)] + [!String.IsEmpty(Container(5303).ListItem.Property(silo.genre))]">$INFO[Container(5303).ListItem.Year]$INFO[Container(5303).ListItem.Property(silo.genre), · ,]$INFO[Container(5303).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5303] + Integer.IsGreater(Container(5303).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] + ![$EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0)]">$INFO[Container(5303).ListItem.Year]$INFO[Container(5303).ListItem.Art(silogenre), · ,]$INFO[Container(5303).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5304] + Integer.IsGreater(Container(5304).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] + ![$EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0)] + ![$EXP[SiloRow5303] + Integer.IsGreater(Container(5303).NumItems,0)] + [!String.IsEmpty(Container(5304).ListItem.Property(home.type))]">$INFO[Container(5304).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5304] + Integer.IsGreater(Container(5304).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] + ![$EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0)] + ![$EXP[SiloRow5303] + Integer.IsGreater(Container(5303).NumItems,0)] + [String.IsEqual(Container(5304).ListItem.DBType,episode)]">$INFO[Container(5304).ListItem.Property(silo.code)]$INFO[Container(5304).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5304] + Integer.IsGreater(Container(5304).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] + ![$EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0)] + ![$EXP[SiloRow5303] + Integer.IsGreater(Container(5303).NumItems,0)] + [!String.IsEmpty(Container(5304).ListItem.Property(silo.genre))]">$INFO[Container(5304).ListItem.Year]$INFO[Container(5304).ListItem.Property(silo.genre), · ,]$INFO[Container(5304).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5304] + Integer.IsGreater(Container(5304).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] + ![$EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0)] + ![$EXP[SiloRow5303] + Integer.IsGreater(Container(5303).NumItems,0)]">$INFO[Container(5304).ListItem.Year]$INFO[Container(5304).ListItem.Art(silogenre), · ,]$INFO[Container(5304).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),tv) + $EXP[SiloRow5401] + Integer.IsGreater(Container(5401).NumItems,0) + [!String.IsEmpty(Container(5401).ListItem.Property(home.type))]">$INFO[Container(5401).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),tv) + $EXP[SiloRow5401] + Integer.IsGreater(Container(5401).NumItems,0) + [String.IsEqual(Container(5401).ListItem.DBType,episode)]">$INFO[Container(5401).ListItem.Property(silo.code)]$INFO[Container(5401).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),tv) + $EXP[SiloRow5401] + Integer.IsGreater(Container(5401).NumItems,0) + [!String.IsEmpty(Container(5401).ListItem.Property(silo.genre))]">$INFO[Container(5401).ListItem.Year]$INFO[Container(5401).ListItem.Property(silo.genre), · ,]$INFO[Container(5401).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),tv) + $EXP[SiloRow5401] + Integer.IsGreater(Container(5401).NumItems,0)">$INFO[Container(5401).ListItem.Year]$INFO[Container(5401).ListItem.Art(silogenre), · ,]$INFO[Container(5401).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),tv) + $EXP[SiloRow5402] + Integer.IsGreater(Container(5402).NumItems,0) + ![$EXP[SiloRow5401] + Integer.IsGreater(Container(5401).NumItems,0)] + [!String.IsEmpty(Container(5402).ListItem.Property(home.type))]">$INFO[Container(5402).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),tv) + $EXP[SiloRow5402] + Integer.IsGreater(Container(5402).NumItems,0) + ![$EXP[SiloRow5401] + Integer.IsGreater(Container(5401).NumItems,0)] + [String.IsEqual(Container(5402).ListItem.DBType,episode)]">$INFO[Container(5402).ListItem.Property(silo.code)]$INFO[Container(5402).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),tv) + $EXP[SiloRow5402] + Integer.IsGreater(Container(5402).NumItems,0) + ![$EXP[SiloRow5401] + Integer.IsGreater(Container(5401).NumItems,0)] + [!String.IsEmpty(Container(5402).ListItem.Property(silo.genre))]">$INFO[Container(5402).ListItem.Year]$INFO[Container(5402).ListItem.Property(silo.genre), · ,]$INFO[Container(5402).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),tv) + $EXP[SiloRow5402] + Integer.IsGreater(Container(5402).NumItems,0) + ![$EXP[SiloRow5401] + Integer.IsGreater(Container(5401).NumItems,0)]">$INFO[Container(5402).ListItem.Year]$INFO[Container(5402).ListItem.Art(silogenre), · ,]$INFO[Container(5402).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0) + [!String.IsEmpty(Container(5501).ListItem.Property(home.type))]">$INFO[Container(5501).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0) + [String.IsEqual(Container(5501).ListItem.DBType,episode)]">$INFO[Container(5501).ListItem.Property(silo.code)]$INFO[Container(5501).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0) + [!String.IsEmpty(Container(5501).ListItem.Property(silo.genre))]">$INFO[Container(5501).ListItem.Year]$INFO[Container(5501).ListItem.Property(silo.genre), · ,]$INFO[Container(5501).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)">$INFO[Container(5501).ListItem.Year]$INFO[Container(5501).ListItem.Art(silogenre), · ,]$INFO[Container(5501).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5551] + Integer.IsGreater(Container(5551).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] + [!String.IsEmpty(Container(5551).ListItem.Property(home.type))]">$INFO[Container(5551).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5551] + Integer.IsGreater(Container(5551).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] + [String.IsEqual(Container(5551).ListItem.DBType,episode)]">$INFO[Container(5551).ListItem.Property(silo.code)]$INFO[Container(5551).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5551] + Integer.IsGreater(Container(5551).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] + [!String.IsEmpty(Container(5551).ListItem.Property(silo.genre))]">$INFO[Container(5551).ListItem.Year]$INFO[Container(5551).ListItem.Property(silo.genre), · ,]$INFO[Container(5551).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5551] + Integer.IsGreater(Container(5551).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)]">$INFO[Container(5551).ListItem.Year]$INFO[Container(5551).ListItem.Art(silogenre), · ,]$INFO[Container(5551).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5502] + Integer.IsGreater(Container(5502).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] + ![$EXP[SiloRow5551] + Integer.IsGreater(Container(5551).NumItems,0)] + [!String.IsEmpty(Container(5502).ListItem.Property(home.type))]">$INFO[Container(5502).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5502] + Integer.IsGreater(Container(5502).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] + ![$EXP[SiloRow5551] + Integer.IsGreater(Container(5551).NumItems,0)] + [String.IsEqual(Container(5502).ListItem.DBType,episode)]">$INFO[Container(5502).ListItem.Property(silo.code)]$INFO[Container(5502).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5502] + Integer.IsGreater(Container(5502).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] + ![$EXP[SiloRow5551] + Integer.IsGreater(Container(5551).NumItems,0)] + [!String.IsEmpty(Container(5502).ListItem.Property(silo.genre))]">$INFO[Container(5502).ListItem.Year]$INFO[Container(5502).ListItem.Property(silo.genre), · ,]$INFO[Container(5502).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5502] + Integer.IsGreater(Container(5502).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] + ![$EXP[SiloRow5551] + Integer.IsGreater(Container(5551).NumItems,0)]">$INFO[Container(5502).ListItem.Year]$INFO[Container(5502).ListItem.Art(silogenre), · ,]$INFO[Container(5502).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5552] + Integer.IsGreater(Container(5552).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] + ![$EXP[SiloRow5551] + Integer.IsGreater(Container(5551).NumItems,0)] + ![$EXP[SiloRow5502] + Integer.IsGreater(Container(5502).NumItems,0)] + [!String.IsEmpty(Container(5552).ListItem.Property(home.type))]">$INFO[Container(5552).ListItem.Property(home.hero.meta)]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5552] + Integer.IsGreater(Container(5552).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] + ![$EXP[SiloRow5551] + Integer.IsGreater(Container(5551).NumItems,0)] + ![$EXP[SiloRow5502] + Integer.IsGreater(Container(5502).NumItems,0)] + [String.IsEqual(Container(5552).ListItem.DBType,episode)]">$INFO[Container(5552).ListItem.Property(silo.code)]$INFO[Container(5552).ListItem.Title, · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5552] + Integer.IsGreater(Container(5552).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] + ![$EXP[SiloRow5551] + Integer.IsGreater(Container(5551).NumItems,0)] + ![$EXP[SiloRow5502] + Integer.IsGreater(Container(5502).NumItems,0)] + [!String.IsEmpty(Container(5552).ListItem.Property(silo.genre))]">$INFO[Container(5552).ListItem.Year]$INFO[Container(5552).ListItem.Property(silo.genre), · ,]$INFO[Container(5552).ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5552] + Integer.IsGreater(Container(5552).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] + ![$EXP[SiloRow5551] + Integer.IsGreater(Container(5551).NumItems,0)] + ![$EXP[SiloRow5502] + Integer.IsGreater(Container(5502).NumItems,0)]">$INFO[Container(5552).ListItem.Year]$INFO[Container(5552).ListItem.Art(silogenre), · ,]$INFO[Container(5552).ListItem.Property(silo.rating), · ,]</value>
     </variable>
     <variable name="SiloHeroFacts">
         <value condition="String.IsEqual(Window(Home).Property(silo.page),tv) + Player.HasVideo + [ControlGroup(4820).HasFocus() | String.IsEmpty(Window(Home).Property(silo.row))]">$INFO[VideoPlayer.ChannelName]$INFO[VideoPlayer.StartTime,  ·  ,]$INFO[VideoPlayer.EndTime, – ,]</value>
@@ -10573,10 +9939,6 @@
         <value condition="!VideoPlayer.SubtitlesEnabled">Off</value>
         <value>$INFO[VideoPlayer.SubtitlesLanguage]</value>
     </variable>
-    <variable name="SiloOptionsSubtitlesOnOff">
-        <value condition="VideoPlayer.SubtitlesEnabled">On</value>
-        <value>Off</value>
-    </variable>
     <variable name="SiloOptionsTabInfo">
         <value condition="[String.IsEqual(Window(Home).Property(silo.options.tab),info) | String.IsEmpty(Window(Home).Property(silo.options.tab))]">33FFFFFF</value>
         <value>00FFFFFF</value>
@@ -10697,16 +10059,6 @@
         <value condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]">$INFO[Container(58).NumItems,, titles]$INFO[Window(Home).Property(silo.browse.letter),  ·  ,]</value>
         <value>$INFO[Container(50).NumItems,, titles]$INFO[Window(Home).Property(silo.browse.letter),  ·  ,]</value>
     </variable>
-    <variable name="SiloBrowseSort">
-        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEmpty(Skin.String(silo.sort.movies))">$INFO[Skin.String(silo.sort.movies)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEmpty(Skin.String(silo.sort.tvshows))">$INFO[Skin.String(silo.sort.tvshows)]</value>
-        <value>title</value>
-    </variable>
-    <variable name="SiloBrowseOrder">
-        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + Skin.HasSetting(silo.sort.movies.desc)">descending</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + Skin.HasSetting(silo.sort.tvshows.desc)">descending</value>
-        <value>ascending</value>
-    </variable>
     <variable name="SiloSortLabel">
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.sort.movies),title)">Title</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.sort.movies),dateadded)">Date Added</value>
@@ -10789,10 +10141,6 @@
     </variable>
     <!-- end Silo Skyline person -->
     <!-- Silo Skyline TV guide (tools/build_tv.py) -->
-    <variable name="SiloGuidePlaying">
-        <value condition="Control.HasFocus(51)">993A9DFF</value>
-        <value>523A9DFF</value>
-    </variable>
     <variable name="SiloGuideCell">
         <value condition="Control.HasFocus(51)">FFFFFFFF</value>
         <value>26FFFFFF</value>
@@ -10841,12 +10189,6 @@
         <value condition="String.IsEqual(VideoPlayer.VideoResolution,4K)">UHD</value>
         <value condition="String.IsEqual(VideoPlayer.VideoResolution,1080) | String.IsEqual(VideoPlayer.VideoResolution,720)">HD</value>
         <value>SD</value>
-    </variable>
-    <variable name="SiloLiveResolution">
-        <value condition="String.IsEqual(VideoPlayer.VideoResolution,1080)">FHD</value>
-        <value condition="String.IsEqual(VideoPlayer.VideoResolution,720)">HD</value>
-        <value condition="String.IsEqual(VideoPlayer.VideoResolution,576) | String.IsEqual(VideoPlayer.VideoResolution,540) | String.IsEqual(VideoPlayer.VideoResolution,480)">SD</value>
-        <value>$INFO[VideoPlayer.VideoResolution]</value>
     </variable>
     <variable name="SiloLiveFps">
         <value condition="String.StartsWith(Player.Process(videofps),59.9)">60</value>
@@ -10941,10 +10283,6 @@
         <value condition="Integer.IsGreater(PVR.EpgEventRemainingTime(h),0) + Integer.IsGreater(PVR.EpgEventRemainingTime(m),0)">$INFO[PVR.EpgEventRemainingTime(h)]h $INFO[PVR.EpgEventRemainingTime(m)]m left</value>
         <value condition="Integer.IsGreater(PVR.EpgEventRemainingTime(h),0)">$INFO[PVR.EpgEventRemainingTime(h)]h left</value>
         <value condition="!String.IsEmpty(PVR.EpgEventRemainingTime(m))">$INFO[PVR.EpgEventRemainingTime(m)]m left</value>
-    </variable>
-    <variable name="SiloBannerChannel">
-        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.banner.title))">$INFO[Window(Home).Property(silokodi.banner.number),,  ]$INFO[Window(Home).Property(silokodi.banner.channel)]</value>
-        <value>$INFO[VideoPlayer.ChannelNumberLabel,,  ]$INFO[VideoPlayer.ChannelName]</value>
     </variable>
     <!-- end Silo Skyline TV guide -->
     <!-- Silo Skyline request browse (tools/build_requests.py) -->
