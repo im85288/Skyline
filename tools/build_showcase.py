@@ -25,7 +25,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import BADGE_OUTLINE, HERO_META, property_badge_variables, RATING_SHOWN, ROOT, TEXT, TEXT_DIM, drop_section, put_section  # noqa: E402
+from skyline_common import outlined_badge, HERO_META, property_badge_variables, RATING_SHOWN, ROOT, TEXT, TEXT_DIM, drop_section, put_section  # noqa: E402
 
 # Showcase is the default: the setting (off until chosen) picks Silo's player.
 SETTING = 'SkylineSiloOSD'
@@ -149,19 +149,7 @@ def variables():
 
 
 def badge(label, visible):
-    return '''
-					<control type="button">
-						<width>auto</width><height>36</height>
-						<label>%(label)s</label>
-						<font>silo_badge</font>
-						<textoffsetx>12</textoffsetx>
-						<aligny>center</aligny>
-						<enable>false</enable>
-						<disabledcolor>%(text)s</disabledcolor>
-						<texturenofocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturenofocus>
-						<texturefocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturefocus>
-						<visible>%(visible)s</visible>
-					</control>''' % {'label': label, 'visible': visible, 'text': TEXT, 'outline': BADGE_OUTLINE}
+    return outlined_badge(label, visible, indent='\t' * 5, step='\t')
 
 
 def ratings(indent='\t\t\t\t\t'):

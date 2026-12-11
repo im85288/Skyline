@@ -16,7 +16,7 @@ import re
 
 from skyline_common import (BACKGROUND, BADGE_OUTLINE, CAST, HERO_META, HINT_DIM, PLOT, RATING_SHOWN, ROOT, RT_MARKS,
                             SAFE_X, SUB_DIM, TAB_DIM, TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values,
-                            episodes_left, focus_sheen, focus_zoom, watched_disc, write_section)
+                            episodes_left, focus_sheen, focus_zoom, outlined_badge, watched_disc, write_section)
 
 # Pages with a tab in the bar, then 'custom': the rows of a custom menu item
 # (Skin Shortcuts) the user opened.
@@ -2077,22 +2077,10 @@ def bar_down(indent='            '):
     return out
 
 
-def badge(label, height, font):
-    return '''
-                <control type="button">
-                    <width>auto</width><height>%(h)d</height>
-                    <label>%(label)s</label>
-                    <font>%(font)s</font>
-                    <textoffsetx>12</textoffsetx>
-                    <aligny>center</aligny>
-                    <enable>false</enable>
-                    <disabledcolor>%(text)s</disabledcolor>
-                    <!-- Silo's Apple TV badge: an outline only. -->
-                    <texturenofocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturenofocus>
-                    <texturefocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturefocus>
-                    <visible>$EXP[%(shown)s]</visible>
-                </control>''' % {'outline': BADGE_OUTLINE, 'h': height, 'label': label, 'font': font, 'text': TEXT,
-                                  'shown': label.replace('$VAR[', 'Has').rstrip(']')}
+def hero_badge(label, height):
+    """The hero's outlined badge, shown while its variable (Has<name>) has a value."""
+    return outlined_badge(label, '$EXP[%s]' % label.replace('$VAR[', 'Has').rstrip(']'), height,
+                          note="Silo's Apple TV badge: an outline only.")
 
 
 def build():
@@ -2413,11 +2401,11 @@ def build():
        'bar_left': BAR_LEFT, 'bar_w': BAR_RIGHT - BAR_LEFT, 'shortcuts': SHORTCUTS, 'sections': sections, 'drop_dim': dropdown_dim(), 'pills': page_pills() + custom_pills(),
        'bar_dim': BAR_DIM, 'row_prop': prop('silo.row'), 'wordmark': wordmark(SAFE_X, BAR_TOP, '\n            <animation effect="fade" start="100" end="70" time="200" condition="%s">Conditional</animation>' % BAR_DIM), 'waiting': ' | '.join('[%s]' % c for c, _ in waiting_rows()), 'background': BACKGROUND, 'splash_max': SPLASH_MAX,
        # The age rating as Silo draws it: the quality badges' size, centred on the info line.
-       'splash': splash(), 'mpaa_badge': badge('$VAR[SiloMpaa]', 34, 'silo_badge').replace(
+       'splash': splash(), 'mpaa_badge': hero_badge('$VAR[SiloMpaa]', 34).replace(
            '<width>auto</width><height>34</height>', '<top>3</top><width>auto</width><height>34</height>', 1),
        'hero_buttons': HERO_BUTTONS, 'hero_buttons_xml': hero_buttons(), 'tv_hero': tv_hero(),
        'tv_backdrop': tv_backdrop(), 'tv_playing': TV_PLAYING, 'tv_page': TV_PAGE,
-       'quality_badges': ''.join(badge('$VAR[SiloBadge%d]' % n, 36, 'silo_badge') for n in (1, 2, 3))}
+       'quality_badges': ''.join(hero_badge('$VAR[SiloBadge%d]' % n, 36) for n in (1, 2, 3))}
 
 
 # The hero and marquee read from the row that last had focus (silo.row), so

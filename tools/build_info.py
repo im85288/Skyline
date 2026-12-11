@@ -19,27 +19,14 @@ from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import POSTER, card_layout  # noqa: E402
-from skyline_common import BADGE_OUTLINE, HINT_DIM, dv_variable, property_badge_variables, DV_PROFILE, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, write_section  # noqa: E402
+from skyline_common import outlined_badge, HINT_DIM, dv_variable, property_badge_variables, DV_PROFILE, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, write_section  # noqa: E402
 
 # Silo's detail hero: 100 px down (tvOS 100pt on a 1080pt canvas).
 TOP = 100
 
 
 def badge(label, condition, font='silo_badge', height=36):
-    return '''
-                <control type="button">
-                    <width>auto</width><height>%(h)d</height>
-                    <label>%(label)s</label>
-                    <font>%(font)s</font>
-                    <textoffsetx>12</textoffsetx>
-                    <aligny>center</aligny>
-                    <enable>false</enable>
-                    <disabledcolor>%(text)s</disabledcolor>
-                    <!-- Outlined, as on Silo's Apple TV app. -->
-                    <texturenofocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturenofocus>
-                    <texturefocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturefocus>
-                    <visible>%(condition)s</visible>
-                </control>''' % {'outline': BADGE_OUTLINE, 'h': height, 'label': label, 'font': font, 'text': TEXT, 'condition': condition}
+    return outlined_badge(label, condition, height, font, note="Outlined, as on Silo's Apple TV app.")
 
 
 # The round buttons in the row's order, with their names: the focused one

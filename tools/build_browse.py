@@ -21,7 +21,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import BADGE_OUTLINE, HINT_DIM, art_badge_variables, rt_list_marks, RATING_SHOWN, focus_sheen, focus_zoom, watched_disc, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
+from skyline_common import outlined_badge, HINT_DIM, art_badge_variables, rt_list_marks, RATING_SHOWN, focus_sheen, focus_zoom, watched_disc, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
 
 # An add-on's videos (content videos) get the poster grid too, and its views.
 GRID = ('Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets) | Container.Content(seasons)'
@@ -637,19 +637,7 @@ def rating_marks(indent):
 
 
 def mpaa_badge(indent):
-    return '''
-%(i)s<control type="button">
-%(i)s    <width>auto</width><height>36</height>
-%(i)s    <label>$INFO[ListItem.Mpaa]</label>
-%(i)s    <font>silo_badge</font>
-%(i)s    <textoffsetx>12</textoffsetx>
-%(i)s    <aligny>center</aligny>
-%(i)s    <enable>false</enable>
-%(i)s    <disabledcolor>%(text)s</disabledcolor>
-%(i)s    <texturenofocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturenofocus>
-%(i)s    <texturefocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturefocus>
-%(i)s    <visible>!String.IsEmpty(ListItem.Mpaa)</visible>
-%(i)s</control>''' % {'outline': BADGE_OUTLINE, 'i': indent, 'text': TEXT}
+    return outlined_badge('$INFO[ListItem.Mpaa]', '!String.IsEmpty(ListItem.Mpaa)', indent=indent)
 
 
 def title_art(left, top, width, height):

@@ -137,6 +137,26 @@ def watched_mark(width, height, mask, visible, focus='', indent=24, left=False):
     return veil + watched_disc(width - 44, 16, visible, indent) + (episodes_left(width - 4, 16, indent) if left else '')
 
 
+def outlined_badge(label, visible, height=36, font='silo_badge', indent=' ' * 16, step='    ', note=None):
+    """Silo's Apple TV badge (4K, DOLBY VISION, an age rating): white text in a
+    thin outline, as wide as its text. indent: the control's; step: one level
+    more (tabs in the hand-written windows); note: a comment above its textures."""
+    return """
+%(p)s<control type="button">
+%(p)s%(s)s<width>auto</width><height>%(h)d</height>
+%(p)s%(s)s<label>%(label)s</label>
+%(p)s%(s)s<font>%(font)s</font>
+%(p)s%(s)s<textoffsetx>12</textoffsetx>
+%(p)s%(s)s<aligny>center</aligny>
+%(p)s%(s)s<enable>false</enable>
+%(p)s%(s)s<disabledcolor>%(text)s</disabledcolor>%(note)s
+%(p)s%(s)s<texturenofocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturenofocus>
+%(p)s%(s)s<texturefocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturefocus>
+%(p)s%(s)s<visible>%(visible)s</visible>
+%(p)s</control>""" % {'p': indent, 's': step, 'h': height, 'label': label, 'font': font, 'text': TEXT,
+                       'outline': BADGE_OUTLINE, 'visible': visible,
+                       'note': '\n%s%s<!-- %s -->' % (indent, step, note) if note else ''}
+
 # The skin setting (off unless chosen) for Dolby Vision's profile beside its
 # name: DOLBY VISION 7.6. KodiConnectForSilo (0.22.0+) sends badges without it
 # and the profile apart (silo.dv, home.dv, the silodv extra), so the skin
