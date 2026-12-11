@@ -10288,5 +10288,73 @@
         </control>
         <!-- A trailer from an info page: its cover (Includes_SiloFrame.xml). -->
         <include>SiloTrailerCover</include>
+        <!-- Pictures loaded ahead of a card change (KodiConnectForSilo's silokodi.preload.N;
+             it preloads only while this group, PRELOAD_GROUP, is there). -->
+        <control type="group" id="9190">
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>2</width>
+                <height>2</height>
+                <texture background="true" colordiffuse="00FFFFFF">$INFO[Window(Home).Property(silokodi.preload.1)]</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.preload.1))</visible>
+            </control>
+            <control type="image">
+                <left>2</left>
+                <top>0</top>
+                <width>2</width>
+                <height>2</height>
+                <texture background="true" colordiffuse="00FFFFFF">$INFO[Window(Home).Property(silokodi.preload.2)]</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.preload.2))</visible>
+            </control>
+            <control type="image">
+                <left>4</left>
+                <top>0</top>
+                <width>2</width>
+                <height>2</height>
+                <texture background="true" colordiffuse="00FFFFFF">$INFO[Window(Home).Property(silokodi.preload.3)]</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.preload.3))</visible>
+            </control>
+            <control type="image">
+                <left>6</left>
+                <top>0</top>
+                <width>2</width>
+                <height>2</height>
+                <texture background="true" colordiffuse="00FFFFFF">$INFO[Window(Home).Property(silokodi.preload.4)]</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.preload.4))</visible>
+            </control>
+            <control type="image">
+                <left>8</left>
+                <top>0</top>
+                <width>2</width>
+                <height>2</height>
+                <texture background="true" colordiffuse="00FFFFFF">$INFO[Window(Home).Property(silokodi.preload.5)]</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.preload.5))</visible>
+            </control>
+            <control type="image">
+                <left>10</left>
+                <top>0</top>
+                <width>2</width>
+                <height>2</height>
+                <texture background="true" colordiffuse="00FFFFFF">$INFO[Window(Home).Property(silokodi.preload.6)]</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.preload.6))</visible>
+            </control>
+            <control type="image">
+                <left>12</left>
+                <top>0</top>
+                <width>2</width>
+                <height>2</height>
+                <texture background="true" colordiffuse="00FFFFFF">$INFO[Window(Home).Property(silokodi.preload.7)]</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.preload.7))</visible>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>0</top>
+                <width>2</width>
+                <height>2</height>
+                <texture background="true" colordiffuse="00FFFFFF">$INFO[Window(Home).Property(silokodi.preload.8)]</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.preload.8))</visible>
+            </control>
+        </control>
     </controls>
 </window>

@@ -2083,6 +2083,32 @@ def hero_badge(label, height):
                           note="Silo's Apple TV badge: an outline only.")
 
 
+PRELOAD = 8  # KodiConnectForSilo's silokodi.preload.1-8
+PRELOAD_GROUP = 9190  # KodiConnectForSilo's rows.PRELOAD_GROUP
+
+
+def preload():
+    """KodiConnectForSilo's pictures for cards about to change (a finished
+    episode's next one in Continue Watching): drawn here, invisibly, before
+    the card switches to them. Kodi shares a loaded picture between images
+    with the same address, so the card shows the new one at once instead of
+    the old one while it loads (the rows' slots keep their image controls)."""
+    images = ''.join('''
+            <control type="image">
+                <left>%d</left>
+                <top>0</top>
+                <width>2</width>
+                <height>2</height>
+                <texture background="true" colordiffuse="00FFFFFF">$INFO[Window(Home).Property(silokodi.preload.%d)]</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.preload.%d))</visible>
+            </control>''' % (2 * (n - 1), n, n) for n in range(1, PRELOAD + 1))
+    return '''
+        <!-- Pictures loaded ahead of a card change (KodiConnectForSilo's silokodi.preload.N;
+             it preloads only while this group, PRELOAD_GROUP, is there). -->
+        <control type="group" id="%d">%s
+        </control>''' % (PRELOAD_GROUP, images)
+
+
 def build():
     del DROPDOWNS[:]
     # The tabs' sections are pills on their pages now; only the avatar has a card.
@@ -2391,13 +2417,13 @@ def build():
 %(custom)s
 %(sections)s%(splash)s
         <!-- A trailer from an info page: its cover (Includes_SiloFrame.xml). -->
-        <include>SiloTrailerCover</include>
+        <include>SiloTrailerCover</include>%(preload)s
     </controls>
 </window>
 ''' % {'outline': BADGE_OUTLINE, 'x': SAFE_X, 'text': TEXT, 'dim': TEXT_DIM, 'meta': HERO_META, 'plot': PLOT, 'cast': CAST, 'rows_top': ROWS_TOP, 'rows_h': BAND_H, 'hero_room': HERO_ROOM,
        'row_overlap': ROW_PITCH - BAND_H,
        'rows': rows, 'no_rows': no_rows, 'tabs_top': BAR_TOP + 2, 'tabs': tabs,
-       'bar_down': bar_down(), 'avatar': avatar(), 'custom': shortcuts_list,
+       'bar_down': bar_down(), 'avatar': avatar(), 'custom': shortcuts_list, 'preload': preload(),
        'bar_left': BAR_LEFT, 'bar_w': BAR_RIGHT - BAR_LEFT, 'shortcuts': SHORTCUTS, 'sections': sections, 'drop_dim': dropdown_dim(), 'pills': page_pills() + custom_pills(),
        'bar_dim': BAR_DIM, 'row_prop': prop('silo.row'), 'wordmark': wordmark(SAFE_X, BAR_TOP, '\n            <animation effect="fade" start="100" end="70" time="200" condition="%s">Conditional</animation>' % BAR_DIM), 'waiting': ' | '.join('[%s]' % c for c, _ in waiting_rows()), 'background': BACKGROUND, 'splash_max': SPLASH_MAX,
        # The age rating as Silo draws it: the quality badges' size, centred on the info line.
