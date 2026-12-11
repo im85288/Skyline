@@ -14,9 +14,9 @@ Layout (Silo TV's 960-unit grid doubled to 1920x1080):
 import os
 import re
 
-from skyline_common import (BACKGROUND, CAST, HERO_META, PLOT, RATING_SHOWN, ROOT, RT_MARKS, SAFE_X, SUB_DIM, TAB_DIM,
-                            TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values, episodes_left, focus_sheen,
-                            focus_zoom, watched_disc, write_section)
+from skyline_common import (BACKGROUND, BADGE_OUTLINE, CAST, HERO_META, HINT_DIM, PLOT, RATING_SHOWN, ROOT, RT_MARKS,
+                            SAFE_X, SUB_DIM, TAB_DIM, TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values,
+                            episodes_left, focus_sheen, focus_zoom, watched_disc, write_section)
 
 # Pages with a tab in the bar, then 'custom': the rows of a custom menu item
 # (Skin Shortcuts) the user opened.
@@ -142,7 +142,7 @@ def new_tag(card, indent=24):
 %(p)s    </control>
 %(p)s    <control type="image">
 %(p)s        <width>%(w)d</width><height>%(h)d</height>
-%(p)s        <texture border="8" colordiffuse="B3FFFFFF">silo/badge_outline.png</texture>
+%(p)s        <texture border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texture>
 %(p)s    </control>
 %(p)s    <control type="label">
 %(p)s        <width>%(w)d</width><height>%(h)d</height>
@@ -151,7 +151,7 @@ def new_tag(card, indent=24):
 %(p)s        <textcolor>%(text)s</textcolor>
 %(p)s        <label>NEW EPISODE</label>
 %(p)s    </control>
-%(p)s</control>''' % {'p': pad, 'x': 16, 'y': 6 + card['height'] - 10 - NEW_H, 'w': card['width'] - 20, 'h': NEW_H,
+%(p)s</control>''' % {'outline': BADGE_OUTLINE, 'p': pad, 'x': 16, 'y': 6 + card['height'] - 10 - NEW_H, 'w': card['width'] - 20, 'h': NEW_H,
                        'visible': NEW_EPISODE, 'text': TEXT}
 
 
@@ -1117,9 +1117,9 @@ def dropdown(x, list_id, back, heading, content, shown, rows, fit=False, header=
                 <left>28</left><top>16</top><width>%d</width><height>40</height>
                 <aligny>center</aligny>
                 <font>silo_badge</font>
-                <textcolor>99EDEDED</textcolor>
+                <textcolor>%s</textcolor>
                 <label>[UPPERCASE]%s[/UPPERCASE]</label>
-            </control>''' % (DROP_W - 56, heading)}
+            </control>''' % (DROP_W - 56, HINT_DIM, heading)}
 
 
 def custom_submenu():
@@ -1482,7 +1482,7 @@ def fan_row_card(focused, list_id_):
                             <control type="label">
                                 <left>230</left><top>%(cy)d</top><width>184</width><height>30</height>
                                 <font>silo_badge</font>
-                                <textcolor>99EDEDED</textcolor>
+                                <textcolor>%(hint)s</textcolor>
                                 <label>[UPPERCASE]$INFO[ListItem.Property(silo.count),, titles][/UPPERCASE]</label>
                             </control>
                         </control>
@@ -1494,7 +1494,7 @@ def fan_row_card(focused, list_id_):
                             <label>$INFO[ListItem.Label]  ›</label>
                             <visible>%(see_all)s</visible>
                         </control>
-                    </control>''' % {'zoom': zoom, 'w': FAN_CARD_W, 'h': FAN_CARD_H, 'minis': minis, 'text': TEXT,
+                    </control>''' % {'hint': HINT_DIM, 'zoom': zoom, 'w': FAN_CARD_W, 'h': FAN_CARD_H, 'minis': minis, 'text': TEXT,
                                      'cy': FAN_CARD_H - 54, 'see_all': see_all}
 
 
@@ -1590,13 +1590,13 @@ def avatar_menu():
                 <left>100</left><top>52</top><width>%(lw)d</width><height>28</height>
                 <aligny>center</aligny>
                 <font>silo_mono</font>
-                <textcolor>99EDEDED</textcolor>
+                <textcolor>%(hint)s</textcolor>
                 <label>$INFO[%(server)s]</label>
             </control>
             <control type="image">
                 <left>28</left><top>98</top><width>%(rule)d</width><height>2</height>
                 <texture colordiffuse="1AFFFFFF">colors/white.png</texture>
-            </control>''' % {'has_picture': has_picture, 'text': TEXT, 'initial': prop('silo.profile_initial'),
+            </control>''' % {'hint': HINT_DIM, 'has_picture': has_picture, 'text': TEXT, 'initial': prop('silo.profile_initial'),
                              'picture': prop('silo.avatar'), 'name': prop('silo.profile_name'),
                              'server': prop('silo.server'), 'lw': DROP_W - 128, 'rule': DROP_W - 56}
     return dropdown(1920 - SAFE_X - DROP_W, AVATAR_MENU, 'SetFocus(9011)', '', items,
@@ -2088,10 +2088,10 @@ def badge(label, height, font):
                     <enable>false</enable>
                     <disabledcolor>%(text)s</disabledcolor>
                     <!-- Silo's Apple TV badge: an outline only. -->
-                    <texturenofocus border="8" colordiffuse="B3FFFFFF">silo/badge_outline.png</texturenofocus>
-                    <texturefocus border="8" colordiffuse="B3FFFFFF">silo/badge_outline.png</texturefocus>
+                    <texturenofocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturenofocus>
+                    <texturefocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturefocus>
                     <visible>$EXP[%(shown)s]</visible>
-                </control>''' % {'h': height, 'label': label, 'font': font, 'text': TEXT,
+                </control>''' % {'outline': BADGE_OUTLINE, 'h': height, 'label': label, 'font': font, 'text': TEXT,
                                   'shown': label.replace('$VAR[', 'Has').rstrip(']')}
 
 
@@ -2193,7 +2193,7 @@ def build():
                     <visible>$EXP[HasSiloHeroRank]</visible>
                     <control type="image">
                         <top>4</top><width>92</width><height>32</height>
-                        <texture border="8" colordiffuse="B3FFFFFF">silo/badge_outline.png</texture>
+                        <texture border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texture>
                     </control>
                     <control type="label">
                         <top>4</top><width>92</width><height>32</height>
@@ -2406,7 +2406,7 @@ def build():
         <include>SiloTrailerCover</include>
     </controls>
 </window>
-''' % {'x': SAFE_X, 'text': TEXT, 'dim': TEXT_DIM, 'meta': HERO_META, 'plot': PLOT, 'cast': CAST, 'rows_top': ROWS_TOP, 'rows_h': BAND_H, 'hero_room': HERO_ROOM,
+''' % {'outline': BADGE_OUTLINE, 'x': SAFE_X, 'text': TEXT, 'dim': TEXT_DIM, 'meta': HERO_META, 'plot': PLOT, 'cast': CAST, 'rows_top': ROWS_TOP, 'rows_h': BAND_H, 'hero_room': HERO_ROOM,
        'row_overlap': ROW_PITCH - BAND_H,
        'rows': rows, 'no_rows': no_rows, 'tabs_top': BAR_TOP + 2, 'tabs': tabs,
        'bar_down': bar_down(), 'avatar': avatar(), 'custom': shortcuts_list,
@@ -2854,9 +2854,9 @@ def splash():
             <control type="image">
                 <left>936</left><top>720</top><width>48</width><height>48</height>
                 <animation effect="rotate" start="0" end="-360" center="auto" time="900" loop="true" reversible="false" condition="true">Conditional</animation>
-                <texture colordiffuse="99EDEDED">silo/spinner_arc.png</texture>
+                <texture colordiffuse="%(hint)s">silo/spinner_arc.png</texture>
             </control>
-        </control>''' % {'ready': prop('silo.ready'), 'text': TEXT}
+        </control>''' % {'hint': HINT_DIM, 'ready': prop('silo.ready'), 'text': TEXT}
 
 
 TIMER_START, TIMER_END = '    <!-- Silo Skyline (tools/build_home.py) -->\n', '    <!-- end Silo Skyline -->\n'

@@ -26,12 +26,11 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import LANDSCAPE, card_body  # noqa: E402
-from skyline_common import ROOT, TEXT, write_section  # noqa: E402
+from skyline_common import HERO_META, ROOT, TEXT, write_section  # noqa: E402
 
 UPNEXT = 'service.upnext'
 SILO = 'Skin.HasSetting(SkylineSiloOSD)'      # Silo's player style chosen
 SHOWCASE = '!' + SILO
-DIM = '87EDEDED'
 
 
 def to_showcase(dx, dy, indent='                '):
@@ -193,7 +192,7 @@ def showcase():
                     <label>$VAR[SiloFinishingLeft]</label>
                 </control>
             </control>
-        </control>''' % {'on': SHOWCASE, 'x': SHOWCASE_X, 'text': TEXT, 'dim': DIM, 'sx': SHOWCASE_STILL_X,
+        </control>''' % {'on': SHOWCASE, 'x': SHOWCASE_X, 'text': TEXT, 'dim': HERO_META, 'sx': SHOWCASE_STILL_X,
                          'sy': SHOWCASE_STILL_TOP, 'fy': SHOWCASE_STILL_TOP + 360 + 72}
 
 

@@ -19,7 +19,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import POSTER, card_layout  # noqa: E402
-from skyline_common import dv_variable, property_badge_variables, DV_PROFILE, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, write_section  # noqa: E402
+from skyline_common import BADGE_OUTLINE, HINT_DIM, dv_variable, property_badge_variables, DV_PROFILE, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, write_section  # noqa: E402
 
 # Silo's detail hero: 100 px down (tvOS 100pt on a 1080pt canvas).
 TOP = 100
@@ -36,10 +36,10 @@ def badge(label, condition, font='silo_badge', height=36):
                     <enable>false</enable>
                     <disabledcolor>%(text)s</disabledcolor>
                     <!-- Outlined, as on Silo's Apple TV app. -->
-                    <texturenofocus border="8" colordiffuse="B3FFFFFF">silo/badge_outline.png</texturenofocus>
-                    <texturefocus border="8" colordiffuse="B3FFFFFF">silo/badge_outline.png</texturefocus>
+                    <texturenofocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturenofocus>
+                    <texturefocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturefocus>
                     <visible>%(condition)s</visible>
-                </control>''' % {'h': height, 'label': label, 'font': font, 'text': TEXT, 'condition': condition}
+                </control>''' % {'outline': BADGE_OUTLINE, 'h': height, 'label': label, 'font': font, 'text': TEXT, 'condition': condition}
 
 
 # The round buttons in the row's order, with their names: the focused one
@@ -1003,10 +1003,10 @@ def episode_card(focused, list_id=61, current='String.IsEqual(ListItem.DBID,Cont
                             <left>6</left><top>256</top>
                             <width>360</width><height>30</height>
                             <font>silo_detail</font>
-                            <textcolor>99EDEDED</textcolor>
+                            <textcolor>%(hint)s</textcolor>
                             <label>$INFO[ListItem.Art(siloaired)]$INFO[ListItem.Duration(mins), · , min]</label>
                         </control>
-                    </control>''' % {'zoom': zoom, 'sheen': sheen, 'text': TEXT, 
+                    </control>''' % {'hint': HINT_DIM, 'zoom': zoom, 'sheen': sheen, 'text': TEXT, 
                                          'watched': watched_mark(360, 202, 'silo/card_landscape_mask.png', 'Integer.IsGreater(ListItem.PlayCount,0)',
                                                                 lit if focused else ''),
                                          'titles': ''.join(episode_title(scroll, visible) for scroll, visible in
@@ -1045,10 +1045,10 @@ def video_card(focused):
                             <left>6</left><top>%(t2)d</top><width>%(w)d</width><height>30</height>
                             <align>center</align>
                             <font>silo_card_sub</font>
-                            <textcolor>99EDEDED</textcolor>
+                            <textcolor>%(hint)s</textcolor>
                             <label>$INFO[ListItem.Label2]</label>
                         </control>
-                    </control>''' % {'zoom': focus_zoom(lit) if focused else '', 'w': VIDEO_W, 'h': VIDEO_H,
+                    </control>''' % {'hint': HINT_DIM, 'zoom': focus_zoom(lit) if focused else '', 'w': VIDEO_W, 'h': VIDEO_H,
                                       'px': 6 + VIDEO_W // 2 - 28, 'py': 6 + VIDEO_H // 2 - 28,
                                       'sheen': focus_sheen(VIDEO_W, VIDEO_H, 'silo/card_landscape_mask.png',
                                                            'silo/card_landscape_rim.png', lit) if focused else '',

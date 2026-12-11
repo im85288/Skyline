@@ -21,7 +21,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import art_badge_variables, rt_list_marks, RATING_SHOWN, focus_sheen, focus_zoom, watched_disc, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
+from skyline_common import BADGE_OUTLINE, HINT_DIM, art_badge_variables, rt_list_marks, RATING_SHOWN, focus_sheen, focus_zoom, watched_disc, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
 
 # An add-on's videos (content videos) get the poster grid too, and its views.
 GRID = ('Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets) | Container.Content(seasons)'
@@ -185,10 +185,10 @@ def fan_card(focused, view_id):
                     <control type="label">
                         <left>%(tx)d</left><top>%(cy)d</top><width>%(tw)d</width><height>32</height>
                         <font>silo_badge</font>
-                        <textcolor>99EDEDED</textcolor>
+                        <textcolor>%(hint)s</textcolor>
                         <label>[UPPERCASE]$INFO[ListItem.Property(silo.count),, titles][/UPPERCASE]</label>
                     </control>
-                </control>''' % {'zoom': zoom, 'w': FAN_W, 'h': FAN_H, 'minis': minis, 'tx': 292, 'ty': 50,
+                </control>''' % {'hint': HINT_DIM, 'zoom': zoom, 'w': FAN_W, 'h': FAN_H, 'minis': minis, 'tx': 292, 'ty': 50,
                                  'tw': FAN_W - 292 - 20, 'cy': FAN_H - 62, 'text': TEXT}
 
 
@@ -646,10 +646,10 @@ def mpaa_badge(indent):
 %(i)s    <aligny>center</aligny>
 %(i)s    <enable>false</enable>
 %(i)s    <disabledcolor>%(text)s</disabledcolor>
-%(i)s    <texturenofocus border="8" colordiffuse="B3FFFFFF">silo/badge_outline.png</texturenofocus>
-%(i)s    <texturefocus border="8" colordiffuse="B3FFFFFF">silo/badge_outline.png</texturefocus>
+%(i)s    <texturenofocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturenofocus>
+%(i)s    <texturefocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturefocus>
 %(i)s    <visible>!String.IsEmpty(ListItem.Mpaa)</visible>
-%(i)s</control>''' % {'i': indent, 'text': TEXT}
+%(i)s</control>''' % {'outline': BADGE_OUTLINE, 'i': indent, 'text': TEXT}
 
 
 def title_art(left, top, width, height):
@@ -822,7 +822,7 @@ def side_menu():
                 <left>%(x)d</left><top>%(ty)d</top><width>%(bw)d</width><height>40</height>
                 <aligny>center</aligny>
                 <font>silo_badge</font>
-                <textcolor>99EDEDED</textcolor>
+                <textcolor>%(hint)s</textcolor>
                 <label>VIEW AND SORT</label>
             </control>
             <control type="grouplist" id="%(menu)d">
@@ -845,7 +845,7 @@ def side_menu():
                 </control>
             </control>
         </control>
-''' % {'w': MENU_W, 'menu': MENU_ID, 'x': SAFE_X, 'bx': SAFE_X - 24, 'bw': MENU_W - SAFE_X - 40,
+''' % {'hint': HINT_DIM, 'w': MENU_W, 'menu': MENU_ID, 'x': SAFE_X, 'bx': SAFE_X - 24, 'bw': MENU_W - SAFE_X - 40,
        'ty': VIEWS_TOP - 56, 'top': VIEWS_TOP, 'back': back}
 
 

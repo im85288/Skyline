@@ -20,7 +20,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import ROOT, TEXT, TEXT_DIM, write_section  # noqa: E402
+from skyline_common import HINT_DIM, ROOT, TEXT, TEXT_DIM, write_section  # noqa: E402
 
 DARK = 'FF000000'
 PANEL_X, PANEL_W = 180, 1560
@@ -143,7 +143,7 @@ def column(index, heading, rows, visible='true', band=0):
             <control type="label">
                 <width>%(w)d</width><height>%(hh)d</height>
                 <font>silo_badge</font>
-                <textcolor>99EDEDED</textcolor>
+                <textcolor>%(hint)s</textcolor>
                 <label>%(heading)s</label>
             </control>
             <control type="grouplist">
@@ -151,7 +151,7 @@ def column(index, heading, rows, visible='true', band=0):
                 <orientation>vertical</orientation>
                 <usecontrolcoords>true</usecontrolcoords>%(rows)s
             </control>
-        </control>""" % {'x': PANEL_X + MARGIN + index * (COL_W + COL_GAP), 'top': PANEL_TOP + 44 + band * BAND_H, 'w': COL_W,
+        </control>""" % {'hint': HINT_DIM, 'x': PANEL_X + MARGIN + index * (COL_W + COL_GAP), 'top': PANEL_TOP + 44 + band * BAND_H, 'w': COL_W,
                          'visible': visible,
                          'hh': HEADING_H, 'heading': heading, 'gh': (BAND_ROWS if band else DETAILS_ROWS) * ROW_H,
                          'rows': ''.join(detail_row(*row) for row in rows)}
@@ -271,7 +271,7 @@ def chapters():
         <control type="label">
             <left>%(hx)d</left><top>%(ht)d</top><width>%(lw)d</width><height>%(hh)d</height>
             <font>silo_badge</font>
-            <textcolor>99EDEDED</textcolor>
+            <textcolor>%(hint)s</textcolor>
             <label>$INFO[Container(%(list)d).NumItems,CHAPTERS AND BOOKMARKS · ,]</label>
         </control>
         <control type="label">
@@ -300,7 +300,7 @@ def chapters():
         </control>
     </controls>
 </window>
-""" % {'list': LIST_ID, 'buttons': BUTTONS_ID, 'x': PANEL_X, 'top': PANEL_TOP, 'w': PANEL_W, 'h': CHAPTERS_H,
+""" % {'hint': HINT_DIM, 'list': LIST_ID, 'buttons': BUTTONS_ID, 'x': PANEL_X, 'top': PANEL_TOP, 'w': PANEL_W, 'h': CHAPTERS_H,
        'hx': LIST_X + 32, 'ht': PANEL_TOP + 44, 'hh': HEADING_H, 'lw': LIST_W, 'lx': LIST_X, 'lt': LIST_TOP, 'row': CHAPTER_ROW,
        'lh': PANEL_TOP + CHAPTERS_H - LIST_TOP - 28, 'dim': TEXT_DIM, 'item': chapter_row(False), 'item_focused': chapter_row(True),
        'bx': LIST_X + LIST_W + 40, 'bw': BUTTON_W,

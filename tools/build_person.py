@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_library import card, COLS, ITEM_H, ITEM_W  # noqa: E402
-from skyline_common import BACKGROUND, ROOT, TEXT, write_section  # noqa: E402
+from skyline_common import HINT_DIM, BACKGROUND, ROOT, TEXT, write_section  # noqa: E402
 
 WINDOW_ID = 1195
 PILLS_ID, GRID_ID = 5300, 5301
@@ -81,14 +81,14 @@ def filter_pill(index, kind, label):
                         <label>$VAR[SiloPersonFilter%(index)d]</label>
                         <font>silo_detail</font>
                         <align>center</align><aligny>center</aligny>
-                        <textcolor>99EDEDED</textcolor>
+                        <textcolor>%(hint)s</textcolor>
                         <focusedcolor>FF000000</focusedcolor>
                         <texturefocus border="26" colordiffuse="%(text)s">silo/pill_26.png</texturefocus>
                         <texturenofocus />
                         <onclick>SetProperty(silo.person.type,%(kind)s,home)</onclick>%(neighbours)s
                         <ondown>%(grid)d</ondown>
                     </control>
-                </control>''' % {'group': button + 10, 'id': button, 'w': PILL_WIDTHS[index], 'index': index, 'text': TEXT,
+                </control>''' % {'hint': HINT_DIM, 'group': button + 10, 'id': button, 'w': PILL_WIDTHS[index], 'index': index, 'text': TEXT,
                                   'kind': kind, 'grid': GRID_ID, 'chosen': chosen, 'neighbours': neighbours,
                                   'shown': '\n                    <visible>%s</visible>' % CAN_LIST_MISSING if kind == 'missing' else ''}
 
@@ -163,7 +163,7 @@ def build():
                     <width>auto</width><height>60</height>
                     <aligny>center</aligny>
                     <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
+                    <textcolor>%(hint)s</textcolor>
                     <label>$INFO[Container(%(grid)d).NumItems,, titles]</label>
                     <visible>!Container(%(grid)d).IsUpdating + Integer.IsGreater(Container(%(grid)d).NumItems,0)</visible>
                 </control>
@@ -193,21 +193,21 @@ def build():
             <control type="label">
                 <left>%(x)d</left><top>%(gtop)d</top><width>1600</width><height>60</height>
                 <font>silo_detail</font>
-                <textcolor>99EDEDED</textcolor>
+                <textcolor>%(hint)s</textcolor>
                 <label>Looking for their other titles…</label>
                 <visible>%(missing)s + Container(%(grid)d).IsUpdating</visible>
             </control>
             <control type="label">
                 <left>%(x)d</left><top>%(gtop)d</top><width>1600</width><height>60</height>
                 <font>silo_detail</font>
-                <textcolor>99EDEDED</textcolor>
+                <textcolor>%(hint)s</textcolor>
                 <label>Everything they're best known for is already on your server.</label>
                 <visible>%(missing)s + !Container(%(grid)d).IsUpdating + Integer.IsEqual(Container(%(grid)d).NumItems,0)</visible>
             </control>
         </control>
     </controls>
 </window>
-''' % {'window': WINDOW_ID, 'pills': PILLS_ID, 'first_pill': PILLS_ID + 10, 'grid': GRID_ID, 'background': BACKGROUND, 'lift': LIFT,
+''' % {'hint': HINT_DIM, 'window': WINDOW_ID, 'pills': PILLS_ID, 'first_pill': PILLS_ID + 10, 'grid': GRID_ID, 'background': BACKGROUND, 'lift': LIFT,
        'x': X, 'tx': TEXT_X, 'tw': 1920 - TEXT_X - X, 'text': TEXT, 'bio': BIO,
        'photo': PERSON % 'photo', 'name': PERSON % 'name', 'bio_text': PERSON % 'bio',
        'chips': ''.join(chip(fact) for fact in ('born', 'died', 'age', 'place')),

@@ -15,7 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import CUSTOM_SLOTS, WIDGETS  # noqa: E402
-from skyline_common import ROOT, TEXT, TEXT_DIM, put_section  # noqa: E402
+from skyline_common import HINT_DIM, ROOT, TEXT, TEXT_DIM, put_section  # noqa: E402
 
 ITEM = 'Container(211).ListItem'
 WIDGET_BUTTON = 9450   # + n: choose widget n
@@ -140,7 +140,7 @@ def dialog():
                 <left>60</left><top>160</top>
                 <width>520</width><height>120</height>
                 <font>silo_meta</font>
-                <textcolor>99EDEDED</textcolor>
+                <textcolor>%(hint)s</textcolor>
                 <label>No items yet: choose Add an item.</label>
                 <visible>!Integer.IsGreater(Container(211).NumItems,0)</visible>
             </control>
@@ -184,7 +184,7 @@ def dialog():
         </control>
     </controls>
 </window>
-''' % {'rows': rows, 'actions': menu_actions(), 'item': item_layout(False), 'item_focused': item_layout(True)}
+''' % {'hint': HINT_DIM, 'rows': rows, 'actions': menu_actions(), 'item': item_layout(False), 'item_focused': item_layout(True)}
 
 
 def menu_actions():
@@ -255,7 +255,7 @@ def item_layout(focused):
                         <textcolor>%(sub)s</textcolor>
                         <label>$VAR[SiloShortcutDetail]</label>%(visible)s
                     </control>''' % {'main': 'FF000000' if selected else TEXT,
-                                     'sub': 'B3000000' if selected else '99EDEDED', 'visible': visible}
+                                     'sub': 'B3000000' if selected else HINT_DIM, 'visible': visible}
     return '''
                     <control type="group">
                         <animation effect="fade" start="100" end="45" time="0" condition="String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)">Conditional</animation>%s%s

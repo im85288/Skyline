@@ -22,7 +22,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, write_section  # noqa: E402
+from skyline_common import HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, write_section  # noqa: E402
 
 LIST_ID = 50
 MENU_ID, MENU_W = 9000, 560
@@ -202,7 +202,7 @@ def side_menu():
                 <left>%(x)d</left><top>%(ty)d</top><width>%(bw)d</width><height>40</height>
                 <aligny>center</aligny>
                 <font>silo_badge</font>
-                <textcolor>99EDEDED</textcolor>
+                <textcolor>%(hint)s</textcolor>
                 <label>ADD-ONS</label>
             </control>
             <control type="grouplist" id="%(menu)d">
@@ -219,7 +219,7 @@ def side_menu():
                 <textcolor>%(dim)s</textcolor>
                 <label>$INFO[Window(AddonBrowser).Property(Updated),$LOCALIZE[31069]: ,]</label>
             </control>
-        </control>''' % {'w': MENU_W, 'menu': MENU_ID, 'x': SAFE_X, 'bx': SAFE_X - 24, 'bw': MENU_W - SAFE_X - 40,
+        </control>''' % {'hint': HINT_DIM, 'w': MENU_W, 'menu': MENU_ID, 'x': SAFE_X, 'bx': SAFE_X - 24, 'bw': MENU_W - SAFE_X - 40,
                          'ty': TOP - 56, 'top': TOP, 'list': LIST_ID, 'buttons': buttons, 'ut': 1080 - 96, 'dim': TEXT_DIM}
 
 
@@ -295,7 +295,7 @@ def fact(label, value, visible):
                     <control type="label">
                         <width>%(w)d</width><height>36</height>
                         <font>silo_badge</font>
-                        <textcolor>99EDEDED</textcolor>
+                        <textcolor>%(hint)s</textcolor>
                         <label>%(label)s</label>
                     </control>
                     <control type="label">
@@ -304,7 +304,7 @@ def fact(label, value, visible):
                         <textcolor>%(text)s</textcolor>
                         <label>%(value)s</label>
                     </control>
-                </control>""" % {'visible': visible, 'w': FACTS_W, 'label': label, 'value': value, 'text': TEXT}
+                </control>""" % {'hint': HINT_DIM, 'visible': visible, 'w': FACTS_W, 'label': label, 'value': value, 'text': TEXT}
 
 
 def addon_info():

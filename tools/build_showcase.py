@@ -25,7 +25,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import property_badge_variables, RATING_SHOWN, ROOT, TEXT, TEXT_DIM, drop_section, put_section  # noqa: E402
+from skyline_common import BADGE_OUTLINE, HERO_META, property_badge_variables, RATING_SHOWN, ROOT, TEXT, TEXT_DIM, drop_section, put_section  # noqa: E402
 
 # Showcase is the default: the setting (off until chosen) picks Silo's player.
 SETTING = 'SkylineSiloOSD'
@@ -40,12 +40,10 @@ PAUSE_SCREEN = ('%s + $EXP[SiloVideoPlayer] + Player.Paused + !Window.IsActive(v
 # have it (leave the video) unless the pause screen was showing.
 PAUSE_BACK = 1188
 VIDEO_PLAYER = 'Window.IsActive(fullscreenvideo) + !VideoPlayer.Content(LiveTV) + !Player.HasGame'  # SiloVideoPlayer
-DIM = '87EDEDED'     # the hero's info line
 # KodiConnectForSilo's details of what's playing, as its hero and info page show
 # them: an episode's series' ratings and age rating, Silo's badges (Atmos too)
 # and air date. Kodi's player has no rating source, Atmos or Silo's dates.
 PLAYING = 'Window(Home).Property(silokodi.playing.%s)'
-BADGE = 'B3FFFFFF'   # the hero's badge outline
 
 
 def block(name):
@@ -163,7 +161,7 @@ def badge(label, visible):
 						<texturenofocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturenofocus>
 						<texturefocus border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texturefocus>
 						<visible>%(visible)s</visible>
-					</control>''' % {'label': label, 'visible': visible, 'text': TEXT, 'outline': BADGE}
+					</control>''' % {'label': label, 'visible': visible, 'text': TEXT, 'outline': BADGE_OUTLINE}
 
 
 def ratings(indent='\t\t\t\t\t'):
@@ -388,7 +386,7 @@ def bar():
 					<textcolor>%(dim)s</textcolor>
 					<label>$INFO[Player.FinishTime,Ends ,]</label>
 					<shadowcolor>99000000</shadowcolor>
-				</control>''' % {'y': ENDS_TOP, 'dim': DIM}
+				</control>''' % {'y': ENDS_TOP, 'dim': HERO_META}
     # Play/pause at the bar's left end while the OSD (whose button it is) is closed.
     out += '''
 				<control type="group">
@@ -480,7 +478,7 @@ def pause_screen():
 				<label>$INFO[Player.FinishTime,Ends ,]</label>
 			</control>
 		</control>
-		''' % {'dim': DIM, 'text': TEXT, 'plot': TEXT_DIM, 'logo': logo(120, 196, 900, 190, 'silo_osd_title'),
+		''' % {'dim': HERO_META, 'text': TEXT, 'plot': TEXT_DIM, 'logo': logo(120, 196, 900, 190, 'silo_osd_title'),
                'ratings': ratings('\t\t\t\t')}
 
 

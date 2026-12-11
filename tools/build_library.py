@@ -22,7 +22,7 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import art_badge_variables, rt_list_marks, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
+from skyline_common import HINT_DIM, art_badge_variables, rt_list_marks, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
 
 WINDOW_ID = 1191
 TYPE = 'Window(Home).Property(silo.browse.type)'
@@ -422,14 +422,14 @@ def sort_controls():
                                      'row': SORT_ROW, 'colour': colour, 'dim': dim, 'v': both(''),
                                      'v_chosen': both(chosen)}
         if not focused:
-            return parts(TEXT, '99EDEDED', '')
+            return parts(TEXT, HINT_DIM, '')
         return '''
                     <control type="image">
                         <left>4</left><top>4</top><width>%(w)d</width><height>%(h)d</height>
                         <texture border="%(r)d" colordiffuse="%(text)s">silo/pill_%(r)d.png</texture>
                         <visible>%(lit)s</visible>
                     </control>''' % {'w': SORT_W - 40, 'h': SORT_ROW - 8, 'r': (SORT_ROW - 8) // 2, 'text': TEXT, 'lit': lit} \
-            + parts('FF000000', '8C000000', lit) + parts(TEXT, '99EDEDED', '!' + lit)
+            + parts('FF000000', '8C000000', lit) + parts(TEXT, HINT_DIM, '!' + lit)
     # OK or Down opens the list on the current sort (its place among the
     # sorts the kind offers).
     open_list = ''
@@ -484,7 +484,7 @@ def sort_controls():
                 <left>28</left><top>16</top><width>%(lw)d</width><height>40</height>
                 <aligny>center</aligny>
                 <font>silo_badge</font>
-                <textcolor>99EDEDED</textcolor>
+                <textcolor>%(hint)s</textcolor>
                 <label>SORT BY</label>
             </control>
             <control type="list" id="%(list)d">
@@ -501,7 +501,7 @@ def sort_controls():
             </control>
         </control>
         <!-- END DROPDOWN -->
-''' % {'shuffle': SHUFFLE_ID, 'pill': SORT_ID, 'list': SORT_LIST_ID, 'x': SAFE_X, 'top': SORT_TOP, 'text': TEXT,
+''' % {'hint': HINT_DIM, 'shuffle': SHUFFLE_ID, 'pill': SORT_ID, 'list': SORT_LIST_ID, 'x': SAFE_X, 'top': SORT_TOP, 'text': TEXT,
        'personal': IS_PERSONAL, 'ly': SORT_TOP + 68, 'frames': frames, 'head': SORT_HEAD,
        'lw': SORT_W - 32, 'lh': len(SORTS) * SORT_ROW, 'row': SORT_ROW, 'normal': row(False), 'focused': row(True),
        'items': items, 'open_list': open_list, 'unwatched': UNWATCHED_ID,
@@ -678,7 +678,7 @@ def view_controls():
                 <left>28</left><top>16</top><width>%(lw)d</width><height>40</height>
                 <aligny>center</aligny>
                 <font>silo_badge</font>
-                <textcolor>99EDEDED</textcolor>
+                <textcolor>%(hint)s</textcolor>
                 <label>VIEW</label>
             </control>
             <control type="list" id="%(list)d">
@@ -820,7 +820,7 @@ def view_controls():
             </focusedlayout>
             <content target="videos" sortby="$INFO[%(sort_by)s]" sortorder="$INFO[%(sort_order)s]">$INFO[%(vpath_list)s]$VAR[SiloBrowseFilter_list]</content>
         </control>
-""" % {'box': BOX_SET, 'list': VIEW_LIST_ID, 'pill': VIEW_ID, 'px': SAFE_X + AZ_W + 24, 'pw': 260, 'top': SORT_TOP,
+""" % {'hint': HINT_DIM, 'box': BOX_SET, 'list': VIEW_LIST_ID, 'pill': VIEW_ID, 'px': SAFE_X + AZ_W + 24, 'pw': 260, 'top': SORT_TOP,
        'unwatched': UNWATCHED_ID, 'ux': SAFE_X + AZ_W + 24 + 260 + 16, 'uw': 300,
        'shuffle': SHUFFLE_ID, 'shuffle_shown': SHUFFLE_SHOWN % (TYPE, TYPE, LIST), 'type': TYPE,
        'shx': SAFE_X + AZ_W + 24 + 260 + 16 + 300 + 16, 'shxi': SAFE_X + AZ_W + 24 + 260 + 16 + 300 + 16 + 14,
@@ -1145,7 +1145,7 @@ def build():
         <!-- A list from KodiConnectForSilo still loading. -->
         <control type="image">
             <left>928</left><top>508</top><width>64</width><height>64</height>
-            <texture colordiffuse="99EDEDED">silo/spinner_arc.png</texture>
+            <texture colordiffuse="%(hint)s">silo/spinner_arc.png</texture>
             <animation effect="rotate" start="0" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
             <visible>%(loading)s</visible>
         </control>
@@ -1153,7 +1153,7 @@ def build():
         <include>SiloTrailerCover</include>
     </controls>
 </window>
-''' % {'backdrop': GRID_BACKDROP, 'window': WINDOW_ID, 'grid': GRID_ID, 'background': BACKGROUND, 
+''' % {'hint': HINT_DIM, 'backdrop': GRID_BACKDROP, 'window': WINDOW_ID, 'grid': GRID_ID, 'background': BACKGROUND, 
        'gy': GRID_TOP, 'gh': 1080 - GRID_TOP, 'az': AZ_ID, 'personal': IS_PERSONAL, 'genre': GENRE,
        'loading': ' | '.join('[%s + Container(%d).IsUpdating]' % (is_list(key), list_id)
                              for key, list_id in [('collections', 56), ('collection', 55)]
@@ -1220,7 +1220,7 @@ VARIABLES = '''
     </variable>
     <variable name="SiloSortPillDirection">
         <value condition="Control.HasFocus(%(pill)d)">[COLOR 8C000000]$VAR[SiloSortDirection][/COLOR]</value>
-        <value>[COLOR 99EDEDED]$VAR[SiloSortDirection][/COLOR]</value>
+        <value>[COLOR %(hint)s]$VAR[SiloSortDirection][/COLOR]</value>
     </variable>
     <variable name="SiloSortArrowIcon">
 %(arrow_values)s        <value>silo/arrow_up.png</value>
@@ -1234,7 +1234,7 @@ VARIABLES = '''
 %(view_labels)s        <value>Grid</value>
     </variable>
     <!-- end Silo Skyline library -->
-''' % {'type': TYPE, 'grid': GRID_ID, 'letter': LETTER, 'genre': GENRE, 'genres': GENRES_ID,
+''' % {'hint': HINT_DIM, 'type': TYPE, 'grid': GRID_ID, 'letter': LETTER, 'genre': GENRE, 'genres': GENRES_ID,
        'view_subs': ''.join('        <value condition="%s">$INFO[Container(%d).NumItems,, titles]$INFO[%s,  ·  ,]</value>\n'
                             % (view_is(v), ctrl, LETTER) for _, v, ctrl in VIEWS[1:]),
        # The hero and list views draw the backdrop themselves.

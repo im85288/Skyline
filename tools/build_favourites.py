@@ -14,7 +14,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, TITLE_DIM, focus_sheen, focus_zoom  # noqa: E402
+from skyline_common import HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, TITLE_DIM, focus_sheen, focus_zoom  # noqa: E402
 from build_browse import VIDEO_GAP, VIDEO_H, VIDEO_W  # noqa: E402
 
 LIST_ID = 50
@@ -104,13 +104,13 @@ def build():
             <control type="label">
                 <top>54</top><width>1400</width><height>44</height>
                 <font>silo_detail</font>
-                <textcolor>99EDEDED</textcolor>
+                <textcolor>%(hint)s</textcolor>
                 <label>Hold OK on anything in a list, then choose Add to favourites.</label>
             </control>
         </control>
     </controls>
 </window>
-''' % {'list': LIST_ID, 'background': BACKGROUND, 'x': SAFE_X - 6, 'ex': SAFE_X, 'top': TOP, 'w': 1920 - 2 * (SAFE_X - 6),
+''' % {'hint': HINT_DIM, 'list': LIST_ID, 'background': BACKGROUND, 'x': SAFE_X - 6, 'ex': SAFE_X, 'top': TOP, 'w': 1920 - 2 * (SAFE_X - 6),
        'h': 1080 - TOP, 'iw': ITEM_W, 'ih': ITEM_H, 'normal': card(False), 'focus': card(True), 'text': TEXT}
 
 

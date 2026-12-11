@@ -16,10 +16,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, focus_zoom, remove_section, write_section  # noqa: E402
+from skyline_common import HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, focus_zoom, remove_section, write_section  # noqa: E402
 
 GROUPS_ID, GRID_ID = 11, 51
-DIM = '99EDEDED'
 RAIL_ID = 52                # the guide's "Restart what's on now" row (KodiConnectForSilo's restart_now)
 RAIL_HEAD_Y, RAIL_Y = 400, 446
 RAIL_CARD_W, RAIL_CARD_H, RAIL_GAP = 384, 216, 24
@@ -268,7 +267,7 @@ def group_pill(focused, width=290):
                         <textcolor>%(dim)s</textcolor>
                         <selectedcolor>%(dim)s</selectedcolor>
                         <label>$INFO[ListItem.Label]</label>
-                    </control>''' % {'chosen': chosen, 'dim': DIM, 'pill_bg': PILL_BG, 'pw': width - 12, 'lw': width - 44}
+                    </control>''' % {'chosen': chosen, 'dim': HINT_DIM, 'pill_bg': PILL_BG, 'pw': width - 12, 'lw': width - 44}
 
 
 def pill_layouts():
@@ -704,7 +703,7 @@ def build():
         <control type="label" id="30"><visible>false</visible></control>
     </controls>
 </window>
-''' % {'grid': GRID_ID, 'groups': GROUPS_ID, 'background': GUIDE_PAGE, 'x': SAFE_X, 'text': TEXT, 'dim': DIM,
+''' % {'grid': GRID_ID, 'groups': GROUPS_ID, 'background': GUIDE_PAGE, 'x': SAFE_X, 'text': TEXT, 'dim': HINT_DIM,
        'logo_shown': '[!String.IsEmpty(Window(Home).Property(silokodi.guide.logo)) + '
                      'String.IsEqual(Window(Home).Property(silokodi.guide.logo_for),ListItem.ChannelName)]',
        # Only a channel with no logo shows its name: until the logo is known, neither.
@@ -889,7 +888,7 @@ def build_info():
         </control>
     </controls>
 </window>
-''' % {'x': SAFE_X, 'background': BACKGROUND, 'text': TEXT, 'dim': DIM, 'px': 1920 - SAFE_X - PREVIEW_W,
+''' % {'x': SAFE_X, 'background': BACKGROUND, 'text': TEXT, 'dim': HINT_DIM, 'px': 1920 - SAFE_X - PREVIEW_W,
        'pw': PREVIEW_W, 'ph': PREVIEW_H, 'bw': 1920 - 2 * SAFE_X,
        'buttons': ''.join(info_button(*button) for button in INFO_BUTTONS)}
 
@@ -1825,7 +1824,7 @@ def live_notes():
 	</controls>
 </window>
 ''' % {'id': NOTES_ID, 'x': 1920 - NOTE_X - NOTE_W, 'y': NOTE_Y, 'w': NOTE_W, 'nw': NOTE_W - 264, 'hidden': hidden,
-       'next': NEXT_UP, 'text': TEXT, 'dim': DIM}
+       'next': NEXT_UP, 'text': TEXT, 'dim': HINT_DIM}
 
 
 def add_live_notes():
@@ -2112,7 +2111,7 @@ OK_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <left>%(x)d</left><top>%(tly)d</top><width>600</width><height>34</height>
                 <font>silo_detail</font>
                 <textcolor>%(text)s</textcolor>
-                <label>$INFO[PVR.EpgEventElapsedTime]$INFO[PVR.EpgEventDuration,[COLOR 99EDEDED] / ,[/COLOR]]</label>
+                <label>$INFO[PVR.EpgEventElapsedTime]$INFO[PVR.EpgEventDuration,[COLOR %(dim)s] / ,[/COLOR]]</label>
                 <visible>String.IsEmpty(Window(Home).Property(silo.scrub))</visible>
             </control>
             <!-- Scrubbing (the bar's Left / Right, KodiConnectForSilo's tv_scrub): where OK,
@@ -2121,7 +2120,7 @@ OK_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <left>%(x)d</left><top>%(tly)d</top><width>600</width><height>34</height>
                 <font>silo_detail</font>
                 <textcolor>%(text)s</textcolor>
-                <label>[COLOR %(accent)s]Go to $INFO[Window(Home).Property(silo.scrub.label)][/COLOR]$INFO[PVR.EpgEventDuration,[COLOR 99EDEDED] / ,[/COLOR]]</label>
+                <label>[COLOR %(accent)s]Go to $INFO[Window(Home).Property(silo.scrub.label)][/COLOR]$INFO[PVR.EpgEventDuration,[COLOR %(dim)s] / ,[/COLOR]]</label>
                 <visible>!String.IsEmpty(Window(Home).Property(silo.scrub))</visible>
             </control>
             <!-- LIVE ends where the bar does (the tag is 60 wide), level with the time. -->
@@ -2355,7 +2354,7 @@ def build_ok():
     osd_anim = ''
     if PEEK:
         chips, rows, osd_anim = '', peek_rows(), peek_osd_anim()
-    return OK_XML % {'window': OK_ID, 'first': OK_FIRST, 'hidden': LIVE_HIDDEN, 'text': TEXT, 'x': SAFE_X,
+    return OK_XML % {'dim': HINT_DIM, 'window': OK_ID, 'first': OK_FIRST, 'hidden': LIVE_HIDDEN, 'text': TEXT, 'x': SAFE_X,
                      'ty': TITLE_Y, 'my': TITLE_Y + 76, 'tly': BAR_Y - 42, 'livey': BAR_Y - 42 + 3, 'lx': 1920 - SAFE_X - 60,
                      'rx': 1920 - SAFE_X - 600, 'live': live_badge('true', indent='                '),
                      'by': BAR_Y, 'by2': BAR_Y - 3, 'bfy': BAR_Y - 12, 'bw': 1920 - 2 * SAFE_X, 'bar': SEEK_BAR,
