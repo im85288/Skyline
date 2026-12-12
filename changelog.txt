@@ -1,3 +1,9 @@
+[B]0.46.1[/B]
+• Emoji show as symbols in the text's colour instead of boxes, everywhere in Skyline (YouTube titles and comments above all); Kodi can't draw them in colour
+• YouTube comments: the comment or reply you're on grows to show up to eight lines, and scrolls through any more
+• YouTube related videos: titles show two whole lines, without the top of a third or a clipped g or y
+• YouTube channels: the channel you're on gets a ring around its picture, as cast photos do
+
 [B]0.46.0[/B]
 • YouTube: seek previews. While you skip forward or back in a YouTube video, the frame you're skipping to shows above the seek bar, where the seek will land (both player styles)
 • They show once the YouTube add-on tells Skyline the frame, which needs its change in github.com/anxdpanic/plugin.video.youtube/pull/1697; without it nothing shows
