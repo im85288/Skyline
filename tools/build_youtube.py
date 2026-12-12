@@ -480,10 +480,11 @@ def overlay_item(focused, item_h=ITEM_H, text_h=COMMENT_LINES_H):
                         <aspectratio>scale</aspectratio>
                         <texture background="true" diffuse="%(mask)s">$INFO[ListItem.Art(thumb)]</texture>
                     </control>
-                    <!-- Two lines of silo_card_title (32 each): a taller box drew the top of a third. -->
+                    <!-- Two lines and their descenders, in silo_card_title_spaced: with Kodi's spacing no height showed
+                         a g on the second line without the top of a third. -->
                     <control type="textbox">
-                        <left>300</left><top>18</top><width>%(vw)d</width><height>64</height>
-                        <font>silo_card_title</font>
+                        <left>300</left><top>18</top><width>%(vw)d</width><height>74</height>
+                        <font>silo_card_title_spaced</font>
                         <textcolor>%(text)s</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>

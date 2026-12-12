@@ -195,6 +195,12 @@
 			<size>24</size>
 		</font>
 		<font>
+			<name>silo_card_title_spaced</name>
+			<filename>Inter-SemiBold.ttf</filename>
+			<size>26</size>
+			<linespacing>1.15</linespacing>
+		</font>
+		<font>
 			<name>silo_wordmark</name>
 			<filename>Inter-Bold.ttf</filename>
 			<size>44</size>
@@ -496,6 +502,12 @@
 			<name>silo_card_sub</name>
 			<filename>Inter-Medium.ttf</filename>
 			<size>24</size>
+		</font>
+		<font>
+			<name>silo_card_title_spaced</name>
+			<filename>Inter-SemiBold.ttf</filename>
+			<size>26</size>
+			<linespacing>1.15</linespacing>
 		</font>
 		<font>
 			<name>silo_wordmark</name>

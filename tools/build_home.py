@@ -200,7 +200,7 @@ def watched_dim(card, focus, indent=24):
 
 
 # Fonts (Inter, as the Silo apps use); Font.xml gets these between markers.
-FONTS = [  # name, file, size
+FONTS = [  # name, file, size, and line spacing when not Kodi's
     ('silo_tab', 'Inter-SemiBold.ttf', 30),
     ('silo_row', 'Inter-Bold.ttf', 34),
     ('silo_title', 'Inter-Bold.ttf', 76),
@@ -213,6 +213,9 @@ FONTS = [  # name, file, size
     ('silo_badge', 'Inter-SemiBold.ttf', 20),
     ('silo_card_title', 'Inter-SemiBold.ttf', 26),
     ('silo_card_sub', 'Inter-Medium.ttf', 24),
+    # silo_card_title for a title cut at two lines: a textbox draws the start of the line after the last it holds,
+    # and at Kodi's spacing a g on the second line and the top of a | on the third leave no row between them.
+    ('silo_card_title_spaced', 'Inter-SemiBold.ttf', 26, 1.15),
     ('silo_wordmark', 'Inter-Bold.ttf', 44),
     ('silo_clock', 'Inter-SemiBold.ttf', 58),
     ('silo_mono', 'NotoMono-Regular.ttf', 21),  # System info's columns (build_frame.py)  # the shared frame's clock (build_frame.py)
@@ -2827,7 +2830,9 @@ def variables():
 def add_fonts():
     start, end = '\t\t<!-- Silo Skyline: Inter, as the Silo TV apps use -->\n', '\t\t<!-- end Silo Skyline -->\n'
     block = start + ''.join('\t\t<font>\n\t\t\t<name>%s</name>\n\t\t\t<filename>%s</filename>\n'
-                            '\t\t\t<size>%d</size>\n\t\t</font>\n' % font for font in FONTS) + end
+                            '\t\t\t<size>%d</size>\n' % font[:3]
+                            + ('\t\t\t<linespacing>%s</linespacing>\n' % font[3] if len(font) > 3 else '')
+                            + '\t\t</font>\n' for font in FONTS) + end
     # One copy in each fontset.
     write_section(os.path.join(ROOT, 'xml', 'Font.xml'), start, end, block, '\t</fontset>', every=True)
 
