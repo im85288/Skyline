@@ -856,13 +856,25 @@ def row(page, page_index, slot, landscape):
         content = '<content>%s\n                    </content>' % ''.join(
             published_item('silo.%s.%d.%d' % (page, slot, card), page)
             for card in range(1, PAGE_CARDS.get(page, OTHER_CARDS) + 1))
+    near = rows_near(page_index, slot)
     def layouts(card, condition=''):
-        when = ' condition="%s"' % condition if condition else ''
-        size = 'width="%d" height="%d"%s' % (card['width'] + card['gap'], card['height'] + 12 + CAPTION_H, when)
-        return ('\n                    <itemlayout %s>%s\n                    </itemlayout>'
-                '\n                    <focusedlayout %s>%s\n                    </focusedlayout>'
-                % (size, card_layout(card, False, near=rows_near(page_index, slot)), size,
-                   card_layout(card, True, list_id(page_index, slot, landscape))))
+        # A row away from focus (rows_near) lays its cards out empty, same
+        # size: Kodi processes every row of the grouplist each frame, off
+        # screen too, and the full cards of Home's lower rows kept a 4K GUI
+        # redrawing ~18 times a second with nothing changing (a third of a
+        # core on the Ugoos). The list still loads and takes focus, so moves
+        # and empty-row skipping are unchanged; focus makes the row near, and
+        # Kodi swaps a list's layouts when the one in use stops matching.
+        width, height = card['width'] + card['gap'], card['height'] + 12 + CAPTION_H
+        def pair(when, item, focused):
+            size = 'width="%d" height="%d" condition="%s"' % (width, height, when)
+            return ('\n                    <itemlayout %s>%s\n                    </itemlayout>'
+                    '\n                    <focusedlayout %s>%s\n                    </focusedlayout>'
+                    % (size, item, size, focused))
+        own = '[%s] + ' % condition if condition else ''
+        return (pair(own + '!' + near, '', '')
+                + pair(own + near, card_layout(card, False, near=near),
+                       card_layout(card, True, list_id(page_index, slot, landscape))))
     if page == 'requests':
         # Poster rows, and Silo's Studios, Networks and Genres rows of tiles.
         brand = 'String.IsEqual(%s,brand)' % prop(key + '.style')
