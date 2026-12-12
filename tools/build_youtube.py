@@ -1,0 +1,700 @@
+#!/usr/bin/env python3
+"""Skyline's own layouts for the YouTube add-on's two windows (plugin.video.youtube 8):
+
+    python3 tools/build_youtube.py
+
+Writes xml/youtube-tv.xml (the add-on's TV interface, opened by the bar's
+YouTube button) and xml/youtube-overlay.xml (its player overlay: the video in
+a box beside its comments, related videos or live chat). Kodi opens a script's
+window from the skin when the skin has a file of that name, so these replace
+the add-on's own layouts while Skyline is the skin, and the add-on's code goes
+on filling them.
+
+These are Skyline's own layouts (GPL-2.0-only, as the skin), written against
+the controls and properties the add-on's code fills (ADDON_CONTRACT); they
+copy nothing from the add-on's templates (GPL-3.0-only). If an add-on update
+changes those ids or properties, the window misbehaves until this builder
+follows it: check the contract against the add-on's own templates
+(resources/tv/youtube-tv.xml and youtube-overlay.xml) at each update.
+"""
+import os
+
+from skyline_common import (ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, HERO_META, HINT_DIM, PLOT,
+                            BADGE_OUTLINE)
+
+# The add-on version these layouts were written against (checked by hand at each update).
+ADDON_CONTRACT = '8.0.0~beta15'
+
+# The add-on's own pictures (its rail icons come with the items; these are its masks and app icon).
+ADDON_MEDIA = 'special://home/addons/plugin.video.youtube/resources/tv/media'
+
+# --- The TV interface -------------------------------------------------------------------------------
+# Controls the add-on's code drives (resources/lib/youtube/tv/window.py):
+RAIL = 100       # the menu list (Search, Home, Shorts, ..., Now playing)
+ROW = 200        # the focused row: the add-on moves rows through it as Up and Down are pressed
+NEXT_ROW = 201   # a look at the row below
+
+RAIL_W = 120             # the menu's icons, at rest
+RAIL_OPEN_W = 440        # with labels, while it has focus
+LEFT = 200               # where the hero's text and the rows' titles start
+CARD_W, CARD_H = 384, 216
+GAP = 32
+GROW = 108               # focus: the card grows (Silo's Apple TV focus, a little less in a dense row)
+ROOM = 12                # around a card's picture, for it to grow into
+SLOT_W, SLOT_H = CARD_W + GAP, ROOM + CARD_H + ROOM + 92
+ROW0_TITLE, ROW0_LIST = 468, 516
+ROW1_TITLE = ROW0_LIST + SLOT_H + 8
+ROW1_LIST = ROW1_TITLE + 48
+
+MASK = 'silo/card_landscape_mask.png'
+RIM = 'silo/card_landscape_rim.png'
+
+
+def card(focused):
+    """A row's card: its picture (or a channel's round one, an icon, a text or a comment), with its
+    progress, badge, title and second line under it. The add-on sets the item properties named."""
+    lit = 'Control.HasFocus(%d)' % ROW if focused else 'false'
+    pic = '''
+                <control type="group">
+                    <left>%(room)d</left><top>%(room)d</top>%(grow)s
+                    <control type="image">
+                        <width>%(w)d</width><height>%(h)d</height>
+                        <visible>!String.IsEqual(ListItem.Property(round),1)</visible>
+                        <texture diffuse="%(mask)s" colordiffuse="SkylineCard">colors/white.png</texture>
+                    </control>
+                    <control type="image">
+                        <width>%(w)d</width><height>%(h)d</height>
+                        <aspectratio>scale</aspectratio>
+                        <visible>!String.IsEqual(ListItem.Property(round),1)</visible>
+                        <texture background="true" diffuse="%(mask)s">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
+                    <!-- A channel: its picture in a circle. -->
+                    <control type="image">
+                        <left>%(round_x)d</left>
+                        <width>%(h)d</width><height>%(h)d</height>
+                        <aspectratio>scale</aspectratio>
+                        <visible>String.IsEqual(ListItem.Property(round),1)</visible>
+                        <texture background="true" diffuse="silo/avatar_mask.png">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
+                    <!-- A menu tile (an icon) or a text tile (a topic, Show more). -->
+                    <control type="image">
+                        <left>%(icon_x)d</left><top>%(icon_y)d</top>
+                        <width>%(icon)d</width><height>%(icon)d</height>
+                        <visible>String.IsEqual(ListItem.Property(icon_tile),1)</visible>
+                        <texture colordiffuse="%(text)s">$INFO[ListItem.Art(icon)]</texture>
+                    </control>
+                    <control type="label">
+                        <left>24</left><width>%(text_w)d</width><height>%(h)d</height>
+                        <font>silo_row</font>
+                        <align>center</align><aligny>center</aligny>
+                        <wrapmultiline>true</wrapmultiline>
+                        <textcolor>%(text)s</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>String.IsEqual(ListItem.Property(text_tile),1)</visible>
+                    </control>
+                    <!-- A comment: its author's picture and the start of its text. -->
+                    <control type="group">
+                        <visible>String.IsEqual(ListItem.Property(comment_tile),1)</visible>
+                        <control type="image">
+                            <left>20</left><top>20</top><width>52</width><height>52</height>
+                            <aspectratio>scale</aspectratio>
+                            <texture background="true" diffuse="silo/avatar_mask.png">$INFO[ListItem.Art(icon)]</texture>
+                        </control>
+                        <control type="textbox">
+                            <left>88</left><top>16</top><width>%(ctext_w)d</width><height>%(ctext_h)d</height>
+                            <font>silo_card_sub</font>
+                            <textcolor>%(text)s</textcolor>
+                            <label>$INFO[ListItem.Property(text)]</label>
+                        </control>
+                    </control>
+                    <!-- How far it's been watched, as Skyline's cards show it. -->
+                    <control type="progress">
+                        <left>16</left><top>%(prog_y)d</top>
+                        <width>%(prog_w)d</width><height>6</height>
+                        <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                        <midtexture colordiffuse="%(text)s">colors/white.png</midtexture>
+                        <info>ListItem.Property(progress)</info>
+                        <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
+                    </control>
+                    <!-- Its length, or LIVE (the add-on's colour, red for live). -->
+                    <control type="group">
+                        <left>%(badge_x)d</left><top>%(badge_y)d</top>
+                        <visible>!String.IsEmpty(ListItem.Property(badge))</visible>
+                        <control type="image">
+                            <width>112</width><height>34</height>
+                            <texture border="17" colordiffuse="$INFO[ListItem.Property(badge_color)]">silo/pill.png</texture>
+                        </control>
+                        <control type="label">
+                            <width>112</width><height>34</height>
+                            <font>silo_badge</font>
+                            <align>center</align><aligny>center</aligny>
+                            <textcolor>%(text)s</textcolor>
+                            <label>$INFO[ListItem.Property(badge)]</label>
+                        </control>
+                    </control>%(sheen)s
+                </control>''' % {
+        'room': ROOM, 'w': CARD_W, 'h': CARD_H, 'mask': MASK, 'text': TEXT,
+        'round_x': (CARD_W - CARD_H) // 2, 'icon': CARD_H * 2 // 5,
+        'icon_x': (CARD_W - CARD_H * 2 // 5) // 2, 'icon_y': (CARD_H - CARD_H * 2 // 5) // 2,
+        'text_w': CARD_W - 48, 'ctext_w': CARD_W - 104, 'ctext_h': CARD_H - 32,
+        'prog_y': CARD_H - 16, 'prog_w': CARD_W - 32, 'badge_x': CARD_W - 124, 'badge_y': CARD_H - 46,
+        'grow': ('\n                    <animation effect="zoom" start="100" end="%d" time="180" tween="sine" '
+                 'easing="out" center="auto" condition="%s">Conditional</animation>' % (GROW, lit)) if focused else '',
+        'sheen': ('''
+                    <control type="group">
+                        <visible>%s + !String.IsEqual(ListItem.Property(round),1)</visible>
+                        <control type="image">
+                            <width>%d</width><height>%d</height>
+                            <texture diffuse="%s" colordiffuse="0FFFFFFF">colors/white.png</texture>
+                        </control>
+                        <control type="image">
+                            <width>%d</width><height>%d</height>
+                            <texture colordiffuse="33FFFFFF">%s</texture>
+                        </control>
+                    </control>''' % (lit, CARD_W, CARD_H, MASK, CARD_W, CARD_H, RIM)) if focused else ''}
+    words = '''
+                <control type="label">
+                    <left>%(x)d</left><top>%(y1)d</top><width>%(w)d</width><height>36</height>
+                    <font>silo_card_title</font>
+                    <textcolor>%(title)s</textcolor>
+                    <scroll>%(scroll)s</scroll>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>!String.IsEqual(ListItem.Property(text_tile),1)</visible>
+                </control>
+                <control type="label">
+                    <left>%(x)d</left><top>%(y2)d</top><width>%(w)d</width><height>32</height>
+                    <font>silo_card_sub</font>
+                    <textcolor>%(sub)s</textcolor>
+                    <scroll>%(scroll)s</scroll>
+                    <label>$INFO[ListItem.Label2]</label>
+                </control>''' % {'x': ROOM + 2, 'w': CARD_W - 4, 'y1': ROOM + CARD_H + 22, 'y2': ROOM + CARD_H + 58,
+                                 'title': TEXT if focused else TITLE_DIM, 'sub': TEXT_DIM if focused else SUB_DIM,
+                                 'scroll': 'true' if focused else 'false'}
+    if focused:
+        # Titles scroll only while the row has focus: still while the menu is open over it.
+        words = words.replace('<scroll>true</scroll>', '<scroll>true</scroll>\n                    '
+                              '<visible>Control.HasFocus(%d)</visible>' % ROW, 1)
+        words += '''
+                <control type="label">
+                    <left>%(x)d</left><top>%(y1)d</top><width>%(w)d</width><height>36</height>
+                    <font>silo_card_title</font>
+                    <textcolor>%(title)s</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>!Control.HasFocus(%(row)d) + !String.IsEqual(ListItem.Property(text_tile),1)</visible>
+                </control>''' % {'x': ROOM + 2, 'w': CARD_W - 4, 'y1': ROOM + CARD_H + 22, 'title': TEXT, 'row': ROW}
+        # (the scrolling title above carries both visible conditions: Kodi ANDs a control's <visible>s)
+    return pic + words
+
+
+def rail_item(focused):
+    """A menu entry: its icon (a channel's in a circle), its label while the menu is open, and a mark on
+    the page showing. Now playing shows four rising bars in place of an icon."""
+    on_pill = 'Control.HasFocus(%d)' % RAIL if focused else 'false'
+    bar = 'SkylineFocusText' if focused else TEXT
+    bars = ''.join('''
+                    <control type="image">
+                        <left>%d</left><top>24</top><width>6</width><height>36</height>
+                        <animation effect="zoom" start="100,25" end="100,100" center="auto" time="%d" tween="sine"
+                                   easing="inout" pulse="true" condition="true">Conditional</animation>
+                        <texture colordiffuse="%s">colors/white.png</texture>
+                    </control>''' % (x, t, bar) for x, t in ((2, 520), (14, 700), (26, 580), (38, 640)))
+    return '''%(pill)s
+                <!-- The page showing: Skyline's faint pill, as the bar's selected tab. -->
+                <control type="image">
+                    <left>30</left><top>12</top><width>60</width><height>60</height>
+                    <texture colordiffuse="26FFFFFF">silo/avatar_mask.png</texture>
+                    <visible>String.IsEqual(ListItem.Property(current),1) + !%(on_pill)s</visible>
+                </control>
+                <control type="group">
+                    <left>38</left>
+                    <visible>String.IsEqual(ListItem.Property(wave),1)</visible>%(bars)s
+                </control>
+                <control type="image">
+                    <left>40</left><top>22</top><width>40</width><height>40</height>
+                    <visible>!String.IsEqual(ListItem.Property(round),1) + !String.IsEqual(ListItem.Property(wave),1) + !%(on_pill)s</visible>
+                    <texture colordiffuse="B3EDEDED">$INFO[ListItem.Art(icon)]</texture>
+                </control>
+                <control type="image">
+                    <left>40</left><top>22</top><width>40</width><height>40</height>
+                    <visible>!String.IsEqual(ListItem.Property(round),1) + !String.IsEqual(ListItem.Property(wave),1) + %(on_pill)s</visible>
+                    <texture colordiffuse="SkylineFocusText">$INFO[ListItem.Art(icon)]</texture>
+                </control>
+                <control type="image">
+                    <left>40</left><top>22</top><width>40</width><height>40</height>
+                    <aspectratio>scale</aspectratio>
+                    <visible>String.IsEqual(ListItem.Property(round),1)</visible>
+                    <texture background="true" diffuse="silo/avatar_mask.png">$INFO[ListItem.Art(icon)]</texture>
+                </control>
+                <control type="label">
+                    <left>112</left><width>300</width><height>84</height>
+                    <font>silo_tab</font>
+                    <aligny>center</aligny>
+                    <textcolor>%(label)s</textcolor>
+                    <scroll>%(scroll)s</scroll>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>Control.HasFocus(%(rail)d)</visible>
+                </control>''' % {
+        'pill': ('''
+                <control type="image">
+                    <left>20</left><top>8</top><width>400</width><height>68</height>
+                    <texture border="34" colordiffuse="SkylineFocus">silo/pill.png</texture>
+                    <visible>Control.HasFocus(%d)</visible>
+                </control>''' % RAIL) if focused else '',
+        'on_pill': on_pill, 'bars': bars, 'rail': RAIL,
+        'label': 'SkylineFocusText' if focused else TAB_DIM_TEXT,
+        'scroll': 'true' if focused else 'false'}
+
+
+TAB_DIM_TEXT = 'B3EDEDED'
+
+
+def tv_window():
+    return '''<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated by tools/build_youtube.py: edit that, not this. -->
+<!-- The YouTube add-on's TV interface, as a Skyline page: the focused video as the hero (its
+     picture faded in from the right, its title, details and description), the focused row of
+     cards and a look at the next, and the add-on's menu at the left edge. Written for
+     plugin.video.youtube %(contract)s: the add-on fills the menu (%(rail)d), the focused row
+     (%(row)d) and the next (%(next)d), and Window.Property(screen.title | row0.title |
+     row1.title | plot.scroll | busy | message). -->
+<window>
+    <defaultcontrol always="true">%(row)d</defaultcontrol>
+    <controls>
+        <!-- A video playing behind the window: drawn here, under the page, or it stalls. -->
+        <control type="videowindow">
+            <width>1920</width><height>1080</height>
+            <visible>Player.HasVideo</visible>
+        </control>
+        <control type="image">
+            <width>1920</width><height>1080</height>
+            <texture colordiffuse="SkylineBackground">colors/white.png</texture>
+        </control>
+
+        <!-- The hero: the focused card's video or channel. -->
+        <control type="group">
+            <visible>!String.IsEmpty(Container(%(row)d).ListItem.Label)</visible>
+            <control type="image">
+                <left>576</left><top>0</top><width>1344</width><height>756</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>240</fadetime>
+                <!-- dimmed: YouTube's pictures carry big words of their own, which fight the title -->
+                <texture background="true" diffuse="silo/hero_mask.png" colordiffuse="99FFFFFF">$INFO[Container(%(row)d).ListItem.Art(fanart)]</texture>
+                <visible>!Container(%(row)d).Scrolling</visible>
+                <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
+                <animation effect="fade" start="0" end="100" time="320">Visible</animation>
+            </control>
+            <control type="label">
+                <left>%(left)d</left><top>118</top><width>1060</width><height>160</height>
+                <aligny>bottom</aligny>
+                <font>silo_tv_title</font>
+                <textcolor>%(text)s</textcolor>
+                <wrapmultiline>true</wrapmultiline>
+                <label>$INFO[Container(%(row)d).ListItem.Label]</label>
+            </control>
+            <!-- The add-on's description starts with the channel, views and age. -->
+            <control type="textbox">
+                <left>%(left)d</left><top>294</top><width>860</width><height>146</height>
+                <font>silo_plot</font>
+                <textcolor>%(plot)s</textcolor>
+                <label>$INFO[Container(%(row)d).ListItem.Property(plot)]</label>
+            </control>
+        </control>
+        <!-- Which page: Home, Subscriptions, a channel... -->
+        <control type="label">
+            <left>%(left)d</left><top>56</top><width>1200</width><height>40</height>
+            <font>silo_meta</font>
+            <textcolor>%(hint)s</textcolor>
+            <label>[UPPERCASE]$INFO[Window.Property(screen.title)][/UPPERCASE]</label>
+        </control>
+
+        <!-- The focused row: the add-on moves the page's rows through it. -->
+        <control type="label">
+            <left>%(left)d</left><top>%(row0_title)d</top><width>1500</width><height>48</height>
+            <font>silo_row</font>
+            <textcolor>%(text)s</textcolor>
+            <label>$INFO[Window.Property(row0.title)]</label>
+        </control>
+        <control type="fixedlist" id="%(row)d">
+            <left>%(list_x)d</left><top>%(row0_list)d</top><width>%(list_w)d</width><height>%(slot_h)d</height>
+            <orientation>horizontal</orientation>
+            <focusposition>0</focusposition>
+            <scrolltime tween="cubic" easing="out">220</scrolltime>
+            <onleft>%(rail)d</onleft>
+            <onright>noop</onright>
+            <onup>%(row)d</onup>
+            <ondown>%(row)d</ondown>
+            <itemlayout width="%(slot_w)d" height="%(slot_h)d">%(card)s
+            </itemlayout>
+            <focusedlayout width="%(slot_w)d" height="%(slot_h)d">%(card_focused)s
+            </focusedlayout>
+        </control>
+        <!-- The next row: its title and a look at its cards. -->
+        <control type="group">
+            <animation effect="fade" end="45" time="0" condition="true">Conditional</animation>
+            <control type="label">
+                <left>%(left)d</left><top>%(row1_title)d</top><width>1500</width><height>48</height>
+                <font>silo_row</font>
+                <textcolor>%(text)s</textcolor>
+                <label>$INFO[Window.Property(row1.title)]</label>
+            </control>
+            <control type="fixedlist" id="%(next)d">
+                <left>%(list_x)d</left><top>%(row1_list)d</top><width>%(list_w)d</width><height>%(slot_h)d</height>
+                <orientation>horizontal</orientation>
+                <focusposition>0</focusposition>
+                <onup>%(row)d</onup><ondown>%(row)d</ondown><onleft>%(row)d</onleft><onright>%(row)d</onright>
+                <itemlayout width="%(slot_w)d" height="%(slot_h)d">%(card)s
+                </itemlayout>
+                <focusedlayout width="%(slot_w)d" height="%(slot_h)d">%(card)s
+                </focusedlayout>
+            </control>
+        </control>
+
+        <!-- The menu: icons at the left edge; Left opens it as a Skyline panel, dimming the page. -->
+        <control type="image">
+            <width>1920</width><height>1080</height>
+            <visible>Control.HasFocus(%(rail)d)</visible>
+            <animation effect="fade" time="160">VisibleChange</animation>
+            <texture colordiffuse="B3000000">colors/white.png</texture>
+        </control>
+        <control type="label">
+            <left>%(left)d</left><top>520</top><width>1400</width><height>200</height>
+            <font>silo_plot</font>
+            <textcolor>%(plot)s</textcolor>
+            <wrapmultiline>true</wrapmultiline>
+            <animation effect="slide" end="320,0" time="160" tween="cubic" easing="out"
+                       condition="Control.HasFocus(%(rail)d)">Conditional</animation>
+            <label>$INFO[Window.Property(message)]</label>
+        </control>
+        <control type="image">
+            <width>%(rail_open_w)d</width><height>1080</height>
+            <visible>Control.HasFocus(%(rail)d)</visible>
+            <animation effect="slide" start="-%(rail_slide)d,0" end="0,0" time="160" tween="cubic" easing="out">Visible</animation>
+            <texture colordiffuse="SkylinePanel">colors/white.png</texture>
+        </control>
+        <control type="image">
+            <left>36</left><top>40</top><width>48</width><height>48</height>
+            <texture diffuse="silo/avatar_mask.png">%(media)s/icon.png</texture>
+        </control>
+        <control type="list" id="%(rail)d">
+            <left>0</left><top>140</top><width>%(rail_open_w)d</width><height>900</height>
+            <orientation>vertical</orientation>
+            <onright>%(row)d</onright>
+            <onleft>%(rail)d</onleft>
+            <scrolltime>160</scrolltime>
+            <itemlayout width="%(rail_open_w)d" height="84">%(rail_item)s
+            </itemlayout>
+            <focusedlayout width="%(rail_open_w)d" height="84">%(rail_item_focused)s
+            </focusedlayout>
+        </control>
+
+        <!-- Loading: a pill at the top right. -->
+        <control type="group">
+            <left>1592</left><top>48</top>
+            <visible>!String.IsEmpty(Window.Property(busy))</visible>
+            <animation effect="fade" start="0" end="100" time="200" delay="250">Visible</animation>
+            <control type="image">
+                <width>240</width><height>52</height>
+                <texture border="26" colordiffuse="SkylinePanel">silo/pill.png</texture>
+            </control>
+            <control type="label">
+                <width>240</width><height>52</height>
+                <font>silo_detail</font>
+                <align>center</align><aligny>center</aligny>
+                <textcolor>%(text)s</textcolor>
+                <label>$INFO[Window.Property(busy)]</label>
+            </control>
+        </control>
+    </controls>
+</window>
+''' % {'contract': ADDON_CONTRACT, 'rail': RAIL, 'row': ROW, 'next': NEXT_ROW, 'left': LEFT, 'text': TEXT,
+       'meta': HERO_META, 'plot': PLOT, 'hint': HINT_DIM, 'media': ADDON_MEDIA,
+       'row0_title': ROW0_TITLE, 'row0_list': ROW0_LIST, 'row1_title': ROW1_TITLE, 'row1_list': ROW1_LIST,
+       'list_x': LEFT - ROOM - 2, 'list_w': 1920 - (LEFT - ROOM - 2), 'slot_w': SLOT_W, 'slot_h': SLOT_H,
+       'card': card(False), 'card_focused': card(True), 'rail_open_w': RAIL_OPEN_W,
+       'rail_slide': RAIL_OPEN_W - RAIL_W, 'rail_item': rail_item(False), 'rail_item_focused': rail_item(True)}
+
+
+# --- The player overlay -----------------------------------------------------------------------------
+# Controls the add-on's code drives (resources/lib/youtube/overlay.py): list 50 (comments, related
+# videos, Show more), list 51 (live chat), tabs 101 Comments, 102 Related videos, 104 Live chat
+# (Window.Property(has_chat)), 103 the comments' order (Window.Property(order), can_order), and
+# Window.Property(tab | heading | busy | empty).
+LIST, CHAT = 50, 51
+TABS = ((101, 'Comments', '$ADDON[plugin.video.youtube 30311]', 'comments', 220),
+        (102, 'Related videos', '$ADDON[plugin.video.youtube 30104]', 'related', 290),
+        (104, 'Live chat', '$ADDON[plugin.video.youtube 30375]', 'chat', 210))
+ORDER = 103
+PANEL_X = 1220
+PANEL_IN = PANEL_X + 40
+PANEL_W = 1920 - PANEL_IN - SAFE_X + 40
+ITEM_H = 190
+FOCUS_ROW = 'silo/card_landscape_mask.png'
+
+
+def overlay_item(focused):
+    lit = 'Control.HasFocus(%d)' % LIST
+    out = ''
+    if focused:
+        out += '''
+                <control type="image">
+                    <width>%d</width><height>%d</height>
+                    <texture border="24" colordiffuse="1FFFFFFF">%s</texture>
+                    <visible>%s</visible>
+                </control>''' % (PANEL_W, ITEM_H - 10, FOCUS_ROW, lit)
+    out += '''
+                <!-- A comment: its author, likes, age and replies, and as much of its text as fits
+                     (OK shows all of it, or its replies). -->
+                <control type="group">
+                    <visible>String.IsEqual(ListItem.Property(kind),comment)</visible>
+                    <control type="label">
+                        <left>24</left><top>16</top><width>%(w)d</width><height>34</height>
+                        <font>silo_card_title</font>
+                        <textcolor>%(text)s</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>24</left><top>52</top><width>%(w)d</width><height>30</height>
+                        <font>silo_detail</font>
+                        <textcolor>%(hint)s</textcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                    <control type="textbox">
+                        <left>24</left><top>90</top><width>%(w)d</width><height>%(text_h)d</height>
+                        <font>silo_bio</font>
+                        <textcolor>%(body)s</textcolor>
+                        <label>$INFO[ListItem.Property(text)]</label>
+                    </control>
+                </control>
+                <!-- A related video: its picture, title and channel. -->
+                <control type="group">
+                    <visible>String.IsEqual(ListItem.Property(kind),video)</visible>
+                    <control type="image">
+                        <left>16</left><top>16</top><width>264</width><height>148</height>
+                        <aspectratio>scale</aspectratio>
+                        <texture background="true" diffuse="%(mask)s">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
+                    <control type="textbox">
+                        <left>300</left><top>18</top><width>%(vw)d</width><height>80</height>
+                        <font>silo_card_title</font>
+                        <textcolor>%(text)s</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>300</left><top>120</top><width>%(vw)d</width><height>32</height>
+                        <font>silo_card_sub</font>
+                        <textcolor>%(hint)s</textcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                </control>
+                <!-- Show more: the next page. -->
+                <control type="label">
+                    <left>24</left><width>%(w)d</width><height>%(item_h)d</height>
+                    <font>silo_card_title</font>
+                    <aligny>center</aligny>
+                    <textcolor>%(text)s</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>String.IsEqual(ListItem.Property(kind),more)</visible>
+                </control>''' % {'w': PANEL_W - 48, 'vw': PANEL_W - 320, 'text_h': ITEM_H - 106, 'item_h': ITEM_H - 10,
+                                 'text': TEXT, 'hint': HINT_DIM, 'body': TEXT if focused else TEXT_DIM, 'mask': MASK}
+    return out
+
+
+def tab(control_id, label, text, tab_name, x, width, others):
+    moves = ''
+    ids = [t[0] for t in TABS]
+    index = ids.index(control_id)
+    left = ids[index - 1] if index else control_id
+    right = ids[index + 1] if index + 1 < len(ids) else control_id
+    moves += '\n                <onleft>%d</onleft>' % left
+    if right == 104:
+        moves += ('\n                <onright condition="Control.IsVisible(104)">104</onright>'
+                  '\n                <onright>noop</onright>')
+    else:
+        moves += '\n                <onright>%d</onright>' % right
+    moves += ('\n                <ondown condition="Control.IsVisible(%d)">%d</ondown>'
+              '\n                <ondown condition="String.IsEqual(Window.Property(tab),chat)">%d</ondown>'
+              '\n                <ondown>%d</ondown>' % (ORDER, ORDER, CHAT, LIST))
+    return '''
+            <!-- %(label)s: Skyline's faint pill while it shows, white while focused. -->
+            <control type="image">
+                <left>%(x)d</left><width>%(w)d</width><height>60</height>
+                <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
+                <visible>String.IsEqual(Window.Property(tab),%(tab)s) + !Control.HasFocus(%(id)d)%(shown)s</visible>
+            </control>
+            <control type="button" id="%(id)d">
+                <left>%(x)d</left><width>%(w)d</width><height>60</height>
+                <font>silo_tab</font>
+                <align>center</align><aligny>center</aligny>
+                <label>%(text)s</label>
+                <textcolor>%(dim)s</textcolor>
+                <focusedcolor>SkylineFocusText</focusedcolor>
+                <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+                <texturenofocus />%(moves)s%(visible)s
+            </control>''' % {'label': label, 'x': x, 'w': width, 'tab': tab_name, 'id': control_id, 'text': text,
+                             'dim': TAB_DIM_TEXT, 'moves': moves,
+                             'shown': ' + !String.IsEmpty(Window.Property(has_chat))' if control_id == 104 else '',
+                             'visible': '\n                <visible>!String.IsEmpty(Window.Property(has_chat))</visible>'
+                             if control_id == 104 else ''}
+
+
+def overlay_window():
+    tabs, x = '', 0
+    for control_id, label, text, tab_name, width in TABS:
+        tabs += tab(control_id, label, text, tab_name, x, width, None)
+        x += width + 12
+    chat_row = '''
+                <control type="label">
+                    <left>24</left><top>10</top><width>%(w)d</width><height>30</height>
+                    <font>silo_detail</font>
+                    <textcolor>%(hint)s</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+                <control type="textbox">
+                    <left>24</left><top>42</top><width>%(w)d</width><height>70</height>
+                    <font>silo_bio</font>
+                    <textcolor>%(text)s</textcolor>
+                    <label>$INFO[ListItem.Property(text)]</label>
+                </control>''' % {'w': PANEL_W - 48, 'hint': HINT_DIM, 'text': TEXT}
+    return '''<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated by tools/build_youtube.py: edit that, not this. -->
+<!-- The YouTube add-on's player overlay, as a Skyline page: the playing video in a box with its
+     title, channel and progress, and beside it a panel of its comments, related videos or live
+     chat. Written for plugin.video.youtube %(contract)s (see tools/build_youtube.py). -->
+<window>
+    <defaultcontrol always="true">%(list)d</defaultcontrol>
+    <controls>
+        <control type="image">
+            <width>1920</width><height>1080</height>
+            <texture colordiffuse="SkylineBackground">colors/white.png</texture>
+        </control>
+        <!-- The playing video. -->
+        <control type="videowindow">
+            <left>%(safe)d</left><top>150</top><width>1072</width><height>603</height>
+        </control>
+        <control type="label">
+            <left>%(safe)d</left><top>782</top><width>1072</width><height>56</height>
+            <font>silo_row</font>
+            <textcolor>%(text)s</textcolor>
+            <scroll>true</scroll>
+            <label>$INFO[VideoPlayer.Title]</label>
+        </control>
+        <control type="label">
+            <left>%(safe)d</left><top>840</top><width>1072</width><height>40</height>
+            <font>silo_meta</font>
+            <textcolor>%(meta)s</textcolor>
+            <label>$INFO[VideoPlayer.Studio]</label>
+        </control>
+        <control type="progress">
+            <left>%(safe)d</left><top>904</top><width>1072</width><height>6</height>
+            <info>Player.Progress</info>
+            <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+            <midtexture colordiffuse="%(text)s">colors/white.png</midtexture>
+        </control>
+        <control type="label">
+            <left>%(safe)d</left><top>926</top><width>1072</width><height>36</height>
+            <font>silo_detail</font>
+            <textcolor>%(dim)s</textcolor>
+            <label>$INFO[Player.Time]$INFO[Player.Duration,  /  ]</label>
+        </control>
+        <control type="label">
+            <left>%(safe)d</left><top>926</top><width>1072</width><height>36</height>
+            <font>silo_detail</font>
+            <align>right</align>
+            <textcolor>%(dim)s</textcolor>
+            <label>$LOCALIZE[112]</label>
+            <visible>Player.Paused</visible>
+        </control>
+
+        <!-- The panel. -->
+        <control type="image">
+            <left>%(panel_x)d</left><width>%(panel_full)d</width><height>1080</height>
+            <texture colordiffuse="SkylineDialog">colors/white.png</texture>
+        </control>
+        <control type="group">
+            <left>%(panel_in)d</left><top>56</top>%(tabs)s
+        </control>
+        <control type="label">
+            <left>%(panel_in)d</left><top>136</top><width>%(panel_w)d</width><height>36</height>
+            <font>silo_detail</font>
+            <textcolor>%(hint)s</textcolor>
+            <label>$INFO[Window.Property(heading)]</label>
+        </control>
+        <!-- The comments' order: Window.Property(order) names the one it switches to. -->
+        <control type="button" id="%(order)d">
+            <left>%(order_x)d</left><top>130</top><width>240</width><height>44</height>
+            <font>silo_detail</font>
+            <align>center</align><aligny>center</aligny>
+            <label>$INFO[Window.Property(order)]</label>
+            <textcolor>%(dim)s</textcolor>
+            <focusedcolor>SkylineFocusText</focusedcolor>
+            <texturefocus border="22" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+            <texturenofocus border="22" colordiffuse="1AFFFFFF">silo/pill.png</texturenofocus>
+            <onup>101</onup>
+            <onleft>noop</onleft>
+            <onright>noop</onright>
+            <ondown>%(list)d</ondown>
+            <visible>String.IsEqual(Window.Property(tab),comments) + String.IsEmpty(Window.Property(heading)) + !String.IsEmpty(Window.Property(can_order))</visible>
+        </control>
+        <control type="label">
+            <left>%(panel_in)d</left><top>200</top><width>%(panel_w)d</width><height>60</height>
+            <font>silo_meta</font>
+            <textcolor>%(hint)s</textcolor>
+            <label>$ADDON[plugin.video.youtube 30373]</label>
+            <visible>!String.IsEmpty(Window.Property(busy)) + [[String.IsEqual(Window.Property(tab),chat) + Integer.IsEqual(Container(%(chat)d).NumItems,0)] | [!String.IsEqual(Window.Property(tab),chat) + Integer.IsEqual(Container(%(list)d).NumItems,0)]]</visible>
+        </control>
+        <control type="label">
+            <left>%(panel_in)d</left><top>200</top><width>%(panel_w)d</width><height>60</height>
+            <font>silo_meta</font>
+            <textcolor>%(hint)s</textcolor>
+            <label>$ADDON[plugin.video.youtube 30346]</label>
+            <visible>!String.IsEmpty(Window.Property(empty)) + String.IsEmpty(Window.Property(busy))</visible>
+        </control>
+        <control type="list" id="%(list)d">
+            <left>%(panel_in)d</left><top>190</top><width>%(panel_w)d</width><height>890</height>
+            <onup condition="Control.IsVisible(%(order)d)">%(order)d</onup>
+            <onup>101</onup>
+            <onleft>noop</onleft>
+            <onright>noop</onright>
+            <scrolltime tween="cubic" easing="out">200</scrolltime>
+            <visible>!String.IsEqual(Window.Property(tab),chat)</visible>
+            <itemlayout height="%(item_h)d">%(item)s
+            </itemlayout>
+            <focusedlayout height="%(item_h)d">%(item_focused)s
+            </focusedlayout>
+        </control>
+        <!-- A live stream's chat, newest at the bottom. -->
+        <control type="list" id="%(chat)d">
+            <left>%(panel_in)d</left><top>150</top><width>%(panel_w)d</width><height>930</height>
+            <onup>104</onup>
+            <onleft>noop</onleft>
+            <onright>noop</onright>
+            <scrolltime>150</scrolltime>
+            <visible>String.IsEqual(Window.Property(tab),chat)</visible>
+            <itemlayout height="120">%(chat_row)s
+            </itemlayout>
+            <focusedlayout height="120">
+                <control type="image">
+                    <width>%(panel_w)d</width><height>112</height>
+                    <texture border="24" colordiffuse="1FFFFFFF">%(focus_row)s</texture>
+                    <visible>Control.HasFocus(%(chat)d)</visible>
+                </control>%(chat_row)s
+            </focusedlayout>
+        </control>
+    </controls>
+</window>
+''' % {'contract': ADDON_CONTRACT, 'list': LIST, 'chat': CHAT, 'order': ORDER, 'safe': SAFE_X, 'text': TEXT,
+       'meta': HERO_META, 'dim': TEXT_DIM, 'hint': HINT_DIM, 'panel_x': PANEL_X, 'panel_full': 1920 - PANEL_X,
+       'panel_in': PANEL_IN, 'panel_w': PANEL_W, 'order_x': PANEL_IN + PANEL_W - 240, 'tabs': tabs,
+       'item_h': ITEM_H, 'item': overlay_item(False), 'item_focused': overlay_item(True),
+       'chat_row': chat_row, 'focus_row': FOCUS_ROW}
+
+
+def main():
+    for name, text in (('youtube-tv.xml', tv_window()), ('youtube-overlay.xml', overlay_window())):
+        with open(os.path.join(ROOT, 'xml', name), 'w', encoding='utf-8') as handle:
+            handle.write(text)
+    print('Wrote xml/youtube-tv.xml and xml/youtube-overlay.xml (for plugin.video.youtube %s)' % ADDON_CONTRACT)
+
+
+if __name__ == '__main__':
+    main()
