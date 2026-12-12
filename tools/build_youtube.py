@@ -116,10 +116,12 @@ def card(focused):
                         <info>ListItem.Property(progress)</info>
                         <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
                     </control>
-                    <!-- Its length, or LIVE (the add-on's colour, red for live). -->
+                    <!-- Its length, or LIVE (the add-on's colour, red for live): in the corner, raised
+                         over a progress bar. -->
                     <control type="group">
                         <left>%(badge_x)d</left><top>%(badge_y)d</top>
                         <visible>!String.IsEmpty(ListItem.Property(badge))</visible>
+                        <animation effect="slide" end="0,-%(badge_lift)d" time="0" condition="!String.IsEmpty(ListItem.Property(progress))">Conditional</animation>
                         <control type="image">
                             <width>112</width><height>36</height>
                             <texture border="18" colordiffuse="$INFO[ListItem.Property(badge_color)]">silo/pill_18.png</texture>
@@ -137,7 +139,7 @@ def card(focused):
         'round_x': (CARD_W - CARD_H) // 2, 'icon': CARD_H * 2 // 5,
         'icon_x': (CARD_W - CARD_H * 2 // 5) // 2, 'icon_y': (CARD_H - CARD_H * 2 // 5) // 2,
         'text_w': CARD_W - 48, 'ctext_w': CARD_W - 104, 'ctext_h': CARD_H - 32,
-        'prog_y': CARD_H - 16, 'prog_w': CARD_W - 32, 'badge_x': CARD_W - 124, 'badge_y': CARD_H - 62,
+        'prog_y': CARD_H - 16, 'prog_w': CARD_W - 32, 'badge_x': CARD_W - 124, 'badge_y': CARD_H - 48, 'badge_lift': 14,
         'grow': ('\n                    <animation effect="zoom" start="100" end="%d" time="180" tween="sine" '
                  'easing="out" center="auto" condition="%s">Conditional</animation>' % (GROW, lit)) if focused else '',
         'sheen': ('''

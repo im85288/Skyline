@@ -133,10 +133,12 @@
                         <info>ListItem.Property(progress)</info>
                         <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
                     </control>
-                    <!-- Its length, or LIVE (the add-on's colour, red for live). -->
+                    <!-- Its length, or LIVE (the add-on's colour, red for live): in the corner, raised
+                         over a progress bar. -->
                     <control type="group">
-                        <left>260</left><top>154</top>
+                        <left>260</left><top>168</top>
                         <visible>!String.IsEmpty(ListItem.Property(badge))</visible>
+                        <animation effect="slide" end="0,-14" time="0" condition="!String.IsEmpty(ListItem.Property(progress))">Conditional</animation>
                         <control type="image">
                             <width>112</width><height>36</height>
                             <texture border="18" colordiffuse="$INFO[ListItem.Property(badge_color)]">silo/pill_18.png</texture>
@@ -229,10 +231,12 @@
                         <info>ListItem.Property(progress)</info>
                         <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
                     </control>
-                    <!-- Its length, or LIVE (the add-on's colour, red for live). -->
+                    <!-- Its length, or LIVE (the add-on's colour, red for live): in the corner, raised
+                         over a progress bar. -->
                     <control type="group">
-                        <left>260</left><top>154</top>
+                        <left>260</left><top>168</top>
                         <visible>!String.IsEmpty(ListItem.Property(badge))</visible>
+                        <animation effect="slide" end="0,-14" time="0" condition="!String.IsEmpty(ListItem.Property(progress))">Conditional</animation>
                         <control type="image">
                             <width>112</width><height>36</height>
                             <texture border="18" colordiffuse="$INFO[ListItem.Property(badge_color)]">silo/pill_18.png</texture>
@@ -358,10 +362,12 @@
                         <info>ListItem.Property(progress)</info>
                         <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
                     </control>
-                    <!-- Its length, or LIVE (the add-on's colour, red for live). -->
+                    <!-- Its length, or LIVE (the add-on's colour, red for live): in the corner, raised
+                         over a progress bar. -->
                     <control type="group">
-                        <left>260</left><top>154</top>
+                        <left>260</left><top>168</top>
                         <visible>!String.IsEmpty(ListItem.Property(badge))</visible>
+                        <animation effect="slide" end="0,-14" time="0" condition="!String.IsEmpty(ListItem.Property(progress))">Conditional</animation>
                         <control type="image">
                             <width>112</width><height>36</height>
                             <texture border="18" colordiffuse="$INFO[ListItem.Property(badge_color)]">silo/pill_18.png</texture>
@@ -453,10 +459,12 @@
                         <info>ListItem.Property(progress)</info>
                         <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
                     </control>
-                    <!-- Its length, or LIVE (the add-on's colour, red for live). -->
+                    <!-- Its length, or LIVE (the add-on's colour, red for live): in the corner, raised
+                         over a progress bar. -->
                     <control type="group">
-                        <left>260</left><top>154</top>
+                        <left>260</left><top>168</top>
                         <visible>!String.IsEmpty(ListItem.Property(badge))</visible>
+                        <animation effect="slide" end="0,-14" time="0" condition="!String.IsEmpty(ListItem.Property(progress))">Conditional</animation>
                         <control type="image">
                             <width>112</width><height>36</height>
                             <texture border="18" colordiffuse="$INFO[ListItem.Property(badge_color)]">silo/pill_18.png</texture>
