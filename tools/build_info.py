@@ -1014,7 +1014,10 @@ def video_card(focused):
                     <control type="group">%(zoom)s
                         <control type="image">
                             <left>6</left><top>6</top><width>%(w)d</width><height>%(h)d</height>
-                            <aspectratio>scale</aspectratio>
+                            <!-- YouTube's thumbnails are 4:3: cropped to the card, the mask
+                                 stays the card's size (scalediffuse="false") so the corners
+                                 stay round; scaled with the picture they were cut off. -->
+                            <aspectratio scalediffuse="false">scale</aspectratio>
                             <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Art(thumb)]</texture>
                         </control>
                         <control type="image">

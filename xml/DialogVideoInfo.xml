@@ -1710,7 +1710,10 @@
                     <control type="group">
                         <control type="image">
                             <left>6</left><top>6</top><width>448</width><height>252</height>
-                            <aspectratio>scale</aspectratio>
+                            <!-- YouTube's thumbnails are 4:3: cropped to the card, the mask
+                                 stays the card's size (scalediffuse="false") so the corners
+                                 stay round; scaled with the picture they were cut off. -->
+                            <aspectratio scalediffuse="false">scale</aspectratio>
                             <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Art(thumb)]</texture>
                         </control>
                         <control type="image">
@@ -1738,7 +1741,10 @@
                         <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(71)">Conditional</animation>
                         <control type="image">
                             <left>6</left><top>6</top><width>448</width><height>252</height>
-                            <aspectratio>scale</aspectratio>
+                            <!-- YouTube's thumbnails are 4:3: cropped to the card, the mask
+                                 stays the card's size (scalediffuse="false") so the corners
+                                 stay round; scaled with the picture they were cut off. -->
+                            <aspectratio scalediffuse="false">scale</aspectratio>
                             <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Art(thumb)]</texture>
                         </control>
                         <control type="image">
