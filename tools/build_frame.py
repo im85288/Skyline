@@ -708,6 +708,8 @@ HOME_SETTINGS = (
               'Skin.SelectBool(31900,31901|SkylineTvAutoplayLast,'
               '31902|SkylineTvAutoplayWatch,31903|SkylineTvAutoplayOff)',
               label2='$VAR[SkylineTvAutoplay]', enable='!Skin.HasSetting(SkylineHideTvTab)', visible=TV)
+    + setting('radiobutton', 775, 'YouTube tab', 'Skin.ToggleSetting(SkylineHideYouTubeTab)',
+              selected='!Skin.HasSetting(SkylineHideYouTubeTab)', visible='System.AddonIsEnabled(plugin.video.youtube)')
     + setting('radiobutton', 786, 'Episode pictures on Home', 'Skin.ToggleSetting(SkylineEpisodeStills)',
               selected='Skin.HasSetting(SkylineEpisodeStills)', visible=SILO))
 # Titles: what a film's or show's badges and ratings say, and its page's theme tune.

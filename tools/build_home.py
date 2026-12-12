@@ -34,6 +34,12 @@ TV_TAB = 9006  # Live TV's page (the fifth tab), when Kodi has TV channels
 assert TV_TAB == 9002 + TABBED.index('tv')  # the bar's order (BAR_ORDER) names it
 # Tabs the viewer can hide in Skyline's settings, giving their room to the custom items.
 HIDE_TV, HIDE_REQUESTS = 'SkylineHideTvTab', 'SkylineHideRequestsTab'
+# YouTube: a bar button, not a page. It opens the YouTube add-on's own TV
+# interface (version 8+, laid out like the YouTube TV app), when the add-on is on.
+YOUTUBE_TAB = 9007
+HIDE_YOUTUBE = 'SkylineHideYouTubeTab'
+YOUTUBE_LABEL = 'YouTube'
+YOUTUBE_SHOWN = 'System.AddonIsEnabled(plugin.video.youtube) + !Skin.HasSetting(%s)' % HIDE_YOUTUBE
 SHORTCUTS = 9100  # hidden list holding Skin Shortcuts' main menu
 SUBMENU = 9240    # the dropdown of a custom item's submenu
 HOME_CARDS = 20   # cards in a published row (KodiConnectForSilo rows.CARDS): each adds ~9 ms to Home's load
@@ -903,7 +909,7 @@ def row(page, page_index, slot, landscape):
 
 # Silo dims the whole bar to 70% while focus is down in the rows.
 BAR_DIM = '!ControlGroup(9000).HasFocus() + !Control.HasFocus(9011)'
-BAR_ORDER = [9001, 9002, 9003, 9004, 9005, TV_TAB] + CUSTOM_IDS + [9009, 9010, 9011]  # Search, tabs, TV, custom items, Settings, Power, profile
+BAR_ORDER = [9001, 9002, 9003, 9004, 9005, TV_TAB, YOUTUBE_TAB] + CUSTOM_IDS + [9009, 9010, 9011]  # Search, tabs, TV, YouTube, custom items, Settings, Power, profile
 
 
 def bar_moves(control_id, down=None, menu=None):
@@ -978,6 +984,9 @@ def tab_width(page):
     return 60 + 17 * len(TAB_LABELS[page])
 
 
+YOUTUBE_WIDTH = 60 + 17 * len(YOUTUBE_LABEL)
+
+
 def open_sections(page, control_id):
     """A tab's sections open with Down (see bar_moves); nothing here now."""
     return ''
@@ -989,15 +998,15 @@ BAR_LEFT, BAR_RIGHT = SAFE_X + 52 + 24, 1920 - SAFE_X - 64 - 16
 
 def custom_button_max():
     """A custom item's widest: the bar's spare room shared between the slots."""
-    # Search, the tabs (TV and YouTube among them), Settings and Power.
-    widths = [60] + [tab_width(page) for page in TABBED] + [60, 60]
+    # Search, the tabs (TV among them), YouTube, Settings and Power.
+    widths = [60] + [tab_width(page) for page in TABBED] + [YOUTUBE_WIDTH, 60, 60]
     built_in = sum(widths) + BAR_GAP * len(widths)
     return (BAR_RIGHT - BAR_LEFT - built_in) // CUSTOM_SLOTS - BAR_GAP
 
 
 def bar_positions():
     """Each bar button's left edge: the bar is a centred grouplist."""
-    # TV's and YouTube's widths too (each shows only when it can), so the bar keeps room for them.
+    # TV's width too (it shows only when it can), so the bar keeps room for it.
     widths = [60] + [tab_width(page) for page in TABBED] + [60, 60]
     ids = [9001] + [9002 + index for index in range(len(TABBED))] + [9009, 9010]
     total = sum(widths) + BAR_GAP * (len(widths) - 1)
@@ -1657,6 +1666,31 @@ def tab(control_id, page, page_index):
                             'open_sections': open_sections(page, control_id)}
 
 
+def youtube_tab():
+    """YouTube: OK opens the YouTube add-on's TV interface, its own window
+    (Back returns here). A Live TV preview behind the TV page is stopped first."""
+    return '''
+            <control type="group" id="%(group)d">
+                <width>%(width)d</width><height>60</height>
+                <visible>%(shown)s</visible>
+                <control type="button" id="%(id)d">
+                    <visible>%(shown)s</visible>
+                    <width>%(width)d</width><height>60</height>
+                    <label>%(label)s</label>
+                    <font>silo_tab</font>
+                    <align>center</align><aligny>center</aligny>
+                    <textcolor>%(dim)s</textcolor>
+                    <focusedcolor>FF000000</focusedcolor>
+                    <texturefocus border="30" colordiffuse="%(text)s">silo/pill.png</texturefocus>
+                    <texturenofocus />
+                    <onclick condition="%(previewing)s">PlayerControl(Stop)</onclick>
+                    <onclick>RunPlugin(plugin://plugin.video.youtube/tv/)</onclick>%(moves)s
+                </control>
+            </control>''' % {'group': YOUTUBE_TAB + 300, 'id': YOUTUBE_TAB, 'width': YOUTUBE_WIDTH,
+                            'shown': YOUTUBE_SHOWN, 'label': YOUTUBE_LABEL, 'dim': TAB_DIM, 'text': TEXT,
+                            'previewing': TV_PREVIEWING, 'moves': bar_moves(YOUTUBE_TAB)}
+
+
 TV_PAGE = 'String.IsEqual(Window(Home).Property(silo.page),tv)'
 # Settings > Home > Plays on opening (Skin.SelectBool): none set is the last channel.
 TV_AUTOPLAY_LAST = '!Skin.HasSetting(SkylineTvAutoplayWatch) + !Skin.HasSetting(SkylineTvAutoplayOff)'
@@ -2121,6 +2155,7 @@ def build():
     tabs = icon_tab(9001, 'icons/search.png', 'ClearProperty(silo.search.mode,home)</onclick>\n'
                     '                    <onclick>ActivateWindow(1190)')
     tabs += ''.join(tab(9002 + index, page, index) for index, page in enumerate(TABBED))
+    tabs += youtube_tab()
     shortcuts_list, custom_tabs = custom_items()
     tabs += custom_tabs
     tabs += icon_tab(9009, 'icons/settings.png', 'ActivateWindow(Settings)')

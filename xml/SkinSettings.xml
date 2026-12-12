@@ -150,6 +150,13 @@
 					<enable>!Skin.HasSetting(SkylineHideTvTab)</enable>
 					<visible>PVR.HasTVChannels + System.HasAddon(plugin.video.kodiconnectforsilo)</visible>
 				</control>
+				<control type="radiobutton" id="775">
+					<label>YouTube tab</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(SkylineHideYouTubeTab)</selected>
+					<onclick>Skin.ToggleSetting(SkylineHideYouTubeTab)</onclick>
+					<visible>System.AddonIsEnabled(plugin.video.youtube)</visible>
+				</control>
 				<control type="radiobutton" id="786">
 					<label>Episode pictures on Home</label>
 					<include>DefaultSettingButton</include>
