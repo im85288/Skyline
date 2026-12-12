@@ -283,17 +283,16 @@ def tv_window():
                 <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
                 <animation effect="fade" start="0" end="100" time="320">Visible</animation>
             </control>
-            <control type="label">
-                <left>%(left)d</left><top>118</top><width>1060</width><height>160</height>
-                <aligny>bottom</aligny>
+            <!-- Two lines at most: a textbox shows only the lines its box holds (with aligny it showed a third). -->
+            <control type="textbox">
+                <left>%(left)d</left><top>124</top><width>1060</width><height>148</height>
                 <font>silo_tv_title</font>
                 <textcolor>%(text)s</textcolor>
-                <wrapmultiline>true</wrapmultiline>
                 <label>$INFO[Container(%(row)d).ListItem.Label]</label>
             </control>
             <!-- The add-on's description starts with the channel, views and age. -->
             <control type="textbox">
-                <left>%(left)d</left><top>294</top><width>860</width><height>146</height>
+                <left>%(left)d</left><top>294</top><width>860</width><height>138</height>
                 <font>silo_plot</font>
                 <textcolor>%(plot)s</textcolor>
                 <label>$INFO[Container(%(row)d).ListItem.Property(plot)]</label>
