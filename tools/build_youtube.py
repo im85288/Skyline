@@ -421,14 +421,15 @@ def tv_window():
 # (Window.Property(has_chat)), 103 the comments' order (Window.Property(order), can_order), and
 # Window.Property(tab | heading | busy | empty).
 LIST, CHAT = 50, 51
-TABS = ((101, 'Comments', '$ADDON[plugin.video.youtube 30311]', 'comments', 220),
-        (102, 'Related videos', '$ADDON[plugin.video.youtube 30104]', 'related', 290),
-        (104, 'Live chat', '$ADDON[plugin.video.youtube 30375]', 'chat', 210))
+TABS = ((101, 'Comments', '$ADDON[plugin.video.youtube 30311]', 'comments', 186),
+        (102, 'Related videos', '$ADDON[plugin.video.youtube 30104]', 'related', 250),
+        (104, 'Live chat', '$ADDON[plugin.video.youtube 30375]', 'chat', 180))
 ORDER = 103
-PANEL_X = 1220
-PANEL_IN = PANEL_X + 40
-PANEL_W = 1920 - PANEL_IN - SAFE_X + 40
-ITEM_H = 190
+PANEL_X = 1200
+PANEL_IN = PANEL_X + 32
+PANEL_W = 1920 - PANEL_IN - 48   # the three tabs and their gaps fit: 186 + 250 + 180 + 2 x 12
+ITEM_H = 200
+COMMENT_LINES_H = 96             # three lines of silo_bio: a textbox draws a part line that falls in its box
 FOCUS_ROW = 'silo/card_landscape_mask.png'
 
 
@@ -495,7 +496,7 @@ def overlay_item(focused):
                     <textcolor>%(text)s</textcolor>
                     <label>$INFO[ListItem.Label]</label>
                     <visible>String.IsEqual(ListItem.Property(kind),more)</visible>
-                </control>''' % {'w': PANEL_W - 48, 'vw': PANEL_W - 320, 'text_h': ITEM_H - 106, 'item_h': ITEM_H - 10,
+                </control>''' % {'w': PANEL_W - 48, 'vw': PANEL_W - 320, 'text_h': COMMENT_LINES_H, 'item_h': ITEM_H - 10,
                                  'text': TEXT, 'hint': HINT_DIM, 'body': TEXT if focused else TEXT_DIM, 'mask': MASK}
     return out
 

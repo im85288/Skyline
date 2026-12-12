@@ -50,19 +50,19 @@
 
         <!-- The panel. -->
         <control type="image">
-            <left>1220</left><width>700</width><height>1080</height>
+            <left>1200</left><width>720</width><height>1080</height>
             <texture colordiffuse="SkylineDialog">colors/white.png</texture>
         </control>
         <control type="group">
-            <left>1260</left><top>56</top>
+            <left>1232</left><top>56</top>
             <!-- Comments: Skyline's faint pill while it shows, white while focused. -->
             <control type="image">
-                <left>0</left><width>220</width><height>60</height>
+                <left>0</left><width>186</width><height>60</height>
                 <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
                 <visible>String.IsEqual(Window.Property(tab),comments) + !Control.HasFocus(101)</visible>
             </control>
             <control type="button" id="101">
-                <left>0</left><width>220</width><height>60</height>
+                <left>0</left><width>186</width><height>60</height>
                 <font>silo_tab</font>
                 <align>center</align><aligny>center</aligny>
                 <label>$ADDON[plugin.video.youtube 30311]</label>
@@ -78,12 +78,12 @@
             </control>
             <!-- Related videos: Skyline's faint pill while it shows, white while focused. -->
             <control type="image">
-                <left>232</left><width>290</width><height>60</height>
+                <left>198</left><width>250</width><height>60</height>
                 <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
                 <visible>String.IsEqual(Window.Property(tab),related) + !Control.HasFocus(102)</visible>
             </control>
             <control type="button" id="102">
-                <left>232</left><width>290</width><height>60</height>
+                <left>198</left><width>250</width><height>60</height>
                 <font>silo_tab</font>
                 <align>center</align><aligny>center</aligny>
                 <label>$ADDON[plugin.video.youtube 30104]</label>
@@ -100,12 +100,12 @@
             </control>
             <!-- Live chat: Skyline's faint pill while it shows, white while focused. -->
             <control type="image">
-                <left>534</left><width>210</width><height>60</height>
+                <left>460</left><width>180</width><height>60</height>
                 <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
                 <visible>String.IsEqual(Window.Property(tab),chat) + !Control.HasFocus(104) + !String.IsEmpty(Window.Property(has_chat))</visible>
             </control>
             <control type="button" id="104">
-                <left>534</left><width>210</width><height>60</height>
+                <left>460</left><width>180</width><height>60</height>
                 <font>silo_tab</font>
                 <align>center</align><aligny>center</aligny>
                 <label>$ADDON[plugin.video.youtube 30375]</label>
@@ -123,7 +123,7 @@
             </control>
         </control>
         <control type="label">
-            <left>1260</left><top>136</top><width>612</width><height>36</height>
+            <left>1232</left><top>136</top><width>640</width><height>36</height>
             <font>silo_detail</font>
             <textcolor>99EDEDED</textcolor>
             <label>$INFO[Window.Property(heading)]</label>
@@ -145,46 +145,46 @@
             <visible>String.IsEqual(Window.Property(tab),comments) + String.IsEmpty(Window.Property(heading)) + !String.IsEmpty(Window.Property(can_order))</visible>
         </control>
         <control type="label">
-            <left>1260</left><top>200</top><width>612</width><height>60</height>
+            <left>1232</left><top>200</top><width>640</width><height>60</height>
             <font>silo_meta</font>
             <textcolor>99EDEDED</textcolor>
             <label>$ADDON[plugin.video.youtube 30373]</label>
             <visible>!String.IsEmpty(Window.Property(busy)) + [[String.IsEqual(Window.Property(tab),chat) + Integer.IsEqual(Container(51).NumItems,0)] | [!String.IsEqual(Window.Property(tab),chat) + Integer.IsEqual(Container(50).NumItems,0)]]</visible>
         </control>
         <control type="label">
-            <left>1260</left><top>200</top><width>612</width><height>60</height>
+            <left>1232</left><top>200</top><width>640</width><height>60</height>
             <font>silo_meta</font>
             <textcolor>99EDEDED</textcolor>
             <label>$ADDON[plugin.video.youtube 30346]</label>
             <visible>!String.IsEmpty(Window.Property(empty)) + String.IsEmpty(Window.Property(busy))</visible>
         </control>
         <control type="list" id="50">
-            <left>1260</left><top>190</top><width>612</width><height>890</height>
+            <left>1232</left><top>190</top><width>640</width><height>890</height>
             <onup condition="Control.IsVisible(103)">103</onup>
             <onup>101</onup>
             <onleft>noop</onleft>
             <onright>noop</onright>
             <scrolltime tween="cubic" easing="out">200</scrolltime>
             <visible>!String.IsEqual(Window.Property(tab),chat)</visible>
-            <itemlayout height="190">
+            <itemlayout height="200">
                 <!-- A comment: its author, likes, age and replies, and as much of its text as fits
                      (OK shows all of it, or its replies). -->
                 <control type="group">
                     <visible>String.IsEqual(ListItem.Property(kind),comment)</visible>
                     <control type="label">
-                        <left>24</left><top>16</top><width>564</width><height>34</height>
+                        <left>24</left><top>16</top><width>592</width><height>34</height>
                         <font>silo_card_title</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>24</left><top>52</top><width>564</width><height>30</height>
+                        <left>24</left><top>52</top><width>592</width><height>30</height>
                         <font>silo_detail</font>
                         <textcolor>99EDEDED</textcolor>
                         <label>$INFO[ListItem.Label2]</label>
                     </control>
                     <control type="textbox">
-                        <left>24</left><top>90</top><width>564</width><height>84</height>
+                        <left>24</left><top>90</top><width>592</width><height>96</height>
                         <font>silo_bio</font>
                         <textcolor>BFEDEDED</textcolor>
                         <label>$INFO[ListItem.Property(text)]</label>
@@ -199,13 +199,13 @@
                         <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[ListItem.Art(thumb)]</texture>
                     </control>
                     <control type="textbox">
-                        <left>300</left><top>18</top><width>292</width><height>80</height>
+                        <left>300</left><top>18</top><width>320</width><height>80</height>
                         <font>silo_card_title</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>300</left><top>120</top><width>292</width><height>32</height>
+                        <left>300</left><top>120</top><width>320</width><height>32</height>
                         <font>silo_card_sub</font>
                         <textcolor>99EDEDED</textcolor>
                         <label>$INFO[ListItem.Label2]</label>
@@ -213,7 +213,7 @@
                 </control>
                 <!-- Show more: the next page. -->
                 <control type="label">
-                    <left>24</left><width>564</width><height>180</height>
+                    <left>24</left><width>592</width><height>190</height>
                     <font>silo_card_title</font>
                     <aligny>center</aligny>
                     <textcolor>FFEDEDED</textcolor>
@@ -221,9 +221,9 @@
                     <visible>String.IsEqual(ListItem.Property(kind),more)</visible>
                 </control>
             </itemlayout>
-            <focusedlayout height="190">
+            <focusedlayout height="200">
                 <control type="image">
-                    <width>612</width><height>180</height>
+                    <width>640</width><height>190</height>
                     <texture border="24" colordiffuse="1FFFFFFF">silo/card_landscape_mask.png</texture>
                     <visible>Control.HasFocus(50)</visible>
                 </control>
@@ -232,19 +232,19 @@
                 <control type="group">
                     <visible>String.IsEqual(ListItem.Property(kind),comment)</visible>
                     <control type="label">
-                        <left>24</left><top>16</top><width>564</width><height>34</height>
+                        <left>24</left><top>16</top><width>592</width><height>34</height>
                         <font>silo_card_title</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>24</left><top>52</top><width>564</width><height>30</height>
+                        <left>24</left><top>52</top><width>592</width><height>30</height>
                         <font>silo_detail</font>
                         <textcolor>99EDEDED</textcolor>
                         <label>$INFO[ListItem.Label2]</label>
                     </control>
                     <control type="textbox">
-                        <left>24</left><top>90</top><width>564</width><height>84</height>
+                        <left>24</left><top>90</top><width>592</width><height>96</height>
                         <font>silo_bio</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Property(text)]</label>
@@ -259,13 +259,13 @@
                         <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[ListItem.Art(thumb)]</texture>
                     </control>
                     <control type="textbox">
-                        <left>300</left><top>18</top><width>292</width><height>80</height>
+                        <left>300</left><top>18</top><width>320</width><height>80</height>
                         <font>silo_card_title</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>300</left><top>120</top><width>292</width><height>32</height>
+                        <left>300</left><top>120</top><width>320</width><height>32</height>
                         <font>silo_card_sub</font>
                         <textcolor>99EDEDED</textcolor>
                         <label>$INFO[ListItem.Label2]</label>
@@ -273,7 +273,7 @@
                 </control>
                 <!-- Show more: the next page. -->
                 <control type="label">
-                    <left>24</left><width>564</width><height>180</height>
+                    <left>24</left><width>592</width><height>190</height>
                     <font>silo_card_title</font>
                     <aligny>center</aligny>
                     <textcolor>FFEDEDED</textcolor>
@@ -284,7 +284,7 @@
         </control>
         <!-- A live stream's chat, newest at the bottom. -->
         <control type="list" id="51">
-            <left>1260</left><top>150</top><width>612</width><height>930</height>
+            <left>1232</left><top>150</top><width>640</width><height>930</height>
             <onup>104</onup>
             <onleft>noop</onleft>
             <onright>noop</onright>
@@ -292,13 +292,13 @@
             <visible>String.IsEqual(Window.Property(tab),chat)</visible>
             <itemlayout height="120">
                 <control type="label">
-                    <left>24</left><top>10</top><width>564</width><height>30</height>
+                    <left>24</left><top>10</top><width>592</width><height>30</height>
                     <font>silo_detail</font>
                     <textcolor>99EDEDED</textcolor>
                     <label>$INFO[ListItem.Label]</label>
                 </control>
                 <control type="textbox">
-                    <left>24</left><top>42</top><width>564</width><height>70</height>
+                    <left>24</left><top>42</top><width>592</width><height>70</height>
                     <font>silo_bio</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(text)]</label>
@@ -306,18 +306,18 @@
             </itemlayout>
             <focusedlayout height="120">
                 <control type="image">
-                    <width>612</width><height>112</height>
+                    <width>640</width><height>112</height>
                     <texture border="24" colordiffuse="1FFFFFFF">silo/card_landscape_mask.png</texture>
                     <visible>Control.HasFocus(51)</visible>
                 </control>
                 <control type="label">
-                    <left>24</left><top>10</top><width>564</width><height>30</height>
+                    <left>24</left><top>10</top><width>592</width><height>30</height>
                     <font>silo_detail</font>
                     <textcolor>99EDEDED</textcolor>
                     <label>$INFO[ListItem.Label]</label>
                 </control>
                 <control type="textbox">
-                    <left>24</left><top>42</top><width>564</width><height>70</height>
+                    <left>24</left><top>42</top><width>592</width><height>70</height>
                     <font>silo_bio</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(text)]</label>
