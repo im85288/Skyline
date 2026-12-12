@@ -370,6 +370,7 @@
 					     add-on's overlay, the video in a box beside them. The add-on names its
 					     playing video in a Home property while it plays. -->
 					<control type="radiobutton" id="70052">
+						<visible>!$EXP[ShowcaseOSD]</visible>
 						<include content="OSDButton">
 							<param name="texture" value="silo/osd_comments.png"/>
 						</include>
@@ -486,6 +487,29 @@
 						<pulseonselect>false</pulseonselect>
 						<onclick>ActivateWindow(osdsubtitlesettings)</onclick>
 						<visible>$EXP[ShowcaseOSD]</visible>
+					</control>
+					<!-- A YouTube video's comments (the YouTube add-on's overlay), as 70052. -->
+					<control type="radiobutton" id="70065">
+						<width>250</width><height>60</height>
+						<label>Comments</label>
+						<font>silo_card_title</font>
+						<textcolor>FFEDEDED</textcolor>
+						<focusedcolor>SkylineFocusText</focusedcolor>
+						<textoffsetx>72</textoffsetx>
+						<textwidth>162</textwidth>
+						<aligny>center</aligny>
+						<texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+						<texturenofocus border="30" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+						<textureradioonfocus colordiffuse="SkylineFocusText">silo/osd_comments.png</textureradioonfocus>
+						<textureradioofffocus colordiffuse="SkylineFocusText">silo/osd_comments.png</textureradioofffocus>
+						<textureradioonnofocus>silo/osd_comments.png</textureradioonnofocus>
+						<textureradiooffnofocus>silo/osd_comments.png</textureradiooffnofocus>
+						<radioposx>14</radioposx><radioposy>2</radioposy>
+						<radiowidth>56</radiowidth><radioheight>56</radioheight>
+						<pulseonselect>false</pulseonselect>
+						<onclick>Dialog.Close(videoosd)</onclick>
+						<onclick>RunPlugin(plugin://plugin.video.youtube/overlay/comments/)</onclick>
+						<visible>$EXP[ShowcaseOSD] + !String.IsEmpty(Window(Home).Property(plugin.video.youtube.video_id))</visible>
 					</control>
 					<control type="radiobutton" id="70064">
 						<width>210</width><height>60</height>
@@ -610,7 +634,7 @@
 			<font>silo_detail</font>
 			<textcolor>D9EDEDED</textcolor>
 			<label>$VAR[SiloOSDRightName]</label>
-			<visible>$EXP[SiloVideoPlayer] + [Control.HasFocus(70051) | Control.HasFocus(70050) | Control.HasFocus(70046) | Control.HasFocus(70048) | Control.HasFocus(70049) | Control.HasFocus(804) | Control.HasFocus(70042) | Control.HasFocus(70045) | Control.HasFocus(70047)]</visible>
+			<visible>$EXP[SiloVideoPlayer] + [Control.HasFocus(70051) | Control.HasFocus(70050) | Control.HasFocus(70046) | Control.HasFocus(70052) | Control.HasFocus(70048) | Control.HasFocus(70049) | Control.HasFocus(804) | Control.HasFocus(70042) | Control.HasFocus(70045) | Control.HasFocus(70047)]</visible>
 		</control>
 		<!-- Silo Skyline: Episodes, the playing season over the buttons; OK plays
 		     one, Down or Back goes back to the buttons. Its list loads only
