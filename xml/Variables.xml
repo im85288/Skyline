@@ -10445,6 +10445,10 @@
         <value condition="Control.HasFocus(70050)">Next episode</value>
         <value condition="Control.HasFocus(70046)">Subtitles</value>
         <value condition="Control.HasFocus(70052)">Comments</value>
+        <value condition="Control.HasFocus(70066) + String.IsEqual(Window(Home).Property(plugin.video.youtube.like_status),LIKE)">Liked  ·  press again to remove</value>
+        <value condition="Control.HasFocus(70066)">Like</value>
+        <value condition="Control.HasFocus(70067) + String.IsEqual(Window(Home).Property(plugin.video.youtube.like_status),DISLIKE)">Disliked  ·  press again to remove</value>
+        <value condition="Control.HasFocus(70067)">Dislike</value>
         <value condition="Control.HasFocus(70048)">Options</value>
         <value condition="Control.HasFocus(70049)">Close</value>
         <value condition="Control.HasFocus(804)">Disc menu</value>

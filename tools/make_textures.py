@@ -326,6 +326,60 @@ def osd_comments(name='osd_comments.png', size=96):
     write_png(name, size, size, alpha)
 
 
+def osd_thumbs(size=96):
+    """The player's Like and Dislike buttons (a YouTube video's rating): a
+    thumb up, outlined in the Comments icon's stroke (osd_like.png) or filled
+    once the video is liked (osd_like_on.png), and the same thumb turned round
+    for Dislike (osd_dislike.png, osd_dislike_on.png)."""
+    stroke = 4.0
+
+    def rect(l, t, r, b, radius):
+        def inside(px, py, inset):
+            l2, t2, r2, b2, rr = l + inset, t + inset, r - inset, b - inset, max(0.0, radius - inset)
+            if not (l2 <= px <= r2 and t2 <= py <= b2):
+                return False
+            cx, cy = min(max(px, l2 + rr), r2 - rr), min(max(py, t2 + rr), b2 - rr)
+            return (px - cx) ** 2 + (py - cy) ** 2 <= rr * rr
+        return inside
+
+    def capsule(x1, y1, x2, y2, radius):
+        def inside(px, py, inset):
+            dx, dy = x2 - x1, y2 - y1
+            k = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / float(dx * dx + dy * dy)))
+            qx, qy = x1 + k * dx - px, y1 + k * dy - py
+            return qx * qx + qy * qy <= (radius - inset) ** 2
+        return inside
+
+    # The cuff (a sleeve's end) on the left, the hand beside it, its thumb up.
+    # The thumb reaches well into the hand, so its outline and the hand's join with no line between them.
+    cuff = rect(31.0, 48.0, 38.0, 67.0, 2.0)
+    hand = (rect(41.0, 46.0, 65.0, 67.0, 5.0), capsule(47.5, 56.0, 53.0, 35.0, 7.0))
+
+    def coverage(filled, flip):
+        def alpha(x, y):
+            hits = 0
+            for sy in range(SUB):
+                for sx in range(SUB):
+                    px = x - 0.5 + (sx + 0.5) / SUB
+                    py = y - 0.5 + (sy + 0.5) / SUB
+                    if flip:  # turned round, as a thumb down is
+                        px, py = size - px, size - py
+                    shapes = (cuff,) + hand
+                    if filled:
+                        hit = any(shape(px, py, 0.0) for shape in shapes)
+                    else:
+                        hit = (cuff(px, py, 0.0) and not cuff(px, py, stroke)) or (
+                            any(shape(px, py, 0.0) for shape in hand) and
+                            not any(shape(px, py, stroke) for shape in hand))
+                    hits += hit
+            return hits / float(SUB * SUB)
+        return alpha
+
+    for name, filled, flip in (('osd_like.png', False, False), ('osd_like_on.png', True, False),
+                               ('osd_dislike.png', False, True), ('osd_dislike_on.png', True, True)):
+        write_png(name, size, size, coverage(filled, flip))
+
+
 def rotten_tomatoes_marks():
     """Rotten Tomatoes' critics' marks, 64 px: the Fresh tomato (60% and up)
     or the Rotten splat."""
@@ -799,4 +853,5 @@ if __name__ == '__main__':
     focus_ring('avatar_ring.png', 64, 64, 32, 3)
     rotten_tomatoes_marks()
     osd_comments()
+    osd_thumbs()
     print('Wrote', ', '.join(sorted(os.listdir(OUT))))

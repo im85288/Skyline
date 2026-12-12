@@ -378,6 +378,33 @@
 						<onclick>RunPlugin(plugin://plugin.video.youtube/overlay/comments/)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(plugin.video.youtube.video_id))</visible>
 					</control>
+					<!-- A YouTube video's Like and Dislike, one press each (again takes it away); filled
+					     while the video has that rating. The add-on names its rating in a Home property
+					     while the video plays, once it has read it (signed in only). -->
+					<control type="radiobutton" id="70066">
+						<visible>!$EXP[ShowcaseOSD]</visible>
+						<!-- Before the include, whose own come second (Kodi reads a tag's first). -->
+						<textureradioonfocus colordiffuse="SkylineFocusText">silo/osd_like_on.png</textureradioonfocus>
+						<textureradioonnofocus>silo/osd_like_on.png</textureradioonnofocus>
+						<include content="OSDButton">
+							<param name="texture" value="silo/osd_like.png"/>
+						</include>
+						<selected>String.IsEqual(Window(Home).Property(plugin.video.youtube.like_status),LIKE)</selected>
+						<onclick>RunPlugin(plugin://plugin.video.youtube/rate/?v=$INFO[Window(Home).Property(plugin.video.youtube.video_id)]&amp;status=LIKE)</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(plugin.video.youtube.like_status))</visible>
+					</control>
+					<control type="radiobutton" id="70067">
+						<visible>!$EXP[ShowcaseOSD]</visible>
+						<!-- Before the include, whose own come second (Kodi reads a tag's first). -->
+						<textureradioonfocus colordiffuse="SkylineFocusText">silo/osd_dislike_on.png</textureradioonfocus>
+						<textureradioonnofocus>silo/osd_dislike_on.png</textureradioonnofocus>
+						<include content="OSDButton">
+							<param name="texture" value="silo/osd_dislike.png"/>
+						</include>
+						<selected>String.IsEqual(Window(Home).Property(plugin.video.youtube.like_status),DISLIKE)</selected>
+						<onclick>RunPlugin(plugin://plugin.video.youtube/rate/?v=$INFO[Window(Home).Property(plugin.video.youtube.video_id)]&amp;status=DISLIKE)</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(plugin.video.youtube.like_status))</visible>
+					</control>
 					<control type="radiobutton" id="70047">
 						<include content="OSDButton">
 							<param name="texture" value="osd/fullscreen/buttons/stereoscopic.png"/>
@@ -511,6 +538,51 @@
 						<onclick>RunPlugin(plugin://plugin.video.youtube/overlay/comments/)</onclick>
 						<visible>$EXP[ShowcaseOSD] + !String.IsEmpty(Window(Home).Property(plugin.video.youtube.video_id))</visible>
 					</control>
+					<!-- Like and Dislike (YouTube), as 70066 and 70067. -->
+					<control type="radiobutton" id="70068">
+						<width>170</width><height>60</height>
+						<label>Like</label>
+						<font>silo_card_title</font>
+						<textcolor>FFEDEDED</textcolor>
+						<focusedcolor>SkylineFocusText</focusedcolor>
+						<textoffsetx>72</textoffsetx>
+						<textwidth>82</textwidth>
+						<aligny>center</aligny>
+						<texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+						<texturenofocus border="30" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+						<textureradioonfocus colordiffuse="SkylineFocusText">silo/osd_like_on.png</textureradioonfocus>
+						<textureradioofffocus colordiffuse="SkylineFocusText">silo/osd_like.png</textureradioofffocus>
+						<textureradioonnofocus>silo/osd_like_on.png</textureradioonnofocus>
+						<textureradiooffnofocus>silo/osd_like.png</textureradiooffnofocus>
+						<radioposx>14</radioposx><radioposy>2</radioposy>
+						<radiowidth>56</radiowidth><radioheight>56</radioheight>
+						<pulseonselect>false</pulseonselect>
+						<selected>String.IsEqual(Window(Home).Property(plugin.video.youtube.like_status),LIKE)</selected>
+						<onclick>RunPlugin(plugin://plugin.video.youtube/rate/?v=$INFO[Window(Home).Property(plugin.video.youtube.video_id)]&amp;status=LIKE)</onclick>
+						<visible>$EXP[ShowcaseOSD] + !String.IsEmpty(Window(Home).Property(plugin.video.youtube.like_status))</visible>
+					</control>
+					<control type="radiobutton" id="70069">
+						<width>210</width><height>60</height>
+						<label>Dislike</label>
+						<font>silo_card_title</font>
+						<textcolor>FFEDEDED</textcolor>
+						<focusedcolor>SkylineFocusText</focusedcolor>
+						<textoffsetx>72</textoffsetx>
+						<textwidth>122</textwidth>
+						<aligny>center</aligny>
+						<texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+						<texturenofocus border="30" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+						<textureradioonfocus colordiffuse="SkylineFocusText">silo/osd_dislike_on.png</textureradioonfocus>
+						<textureradioofffocus colordiffuse="SkylineFocusText">silo/osd_dislike.png</textureradioofffocus>
+						<textureradioonnofocus>silo/osd_dislike_on.png</textureradioonnofocus>
+						<textureradiooffnofocus>silo/osd_dislike.png</textureradiooffnofocus>
+						<radioposx>14</radioposx><radioposy>2</radioposy>
+						<radiowidth>56</radiowidth><radioheight>56</radioheight>
+						<pulseonselect>false</pulseonselect>
+						<selected>String.IsEqual(Window(Home).Property(plugin.video.youtube.like_status),DISLIKE)</selected>
+						<onclick>RunPlugin(plugin://plugin.video.youtube/rate/?v=$INFO[Window(Home).Property(plugin.video.youtube.video_id)]&amp;status=DISLIKE)</onclick>
+						<visible>$EXP[ShowcaseOSD] + !String.IsEmpty(Window(Home).Property(plugin.video.youtube.like_status))</visible>
+					</control>
 					<control type="radiobutton" id="70064">
 						<width>210</width><height>60</height>
 						<label>Options</label>
@@ -634,7 +706,7 @@
 			<font>silo_detail</font>
 			<textcolor>D9EDEDED</textcolor>
 			<label>$VAR[SiloOSDRightName]</label>
-			<visible>$EXP[SiloVideoPlayer] + [Control.HasFocus(70051) | Control.HasFocus(70050) | Control.HasFocus(70046) | Control.HasFocus(70052) | Control.HasFocus(70048) | Control.HasFocus(70049) | Control.HasFocus(804) | Control.HasFocus(70042) | Control.HasFocus(70045) | Control.HasFocus(70047)]</visible>
+			<visible>$EXP[SiloVideoPlayer] + [Control.HasFocus(70051) | Control.HasFocus(70050) | Control.HasFocus(70046) | Control.HasFocus(70052) | Control.HasFocus(70066) | Control.HasFocus(70067) | Control.HasFocus(70048) | Control.HasFocus(70049) | Control.HasFocus(804) | Control.HasFocus(70042) | Control.HasFocus(70045) | Control.HasFocus(70047)]</visible>
 		</control>
 		<!-- Silo Skyline: Episodes, the playing season over the buttons; OK plays
 		     one, Down or Back goes back to the buttons. Its list loads only
