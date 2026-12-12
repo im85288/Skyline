@@ -9554,9 +9554,9 @@
             </control>
             <control type="group" id="9307">
                 <width>179</width><height>60</height>
-                <visible>System.AddonIsEnabled(plugin.video.youtube) + !Skin.HasSetting(SkylineHideYouTubeTab)</visible>
+                <visible>System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.) + !Skin.HasSetting(SkylineHideYouTubeTab)</visible>
                 <control type="button" id="9007">
-                    <visible>System.AddonIsEnabled(plugin.video.youtube) + !Skin.HasSetting(SkylineHideYouTubeTab)</visible>
+                    <visible>System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.) + !Skin.HasSetting(SkylineHideYouTubeTab)</visible>
                     <width>179</width><height>60</height>
                     <label>YouTube</label>
                     <font>silo_tab</font>

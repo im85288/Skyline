@@ -19,8 +19,7 @@ follows it: check the contract against the add-on's own templates
 """
 import os
 
-from skyline_common import (ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, HERO_META, HINT_DIM, PLOT,
-                            BADGE_OUTLINE)
+from skyline_common import ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, HERO_META, HINT_DIM, PLOT
 
 # The add-on version these layouts were written against (checked by hand at each update).
 ADDON_CONTRACT = '8.0.0~beta15'
@@ -408,7 +407,7 @@ def tv_window():
     </controls>
 </window>
 ''' % {'contract': ADDON_CONTRACT, 'rail': RAIL, 'row': ROW, 'next': NEXT_ROW, 'left': LEFT, 'text': TEXT,
-       'meta': HERO_META, 'plot': PLOT, 'hint': HINT_DIM, 'media': ADDON_MEDIA,
+       'plot': PLOT, 'hint': HINT_DIM, 'media': ADDON_MEDIA,
        'row0_title': ROW0_TITLE, 'row0_list': ROW0_LIST, 'row1_title': ROW1_TITLE, 'row1_list': ROW1_LIST,
        'list_x': LEFT - ROOM - 2, 'list_w': 1920 - (LEFT - ROOM - 2), 'slot_w': SLOT_W, 'slot_h': SLOT_H,
        'card': card(False), 'card_focused': card(True), 'rail_open_w': RAIL_OPEN_W,

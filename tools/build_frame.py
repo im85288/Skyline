@@ -22,7 +22,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM  # noqa: E402
+from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, YOUTUBE_TV  # noqa: E402
 
 CARD = 'F21C1F24'
 FACTS = 'Window(Home).Property(silo.library.facts)'
@@ -709,7 +709,7 @@ HOME_SETTINGS = (
               '31902|SkylineTvAutoplayWatch,31903|SkylineTvAutoplayOff)',
               label2='$VAR[SkylineTvAutoplay]', enable='!Skin.HasSetting(SkylineHideTvTab)', visible=TV)
     + setting('radiobutton', 775, 'YouTube tab', 'Skin.ToggleSetting(SkylineHideYouTubeTab)',
-              selected='!Skin.HasSetting(SkylineHideYouTubeTab)', visible='System.AddonIsEnabled(plugin.video.youtube)')
+              selected='!Skin.HasSetting(SkylineHideYouTubeTab)', visible=YOUTUBE_TV)
     + setting('radiobutton', 786, 'Episode pictures on Home', 'Skin.ToggleSetting(SkylineEpisodeStills)',
               selected='Skin.HasSetting(SkylineEpisodeStills)', visible=SILO))
 # Titles: what a film's or show's badges and ratings say, and its page's theme tune.

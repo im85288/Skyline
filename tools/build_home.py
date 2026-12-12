@@ -16,7 +16,8 @@ import re
 
 from skyline_common import (BACKGROUND, BADGE_OUTLINE, CAST, HERO_META, HINT_DIM, PLOT, RATING_SHOWN, ROOT, RT_MARKS,
                             SAFE_X, SUB_DIM, TAB_DIM, TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values,
-                            episodes_left, focus_sheen, focus_zoom, outlined_badge, watched_disc, write_section)
+                            episodes_left, focus_sheen, focus_zoom, outlined_badge, watched_disc, write_section,
+                            YOUTUBE_TV)
 
 # Pages with a tab in the bar, then 'custom': the rows of a custom menu item
 # (Skin Shortcuts) the user opened.
@@ -39,7 +40,7 @@ HIDE_TV, HIDE_REQUESTS = 'SkylineHideTvTab', 'SkylineHideRequestsTab'
 YOUTUBE_TAB = 9007
 HIDE_YOUTUBE = 'SkylineHideYouTubeTab'
 YOUTUBE_LABEL = 'YouTube'
-YOUTUBE_SHOWN = 'System.AddonIsEnabled(plugin.video.youtube) + !Skin.HasSetting(%s)' % HIDE_YOUTUBE
+YOUTUBE_SHOWN = YOUTUBE_TV + ' + !Skin.HasSetting(%s)' % HIDE_YOUTUBE
 SHORTCUTS = 9100  # hidden list holding Skin Shortcuts' main menu
 SUBMENU = 9240    # the dropdown of a custom item's submenu
 HOME_CARDS = 20   # cards in a published row (KodiConnectForSilo rows.CARDS): each adds ~9 ms to Home's load

@@ -31,6 +31,11 @@ PLOT = '8AEDEDED'          # its plot: 54%
 CAST = '73EDEDED'          # its cast line: 45%
 BACKGROUND = 'FF0D0F12'     # Silo's near-black page
 
+# The YouTube add-on's TV interface (the bar's YouTube button opens it) came with its version 8: the button and
+# its setting are hidden with version 7, Kodi's repository's when the button came back, where the path fails.
+YOUTUBE_TV = ('System.AddonIsEnabled(plugin.video.youtube) + '
+              '!String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)')
+
 
 # Focus as Silo's Apple TV app shows it: the card grows, with no ring.
 FOCUS_ZOOM = 110

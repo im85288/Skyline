@@ -155,7 +155,7 @@
 					<include>DefaultSettingButton</include>
 					<selected>!Skin.HasSetting(SkylineHideYouTubeTab)</selected>
 					<onclick>Skin.ToggleSetting(SkylineHideYouTubeTab)</onclick>
-					<visible>System.AddonIsEnabled(plugin.video.youtube)</visible>
+					<visible>System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)</visible>
 				</control>
 				<control type="radiobutton" id="786">
 					<label>Episode pictures on Home</label>
