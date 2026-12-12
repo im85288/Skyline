@@ -429,10 +429,16 @@ PANEL_IN = PANEL_X + 32
 PANEL_W = 1920 - PANEL_IN - 48   # the three tabs and their gaps fit: 186 + 250 + 180 + 2 x 12
 ITEM_H = 200
 COMMENT_LINES_H = 96             # three lines of silo_bio: a textbox draws a part line that falls in its box
+# The comment you're on grows to FOCUS_LINES lines, so most can be read in place; a longer one scrolls through the
+# rest. Kodi picks a list's layouts for the whole list, not per item, so this layout is used on the Comments tab
+# and a comment's replies only (related videos keep ITEM_H).
+FOCUS_LINES = 8
+FOCUS_TEXT_H = COMMENT_LINES_H // 3 * FOCUS_LINES
+FOCUS_ITEM_H = ITEM_H + FOCUS_TEXT_H - COMMENT_LINES_H
 FOCUS_ROW = 'silo/card_landscape_mask.png'
 
 
-def overlay_item(focused):
+def overlay_item(focused, item_h=ITEM_H, text_h=COMMENT_LINES_H):
     lit = 'Control.HasFocus(%d)' % LIST
     out = ''
     if focused:
@@ -441,7 +447,7 @@ def overlay_item(focused):
                     <width>%d</width><height>%d</height>
                     <texture border="24" colordiffuse="1FFFFFFF">%s</texture>
                     <visible>%s</visible>
-                </control>''' % (PANEL_W, ITEM_H - 10, FOCUS_ROW, lit)
+                </control>''' % (PANEL_W, item_h - 10, FOCUS_ROW, lit)
     out += '''
                 <!-- A comment: its author, likes, age and replies, and as much of its text as fits
                      (OK shows all of it, or its replies). -->
@@ -463,7 +469,7 @@ def overlay_item(focused):
                         <left>24</left><top>90</top><width>%(w)d</width><height>%(text_h)d</height>
                         <font>silo_bio</font>
                         <textcolor>%(body)s</textcolor>
-                        <label>$INFO[ListItem.Property(text)]</label>
+                        <label>$INFO[ListItem.Property(text)]</label>%(scroll)s
                     </control>
                 </control>
                 <!-- A related video: its picture, title and channel. -->
@@ -495,7 +501,9 @@ def overlay_item(focused):
                     <textcolor>%(text)s</textcolor>
                     <label>$INFO[ListItem.Label]</label>
                     <visible>String.IsEqual(ListItem.Property(kind),more)</visible>
-                </control>''' % {'w': PANEL_W - 48, 'vw': PANEL_W - 320, 'text_h': COMMENT_LINES_H, 'item_h': ITEM_H - 10,
+                </control>''' % {'w': PANEL_W - 48, 'vw': PANEL_W - 320, 'text_h': text_h, 'item_h': item_h - 10,
+                                 'scroll': ('\n                        <autoscroll delay="5000" time="3000" repeat="8000">true'
+                                            '</autoscroll>' if text_h > COMMENT_LINES_H else ''),
                                  'text': TEXT, 'hint': HINT_DIM, 'body': TEXT if focused else TEXT_DIM, 'mask': MASK}
     return out
 
@@ -660,6 +668,8 @@ def overlay_window():
             <visible>!String.IsEqual(Window.Property(tab),chat)</visible>
             <itemlayout height="%(item_h)d">%(item)s
             </itemlayout>
+            <focusedlayout height="%(focus_item_h)d" condition="!String.IsEqual(Window.Property(tab),related)">%(item_grown)s
+            </focusedlayout>
             <focusedlayout height="%(item_h)d">%(item_focused)s
             </focusedlayout>
         </control>
@@ -687,6 +697,7 @@ def overlay_window():
        'meta': HERO_META, 'dim': TEXT_DIM, 'hint': HINT_DIM, 'panel_x': PANEL_X, 'panel_full': 1920 - PANEL_X,
        'panel_in': PANEL_IN, 'panel_w': PANEL_W, 'order_x': PANEL_IN + PANEL_W - 240, 'tabs': tabs,
        'item_h': ITEM_H, 'item': overlay_item(False), 'item_focused': overlay_item(True),
+       'focus_item_h': FOCUS_ITEM_H, 'item_grown': overlay_item(True, FOCUS_ITEM_H, FOCUS_TEXT_H),
        'chat_row': chat_row, 'focus_row': FOCUS_ROW}
 
 
