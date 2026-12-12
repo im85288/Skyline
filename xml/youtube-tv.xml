@@ -265,7 +265,7 @@
                     <left>14</left><top>250</top><width>380</width><height>36</height>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
-                    <scroll>true</scroll>
+                    <scroll>true</scroll><scrollsuffix>     ·     </scrollsuffix>
                     <visible>Control.HasFocus(200)</visible>
                     <label>$INFO[ListItem.Label]</label>
                     <visible>!String.IsEqual(ListItem.Property(text_tile),1)</visible>
@@ -274,7 +274,7 @@
                     <left>14</left><top>286</top><width>380</width><height>32</height>
                     <font>silo_card_sub</font>
                     <textcolor>BFEDEDED</textcolor>
-                    <scroll>true</scroll>
+                    <scroll>true</scroll><scrollsuffix>     ·     </scrollsuffix>
                     <label>$INFO[ListItem.Label2]</label>
                 </control>
                 <control type="label">
@@ -651,7 +651,7 @@
                     <font>silo_tab</font>
                     <aligny>center</aligny>
                     <textcolor>SkylineFocusText</textcolor>
-                    <scroll>true</scroll>
+                    <scroll>true</scroll><scrollsuffix>     ·     </scrollsuffix>
                     <label>$INFO[ListItem.Label]</label>
                     <visible>Control.HasFocus(100)</visible>
                 </control>

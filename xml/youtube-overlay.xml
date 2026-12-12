@@ -18,7 +18,7 @@
             <left>88</left><top>782</top><width>1072</width><height>56</height>
             <font>silo_row</font>
             <textcolor>FFEDEDED</textcolor>
-            <scroll>true</scroll>
+            <scroll>true</scroll><scrollsuffix>     ·     </scrollsuffix>
             <label>$INFO[VideoPlayer.Title]</label>
         </control>
         <control type="label">
