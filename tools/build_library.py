@@ -942,9 +942,10 @@ def collection_hero(is_one):
                 <fadetime>240</fadetime>
                 <!-- The focused poster's (the last focused while Shuffle has focus). -->
                 <texture background="true" diffuse="silo/hero_mask.png">$INFO[Container(%(grid)d).ListItem.Art(fanart)]</texture>
-                <!-- Silo's slow pan: a gentle zoom from the top right, there and back. -->
+                <!-- Silo's slow pan: a gentle zoom from the top right, there and back
+                     (off with Look > Background drift: a still screen lets Kodi stop redrawing). -->
                 <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
-                           pulse="true" condition="true">Conditional</animation>
+                           pulse="true" condition="!Skin.HasSetting(SkylineNoDrift)">Conditional</animation>
             </control>
             <control type="image">
                 <left>0</left><top>0</top><width>1920</width><height>320</height>

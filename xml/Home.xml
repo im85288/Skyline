@@ -54,9 +54,10 @@
             <visible>!Container.Scrolling + !Container.OnNext + !Container.OnPrevious</visible>
             <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
             <animation effect="fade" start="0" end="100" time="320">Visible</animation>
-            <!-- Apple TV's slow drift: a gentle zoom from the top right, there and back. -->
+            <!-- Apple TV's slow drift: a gentle zoom from the top right, there and back
+                 (off with Look > Background drift: a still screen lets Kodi stop redrawing). -->
             <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
-                       pulse="true" condition="true">Conditional</animation>
+                       pulse="true" condition="!Skin.HasSetting(SkylineNoDrift)">Conditional</animation>
         </control>
 
         <!-- Marquee: never focusable; follows whichever card has focus (on

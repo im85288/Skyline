@@ -60,6 +60,12 @@
 					<selected>!Skin.HasSetting(SkylineNoClock)</selected>
 					<onclick>Skin.ToggleSetting(SkylineNoClock)</onclick>
 				</control>
+				<control type="radiobutton" id="791">
+					<label>Background drift</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(SkylineNoDrift)</selected>
+					<onclick>Skin.ToggleSetting(SkylineNoDrift)</onclick>
+				</control>
 				<control type="radiobutton" id="783">
 					<label>Silo screensaver</label>
 					<include>DefaultSettingButton</include>
