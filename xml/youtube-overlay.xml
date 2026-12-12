@@ -198,8 +198,9 @@
                         <aspectratio>scale</aspectratio>
                         <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[ListItem.Art(thumb)]</texture>
                     </control>
+                    <!-- Two lines of silo_card_title (32 each): a taller box drew the top of a third. -->
                     <control type="textbox">
-                        <left>300</left><top>18</top><width>320</width><height>80</height>
+                        <left>300</left><top>18</top><width>320</width><height>64</height>
                         <font>silo_card_title</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
@@ -259,8 +260,9 @@
                         <aspectratio>scale</aspectratio>
                         <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[ListItem.Art(thumb)]</texture>
                     </control>
+                    <!-- Two lines of silo_card_title (32 each): a taller box drew the top of a third. -->
                     <control type="textbox">
-                        <left>300</left><top>18</top><width>320</width><height>80</height>
+                        <left>300</left><top>18</top><width>320</width><height>64</height>
                         <font>silo_card_title</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
@@ -319,8 +321,9 @@
                         <aspectratio>scale</aspectratio>
                         <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[ListItem.Art(thumb)]</texture>
                     </control>
+                    <!-- Two lines of silo_card_title (32 each): a taller box drew the top of a third. -->
                     <control type="textbox">
-                        <left>300</left><top>18</top><width>320</width><height>80</height>
+                        <left>300</left><top>18</top><width>320</width><height>64</height>
                         <font>silo_card_title</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
