@@ -292,6 +292,40 @@ def layered(layers):
     return alpha_at
 
 
+def osd_comments(name='osd_comments.png', size=96):
+    """The player's Comments button (a YouTube video's comments): a speech
+    bubble outlined as the Subtitles icon (osd_subtitles.png) is, the same
+    size and stroke, with two lines of text and a tail at its lower left."""
+    left, top, right, bottom, stroke, radius = 32.0, 35.0, 65.0, 58.0, 4.0, 4.0
+
+    def inside(px, py, inset):
+        l, t, r, b = left + inset, top + inset, right - inset, bottom - inset
+        rr = max(0.0, radius - inset)
+        if not (l <= px <= r and t <= py <= b):
+            return False
+        cx, cy = min(max(px, l + rr), r - rr), min(max(py, t + rr), b - rr)
+        return (px - cx) ** 2 + (py - cy) ** 2 <= rr * rr
+
+    def tail(px, py):
+        # A triangle under the bubble: (38, 57), (47, 57), (38, 66).
+        return py >= bottom - 1 and px >= 38 and py <= 66 and (px - 38) + (py - 57) * 1.0 <= 9.0
+
+    def line(px, py):
+        return (40 <= px <= 57 and 41.5 <= py <= 44.5) or (40 <= px <= 51 and 48.5 <= py <= 51.5)
+
+    def alpha(x, y):
+        hits = 0
+        for sy in range(SUB):
+            for sx in range(SUB):
+                px = x - 0.5 + (sx + 0.5) / SUB
+                py = y - 0.5 + (sy + 0.5) / SUB
+                ring = inside(px, py, 0.0) and not inside(px, py, stroke)
+                if ring or tail(px, py) or line(px, py):
+                    hits += 1
+        return hits / float(SUB * SUB)
+    write_png(name, size, size, alpha)
+
+
 def rotten_tomatoes_marks():
     """Rotten Tomatoes' critics' marks, 64 px: the Fresh tomato (60% and up)
     or the Rotten splat."""
@@ -764,4 +798,5 @@ if __name__ == '__main__':
     person_placeholder()
     focus_ring('avatar_ring.png', 64, 64, 32, 3)
     rotten_tomatoes_marks()
+    osd_comments()
     print('Wrote', ', '.join(sorted(os.listdir(OUT))))

@@ -217,6 +217,23 @@ FONTS = [  # name, file, size
     ('silo_mono', 'NotoMono-Regular.ttf', 21),  # System info's columns (build_frame.py)  # the shared frame's clock (build_frame.py)
     ('silo_key', 'Inter-Medium.ttf', 40),
     ('silo_rank', 'Inter-Bold.ttf', 96),  # a Top 10 row's numerals (Netflix)
+    # The YouTube add-on's own windows (version 8: its TV interface and its player
+    # overlay) take a skin's font named youtube_<role> for each of their roles, else
+    # the nearest by size; Skyline's Inter files carry no bold style, so name them.
+    ('youtube_hero_title', 'Inter-Bold.ttf', 50),
+    ('youtube_hero_plot', 'Inter-Regular.ttf', 27),
+    ('youtube_screen_title', 'Inter-Bold.ttf', 27),
+    ('youtube_row_title', 'Inter-Bold.ttf', 33),
+    ('youtube_tile_title', 'Inter-SemiBold.ttf', 25),
+    ('youtube_tile_meta', 'Inter-Medium.ttf', 23),
+    ('youtube_rail', 'Inter-SemiBold.ttf', 30),
+    ('youtube_badge', 'Inter-SemiBold.ttf', 20),
+    ('youtube_title', 'Inter-Bold.ttf', 30),
+    ('youtube_meta', 'Inter-Medium.ttf', 28),
+    ('youtube_tab', 'Inter-SemiBold.ttf', 30),
+    ('youtube_item_title', 'Inter-SemiBold.ttf', 27),
+    ('youtube_item_meta', 'Inter-Medium.ttf', 24),
+    ('youtube_item_text', 'Inter-Regular.ttf', 27),
 ]
 
 

@@ -10444,6 +10444,7 @@
         <value condition="Control.HasFocus(70050) + !String.IsEmpty(Window(Home).Property(silokodi.playing.next_label))">Next episode  ·  $INFO[Window(Home).Property(silokodi.playing.next_label)]</value>
         <value condition="Control.HasFocus(70050)">Next episode</value>
         <value condition="Control.HasFocus(70046)">Subtitles</value>
+        <value condition="Control.HasFocus(70052)">Comments</value>
         <value condition="Control.HasFocus(70048)">Options</value>
         <value condition="Control.HasFocus(70049)">Close</value>
         <value condition="Control.HasFocus(804)">Disc menu</value>

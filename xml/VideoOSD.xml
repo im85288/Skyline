@@ -366,6 +366,17 @@
 						<onclick>ActivateWindow(osdsubtitlesettings)</onclick>
 						<visible>!VideoPlayer.Content(LiveTV) | VideoPlayer.HasSubtitles</visible>
 					</control>
+					<!-- A YouTube video's comments (and related videos, live chat): the YouTube
+					     add-on's overlay, the video in a box beside them. The add-on names its
+					     playing video in a Home property while it plays. -->
+					<control type="radiobutton" id="70052">
+						<include content="OSDButton">
+							<param name="texture" value="silo/osd_comments.png"/>
+						</include>
+						<onclick>Dialog.Close(videoosd)</onclick>
+						<onclick>RunPlugin(plugin://plugin.video.youtube/overlay/comments/)</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(plugin.video.youtube.video_id))</visible>
+					</control>
 					<control type="radiobutton" id="70047">
 						<include content="OSDButton">
 							<param name="texture" value="osd/fullscreen/buttons/stereoscopic.png"/>
