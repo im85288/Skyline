@@ -1,3 +1,7 @@
+[B]0.45.0[/B]
+• YouTube: Like and Dislike in the player, after Comments (pills in Showcase, round buttons in the Silo style): one press rates the video for your YouTube account, again takes it away; the thumb is filled while the video has that rating
+• They show once the YouTube add-on tells Skyline the video's rating, which needs its change in github.com/anxdpanic/plugin.video.youtube/pull/1695; without it they stay hidden
+
 [B]0.44.1[/B]
 • Home: rows away from the one you're on skip drawing their cards until you come near, so an idle Home stops redrawing the screen nonstop (about a third less work for the box; the backdrop's drift runs smoothly at the TV's full rate)
 • Skin settings > Look: new Background drift option to turn off the backdrop's slow zoom on Home and in the library (on by default); off, Kodi rests while nothing moves
