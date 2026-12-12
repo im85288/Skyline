@@ -121,11 +121,11 @@ def card(focused):
                         <left>%(badge_x)d</left><top>%(badge_y)d</top>
                         <visible>!String.IsEmpty(ListItem.Property(badge))</visible>
                         <control type="image">
-                            <width>112</width><height>34</height>
-                            <texture border="17" colordiffuse="$INFO[ListItem.Property(badge_color)]">silo/pill.png</texture>
+                            <width>112</width><height>36</height>
+                            <texture border="18" colordiffuse="$INFO[ListItem.Property(badge_color)]">silo/pill_18.png</texture>
                         </control>
                         <control type="label">
-                            <width>112</width><height>34</height>
+                            <width>112</width><height>36</height>
                             <font>silo_badge</font>
                             <align>center</align><aligny>center</aligny>
                             <textcolor>%(text)s</textcolor>
@@ -137,7 +137,7 @@ def card(focused):
         'round_x': (CARD_W - CARD_H) // 2, 'icon': CARD_H * 2 // 5,
         'icon_x': (CARD_W - CARD_H * 2 // 5) // 2, 'icon_y': (CARD_H - CARD_H * 2 // 5) // 2,
         'text_w': CARD_W - 48, 'ctext_w': CARD_W - 104, 'ctext_h': CARD_H - 32,
-        'prog_y': CARD_H - 16, 'prog_w': CARD_W - 32, 'badge_x': CARD_W - 124, 'badge_y': CARD_H - 46,
+        'prog_y': CARD_H - 16, 'prog_w': CARD_W - 32, 'badge_x': CARD_W - 124, 'badge_y': CARD_H - 62,
         'grow': ('\n                    <animation effect="zoom" start="100" end="%d" time="180" tween="sine" '
                  'easing="out" center="auto" condition="%s">Conditional</animation>' % (GROW, lit)) if focused else '',
         'sheen': ('''
@@ -237,7 +237,7 @@ def rail_item(focused):
         'pill': ('''
                 <control type="image">
                     <left>20</left><top>8</top><width>400</width><height>68</height>
-                    <texture border="34" colordiffuse="SkylineFocus">silo/pill.png</texture>
+                    <texture border="34" colordiffuse="SkylineFocus">silo/pill_34.png</texture>
                     <visible>Control.HasFocus(%d)</visible>
                 </control>''' % RAIL) if focused else '',
         'on_pill': on_pill, 'bars': bars, 'rail': RAIL,
@@ -393,7 +393,7 @@ def tv_window():
             <animation effect="fade" start="0" end="100" time="200" delay="250">Visible</animation>
             <control type="image">
                 <width>240</width><height>52</height>
-                <texture border="26" colordiffuse="SkylinePanel">silo/pill.png</texture>
+                <texture border="26" colordiffuse="SkylinePanel">silo/pill_26.png</texture>
             </control>
             <control type="label">
                 <width>240</width><height>52</height>
@@ -620,14 +620,14 @@ def overlay_window():
         </control>
         <!-- The comments' order: Window.Property(order) names the one it switches to. -->
         <control type="button" id="%(order)d">
-            <left>%(order_x)d</left><top>130</top><width>240</width><height>44</height>
+            <left>%(order_x)d</left><top>132</top><width>240</width><height>40</height>
             <font>silo_detail</font>
             <align>center</align><aligny>center</aligny>
             <label>$INFO[Window.Property(order)]</label>
             <textcolor>%(dim)s</textcolor>
             <focusedcolor>SkylineFocusText</focusedcolor>
-            <texturefocus border="22" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
-            <texturenofocus border="22" colordiffuse="1AFFFFFF">silo/pill.png</texturenofocus>
+            <texturefocus border="20" colordiffuse="SkylineFocus">silo/pill_20.png</texturefocus>
+            <texturenofocus border="20" colordiffuse="1AFFFFFF">silo/pill_20.png</texturenofocus>
             <onup>101</onup>
             <onleft>noop</onleft>
             <onright>noop</onright>

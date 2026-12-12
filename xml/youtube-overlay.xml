@@ -130,14 +130,14 @@
         </control>
         <!-- The comments' order: Window.Property(order) names the one it switches to. -->
         <control type="button" id="103">
-            <left>1632</left><top>130</top><width>240</width><height>44</height>
+            <left>1632</left><top>132</top><width>240</width><height>40</height>
             <font>silo_detail</font>
             <align>center</align><aligny>center</aligny>
             <label>$INFO[Window.Property(order)]</label>
             <textcolor>BFEDEDED</textcolor>
             <focusedcolor>SkylineFocusText</focusedcolor>
-            <texturefocus border="22" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
-            <texturenofocus border="22" colordiffuse="1AFFFFFF">silo/pill.png</texturenofocus>
+            <texturefocus border="20" colordiffuse="SkylineFocus">silo/pill_20.png</texturefocus>
+            <texturenofocus border="20" colordiffuse="1AFFFFFF">silo/pill_20.png</texturenofocus>
             <onup>101</onup>
             <onleft>noop</onleft>
             <onright>noop</onright>

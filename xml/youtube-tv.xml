@@ -135,14 +135,14 @@
                     </control>
                     <!-- Its length, or LIVE (the add-on's colour, red for live). -->
                     <control type="group">
-                        <left>260</left><top>170</top>
+                        <left>260</left><top>154</top>
                         <visible>!String.IsEmpty(ListItem.Property(badge))</visible>
                         <control type="image">
-                            <width>112</width><height>34</height>
-                            <texture border="17" colordiffuse="$INFO[ListItem.Property(badge_color)]">silo/pill.png</texture>
+                            <width>112</width><height>36</height>
+                            <texture border="18" colordiffuse="$INFO[ListItem.Property(badge_color)]">silo/pill_18.png</texture>
                         </control>
                         <control type="label">
-                            <width>112</width><height>34</height>
+                            <width>112</width><height>36</height>
                             <font>silo_badge</font>
                             <align>center</align><aligny>center</aligny>
                             <textcolor>FFEDEDED</textcolor>
@@ -231,14 +231,14 @@
                     </control>
                     <!-- Its length, or LIVE (the add-on's colour, red for live). -->
                     <control type="group">
-                        <left>260</left><top>170</top>
+                        <left>260</left><top>154</top>
                         <visible>!String.IsEmpty(ListItem.Property(badge))</visible>
                         <control type="image">
-                            <width>112</width><height>34</height>
-                            <texture border="17" colordiffuse="$INFO[ListItem.Property(badge_color)]">silo/pill.png</texture>
+                            <width>112</width><height>36</height>
+                            <texture border="18" colordiffuse="$INFO[ListItem.Property(badge_color)]">silo/pill_18.png</texture>
                         </control>
                         <control type="label">
-                            <width>112</width><height>34</height>
+                            <width>112</width><height>36</height>
                             <font>silo_badge</font>
                             <align>center</align><aligny>center</aligny>
                             <textcolor>FFEDEDED</textcolor>
@@ -360,14 +360,14 @@
                     </control>
                     <!-- Its length, or LIVE (the add-on's colour, red for live). -->
                     <control type="group">
-                        <left>260</left><top>170</top>
+                        <left>260</left><top>154</top>
                         <visible>!String.IsEmpty(ListItem.Property(badge))</visible>
                         <control type="image">
-                            <width>112</width><height>34</height>
-                            <texture border="17" colordiffuse="$INFO[ListItem.Property(badge_color)]">silo/pill.png</texture>
+                            <width>112</width><height>36</height>
+                            <texture border="18" colordiffuse="$INFO[ListItem.Property(badge_color)]">silo/pill_18.png</texture>
                         </control>
                         <control type="label">
-                            <width>112</width><height>34</height>
+                            <width>112</width><height>36</height>
                             <font>silo_badge</font>
                             <align>center</align><aligny>center</aligny>
                             <textcolor>FFEDEDED</textcolor>
@@ -455,14 +455,14 @@
                     </control>
                     <!-- Its length, or LIVE (the add-on's colour, red for live). -->
                     <control type="group">
-                        <left>260</left><top>170</top>
+                        <left>260</left><top>154</top>
                         <visible>!String.IsEmpty(ListItem.Property(badge))</visible>
                         <control type="image">
-                            <width>112</width><height>34</height>
-                            <texture border="17" colordiffuse="$INFO[ListItem.Property(badge_color)]">silo/pill.png</texture>
+                            <width>112</width><height>36</height>
+                            <texture border="18" colordiffuse="$INFO[ListItem.Property(badge_color)]">silo/pill_18.png</texture>
                         </control>
                         <control type="label">
-                            <width>112</width><height>34</height>
+                            <width>112</width><height>36</height>
                             <font>silo_badge</font>
                             <align>center</align><aligny>center</aligny>
                             <textcolor>FFEDEDED</textcolor>
@@ -585,7 +585,7 @@
             <focusedlayout width="440" height="84">
                 <control type="image">
                     <left>20</left><top>8</top><width>400</width><height>68</height>
-                    <texture border="34" colordiffuse="SkylineFocus">silo/pill.png</texture>
+                    <texture border="34" colordiffuse="SkylineFocus">silo/pill_34.png</texture>
                     <visible>Control.HasFocus(100)</visible>
                 </control>
                 <!-- The page showing: Skyline's faint pill, as the bar's selected tab. -->
@@ -657,7 +657,7 @@
             <animation effect="fade" start="0" end="100" time="200" delay="250">Visible</animation>
             <control type="image">
                 <width>240</width><height>52</height>
-                <texture border="26" colordiffuse="SkylinePanel">silo/pill.png</texture>
+                <texture border="26" colordiffuse="SkylinePanel">silo/pill_26.png</texture>
             </control>
             <control type="label">
                 <width>240</width><height>52</height>
