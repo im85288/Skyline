@@ -74,7 +74,7 @@ def card(focused):
                         <aspectratio>scale</aspectratio>
                         <visible>String.IsEqual(ListItem.Property(round),1)</visible>
                         <texture background="true" diffuse="silo/avatar_mask.png">$INFO[ListItem.Art(thumb)]</texture>
-                    </control>
+                    </control>%(ring)s
                     <!-- A menu tile (an icon) or a text tile (a topic, Show more). -->
                     <control type="image">
                         <left>%(icon_x)d</left><top>%(icon_y)d</top>
@@ -141,6 +141,13 @@ def card(focused):
         'prog_y': CARD_H - 16, 'prog_w': CARD_W - 32, 'badge_x': CARD_W - 124, 'badge_y': CARD_H - 48, 'badge_lift': 14,
         'grow': ('\n                    <animation effect="zoom" start="100" end="%d" time="180" tween="sine" '
                  'easing="out" center="auto" condition="%s">Conditional</animation>' % (GROW, lit)) if focused else '',
+        'ring': ('''
+                    <!-- Focused, a ring 6 px outside it, as cast photos have (cards get a sheen and rim). -->
+                    <control type="image">
+                        <left>%d</left><top>-6</top><width>228</width><height>228</height>
+                        <visible>%s + String.IsEqual(ListItem.Property(round),1)</visible>
+                        <texture colordiffuse="%s">silo/channel_ring.png</texture>
+                    </control>''' % ((CARD_W - CARD_H) // 2 - 6, lit, TEXT)) if focused else '',
         'sheen': ('''
                     <control type="group">
                         <visible>%s + !String.IsEqual(ListItem.Property(round),1)</visible>

@@ -441,6 +441,8 @@ if __name__ == '__main__':
     # Cast photos: a round mask, and a ring 6 px outside the photo.
     card_mask('person_mask.png', 172, 172, 86)
     focus_ring('person_ring.png', 184, 184, 92, 4)
+    # A YouTube channel's round picture in a row (216 px; build_youtube.py): its focus ring, the same way.
+    focus_ring('channel_ring.png', 228, 228, 114, 4)
     # The profile avatar in the menu bar, and its focus ring 4 px outside it.
     card_mask('avatar_mask.png', 56, 56, 28)
     # The Live TV playback bar's round buttons: a themed focus shape of their own.

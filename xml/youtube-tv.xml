@@ -191,6 +191,12 @@
                         <visible>String.IsEqual(ListItem.Property(round),1)</visible>
                         <texture background="true" diffuse="silo/avatar_mask.png">$INFO[ListItem.Art(thumb)]</texture>
                     </control>
+                    <!-- Focused, a ring 6 px outside it, as cast photos have (cards get a sheen and rim). -->
+                    <control type="image">
+                        <left>78</left><top>-6</top><width>228</width><height>228</height>
+                        <visible>Control.HasFocus(200) + String.IsEqual(ListItem.Property(round),1)</visible>
+                        <texture colordiffuse="FFEDEDED">silo/channel_ring.png</texture>
+                    </control>
                     <!-- A menu tile (an icon) or a text tile (a topic, Show more). -->
                     <control type="image">
                         <left>149</left><top>65</top>
