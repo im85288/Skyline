@@ -1,3 +1,6 @@
+[B]0.45.1[/B]
+• Title pages: Trailers & More cards have rounded corners, highlighted or not (YouTube's pictures were cropped with their corners)
+
 [B]0.45.0[/B]
 • YouTube: Like and Dislike in the player, after Comments (pills in Showcase, round buttons in the Silo style): one press rates the video for your YouTube account, again takes it away; the thumb is filled while the video has that rating
 • They show once the YouTube add-on tells Skyline the video's rating, which needs its change in github.com/anxdpanic/plugin.video.youtube/pull/1695; without it they stay hidden
