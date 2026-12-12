@@ -19,7 +19,7 @@ follows it: check the contract against the add-on's own templates
 """
 import os
 
-from skyline_common import ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, HERO_META, HINT_DIM, PLOT
+from skyline_common import ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, HERO_META, HINT_DIM, PLOT, write_section
 
 # The add-on version these layouts were written against (checked by hand at each update).
 ADDON_CONTRACT = '8.0.0~beta15'
@@ -690,11 +690,80 @@ def overlay_window():
        'chat_row': chat_row, 'focus_row': FOCUS_ROW}
 
 
+# Seek previews (the add-on's seekpreview.py): while seeking in a YouTube video, its storyboard's frame at the time
+# sought, over the seek bar where the seek lands. The add-on names the frame's sheet (a grid of 3 x 3 or 5 x 5
+# frames), column and row, and where the time is along the video (0 to PREVIEW_STEPS). Kodi can't cut a frame out of
+# a picture, so the sheet is drawn at the preview's scale in a grouplist the preview's size, which clips it, placed
+# so the frame shows.
+PREVIEW = 'Window(Home).Property(plugin.video.youtube.seek_preview%s)'
+PREVIEW_W, PREVIEW_H = 384, 216
+PREVIEW_STEPS = 40
+PREVIEW_GAP = 24  # between the preview and the bar
+PREVIEW_RIM = 3
+# Each player style's bar: (left, top, width) and the condition it shows by (DialogSeekBar.xml).
+PREVIEW_BARS = (('Skin.HasSetting(SkylineSiloOSD)', 96, 862, 1728),
+                ('!Skin.HasSetting(SkylineSiloOSD)', 198, 896, 1462))
+PREVIEW_START = '<!-- Silo Skyline YouTube seek preview (tools/build_youtube.py) -->'
+PREVIEW_END = '<!-- end Silo Skyline YouTube seek preview -->'
+
+
+def seek_preview():
+    """The previews over both player styles' bars, as a DialogSeekBar.xml section."""
+    sheet = PREVIEW % ''
+    parts = ['\t\t\t' + PREVIEW_START]
+    for style, bar_left, bar_top, bar_width in PREVIEW_BARS:
+        lowest, highest = SAFE_X, 1920 - SAFE_X - PREVIEW_W
+        lefts = [min(highest, max(lowest, int(bar_left + bar_width * step / float(PREVIEW_STEPS) - PREVIEW_W / 2)))
+                 for step in range(PREVIEW_STEPS + 1)]
+        places = ''.join(
+            '\n\t\t\t\t<animation effect="slide" end="%d,0" time="0" condition="String.IsEqual(%s,%d)">Conditional</animation>'
+            % (left - lowest, PREVIEW % '.at', step) for step, left in enumerate(lefts) if left != lowest)
+        # One picture per place in the grid, at fixed coordinates: Kodi clips a grouplist's controls where they are
+        # placed, but moves the clip with an animated control, so sliding one picture can't pick the frame.
+        sheets = ''
+        for grid in (3, 5):
+            for row in range(grid):
+                for column in range(grid):
+                    sheets += """
+					<control type="image">
+						<left>%(left)d</left><top>%(top)d</top><width>%(w)d</width><height>%(h)d</height>
+						<texture background="true">$INFO[%(sheet)s]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(%(grid_property)s,%(grid)d) + String.IsEqual(%(col_property)s,%(column)d) + String.IsEqual(%(row_property)s,%(row)d)</visible>
+					</control>""" % {'left': -column * PREVIEW_W, 'top': -row * PREVIEW_H, 'w': grid * PREVIEW_W,
+                                     'h': grid * PREVIEW_H, 'sheet': sheet, 'grid_property': PREVIEW % '.grid',
+                                     'grid': grid, 'col_property': PREVIEW % '.col', 'column': column,
+                                     'row_property': PREVIEW % '.row', 'row': row}
+        parts.append("""			<!-- Over the %(name)s style's bar. -->
+			<control type="group">
+				<left>%(left)d</left><top>%(top)d</top><width>%(w)d</width><height>%(h)d</height>
+				<visible>%(style)s + Player.Seeking + !String.IsEmpty(%(sheet)s)</visible>%(places)s
+				<control type="image">
+					<left>-%(rim)d</left><top>-%(rim)d</top><width>%(rim_w)d</width><height>%(rim_h)d</height>
+					<texture colordiffuse="E6FFFFFF">colors/white.png</texture>
+				</control>
+				<control type="grouplist">
+					<left>0</left><top>0</top><width>%(w)d</width><height>%(h)d</height>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>%(sheets)s
+				</control>
+			</control>""" % {'name': 'Silo' if style.startswith('Skin') else 'Showcase', 'left': lowest,
+                             'top': bar_top - PREVIEW_GAP - PREVIEW_H, 'w': PREVIEW_W, 'h': PREVIEW_H, 'style': style,
+                             'sheet': sheet, 'places': places, 'rim': PREVIEW_RIM, 'rim_w': PREVIEW_W + 2 * PREVIEW_RIM,
+                             'rim_h': PREVIEW_H + 2 * PREVIEW_RIM, 'sheets': sheets})
+    parts.append('\t\t\t' + PREVIEW_END)
+    return '\n'.join(parts)
+
+
 def main():
     for name, text in (('youtube-tv.xml', tv_window()), ('youtube-overlay.xml', overlay_window())):
         with open(os.path.join(ROOT, 'xml', name), 'w', encoding='utf-8') as handle:
             handle.write(text)
-    print('Wrote xml/youtube-tv.xml and xml/youtube-overlay.xml (for plugin.video.youtube %s)' % ADDON_CONTRACT)
+    # Over the bars: after Showcase's, the last of the player chrome (both styles' bars come before it).
+    write_section(os.path.join(ROOT, 'xml', 'DialogSeekBar.xml'), PREVIEW_START, PREVIEW_END, seek_preview(),
+                  '\t\t\t<!-- end Silo Skyline Showcase bar -->', before=False)
+    print('Wrote xml/youtube-tv.xml, xml/youtube-overlay.xml and the seek preview in DialogSeekBar.xml '
+          '(for plugin.video.youtube %s)' % ADDON_CONTRACT)
 
 
 if __name__ == '__main__':

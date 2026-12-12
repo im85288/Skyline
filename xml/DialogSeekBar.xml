@@ -1310,6 +1310,518 @@
 				</control>
 			</control>
 			<!-- end Silo Skyline Showcase bar -->
+			<!-- Silo Skyline YouTube seek preview (tools/build_youtube.py) -->
+			<!-- Over the Silo style's bar. -->
+			<control type="group">
+				<left>88</left><top>622</top><width>384</width><height>216</height>
+				<visible>Skin.HasSetting(SkylineSiloOSD) + Player.Seeking + !String.IsEmpty(Window(Home).Property(plugin.video.youtube.seek_preview))</visible>
+				<animation effect="slide" end="32,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),5)">Conditional</animation>
+				<animation effect="slide" end="75,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),6)">Conditional</animation>
+				<animation effect="slide" end="118,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),7)">Conditional</animation>
+				<animation effect="slide" end="161,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),8)">Conditional</animation>
+				<animation effect="slide" end="204,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),9)">Conditional</animation>
+				<animation effect="slide" end="248,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),10)">Conditional</animation>
+				<animation effect="slide" end="291,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),11)">Conditional</animation>
+				<animation effect="slide" end="334,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),12)">Conditional</animation>
+				<animation effect="slide" end="377,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),13)">Conditional</animation>
+				<animation effect="slide" end="420,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),14)">Conditional</animation>
+				<animation effect="slide" end="464,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),15)">Conditional</animation>
+				<animation effect="slide" end="507,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),16)">Conditional</animation>
+				<animation effect="slide" end="550,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),17)">Conditional</animation>
+				<animation effect="slide" end="593,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),18)">Conditional</animation>
+				<animation effect="slide" end="636,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),19)">Conditional</animation>
+				<animation effect="slide" end="680,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),20)">Conditional</animation>
+				<animation effect="slide" end="723,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),21)">Conditional</animation>
+				<animation effect="slide" end="766,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),22)">Conditional</animation>
+				<animation effect="slide" end="809,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),23)">Conditional</animation>
+				<animation effect="slide" end="852,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),24)">Conditional</animation>
+				<animation effect="slide" end="896,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),25)">Conditional</animation>
+				<animation effect="slide" end="939,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),26)">Conditional</animation>
+				<animation effect="slide" end="982,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),27)">Conditional</animation>
+				<animation effect="slide" end="1025,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),28)">Conditional</animation>
+				<animation effect="slide" end="1068,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),29)">Conditional</animation>
+				<animation effect="slide" end="1112,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),30)">Conditional</animation>
+				<animation effect="slide" end="1155,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),31)">Conditional</animation>
+				<animation effect="slide" end="1198,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),32)">Conditional</animation>
+				<animation effect="slide" end="1241,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),33)">Conditional</animation>
+				<animation effect="slide" end="1284,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),34)">Conditional</animation>
+				<animation effect="slide" end="1328,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),35)">Conditional</animation>
+				<animation effect="slide" end="1360,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),36)">Conditional</animation>
+				<animation effect="slide" end="1360,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),37)">Conditional</animation>
+				<animation effect="slide" end="1360,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),38)">Conditional</animation>
+				<animation effect="slide" end="1360,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),39)">Conditional</animation>
+				<animation effect="slide" end="1360,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),40)">Conditional</animation>
+				<control type="image">
+					<left>-3</left><top>-3</top><width>390</width><height>222</height>
+					<texture colordiffuse="E6FFFFFF">colors/white.png</texture>
+				</control>
+				<control type="grouplist">
+					<left>0</left><top>0</top><width>384</width><height>216</height>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<control type="image">
+						<left>0</left><top>0</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),0) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),0)</visible>
+					</control>
+					<control type="image">
+						<left>-384</left><top>0</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),1) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),0)</visible>
+					</control>
+					<control type="image">
+						<left>-768</left><top>0</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),2) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),0)</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>-216</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),0) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),1)</visible>
+					</control>
+					<control type="image">
+						<left>-384</left><top>-216</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),1) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),1)</visible>
+					</control>
+					<control type="image">
+						<left>-768</left><top>-216</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),2) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),1)</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>-432</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),0) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),2)</visible>
+					</control>
+					<control type="image">
+						<left>-384</left><top>-432</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),1) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),2)</visible>
+					</control>
+					<control type="image">
+						<left>-768</left><top>-432</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),2) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),2)</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>0</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),0) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),0)</visible>
+					</control>
+					<control type="image">
+						<left>-384</left><top>0</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),1) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),0)</visible>
+					</control>
+					<control type="image">
+						<left>-768</left><top>0</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),2) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),0)</visible>
+					</control>
+					<control type="image">
+						<left>-1152</left><top>0</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),0)</visible>
+					</control>
+					<control type="image">
+						<left>-1536</left><top>0</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),4) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),0)</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>-216</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),0) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),1)</visible>
+					</control>
+					<control type="image">
+						<left>-384</left><top>-216</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),1) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),1)</visible>
+					</control>
+					<control type="image">
+						<left>-768</left><top>-216</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),2) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),1)</visible>
+					</control>
+					<control type="image">
+						<left>-1152</left><top>-216</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),1)</visible>
+					</control>
+					<control type="image">
+						<left>-1536</left><top>-216</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),4) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),1)</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>-432</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),0) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),2)</visible>
+					</control>
+					<control type="image">
+						<left>-384</left><top>-432</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),1) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),2)</visible>
+					</control>
+					<control type="image">
+						<left>-768</left><top>-432</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),2) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),2)</visible>
+					</control>
+					<control type="image">
+						<left>-1152</left><top>-432</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),2)</visible>
+					</control>
+					<control type="image">
+						<left>-1536</left><top>-432</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),4) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),2)</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>-648</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),0) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),3)</visible>
+					</control>
+					<control type="image">
+						<left>-384</left><top>-648</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),1) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),3)</visible>
+					</control>
+					<control type="image">
+						<left>-768</left><top>-648</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),2) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),3)</visible>
+					</control>
+					<control type="image">
+						<left>-1152</left><top>-648</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),3)</visible>
+					</control>
+					<control type="image">
+						<left>-1536</left><top>-648</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),4) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),3)</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>-864</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),0) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),4)</visible>
+					</control>
+					<control type="image">
+						<left>-384</left><top>-864</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),1) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),4)</visible>
+					</control>
+					<control type="image">
+						<left>-768</left><top>-864</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),2) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),4)</visible>
+					</control>
+					<control type="image">
+						<left>-1152</left><top>-864</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),4)</visible>
+					</control>
+					<control type="image">
+						<left>-1536</left><top>-864</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),4) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),4)</visible>
+					</control>
+				</control>
+			</control>
+			<!-- Over the Showcase style's bar. -->
+			<control type="group">
+				<left>88</left><top>656</top><width>384</width><height>216</height>
+				<visible>!Skin.HasSetting(SkylineSiloOSD) + Player.Seeking + !String.IsEmpty(Window(Home).Property(plugin.video.youtube.seek_preview))</visible>
+				<animation effect="slide" end="27,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),3)">Conditional</animation>
+				<animation effect="slide" end="64,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),4)">Conditional</animation>
+				<animation effect="slide" end="100,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),5)">Conditional</animation>
+				<animation effect="slide" end="137,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),6)">Conditional</animation>
+				<animation effect="slide" end="173,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),7)">Conditional</animation>
+				<animation effect="slide" end="210,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),8)">Conditional</animation>
+				<animation effect="slide" end="246,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),9)">Conditional</animation>
+				<animation effect="slide" end="283,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),10)">Conditional</animation>
+				<animation effect="slide" end="320,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),11)">Conditional</animation>
+				<animation effect="slide" end="356,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),12)">Conditional</animation>
+				<animation effect="slide" end="393,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),13)">Conditional</animation>
+				<animation effect="slide" end="429,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),14)">Conditional</animation>
+				<animation effect="slide" end="466,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),15)">Conditional</animation>
+				<animation effect="slide" end="502,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),16)">Conditional</animation>
+				<animation effect="slide" end="539,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),17)">Conditional</animation>
+				<animation effect="slide" end="575,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),18)">Conditional</animation>
+				<animation effect="slide" end="612,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),19)">Conditional</animation>
+				<animation effect="slide" end="649,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),20)">Conditional</animation>
+				<animation effect="slide" end="685,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),21)">Conditional</animation>
+				<animation effect="slide" end="722,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),22)">Conditional</animation>
+				<animation effect="slide" end="758,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),23)">Conditional</animation>
+				<animation effect="slide" end="795,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),24)">Conditional</animation>
+				<animation effect="slide" end="831,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),25)">Conditional</animation>
+				<animation effect="slide" end="868,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),26)">Conditional</animation>
+				<animation effect="slide" end="904,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),27)">Conditional</animation>
+				<animation effect="slide" end="941,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),28)">Conditional</animation>
+				<animation effect="slide" end="977,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),29)">Conditional</animation>
+				<animation effect="slide" end="1014,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),30)">Conditional</animation>
+				<animation effect="slide" end="1051,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),31)">Conditional</animation>
+				<animation effect="slide" end="1087,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),32)">Conditional</animation>
+				<animation effect="slide" end="1124,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),33)">Conditional</animation>
+				<animation effect="slide" end="1160,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),34)">Conditional</animation>
+				<animation effect="slide" end="1197,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),35)">Conditional</animation>
+				<animation effect="slide" end="1233,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),36)">Conditional</animation>
+				<animation effect="slide" end="1270,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),37)">Conditional</animation>
+				<animation effect="slide" end="1306,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),38)">Conditional</animation>
+				<animation effect="slide" end="1343,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),39)">Conditional</animation>
+				<animation effect="slide" end="1360,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),40)">Conditional</animation>
+				<control type="image">
+					<left>-3</left><top>-3</top><width>390</width><height>222</height>
+					<texture colordiffuse="E6FFFFFF">colors/white.png</texture>
+				</control>
+				<control type="grouplist">
+					<left>0</left><top>0</top><width>384</width><height>216</height>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<control type="image">
+						<left>0</left><top>0</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),0) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),0)</visible>
+					</control>
+					<control type="image">
+						<left>-384</left><top>0</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),1) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),0)</visible>
+					</control>
+					<control type="image">
+						<left>-768</left><top>0</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),2) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),0)</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>-216</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),0) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),1)</visible>
+					</control>
+					<control type="image">
+						<left>-384</left><top>-216</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),1) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),1)</visible>
+					</control>
+					<control type="image">
+						<left>-768</left><top>-216</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),2) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),1)</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>-432</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),0) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),2)</visible>
+					</control>
+					<control type="image">
+						<left>-384</left><top>-432</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),1) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),2)</visible>
+					</control>
+					<control type="image">
+						<left>-768</left><top>-432</top><width>1152</width><height>648</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),2) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),2)</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>0</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),0) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),0)</visible>
+					</control>
+					<control type="image">
+						<left>-384</left><top>0</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),1) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),0)</visible>
+					</control>
+					<control type="image">
+						<left>-768</left><top>0</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),2) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),0)</visible>
+					</control>
+					<control type="image">
+						<left>-1152</left><top>0</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),0)</visible>
+					</control>
+					<control type="image">
+						<left>-1536</left><top>0</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),4) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),0)</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>-216</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),0) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),1)</visible>
+					</control>
+					<control type="image">
+						<left>-384</left><top>-216</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),1) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),1)</visible>
+					</control>
+					<control type="image">
+						<left>-768</left><top>-216</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),2) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),1)</visible>
+					</control>
+					<control type="image">
+						<left>-1152</left><top>-216</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),1)</visible>
+					</control>
+					<control type="image">
+						<left>-1536</left><top>-216</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),4) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),1)</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>-432</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),0) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),2)</visible>
+					</control>
+					<control type="image">
+						<left>-384</left><top>-432</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),1) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),2)</visible>
+					</control>
+					<control type="image">
+						<left>-768</left><top>-432</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),2) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),2)</visible>
+					</control>
+					<control type="image">
+						<left>-1152</left><top>-432</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),2)</visible>
+					</control>
+					<control type="image">
+						<left>-1536</left><top>-432</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),4) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),2)</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>-648</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),0) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),3)</visible>
+					</control>
+					<control type="image">
+						<left>-384</left><top>-648</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),1) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),3)</visible>
+					</control>
+					<control type="image">
+						<left>-768</left><top>-648</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),2) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),3)</visible>
+					</control>
+					<control type="image">
+						<left>-1152</left><top>-648</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),3)</visible>
+					</control>
+					<control type="image">
+						<left>-1536</left><top>-648</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),4) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),3)</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>-864</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),0) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),4)</visible>
+					</control>
+					<control type="image">
+						<left>-384</left><top>-864</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),1) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),4)</visible>
+					</control>
+					<control type="image">
+						<left>-768</left><top>-864</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),2) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),4)</visible>
+					</control>
+					<control type="image">
+						<left>-1152</left><top>-864</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),3) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),4)</visible>
+					</control>
+					<control type="image">
+						<left>-1536</left><top>-864</top><width>1920</width><height>1080</height>
+						<texture background="true">$INFO[Window(Home).Property(plugin.video.youtube.seek_preview)]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.grid),5) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.col),4) + String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.row),4)</visible>
+					</control>
+				</control>
+			</control>
+			<!-- end Silo Skyline YouTube seek preview -->
 		</control>
 	</controls>
 </window>
