@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Give the skin's Inter fonts emoji, in the text's colour: Inter has none, and Kodi drew the boxes of missing
 characters in YouTube titles and comments (and anywhere else). The shapes come from Google's black-and-white Noto
-Emoji, at the weight of each Inter file and 80% of its size, which puts them about capital height. Kodi can't draw
+Emoji, at the weight of each Inter file and 92% of its size, a little taller than capitals. Kodi can't draw
 colour emoji, and a Kodi font is one file, so the emoji have to be in Inter's files.
 
 Kodi keeps only the low 16 bits of each character (the rest carries colour and style), so an emoji past U+FFFF,
@@ -26,7 +26,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 FONTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'fonts')
 WEIGHTS = {'Inter-Regular.ttf': 400, 'Inter-Medium.ttf': 500, 'Inter-SemiBold.ttf': 600, 'Inter-Bold.ttf': 700}
-SCALE = 0.8
+SCALE = 0.92
 FIRE = 0x1F525  # present once a font has emoji
 
 
