@@ -1,3 +1,7 @@
+[B]0.44.1[/B]
+• Home: rows away from the one you're on skip drawing their cards until you come near, so an idle Home stops redrawing the screen nonstop (about a third less work for the box; the backdrop's drift runs smoothly at the TV's full rate)
+• Skin settings > Look: new Background drift option to turn off the backdrop's slow zoom on Home and in the library (on by default); off, Kodi rests while nothing moves
+
 [B]0.44.0[/B]
 • YouTube: the button is back in Home's bar, opening the YouTube add-on's TV screen in Skyline's own look (the focused video large at the top, rows of rounded cards, a side menu); needs YouTube 8 (beta), hidden with YouTube 7
 • YouTube: its comments panel in Skyline's look, with tabs for Comments, Related videos and Live chat; open it from the player's Comments button (in Showcase too)
