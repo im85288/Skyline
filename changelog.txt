@@ -1,3 +1,7 @@
+[B]0.46.0[/B]
+• YouTube: seek previews. While you skip forward or back in a YouTube video, the frame you're skipping to shows above the seek bar, where the seek will land (both player styles)
+• They show once the YouTube add-on tells Skyline the frame, which needs its change in github.com/anxdpanic/plugin.video.youtube/pull/1697; without it nothing shows
+
 [B]0.45.1[/B]
 • Title pages: Trailers & More cards have rounded corners, highlighted or not (YouTube's pictures were cropped with their corners)
 
