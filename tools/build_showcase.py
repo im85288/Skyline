@@ -136,6 +136,10 @@ def variables():
         (None, '$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Duration(mins), · , min]')])
     # The player's Play/Pause in Skyline's line (Kodi's Estuary icon elsewhere).
     out += variable('SiloOSDPlayIcon', [('Player.Playing', 'silo/osd_pause.png'), (None, 'silo/osd_play.png')])
+    # Fast forward or rewind's speed, in the bar's play button, and its name beside it.
+    out += variable('SiloOSDSpeed', [('Player.%s%dx' % (way, n), '%s%d×' % (mark, n))
+                                     for way, mark in (('Forwarding', ''), ('Rewinding', '−')) for n in SPEEDS])
+    out += variable('SiloOSDSpeedName', [('Player.Forwarding', 'Fast forward'), ('Player.Rewinding', 'Rewind')])
     # The focused player button's name, under its row (VideoOSD.xml).
     out += variable('SiloOSDLeftName', [
         ('Control.HasFocus(609)', 'Back 10 seconds'),
@@ -322,6 +326,9 @@ BAR_W = 1824 - TIME_W - 24 - BAR_X
 # Silo's marker bands (KodiConnectForSilo): plain white over the track, as
 # the rest of Showcase's player; where a band sits says what it is. Silo's
 # player style keeps Silo's colours (DialogSeekBar.xml).
+# Fast forward or rewind at any speed (the remote's keys; Kodi's 2x to 32x).
+WINDING = '[Player.Forwarding | Player.Rewinding]'
+SPEEDS = (2, 4, 8, 16, 32)
 MARKERS = tuple((name, '99FFFFFF') for name in ('intro', 'recap', 'credits', 'preview'))
 
 
@@ -409,10 +416,31 @@ def bar():
 					<control type="image">
 						<width>%(s)d</width><height>%(s)d</height>
 						<texture colordiffuse="FFEDEDED">$VAR[SiloOSDPlayIcon]</texture>
+						<visible>!%(winding)s</visible>
+					</control>
+					<!-- Fast forward or rewind (the remote's keys): its speed in the button. -->
+					<control type="label">
+						<width>%(s)d</width><height>%(s)d</height>
+						<align>center</align><aligny>center</aligny>
+						<font>silo_detail</font>
+						<textcolor>FFEDEDED</textcolor>
+						<label>$VAR[SiloOSDSpeed]</label>
+						<visible>%(winding)s</visible>
 					</control>
 				</control>
+				<!-- ... and what it is, where the OSD's button names go. -->
+				<control type="label">
+					<left>%(bx)d</left><top>%(ends)d</top><width>600</width><height>36</height>
+					<aligny>center</aligny>
+					<font>silo_detail</font>
+					<textcolor>%(text)s</textcolor>
+					<label>$VAR[SiloOSDSpeedName]</label>
+					<shadowcolor>99000000</shadowcolor>
+					<visible>%(winding)s + !Window.IsVisible(videoosd)</visible>
+				</control>
 			</control>
-			''' % {'x': PLAY_X, 'y': middle - PLAY_SIZE // 2, 's': PLAY_SIZE}
+			''' % {'x': PLAY_X, 'y': middle - PLAY_SIZE // 2, 's': PLAY_SIZE, 'winding': WINDING, 'bx': PLAY_X,
+                   'ends': ENDS_TOP, 'text': TEXT}
     return out
 
 

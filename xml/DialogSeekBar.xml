@@ -1306,7 +1306,27 @@
 					<control type="image">
 						<width>74</width><height>74</height>
 						<texture colordiffuse="FFEDEDED">$VAR[SiloOSDPlayIcon]</texture>
+						<visible>![Player.Forwarding | Player.Rewinding]</visible>
 					</control>
+					<!-- Fast forward or rewind (the remote's keys): its speed in the button. -->
+					<control type="label">
+						<width>74</width><height>74</height>
+						<align>center</align><aligny>center</aligny>
+						<font>silo_detail</font>
+						<textcolor>FFEDEDED</textcolor>
+						<label>$VAR[SiloOSDSpeed]</label>
+						<visible>[Player.Forwarding | Player.Rewinding]</visible>
+					</control>
+				</control>
+				<!-- ... and what it is, where the OSD's button names go. -->
+				<control type="label">
+					<left>96</left><top>974</top><width>600</width><height>36</height>
+					<aligny>center</aligny>
+					<font>silo_detail</font>
+					<textcolor>FFEDEDED</textcolor>
+					<label>$VAR[SiloOSDSpeedName]</label>
+					<shadowcolor>99000000</shadowcolor>
+					<visible>[Player.Forwarding | Player.Rewinding] + !Window.IsVisible(videoosd)</visible>
 				</control>
 			</control>
 			<!-- end Silo Skyline Showcase bar -->

@@ -10432,6 +10432,22 @@
         <value condition="Player.Playing">silo/osd_pause.png</value>
         <value>silo/osd_play.png</value>
     </variable>
+    <variable name="SiloOSDSpeed">
+        <value condition="Player.Forwarding2x">2×</value>
+        <value condition="Player.Forwarding4x">4×</value>
+        <value condition="Player.Forwarding8x">8×</value>
+        <value condition="Player.Forwarding16x">16×</value>
+        <value condition="Player.Forwarding32x">32×</value>
+        <value condition="Player.Rewinding2x">−2×</value>
+        <value condition="Player.Rewinding4x">−4×</value>
+        <value condition="Player.Rewinding8x">−8×</value>
+        <value condition="Player.Rewinding16x">−16×</value>
+        <value condition="Player.Rewinding32x">−32×</value>
+    </variable>
+    <variable name="SiloOSDSpeedName">
+        <value condition="Player.Forwarding">Fast forward</value>
+        <value condition="Player.Rewinding">Rewind</value>
+    </variable>
     <variable name="SiloOSDLeftName">
         <value condition="Control.HasFocus(609)">Back 10 seconds</value>
         <value condition="Control.HasFocus(602) + Player.Paused">Play</value>
