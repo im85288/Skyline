@@ -27,7 +27,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_hub import DIM, FIXTURES, HIGHLIGHTS, LIVE, OUTCOME, RESULTS, TABLE  # noqa: E402
 from build_tv import LIVE_RED, live_badge, sky_key  # noqa: E402
-from skyline_common import ROOT, SAFE_X, TEXT, write_section  # noqa: E402
+from skyline_common import ROOT, SAFE_X, TEXT, TITLE_DIM, focus_sheen, focus_zoom, write_section  # noqa: E402
 
 PAGE_ID, CENTRE_ID = 1186, 1187
 HERO, REMIND, WATCH, PREVIEW = 5709, 5710, 5711, 5712
@@ -144,8 +144,10 @@ def pill_list(list_id, names, x, y, moves, item_w=210):
     white while the list has focus, lighter while it hasn't (it stays the one
     shown)."""
     has = 'Control.HasFocus(%d)' % list_id
+    items = [n if isinstance(n, tuple) else (n, None) for n in names]
     content = ''.join("""
-                <item><label>%s</label><onclick>noop</onclick></item>""" % name for name in names)
+                <item><label>%s</label><onclick>noop</onclick>%s</item>""" % (
+        name, '<visible>%s</visible>' % visible if visible else '') for name, visible in items)
     pill = lambda colour, cond: image(0, 0, item_w - 16, 52, 'silo/pill_26.png', colour,  # noqa: E731
                                       '\n                    <visible>%s</visible>' % cond if cond else '').replace(
         '<texture colordiffuse', '<texture border="26" colordiffuse')
@@ -162,7 +164,7 @@ def pill_list(list_id, names, x, y, moves, item_w=210):
                 <focusedlayout width="%(iw)d" height="52">%(lit)s%(shown)s%(lit_text)s%(shown_text)s
                 </focusedlayout>
             </control>""" % {
-        'id': list_id, 'x': x, 'y': y, 'w': item_w * len(names), 'moves': moves, 'content': content, 'iw': item_w,
+        'id': list_id, 'x': x, 'y': y, 'w': item_w * len(items), 'moves': moves, 'content': content, 'iw': item_w,
         'rest': pill('1FFFFFFF', None), 'rest_text': text(DIM),
         'lit': pill(TEXT, has), 'shown': pill('47FFFFFF', '!' + has),
         'lit_text': text('SkylineFocusText').replace('</label>', '</label>\n                    <visible>%s</visible>' % has, 1),
@@ -205,9 +207,15 @@ def empty_card(focused):
         label(32, 0, 1040, 96, '$INFO[ListItem.Label]', 'silo_meta', 'FF000000' if focused else DIM))
 
 
-def focus_ring(focused):
-    return image(-6, -6, CARD_W + 12, CARD_H + 12, 'silo/card_landscape_focus.png', TEXT).replace(
-        '<texture colordiffuse', '<texture border="14" colordiffuse') if focused else ''
+def lift(focused):
+    """The skin's focus (the TV page's cards'): the card grows a little."""
+    return focus_zoom('true') if focused else ''
+
+
+def sheen(focused):
+    """...with Silo's veil and hairline rim over its art."""
+    return focus_sheen(CARD_W, CARD_H, 'silo/card_landscape_mask.png', 'silo/card_landscape_rim.png', 'true').replace(
+        '<left>6</left><top>6</top>', '<left>0</left><top>0</top>') if focused else ''
 
 
 def picture_card(tags):
@@ -223,8 +231,8 @@ def picture_card(tags):
                          '\n                    <visible>String.IsEqual(ListItem.Property(tag),UPCOMING)</visible>'
                          ) if tags else ''
         return """
-                    <control type="group">
-                        <visible>String.IsEmpty(ListItem.Property(empty))</visible>%(ring)s%(tile)s%(logo)s%(picture)s%(scrim)s%(badge)s%(upcoming)s
+                    <control type="group">%(lift)s
+                        <visible>String.IsEmpty(ListItem.Property(empty))</visible>%(tile)s%(logo)s%(picture)s%(scrim)s%(sheen)s%(badge)s%(upcoming)s
                         <control type="progress">
                             <left>16</left><top>%(by)d</top><width>%(bw)d</width><height>6</height>
                             <texturebg colordiffuse="40FFFFFF">colors/white.png</texturebg>
@@ -233,7 +241,7 @@ def picture_card(tags):
                             <visible>!String.IsEmpty(ListItem.Property(%(bar)s))</visible>
                         </control>%(title)s%(sub)s
                     </control>%(empty)s""" % {
-            'ring': focus_ring(focused),
+            'lift': lift(focused), 'sheen': sheen(focused),
             'tile': image(0, 0, CARD_W, CARD_H, 'colors/white.png', TILE).replace(
                 '<texture colordiffuse', '<texture diffuse="silo/card_landscape_mask.png" colordiffuse'),
             'logo': image(116, 62, 200, 120, '$INFO[ListItem.Property(logo)]', None,
@@ -244,9 +252,10 @@ def picture_card(tags):
             'scrim': image(0, 0, CARD_W, 80, 'silo/scrim_bottom.png', '80000000').replace('<texture colordiffuse', '<texture flipy="true" colordiffuse') if tags else '',
             'badge': badge, 'upcoming': upcoming, 'by': CARD_H - 18, 'bw': CARD_W - 32, 'text': TEXT,
             'bar': 'progress' if tags else 'percent',
-            'title': label(0, CARD_H + 14, CARD_W, 40, '$INFO[ListItem.Property(title)]', 'silo_card_title',
-                           TEXT if focused else 'E6EDEDED'),
-            'sub': label(0, CARD_H + 54, CARD_W, 34, '$INFO[ListItem.Property(sub)]', 'silo_card_sub', DIM),
+            'title': label(0, CARD_H + 20, CARD_W, 40, '$INFO[ListItem.Property(title)]', 'silo_card_title',
+                           TEXT if focused else TITLE_DIM),
+            'sub': label(0, CARD_H + 58, CARD_W, 34, '$INFO[ListItem.Property(sub)]', 'silo_card_sub',
+                         TEXT if focused else DIM),
             'empty': empty_card(focused)}
     return layout
 
@@ -255,13 +264,14 @@ def match_card(middle, corner):
     """Fixtures' and Results' card: the day and competition, both badges with
     the time (or score) between, the names under them; white when focused."""
     def layout(focused):
-        ink = 'FF000000' if focused else TEXT
-        soft = 'B3000000' if focused else DIM
+        ink = TEXT
+        soft = TEXT if focused else DIM
         return """
-                    <control type="group">
-                        <visible>String.IsEmpty(ListItem.Property(empty))</visible>%(tile)s%(line)s%(corner)s%(hb)s%(ab)s%(mid)s%(hn)s%(an)s
+                    <control type="group">%(lift)s
+                        <visible>String.IsEmpty(ListItem.Property(empty))</visible>%(tile)s%(sheen)s%(line)s%(corner)s%(hb)s%(ab)s%(mid)s%(hn)s%(an)s
                     </control>%(empty)s""" % {
-            'tile': image(0, 0, CARD_W, CARD_H, 'colors/white.png', TEXT if focused else TILE).replace(
+            'lift': lift(focused), 'sheen': sheen(focused),
+            'tile': image(0, 0, CARD_W, CARD_H, 'colors/white.png', TILE).replace(
                 '<texture colordiffuse', '<texture diffuse="silo/card_landscape_mask.png" colordiffuse'),
             'line': label(24, 14, CARD_W - 100, 36, '$INFO[ListItem.Property(line)]', 'silo_card_sub', soft),
             'corner': corner(focused),
@@ -278,7 +288,8 @@ def match_card(middle, corner):
 
 
 def fixture_corner(focused):
-    return image(CARD_W - 52, 18, 28, 28, 'silo/bell.png', 'FF000000' if focused else TEXT,
+    del focused
+    return image(CARD_W - 52, 18, 28, 28, 'silo/bell.png', TEXT,
                  '\n                    <visible>!String.IsEmpty(ListItem.Property(reminded))</visible>') + """
                         <control type="group">
                             <left>%d</left><top>18</top>
@@ -370,7 +381,7 @@ def page():
                    table_row, '<onup>%s</onup><onleft>noop</onleft><onright>noop</onright>' % to_tabs, 'vertical',
                    TABLE_W, 1000 - ROW_Y, (TABLE_W, 64))
         + row_list(HIGHLIGHT_ROW, 5, static_items(n, 'hl', HIGHLIGHTS, ('title', 'sub', 'picture', 'percent'),
-                                                  close_play('hl'), 'No highlights on BBC iPlayer yet'),
+                                                  close_play('hl'), 'No highlights of your teams yet'),
                    picture_card(False), row_moves))
     headings = ''.join(label(SAFE_X + x, ROW_Y - 44, w, 36, h, 'silo_badge', DIM, 'right') for x, w, _, h in COLUMNS)
     has = lambda control: 'Control.HasFocus(%d)' % control  # noqa: E731
@@ -405,6 +416,10 @@ PAGE_XML = """<?xml version="1.0" encoding="UTF-8"?>
             <control type="image">
                 <width>1920</width><height>1080</height>
                 <texture colordiffuse="%(bg)s">colors/white.png</texture>
+            </control>
+            <control type="image">
+                <width>1920</width><height>1080</height>
+                <texture>silo/sports_stripes.png</texture>
             </control>
             <!-- The hero: the next match. -->
             <control type="label">
@@ -617,19 +632,114 @@ def event_row(focused):
         label(812, 0, 120, 46, '$INFO[ListItem.Label]', 'silo_card_sub', DIM, 'center'))
 
 
+def when_set(key):
+    return '\n                    <visible>!String.IsEmpty(%s)</visible>' % mc(key)
+
+
+def chip(x, y, key):
+    """A W, D or L chip, as the result cards'."""
+    return ''.join(image(x, y, 40, 32, 'silo/badge_solid.png', colour,
+                         '\n                    <visible>String.IsEqual(%s,%s)</visible>' % (mc(key), o))
+                   .replace('<texture colordiffuse', '<texture border="8" colordiffuse')
+                   + label(x, y, 40, 32, o, 'silo_badge', 'FFFFFFFF', 'center',
+                           '\n                    <visible>String.IsEqual(%s,%s)</visible>' % (mc(key), o))
+                   for o, colour in OUTCOME.items())
+
+
+def badge_image(x, y, size, key):
+    return image(x, y, size, size, '$INFO[%s]' % mc(key), None, '', 'keep').replace(
+        '<texture>', '<texture background="true">')
+
+
+def form_section(visible):
+    """Each side's last five results, latest first: the side's own column."""
+    out = ''
+    for side, x in (('home', SAFE_X), ('away', 1020)):
+        out += badge_image(x, 500, 44, side + '_badge') + label(x + 60, 496, 700, 52, '$INFO[%s]' % mc(side),
+                                                               'silo_meta', TEXT)
+        out += label(x + 60, 534, 700, 32, 'Last five, latest first', 'silo_badge', DIM)
+        for n in range(1, 6):
+            key = 'form.%s.%d.' % (side, n)
+            y = 584 + (n - 1) * 76
+            out += ('\n                <control type="group">%s' % when_set(key + 'opponent')
+                    + chip(x, y + 12, key + 'outcome')
+                    + label(x + 60, y, 130, 56, '$INFO[%s]' % mc(key + 'date'), 'silo_card_sub', DIM)
+                    + label(x + 196, y, 40, 56, '$INFO[%s]' % mc(key + 'where'), 'silo_card_sub', DIM, 'center')
+                    + badge_image(x + 250, y + 8, 40, key + 'badge')
+                    + label(x + 306, y, 340, 56, '$INFO[%s]' % mc(key + 'opponent'), 'silo_meta', TEXT)
+                    + label(x + 652, y, 140, 56, '$INFO[%s]' % mc(key + 'score'), 'silo_meta', TEXT, 'right')
+                    + '\n                </control>')
+        out += label(x, 584, 780, 56, 'No recent results', 'silo_meta', DIM, extra=(
+            '\n                    <visible>String.IsEmpty(%s)</visible>' % mc('form.%s.1.opponent' % side)))
+    return '\n            <control type="group">\n                <visible>%s</visible>%s\n            </control>' % (
+        visible, out)
+
+
+def meetings_section(visible):
+    """The two sides' last meetings, as the result cards, a row each."""
+    out = label(SAFE_X, 496, 1744, 48, '$INFO[%s]' % mc('h2h'), 'silo_meta', DIM)
+    for n in range(1, 6):
+        key = 'h2h.%d.' % n
+        y = 560 + (n - 1) * 84
+        out += ('\n                <control type="group">%s' % when_set(key + 'score')
+                + image(SAFE_X, y, 1744, 72, 'silo/pill_20.png', TILE).replace(
+                    '<texture colordiffuse', '<texture border="20" colordiffuse')
+                + label(SAFE_X + 28, y, 400, 72, '$INFO[%s]' % mc(key + 'line'), 'silo_card_sub', DIM)
+                + label(440, y, 400, 72, '$INFO[%s]' % mc(key + 'home'), 'silo_meta', TEXT, 'right')
+                + badge_image(856, y + 14, 44, key + 'home_badge')
+                + label(900, y, 120, 72, '$INFO[%s]' % mc(key + 'score'), 'silo_meta', TEXT, 'center')
+                + badge_image(1020, y + 14, 44, key + 'away_badge')
+                + label(1080, y, 420, 72, '$INFO[%s]' % mc(key + 'away'), 'silo_meta', TEXT)
+                + '\n                </control>')
+    out += label(SAFE_X, 560, 1744, 56, 'They haven\'t met recently', 'silo_meta', DIM, extra=(
+        '\n                    <visible>String.IsEmpty(%s)</visible>' % mc('h2h.1.score')))
+    return '\n            <control type="group">\n                <visible>%s</visible>%s\n            </control>' % (
+        visible, out)
+
+
+# The table section's columns: (offset, width, field, heading).
+CENTRE_COLUMNS = ((660, 80, 'played', 'P'), (740, 80, 'won', 'W'), (820, 80, 'drawn', 'D'), (900, 80, 'lost', 'L'),
+                  (980, 100, 'gd', 'GD'), (1080, 100, 'points', 'Pts'))
+
+
+def table_section(visible):
+    """The league table around the two sides, theirs lit."""
+    x, width = 370, 1180
+    out = label(x + 140, 496, 500, 48, '$INFO[%s]' % mc('tbl'), 'silo_card_sub', DIM)
+    out += ''.join(label(x + cx, 496, w, 48, head, 'silo_card_sub', DIM, 'right') for cx, w, _, head in CENTRE_COLUMNS)
+    for n in range(1, 7):
+        key = 'tbl.%d.' % n
+        y = 552 + (n - 1) * 64
+        mine = '!String.IsEmpty(%s)' % mc(key + 'mine')
+        out += ('\n                <control type="group">%s' % when_set(key + 'name')
+                + image(x, y + 2, width, 56, 'silo/pill_28.png', '26FFFFFF',
+                        '\n                    <visible>%s</visible>' % mine).replace(
+                    '<texture colordiffuse', '<texture border="28" colordiffuse')
+                + label(x, y, 60, 60, '$INFO[%s]' % mc(key + 'rank'), 'silo_meta', DIM, 'right')
+                + badge_image(x + 84, y + 10, 40, key + 'badge')
+                + label(x + 140, y, 500, 60, '$INFO[%s]' % mc(key + 'name'), 'silo_meta', TEXT)
+                + ''.join(label(x + cx, y, w, 60, '$INFO[%s]' % mc(key + field), 'silo_meta',
+                                TEXT if field == 'points' else DIM, 'right') for cx, w, field, _ in CENTRE_COLUMNS)
+                + '\n                </control>')
+    out += label(SAFE_X, 552, 1744, 56, 'No league table for this competition', 'silo_meta', DIM, extra=(
+        '\n                    <visible>String.IsEmpty(%s)</visible>' % mc('tbl.1.name')))
+    return '\n            <control type="group">\n                <visible>%s</visible>%s\n            </control>' % (
+        visible, out)
+
+
 def centre():
     m = mc
+    pre = 'String.IsEqual(%s,pre)' % m('state')
     fixture = '!String.IsEmpty(%s)' % m('play')
+    shown = lambda name: 'String.IsEqual(Container(%d).ListItem.Label,%s)' % (SECTIONS, name)  # noqa: E731
     sections = '<onup condition="%s">SetFocus(%d)</onup><onup condition="!%s">noop</onup>' \
         '<ondown condition="%s">SetFocus(%d)</ondown><ondown condition="!%s">noop</ondown>' % (
-            fixture, ACTION, fixture, 'Integer.IsEqual(Container(%d).CurrentItem,3)' % SECTIONS, TIMELINE,
-            'Integer.IsEqual(Container(%d).CurrentItem,3)' % SECTIONS)
+            fixture, ACTION, fixture, shown('Timeline'), TIMELINE, shown('Timeline'))
     action = pill_button(ACTION, '$VAR[SiloCentreAction]', '$VAR[SiloCentreIcon]', [
         ('!String.IsEmpty(%s)' % m('live'), 'Dialog.Close(%d)' % CENTRE_ID),
         ('!String.IsEmpty(%s)' % m('live'), 'Dialog.Close(%d)' % PAGE_ID),
         'RunPlugin($INFO[%s])' % m('play')], fixture,
         '<onup>noop</onup><ondown>SetFocus(%d)</ondown><onleft>noop</onleft><onright>noop</onright>' % SECTIONS)
-    shown = lambda n: 'Integer.IsEqual(Container(%d).CurrentItem,%d)' % (SECTIONS, n)  # noqa: E731
     stats = """
             <control type="list" id="%(id)d">
                 <left>0</left><top>496</top><width>1920</width><height>470</height>
@@ -641,7 +751,7 @@ def centre():
                 </itemlayout>
                 <focusedlayout width="1920" height="46">%(row)s
                 </focusedlayout>
-            </control>""" % {'id': STATS_LIST, 'shown': shown(2), 'row': stat_row(False),
+            </control>""" % {'id': STATS_LIST, 'shown': shown('Stats'), 'row': stat_row(False),
                              'content': static_items(m, 'stat', STATS, ('label', 'home', 'away', 'home_rest', 'away_share'))}
     timeline = """
             <control type="list" id="%(id)d">
@@ -661,10 +771,10 @@ def centre():
                         <visible>!Control.HasFocus(%(id)d)</visible>%(plain)s
                     </control>
                 </focusedlayout>
-            </control>""" % {'id': TIMELINE, 'x': SAFE_X, 'shown': shown(3), 'sections': SECTIONS,
+            </control>""" % {'id': TIMELINE, 'x': SAFE_X, 'shown': shown('Timeline'), 'sections': SECTIONS,
                              'plain': event_row(False), 'lit': event_row(True),
                              'content': static_items(m, 'ev', EVENTS, ('minute', 'side', 'kind', 'text'))}
-    keys = (sky_key('◀ ▶', 'Lineups, stats, timeline', 'Control.HasFocus(%d)' % SECTIONS)
+    keys = (sky_key('◀ ▶', 'More about the match', 'Control.HasFocus(%d)' % SECTIONS)
             + sky_key('OK', '$VAR[SiloCentreAction]', 'Control.HasFocus(%d)' % ACTION)
             + sky_key('Back', 'Sports', 'true'))
     return CENTRE_XML % {
@@ -672,14 +782,16 @@ def centre():
         'competition': m('competition'), 'when': m('when'), 'home': m('home'), 'away': m('away'),
         'home_badge': m('home_badge'), 'away_badge': m('away_badge'), 'score': m('score'), 'status': m('status'),
         'venue': m('venue'), 'home_formation': m('home_formation'), 'away_formation': m('away_formation'),
-        'pre': 'String.IsEqual(%s,pre)' % m('state'), 'live_state': 'String.IsEqual(%s,in)' % m('state'),
+        'pre': pre, 'live_state': 'String.IsEqual(%s,in)' % m('state'),
         'live_badge': live_badge('true', indent='                    '),
         'actions': ACTIONS, 'action': action,
-        'sections': pill_list(SECTIONS, ['Lineups', 'Stats', 'Timeline'], SAFE_X, 420, sections),
-        'lineups': shown(1), 'has_lineup': '!String.IsEmpty(%s)' % m('home_lineup'), 'pitch': pitch(),
+        'sections': pill_list(SECTIONS, [('Lineups', '!' + pre), ('Stats', '!' + pre), ('Timeline', '!' + pre),
+                                         'Form', 'Head to head', 'Table', ('Lineups', pre)], SAFE_X, 420, sections),
+        'lineups': shown('Lineups'), 'more': form_section(shown('Form')) + meetings_section(shown('Head to head'))
+        + table_section(shown('Table')), 'has_lineup': '!String.IsEmpty(%s)' % m('home_lineup'), 'pitch': pitch(),
         'subs': subs_block('home', 1376) + subs_block('away', 1612),
-        'stats': stats, 'no_stats': '%s + String.IsEmpty(%s)' % (shown(2), m('stat.1.label')),
-        'timeline': timeline, 'no_events': '%s + String.IsEmpty(%s)' % (shown(3), m('ev.1.minute')),
+        'stats': stats, 'no_stats': '%s + String.IsEmpty(%s)' % (shown('Stats'), m('stat.1.label')),
+        'timeline': timeline, 'no_events': '%s + String.IsEmpty(%s)' % (shown('Timeline'), m('ev.1.minute')),
         'keys': keys}
 
 
@@ -694,6 +806,10 @@ CENTRE_XML = """<?xml version="1.0" encoding="UTF-8"?>
             <control type="image">
                 <width>1920</width><height>1080</height>
                 <texture colordiffuse="%(bg)s">colors/white.png</texture>
+            </control>
+            <control type="image">
+                <width>1920</width><height>1080</height>
+                <texture>silo/sports_stripes.png</texture>
             </control>
             <control type="label">
                 <left>%(x)d</left><top>44</top><width>800</width><height>36</height>
@@ -822,6 +938,7 @@ CENTRE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <label>Goals, cards and substitutions show once the match starts</label>
                 <visible>%(no_events)s</visible>
             </control>
+            <!-- Form, Head to head, Table -->%(more)s
             <control type="grouplist">
                 <left>%(x)d</left><top>1016</top><width>1744</width><height>38</height>
                 <orientation>horizontal</orientation>

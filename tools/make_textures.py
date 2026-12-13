@@ -245,6 +245,20 @@ def scrim(height=256):
 
 
 
+def sports_stripes(name='sports_stripes.png', width=480, height=270, stripe=20, strength=0.11):
+    """The Sports page's and match centre's backdrop over the near-black:
+    Newcastle's black-and-white shirt stripes, faint, rising from the left
+    and the bottom into the top right (stretched 4x to the screen)."""
+    def alpha_at(x, y):
+        phase = (x / stripe) % 2.0
+        # a white stripe with soft edges (half a pixel each side)
+        white = smoothstep((phase - 0.0) * stripe + 0.5) * smoothstep((1.0 - phase) * stripe + 0.5)
+        across = smoothstep((x / width - 0.30) / 0.70)
+        down = 1.0 - 0.75 * smoothstep((y / height - 0.15) / 0.75)
+        return white * across * down * strength
+    write_png(name, width, height, alpha_at)
+
+
 def card_scrim(height=256):
     """Silo's card scrim: clear over the top half, then darkening to 60% black
     at the bottom edge. Drawn with the card's mask as its diffuse."""
@@ -448,6 +462,7 @@ if __name__ == '__main__':
     # The Live TV playback bar's round buttons: a themed focus shape of their own.
     card_mask('round_button.png', 84, 84, 42)
     card_scrim()
+    sports_stripes()
     # A card with no picture (or still loading): Skyline's panel colour, not
     # Estuary's light grey colors/grey.png, which drew as a white card.
     write_png('card_empty.png', 4, 4, lambda x, y: (1.0, (0x1C, 0x1F, 0x24)))

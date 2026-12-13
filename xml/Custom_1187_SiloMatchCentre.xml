@@ -10,6 +10,10 @@
                 <width>1920</width><height>1080</height>
                 <texture colordiffuse="FF0B0E14">colors/white.png</texture>
             </control>
+            <control type="image">
+                <width>1920</width><height>1080</height>
+                <texture>silo/sports_stripes.png</texture>
+            </control>
             <control type="label">
                 <left>88</left><top>44</top><width>800</width><height>36</height>
                 <font>silo_detail</font>
@@ -150,13 +154,17 @@
                 </control>
             </control>
             <control type="list" id="5810">
-                <left>88</left><top>420</top><width>630</width><height>52</height>
+                <left>88</left><top>420</top><width>1470</width><height>52</height>
                 <orientation>horizontal</orientation>
-                <onup condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.play))">SetFocus(5802)</onup><onup condition="String.IsEmpty(Window(Home).Property(silokodi.mc.play))">noop</onup><ondown condition="Integer.IsEqual(Container(5810).CurrentItem,3)">SetFocus(5830)</ondown><ondown condition="!Integer.IsEqual(Container(5810).CurrentItem,3)">noop</ondown>
+                <onup condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.play))">SetFocus(5802)</onup><onup condition="String.IsEmpty(Window(Home).Property(silokodi.mc.play))">noop</onup><ondown condition="String.IsEqual(Container(5810).ListItem.Label,Timeline)">SetFocus(5830)</ondown><ondown condition="!String.IsEqual(Container(5810).ListItem.Label,Timeline)">noop</ondown>
                 <content>
-                <item><label>Lineups</label><onclick>noop</onclick></item>
-                <item><label>Stats</label><onclick>noop</onclick></item>
-                <item><label>Timeline</label><onclick>noop</onclick></item>
+                <item><label>Lineups</label><onclick>noop</onclick><visible>!String.IsEqual(Window(Home).Property(silokodi.mc.state),pre)</visible></item>
+                <item><label>Stats</label><onclick>noop</onclick><visible>!String.IsEqual(Window(Home).Property(silokodi.mc.state),pre)</visible></item>
+                <item><label>Timeline</label><onclick>noop</onclick><visible>!String.IsEqual(Window(Home).Property(silokodi.mc.state),pre)</visible></item>
+                <item><label>Form</label><onclick>noop</onclick></item>
+                <item><label>Head to head</label><onclick>noop</onclick></item>
+                <item><label>Table</label><onclick>noop</onclick></item>
+                <item><label>Lineups</label><onclick>noop</onclick><visible>String.IsEqual(Window(Home).Property(silokodi.mc.state),pre)</visible></item>
                 </content>
                 <itemlayout width="210" height="52">
                 <control type="image">
@@ -202,7 +210,7 @@
             </control>
             <!-- Lineups -->
             <control type="group">
-                <visible>Integer.IsEqual(Container(5810).CurrentItem,1) + !String.IsEmpty(Window(Home).Property(silokodi.mc.home_lineup))</visible>
+                <visible>String.IsEqual(Container(5810).ListItem.Label,Lineups) + !String.IsEmpty(Window(Home).Property(silokodi.mc.home_lineup))</visible>
                 <control type="image">
                     <left>88</left><top>496</top><width>1240</width><height>496</height>
                     <texture colordiffuse="FF2B6A3C">colors/white.png</texture>
@@ -5249,12 +5257,12 @@
                 <font>silo_row</font>
                 <textcolor>B3EDEDED</textcolor>
                 <label>Lineups show about an hour before kick-off</label>
-                <visible>Integer.IsEqual(Container(5810).CurrentItem,1) + String.IsEmpty(Window(Home).Property(silokodi.mc.home_lineup))</visible>
+                <visible>String.IsEqual(Container(5810).ListItem.Label,Lineups) + String.IsEmpty(Window(Home).Property(silokodi.mc.home_lineup))</visible>
             </control>
             <!-- Stats and Timeline -->
             <control type="list" id="5820">
                 <left>0</left><top>496</top><width>1920</width><height>470</height>
-                <visible>Integer.IsEqual(Container(5810).CurrentItem,2)</visible>
+                <visible>String.IsEqual(Container(5810).ListItem.Label,Stats)</visible>
                 <orientation>vertical</orientation>
                 <content>
                 <item>
@@ -5428,11 +5436,11 @@
                 <font>silo_row</font>
                 <textcolor>B3EDEDED</textcolor>
                 <label>Stats show once the match starts</label>
-                <visible>Integer.IsEqual(Container(5810).CurrentItem,2) + String.IsEmpty(Window(Home).Property(silokodi.mc.stat.1.label))</visible>
+                <visible>String.IsEqual(Container(5810).ListItem.Label,Stats) + String.IsEmpty(Window(Home).Property(silokodi.mc.stat.1.label))</visible>
             </control>
             <control type="list" id="5830">
                 <left>88</left><top>496</top><width>1744</width><height>460</height>
-                <visible allowhiddenfocus="true">Integer.IsEqual(Container(5810).CurrentItem,3)</visible>
+                <visible allowhiddenfocus="true">String.IsEqual(Container(5810).ListItem.Label,Timeline)</visible>
                 <orientation>vertical</orientation>
                 <onup>SetFocus(5810)</onup><onleft>noop</onleft><onright>noop</onright>
                 <content>
@@ -5856,7 +5864,1532 @@
                 <font>silo_row</font>
                 <textcolor>B3EDEDED</textcolor>
                 <label>Goals, cards and substitutions show once the match starts</label>
-                <visible>Integer.IsEqual(Container(5810).CurrentItem,3) + String.IsEmpty(Window(Home).Property(silokodi.mc.ev.1.minute))</visible>
+                <visible>String.IsEqual(Container(5810).ListItem.Label,Timeline) + String.IsEmpty(Window(Home).Property(silokodi.mc.ev.1.minute))</visible>
+            </control>
+            <!-- Form, Head to head, Table -->
+            <control type="group">
+                <visible>String.IsEqual(Container(5810).ListItem.Label,Form)</visible>
+                <control type="image">
+                    <left>88</left><top>500</top><width>44</width><height>44</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.home_badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>148</left><top>496</top><width>700</width><height>52</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.home)]</label>
+                </control>
+                <control type="label">
+                    <left>148</left><top>534</top><width>700</width><height>32</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>Last five, latest first</label>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.home.1.opponent))</visible>
+                <control type="image">
+                    <left>88</left><top>596</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.1.outcome),W)</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>596</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>W</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.1.outcome),W)</visible>
+                </control>
+                <control type="image">
+                    <left>88</left><top>596</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.1.outcome),D)</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>596</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>D</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.1.outcome),D)</visible>
+                </control>
+                <control type="image">
+                    <left>88</left><top>596</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.1.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>596</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>L</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.1.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>148</left><top>584</top><width>130</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.1.date)]</label>
+                </control>
+                <control type="label">
+                    <left>284</left><top>584</top><width>40</width><height>56</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.1.where)]</label>
+                </control>
+                <control type="image">
+                    <left>338</left><top>592</top><width>40</width><height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.home.1.badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>394</left><top>584</top><width>340</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.1.opponent)]</label>
+                </control>
+                <control type="label">
+                    <left>740</left><top>584</top><width>140</width><height>56</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.1.score)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.home.2.opponent))</visible>
+                <control type="image">
+                    <left>88</left><top>672</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.2.outcome),W)</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>672</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>W</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.2.outcome),W)</visible>
+                </control>
+                <control type="image">
+                    <left>88</left><top>672</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.2.outcome),D)</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>672</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>D</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.2.outcome),D)</visible>
+                </control>
+                <control type="image">
+                    <left>88</left><top>672</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.2.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>672</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>L</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.2.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>148</left><top>660</top><width>130</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.2.date)]</label>
+                </control>
+                <control type="label">
+                    <left>284</left><top>660</top><width>40</width><height>56</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.2.where)]</label>
+                </control>
+                <control type="image">
+                    <left>338</left><top>668</top><width>40</width><height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.home.2.badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>394</left><top>660</top><width>340</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.2.opponent)]</label>
+                </control>
+                <control type="label">
+                    <left>740</left><top>660</top><width>140</width><height>56</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.2.score)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.home.3.opponent))</visible>
+                <control type="image">
+                    <left>88</left><top>748</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.3.outcome),W)</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>748</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>W</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.3.outcome),W)</visible>
+                </control>
+                <control type="image">
+                    <left>88</left><top>748</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.3.outcome),D)</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>748</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>D</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.3.outcome),D)</visible>
+                </control>
+                <control type="image">
+                    <left>88</left><top>748</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.3.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>748</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>L</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.3.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>148</left><top>736</top><width>130</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.3.date)]</label>
+                </control>
+                <control type="label">
+                    <left>284</left><top>736</top><width>40</width><height>56</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.3.where)]</label>
+                </control>
+                <control type="image">
+                    <left>338</left><top>744</top><width>40</width><height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.home.3.badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>394</left><top>736</top><width>340</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.3.opponent)]</label>
+                </control>
+                <control type="label">
+                    <left>740</left><top>736</top><width>140</width><height>56</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.3.score)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.home.4.opponent))</visible>
+                <control type="image">
+                    <left>88</left><top>824</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.4.outcome),W)</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>824</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>W</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.4.outcome),W)</visible>
+                </control>
+                <control type="image">
+                    <left>88</left><top>824</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.4.outcome),D)</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>824</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>D</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.4.outcome),D)</visible>
+                </control>
+                <control type="image">
+                    <left>88</left><top>824</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.4.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>824</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>L</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.4.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>148</left><top>812</top><width>130</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.4.date)]</label>
+                </control>
+                <control type="label">
+                    <left>284</left><top>812</top><width>40</width><height>56</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.4.where)]</label>
+                </control>
+                <control type="image">
+                    <left>338</left><top>820</top><width>40</width><height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.home.4.badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>394</left><top>812</top><width>340</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.4.opponent)]</label>
+                </control>
+                <control type="label">
+                    <left>740</left><top>812</top><width>140</width><height>56</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.4.score)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.home.5.opponent))</visible>
+                <control type="image">
+                    <left>88</left><top>900</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.5.outcome),W)</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>900</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>W</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.5.outcome),W)</visible>
+                </control>
+                <control type="image">
+                    <left>88</left><top>900</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.5.outcome),D)</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>900</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>D</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.5.outcome),D)</visible>
+                </control>
+                <control type="image">
+                    <left>88</left><top>900</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.5.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>900</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>L</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.5.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>148</left><top>888</top><width>130</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.5.date)]</label>
+                </control>
+                <control type="label">
+                    <left>284</left><top>888</top><width>40</width><height>56</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.5.where)]</label>
+                </control>
+                <control type="image">
+                    <left>338</left><top>896</top><width>40</width><height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.home.5.badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>394</left><top>888</top><width>340</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.5.opponent)]</label>
+                </control>
+                <control type="label">
+                    <left>740</left><top>888</top><width>140</width><height>56</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.home.5.score)]</label>
+                </control>
+                </control>
+                <control type="label">
+                    <left>88</left><top>584</top><width>780</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>No recent results</label>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mc.form.home.1.opponent))</visible>
+                </control>
+                <control type="image">
+                    <left>1020</left><top>500</top><width>44</width><height>44</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.away_badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>1080</left><top>496</top><width>700</width><height>52</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.away)]</label>
+                </control>
+                <control type="label">
+                    <left>1080</left><top>534</top><width>700</width><height>32</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>Last five, latest first</label>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.away.1.opponent))</visible>
+                <control type="image">
+                    <left>1020</left><top>596</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.1.outcome),W)</visible>
+                </control>
+                <control type="label">
+                    <left>1020</left><top>596</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>W</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.1.outcome),W)</visible>
+                </control>
+                <control type="image">
+                    <left>1020</left><top>596</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.1.outcome),D)</visible>
+                </control>
+                <control type="label">
+                    <left>1020</left><top>596</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>D</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.1.outcome),D)</visible>
+                </control>
+                <control type="image">
+                    <left>1020</left><top>596</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.1.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>1020</left><top>596</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>L</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.1.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>1080</left><top>584</top><width>130</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.1.date)]</label>
+                </control>
+                <control type="label">
+                    <left>1216</left><top>584</top><width>40</width><height>56</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.1.where)]</label>
+                </control>
+                <control type="image">
+                    <left>1270</left><top>592</top><width>40</width><height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.away.1.badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>1326</left><top>584</top><width>340</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.1.opponent)]</label>
+                </control>
+                <control type="label">
+                    <left>1672</left><top>584</top><width>140</width><height>56</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.1.score)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.away.2.opponent))</visible>
+                <control type="image">
+                    <left>1020</left><top>672</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.2.outcome),W)</visible>
+                </control>
+                <control type="label">
+                    <left>1020</left><top>672</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>W</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.2.outcome),W)</visible>
+                </control>
+                <control type="image">
+                    <left>1020</left><top>672</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.2.outcome),D)</visible>
+                </control>
+                <control type="label">
+                    <left>1020</left><top>672</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>D</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.2.outcome),D)</visible>
+                </control>
+                <control type="image">
+                    <left>1020</left><top>672</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.2.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>1020</left><top>672</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>L</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.2.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>1080</left><top>660</top><width>130</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.2.date)]</label>
+                </control>
+                <control type="label">
+                    <left>1216</left><top>660</top><width>40</width><height>56</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.2.where)]</label>
+                </control>
+                <control type="image">
+                    <left>1270</left><top>668</top><width>40</width><height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.away.2.badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>1326</left><top>660</top><width>340</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.2.opponent)]</label>
+                </control>
+                <control type="label">
+                    <left>1672</left><top>660</top><width>140</width><height>56</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.2.score)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.away.3.opponent))</visible>
+                <control type="image">
+                    <left>1020</left><top>748</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.3.outcome),W)</visible>
+                </control>
+                <control type="label">
+                    <left>1020</left><top>748</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>W</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.3.outcome),W)</visible>
+                </control>
+                <control type="image">
+                    <left>1020</left><top>748</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.3.outcome),D)</visible>
+                </control>
+                <control type="label">
+                    <left>1020</left><top>748</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>D</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.3.outcome),D)</visible>
+                </control>
+                <control type="image">
+                    <left>1020</left><top>748</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.3.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>1020</left><top>748</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>L</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.3.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>1080</left><top>736</top><width>130</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.3.date)]</label>
+                </control>
+                <control type="label">
+                    <left>1216</left><top>736</top><width>40</width><height>56</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.3.where)]</label>
+                </control>
+                <control type="image">
+                    <left>1270</left><top>744</top><width>40</width><height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.away.3.badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>1326</left><top>736</top><width>340</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.3.opponent)]</label>
+                </control>
+                <control type="label">
+                    <left>1672</left><top>736</top><width>140</width><height>56</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.3.score)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.away.4.opponent))</visible>
+                <control type="image">
+                    <left>1020</left><top>824</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.4.outcome),W)</visible>
+                </control>
+                <control type="label">
+                    <left>1020</left><top>824</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>W</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.4.outcome),W)</visible>
+                </control>
+                <control type="image">
+                    <left>1020</left><top>824</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.4.outcome),D)</visible>
+                </control>
+                <control type="label">
+                    <left>1020</left><top>824</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>D</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.4.outcome),D)</visible>
+                </control>
+                <control type="image">
+                    <left>1020</left><top>824</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.4.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>1020</left><top>824</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>L</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.4.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>1080</left><top>812</top><width>130</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.4.date)]</label>
+                </control>
+                <control type="label">
+                    <left>1216</left><top>812</top><width>40</width><height>56</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.4.where)]</label>
+                </control>
+                <control type="image">
+                    <left>1270</left><top>820</top><width>40</width><height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.away.4.badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>1326</left><top>812</top><width>340</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.4.opponent)]</label>
+                </control>
+                <control type="label">
+                    <left>1672</left><top>812</top><width>140</width><height>56</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.4.score)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.away.5.opponent))</visible>
+                <control type="image">
+                    <left>1020</left><top>900</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.5.outcome),W)</visible>
+                </control>
+                <control type="label">
+                    <left>1020</left><top>900</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>W</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.5.outcome),W)</visible>
+                </control>
+                <control type="image">
+                    <left>1020</left><top>900</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.5.outcome),D)</visible>
+                </control>
+                <control type="label">
+                    <left>1020</left><top>900</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>D</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.5.outcome),D)</visible>
+                </control>
+                <control type="image">
+                    <left>1020</left><top>900</top><width>40</width><height>32</height>
+                    <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.5.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>1020</left><top>900</top><width>40</width><height>32</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>L</label>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.5.outcome),L)</visible>
+                </control>
+                <control type="label">
+                    <left>1080</left><top>888</top><width>130</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.5.date)]</label>
+                </control>
+                <control type="label">
+                    <left>1216</left><top>888</top><width>40</width><height>56</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.5.where)]</label>
+                </control>
+                <control type="image">
+                    <left>1270</left><top>896</top><width>40</width><height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.away.5.badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>1326</left><top>888</top><width>340</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.5.opponent)]</label>
+                </control>
+                <control type="label">
+                    <left>1672</left><top>888</top><width>140</width><height>56</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.form.away.5.score)]</label>
+                </control>
+                </control>
+                <control type="label">
+                    <left>1020</left><top>584</top><width>780</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>No recent results</label>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mc.form.away.1.opponent))</visible>
+                </control>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(Container(5810).ListItem.Label,Head to head)</visible>
+                <control type="label">
+                    <left>88</left><top>496</top><width>1744</width><height>48</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h)]</label>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.h2h.1.score))</visible>
+                <control type="image">
+                    <left>88</left><top>560</top><width>1744</width><height>72</height>
+                    <texture border="20" colordiffuse="FF1C2433">silo/pill_20.png</texture>
+                </control>
+                <control type="label">
+                    <left>116</left><top>560</top><width>400</width><height>72</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.1.line)]</label>
+                </control>
+                <control type="label">
+                    <left>440</left><top>560</top><width>400</width><height>72</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.1.home)]</label>
+                </control>
+                <control type="image">
+                    <left>856</left><top>574</top><width>44</width><height>44</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.1.home_badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>900</left><top>560</top><width>120</width><height>72</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.1.score)]</label>
+                </control>
+                <control type="image">
+                    <left>1020</left><top>574</top><width>44</width><height>44</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.1.away_badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>1080</left><top>560</top><width>420</width><height>72</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.1.away)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.h2h.2.score))</visible>
+                <control type="image">
+                    <left>88</left><top>644</top><width>1744</width><height>72</height>
+                    <texture border="20" colordiffuse="FF1C2433">silo/pill_20.png</texture>
+                </control>
+                <control type="label">
+                    <left>116</left><top>644</top><width>400</width><height>72</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.2.line)]</label>
+                </control>
+                <control type="label">
+                    <left>440</left><top>644</top><width>400</width><height>72</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.2.home)]</label>
+                </control>
+                <control type="image">
+                    <left>856</left><top>658</top><width>44</width><height>44</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.2.home_badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>900</left><top>644</top><width>120</width><height>72</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.2.score)]</label>
+                </control>
+                <control type="image">
+                    <left>1020</left><top>658</top><width>44</width><height>44</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.2.away_badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>1080</left><top>644</top><width>420</width><height>72</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.2.away)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.h2h.3.score))</visible>
+                <control type="image">
+                    <left>88</left><top>728</top><width>1744</width><height>72</height>
+                    <texture border="20" colordiffuse="FF1C2433">silo/pill_20.png</texture>
+                </control>
+                <control type="label">
+                    <left>116</left><top>728</top><width>400</width><height>72</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.3.line)]</label>
+                </control>
+                <control type="label">
+                    <left>440</left><top>728</top><width>400</width><height>72</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.3.home)]</label>
+                </control>
+                <control type="image">
+                    <left>856</left><top>742</top><width>44</width><height>44</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.3.home_badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>900</left><top>728</top><width>120</width><height>72</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.3.score)]</label>
+                </control>
+                <control type="image">
+                    <left>1020</left><top>742</top><width>44</width><height>44</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.3.away_badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>1080</left><top>728</top><width>420</width><height>72</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.3.away)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.h2h.4.score))</visible>
+                <control type="image">
+                    <left>88</left><top>812</top><width>1744</width><height>72</height>
+                    <texture border="20" colordiffuse="FF1C2433">silo/pill_20.png</texture>
+                </control>
+                <control type="label">
+                    <left>116</left><top>812</top><width>400</width><height>72</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.4.line)]</label>
+                </control>
+                <control type="label">
+                    <left>440</left><top>812</top><width>400</width><height>72</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.4.home)]</label>
+                </control>
+                <control type="image">
+                    <left>856</left><top>826</top><width>44</width><height>44</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.4.home_badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>900</left><top>812</top><width>120</width><height>72</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.4.score)]</label>
+                </control>
+                <control type="image">
+                    <left>1020</left><top>826</top><width>44</width><height>44</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.4.away_badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>1080</left><top>812</top><width>420</width><height>72</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.4.away)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.h2h.5.score))</visible>
+                <control type="image">
+                    <left>88</left><top>896</top><width>1744</width><height>72</height>
+                    <texture border="20" colordiffuse="FF1C2433">silo/pill_20.png</texture>
+                </control>
+                <control type="label">
+                    <left>116</left><top>896</top><width>400</width><height>72</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.5.line)]</label>
+                </control>
+                <control type="label">
+                    <left>440</left><top>896</top><width>400</width><height>72</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.5.home)]</label>
+                </control>
+                <control type="image">
+                    <left>856</left><top>910</top><width>44</width><height>44</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.5.home_badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>900</left><top>896</top><width>120</width><height>72</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.5.score)]</label>
+                </control>
+                <control type="image">
+                    <left>1020</left><top>910</top><width>44</width><height>44</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.5.away_badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>1080</left><top>896</top><width>420</width><height>72</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.h2h.5.away)]</label>
+                </control>
+                </control>
+                <control type="label">
+                    <left>88</left><top>560</top><width>1744</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>They haven't met recently</label>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mc.h2h.1.score))</visible>
+                </control>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(Container(5810).ListItem.Label,Table)</visible>
+                <control type="label">
+                    <left>510</left><top>496</top><width>500</width><height>48</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl)]</label>
+                </control>
+                <control type="label">
+                    <left>1030</left><top>496</top><width>80</width><height>48</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>P</label>
+                </control>
+                <control type="label">
+                    <left>1110</left><top>496</top><width>80</width><height>48</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>W</label>
+                </control>
+                <control type="label">
+                    <left>1190</left><top>496</top><width>80</width><height>48</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>D</label>
+                </control>
+                <control type="label">
+                    <left>1270</left><top>496</top><width>80</width><height>48</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>L</label>
+                </control>
+                <control type="label">
+                    <left>1350</left><top>496</top><width>100</width><height>48</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>GD</label>
+                </control>
+                <control type="label">
+                    <left>1450</left><top>496</top><width>100</width><height>48</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>Pts</label>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.1.name))</visible>
+                <control type="image">
+                    <left>370</left><top>554</top><width>1180</width><height>56</height>
+                    <texture border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texture>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.1.mine))</visible>
+                </control>
+                <control type="label">
+                    <left>370</left><top>552</top><width>60</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.1.rank)]</label>
+                </control>
+                <control type="image">
+                    <left>454</left><top>562</top><width>40</width><height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.tbl.1.badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>510</left><top>552</top><width>500</width><height>60</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.1.name)]</label>
+                </control>
+                <control type="label">
+                    <left>1030</left><top>552</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.1.played)]</label>
+                </control>
+                <control type="label">
+                    <left>1110</left><top>552</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.1.won)]</label>
+                </control>
+                <control type="label">
+                    <left>1190</left><top>552</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.1.drawn)]</label>
+                </control>
+                <control type="label">
+                    <left>1270</left><top>552</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.1.lost)]</label>
+                </control>
+                <control type="label">
+                    <left>1350</left><top>552</top><width>100</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.1.gd)]</label>
+                </control>
+                <control type="label">
+                    <left>1450</left><top>552</top><width>100</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.1.points)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.2.name))</visible>
+                <control type="image">
+                    <left>370</left><top>618</top><width>1180</width><height>56</height>
+                    <texture border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texture>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.2.mine))</visible>
+                </control>
+                <control type="label">
+                    <left>370</left><top>616</top><width>60</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.2.rank)]</label>
+                </control>
+                <control type="image">
+                    <left>454</left><top>626</top><width>40</width><height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.tbl.2.badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>510</left><top>616</top><width>500</width><height>60</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.2.name)]</label>
+                </control>
+                <control type="label">
+                    <left>1030</left><top>616</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.2.played)]</label>
+                </control>
+                <control type="label">
+                    <left>1110</left><top>616</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.2.won)]</label>
+                </control>
+                <control type="label">
+                    <left>1190</left><top>616</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.2.drawn)]</label>
+                </control>
+                <control type="label">
+                    <left>1270</left><top>616</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.2.lost)]</label>
+                </control>
+                <control type="label">
+                    <left>1350</left><top>616</top><width>100</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.2.gd)]</label>
+                </control>
+                <control type="label">
+                    <left>1450</left><top>616</top><width>100</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.2.points)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.3.name))</visible>
+                <control type="image">
+                    <left>370</left><top>682</top><width>1180</width><height>56</height>
+                    <texture border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texture>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.3.mine))</visible>
+                </control>
+                <control type="label">
+                    <left>370</left><top>680</top><width>60</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.3.rank)]</label>
+                </control>
+                <control type="image">
+                    <left>454</left><top>690</top><width>40</width><height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.tbl.3.badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>510</left><top>680</top><width>500</width><height>60</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.3.name)]</label>
+                </control>
+                <control type="label">
+                    <left>1030</left><top>680</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.3.played)]</label>
+                </control>
+                <control type="label">
+                    <left>1110</left><top>680</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.3.won)]</label>
+                </control>
+                <control type="label">
+                    <left>1190</left><top>680</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.3.drawn)]</label>
+                </control>
+                <control type="label">
+                    <left>1270</left><top>680</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.3.lost)]</label>
+                </control>
+                <control type="label">
+                    <left>1350</left><top>680</top><width>100</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.3.gd)]</label>
+                </control>
+                <control type="label">
+                    <left>1450</left><top>680</top><width>100</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.3.points)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.4.name))</visible>
+                <control type="image">
+                    <left>370</left><top>746</top><width>1180</width><height>56</height>
+                    <texture border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texture>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.4.mine))</visible>
+                </control>
+                <control type="label">
+                    <left>370</left><top>744</top><width>60</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.4.rank)]</label>
+                </control>
+                <control type="image">
+                    <left>454</left><top>754</top><width>40</width><height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.tbl.4.badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>510</left><top>744</top><width>500</width><height>60</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.4.name)]</label>
+                </control>
+                <control type="label">
+                    <left>1030</left><top>744</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.4.played)]</label>
+                </control>
+                <control type="label">
+                    <left>1110</left><top>744</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.4.won)]</label>
+                </control>
+                <control type="label">
+                    <left>1190</left><top>744</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.4.drawn)]</label>
+                </control>
+                <control type="label">
+                    <left>1270</left><top>744</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.4.lost)]</label>
+                </control>
+                <control type="label">
+                    <left>1350</left><top>744</top><width>100</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.4.gd)]</label>
+                </control>
+                <control type="label">
+                    <left>1450</left><top>744</top><width>100</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.4.points)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.5.name))</visible>
+                <control type="image">
+                    <left>370</left><top>810</top><width>1180</width><height>56</height>
+                    <texture border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texture>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.5.mine))</visible>
+                </control>
+                <control type="label">
+                    <left>370</left><top>808</top><width>60</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.5.rank)]</label>
+                </control>
+                <control type="image">
+                    <left>454</left><top>818</top><width>40</width><height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.tbl.5.badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>510</left><top>808</top><width>500</width><height>60</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.5.name)]</label>
+                </control>
+                <control type="label">
+                    <left>1030</left><top>808</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.5.played)]</label>
+                </control>
+                <control type="label">
+                    <left>1110</left><top>808</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.5.won)]</label>
+                </control>
+                <control type="label">
+                    <left>1190</left><top>808</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.5.drawn)]</label>
+                </control>
+                <control type="label">
+                    <left>1270</left><top>808</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.5.lost)]</label>
+                </control>
+                <control type="label">
+                    <left>1350</left><top>808</top><width>100</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.5.gd)]</label>
+                </control>
+                <control type="label">
+                    <left>1450</left><top>808</top><width>100</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.5.points)]</label>
+                </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.6.name))</visible>
+                <control type="image">
+                    <left>370</left><top>874</top><width>1180</width><height>56</height>
+                    <texture border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texture>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.6.mine))</visible>
+                </control>
+                <control type="label">
+                    <left>370</left><top>872</top><width>60</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.6.rank)]</label>
+                </control>
+                <control type="image">
+                    <left>454</left><top>882</top><width>40</width><height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mc.tbl.6.badge)]</texture>
+                </control>
+                <control type="label">
+                    <left>510</left><top>872</top><width>500</width><height>60</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.6.name)]</label>
+                </control>
+                <control type="label">
+                    <left>1030</left><top>872</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.6.played)]</label>
+                </control>
+                <control type="label">
+                    <left>1110</left><top>872</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.6.won)]</label>
+                </control>
+                <control type="label">
+                    <left>1190</left><top>872</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.6.drawn)]</label>
+                </control>
+                <control type="label">
+                    <left>1270</left><top>872</top><width>80</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.6.lost)]</label>
+                </control>
+                <control type="label">
+                    <left>1350</left><top>872</top><width>100</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.6.gd)]</label>
+                </control>
+                <control type="label">
+                    <left>1450</left><top>872</top><width>100</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mc.tbl.6.points)]</label>
+                </control>
+                </control>
+                <control type="label">
+                    <left>88</left><top>552</top><width>1744</width><height>56</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>No league table for this competition</label>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.1.name))</visible>
+                </control>
             </control>
             <control type="grouplist">
                 <left>88</left><top>1016</top><width>1744</width><height>38</height>
@@ -5880,7 +7413,7 @@
                     <aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
-                    <label>Lineups, stats, timeline</label>
+                    <label>More about the match</label>
                     <visible>Control.HasFocus(5810)</visible>
                 </control>
                     <control type="button">
