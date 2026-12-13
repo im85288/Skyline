@@ -158,6 +158,14 @@
             <label>$ADDON[plugin.video.youtube 30346]</label>
             <visible>!String.IsEmpty(Window.Property(empty)) + String.IsEmpty(Window.Property(busy))</visible>
         </control>
+
+        <!-- The focused comment's number of lines, as this textbox's pages (tools/build_youtube.py, MEASURE). -->
+        <control type="textbox" id="5050">
+            <left>1256</left><top>190</top><width>592</width><height>32</height>
+            <font>silo_bio</font>
+            <textcolor>00FFFFFF</textcolor>
+            <label>$INFO[Container(50).ListItem.Property(text)]</label>
+        </control>
         <control type="list" id="50">
             <left>1232</left><top>190</top><width>640</width><height>890</height>
             <onup condition="Control.IsVisible(103)">103</onup>
@@ -223,7 +231,255 @@
                     <visible>String.IsEqual(ListItem.Property(kind),more)</visible>
                 </control>
             </itemlayout>
-            <focusedlayout height="360" condition="!String.IsEqual(Window.Property(tab),related)">
+            <focusedlayout height="232" condition="!String.IsEqual(Window.Property(tab),related) + Integer.IsEqual(Container(5050).NumPages,4)">
+                <control type="image">
+                    <width>640</width><height>222</height>
+                    <texture border="24" colordiffuse="1FFFFFFF">silo/card_landscape_mask.png</texture>
+                    <visible>Control.HasFocus(50)</visible>
+                </control>
+                <!-- A comment: its author, likes, age and replies, and as much of its text as fits
+                     (OK shows all of it, or its replies). -->
+                <control type="group">
+                    <visible>String.IsEqual(ListItem.Property(kind),comment)</visible>
+                    <control type="label">
+                        <left>24</left><top>16</top><width>592</width><height>34</height>
+                        <font>silo_card_title</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>24</left><top>52</top><width>592</width><height>30</height>
+                        <font>silo_detail</font>
+                        <textcolor>99EDEDED</textcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                    <control type="textbox">
+                        <left>24</left><top>90</top><width>592</width><height>128</height>
+                        <font>silo_bio</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>$INFO[ListItem.Property(text)]</label>
+                    </control>
+                </control>
+                <!-- A related video: its picture, title and channel. -->
+                <control type="group">
+                    <visible>String.IsEqual(ListItem.Property(kind),video)</visible>
+                    <control type="image">
+                        <left>16</left><top>16</top><width>264</width><height>148</height>
+                        <aspectratio>scale</aspectratio>
+                        <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
+                    <!-- Two lines and their descenders, in silo_card_title_spaced: with Kodi's spacing no height showed
+                         a g on the second line without the top of a third. -->
+                    <control type="textbox">
+                        <left>300</left><top>18</top><width>320</width><height>74</height>
+                        <font>silo_card_title_spaced</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>300</left><top>120</top><width>320</width><height>32</height>
+                        <font>silo_card_sub</font>
+                        <textcolor>99EDEDED</textcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                </control>
+                <!-- Show more: the next page. -->
+                <control type="label">
+                    <left>24</left><width>592</width><height>222</height>
+                    <font>silo_card_title</font>
+                    <aligny>center</aligny>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>String.IsEqual(ListItem.Property(kind),more)</visible>
+                </control>
+            </focusedlayout>
+            <focusedlayout height="264" condition="!String.IsEqual(Window.Property(tab),related) + Integer.IsEqual(Container(5050).NumPages,5)">
+                <control type="image">
+                    <width>640</width><height>254</height>
+                    <texture border="24" colordiffuse="1FFFFFFF">silo/card_landscape_mask.png</texture>
+                    <visible>Control.HasFocus(50)</visible>
+                </control>
+                <!-- A comment: its author, likes, age and replies, and as much of its text as fits
+                     (OK shows all of it, or its replies). -->
+                <control type="group">
+                    <visible>String.IsEqual(ListItem.Property(kind),comment)</visible>
+                    <control type="label">
+                        <left>24</left><top>16</top><width>592</width><height>34</height>
+                        <font>silo_card_title</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>24</left><top>52</top><width>592</width><height>30</height>
+                        <font>silo_detail</font>
+                        <textcolor>99EDEDED</textcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                    <control type="textbox">
+                        <left>24</left><top>90</top><width>592</width><height>160</height>
+                        <font>silo_bio</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>$INFO[ListItem.Property(text)]</label>
+                    </control>
+                </control>
+                <!-- A related video: its picture, title and channel. -->
+                <control type="group">
+                    <visible>String.IsEqual(ListItem.Property(kind),video)</visible>
+                    <control type="image">
+                        <left>16</left><top>16</top><width>264</width><height>148</height>
+                        <aspectratio>scale</aspectratio>
+                        <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
+                    <!-- Two lines and their descenders, in silo_card_title_spaced: with Kodi's spacing no height showed
+                         a g on the second line without the top of a third. -->
+                    <control type="textbox">
+                        <left>300</left><top>18</top><width>320</width><height>74</height>
+                        <font>silo_card_title_spaced</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>300</left><top>120</top><width>320</width><height>32</height>
+                        <font>silo_card_sub</font>
+                        <textcolor>99EDEDED</textcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                </control>
+                <!-- Show more: the next page. -->
+                <control type="label">
+                    <left>24</left><width>592</width><height>254</height>
+                    <font>silo_card_title</font>
+                    <aligny>center</aligny>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>String.IsEqual(ListItem.Property(kind),more)</visible>
+                </control>
+            </focusedlayout>
+            <focusedlayout height="296" condition="!String.IsEqual(Window.Property(tab),related) + Integer.IsEqual(Container(5050).NumPages,6)">
+                <control type="image">
+                    <width>640</width><height>286</height>
+                    <texture border="24" colordiffuse="1FFFFFFF">silo/card_landscape_mask.png</texture>
+                    <visible>Control.HasFocus(50)</visible>
+                </control>
+                <!-- A comment: its author, likes, age and replies, and as much of its text as fits
+                     (OK shows all of it, or its replies). -->
+                <control type="group">
+                    <visible>String.IsEqual(ListItem.Property(kind),comment)</visible>
+                    <control type="label">
+                        <left>24</left><top>16</top><width>592</width><height>34</height>
+                        <font>silo_card_title</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>24</left><top>52</top><width>592</width><height>30</height>
+                        <font>silo_detail</font>
+                        <textcolor>99EDEDED</textcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                    <control type="textbox">
+                        <left>24</left><top>90</top><width>592</width><height>192</height>
+                        <font>silo_bio</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>$INFO[ListItem.Property(text)]</label>
+                    </control>
+                </control>
+                <!-- A related video: its picture, title and channel. -->
+                <control type="group">
+                    <visible>String.IsEqual(ListItem.Property(kind),video)</visible>
+                    <control type="image">
+                        <left>16</left><top>16</top><width>264</width><height>148</height>
+                        <aspectratio>scale</aspectratio>
+                        <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
+                    <!-- Two lines and their descenders, in silo_card_title_spaced: with Kodi's spacing no height showed
+                         a g on the second line without the top of a third. -->
+                    <control type="textbox">
+                        <left>300</left><top>18</top><width>320</width><height>74</height>
+                        <font>silo_card_title_spaced</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>300</left><top>120</top><width>320</width><height>32</height>
+                        <font>silo_card_sub</font>
+                        <textcolor>99EDEDED</textcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                </control>
+                <!-- Show more: the next page. -->
+                <control type="label">
+                    <left>24</left><width>592</width><height>286</height>
+                    <font>silo_card_title</font>
+                    <aligny>center</aligny>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>String.IsEqual(ListItem.Property(kind),more)</visible>
+                </control>
+            </focusedlayout>
+            <focusedlayout height="328" condition="!String.IsEqual(Window.Property(tab),related) + Integer.IsEqual(Container(5050).NumPages,7)">
+                <control type="image">
+                    <width>640</width><height>318</height>
+                    <texture border="24" colordiffuse="1FFFFFFF">silo/card_landscape_mask.png</texture>
+                    <visible>Control.HasFocus(50)</visible>
+                </control>
+                <!-- A comment: its author, likes, age and replies, and as much of its text as fits
+                     (OK shows all of it, or its replies). -->
+                <control type="group">
+                    <visible>String.IsEqual(ListItem.Property(kind),comment)</visible>
+                    <control type="label">
+                        <left>24</left><top>16</top><width>592</width><height>34</height>
+                        <font>silo_card_title</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>24</left><top>52</top><width>592</width><height>30</height>
+                        <font>silo_detail</font>
+                        <textcolor>99EDEDED</textcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                    <control type="textbox">
+                        <left>24</left><top>90</top><width>592</width><height>224</height>
+                        <font>silo_bio</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>$INFO[ListItem.Property(text)]</label>
+                    </control>
+                </control>
+                <!-- A related video: its picture, title and channel. -->
+                <control type="group">
+                    <visible>String.IsEqual(ListItem.Property(kind),video)</visible>
+                    <control type="image">
+                        <left>16</left><top>16</top><width>264</width><height>148</height>
+                        <aspectratio>scale</aspectratio>
+                        <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
+                    <!-- Two lines and their descenders, in silo_card_title_spaced: with Kodi's spacing no height showed
+                         a g on the second line without the top of a third. -->
+                    <control type="textbox">
+                        <left>300</left><top>18</top><width>320</width><height>74</height>
+                        <font>silo_card_title_spaced</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>300</left><top>120</top><width>320</width><height>32</height>
+                        <font>silo_card_sub</font>
+                        <textcolor>99EDEDED</textcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                </control>
+                <!-- Show more: the next page. -->
+                <control type="label">
+                    <left>24</left><width>592</width><height>318</height>
+                    <font>silo_card_title</font>
+                    <aligny>center</aligny>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>String.IsEqual(ListItem.Property(kind),more)</visible>
+                </control>
+            </focusedlayout>
+            <focusedlayout height="360" condition="!String.IsEqual(Window.Property(tab),related) + Integer.IsGreaterOrEqual(Container(5050).NumPages,8)">
                 <control type="image">
                     <width>640</width><height>350</height>
                     <texture border="24" colordiffuse="1FFFFFFF">silo/card_landscape_mask.png</texture>
@@ -279,6 +535,68 @@
                 <!-- Show more: the next page. -->
                 <control type="label">
                     <left>24</left><width>592</width><height>350</height>
+                    <font>silo_card_title</font>
+                    <aligny>center</aligny>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>String.IsEqual(ListItem.Property(kind),more)</visible>
+                </control>
+            </focusedlayout>
+            <focusedlayout height="200" condition="String.IsEqual(Window.Property(tab),related) | Integer.IsLessOrEqual(Container(5050).NumPages,3)">
+                <control type="image">
+                    <width>640</width><height>190</height>
+                    <texture border="24" colordiffuse="1FFFFFFF">silo/card_landscape_mask.png</texture>
+                    <visible>Control.HasFocus(50)</visible>
+                </control>
+                <!-- A comment: its author, likes, age and replies, and as much of its text as fits
+                     (OK shows all of it, or its replies). -->
+                <control type="group">
+                    <visible>String.IsEqual(ListItem.Property(kind),comment)</visible>
+                    <control type="label">
+                        <left>24</left><top>16</top><width>592</width><height>34</height>
+                        <font>silo_card_title</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>24</left><top>52</top><width>592</width><height>30</height>
+                        <font>silo_detail</font>
+                        <textcolor>99EDEDED</textcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                    <control type="textbox">
+                        <left>24</left><top>90</top><width>592</width><height>96</height>
+                        <font>silo_bio</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>$INFO[ListItem.Property(text)]</label>
+                    </control>
+                </control>
+                <!-- A related video: its picture, title and channel. -->
+                <control type="group">
+                    <visible>String.IsEqual(ListItem.Property(kind),video)</visible>
+                    <control type="image">
+                        <left>16</left><top>16</top><width>264</width><height>148</height>
+                        <aspectratio>scale</aspectratio>
+                        <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
+                    <!-- Two lines and their descenders, in silo_card_title_spaced: with Kodi's spacing no height showed
+                         a g on the second line without the top of a third. -->
+                    <control type="textbox">
+                        <left>300</left><top>18</top><width>320</width><height>74</height>
+                        <font>silo_card_title_spaced</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>300</left><top>120</top><width>320</width><height>32</height>
+                        <font>silo_card_sub</font>
+                        <textcolor>99EDEDED</textcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                </control>
+                <!-- Show more: the next page. -->
+                <control type="label">
+                    <left>24</left><width>592</width><height>190</height>
                     <font>silo_card_title</font>
                     <aligny>center</aligny>
                     <textcolor>FFEDEDED</textcolor>

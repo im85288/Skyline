@@ -436,16 +436,19 @@ PANEL_IN = PANEL_X + 32
 PANEL_W = 1920 - PANEL_IN - 48   # the three tabs and their gaps fit: 186 + 250 + 180 + 2 x 12
 ITEM_H = 200
 COMMENT_LINES_H = 96             # three lines of silo_bio: a textbox draws a part line that falls in its box
-# The comment you're on grows to FOCUS_LINES lines, so most can be read in place; a longer one scrolls through the
-# rest. Kodi picks a list's layouts for the whole list, not per item, so this layout is used on the Comments tab
-# and a comment's replies only (related videos keep ITEM_H).
+# The comment you're on grows to show all its lines, up to FOCUS_LINES (a longer one scrolls through the rest);
+# one of three lines or fewer stays the others' size. Kodi can't size a list's items one by one: it picks the
+# list's focused layout by condition, for the whole list. So a textbox the list can't see (MEASURE: a line high,
+# the comment text's width and font, transparent) holds the focused comment's text, its page count is the
+# text's number of lines, and each count has its own layout (focused_layouts). On the Comments tab and a
+# comment's replies only: related videos keep ITEM_H.
 FOCUS_LINES = 8
-FOCUS_TEXT_H = COMMENT_LINES_H // 3 * FOCUS_LINES
-FOCUS_ITEM_H = ITEM_H + FOCUS_TEXT_H - COMMENT_LINES_H
+LINE_H = COMMENT_LINES_H // 3
+MEASURE = 5050
 FOCUS_ROW = 'silo/card_landscape_mask.png'
 
 
-def overlay_item(focused, item_h=ITEM_H, text_h=COMMENT_LINES_H):
+def overlay_item(focused, item_h=ITEM_H, text_h=COMMENT_LINES_H, scroll=False):
     lit = 'Control.HasFocus(%d)' % LIST
     out = ''
     if focused:
@@ -512,8 +515,46 @@ def overlay_item(focused, item_h=ITEM_H, text_h=COMMENT_LINES_H):
                     <visible>String.IsEqual(ListItem.Property(kind),more)</visible>
                 </control>''' % {'w': PANEL_W - 48, 'vw': PANEL_W - 320, 'text_h': text_h, 'item_h': item_h - 10,
                                  'scroll': ('\n                        <autoscroll delay="5000" time="3000" repeat="8000">true'
-                                            '</autoscroll>' if text_h > COMMENT_LINES_H else ''),
+                                            '</autoscroll>' if scroll else ''),
                                  'text': TEXT, 'hint': HINT_DIM, 'body': TEXT if focused else TEXT_DIM, 'mask': MASK}
+    return out
+
+
+def measure_box():
+    """The textbox whose page count is the focused comment's number of lines
+    (one line a page): processed before the list, so the list's layout
+    conditions see the comment it has just moved to."""
+    return '''
+        <!-- The focused comment's number of lines, as this textbox's pages (tools/build_youtube.py, MEASURE). -->
+        <control type="textbox" id="%(id)d">
+            <left>%(x)d</left><top>190</top><width>%(w)d</width><height>%(h)d</height>
+            <font>silo_bio</font>
+            <textcolor>00FFFFFF</textcolor>
+            <label>$INFO[Container(%(list)d).ListItem.Property(text)]</label>
+        </control>''' % {'id': MEASURE, 'x': PANEL_IN + 24, 'w': PANEL_W - 48, 'h': LINE_H, 'list': LIST}
+
+
+def focused_layouts():
+    """The list's focused layouts: a comment of 4 to FOCUS_LINES - 1 lines
+    shows them all, a longer one FOCUS_LINES and scrolls; one of three lines
+    or fewer, and a related video, take the others' size. Every layout has a
+    condition and one holds at a time, so the one in use stops holding when
+    the count changes and Kodi picks again; the last is a fallback."""
+    lines = 'Container(%d).NumPages' % MEASURE
+    related = 'String.IsEqual(Window.Property(tab),related)'
+    comments = '!' + related
+    out = ''
+    for count in range(4, FOCUS_LINES + 1):
+        test = ('Integer.IsGreaterOrEqual(%s,%d)' if count == FOCUS_LINES else 'Integer.IsEqual(%s,%d)') % (lines, count)
+        text_h = LINE_H * count
+        item_h = ITEM_H + text_h - COMMENT_LINES_H
+        out += '''
+            <focusedlayout height="%d" condition="%s + %s">%s
+            </focusedlayout>''' % (item_h, comments, test, overlay_item(True, item_h, text_h, count == FOCUS_LINES))
+    for condition in (' condition="%s | Integer.IsLessOrEqual(%s,3)"' % (related, lines), ''):
+        out += '''
+            <focusedlayout height="%d"%s>%s
+            </focusedlayout>''' % (ITEM_H, condition, overlay_item(True))
     return out
 
 
@@ -667,6 +708,7 @@ def overlay_window():
             <label>$ADDON[plugin.video.youtube 30346]</label>
             <visible>!String.IsEmpty(Window.Property(empty)) + String.IsEmpty(Window.Property(busy))</visible>
         </control>
+%(measure)s
         <control type="list" id="%(list)d">
             <left>%(panel_in)d</left><top>190</top><width>%(panel_w)d</width><height>890</height>
             <onup condition="Control.IsVisible(%(order)d)">%(order)d</onup>
@@ -676,11 +718,7 @@ def overlay_window():
             <scrolltime tween="cubic" easing="out">200</scrolltime>
             <visible>!String.IsEqual(Window.Property(tab),chat)</visible>
             <itemlayout height="%(item_h)d">%(item)s
-            </itemlayout>
-            <focusedlayout height="%(focus_item_h)d" condition="!String.IsEqual(Window.Property(tab),related)">%(item_grown)s
-            </focusedlayout>
-            <focusedlayout height="%(item_h)d">%(item_focused)s
-            </focusedlayout>
+            </itemlayout>%(focused_layouts)s
         </control>
         <!-- A live stream's chat, newest at the bottom. -->
         <control type="list" id="%(chat)d">
@@ -705,8 +743,7 @@ def overlay_window():
 ''' % {'contract': ADDON_CONTRACT, 'list': LIST, 'chat': CHAT, 'order': ORDER, 'safe': SAFE_X, 'text': TEXT,
        'meta': HERO_META, 'dim': TEXT_DIM, 'hint': HINT_DIM, 'panel_x': PANEL_X, 'panel_full': 1920 - PANEL_X,
        'panel_in': PANEL_IN, 'panel_w': PANEL_W, 'order_x': PANEL_IN + PANEL_W - 240, 'tabs': tabs,
-       'item_h': ITEM_H, 'item': overlay_item(False), 'item_focused': overlay_item(True),
-       'focus_item_h': FOCUS_ITEM_H, 'item_grown': overlay_item(True, FOCUS_ITEM_H, FOCUS_TEXT_H),
+       'item_h': ITEM_H, 'item': overlay_item(False), 'measure': measure_box(), 'focused_layouts': focused_layouts(),
        'chat_row': chat_row, 'focus_row': FOCUS_ROW}
 
 
