@@ -83,17 +83,8 @@
                         <width>172</width><height>48</height>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_detail</font>
-                        <textcolor>SkylineFocusText</textcolor>
+                        <textcolor>$VAR[SiloHubTab5701]</textcolor>
                         <label>Live now</label>
-                        <visible>Control.HasFocus(5701)</visible>
-                    </control>
-                    <control type="label">
-                        <width>172</width><height>48</height>
-                        <align>center</align><aligny>center</aligny>
-                        <font>silo_detail</font>
-                        <textcolor>FFEDEDED</textcolor>
-                        <label>Live now</label>
-                        <visible>!Control.HasFocus(5701)</visible>
                     </control>
                 </control>
                 <control type="group">
@@ -112,17 +103,8 @@
                         <width>156</width><height>48</height>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_detail</font>
-                        <textcolor>SkylineFocusText</textcolor>
+                        <textcolor>$VAR[SiloHubTab5702]</textcolor>
                         <label>Results</label>
-                        <visible>Control.HasFocus(5702)</visible>
-                    </control>
-                    <control type="label">
-                        <width>156</width><height>48</height>
-                        <align>center</align><aligny>center</aligny>
-                        <font>silo_detail</font>
-                        <textcolor>FFEDEDED</textcolor>
-                        <label>Results</label>
-                        <visible>!Control.HasFocus(5702)</visible>
                     </control>
                 </control>
                 <control type="group">
@@ -141,17 +123,8 @@
                         <width>124</width><height>48</height>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_detail</font>
-                        <textcolor>SkylineFocusText</textcolor>
+                        <textcolor>$VAR[SiloHubTab5703]</textcolor>
                         <label>Table</label>
-                        <visible>Control.HasFocus(5703)</visible>
-                    </control>
-                    <control type="label">
-                        <width>124</width><height>48</height>
-                        <align>center</align><aligny>center</aligny>
-                        <font>silo_detail</font>
-                        <textcolor>FFEDEDED</textcolor>
-                        <label>Table</label>
-                        <visible>!Control.HasFocus(5703)</visible>
                     </control>
                 </control>
                 <control type="group">
@@ -170,17 +143,8 @@
                         <width>204</width><height>48</height>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_detail</font>
-                        <textcolor>SkylineFocusText</textcolor>
+                        <textcolor>$VAR[SiloHubTab5704]</textcolor>
                         <label>Highlights</label>
-                        <visible>Control.HasFocus(5704)</visible>
-                    </control>
-                    <control type="label">
-                        <width>204</width><height>48</height>
-                        <align>center</align><aligny>center</aligny>
-                        <font>silo_detail</font>
-                        <textcolor>FFEDEDED</textcolor>
-                        <label>Highlights</label>
-                        <visible>!Control.HasFocus(5704)</visible>
                     </control>
                 </control>
             </control>

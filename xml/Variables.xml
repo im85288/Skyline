@@ -10599,4 +10599,22 @@
         <value>Decoded (PCM)</value>
     </variable>
     <!-- end Silo Skyline playback -->
+    <!-- Silo Skyline Sports Hub (tools/build_hub.py) -->
+    <variable name="SiloHubTab5701">
+        <value condition="Control.HasFocus(5701)">SkylineFocusText</value>
+        <value>FFEDEDED</value>
+    </variable>
+    <variable name="SiloHubTab5702">
+        <value condition="Control.HasFocus(5702)">SkylineFocusText</value>
+        <value>FFEDEDED</value>
+    </variable>
+    <variable name="SiloHubTab5703">
+        <value condition="Control.HasFocus(5703)">SkylineFocusText</value>
+        <value>FFEDEDED</value>
+    </variable>
+    <variable name="SiloHubTab5704">
+        <value condition="Control.HasFocus(5704)">SkylineFocusText</value>
+        <value>FFEDEDED</value>
+    </variable>
+    <!-- end Silo Skyline Sports Hub -->
 </includes>

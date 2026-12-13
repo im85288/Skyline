@@ -15,7 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_tv import ACCENT, LIVE_GLASS, LIVE_RED, genre_live, live_badge, sky_key  # noqa: E402
-from skyline_common import ROOT, TEXT  # noqa: E402
+from skyline_common import ROOT, TEXT, write_section  # noqa: E402
 
 HUB_ID = 1184
 LIVE_LIST, RESULTS_LIST, TABLE_LIST, HIGHLIGHTS_LIST = 5701, 5702, 5703, 5704
@@ -357,7 +357,9 @@ def highlight_layout(focused):
 
 def tab_pills():
     """The tabs, the shown one (its list has focus) white; not buttons: Left
-    and Right on the lists move between them."""
+    and Right on the lists move between them. One label a tab, its colour a
+    variable (VARIABLES): a second, black label shown only on focus was laid
+    out too narrow, off centre and its last letter cut ("Tabl")."""
     out = ''
     for list_id, name in TABS:
         width = 16 * len(name) + 44
@@ -378,20 +380,28 @@ def tab_pills():
                         <width>%(w)d</width><height>48</height>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_detail</font>
-                        <textcolor>FF000000</textcolor>
+                        <textcolor>$VAR[SiloHubTab%(id)d]</textcolor>
                         <label>%(name)s</label>
-                        <visible>Control.HasFocus(%(id)d)</visible>
-                    </control>
-                    <control type="label">
-                        <width>%(w)d</width><height>48</height>
-                        <align>center</align><aligny>center</aligny>
-                        <font>silo_detail</font>
-                        <textcolor>%(text)s</textcolor>
-                        <label>%(name)s</label>
-                        <visible>!Control.HasFocus(%(id)d)</visible>
                     </control>
                 </control>""" % {'w': width, 'id': list_id, 'name': name, 'text': TEXT}
     return out
+
+
+VAR_START, VAR_END = '<!-- Silo Skyline Sports Hub (tools/build_hub.py) -->', '<!-- end Silo Skyline Sports Hub -->'
+
+
+def variables():
+    """Variables.xml's section: each tab's text colour, the theme's focus text
+    (black on Silo's white pill) on the shown one. build_colours doesn't
+    reach Variables.xml, so the colour's name is written here."""
+    out = '    %s\n' % VAR_START
+    for list_id, _ in TABS:
+        out += """    <variable name="SiloHubTab%(id)d">
+        <value condition="Control.HasFocus(%(id)d)">SkylineFocusText</value>
+        <value>%(text)s</value>
+    </variable>
+""" % {'id': list_id, 'text': TEXT}
+    return out + '    %s\n' % VAR_END
 
 
 def to_table():
@@ -520,4 +530,5 @@ def build_hub():
 if __name__ == '__main__':
     with open(os.path.join(ROOT, 'xml', 'Custom_%d_SiloSportsHub.xml' % HUB_ID), 'w', encoding='utf-8') as handle:
         handle.write(build_hub())
-    print('Wrote xml/Custom_%d_SiloSportsHub.xml' % HUB_ID)
+    write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), VAR_START, VAR_END, variables(), '</includes>')
+    print('Wrote xml/Custom_%d_SiloSportsHub.xml and its variables' % HUB_ID)
