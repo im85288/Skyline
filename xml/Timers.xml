@@ -551,7 +551,7 @@
     <timer>
         <name>silo_pause_shown</name>
         <description>Showcase's pause screen has shown since the video paused: Back dismisses it (window 1188, tools/build_showcase.py)</description>
-        <start reset="true">!Skin.HasSetting(SkylineSiloOSD) + Window.IsActive(fullscreenvideo) + !VideoPlayer.Content(LiveTV) + !Player.HasGame + Player.Paused + !Window.IsActive(videoosd) + System.IdleTime(10)</start>
+        <start reset="true">!Skin.HasSetting(SkylineSiloOSD) + Window.IsActive(fullscreenvideo) + !VideoPlayer.Content(LiveTV) + !Player.HasGame + ![String.StartsWith(Player.FilenameAndPath,plugin://plugin.video.youtube) | !String.IsEmpty(Window(Home).Property(plugin.video.youtube.video_id))] + Player.Paused + !Window.IsActive(videoosd) + System.IdleTime(10)</start>
         <stop>!Player.Paused | Window.IsActive(videoosd)</stop>
     </timer>
     <!-- end Silo Skyline Showcase timer -->
