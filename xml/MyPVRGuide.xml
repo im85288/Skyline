@@ -36,35 +36,35 @@
         <!-- The page's own dark under the glass: the picture stops at the rows. -->
         <control type="image">
             <left>72</left><top>528</top><width>1848</width><height>592</height>
-            <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="!Control.HasFocus(51)">Conditional</animation>
+            <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="![Control.HasFocus(51) | ControlGroup(60).HasFocus()]">Conditional</animation>
             <texture colordiffuse="FF2A3445">colors/white.png</texture>
         </control>
         <control type="image">
             <left>72</left><top>528</top><width>328</width><height>592</height>
-            <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="!Control.HasFocus(51)">Conditional</animation>
+            <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="![Control.HasFocus(51) | ControlGroup(60).HasFocus()]">Conditional</animation>
             <!-- Square: a rounded corner let the picture show through as coloured triangles. -->
             <texture colordiffuse="1A485A78">colors/white.png</texture>
         </control>
         <control type="image">
             <left>400</left><top>528</top><width>1520</width><height>592</height>
-            <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="!Control.HasFocus(51)">Conditional</animation>
+            <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="![Control.HasFocus(51) | ControlGroup(60).HasFocus()]">Conditional</animation>
             <texture colordiffuse="1A485A78">colors/white.png</texture>
         </control>
         <!-- The banner's raised edge along the top: a soft glow down from it, a
              dark hairline above a bright rim. -->
         <control type="image">
             <left>72</left><top>528</top><width>1848</width><height>40</height>
-            <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="!Control.HasFocus(51)">Conditional</animation>
+            <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="![Control.HasFocus(51) | ControlGroup(60).HasFocus()]">Conditional</animation>
             <texture flipy="true" colordiffuse="1AFFFFFF">silo/scrim_bottom_white.png</texture>
         </control>
         <control type="image">
             <left>72</left><top>526</top><width>1848</width><height>2</height>
-            <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="!Control.HasFocus(51)">Conditional</animation>
+            <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="![Control.HasFocus(51) | ControlGroup(60).HasFocus()]">Conditional</animation>
             <texture colordiffuse="8C000000">colors/white.png</texture>
         </control>
         <control type="image">
             <left>72</left><top>528</top><width>1848</width><height>2</height>
-            <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="!Control.HasFocus(51)">Conditional</animation>
+            <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="![Control.HasFocus(51) | ControlGroup(60).HasFocus()]">Conditional</animation>
             <texture colordiffuse="B3E6EEFF">colors/white.png</texture>
         </control>
         <!-- A dark fade along the top, so the clock reads over a bright picture. -->
@@ -314,17 +314,18 @@
             <font>silo_meta</font>
             <textcolor>FFEDEDED</textcolor>
             <label>Restart what's on now</label>
-            <visible>!Control.HasFocus(51)</visible>
+            <visible>![Control.HasFocus(51) | ControlGroup(60).HasFocus()]</visible>
             <animation effect="fade" start="0" end="100" time="200">Visible</animation>
             <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
         </control>
         <control type="list" id="52">
             <left>60</left><top>446</top><width>1860</width><height>240</height>
             <orientation>horizontal</orientation>
-            <visible allowhiddenfocus="true">!Control.HasFocus(51)</visible>
+            <visible allowhiddenfocus="true">![Control.HasFocus(51) | ControlGroup(60).HasFocus()]</visible>
             <animation effect="fade" start="0" end="100" time="200">Visible</animation>
             <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
             <ondown>SetFocus(51)</ondown>
+            <onup>SetFocus(63)</onup>
             <scrolltime tween="cubic" easing="out">200</scrolltime>
             <!-- The service keeps the cards ready (silokodi.restart.N.*): a plugin
                  listing took about 5 s to arrive as the guide opened. -->
@@ -1170,10 +1171,84 @@
             </focusedlayout>
         </control>
 
+        <!-- Sky OS 2.0's Day Picker, above the timeline while it (or the row) has
+             focus: Up from the first channel (or the restart row), OK to that day
+             at the same time. Days back only while catch-up works. -->
+        <control type="grouplist" id="60">
+            <left>88</left><top>408</top><width>1744</width><height>52</height>
+            <orientation>horizontal</orientation>
+            <itemgap>14</itemgap>
+            <defaultcontrol>63</defaultcontrol>
+            <visible allowhiddenfocus="true">[Control.HasFocus(51) | ControlGroup(60).HasFocus()]</visible>
+            <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
+            <control type="button" id="61">
+                <width>190</width><height>52</height>
+                <label>$VAR[SiloGuideDayBack2]</label>
+                <font>silo_detail</font>
+                <align>center</align><aligny>center</aligny>
+                <textcolor>FFEDEDED</textcolor>
+                <focusedcolor>SkylineFocusText</focusedcolor>
+                <texturefocus border="26" colordiffuse="SkylineFocus">silo/pill_26.png</texturefocus>
+                <texturenofocus border="26" colordiffuse="E6262A33">silo/pill_26.png</texturenofocus>
+                <onup>noop</onup>
+                <ondown>SetFocus(51)</ondown>
+                <onclick>PVR.EpgGridControl(currentprogramme)</onclick>
+                <onclick>PVR.EpgGridControl(-48)</onclick>
+                <onclick>SetFocus(51)</onclick>
+                <visible>Integer.IsGreater(Container(52).NumItems,0)</visible>
+            </control>
+            <control type="button" id="62">
+                <width>190</width><height>52</height>
+                <label>Yesterday</label>
+                <font>silo_detail</font>
+                <align>center</align><aligny>center</aligny>
+                <textcolor>FFEDEDED</textcolor>
+                <focusedcolor>SkylineFocusText</focusedcolor>
+                <texturefocus border="26" colordiffuse="SkylineFocus">silo/pill_26.png</texturefocus>
+                <texturenofocus border="26" colordiffuse="E6262A33">silo/pill_26.png</texturenofocus>
+                <onup>noop</onup>
+                <ondown>SetFocus(51)</ondown>
+                <onclick>PVR.EpgGridControl(currentprogramme)</onclick>
+                <onclick>PVR.EpgGridControl(-24)</onclick>
+                <onclick>SetFocus(51)</onclick>
+                <visible>Integer.IsGreater(Container(52).NumItems,0)</visible>
+            </control>
+            <control type="button" id="63">
+                <width>190</width><height>52</height>
+                <label>Today</label>
+                <font>silo_detail</font>
+                <align>center</align><aligny>center</aligny>
+                <textcolor>FFEDEDED</textcolor>
+                <focusedcolor>SkylineFocusText</focusedcolor>
+                <texturefocus border="26" colordiffuse="SkylineFocus">silo/pill_26.png</texturefocus>
+                <texturenofocus border="26" colordiffuse="E6262A33">silo/pill_26.png</texturenofocus>
+                <onup>noop</onup>
+                <ondown>SetFocus(51)</ondown>
+                <onclick>PVR.EpgGridControl(currentprogramme)</onclick>
+                <onclick>SetFocus(51)</onclick>
+            </control>
+            <control type="button" id="64">
+                <width>190</width><height>52</height>
+                <label>Tomorrow</label>
+                <font>silo_detail</font>
+                <align>center</align><aligny>center</aligny>
+                <textcolor>FFEDEDED</textcolor>
+                <focusedcolor>SkylineFocusText</focusedcolor>
+                <texturefocus border="26" colordiffuse="SkylineFocus">silo/pill_26.png</texturefocus>
+                <texturenofocus border="26" colordiffuse="E6262A33">silo/pill_26.png</texturenofocus>
+                <onup>noop</onup>
+                <ondown>SetFocus(51)</ondown>
+                <onclick>PVR.EpgGridControl(currentprogramme)</onclick>
+                <onclick>PVR.EpgGridControl(+24)</onclick>
+                <onclick>SetFocus(51)</onclick>
+            </control>
+        </control>
+
         <!-- The timeline: channels down the left, programmes across. -->
         <control type="epggrid" id="51">
             <left>0</left><top>482</top><width>1920</width><height>598</height>
-            <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="!Control.HasFocus(51)">Conditional</animation>
+            <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="![Control.HasFocus(51) | ControlGroup(60).HasFocus()]">Conditional</animation>
             <!-- Kodi's "vertical": channels down, time across (TiviMate's timeline). -->
             <orientation>vertical</orientation>
             <viewtype label="19298">list</viewtype>
@@ -1183,6 +1258,7 @@
                  empty (catch-up offline), it can't take focus, and SetFocus left
                  nothing focused, so the guide stopped answering the arrows. -->
             <onup condition="Integer.IsGreater(Container(52).NumItems,0)">SetFocus(52)</onup>
+            <onup condition="Integer.IsEqual(Container(52).NumItems,0)">SetFocus(63)</onup>
             <scrolltime tween="cubic" easing="out">240</scrolltime>
             <!-- Now: a white line at the current time from the rows down (clear over
                  the time row), its dot at the rows' top; what has aired isn't shaded
@@ -1337,7 +1413,7 @@
              starts clear of it. -->
         <control type="image">
             <left>400</left><top>482</top><width>16</width><height>46</height>
-            <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="!Control.HasFocus(51)">Conditional</animation>
+            <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="![Control.HasFocus(51) | ControlGroup(60).HasFocus()]">Conditional</animation>
             <texture colordiffuse="FF2A3445">colors/white.png</texture>
         </control>
 

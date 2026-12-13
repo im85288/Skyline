@@ -26,7 +26,20 @@ RAIL_SHIFT = 222            # how far the grid sits lower while the row has focu
 ON_RAIL = 'Control.HasFocus(%d)' % RAIL_ID
 # The row's layout (the grid lower) unless the grid has focus: so while the row
 # loads as the guide opens, nothing jumps to full screen and back.
-OFF_GRID = '!Control.HasFocus(%d)' % GRID_ID
+# Sky OS 2.0's Day Picker: a row of days above the timeline (buttons, not a
+# list, so ListItem stays the grid's programme for the details above).
+GUIDE_DAYS_ID = 60           # the grouplist; its buttons 61 to 64
+DAY_TODAY = 63
+DAYS_W, DAYS_GAP = 190, 14
+# Days back only while catch-up works (the restart row has cards): past
+# programmes can't be watched without it. Ahead only tomorrow: the playlist
+# server takes Sky's schedule for today and tomorrow (dmb iptv-playlist).
+CATCHUP_UP = 'Integer.IsGreater(Container(%d).NumItems,0)' % RAIL_ID
+WEEKDAYS = ('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')
+DAYS = ((61, -2, None, CATCHUP_UP), (62, -1, 'Yesterday', CATCHUP_UP), (DAY_TODAY, 0, 'Today', ''),
+        (64, 1, 'Tomorrow', ''))
+ON_DAYS = 'ControlGroup(%d).HasFocus()' % GUIDE_DAYS_ID
+OFF_GRID = '![Control.HasFocus(%d) | %s]' % (GRID_ID, ON_DAYS)
 PILLS_Y = 408               # under the programme's details (Sky Stream's top half)
 GRID_Y = PILLS_Y + 74      # 482: the ruler and 8 rows of 69 end at the screen's foot
 CHANNEL_W = 400             # Sky OS 2.0's: the channel's logo (its name without one); no number (no number keys)
@@ -202,7 +215,46 @@ def variables():
             '        <value condition="Integer.IsGreater(ListItem.Progress,0)">Started at $INFO[ListItem.StartTime]</value>\n'
             '        <value condition="!String.IsEmpty(ListItem.StartTime)">Starts at $INFO[ListItem.StartTime]</value>\n'
             '    </variable>\n'
-            ) % {'lit': lit, 'divider': DIVIDER, 'no_catchup': NO_CATCHUP, 'ended': ENDED, 'on_rail': ON_RAIL, 'rail': RAIL_ID} + stream_variables() + banner_variables() + '    <!-- end Silo Skyline TV guide -->\n'
+            ) % {'lit': lit, 'divider': DIVIDER, 'no_catchup': NO_CATCHUP, 'ended': ENDED, 'on_rail': ON_RAIL, 'rail': RAIL_ID} + day_variables() + stream_variables() + banner_variables() + '    <!-- end Silo Skyline TV guide -->\n'
+
+
+def day_variables():
+    """The Day Picker's day before yesterday: its weekday, from today's."""
+    out = ''
+    for name, shift in (('SiloGuideDayBack2', -2),):
+        out += '    <variable name="%s">\n' % name
+        for n, today in enumerate(WEEKDAYS):
+            out += '        <value condition="String.IsEqual(System.Date(dddd),%s)">%s</value>\n' % (
+                today, WEEKDAYS[(n + shift) % 7][:3])
+        out += '    </variable>\n'
+    return out
+
+
+def day_buttons():
+    """The Day Picker's buttons: OK goes to now, then that many days on (Kodi's
+    EpgGridControl moves the grid from its selected time), and back to the grid."""
+    out = ''
+    for control_id, days, label, visible in DAYS:
+        label = label or '$VAR[SiloGuideDayBack2]'
+        move = ('\n                <onclick>PVR.EpgGridControl(%+d)</onclick>' % (24 * days)) if days else ''
+        out += """
+            <control type="button" id="%(id)d">
+                <width>%(w)d</width><height>52</height>
+                <label>%(label)s</label>
+                <font>silo_detail</font>
+                <align>center</align><aligny>center</aligny>
+                <textcolor>%(text)s</textcolor>
+                <focusedcolor>FF000000</focusedcolor>
+                <texturefocus border="26" colordiffuse="%(text)s">silo/pill_26.png</texturefocus>
+                <texturenofocus border="26" colordiffuse="%(pill_bg)s">silo/pill_26.png</texturenofocus>
+                <onup>noop</onup>
+                <ondown>SetFocus(%(grid)d)</ondown>
+                <onclick>PVR.EpgGridControl(currentprogramme)</onclick>%(move)s
+                <onclick>SetFocus(%(grid)d)</onclick>%(visible)s
+            </control>""" % {'id': control_id, 'w': DAYS_W, 'label': label, 'text': TEXT, 'pill_bg': PILL_BG,
+                             'grid': GRID_ID, 'move': move,
+                             'visible': ('\n                <visible>%s</visible>' % visible) if visible else ''}
+    return out
 
 
 def add_variables():
@@ -581,6 +633,7 @@ def build():
             <animation effect="fade" start="0" end="100" time="200">Visible</animation>
             <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
             <ondown>SetFocus(%(grid)d)</ondown>
+            <onup>SetFocus(%(today)d)</onup>
             <scrolltime tween="cubic" easing="out">200</scrolltime>
             <!-- The service keeps the cards ready (silokodi.restart.N.*): a plugin
                  listing took about 5 s to arrive as the guide opened. -->
@@ -607,6 +660,19 @@ def build():
 %(pill_layouts)s
         </control>
 
+        <!-- Sky OS 2.0's Day Picker, above the timeline while it (or the row) has
+             focus: Up from the first channel (or the restart row), OK to that day
+             at the same time. Days back only while catch-up works. -->
+        <control type="grouplist" id="%(guide_days)d">
+            <left>%(x)d</left><top>%(pills_y)d</top><width>%(days_w)d</width><height>52</height>
+            <orientation>horizontal</orientation>
+            <itemgap>%(days_gap)d</itemgap>
+            <defaultcontrol>%(today)d</defaultcontrol>
+            <visible allowhiddenfocus="true">!%(off_grid)s</visible>
+            <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="160">Hidden</animation>%(day_buttons)s
+        </control>
+
         <!-- The timeline: channels down the left, programmes across. -->
         <control type="epggrid" id="%(grid)d">
             <left>0</left><top>%(grid_y)d</top><width>1920</width><height>%(grid_h)d</height>
@@ -620,6 +686,7 @@ def build():
                  empty (catch-up offline), it can't take focus, and SetFocus left
                  nothing focused, so the guide stopped answering the arrows. -->
             <onup condition="Integer.IsGreater(Container(%(rail)d).NumItems,0)">SetFocus(%(rail)d)</onup>
+            <onup condition="Integer.IsEqual(Container(%(rail)d).NumItems,0)">SetFocus(%(today)d)</onup>
             <scrolltime tween="cubic" easing="out">240</scrolltime>
             <!-- Now: a white line at the current time from the rows down (clear over
                  the time row), its dot at the rows' top; what has aired isn't shaded
@@ -715,7 +782,8 @@ def build():
        'pills_y': PILLS_Y, 'dw': 1000, 'plot_h': 112,
        'vx': 1920 - SAFE_X - GUIDE_VIDEO_W, 'vy': 1080 - 40 - GUIDE_VIDEO_H, 'vw': GUIDE_VIDEO_W, 'vh': GUIDE_VIDEO_H,
        'vbw': GUIDE_VIDEO_W + 8, 'vbh': GUIDE_VIDEO_H + 8,
-       'rail': RAIL_ID, 'on_rail': ON_RAIL, 'off_grid': OFF_GRID, 'shift': RAIL_SHIFT, 'rail_head_y': RAIL_HEAD_Y, 'rail_y': RAIL_Y,
+       'rail': RAIL_ID, 'on_rail': ON_RAIL, 'off_grid': OFF_GRID, 'guide_days': GUIDE_DAYS_ID, 'today': DAY_TODAY,
+       'days_w': 1920 - 2 * SAFE_X, 'days_gap': DAYS_GAP, 'day_buttons': day_buttons(), 'shift': RAIL_SHIFT, 'rail_head_y': RAIL_HEAD_Y, 'rail_y': RAIL_Y,
        # The row's cards from the glass's left edge: no gap there for the picture to show through.
        'rail_x': PANEL_X - 12, 'rail_w': 1920 - PANEL_X + 12, 'rail_h': RAIL_CARD_H + 24, 'slot': RAIL_CARD_W + RAIL_GAP,
        'rail_card': rail_card(False), 'rail_card_focused': rail_card(True), 'rail_items': rail_items(),
@@ -1540,7 +1608,7 @@ TIMERS = '''    <!-- Left and Right in Live TV (KodiConnectForSilo's keymap sets
          once it has loaded, nothing can have focus there: the grid. -->
     <timer>
         <name>silo_guide_rail</name>
-        <start reset="true">Window.IsActive(tvguide) + !Control.HasFocus(%(rail)d) + !Control.HasFocus(%(grid)d) + Integer.IsEqual(Container(%(rail)d).NumItems,0)</start>
+        <start reset="true">Window.IsActive(tvguide) + !Control.HasFocus(%(rail)d) + !Control.HasFocus(%(grid)d) + !ControlGroup(%(guide_days)d).HasFocus() + Integer.IsEqual(Container(%(rail)d).NumItems,0)</start>
         <onstart>SetFocus(%(grid)d)</onstart>
         <stop>true</stop>
     </timer>
@@ -1549,7 +1617,7 @@ TIMERS = '''    <!-- Left and Right in Live TV (KodiConnectForSilo's keymap sets
 
 def add_timers():
     write_section(os.path.join(ROOT, 'xml', 'Timers.xml'), TIMER_START, TIMER_END,
-                  TIMER_START + TIMERS % {'grid': GRID_ID, 'banner_up': BANNER_UP, 'stepped': BANNER_STEPPED, 'rail': RAIL_ID, 'banner_window': BANNER_WINDOW, 'window': OK_ID, 'list': RECENT_LIST, 'idle': OVERLAY_IDLE, 'play': PLAY_PAUSE, 'mini': MINI_ID, 'mini_list': MINI_LIST, 'mini_idle': MINI_IDLE, 'sched': SCHEDULE_ID, 'days': DAYS_ID, 'controls': CONTROLS, 'behind': BEHIND_LIVE,
+                  TIMER_START + TIMERS % {'grid': GRID_ID, 'banner_up': BANNER_UP, 'stepped': BANNER_STEPPED, 'rail': RAIL_ID, 'banner_window': BANNER_WINDOW, 'window': OK_ID, 'list': RECENT_LIST, 'idle': OVERLAY_IDLE, 'play': PLAY_PAUSE, 'mini': MINI_ID, 'mini_list': MINI_LIST, 'mini_idle': MINI_IDLE, 'sched': SCHEDULE_ID, 'days': DAYS_ID, 'guide_days': GUIDE_DAYS_ID, 'controls': CONTROLS, 'behind': BEHIND_LIVE,
                   # The selected programme is ListItem: in the guide's grid Container(51).ListItem is the
                   # channel's programme on now, not the one selected.
                   'grid_iplayer': '[Control.HasFocus(%d) + %s]' % (GRID_ID, IPLAYER_ONLY)}
