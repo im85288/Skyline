@@ -228,6 +228,7 @@
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.1.title)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.1.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.1.logo)]</property>
+                    <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.1.picture)]</property>
                     <property name="tag">$INFO[Window(Home).Property(silokodi.hub.live.1.tag)]</property>
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.1.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.1.score)]</property>
@@ -241,6 +242,7 @@
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.2.title)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.2.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.2.logo)]</property>
+                    <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.2.picture)]</property>
                     <property name="tag">$INFO[Window(Home).Property(silokodi.hub.live.2.tag)]</property>
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.2.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.2.score)]</property>
@@ -254,6 +256,7 @@
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.3.title)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.3.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.3.logo)]</property>
+                    <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.3.picture)]</property>
                     <property name="tag">$INFO[Window(Home).Property(silokodi.hub.live.3.tag)]</property>
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.3.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.3.score)]</property>
@@ -267,6 +270,7 @@
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.4.title)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.4.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.4.logo)]</property>
+                    <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.4.picture)]</property>
                     <property name="tag">$INFO[Window(Home).Property(silokodi.hub.live.4.tag)]</property>
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.4.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.4.score)]</property>
@@ -280,6 +284,7 @@
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.5.title)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.5.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.5.logo)]</property>
+                    <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.5.picture)]</property>
                     <property name="tag">$INFO[Window(Home).Property(silokodi.hub.live.5.tag)]</property>
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.5.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.5.score)]</property>
@@ -293,6 +298,7 @@
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.6.title)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.6.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.6.logo)]</property>
+                    <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.6.picture)]</property>
                     <property name="tag">$INFO[Window(Home).Property(silokodi.hub.live.6.tag)]</property>
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.6.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.6.score)]</property>
@@ -306,6 +312,7 @@
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.7.title)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.7.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.7.logo)]</property>
+                    <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.7.picture)]</property>
                     <property name="tag">$INFO[Window(Home).Property(silokodi.hub.live.7.tag)]</property>
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.7.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.7.score)]</property>
@@ -319,6 +326,7 @@
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.8.title)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.8.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.8.logo)]</property>
+                    <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.8.picture)]</property>
                     <property name="tag">$INFO[Window(Home).Property(silokodi.hub.live.8.tag)]</property>
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.8.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.8.score)]</property>
@@ -332,6 +340,7 @@
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.9.title)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.9.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.9.logo)]</property>
+                    <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.9.picture)]</property>
                     <property name="tag">$INFO[Window(Home).Property(silokodi.hub.live.9.tag)]</property>
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.9.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.9.score)]</property>
@@ -345,6 +354,7 @@
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.10.title)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.10.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.10.logo)]</property>
+                    <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.10.picture)]</property>
                     <property name="tag">$INFO[Window(Home).Property(silokodi.hub.live.10.tag)]</property>
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.10.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.10.score)]</property>
@@ -370,6 +380,12 @@
                             <left>36</left><top>27</top><width>120</width><height>66</height>
                             <aspectratio>keep</aspectratio>
                             <texture background="true">$INFO[ListItem.Property(logo)]</texture>
+                            <visible>String.IsEmpty(ListItem.Property(picture))</visible>
+                        </control>
+                        <control type="image">
+                            <left>16</left><top>15</top><width>160</width><height>90</height>
+                            <aspectratio>scale</aspectratio>
+                            <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[ListItem.Property(picture)]</texture>
                         </control>
                         <control type="label">
                             <left>200</left><top>14</top><width>374</width><height>36</height>
@@ -411,7 +427,7 @@
                             <left>580</left><top>52</top><width>140</width><height>32</height>
                             <align>right</align>
                             <font>silo_card_sub</font>
-                            <textcolor>FFE0262F</textcolor>
+                            <textcolor>B3EDEDED</textcolor>
                             <label>$INFO[ListItem.Property(clock)]</label>
                         </control>
                         <control type="group">
@@ -464,6 +480,12 @@
                             <left>36</left><top>27</top><width>120</width><height>66</height>
                             <aspectratio>keep</aspectratio>
                             <texture background="true">$INFO[ListItem.Property(logo)]</texture>
+                            <visible>String.IsEmpty(ListItem.Property(picture))</visible>
+                        </control>
+                        <control type="image">
+                            <left>16</left><top>15</top><width>160</width><height>90</height>
+                            <aspectratio>scale</aspectratio>
+                            <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[ListItem.Property(picture)]</texture>
                         </control>
                         <control type="label">
                             <left>200</left><top>14</top><width>374</width><height>36</height>
@@ -505,7 +527,7 @@
                             <left>580</left><top>52</top><width>140</width><height>32</height>
                             <align>right</align>
                             <font>silo_card_sub</font>
-                            <textcolor>SkylineFocusText</textcolor>
+                            <textcolor>SkylineFocusTextDim</textcolor>
                             <label>$INFO[ListItem.Property(clock)]</label>
                         </control>
                         <control type="group">

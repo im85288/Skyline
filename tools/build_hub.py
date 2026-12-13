@@ -105,8 +105,9 @@ def list_xml(list_id, row, card, content, layout, left, right):
 
 
 def live_layout(focused):
-    """A live match: the channel's logo on a dark tile, the title, the channel
-    and time left (or when it starts), LIVE or the score and clock, the bar."""
+    """A live match: the programme's picture (else the channel's logo on a dark
+    tile), the title, the channel and time left (or when it starts), LIVE or
+    the score and clock (grey, as the line beside it), the bar."""
     ink = 'FF000000' if focused else TEXT
     soft = 'B3000000' if focused else DIM
     real = '!String.IsEmpty(ListItem.Property(title))'
@@ -121,6 +122,12 @@ def live_layout(focused):
                             <left>36</left><top>27</top><width>120</width><height>66</height>
                             <aspectratio>keep</aspectratio>
                             <texture background="true">$INFO[ListItem.Property(logo)]</texture>
+                            <visible>String.IsEmpty(ListItem.Property(picture))</visible>
+                        </control>
+                        <control type="image">
+                            <left>16</left><top>15</top><width>160</width><height>90</height>
+                            <aspectratio>scale</aspectratio>
+                            <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[ListItem.Property(picture)]</texture>
                         </control>
                         <control type="label">
                             <left>200</left><top>14</top><width>%(tw)d</width><height>36</height>
@@ -180,7 +187,7 @@ def live_layout(focused):
                     </control>""" % {
         'real': real, 'ink': ink, 'soft': soft, 'tw': CW - 200 - 170, 'sw': CW - 200 - 24, 'bw': CW - 200 - 24,
         'track': '33000000' if focused else '33FFFFFF', 'sx': CW - 164, 'bx': CW - 84, 'ux': CW - 164,
-        'clock': ('FF000000' if focused else LIVE_RED), 'badge': live_badge('true', indent='                            ')}
+        'clock': soft, 'badge': live_badge('true', indent='                            ')}
 
 
 def result_layout(focused):
@@ -470,7 +477,7 @@ def build_hub():
     def play(kind):  # close the hub, then play the card's
         return lambda n: ('Dialog.Close(%d)' % HUB_ID, 'RunPlugin($INFO[%s])' % prop('%s.%d.play' % (kind, n)))
     lists = (
-        list_xml(LIVE_LIST, 132, 120, items('live', LIVE, ('title', 'sub', 'logo', 'tag', 'progress', 'score', 'clock'),
+        list_xml(LIVE_LIST, 132, 120, items('live', LIVE, ('title', 'sub', 'logo', 'picture', 'tag', 'progress', 'score', 'clock'),
                                        'No live sport on now', play('live')),
                  live_layout, 'noop', RESULTS_LIST)
         + list_xml(RESULTS_LIST, 116, 104, items(
