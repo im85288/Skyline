@@ -1,0 +1,868 @@
+#!/usr/bin/env python3
+"""Live TV's Sports page (window 1186) and match centre (window 1187).
+
+The Sports page is the Sports Hub full screen, opened from the TV page's
+Sports button (KodiConnectForSilo's sports_hub&full=1), laid out as the TV
+page: the viewer's next match as the hero (Remind me, or Watch while it's
+on, and Match preview), the hub's five tabs under it, and the shown tab's
+cards in a row under those. Down goes hero, tabs, row; Up comes back. The
+tab stays shown wherever the focus is. OK on a card: On TV watches what's
+on (or sets a reminder for what's to come), Fixtures and Results open the
+match centre, Highlights play.
+
+The match centre is one match (KodiConnectForSilo's matchcentre.py, its
+values silokodi.mc.*): the teams, the score (shown: the viewer always knows
+it), how it stands and where; Lineups on a pitch in each side's formation
+with the substitutes who came on, Stats as bars, Timeline (goals, cards and
+substitutions). A fixture's centre has its Remind me (or Watch) button.
+
+The page reads the hub's values (silokodi.hub.*, sportshub.py), so the
+panel (build_hub.py) and the page never disagree.
+
+    python3 tools/build_sports.py
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_hub import DIM, FIXTURES, HIGHLIGHTS, LIVE, OUTCOME, RESULTS, TABLE  # noqa: E402
+from build_tv import LIVE_RED, live_badge, sky_key  # noqa: E402
+from skyline_common import ROOT, SAFE_X, TEXT, write_section  # noqa: E402
+
+PAGE_ID, CENTRE_ID = 1186, 1187
+HERO, REMIND, WATCH, PREVIEW = 5709, 5710, 5711, 5712
+TABS_LIST = 5720
+ON_TV, FIXTURE_ROW, RESULT_ROW, TABLE_ROW, HIGHLIGHT_ROW = 5721, 5722, 5723, 5724, 5725
+ROWS = ((ON_TV, 'On TV'), (FIXTURE_ROW, 'Fixtures'), (RESULT_ROW, 'Results'), (TABLE_ROW, 'Table'),
+        (HIGHLIGHT_ROW, 'Highlights'))
+ACTIONS, ACTION, SECTIONS, STATS_LIST, TIMELINE = 5800, 5802, 5810, 5820, 5830
+BACKGROUND = 'FF0B0E14'
+TILE = 'FF1C2433'
+AWAY = 'FF4A72E8'  # the away side's bars
+CARD_W, CARD_H, CARD_GAP = 432, 243, 28
+ROW_Y = 616
+WIDE = 1920 - SAFE_X  # rows run off the right edge, as the TV page's
+LINES, PER_LINE, SUBS, EVENTS, STATS = 5, 5, 7, 24, 10  # matchcentre.py's places
+PITCH_X, PITCH_Y, PITCH_W, PITCH_H = SAFE_X, 496, 1240, 496
+TABS_HAS = 'Control.HasFocus(%d)' % TABS_LIST
+VAR_START, VAR_END = '<!-- Silo Skyline Sports page (tools/build_sports.py) -->', '<!-- end Silo Skyline Sports page -->'
+
+
+def hub(name):
+    return 'Window(Home).Property(silokodi.hub.%s)' % name
+
+
+def mc(name):
+    return 'Window(Home).Property(silokodi.mc.%s)' % name
+
+
+def tab_shown(n):
+    return 'Integer.IsEqual(Container(%d).CurrentItem,%d)' % (TABS_LIST, n)
+
+
+def static_items(value, kind, count, fields, click=None, empty=None, visible=None):
+    """A list's static items from published places (value(kind.N.field)),
+    each while it has a value; with empty, a last one saying there are none
+    (an empty list can't take focus)."""
+    out = ''
+    for n in range(1, count + 1):
+        first = value('%s.%d.%s' % (kind, n, fields[0]))
+        props = ''.join('\n                    <property name="%s">$INFO[%s]</property>'
+                        % (field, value('%s.%d.%s' % (kind, n, field))) for field in fields)
+        action = ''.join('\n                    <onclick%s>%s</onclick>' % (
+            (' condition="%s"' % a[0], a[1]) if isinstance(a, tuple) else ('', a)) for a in (click(n) if click else ()))
+        shown = '!String.IsEmpty(%s)' % first + (' + %s' % visible(n) if visible else '')
+        out += """
+                <item>
+                    <label>$INFO[%(first)s]</label>%(props)s%(action)s
+                    <visible>%(shown)s</visible>
+                </item>""" % {'first': first, 'props': props, 'action': action, 'shown': shown}
+    if empty:
+        out += """
+                <item>
+                    <label>%(empty)s</label>
+                    <property name="empty">1</property>
+                    <visible>String.IsEmpty(%(first)s)</visible>
+                </item>""" % {'empty': empty, 'first': value('%s.1.%s' % (kind, fields[0]))}
+    return out
+
+
+def label(x, y, w, h, text, font, colour, align='left', extra=''):
+    return """
+                <control type="label">
+                    <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
+                    <align>%s</align><aligny>center</aligny>
+                    <font>%s</font>
+                    <textcolor>%s</textcolor>
+                    <label>%s</label>%s
+                </control>""" % (x, y, w, h, align, font, colour, text, extra)
+
+
+def image(x, y, w, h, texture, colour=None, extra='', aspect=None):
+    return """
+                <control type="image">
+                    <left>%d</left><top>%d</top><width>%d</width><height>%d</height>%s
+                    <texture%s>%s</texture>%s
+                </control>""" % (x, y, w, h, '\n                    <aspectratio>%s</aspectratio>' % aspect if aspect else '',
+                                 ' colordiffuse="%s"' % colour if colour else '', texture, extra)
+
+
+def pill_button(control_id, text, icon, clicks, visible, moves, width=300):
+    """A hero button, as the TV page's: an icon and a label in a pill, white
+    when focused."""
+    return """
+                <control type="group">
+                    <width>%(w)d</width><height>56</height>
+                    <visible>%(visible)s</visible>
+                    <control type="button" id="%(id)d">
+                        <width>%(w)d</width><height>56</height>
+                        <label />
+                        <texturefocus border="28" colordiffuse="%(text)s">silo/pill_28.png</texturefocus>
+                        <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>%(clicks)s
+                        %(moves)s
+                    </control>
+                    <control type="image">
+                        <left>26</left><top>15</top><width>26</width><height>26</height>
+                        <texture colordiffuse="$VAR[SiloSportsButton%(id)d]">%(icon)s</texture>
+                    </control>
+                    <control type="label">
+                        <left>66</left><width>%(lw)d</width><height>56</height>
+                        <aligny>center</aligny>
+                        <font>silo_meta</font>
+                        <textcolor>$VAR[SiloSportsButton%(id)d]</textcolor>
+                        <label>%(label)s</label>
+                    </control>
+                </control>""" % {'id': control_id, 'w': width, 'lw': width - 80, 'text': TEXT, 'icon': icon,
+                                 'label': text, 'visible': visible, 'moves': moves,
+                                 'clicks': ''.join('\n                        <onclick%s>%s</onclick>' % (
+                                     (' condition="%s"' % c[0], c[1]) if isinstance(c, tuple) else ('', c))
+                                     for c in clicks)}
+
+
+def pill_list(list_id, names, x, y, moves, item_w=210):
+    """Tabs (or sections) as a horizontal list of pills: the current one
+    white while the list has focus, lighter while it hasn't (it stays the one
+    shown)."""
+    has = 'Control.HasFocus(%d)' % list_id
+    content = ''.join("""
+                <item><label>%s</label><onclick>noop</onclick></item>""" % name for name in names)
+    pill = lambda colour, cond: image(0, 0, item_w - 16, 52, 'silo/pill_26.png', colour,  # noqa: E731
+                                      '\n                    <visible>%s</visible>' % cond if cond else '').replace(
+        '<texture colordiffuse', '<texture border="26" colordiffuse')
+    text = lambda colour: label(0, 0, item_w - 16, 52, '$INFO[ListItem.Label]', 'silo_detail', colour, 'center')  # noqa
+    return """
+            <control type="list" id="%(id)d">
+                <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>52</height>
+                <orientation>horizontal</orientation>
+                %(moves)s
+                <content>%(content)s
+                </content>
+                <itemlayout width="%(iw)d" height="52">%(rest)s%(rest_text)s
+                </itemlayout>
+                <focusedlayout width="%(iw)d" height="52">%(lit)s%(shown)s%(lit_text)s%(shown_text)s
+                </focusedlayout>
+            </control>""" % {
+        'id': list_id, 'x': x, 'y': y, 'w': item_w * len(names), 'moves': moves, 'content': content, 'iw': item_w,
+        'rest': pill('1FFFFFFF', None), 'rest_text': text(DIM),
+        'lit': pill(TEXT, has), 'shown': pill('47FFFFFF', '!' + has),
+        'lit_text': text('SkylineFocusText').replace('</label>', '</label>\n                    <visible>%s</visible>' % has, 1),
+        'shown_text': text(TEXT).replace('</label>', '</label>\n                    <visible>!%s</visible>' % has, 1)}
+
+
+def row_list(list_id, n, content, layout, moves, orientation='horizontal', width=WIDE, height=CARD_H + 140,
+             item=(CARD_W + CARD_GAP, CARD_H + 120), x=SAFE_X):
+    return """
+            <control type="%(type)s" id="%(id)d">
+                <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
+                <visible allowhiddenfocus="true">%(shown)s</visible>
+                <orientation>%(o)s</orientation>
+                <scrolltime tween="cubic" easing="out">200</scrolltime>
+                %(moves)s
+                <content>%(content)s
+                </content>
+                <itemlayout width="%(iw)d" height="%(ih)d">%(plain)s
+                </itemlayout>
+                <focusedlayout width="%(iw)d" height="%(ih)d">
+                    <control type="group">
+                        <visible>%(has)s</visible>%(lit)s
+                    </control>
+                    <control type="group">
+                        <visible>!%(has)s</visible>%(plain)s
+                    </control>
+                </focusedlayout>
+            </control>""" % {'type': 'list', 'id': list_id, 'x': x, 'y': ROW_Y, 'w': width, 'h': height,
+                             'shown': tab_shown(n), 'o': orientation, 'moves': moves, 'content': content,
+                             'iw': item[0], 'ih': item[1], 'plain': layout(False), 'lit': layout(True),
+                             'has': 'Control.HasFocus(%d)' % list_id}
+
+
+def empty_card(focused):
+    return """
+                    <control type="group">
+                        <visible>!String.IsEmpty(ListItem.Property(empty))</visible>%s%s
+                    </control>""" % (image(0, 0, 1100, 96, 'silo/pill_28.png', TEXT if focused else '1AFFFFFF').replace(
+        '<texture colordiffuse', '<texture border="28" colordiffuse'),
+        label(32, 0, 1040, 96, '$INFO[ListItem.Label]', 'silo_meta', 'FF000000' if focused else DIM))
+
+
+def focus_ring(focused):
+    return image(-6, -6, CARD_W + 12, CARD_H + 12, 'silo/card_landscape_focus.png', TEXT).replace(
+        '<texture colordiffuse', '<texture border="14" colordiffuse') if focused else ''
+
+
+def picture_card(tags):
+    """On TV's and Highlights' card: the picture (else the channel's logo on
+    a tile), LIVE or UPCOMING, the bar, then the title and the line."""
+    def layout(focused):
+        badge = """
+                        <control type="group">
+                            <left>%d</left><top>16</top>
+                            <visible>String.IsEqual(ListItem.Property(tag),LIVE)</visible>%s
+                        </control>""" % (CARD_W - 80, live_badge('true', indent='                            ')) if tags else ''
+        upcoming = label(CARD_W - 196, 14, 180, 32, 'UPCOMING', 'silo_badge', TEXT, 'right',
+                         '\n                    <visible>String.IsEqual(ListItem.Property(tag),UPCOMING)</visible>'
+                         ) if tags else ''
+        return """
+                    <control type="group">
+                        <visible>String.IsEmpty(ListItem.Property(empty))</visible>%(ring)s%(tile)s%(logo)s%(picture)s%(scrim)s%(badge)s%(upcoming)s
+                        <control type="progress">
+                            <left>16</left><top>%(by)d</top><width>%(bw)d</width><height>6</height>
+                            <texturebg colordiffuse="40FFFFFF">colors/white.png</texturebg>
+                            <midtexture colordiffuse="%(text)s">colors/white.png</midtexture>
+                            <info>ListItem.Property(%(bar)s)</info>
+                            <visible>!String.IsEmpty(ListItem.Property(%(bar)s))</visible>
+                        </control>%(title)s%(sub)s
+                    </control>%(empty)s""" % {
+            'ring': focus_ring(focused),
+            'tile': image(0, 0, CARD_W, CARD_H, 'colors/white.png', TILE).replace(
+                '<texture colordiffuse', '<texture diffuse="silo/card_landscape_mask.png" colordiffuse'),
+            'logo': image(116, 62, 200, 120, '$INFO[ListItem.Property(logo)]', None,
+                          '\n                    <visible>String.IsEmpty(ListItem.Property(picture))</visible>', 'keep')
+            .replace('<texture>', '<texture background="true">'),
+            'picture': image(0, 0, CARD_W, CARD_H, '$INFO[ListItem.Property(picture)]', None, '', 'scale').replace(
+                '<texture>', '<texture background="true" diffuse="silo/card_landscape_mask.png">'),
+            'scrim': image(0, 0, CARD_W, 80, 'silo/scrim_bottom.png', '80000000').replace('<texture colordiffuse', '<texture flipy="true" colordiffuse') if tags else '',
+            'badge': badge, 'upcoming': upcoming, 'by': CARD_H - 18, 'bw': CARD_W - 32, 'text': TEXT,
+            'bar': 'progress' if tags else 'percent',
+            'title': label(0, CARD_H + 14, CARD_W, 40, '$INFO[ListItem.Property(title)]', 'silo_card_title',
+                           TEXT if focused else 'E6EDEDED'),
+            'sub': label(0, CARD_H + 54, CARD_W, 34, '$INFO[ListItem.Property(sub)]', 'silo_card_sub', DIM),
+            'empty': empty_card(focused)}
+    return layout
+
+
+def match_card(middle, corner):
+    """Fixtures' and Results' card: the day and competition, both badges with
+    the time (or score) between, the names under them; white when focused."""
+    def layout(focused):
+        ink = 'FF000000' if focused else TEXT
+        soft = 'B3000000' if focused else DIM
+        return """
+                    <control type="group">
+                        <visible>String.IsEmpty(ListItem.Property(empty))</visible>%(tile)s%(line)s%(corner)s%(hb)s%(ab)s%(mid)s%(hn)s%(an)s
+                    </control>%(empty)s""" % {
+            'tile': image(0, 0, CARD_W, CARD_H, 'colors/white.png', TEXT if focused else TILE).replace(
+                '<texture colordiffuse', '<texture diffuse="silo/card_landscape_mask.png" colordiffuse'),
+            'line': label(24, 14, CARD_W - 100, 36, '$INFO[ListItem.Property(line)]', 'silo_card_sub', soft),
+            'corner': corner(focused),
+            'hb': image(40, 64, 104, 104, '$INFO[ListItem.Property(home_badge)]', None, '', 'keep').replace(
+                '<texture>', '<texture background="true">'),
+            'ab': image(CARD_W - 144, 64, 104, 104, '$INFO[ListItem.Property(away_badge)]', None, '', 'keep').replace(
+                '<texture>', '<texture background="true">'),
+            'mid': label(144, 76, CARD_W - 288, 80, '$INFO[ListItem.Property(%s)]' % middle, 'silo_osd_title', ink,
+                         'center'),
+            'hn': label(0, 180, 184, 40, '$INFO[ListItem.Property(home)]', 'silo_card_sub', ink, 'center'),
+            'an': label(CARD_W - 184, 180, 184, 40, '$INFO[ListItem.Property(away)]', 'silo_card_sub', ink, 'center'),
+            'empty': empty_card(focused)}
+    return layout
+
+
+def fixture_corner(focused):
+    return image(CARD_W - 52, 18, 28, 28, 'silo/bell.png', 'FF000000' if focused else TEXT,
+                 '\n                    <visible>!String.IsEmpty(ListItem.Property(reminded))</visible>') + """
+                        <control type="group">
+                            <left>%d</left><top>18</top>
+                            <visible>!String.IsEmpty(ListItem.Property(live))</visible>%s
+                        </control>""" % (CARD_W - 84, live_badge('true', indent='                            '))
+
+
+def result_corner(focused):
+    return ''.join(image(CARD_W - 60, 16, 36, 28, 'silo/badge_solid.png', colour,
+                         '\n                    <visible>String.IsEqual(ListItem.Property(outcome),%s)</visible>' % o)
+                   .replace('<texture colordiffuse', '<texture border="8" colordiffuse')
+                   + label(CARD_W - 60, 16, 36, 28, o, 'silo_badge', 'FFFFFFFF', 'center',
+                           '\n                    <visible>String.IsEqual(ListItem.Property(outcome),%s)</visible>' % o)
+                   for o, colour in OUTCOME.items())
+
+
+# The table's columns: (left, width, field, heading).
+TABLE_W = 1100
+COLUMNS = ((700, 120, 'played', 'P'), (820, 140, 'gd', 'GD'), (960, 110, 'points', 'Pts'))
+
+
+def table_row(focused):
+    ink = 'FF000000' if focused else TEXT
+    soft = 'B3000000' if focused else DIM
+    mine = '!String.IsEmpty(ListItem.Property(mine))'
+    cols = ''.join(label(x, 0, w, 60, '$INFO[ListItem.Property(%s)]' % f, 'silo_meta', ink if f == 'points' else soft,
+                         'right') for x, w, f, _ in COLUMNS)
+    return """
+                    <control type="group">
+                        <visible>String.IsEmpty(ListItem.Property(empty))</visible>%s%s%s%s%s%s
+                    </control>%s""" % (
+        image(0, 2, TABLE_W, 56, 'silo/pill_28.png', TEXT).replace('<texture colordiffuse', '<texture border="28" colordiffuse') if focused else
+        image(0, 2, TABLE_W, 56, 'silo/pill_28.png', '1FFFFFFF', '\n                    <visible>%s</visible>' % mine)
+        .replace('<texture colordiffuse', '<texture border="28" colordiffuse'),
+        label(24, 0, 60, 60, '$INFO[ListItem.Property(rank)]', 'silo_meta', soft, 'right'),
+        image(108, 10, 40, 40, '$INFO[ListItem.Property(badge)]', None, '', 'keep').replace('<texture>', '<texture background="true">'),
+        label(168, 0, 500, 60, '$INFO[ListItem.Property(name)]', 'silo_meta', ink),
+        cols, '', empty_card(focused))
+
+
+def page():
+    n = hub
+    known = '!String.IsEmpty(%s)' % n('next.title')
+    live = '!String.IsEmpty(%s)' % n('next.live')
+    to_tabs = 'SetFocus(%d)' % TABS_LIST
+    button_moves = '<onup>noop</onup><ondown>%s</ondown>' % to_tabs
+    has_preview = '!String.IsEmpty(%s)' % n('next.centre')
+    to_preview = '<onleft>noop</onleft><onright condition="%s">SetFocus(%d)</onright>' \
+        '<onright condition="!%s">noop</onright>' % (has_preview, PREVIEW, has_preview)
+    hero_buttons = (
+        pill_button(REMIND, '$VAR[SiloSportsRemind]', 'silo/bell.png', ['RunPlugin($INFO[%s])' % n('next.remind')],
+                    '!' + live, button_moves + to_preview)
+        + pill_button(WATCH, 'Watch', 'silo/icon_play.png',
+                      ['Dialog.Close(%d)' % PAGE_ID, 'RunPlugin($INFO[%s])' % n('next.watch')], live,
+                      button_moves + to_preview, 220)
+        + pill_button(PREVIEW, 'Match preview', 'silo/icon_info.png', ['RunPlugin($INFO[%s])' % n('next.centre')],
+                      has_preview, button_moves + '<onleft condition="%s">SetFocus(%d)</onleft>'
+                      '<onleft condition="!%s">SetFocus(%d)</onleft><onright>noop</onright>'
+                      % (live, WATCH, live, REMIND), 320))
+    downs = ''.join('<ondown condition="%s">%s</ondown>' % (tab_shown(i + 1), (
+        'SetFocus(%d,$INFO[%s],absolute)' % (TABLE_ROW, n('table.mine')) if list_id == TABLE_ROW else 'SetFocus(%d)' % list_id))
+        for i, (list_id, _) in enumerate(ROWS))
+    tab_moves = '<onup condition="%s">SetFocus(%d)</onup><onup condition="!%s">noop</onup>%s' % (
+        known, HERO, known, downs)
+    row_moves = '<onup>%s</onup><ondown>noop</ondown>' % to_tabs
+
+    def close_play(kind, condition=None):
+        def click(i):
+            play = 'RunPlugin($INFO[%s])' % n('%s.%d.play' % (kind, i))
+            close = 'Dialog.Close(%d)' % PAGE_ID
+            return ((condition(i), close), play) if condition else (close, play)
+        return click
+    centre = lambda kind: lambda i: ('RunPlugin($INFO[%s])' % n('%s.%d.centre' % (kind, i)),)  # noqa: E731
+    on_now = lambda i: 'String.IsEqual(%s,LIVE)' % n('live.%d.tag' % i)  # noqa: E731
+    rows = (
+        row_list(ON_TV, 1, static_items(n, 'live', LIVE, ('title', 'sub', 'logo', 'picture', 'tag', 'progress'),
+                                        close_play('live', on_now), 'No live sport on TV in the next two days'),
+                 picture_card(True), row_moves)
+        + row_list(FIXTURE_ROW, 2, static_items(n, 'fx', FIXTURES, (
+            'home', 'away', 'line', 'time', 'home_badge', 'away_badge', 'reminded', 'live'), centre('fx'),
+            'No fixtures: add your teams in KodiConnectForSilo\'s Live TV settings'),
+            match_card('time', fixture_corner), row_moves)
+        + row_list(RESULT_ROW, 3, static_items(n, 'result', RESULTS, (
+            'home', 'away', 'line', 'score', 'home_badge', 'away_badge', 'outcome'), centre('result'),
+            'No results: add your teams in KodiConnectForSilo\'s Live TV settings'),
+            match_card('score', result_corner), row_moves)
+        + row_list(TABLE_ROW, 4, static_items(n, 'table', TABLE, ('name', 'rank', 'badge', 'played', 'gd', 'points', 'mine'),
+                                              None, 'No table for your team\'s league'),
+                   table_row, '<onup>%s</onup><onleft>noop</onleft><onright>noop</onright>' % to_tabs, 'vertical',
+                   TABLE_W, 1000 - ROW_Y, (TABLE_W, 64))
+        + row_list(HIGHLIGHT_ROW, 5, static_items(n, 'hl', HIGHLIGHTS, ('title', 'sub', 'picture', 'percent'),
+                                                  close_play('hl'), 'No highlights on BBC iPlayer yet'),
+                   picture_card(False), row_moves))
+    headings = ''.join(label(SAFE_X + x, ROW_Y - 44, w, 36, h, 'silo_badge', DIM, 'right') for x, w, _, h in COLUMNS)
+    has = lambda control: 'Control.HasFocus(%d)' % control  # noqa: E731
+    item = lambda field: '!String.IsEmpty(ListItem.Property(%s))' % field  # noqa: E731
+    keys = (sky_key('◀ ▶', 'Tabs', has(TABS_LIST))
+            + sky_key('▼', 'Cards', has(TABS_LIST))
+            + sky_key('OK', 'Watch', has(ON_TV) + ' + String.IsEqual(ListItem.Property(tag),LIVE)')
+            + sky_key('OK', 'Remind me', has(ON_TV) + ' + String.IsEqual(ListItem.Property(tag),UPCOMING)')
+            + sky_key('OK', 'Match centre', '[%s | %s] + !%s' % (has(FIXTURE_ROW), has(RESULT_ROW), item('empty')))
+            + sky_key('OK', 'Play', has(HIGHLIGHT_ROW) + ' + !' + item('empty'))
+            + sky_key('Back', 'Close', 'true'))
+    return PAGE_XML % {
+        'id': PAGE_ID, 'tabs_list': TABS_LIST, 'bg': BACKGROUND, 'x': SAFE_X, 'dim': DIM, 'text': TEXT,
+        'known': known, 'hero': HERO, 'hero_buttons': hero_buttons,
+        'competition': n('next.competition'), 'title': n('next.title'), 'when': n('next.when'),
+        'facts': n('next.facts'), 'channel': n('next.channel'),
+        'home_badge': n('next.home_badge'), 'away_badge': n('next.away_badge'),
+        'tabs': pill_list(TABS_LIST, [name for _, name in ROWS], SAFE_X, 520, tab_moves),
+        'rows': rows, 'league': n('table.name'), 'table_shown': tab_shown(4), 'headings': headings,
+        'lx': SAFE_X + TABLE_W + 80, 'keys': keys}
+
+
+PAGE_XML = """<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated by tools/build_sports.py: edit that, not this. Live TV's Sports page. -->
+<window id="%(id)d" type="dialog">
+    <defaultcontrol always="true">%(tabs_list)d</defaultcontrol>
+    <onload condition="%(known)s">SetFocus(%(hero)d)</onload>
+    <controls>
+        <control type="group">
+            <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+            <animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+            <control type="image">
+                <width>1920</width><height>1080</height>
+                <texture colordiffuse="%(bg)s">colors/white.png</texture>
+            </control>
+            <!-- The hero: the next match. -->
+            <control type="label">
+                <left>%(x)d</left><top>44</top><width>600</width><height>36</height>
+                <font>silo_detail</font>
+                <textcolor>%(dim)s</textcolor>
+                <label>Sports</label>
+            </control>
+            <control type="label">
+                <left>1232</left><top>44</top><width>600</width><height>36</height>
+                <align>right</align>
+                <font>silo_detail</font>
+                <textcolor>%(dim)s</textcolor>
+                <label>$INFO[System.Date(ddd d mmm)]  ·  $INFO[System.Time]</label>
+            </control>
+            <control type="group">
+                <visible>%(known)s</visible>
+                <control type="label">
+                    <left>%(x)d</left><top>118</top><width>900</width><height>36</height>
+                    <font>silo_meta</font>
+                    <textcolor>%(dim)s</textcolor>
+                    <label>Next match$INFO[%(competition)s,  ·  ]</label>
+                </control>
+                <control type="label">
+                    <left>%(x)d</left><top>158</top><width>900</width><height>84</height>
+                    <font>silo_tv_title</font>
+                    <textcolor>%(text)s</textcolor>
+                    <label>$INFO[%(title)s]</label>
+                </control>
+                <control type="label">
+                    <left>%(x)d</left><top>250</top><width>900</width><height>44</height>
+                    <font>silo_row</font>
+                    <textcolor>%(text)s</textcolor>
+                    <label>$INFO[%(when)s]</label>
+                </control>
+                <control type="label">
+                    <left>%(x)d</left><top>300</top><width>900</width><height>36</height>
+                    <font>silo_meta</font>
+                    <textcolor>%(dim)s</textcolor>
+                    <label>$INFO[%(facts)s]</label>
+                </control>
+                <control type="label">
+                    <left>%(x)d</left><top>340</top><width>900</width><height>36</height>
+                    <font>silo_meta</font>
+                    <textcolor>%(dim)s</textcolor>
+                    <label>$INFO[%(channel)s]</label>
+                </control>
+                <control type="grouplist" id="%(hero)d">
+                    <left>%(x)d</left><top>414</top><width>1000</width><height>56</height>
+                    <orientation>horizontal</orientation>
+                    <itemgap>16</itemgap>%(hero_buttons)s
+                </control>
+                <control type="image">
+                    <left>1110</left><top>120</top><width>300</width><height>300</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[%(home_badge)s]</texture>
+                </control>
+                <control type="label">
+                    <left>1410</left><top>120</top><width>100</width><height>300</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_tv_title</font>
+                    <textcolor>%(dim)s</textcolor>
+                    <label>v</label>
+                </control>
+                <control type="image">
+                    <left>1510</left><top>120</top><width>300</width><height>300</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[%(away_badge)s]</texture>
+                </control>
+            </control>
+            <control type="textbox">
+                <left>%(x)d</left><top>200</top><width>900</width><height>140</height>
+                <font>silo_row</font>
+                <textcolor>%(dim)s</textcolor>
+                <label>Add your teams in KodiConnectForSilo's Live TV settings to see their next match, fixtures, results and table here.</label>
+                <visible>!%(known)s</visible>
+            </control>
+            <!-- The tabs, then the shown tab's cards. -->%(tabs)s
+            <control type="group">
+                <visible>%(table_shown)s</visible>%(headings)s
+                <control type="label">
+                    <left>%(lx)d</left><top>616</top><width>500</width><height>40</height>
+                    <font>silo_meta</font>
+                    <textcolor>%(dim)s</textcolor>
+                    <label>$INFO[%(league)s]</label>
+                </control>
+            </control>%(rows)s
+            <control type="grouplist">
+                <left>%(x)d</left><top>1016</top><width>1744</width><height>38</height>
+                <orientation>horizontal</orientation>
+                <itemgap>12</itemgap>
+                <usecontrolcoords>true</usecontrolcoords>%(keys)s
+            </control>
+        </control>
+    </controls>
+</window>
+"""
+
+
+def player_slot(side, line, n, dark):
+    """One player on the pitch: his number in a disc (red dot: came off), his
+    name under it."""
+    field = lambda f: mc('%s.%d.%d.%s' % (side, line, n, f))  # noqa: E731
+    return """
+                    <control type="group">
+                        <width>140</width><height>84</height>
+                        <visible>!String.IsEmpty(%(name)s)</visible>%(disc)s%(no)s%(off)s%(label)s
+                    </control>""" % {
+        'name': field('name'),
+        'disc': image(48, 0, 44, 44, 'silo/avatar_mask.png', 'FF14181F' if dark else TEXT)
+        + (image(46, -2, 48, 48, 'silo/channel_ring.png', TEXT) if dark else ''),
+        'no': label(48, 0, 44, 44, '$INFO[%s]' % field('no'), 'silo_badge', TEXT if dark else 'FF000000', 'center'),
+        'off': image(83, -2, 14, 14, 'silo/avatar_mask.png', LIVE_RED,
+                     '\n                    <visible>!String.IsEmpty(%s)</visible>' % field('off')),
+        'label': label(0, 46, 140, 32, '$INFO[%s]' % field('name'), 'silo_badge', TEXT, 'center')}
+
+
+def pitch():
+    """Both sides in their formations: home from the left (its left wing at
+    the top), away from the right (its left wing at the bottom)."""
+    line = lambda x, y, w, h: image(PITCH_X + x, PITCH_Y + y, w, h, 'colors/white.png', '59FFFFFF')  # noqa: E731
+    box_h, box_w = 240, 150
+    top = (PITCH_H - box_h) // 2
+    out = (image(PITCH_X, PITCH_Y, PITCH_W, PITCH_H, 'colors/white.png', 'FF2B6A3C')
+           + line(0, 0, PITCH_W, 2) + line(0, PITCH_H - 2, PITCH_W, 2) + line(0, 0, 2, PITCH_H)
+           + line(PITCH_W - 2, 0, 2, PITCH_H) + line(PITCH_W // 2 - 1, 0, 2, PITCH_H)
+           + image(PITCH_X + PITCH_W // 2 - 70, PITCH_Y + PITCH_H // 2 - 70, 140, 140, 'silo/avatar_ring.png', '59FFFFFF')
+           + line(0, top, box_w, 2) + line(0, top + box_h, box_w, 2) + line(box_w, top, 2, box_h)
+           + line(PITCH_W - box_w, top, box_w, 2) + line(PITCH_W - box_w, top + box_h, box_w, 2)
+           + line(PITCH_W - box_w, top, 2, box_h))
+    def grouplist(side, line_n, x, visible):
+        centre = x if side == 'home' else PITCH_W - x
+        order = range(1, PER_LINE + 1) if side == 'home' else range(PER_LINE, 0, -1)
+        return """
+                <control type="grouplist">
+                    <left>%d</left><top>%d</top><width>140</width><height>%d</height>
+                    <orientation>vertical</orientation>
+                    <align>center</align><aligny>center</aligny>
+                    <itemgap>0</itemgap>%s%s
+                </control>""" % (PITCH_X + centre - 70, PITCH_Y + 8, PITCH_H - 16,
+                                 '\n                    <visible>%s</visible>' % visible if visible else '',
+                                 ''.join(player_slot(side, line_n, n, dark) for n in order))
+    # The keeper's column, then the lines' spread evenly to near halfway, by how many there are.
+    for side, dark in (('home', False), ('away', True)):
+        out += grouplist(side, 0, 50, None)
+        for count in range(1, LINES + 1):
+            xs = [340] if count == 1 else [160 + i * 360 // (count - 1) for i in range(count)]
+            for line_n, x in enumerate(xs, 1):
+                out += grouplist(side, line_n, x, 'String.IsEqual(%s,%d)' % (mc(side + '_lines'), count))
+    return out
+
+
+def subs_block(side, x):
+    y = PITCH_Y
+    out = label(x, y, 220, 40, '$INFO[%s]' % mc(side), 'silo_meta', TEXT) + label(x, y + 36, 220, 32, 'Came on', 'silo_badge', DIM)
+    for n in range(1, SUBS + 1):
+        out += label(x, y + 34 + 38 * n, 220, 36, '$INFO[%s]  $INFO[%s]' % (mc('%s.sub.%d.minute' % (side, n)),
+                                                                        mc('%s.sub.%d.name' % (side, n))),
+                     'silo_card_sub', DIM)
+    return out
+
+
+def stat_row(focused):
+    del focused
+    return """
+                    <control type="group">%s%s
+                        <control type="progress">
+                            <left>420</left><top>18</top><width>420</width><height>10</height>
+                            <texturebg colordiffuse="%s">colors/white.png</texturebg>
+                            <midtexture colordiffuse="FF262D3A">colors/white.png</midtexture>
+                            <info>ListItem.Property(home_rest)</info>
+                        </control>
+                        <control type="progress">
+                            <left>1080</left><top>18</top><width>420</width><height>10</height>
+                            <texturebg colordiffuse="FF262D3A">colors/white.png</texturebg>
+                            <midtexture colordiffuse="%s">colors/white.png</midtexture>
+                            <info>ListItem.Property(away_share)</info>
+                        </control>%s
+                    </control>""" % (
+        label(260, 0, 140, 46, '$INFO[ListItem.Property(home)]', 'silo_meta', TEXT, 'right'),
+        label(840, 0, 240, 46, '$INFO[ListItem.Label]', 'silo_card_sub', DIM, 'center'), TEXT, AWAY,
+        label(1520, 0, 140, 46, '$INFO[ListItem.Property(away)]', 'silo_meta', TEXT))
+
+
+def event_row(focused):
+    def icons(x):
+        return (image(x + 4, 11, 18, 24, 'colors/white.png', 'FFF5C518',
+                      '\n                    <visible>String.IsEqual(ListItem.Property(kind),yellow)</visible>')
+                + image(x + 4, 11, 18, 24, 'colors/white.png', LIVE_RED,
+                        '\n                    <visible>String.IsEqual(ListItem.Property(kind),red)</visible>')
+                + image(x, 10, 26, 26, 'silo/sports_hub.png', TEXT,
+                        '\n                    <visible>String.IsEqual(ListItem.Property(kind),goal)</visible>')
+                + image(x, 10, 26, 26, 'silo/arrow_up.png', 'FF5FCB7A',
+                        '\n                    <visible>String.IsEqual(ListItem.Property(kind),sub)</visible>'))
+    home = 'String.IsEqual(ListItem.Property(side),home)'
+    text = '$INFO[ListItem.Property(text)]'
+    return """
+                    <control type="group">%s
+                        <control type="group">
+                            <visible>%s</visible>%s%s
+                        </control>
+                        <control type="group">
+                            <visible>!%s</visible>%s%s
+                        </control>%s
+                    </control>""" % (
+        image(0, 2, 1744, 42, 'silo/pill_20.png', '1AFFFFFF').replace(
+            '<texture colordiffuse', '<texture border="20" colordiffuse') if focused else '',
+        home, icons(780), label(0, 0, 764, 46, text, 'silo_meta', TEXT, 'right'),
+        home, icons(938), label(980, 0, 764, 46, text, 'silo_meta', TEXT),
+        label(812, 0, 120, 46, '$INFO[ListItem.Label]', 'silo_card_sub', DIM, 'center'))
+
+
+def centre():
+    m = mc
+    fixture = '!String.IsEmpty(%s)' % m('play')
+    sections = '<onup condition="%s">SetFocus(%d)</onup><onup condition="!%s">noop</onup>' \
+        '<ondown condition="%s">SetFocus(%d)</ondown><ondown condition="!%s">noop</ondown>' % (
+            fixture, ACTION, fixture, 'Integer.IsEqual(Container(%d).CurrentItem,3)' % SECTIONS, TIMELINE,
+            'Integer.IsEqual(Container(%d).CurrentItem,3)' % SECTIONS)
+    action = pill_button(ACTION, '$VAR[SiloCentreAction]', '$VAR[SiloCentreIcon]', [
+        ('!String.IsEmpty(%s)' % m('live'), 'Dialog.Close(%d)' % CENTRE_ID),
+        ('!String.IsEmpty(%s)' % m('live'), 'Dialog.Close(%d)' % PAGE_ID),
+        'RunPlugin($INFO[%s])' % m('play')], fixture,
+        '<onup>noop</onup><ondown>SetFocus(%d)</ondown><onleft>noop</onleft><onright>noop</onright>' % SECTIONS)
+    shown = lambda n: 'Integer.IsEqual(Container(%d).CurrentItem,%d)' % (SECTIONS, n)  # noqa: E731
+    stats = """
+            <control type="list" id="%(id)d">
+                <left>0</left><top>496</top><width>1920</width><height>470</height>
+                <visible>%(shown)s</visible>
+                <orientation>vertical</orientation>
+                <content>%(content)s
+                </content>
+                <itemlayout width="1920" height="46">%(row)s
+                </itemlayout>
+                <focusedlayout width="1920" height="46">%(row)s
+                </focusedlayout>
+            </control>""" % {'id': STATS_LIST, 'shown': shown(2), 'row': stat_row(False),
+                             'content': static_items(m, 'stat', STATS, ('label', 'home', 'away', 'home_rest', 'away_share'))}
+    timeline = """
+            <control type="list" id="%(id)d">
+                <left>%(x)d</left><top>496</top><width>1744</width><height>460</height>
+                <visible allowhiddenfocus="true">%(shown)s</visible>
+                <orientation>vertical</orientation>
+                <onup>SetFocus(%(sections)d)</onup><onleft>noop</onleft><onright>noop</onright>
+                <content>%(content)s
+                </content>
+                <itemlayout width="1744" height="46">%(plain)s
+                </itemlayout>
+                <focusedlayout width="1744" height="46">
+                    <control type="group">
+                        <visible>Control.HasFocus(%(id)d)</visible>%(lit)s
+                    </control>
+                    <control type="group">
+                        <visible>!Control.HasFocus(%(id)d)</visible>%(plain)s
+                    </control>
+                </focusedlayout>
+            </control>""" % {'id': TIMELINE, 'x': SAFE_X, 'shown': shown(3), 'sections': SECTIONS,
+                             'plain': event_row(False), 'lit': event_row(True),
+                             'content': static_items(m, 'ev', EVENTS, ('minute', 'side', 'kind', 'text'))}
+    keys = (sky_key('◀ ▶', 'Lineups, stats, timeline', 'Control.HasFocus(%d)' % SECTIONS)
+            + sky_key('OK', '$VAR[SiloCentreAction]', 'Control.HasFocus(%d)' % ACTION)
+            + sky_key('Back', 'Sports', 'true'))
+    return CENTRE_XML % {
+        'id': CENTRE_ID, 'sections_id': SECTIONS, 'bg': BACKGROUND, 'x': SAFE_X, 'dim': DIM, 'text': TEXT,
+        'competition': m('competition'), 'when': m('when'), 'home': m('home'), 'away': m('away'),
+        'home_badge': m('home_badge'), 'away_badge': m('away_badge'), 'score': m('score'), 'status': m('status'),
+        'venue': m('venue'), 'home_formation': m('home_formation'), 'away_formation': m('away_formation'),
+        'pre': 'String.IsEqual(%s,pre)' % m('state'), 'live_state': 'String.IsEqual(%s,in)' % m('state'),
+        'live_badge': live_badge('true', indent='                    '),
+        'actions': ACTIONS, 'action': action,
+        'sections': pill_list(SECTIONS, ['Lineups', 'Stats', 'Timeline'], SAFE_X, 420, sections),
+        'lineups': shown(1), 'has_lineup': '!String.IsEmpty(%s)' % m('home_lineup'), 'pitch': pitch(),
+        'subs': subs_block('home', 1376) + subs_block('away', 1612),
+        'stats': stats, 'no_stats': '%s + String.IsEmpty(%s)' % (shown(2), m('stat.1.label')),
+        'timeline': timeline, 'no_events': '%s + String.IsEmpty(%s)' % (shown(3), m('ev.1.minute')),
+        'keys': keys}
+
+
+CENTRE_XML = """<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated by tools/build_sports.py: edit that, not this. Live TV's match centre. -->
+<window id="%(id)d" type="dialog">
+    <defaultcontrol always="true">%(sections_id)d</defaultcontrol>
+    <controls>
+        <control type="group">
+            <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+            <animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+            <control type="image">
+                <width>1920</width><height>1080</height>
+                <texture colordiffuse="%(bg)s">colors/white.png</texture>
+            </control>
+            <control type="label">
+                <left>%(x)d</left><top>44</top><width>800</width><height>36</height>
+                <font>silo_detail</font>
+                <textcolor>%(dim)s</textcolor>
+                <label>Sports  ›  Match centre</label>
+            </control>
+            <control type="label">
+                <left>0</left><top>96</top><width>1920</width><height>36</height>
+                <align>center</align>
+                <font>silo_meta</font>
+                <textcolor>%(dim)s</textcolor>
+                <label>$INFO[%(competition)s]$INFO[%(when)s,  ·  ]</label>
+            </control>
+            <!-- The teams, the score (else v) and how it stands. -->
+            <control type="label">
+                <left>%(x)d</left><top>176</top><width>520</width><height>64</height>
+                <align>right</align><aligny>center</aligny>
+                <font>silo_osd_title</font>
+                <textcolor>%(text)s</textcolor>
+                <label>$INFO[%(home)s]</label>
+            </control>
+            <control type="label">
+                <left>%(x)d</left><top>244</top><width>520</width><height>36</height>
+                <align>right</align>
+                <font>silo_meta</font>
+                <textcolor>%(dim)s</textcolor>
+                <label>$INFO[%(home_formation)s]</label>
+            </control>
+            <control type="image">
+                <left>640</left><top>148</top><width>160</width><height>160</height>
+                <aspectratio>keep</aspectratio>
+                <texture background="true">$INFO[%(home_badge)s]</texture>
+            </control>
+            <control type="label">
+                <left>800</left><top>170</top><width>320</width><height>90</height>
+                <align>center</align><aligny>center</aligny>
+                <font>silo_tv_title</font>
+                <textcolor>%(text)s</textcolor>
+                <label>$INFO[%(score)s]</label>
+                <visible>!%(pre)s</visible>
+            </control>
+            <control type="label">
+                <left>800</left><top>170</top><width>320</width><height>90</height>
+                <align>center</align><aligny>center</aligny>
+                <font>silo_tv_title</font>
+                <textcolor>%(dim)s</textcolor>
+                <label>v</label>
+                <visible>%(pre)s</visible>
+            </control>
+            <control type="grouplist">
+                <left>800</left><top>264</top><width>320</width><height>36</height>
+                <orientation>horizontal</orientation>
+                <align>center</align>
+                <itemgap>10</itemgap>
+                <usecontrolcoords>true</usecontrolcoords>
+                <control type="group">
+                    <width>60</width><height>36</height>
+                    <visible>%(live_state)s</visible>
+                    <control type="group">
+                        <top>4</top>%(live_badge)s
+                    </control>
+                </control>
+                <control type="label">
+                    <width>auto</width><height>36</height>
+                    <aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>%(dim)s</textcolor>
+                    <label>$INFO[%(status)s]</label>
+                </control>
+            </control>
+            <control type="image">
+                <left>1120</left><top>148</top><width>160</width><height>160</height>
+                <aspectratio>keep</aspectratio>
+                <texture background="true">$INFO[%(away_badge)s]</texture>
+            </control>
+            <control type="label">
+                <left>1312</left><top>176</top><width>520</width><height>64</height>
+                <aligny>center</aligny>
+                <font>silo_osd_title</font>
+                <textcolor>%(text)s</textcolor>
+                <label>$INFO[%(away)s]</label>
+            </control>
+            <control type="label">
+                <left>1312</left><top>244</top><width>520</width><height>36</height>
+                <font>silo_meta</font>
+                <textcolor>%(dim)s</textcolor>
+                <label>$INFO[%(away_formation)s]</label>
+            </control>
+            <control type="label">
+                <left>0</left><top>304</top><width>1920</width><height>36</height>
+                <align>center</align>
+                <font>silo_meta</font>
+                <textcolor>%(dim)s</textcolor>
+                <label>$INFO[%(venue)s]</label>
+            </control>
+            <!-- A fixture's: Remind me (Reminder set), or Watch while it's on. -->
+            <control type="grouplist" id="%(actions)d">
+                <left>660</left><top>344</top><width>600</width><height>56</height>
+                <orientation>horizontal</orientation>
+                <align>center</align>%(action)s
+            </control>%(sections)s
+            <!-- Lineups -->
+            <control type="group">
+                <visible>%(lineups)s + %(has_lineup)s</visible>%(pitch)s%(subs)s
+            </control>
+            <control type="label">
+                <left>%(x)d</left><top>496</top><width>1744</width><height>60</height>
+                <font>silo_row</font>
+                <textcolor>%(dim)s</textcolor>
+                <label>Lineups show about an hour before kick-off</label>
+                <visible>%(lineups)s + !%(has_lineup)s</visible>
+            </control>
+            <!-- Stats and Timeline -->%(stats)s
+            <control type="label">
+                <left>%(x)d</left><top>496</top><width>1744</width><height>60</height>
+                <font>silo_row</font>
+                <textcolor>%(dim)s</textcolor>
+                <label>Stats show once the match starts</label>
+                <visible>%(no_stats)s</visible>
+            </control>%(timeline)s
+            <control type="label">
+                <left>%(x)d</left><top>496</top><width>1744</width><height>60</height>
+                <font>silo_row</font>
+                <textcolor>%(dim)s</textcolor>
+                <label>Goals, cards and substitutions show once the match starts</label>
+                <visible>%(no_events)s</visible>
+            </control>
+            <control type="grouplist">
+                <left>%(x)d</left><top>1016</top><width>1744</width><height>38</height>
+                <orientation>horizontal</orientation>
+                <itemgap>12</itemgap>
+                <usecontrolcoords>true</usecontrolcoords>%(keys)s
+            </control>
+        </control>
+    </controls>
+</window>
+"""
+
+
+def variables():
+    out = '    %s\n' % VAR_START
+    for control_id in (REMIND, WATCH, PREVIEW, ACTION):
+        out += """    <variable name="SiloSportsButton%(id)d">
+        <value condition="Control.HasFocus(%(id)d)">SkylineFocusText</value>
+        <value>%(text)s</value>
+    </variable>
+""" % {'id': control_id, 'text': TEXT}
+    out += """    <variable name="SiloSportsRemind">
+        <value condition="!String.IsEmpty(%(reminded)s)">Reminder set</value>
+        <value>Remind me</value>
+    </variable>
+    <variable name="SiloCentreAction">
+        <value condition="!String.IsEmpty(%(live)s)">Watch</value>
+        <value condition="!String.IsEmpty(%(mc_reminded)s)">Reminder set</value>
+        <value>Remind me</value>
+    </variable>
+    <variable name="SiloCentreIcon">
+        <value condition="!String.IsEmpty(%(live)s)">silo/icon_play.png</value>
+        <value>silo/bell.png</value>
+    </variable>
+""" % {'reminded': hub('next.reminded'), 'live': mc('live'), 'mc_reminded': mc('reminded')}
+    return out + '    %s\n' % VAR_END
+
+
+if __name__ == '__main__':
+    for window_id, name, build in ((PAGE_ID, 'SiloSports', page), (CENTRE_ID, 'SiloMatchCentre', centre)):
+        with open(os.path.join(ROOT, 'xml', 'Custom_%d_%s.xml' % (window_id, name)), 'w', encoding='utf-8') as handle:
+            handle.write(build())
+    write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), VAR_START, VAR_END, variables(), '</includes>')
+    print('Wrote xml/Custom_%d_SiloSports.xml, xml/Custom_%d_SiloMatchCentre.xml and their variables'
+          % (PAGE_ID, CENTRE_ID))

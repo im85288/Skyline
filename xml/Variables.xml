@@ -10620,17 +10620,36 @@
         <value condition="Control.HasFocus(5704)">SkylineFocusText</value>
         <value>FFEDEDED</value>
     </variable>
-    <variable name="SiloHubButton5710">
+    <!-- end Silo Skyline Sports Hub -->
+    <!-- Silo Skyline Sports page (tools/build_sports.py) -->
+    <variable name="SiloSportsButton5710">
         <value condition="Control.HasFocus(5710)">SkylineFocusText</value>
         <value>FFEDEDED</value>
     </variable>
-    <variable name="SiloHubButton5711">
+    <variable name="SiloSportsButton5711">
         <value condition="Control.HasFocus(5711)">SkylineFocusText</value>
         <value>FFEDEDED</value>
     </variable>
-    <variable name="SiloHubRemind">
+    <variable name="SiloSportsButton5712">
+        <value condition="Control.HasFocus(5712)">SkylineFocusText</value>
+        <value>FFEDEDED</value>
+    </variable>
+    <variable name="SiloSportsButton5802">
+        <value condition="Control.HasFocus(5802)">SkylineFocusText</value>
+        <value>FFEDEDED</value>
+    </variable>
+    <variable name="SiloSportsRemind">
         <value condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.next.reminded))">Reminder set</value>
         <value>Remind me</value>
     </variable>
-    <!-- end Silo Skyline Sports Hub -->
+    <variable name="SiloCentreAction">
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.live))">Watch</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))">Reminder set</value>
+        <value>Remind me</value>
+    </variable>
+    <variable name="SiloCentreIcon">
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.live))">silo/icon_play.png</value>
+        <value>silo/bell.png</value>
+    </variable>
+    <!-- end Silo Skyline Sports page -->
 </includes>
