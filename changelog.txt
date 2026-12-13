@@ -1,5 +1,4 @@
 [B]0.46.3[/B]
-• TV guide: a Day Picker above the timeline, as Sky OS 2.0's: Today and Tomorrow, and Yesterday and the day before while catch-up works. Up from the first channel reaches it; OK goes to that day at the same time
 • TV guide: with catch-up offline, Up from the first channel no longer leaves nothing selected (the arrows stopped working); Up and Down wrap round the channels
 
 [B]0.46.2[/B]

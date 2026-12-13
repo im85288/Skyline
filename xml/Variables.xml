@@ -10180,15 +10180,6 @@
         <value condition="Integer.IsGreater(ListItem.Progress,0)">Started at $INFO[ListItem.StartTime]</value>
         <value condition="!String.IsEmpty(ListItem.StartTime)">Starts at $INFO[ListItem.StartTime]</value>
     </variable>
-    <variable name="SiloGuideDayBack2">
-        <value condition="String.IsEqual(System.Date(dddd),Monday)">Sat</value>
-        <value condition="String.IsEqual(System.Date(dddd),Tuesday)">Sun</value>
-        <value condition="String.IsEqual(System.Date(dddd),Wednesday)">Mon</value>
-        <value condition="String.IsEqual(System.Date(dddd),Thursday)">Tue</value>
-        <value condition="String.IsEqual(System.Date(dddd),Friday)">Wed</value>
-        <value condition="String.IsEqual(System.Date(dddd),Saturday)">Thu</value>
-        <value condition="String.IsEqual(System.Date(dddd),Sunday)">Fri</value>
-    </variable>
     <variable name="SiloBannerQuality">
         <value condition="Player.ChannelPreviewActive + String.Contains(Window(Home).Property(silokodi.tv.uhd),VideoPlayer.ChannelName)">UHD</value>
         <value condition="Player.ChannelPreviewActive">HD</value>
