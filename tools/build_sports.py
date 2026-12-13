@@ -417,9 +417,22 @@ PAGE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <width>1920</width><height>1080</height>
                 <texture colordiffuse="%(bg)s">colors/white.png</texture>
             </control>
+            <!-- My team's latest player photo (ESPN's news), darkened; else faint stripes. -->
+            <control type="image">
+                <width>1920</width><height>1080</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>400</fadetime>
+                <texture background="true">$INFO[Window(Home).Property(silokodi.hub.backdrop)]</texture>
+            </control>
+            <control type="image">
+                <width>1920</width><height>1080</height>
+                <texture colordiffuse="D20D0F12">colors/white.png</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.backdrop))</visible>
+            </control>
             <control type="image">
                 <width>1920</width><height>1080</height>
                 <texture>silo/sports_stripes.png</texture>
+                <visible>String.IsEmpty(Window(Home).Property(silokodi.hub.backdrop))</visible>
             </control>
             <!-- The hero: the next match. -->
             <control type="label">
@@ -807,9 +820,22 @@ CENTRE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <width>1920</width><height>1080</height>
                 <texture colordiffuse="%(bg)s">colors/white.png</texture>
             </control>
+            <!-- My team's latest player photo (ESPN's news), darkened; else faint stripes. -->
+            <control type="image">
+                <width>1920</width><height>1080</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>400</fadetime>
+                <texture background="true">$INFO[Window(Home).Property(silokodi.hub.backdrop)]</texture>
+            </control>
+            <control type="image">
+                <width>1920</width><height>1080</height>
+                <texture colordiffuse="D20D0F12">colors/white.png</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.backdrop))</visible>
+            </control>
             <control type="image">
                 <width>1920</width><height>1080</height>
                 <texture>silo/sports_stripes.png</texture>
+                <visible>String.IsEmpty(Window(Home).Property(silokodi.hub.backdrop))</visible>
             </control>
             <control type="label">
                 <left>%(x)d</left><top>44</top><width>800</width><height>36</height>
