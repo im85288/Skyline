@@ -616,7 +616,10 @@ def build():
             <viewtype label="19298">list</viewtype>
             <timeblocks>%(blocks)d</timeblocks>
             <rulerunit>6</rulerunit>
-            <onup>SetFocus(%(rail)d)</onup>
+            <!-- Up from the first channel to the restart row, only when it has cards:
+                 empty (catch-up offline), it can't take focus, and SetFocus left
+                 nothing focused, so the guide stopped answering the arrows. -->
+            <onup condition="Integer.IsGreater(Container(%(rail)d).NumItems,0)">SetFocus(%(rail)d)</onup>
             <scrolltime tween="cubic" easing="out">240</scrolltime>
             <!-- Now: a white line at the current time from the rows down (clear over
                  the time row), its dot at the rows' top; what has aired isn't shaded
