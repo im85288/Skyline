@@ -33,17 +33,27 @@ ON = '!Skin.HasSetting(%s)' % SETTING
 # The pause screen, as Netflix's: Showcase, a video paused with no key pressed
 # for ten seconds (the OSD closes then, silo_pause_screen); any key hides it.
 PAUSE_IDLE = 10
-PAUSE_SCREEN = ('%s + $EXP[SiloVideoPlayer] + Player.Paused + !Window.IsActive(videoosd) + System.IdleTime(%d)'
-                % (ON, PAUSE_IDLE))
+# Back clears the paused picture of a video with no pause screen (PAUSE_DETAILS):
+# the property stays until it plays again (timer silo_pause_unclear).
+CLEARED = '!String.IsEmpty(Window(Home).Property(silo.pause.clear))'
+PAUSE_SCREEN = ('%s + $EXP[SiloVideoPlayer] + Player.Paused + !Window.IsActive(videoosd) + [System.IdleTime(%d) | %s]'
+                % (ON, PAUSE_IDLE, CLEARED))
 # Back on the pause screen only dismisses it, as Netflix's: KodiConnectForSilo's
 # player keymap sends Back in the video window to this dialog, which lets Kodi
 # have it (leave the video) unless the pause screen was showing.
 PAUSE_BACK = 1188
 # A YouTube video playing (the YouTube add-on names its video in a Home property
-# while it plays). Paused, it keeps its picture clear: no dim or details (the
-# controls still close after PAUSE_IDLE), and Back stops it as before.
+# while it plays).
 YOUTUBE_PLAYING = ('[String.StartsWith(Player.FilenameAndPath,plugin://plugin.video.youtube) | '
                    '!String.IsEmpty(Window(Home).Property(plugin.video.youtube.video_id))]')
+# The pause screen (dim, details) is for films and episodes only. Anything else
+# (YouTube, a file from a share) keeps a clear picture: the controls still
+# close after PAUSE_IDLE, Back while they show clears them, Back once clear
+# is Back (YouTube's stops).
+PAUSE_DETAILS = '[[VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + !%s]' % YOUTUBE_PLAYING
+# Back clears the picture: a plain video paused with its controls showing.
+CLEAR_ON_BACK = ('[%s + Window.IsActive(fullscreenvideo) + !VideoPlayer.Content(LiveTV) + !Player.HasGame + Player.Paused + '
+                 '!%s + !Skin.TimerIsRunning(silo_pause_clear)]' % (ON, PAUSE_DETAILS))
 VIDEO_PLAYER = 'Window.IsActive(fullscreenvideo) + !VideoPlayer.Content(LiveTV) + !Player.HasGame'  # SiloVideoPlayer
 # KodiConnectForSilo's details of what's playing, as its hero and info page show
 # them: an episode's series' ratings and age rating, Silo's badges (Atmos too)
@@ -411,7 +421,7 @@ def pause_screen():
     return '''
 		<control type="group">
 			<visible>$EXP[SiloVideoPlayer]</visible>
-			<visible>$EXP[SiloPauseScreen] + !%(youtube)s</visible>
+			<visible>$EXP[SiloPauseScreen] + %(details)s</visible>
 			<animation effect="fade" start="0" end="100" time="400">Visible</animation>
 			<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
 			<control type="image">
@@ -478,7 +488,7 @@ def pause_screen():
 				<label>$INFO[Player.FinishTime,Ends ,]</label>
 			</control>
 		</control>
-		''' % {'dim': HERO_META, 'text': TEXT, 'plot': TEXT_DIM, 'youtube': YOUTUBE_PLAYING, 'logo': logo(120, 196, 900, 190, 'silo_osd_title'),
+		''' % {'dim': HERO_META, 'text': TEXT, 'plot': TEXT_DIM, 'details': PAUSE_DETAILS, 'logo': logo(120, 196, 900, 190, 'silo_osd_title'),
                'ratings': ratings('\t\t\t\t')}
 
 
@@ -493,10 +503,23 @@ TIMER = '''
     <timer>
         <name>silo_pause_shown</name>
         <description>Showcase's pause screen has shown since the video paused: Back dismisses it (window 1188, tools/build_showcase.py)</description>
-        <start reset="true">%s + %s + !%s + Player.Paused + !Window.IsActive(videoosd) + System.IdleTime(%d)</start>
+        <start reset="true">%s + %s + %s + Player.Paused + !Window.IsActive(videoosd) + System.IdleTime(%d)</start>
         <stop>!Player.Paused | Window.IsActive(videoosd)</stop>
     </timer>
-    ''' % (ON, PAUSE_IDLE, ON, VIDEO_PLAYER, YOUTUBE_PLAYING, PAUSE_IDLE)
+    <timer>
+        <name>silo_pause_clear</name>
+        <description>A video with no pause screen (YouTube, a file) paused and clear of its controls: Back is Back, not clear (window 1188, tools/build_showcase.py)</description>
+        <start reset="true">%s + %s + !%s + Player.Paused + !Window.IsActive(videoosd) + [System.IdleTime(%d) | %s]</start>
+        <stop>!Player.Paused | Window.IsActive(videoosd) | Player.Seeking | Player.HasPerformedSeek(3)</stop>
+    </timer>
+    <timer>
+        <name>silo_pause_unclear</name>
+        <description>The video Back cleared plays again (or stopped): its controls show as usual (tools/build_showcase.py)</description>
+        <start>%s + !Player.Paused</start>
+        <onstart>ClearProperty(silo.pause.clear,home)</onstart>
+        <stop>String.IsEmpty(Window(Home).Property(silo.pause.clear))</stop>
+    </timer>
+    ''' % (ON, PAUSE_IDLE, ON, VIDEO_PLAYER, PAUSE_DETAILS, PAUSE_IDLE, ON, VIDEO_PLAYER, PAUSE_DETAILS, PAUSE_IDLE, CLEARED, CLEARED)
 
 # A Live TV note showing (KodiConnectForSilo's Coming up next, Skyline's
 # window 1182): Back dismisses it, not the channel.
@@ -523,13 +546,16 @@ PAUSE_BACK_WINDOW = '''<?xml version="1.0" encoding="UTF-8"?>
      Kodi's can only time out, after Display channel info's seconds). -->
 <window type="dialog" id="%(id)d">
     <onload condition="!Skin.TimerIsRunning(silo_pause_shown)">Dialog.Close(%(id)d,true)</onload>
-    <onload condition="!Skin.TimerIsRunning(silo_pause_shown) + !VideoPlayer.Content(LiveTV) + !%(stops)s">Action(Back)</onload>
+    <onload condition="!Skin.TimerIsRunning(silo_pause_shown) + !VideoPlayer.Content(LiveTV) + !%(stops)s + !%(clear)s">Action(Back)</onload>
+    <!-- A video with no pause screen (YouTube, a file), paused with its controls
+         showing: Back clears them (the picture as the pause screen's time leaves it). -->
+    <onload condition="%(clear)s">SetProperty(silo.pause.clear,1,home)</onload>
     <!-- A programme from catch-up or BBC iPlayer (iPlayer WWW; the guide's Restart what's on now, the TV page's
          Catch up): stopped, as Live TV is; Kodi's Back went to the guide with it
          still playing, and the guide's Back went back to it. A YouTube video too:
          stopped, back to the YouTube screen it was started from (Kodi's Back left
          it playing behind the YouTube add-on's TV interface). -->
-    <onload condition="!Skin.TimerIsRunning(silo_pause_shown) + !VideoPlayer.Content(LiveTV) + %(stops)s">PlayerControl(Stop)</onload>
+    <onload condition="!Skin.TimerIsRunning(silo_pause_shown) + !VideoPlayer.Content(LiveTV) + %(stops)s + !%(clear)s">PlayerControl(Stop)</onload>
     <onload condition="!Skin.TimerIsRunning(silo_pause_shown) + VideoPlayer.Content(LiveTV) + !%(note)s + !%(banner)s">PlayerControl(Stop)</onload>
     <onload condition="VideoPlayer.Content(LiveTV) + %(note)s">ClearProperty(silokodi.next.title,home)</onload>
     <onload condition="VideoPlayer.Content(LiveTV) + !%(note)s + %(banner)s">SetProperty(silo.live.hidden,$INFO[VideoPlayer.ChannelName],home)</onload>
@@ -538,7 +564,7 @@ PAUSE_BACK_WINDOW = '''<?xml version="1.0" encoding="UTF-8"?>
     <onload>Dialog.Close(%(id)d,true)</onload>
     <controls />
 </window>
-''' % {'id': PAUSE_BACK, 'note': LIVE_NOTE, 'banner': LIVE_BANNER, 'stops': STOPS_ON_BACK}
+''' % {'id': PAUSE_BACK, 'note': LIVE_NOTE, 'banner': LIVE_BANNER, 'stops': STOPS_ON_BACK, 'clear': CLEAR_ON_BACK}
 
 SETTING_BUTTON = '''
 				<control type="button" id="793">

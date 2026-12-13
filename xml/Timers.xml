@@ -551,8 +551,21 @@
     <timer>
         <name>silo_pause_shown</name>
         <description>Showcase's pause screen has shown since the video paused: Back dismisses it (window 1188, tools/build_showcase.py)</description>
-        <start reset="true">!Skin.HasSetting(SkylineSiloOSD) + Window.IsActive(fullscreenvideo) + !VideoPlayer.Content(LiveTV) + !Player.HasGame + ![String.StartsWith(Player.FilenameAndPath,plugin://plugin.video.youtube) | !String.IsEmpty(Window(Home).Property(plugin.video.youtube.video_id))] + Player.Paused + !Window.IsActive(videoosd) + System.IdleTime(10)</start>
+        <start reset="true">!Skin.HasSetting(SkylineSiloOSD) + Window.IsActive(fullscreenvideo) + !VideoPlayer.Content(LiveTV) + !Player.HasGame + [[VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + ![String.StartsWith(Player.FilenameAndPath,plugin://plugin.video.youtube) | !String.IsEmpty(Window(Home).Property(plugin.video.youtube.video_id))]] + Player.Paused + !Window.IsActive(videoosd) + System.IdleTime(10)</start>
         <stop>!Player.Paused | Window.IsActive(videoosd)</stop>
+    </timer>
+    <timer>
+        <name>silo_pause_clear</name>
+        <description>A video with no pause screen (YouTube, a file) paused and clear of its controls: Back is Back, not clear (window 1188, tools/build_showcase.py)</description>
+        <start reset="true">!Skin.HasSetting(SkylineSiloOSD) + Window.IsActive(fullscreenvideo) + !VideoPlayer.Content(LiveTV) + !Player.HasGame + ![[VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + ![String.StartsWith(Player.FilenameAndPath,plugin://plugin.video.youtube) | !String.IsEmpty(Window(Home).Property(plugin.video.youtube.video_id))]] + Player.Paused + !Window.IsActive(videoosd) + [System.IdleTime(10) | !String.IsEmpty(Window(Home).Property(silo.pause.clear))]</start>
+        <stop>!Player.Paused | Window.IsActive(videoosd) | Player.Seeking | Player.HasPerformedSeek(3)</stop>
+    </timer>
+    <timer>
+        <name>silo_pause_unclear</name>
+        <description>The video Back cleared plays again (or stopped): its controls show as usual (tools/build_showcase.py)</description>
+        <start>!String.IsEmpty(Window(Home).Property(silo.pause.clear)) + !Player.Paused</start>
+        <onstart>ClearProperty(silo.pause.clear,home)</onstart>
+        <stop>String.IsEmpty(Window(Home).Property(silo.pause.clear))</stop>
     </timer>
     <!-- end Silo Skyline Showcase timer -->
     <!-- Silo Skyline playback (tools/build_playback.py) -->

@@ -788,7 +788,7 @@
 		<!-- Silo Skyline Showcase pause screen (tools/build_showcase.py) -->
 		<control type="group">
 			<visible>$EXP[SiloVideoPlayer]</visible>
-			<visible>$EXP[SiloPauseScreen] + ![String.StartsWith(Player.FilenameAndPath,plugin://plugin.video.youtube) | !String.IsEmpty(Window(Home).Property(plugin.video.youtube.video_id))]</visible>
+			<visible>$EXP[SiloPauseScreen] + [[VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + ![String.StartsWith(Player.FilenameAndPath,plugin://plugin.video.youtube) | !String.IsEmpty(Window(Home).Property(plugin.video.youtube.video_id))]]</visible>
 			<animation effect="fade" start="0" end="100" time="400">Visible</animation>
 			<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
 			<control type="image">

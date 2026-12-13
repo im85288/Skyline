@@ -10456,7 +10456,7 @@
         <value condition="Control.HasFocus(70045)">Teletext</value>
         <value condition="Control.HasFocus(70047)">3D</value>
     </variable>
-    <expression name="SiloPauseScreen">!Skin.HasSetting(SkylineSiloOSD) + $EXP[SiloVideoPlayer] + Player.Paused + !Window.IsActive(videoosd) + System.IdleTime(10)</expression>
+    <expression name="SiloPauseScreen">!Skin.HasSetting(SkylineSiloOSD) + $EXP[SiloVideoPlayer] + Player.Paused + !Window.IsActive(videoosd) + [System.IdleTime(10) | !String.IsEmpty(Window(Home).Property(silo.pause.clear))]</expression>
     <expression name="SiloShowInfo">[Player.ShowInfo + !PVR.IsPlayingEpgTag]</expression>
     
     <variable name="SkylinePlayerStyle">
