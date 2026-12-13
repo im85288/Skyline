@@ -1,3 +1,7 @@
+[B]0.47.1[/B]
+• Sports Hub: Live now shows each programme's picture (the channel's logo when it has none), and the match clock is grey instead of red. Needs KodiConnectForSilo 0.49.1
+• Sports Hub: the Table tab's name is no longer cut off when it's selected
+
 [B]0.47.0[/B]
 • Live TV: Sports Hub, as Sky Stream's. While sport plays, a Sports Hub button after Restart and Live in the overlay opens a panel beside the match: Live now (other live sport, with the score and clock for football; OK watches), Results (your teams' last matches, scores hidden until OK), Table (your team's league, opening on your team) and Highlights (BBC iPlayer). Needs KodiConnectForSilo 0.49.0
 • TV guide: with catch-up offline, Up from the first channel no longer leaves nothing selected (the arrows stopped working); Up and Down wrap round the channels
