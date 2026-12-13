@@ -1,3 +1,9 @@
+[B]0.48.0[/B]
+• Live TV: a Sports page from the TV page's Sports button. Your next match at the top (Remind me or Watch, Match preview), then On TV, Fixtures, Results, Table and Highlights, over a darkened photo of your team. Needs KodiConnectForSilo 0.50.0
+• Match centre: OK on a result or fixture opens it. Lineups on a pitch in each side's formation, stats, a timeline of goals, cards and substitutions, each side's form, past meetings and the league table around both sides
+• Highlights: only your team's matches, from BBC iPlayer and the club's YouTube channel
+• Sports Hub panel: Results show their scores, and OK opens the match centre
+
 [B]0.47.2[/B]
 • YouTube comments: the comment you're on grows only as much as its text needs. Three lines or fewer keep the usual size, four to seven show them all, and a longer one shows eight and scrolls as before
 
