@@ -1,3 +1,8 @@
+[B]0.46.2[/B]
+• Pause screen: the dimmed "You're watching" screen shows for films and TV episodes only; a paused YouTube video or a file from a share keeps a clear picture
+• Paused YouTube or files: Back while the player's controls show clears them instead of stopping; Back again stops (or leaves) as before
+• Player bar: fast forward and rewind show their speed (2× to 32×) in the play button, and name it below the bar
+
 [B]0.46.1[/B]
 • Emoji show as symbols in the text's colour instead of boxes, everywhere in Skyline (YouTube titles and comments above all); Kodi can't draw them in colour
 • YouTube comments: the comment or reply you're on grows to show up to eight lines, and scrolls through any more
