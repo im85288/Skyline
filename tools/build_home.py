@@ -1736,6 +1736,7 @@ TV_PREVIEWING = 'VideoPlayer.Content(LiveTV) + ' + TV_PAGE
 # It plays as the page's backdrop, where the other pages show a title's art.
 TV_PLAYING = TV_PAGE + ' + Player.HasVideo'
 TV_GUIDE = 4811
+TV_SPORTS = 4813  # the TV hero's Sports: the Sports Hub, full screen (Skyline's window 1184)
 # The hero tells what's playing until a card has focus (then that card's).
 TV_HERO_PLAYING = '%s + [ControlGroup(%d).HasFocus() | String.IsEmpty(Window(Home).Property(silo.row))]' % (
     TV_PLAYING, TV_BUTTONS)
@@ -1819,7 +1820,8 @@ def tv_hero():
     """The TV page's hero buttons, where the other pages' Play and More info
     sit: Watch (what's playing, full screen; else the last channel watched),
     Start again (Apple TV's: the playing programme from its start, where its
-    channel has catch-up) and Guide."""
+    channel has catch-up), Guide and Sports (the Sports Hub, full screen:
+    KodiConnectForSilo's sports_hub&full=1)."""
     on_now = 'Window(Home).Property(silo.tv.1.1.tv.play)'  # Recent channels' first: the last channel watched (tvrows.ROWS)
     restart = '%s + VideoPlayer.Content(LiveTV) + %s' % (TV_PLAYING, TV_ARCHIVE)
     # Left and Right step over Start again when it's hidden.
@@ -1830,7 +1832,7 @@ def tv_hero():
         '\n                        <onfocus condition="Skin.HasSetting(SkylineTvAutoplayWatch) + !Player.HasVideo">'
         'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_preview)</onfocus>'
         % (restart, TV_RESTART, '[%s]' % restart, TV_GUIDE))
-    guide_moves = hero_pill_moves(TV_TAB, 'tv', 'noop', 'noop', TV_TAB) + (
+    guide_moves = hero_pill_moves(TV_TAB, 'tv', 'noop', 'SetFocus(%d)' % TV_SPORTS, TV_TAB) + (
         '\n                        <onleft condition="%s">SetFocus(%d)</onleft>'
         '\n                        <onleft condition="!%s">SetFocus(%d)</onleft>'
         % (restart, TV_RESTART, '[%s]' % restart, TV_WATCH))
@@ -1846,8 +1848,11 @@ def tv_hero():
                       visible=restart)
     guide = hero_pill(TV_GUIDE, 'Guide', 'silo/menu_browse.png', [(None, 'ActivateWindow(TVGuide)')],
                       190, guide_moves)
+    sports = hero_pill(TV_SPORTS, 'Sports', 'silo/sports_hub.png',
+                       [(None, 'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=sports_hub&amp;full=1)')],
+                       200, hero_pill_moves(TV_TAB, 'tv', 'SetFocus(%d)' % TV_GUIDE, 'noop', TV_TAB))
     return '''
-        <!-- The TV page's Watch, Start again and Guide (Up from its top row),
+        <!-- The TV page's Watch, Start again, Guide and Sports (Up from its top row),
              always shown: 16 px under the description (424-500), 20 px above
              the row titles (592), where 540 left them touching. -->
         <control type="grouplist" id="%(id)d">
@@ -1855,8 +1860,9 @@ def tv_hero():
             <width>1000</width><height>56</height>
             <orientation>horizontal</orientation>
             <itemgap>14</itemgap>
-            <visible>%(tv)s</visible>%(watch)s%(again)s%(guide)s
-        </control>''' % {'id': TV_BUTTONS, 'x': SAFE_X, 'tv': TV_PAGE, 'watch': watch, 'again': again, 'guide': guide}
+            <visible>%(tv)s</visible>%(watch)s%(again)s%(guide)s%(sports)s
+        </control>''' % {'id': TV_BUTTONS, 'x': SAFE_X, 'tv': TV_PAGE, 'watch': watch, 'again': again, 'guide': guide,
+                         'sports': sports}
 
 
 def hero_buttons():

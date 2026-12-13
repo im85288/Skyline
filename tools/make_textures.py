@@ -577,6 +577,24 @@ if __name__ == '__main__':
                 hits += ring or inside or seams or patches
         return hits / float(SUB * SUB)
     write_png('sports_hub.png', 64, 64, football)
+    # A bell (the Sports Hub's reminders): a dome widening to its lip, a rim,
+    # a knob on top and the clapper below.
+    def bell(x, y, size=64.0):
+        import math
+        hits = 0
+        for sy in range(SUB):
+            for sx in range(SUB):
+                px = x - 0.5 + (sx + 0.5) / SUB
+                py = y - 0.5 + (sy + 0.5) / SUB
+                c = size / 2
+                dome = (py <= 30 and math.hypot(px - c, py - 30) <= 15) or \
+                    (30 < py <= 45 and abs(px - c) <= 15 + (py - 30) * 0.45)
+                rim = 45 < py <= 50 and abs(px - c) <= 23 - max(0.0, py - 48)
+                knob = math.hypot(px - c, py - 13.5) <= 3.5
+                clapper = math.hypot(px - c, py - 54.5) <= 5
+                hits += dome or rim or knob or clapper
+        return hits / float(SUB * SUB)
+    write_png('bell.png', 64, 64, bell)
     # Player button icons at a button's full size (Kodi stretches a radio
     # button's icon to it), so drawn in its middle: close (an X) and Silo's
     # Options (three sliders, each with a knob).

@@ -10604,6 +10604,10 @@
         <value condition="Control.HasFocus(5701)">SkylineFocusText</value>
         <value>FFEDEDED</value>
     </variable>
+    <variable name="SiloHubTab5705">
+        <value condition="Control.HasFocus(5705)">SkylineFocusText</value>
+        <value>FFEDEDED</value>
+    </variable>
     <variable name="SiloHubTab5702">
         <value condition="Control.HasFocus(5702)">SkylineFocusText</value>
         <value>FFEDEDED</value>
@@ -10615,6 +10619,18 @@
     <variable name="SiloHubTab5704">
         <value condition="Control.HasFocus(5704)">SkylineFocusText</value>
         <value>FFEDEDED</value>
+    </variable>
+    <variable name="SiloHubButton5710">
+        <value condition="Control.HasFocus(5710)">SkylineFocusText</value>
+        <value>FFEDEDED</value>
+    </variable>
+    <variable name="SiloHubButton5711">
+        <value condition="Control.HasFocus(5711)">SkylineFocusText</value>
+        <value>FFEDEDED</value>
+    </variable>
+    <variable name="SiloHubRemind">
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.next.reminded))">Reminder set</value>
+        <value>Remind me</value>
     </variable>
     <!-- end Silo Skyline Sports Hub -->
 </includes>
