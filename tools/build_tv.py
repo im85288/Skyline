@@ -1848,6 +1848,9 @@ def add_live_notes():
 OVERLAY_IDLE = 6
 PLAY_PAUSE, PREV_CHANNEL, NEXT_CHANNEL = 5613, 5611, 5614
 RESTART_PILL, LIVE_PILL, GUIDE_PILL, OPTIONS_PILL = 5615, 5616, 5617, 5619
+# The Sports Hub's (build_hub.py), after Live while sport plays (KodiConnectForSilo's tv.playing_sport).
+SPORTS_PILL = 5623
+SPORT_PLAYING = '!String.IsEmpty(Window(Home).Property(silokodi.tv.playing_sport))'
 SEEK_BAR = 5630
 CHIPS = ((5620, 'Recent', 'recent', 5600, 'recent_channels'),
          (5621, 'On now', 'now', 5601, 'on_now_channels'),
@@ -2308,6 +2311,25 @@ def overlay_badges():
         ('$VAR[SiloLiveFps] FPS', rate)))
 
 
+def sport_or(other, side):
+    """A move to the Sports Hub's button while it shows, else to other."""
+    return ('<on%(s)s condition="%(c)s">%(pill)d</on%(s)s><on%(s)s condition="!%(c)s">%(other)d</on%(s)s>'
+            % {'s': side, 'c': SPORT_PLAYING, 'pill': SPORTS_PILL, 'other': other})
+
+
+def sports_pill(x, down):
+    """The Sports Hub's button, after Live while sport plays: closes the
+    overlay and opens the hub (KodiConnectForSilo publishes it first)."""
+    pill = pill_button(SPORTS_PILL, 'silo/sports_hub.png', 'Sports Hub',
+                       [('Dialog.Close(%d,true)' % OK_ID, ''),
+                        ('RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=sports_hub)', '')],
+                       x, LIVE_PILL, PREV_CHANNEL, SEEK_BAR, down,
+                       after=((RESTART_PILL, 'Restart'), (LIVE_PILL, 'Live')))
+    return pill.replace('<width>%d</width><height>%d</height>' % (PILL, PILL),
+                        '<width>%d</width><height>%d</height>\n                <visible>%s</visible>'
+                        % (PILL, PILL, SPORT_PLAYING), 1)
+
+
 def build_ok():
     centre = (1920 - 3 * BUTTON - 2 * 24) // 2
     left_x, right_x = SAFE_X, 1920 - SAFE_X - 2 * PILL - 16 - opened_by('Options')
@@ -2315,10 +2337,11 @@ def build_ok():
     pills = (pill_button(RESTART_PILL, 'silo/skip_back.png', 'Restart',
                          [('PVR.SeekPercentage(0)', '')], left_x, 'noop', LIVE_PILL, SEEK_BAR, down)
              + pill_button(LIVE_PILL, 'silo/go_live.png', 'Live',  # skip to the live edge (was Kodi's record dot)
-                          
                            [('PVR.SeekPercentage(100)', ''), ('PlayerControl(Play)', 'Player.Paused')],
                            left_x + PILL + 16, RESTART_PILL, PREV_CHANNEL, SEEK_BAR, down,
-                           after=((RESTART_PILL, 'Restart'),))
+                           after=((RESTART_PILL, 'Restart'),)).replace(
+                               '<onright>%d</onright>' % PREV_CHANNEL, sport_or(PREV_CHANNEL, 'right'), 1)
+             + sports_pill(left_x + 2 * (PILL + 16), down)
              + pill_button(GUIDE_PILL, 'osd/fullscreen/buttons/guide.png', 'Guide',
                            [('Dialog.Close(%d,true)' % OK_ID, ''), ('ActivateWindow(TVGuide)', '')],
                            right_x, NEXT_CHANNEL, OPTIONS_PILL, SEEK_BAR, down)
@@ -2337,6 +2360,8 @@ def build_ok():
     for n, (cid, icons, action, caption) in enumerate(steps):
         button = round_button(cid, icons, action, neighbours[n][0], neighbours[n][1], caption=caption,
                               x=centre + n * (BUTTON + 24), down='noop')
+        if cid == PREV_CHANNEL:  # Left: the Sports Hub's button while it shows
+            button = button.replace('<onleft>%d</onleft>' % LIVE_PILL, sport_or(LIVE_PILL, 'left'), 1)
         # round_button names no Up or Down: the bar above, the row's chip below.
         button = button.replace('<onup>noop</onup>', '<onup>%d</onup>' % SEEK_BAR, 1)
         button = button.replace('<ondown>noop</ondown>', down.strip(), 1)

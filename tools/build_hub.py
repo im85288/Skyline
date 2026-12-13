@@ -1,0 +1,516 @@
+#!/usr/bin/env python3
+"""Live TV's Sports Hub (window 1184), as Sky Stream's: a panel at the right
+over a match, opened from the overlay's Sports Hub button while sport plays
+(KodiConnectForSilo's tv.playing_sport). Its tabs are four lists in one place,
+each shown while it has focus: Live now (OK watches), Results (OK shows the
+score), Table (the viewer's team marked) and Highlights (OK plays). Left and
+Right change tab, Up and Down move in it, Back closes. KodiConnectForSilo's
+sportshub.py publishes every value (silokodi.hub.*) and refreshes them while
+the panel is open.
+
+    python3 tools/build_hub.py
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_tv import ACCENT, LIVE_GLASS, LIVE_RED, genre_live, live_badge, sky_key  # noqa: E402
+from skyline_common import ROOT, TEXT  # noqa: E402
+
+HUB_ID = 1184
+LIVE_LIST, RESULTS_LIST, TABLE_LIST, HIGHLIGHTS_LIST = 5701, 5702, 5703, 5704
+TABS = ((LIVE_LIST, 'Live now'), (RESULTS_LIST, 'Results'), (TABLE_LIST, 'Table'), (HIGHLIGHTS_LIST, 'Highlights'))
+LIVE, RESULTS, TABLE, HIGHLIGHTS = 10, 6, 24, 8  # sportshub.py's places
+HUB_X = 1080                 # the panel's left edge: the match keeps the rest
+HUB_W = 1920 - HUB_X
+PAD = 48
+CX, CW = HUB_X + PAD, HUB_W - 2 * PAD   # the content's left and width
+PANEL = 'E6' + LIVE_GLASS[2:]           # Live TV's glass, nearly solid: a panel of text and numbers
+TABS_Y = 188
+LIST_Y = 276
+LIST_H = 1000 - LIST_Y
+DIM = 'B3EDEDED'
+P = 'Window(Home).Property(silokodi.hub.%s)'
+OUTCOME = {'W': 'FF2E9E5B', 'D': 'FF7A8394', 'L': LIVE_RED}
+
+
+def prop(name):
+    return P % name
+
+
+def items(kind, count, fields, empty, click=None):
+    """A list's static items from the published places (silokodi.hub.<kind>.N.*),
+    each while it has a value, and a last one saying there are none: an
+    empty list can't take focus (Left/Right would leave nothing selected)."""
+    out = ''
+    for n in range(1, count + 1):
+        first = prop('%s.%d.%s' % (kind, n, fields[0]))
+        props = ''.join('\n                    <property name="%s">$INFO[%s]</property>'
+                        % (field, prop('%s.%d.%s' % (kind, n, field))) for field in fields)
+        action = ''.join('\n                    <onclick>%s</onclick>' % a for a in (click(n) if click else ()))
+        out += """
+                <item>
+                    <label>$INFO[%(first)s]</label>%(props)s%(action)s
+                    <visible>!String.IsEmpty(%(first)s)</visible>
+                </item>""" % {'first': first, 'props': props, 'action': action}
+    return out + """
+                <item>
+                    <label>%(empty)s</label>
+                    <property name="empty">1</property>
+                    <visible>String.IsEmpty(%(first)s)</visible>
+                </item>""" % {'empty': empty, 'first': prop('%s.1.%s' % (kind, fields[0]))}
+
+
+def empty_line(focused):
+    """The one line of a list with nothing in it."""
+    return """
+                    <control type="label">
+                        <left>24</left><width>%(w)d</width><height>96</height>
+                        <aligny>center</aligny>
+                        <font>silo_meta</font>
+                        <textcolor>%(c)s</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>!String.IsEmpty(ListItem.Property(empty))</visible>
+                    </control>""" % {'w': CW - 48, 'c': 'FF000000' if focused else DIM}
+
+
+def focus_card(height):
+    """The focused row: the skin's white, rounded (the options panel's pill)."""
+    return """
+                    <control type="image">
+                        <width>%d</width><height>%d</height>
+                        <texture border="24" colordiffuse="%s">silo/pill_24.png</texture>
+                    </control>""" % (CW, height, TEXT)
+
+
+def list_xml(list_id, row, card, content, layout, left, right):
+    shown = 'Control.HasFocus(%d)' % list_id
+    return """
+            <control type="list" id="%(id)d">
+                <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
+                <visible allowhiddenfocus="true">%(shown)s</visible>
+                <orientation>vertical</orientation>
+                <scrolltime tween="cubic" easing="out">160</scrolltime>
+                <onleft>%(left)s</onleft><onright>%(right)s</onright>
+                <content>%(content)s
+                </content>
+                <itemlayout height="%(row)d" width="%(w)d">%(plain)s
+                </itemlayout>
+                <focusedlayout height="%(row)d" width="%(w)d">%(focus)s%(lit)s
+                </focusedlayout>
+            </control>""" % {'id': list_id, 'x': CX, 'y': LIST_Y, 'w': CW, 'h': LIST_H, 'shown': shown,
+                             'left': left, 'right': right, 'content': content, 'row': row,
+                             'plain': layout(False) + empty_line(False),
+                             'focus': focus_card(card), 'lit': layout(True) + empty_line(True)}
+
+
+def live_layout(focused):
+    """A live match: the channel's logo on a dark tile, the title, the channel
+    and time left (or when it starts), LIVE or the score and clock, the bar."""
+    ink = 'FF000000' if focused else TEXT
+    soft = 'B3000000' if focused else DIM
+    real = '!String.IsEmpty(ListItem.Property(title))'
+    return """
+                    <control type="group">
+                        <visible>%(real)s</visible>
+                        <control type="image">
+                            <left>16</left><top>15</top><width>160</width><height>90</height>
+                            <texture diffuse="silo/card_landscape_mask.png" colordiffuse="FF1C2433">colors/white.png</texture>
+                        </control>
+                        <control type="image">
+                            <left>36</left><top>27</top><width>120</width><height>66</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture background="true">$INFO[ListItem.Property(logo)]</texture>
+                        </control>
+                        <control type="label">
+                            <left>200</left><top>14</top><width>%(tw)d</width><height>36</height>
+                            <font>silo_card_title</font>
+                            <textcolor>%(ink)s</textcolor>
+                            <label>$INFO[ListItem.Property(title)]</label>
+                        </control>
+                        <!-- The channel and time left: the row's width, short of the clock when ESPN gives one. -->
+                        <control type="label">
+                            <left>200</left><top>52</top><width>%(sw)d</width><height>32</height>
+                            <font>silo_card_sub</font>
+                            <textcolor>%(soft)s</textcolor>
+                            <label>$INFO[ListItem.Property(sub)]</label>
+                            <visible>String.IsEmpty(ListItem.Property(clock))</visible>
+                        </control>
+                        <control type="label">
+                            <left>200</left><top>52</top><width>%(tw)d</width><height>32</height>
+                            <font>silo_card_sub</font>
+                            <textcolor>%(soft)s</textcolor>
+                            <label>$INFO[ListItem.Property(sub)]</label>
+                            <visible>!String.IsEmpty(ListItem.Property(clock))</visible>
+                        </control>
+                        <control type="progress">
+                            <left>200</left><top>96</top><width>%(bw)d</width><height>6</height>
+                            <texturebg colordiffuse="%(track)s">colors/white.png</texturebg>
+                            <midtexture colordiffuse="%(ink)s">colors/white.png</midtexture>
+                            <info>ListItem.Property(progress)</info>
+                            <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
+                        </control>
+                        <!-- ESPN's score and clock, else LIVE (or UPCOMING) -->
+                        <control type="label">
+                            <left>%(sx)d</left><top>10</top><width>140</width><height>40</height>
+                            <align>right</align>
+                            <font>silo_tab</font>
+                            <textcolor>%(ink)s</textcolor>
+                            <label>$INFO[ListItem.Property(score)]</label>
+                        </control>
+                        <control type="label">
+                            <left>%(sx)d</left><top>52</top><width>140</width><height>32</height>
+                            <align>right</align>
+                            <font>silo_card_sub</font>
+                            <textcolor>%(clock)s</textcolor>
+                            <label>$INFO[ListItem.Property(clock)]</label>
+                        </control>
+                        <control type="group">
+                            <left>%(bx)d</left><top>16</top>
+                            <visible>String.IsEmpty(ListItem.Property(score)) + String.IsEqual(ListItem.Property(tag),LIVE)</visible>%(badge)s
+                        </control>
+                        <control type="label">
+                            <left>%(ux)d</left><top>16</top><width>140</width><height>28</height>
+                            <align>right</align><aligny>center</aligny>
+                            <font>silo_badge</font>
+                            <textcolor>%(soft)s</textcolor>
+                            <label>UPCOMING</label>
+                            <visible>String.IsEqual(ListItem.Property(tag),UPCOMING)</visible>
+                        </control>
+                    </control>""" % {
+        'real': real, 'ink': ink, 'soft': soft, 'tw': CW - 200 - 170, 'sw': CW - 200 - 24, 'bw': CW - 200 - 24,
+        'track': '33000000' if focused else '33FFFFFF', 'sx': CW - 164, 'bx': CW - 84, 'ux': CW - 164,
+        'clock': ('FF000000' if focused else LIVE_RED), 'badge': live_badge('true', indent='                            ')}
+
+
+def result_layout(focused):
+    """A result: the date and competition, then home v away with their badges;
+    the score hidden until OK (sportshub's shown), then the team's W, D or L."""
+    ink = 'FF000000' if focused else TEXT
+    soft = 'B3000000' if focused else DIM
+    shown = '!String.IsEmpty(ListItem.Property(shown))'
+    mid = CW // 2
+    chips = ''.join("""
+                        <control type="group">
+                            <left>%(x)d</left><top>14</top>
+                            <visible>%(shown)s + String.IsEqual(ListItem.Property(outcome),%(o)s)</visible>
+                            <control type="image">
+                                <width>36</width><height>28</height>
+                                <texture border="8" colordiffuse="%(c)s">silo/badge_solid.png</texture>
+                            </control>
+                            <control type="label">
+                                <width>36</width><height>28</height>
+                                <align>center</align><aligny>center</aligny>
+                                <font>silo_badge</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>%(o)s</label>
+                            </control>
+                        </control>""" % {'x': CW - 60, 'shown': shown, 'o': o, 'c': c} for o, c in OUTCOME.items())
+    return """
+                    <control type="group">
+                        <visible>String.IsEmpty(ListItem.Property(empty))</visible>
+                        <control type="label">
+                            <left>24</left><top>12</top><width>%(lw)d</width><height>32</height>
+                            <font>silo_card_sub</font>
+                            <textcolor>%(soft)s</textcolor>
+                            <label>$INFO[ListItem.Property(date)]$INFO[ListItem.Property(competition),  ·  ]</label>
+                        </control>%(chips)s
+                        <control type="image">
+                            <left>24</left><top>56</top><width>40</width><height>40</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture background="true">$INFO[ListItem.Property(home_badge)]</texture>
+                        </control>
+                        <control type="label">
+                            <left>76</left><top>56</top><width>%(nw)d</width><height>40</height>
+                            <aligny>center</aligny>
+                            <font>silo_card_title</font>
+                            <textcolor>%(ink)s</textcolor>
+                            <label>$INFO[ListItem.Property(home)]</label>
+                        </control>
+                        <control type="label">
+                            <left>%(sx)d</left><top>56</top><width>140</width><height>40</height>
+                            <align>center</align><aligny>center</aligny>
+                            <font>silo_tab</font>
+                            <textcolor>%(ink)s</textcolor>
+                            <label>$INFO[ListItem.Property(score)]</label>
+                            <visible>%(shown)s</visible>
+                        </control>
+                        <control type="label">
+                            <left>%(sx)d</left><top>56</top><width>140</width><height>40</height>
+                            <align>center</align><aligny>center</aligny>
+                            <font>silo_badge</font>
+                            <textcolor>%(soft)s</textcolor>
+                            <label>%(hint)s</label>
+                            <visible>!%(shown)s</visible>
+                        </control>
+                        <control type="label">
+                            <left>%(ax)d</left><top>56</top><width>%(nw)d</width><height>40</height>
+                            <align>right</align><aligny>center</aligny>
+                            <font>silo_card_title</font>
+                            <textcolor>%(ink)s</textcolor>
+                            <label>$INFO[ListItem.Property(away)]</label>
+                        </control>
+                        <control type="image">
+                            <left>%(abx)d</left><top>56</top><width>40</width><height>40</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture background="true">$INFO[ListItem.Property(away_badge)]</texture>
+                        </control>
+                    </control>""" % {
+        'ink': ink, 'soft': soft, 'shown': shown, 'chips': chips, 'lw': CW - 120, 'nw': mid - 70 - 76 - 8,
+        'sx': mid - 70, 'ax': mid + 70 + 8, 'abx': CW - 64, 'hint': 'Show score' if focused else 'Score hidden'}
+
+
+# The table's columns: (left, width, field, heading).
+COLUMNS = ((410, 90, 'played', 'P'), (500, 100, 'gd', 'GD'), (600, CW - 24 - 600, 'points', 'Pts'))
+
+
+def table_layout(focused):
+    """A league row: rank, badge, team, played, goal difference, points; the
+    viewer's team's in the accent colour."""
+    mine = '!String.IsEmpty(ListItem.Property(mine))'
+    ink = 'FF000000' if focused else TEXT
+    cells = ''.join("""
+                        <control type="label">
+                            <left>%d</left><width>%d</width><height>56</height>
+                            <align>right</align><aligny>center</aligny>
+                            <font>silo_card_sub</font>
+                            <textcolor>%s</textcolor>
+                            <label>$INFO[ListItem.Property(%s)]</label>
+                        </control>""" % (x, w, ink, field) for x, w, field, _ in COLUMNS)
+    marked = '' if focused else """
+                        <control type="image">
+                            <width>%d</width><height>56</height>
+                            <texture border="24" colordiffuse="40%s">silo/pill_24.png</texture>
+                            <visible>%s</visible>
+                        </control>""" % (CW, ACCENT[2:], mine)
+    return """
+                    <control type="group">
+                        <visible>String.IsEmpty(ListItem.Property(empty))</visible>%(marked)s
+                        <control type="label">
+                            <left>12</left><width>48</width><height>56</height>
+                            <align>right</align><aligny>center</aligny>
+                            <font>silo_card_sub</font>
+                            <textcolor>%(soft)s</textcolor>
+                            <label>$INFO[ListItem.Property(rank)]</label>
+                        </control>
+                        <control type="image">
+                            <left>76</left><top>11</top><width>34</width><height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture background="true">$INFO[ListItem.Property(badge)]</texture>
+                        </control>
+                        <control type="label">
+                            <left>126</left><width>280</width><height>56</height>
+                            <aligny>center</aligny>
+                            <font>silo_card_title</font>
+                            <textcolor>%(ink)s</textcolor>
+                            <label>$INFO[ListItem.Property(name)]</label>
+                        </control>%(cells)s
+                    </control>""" % {'marked': marked, 'soft': 'B3000000' if focused else DIM, 'ink': ink,
+                                     'cells': cells}
+
+
+def highlight_layout(focused):
+    """A highlight: its picture, title and length."""
+    ink = 'FF000000' if focused else TEXT
+    soft = 'B3000000' if focused else DIM
+    return """
+                    <control type="group">
+                        <visible>String.IsEmpty(ListItem.Property(empty))</visible>
+                        <control type="image">
+                            <left>16</left><top>15</top><width>160</width><height>90</height>
+                            <texture diffuse="silo/card_landscape_mask.png" colordiffuse="FF1C2433">colors/white.png</texture>
+                        </control>
+                        <control type="image">
+                            <left>16</left><top>15</top><width>160</width><height>90</height>
+                            <aspectratio>scale</aspectratio>
+                            <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[ListItem.Property(picture)]</texture>
+                        </control>
+                        <control type="progress">
+                            <left>24</left><top>95</top><width>144</width><height>4</height>
+                            <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                            <midtexture colordiffuse="%(text)s">colors/white.png</midtexture>
+                            <info>ListItem.Property(percent)</info>
+                            <visible>!String.IsEmpty(ListItem.Property(percent))</visible>
+                        </control>
+                        <control type="textbox">
+                            <left>200</left><top>16</top><width>%(tw)d</width><height>66</height>
+                            <font>silo_card_title</font>
+                            <textcolor>%(ink)s</textcolor>
+                            <label>$INFO[ListItem.Property(title)]</label>
+                            <autoscroll>false</autoscroll>
+                        </control>
+                        <control type="label">
+                            <left>200</left><top>80</top><width>%(tw)d</width><height>30</height>
+                            <font>silo_card_sub</font>
+                            <textcolor>%(soft)s</textcolor>
+                            <label>$INFO[ListItem.Property(sub)]</label>
+                        </control>
+                    </control>""" % {'ink': ink, 'soft': soft, 'tw': CW - 224, 'text': TEXT}
+
+
+def tab_pills():
+    """The tabs, the shown one (its list has focus) white; not buttons: Left
+    and Right on the lists move between them."""
+    out = ''
+    for list_id, name in TABS:
+        width = 16 * len(name) + 44
+        out += """
+                <control type="group">
+                    <width>%(w)d</width><height>48</height>
+                    <control type="image">
+                        <width>%(w)d</width><height>48</height>
+                        <texture border="24" colordiffuse="%(text)s">silo/pill_24.png</texture>
+                        <visible>Control.HasFocus(%(id)d)</visible>
+                    </control>
+                    <control type="image">
+                        <width>%(w)d</width><height>48</height>
+                        <texture border="24" colordiffuse="26FFFFFF">silo/pill_24.png</texture>
+                        <visible>!Control.HasFocus(%(id)d)</visible>
+                    </control>
+                    <control type="label">
+                        <width>%(w)d</width><height>48</height>
+                        <align>center</align><aligny>center</aligny>
+                        <font>silo_detail</font>
+                        <textcolor>FF000000</textcolor>
+                        <label>%(name)s</label>
+                        <visible>Control.HasFocus(%(id)d)</visible>
+                    </control>
+                    <control type="label">
+                        <width>%(w)d</width><height>48</height>
+                        <align>center</align><aligny>center</aligny>
+                        <font>silo_detail</font>
+                        <textcolor>%(text)s</textcolor>
+                        <label>%(name)s</label>
+                        <visible>!Control.HasFocus(%(id)d)</visible>
+                    </control>
+                </control>""" % {'w': width, 'id': list_id, 'name': name, 'text': TEXT}
+    return out
+
+
+def to_table():
+    """Onto the Table tab: on the viewer's team's row."""
+    return 'SetFocus(%d,$INFO[%s],absolute)' % (TABLE_LIST, prop('table.mine'))
+
+
+HUB_XML = """<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated by tools/build_hub.py: edit that, not this. Live TV's Sports Hub. -->
+<window id="%(id)d" type="dialog">
+    <defaultcontrol always="true">%(first)d</defaultcontrol>
+    <!-- Results' scores hide again for the next time. -->%(hide)s
+    <controls>
+        <control type="group">
+            <animation effect="slide" start="%(w)d,0" end="0,0" time="260" tween="cubic" easing="out">WindowOpen</animation>
+            <animation effect="slide" start="0,0" end="%(w)d,0" time="200" tween="cubic" easing="in">WindowClose</animation>
+            <control type="image">
+                <left>%(x)d</left><top>0</top><width>%(w)d</width><height>1080</height>
+                <texture colordiffuse="%(panel)s">colors/white.png</texture>
+            </control>
+            <control type="label">
+                <left>%(cx)d</left><top>48</top><width>%(cw)d</width><height>32</height>
+                <font>silo_detail</font>
+                <textcolor>%(dim)s</textcolor>
+                <label>Sports Hub</label>
+            </control>
+            <!-- The match playing: LIVE, its title, and ESPN's clock (else its times). -->
+            <control type="grouplist">
+                <left>%(cx)d</left><top>88</top><width>%(cw)d</width><height>44</height>
+                <orientation>horizontal</orientation>
+                <itemgap>14</itemgap>
+                <usecontrolcoords>true</usecontrolcoords>
+                <control type="group">
+                    <width>60</width><height>44</height>
+                    <visible>%(on_live)s</visible>
+                    <control type="group">
+                        <top>8</top>%(live)s
+                    </control>
+                </control>
+                <control type="label">
+                    <width>auto</width><height>44</height>
+                    <aligny>center</aligny>
+                    <font>silo_tab</font>
+                    <textcolor>%(text)s</textcolor>
+                    <label>$INFO[%(title)s]</label>
+                </control>
+            </control>
+            <control type="label">
+                <left>%(cx)d</left><top>136</top><width>%(cw)d</width><height>34</height>
+                <font>silo_meta</font>
+                <textcolor>%(dim)s</textcolor>
+                <label>$INFO[%(channel)s]$INFO[%(clock)s,  ·  ]</label>
+            </control>
+            <control type="grouplist">
+                <left>%(cx)d</left><top>%(ty)d</top><width>%(cw)d</width><height>48</height>
+                <orientation>horizontal</orientation>
+                <itemgap>12</itemgap>%(tabs)s
+            </control>
+            <!-- The table's headings: its league, then the columns. -->
+            <control type="group">
+                <left>%(cx)d</left><top>%(hy)d</top>
+                <visible>Control.HasFocus(%(table)d) + !String.IsEmpty(%(league)s)</visible>
+                <control type="label">
+                    <left>126</left><width>280</width><height>30</height>
+                    <font>silo_badge</font>
+                    <textcolor>%(dim)s</textcolor>
+                    <label>$INFO[%(league)s]</label>
+                </control>%(headings)s
+            </control>%(lists)s
+            <control type="grouplist">
+                <left>%(cx)d</left><top>1016</top><width>%(cw)d</width><height>38</height>
+                <orientation>horizontal</orientation>
+                <itemgap>12</itemgap>
+                <usecontrolcoords>true</usecontrolcoords>%(keys)s
+            </control>
+        </control>
+    </controls>
+</window>
+"""
+
+
+def build_hub():
+    def play(kind):  # close the hub, then play the card's
+        return lambda n: ('Dialog.Close(%d)' % HUB_ID, 'RunPlugin($INFO[%s])' % prop('%s.%d.play' % (kind, n)))
+    lists = (
+        list_xml(LIVE_LIST, 132, 120, items('live', LIVE, ('title', 'sub', 'logo', 'tag', 'progress', 'score', 'clock'),
+                                       'No live sport on now', play('live')),
+                 live_layout, 'noop', RESULTS_LIST)
+        + list_xml(RESULTS_LIST, 116, 104, items(
+            'result', RESULTS, ('home', 'away', 'date', 'competition', 'home_badge', 'away_badge', 'score', 'outcome',
+                                'shown'),
+            'No results: add your teams in KodiConnectForSilo\'s Live TV settings',
+            lambda n: ('SetProperty(silokodi.hub.result.%d.shown,1,home)' % n,)),
+            result_layout, LIVE_LIST, to_table())
+        + list_xml(TABLE_LIST, 60, 56, items('table', TABLE, ('name', 'rank', 'badge', 'played', 'gd', 'points', 'mine'),
+                                         'No table for your team\'s league'),
+                   table_layout, RESULTS_LIST, HIGHLIGHTS_LIST)
+        + list_xml(HIGHLIGHTS_LIST, 132, 120, items('hl', HIGHLIGHTS, ('title', 'sub', 'picture', 'percent'),
+                                               'No highlights on BBC iPlayer yet', play('hl')),
+                   highlight_layout, to_table(), 'noop'))
+    headings = ''.join("""
+                <control type="label">
+                    <left>%d</left><width>%d</width><height>30</height>
+                    <align>right</align>
+                    <font>silo_badge</font>
+                    <textcolor>%s</textcolor>
+                    <label>%s</label>
+                </control>""" % (x, w, DIM, heading) for x, w, _, heading in COLUMNS)
+    on = lambda list_id: 'Control.HasFocus(%d)' % list_id  # noqa: E731
+    keys = (sky_key('◀ ▶', 'Tabs', 'true')
+            + sky_key('OK', 'Watch', on(LIVE_LIST) + ' + String.IsEmpty(ListItem.Property(empty))')
+            + sky_key('OK', 'Show score', on(RESULTS_LIST) + ' + String.IsEmpty(ListItem.Property(empty))')
+            + sky_key('OK', 'Play', on(HIGHLIGHTS_LIST) + ' + String.IsEmpty(ListItem.Property(empty))')
+            + sky_key('Back', 'Close', 'true'))
+    hide = ''.join('\n    <onunload>ClearProperty(silokodi.hub.result.%d.shown,home)</onunload>' % n
+                   for n in range(1, RESULTS + 1))
+    return HUB_XML % {'id': HUB_ID, 'first': LIVE_LIST, 'hide': hide, 'x': HUB_X, 'w': HUB_W, 'panel': PANEL,
+                      'cx': CX, 'cw': CW, 'dim': DIM, 'text': TEXT, 'title': prop('title'),
+                      'channel': prop('channel'), 'clock': prop('clock'), 'ty': TABS_Y, 'tabs': tab_pills(),
+                      'hy': LIST_Y - 30, 'table': TABLE_LIST, 'league': prop('table.name'), 'headings': headings,
+                      'lists': lists, 'keys': keys,
+                      'live': live_badge('true', indent='                        '),
+                      'on_live': genre_live('VideoPlayer')}
+
+
+if __name__ == '__main__':
+    with open(os.path.join(ROOT, 'xml', 'Custom_%d_SiloSportsHub.xml' % HUB_ID), 'w', encoding='utf-8') as handle:
+        handle.write(build_hub())
+    print('Wrote xml/Custom_%d_SiloSportsHub.xml' % HUB_ID)

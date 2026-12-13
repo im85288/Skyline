@@ -739,7 +739,7 @@
                     <label />
                     <texturefocus />
                     <texturenofocus border="32" colordiffuse="33FFFFFF">silo/pill_32.png</texturenofocus>
-                    <onleft>5615</onleft><onright>5611</onright>
+                    <onleft>5615</onleft><onright condition="!String.IsEmpty(Window(Home).Property(silokodi.tv.playing_sport))">5623</onright><onright condition="String.IsEmpty(Window(Home).Property(silokodi.tv.playing_sport))">5611</onright>
                     <onup>5630</onup>
                     <ondown>SetFocus(5600,0,absolute)</ondown>
                     <onclick>PVR.SeekPercentage(100)</onclick>
@@ -769,6 +769,48 @@
                     <left>16</left><top>16</top><width>32</width><height>32</height>
                     <texture colordiffuse="FFEDEDED">silo/go_live.png</texture>
                     <visible>!Control.HasFocus(5616)</visible>
+                </control>
+            </control>
+            <control type="group">
+                <left>248</left><top>758</top><width>64</width><height>64</height>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.tv.playing_sport))</visible>
+                <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(5615)">Conditional</animation>
+                <animation effect="slide" end="94,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(5616)">Conditional</animation>
+                <control type="button" id="5623">
+                    <width>64</width><height>64</height>
+                    <label />
+                    <texturefocus />
+                    <texturenofocus border="32" colordiffuse="33FFFFFF">silo/pill_32.png</texturenofocus>
+                    <onleft>5616</onleft><onright>5611</onright>
+                    <onup>5630</onup>
+                    <ondown>SetFocus(5600,0,absolute)</ondown>
+                    <onclick>Dialog.Close(1198,true)</onclick>
+                    <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=sports_hub)</onclick>
+                </control>
+                <control type="group">
+                    <visible>Control.HasFocus(5623)</visible>
+                    <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                    <control type="image">
+                        <width>254</width><height>64</height>
+                        <texture border="32" colordiffuse="SkylineFocus">silo/pill_32.png</texture>
+                    </control>
+                    <control type="label">
+                        <left>62</left><width>186</width><height>64</height>
+                        <aligny>center</aligny>
+                        <font>silo_tab</font>
+                        <textcolor>SkylineFocusText</textcolor>
+                        <label>Sports Hub</label>
+                    </control>
+                </control>
+                <control type="image">
+                    <left>16</left><top>16</top><width>32</width><height>32</height>
+                    <texture colordiffuse="SkylineFocusText">silo/sports_hub.png</texture>
+                    <visible>Control.HasFocus(5623)</visible>
+                </control>
+                <control type="image">
+                    <left>16</left><top>16</top><width>32</width><height>32</height>
+                    <texture colordiffuse="FFEDEDED">silo/sports_hub.png</texture>
+                    <visible>!Control.HasFocus(5623)</visible>
                 </control>
             </control>
             <control type="group">
@@ -857,7 +899,7 @@
                             <width>84</width><height>84</height>
                             <texturefocus colordiffuse="SkylineFocus">silo/round_button.png</texturefocus>
                             <texturenofocus />
-                            <onleft>5616</onleft>
+                            <onleft condition="!String.IsEmpty(Window(Home).Property(silokodi.tv.playing_sport))">5623</onleft><onleft condition="String.IsEmpty(Window(Home).Property(silokodi.tv.playing_sport))">5616</onleft>
                             <onright>5613</onright>
                             <onup>5630</onup>
                             <ondown>SetFocus(5600,0,absolute)</ondown>

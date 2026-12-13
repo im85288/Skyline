@@ -546,6 +546,37 @@ if __name__ == '__main__':
         return hits / float(SUB * SUB)
     write_png('skip_back.png', 64, 64, lambda x, y: skip_ring(x, y, False))
     write_png('skip_forward.png', 64, 64, lambda x, y: skip_ring(x, y, True))
+    # Live TV's Sports Hub button (build_hub.py): a football, a ring with a
+    # pentagon in its middle, a patch on the ring beyond each of its corners
+    # and a seam from the corner to the patch.
+    def football(x, y, size=64.0, stroke=5.0):
+        import math
+        c, r, p = size / 2.0, size * 0.42, size * 0.16
+        corners = [(c + p * math.cos(math.radians(-90 + 72 * k)), c + p * math.sin(math.radians(-90 + 72 * k)))
+                   for k in range(5)]
+
+        def segment(px, py, ax, ay, bx, by):
+            vx, vy = bx - ax, by - ay
+            t = max(0.0, min(1.0, ((px - ax) * vx + (py - ay) * vy) / (vx * vx + vy * vy)))
+            return math.hypot(px - ax - t * vx, py - ay - t * vy)
+        hits = 0
+        for sy in range(SUB):
+            for sx in range(SUB):
+                px = x - 0.5 + (sx + 0.5) / SUB
+                py = y - 0.5 + (sy + 0.5) / SUB
+                ring = abs(math.hypot(px - c, py - c) - r) <= stroke / 2
+                # Inside the pentagon: on the inner side of each edge.
+                inside = all((corners[(k + 1) % 5][0] - corners[k][0]) * (py - corners[k][1])
+                             - (corners[(k + 1) % 5][1] - corners[k][1]) * (px - corners[k][0]) >= 0
+                             for k in range(5))
+                seams = any(segment(px, py, ax, ay, c + (ax - c) * r / p, c + (ay - c) * r / p) <= stroke / 2 - 1
+                            for ax, ay in corners)
+                patches = math.hypot(px - c, py - c) <= r and any(
+                    math.hypot(px - (c + (ax - c) * r / p), py - (c + (ay - c) * r / p)) <= size * 0.15
+                    for ax, ay in corners)
+                hits += ring or inside or seams or patches
+        return hits / float(SUB * SUB)
+    write_png('sports_hub.png', 64, 64, football)
     # Player button icons at a button's full size (Kodi stretches a radio
     # button's icon to it), so drawn in its middle: close (an X) and Silo's
     # Options (three sliders, each with a knob).
