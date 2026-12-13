@@ -1,3 +1,6 @@
+[B]0.47.2[/B]
+• YouTube comments: the comment you're on grows only as much as its text needs. Three lines or fewer keep the usual size, four to seven show them all, and a longer one shows eight and scrolls as before
+
 [B]0.47.1[/B]
 • Sports Hub: Live now shows each programme's picture (the channel's logo when it has none), and the match clock is grey instead of red. Needs KodiConnectForSilo 0.49.1
 • Sports Hub: the Table tab's name is no longer cut off when it's selected
