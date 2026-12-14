@@ -153,6 +153,7 @@
                         <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.mc.play)])</onclick>
                         <onup>noop</onup><ondown>SetFocus(5810)</ondown><onleft>noop</onleft><onright>noop</onright>
                     </control>
+
                     <control type="image">
                         <left>26</left><top>15</top><width>26</width><height>26</height>
                         <texture colordiffuse="$VAR[SiloSportsButton5802]">$VAR[SiloCentreIcon]</texture>

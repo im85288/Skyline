@@ -10634,6 +10634,10 @@
         <value condition="Control.HasFocus(5712)">SkylineFocusText</value>
         <value>FFEDEDED</value>
     </variable>
+    <variable name="SiloSportsButton5713">
+        <value condition="Control.HasFocus(5713)">SkylineFocusText</value>
+        <value>FFEDEDED</value>
+    </variable>
     <variable name="SiloSportsButton5802">
         <value condition="Control.HasFocus(5802)">SkylineFocusText</value>
         <value>FFEDEDED</value>

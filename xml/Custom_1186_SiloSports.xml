@@ -87,8 +87,9 @@
                         <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
                         <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>
                         <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.next.remind)])</onclick>
-                        <onup>noop</onup><ondown>SetFocus(5720)</ondown><onleft>noop</onleft><onright condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.next.centre))">SetFocus(5712)</onright><onright condition="String.IsEmpty(Window(Home).Property(silokodi.hub.next.centre))">noop</onright>
+                        <onup>noop</onup><ondown>SetFocus(5720)</ondown><onleft>noop</onleft><onright condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.next.centre))">SetFocus(5712)</onright><onright condition="String.IsEmpty(Window(Home).Property(silokodi.hub.next.centre))">SetFocus(5713)</onright>
                     </control>
+
                     <control type="image">
                         <left>26</left><top>15</top><width>26</width><height>26</height>
                         <texture colordiffuse="$VAR[SiloSportsButton5710]">silo/bell.png</texture>
@@ -111,8 +112,9 @@
                         <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>
                         <onclick>Dialog.Close(1186)</onclick>
                         <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.next.watch)])</onclick>
-                        <onup>noop</onup><ondown>SetFocus(5720)</ondown><onleft>noop</onleft><onright condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.next.centre))">SetFocus(5712)</onright><onright condition="String.IsEmpty(Window(Home).Property(silokodi.hub.next.centre))">noop</onright>
+                        <onup>noop</onup><ondown>SetFocus(5720)</ondown><onleft>noop</onleft><onright condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.next.centre))">SetFocus(5712)</onright><onright condition="String.IsEmpty(Window(Home).Property(silokodi.hub.next.centre))">SetFocus(5713)</onright>
                     </control>
+
                     <control type="image">
                         <left>26</left><top>15</top><width>26</width><height>26</height>
                         <texture colordiffuse="$VAR[SiloSportsButton5711]">silo/icon_play.png</texture>
@@ -134,8 +136,9 @@
                         <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
                         <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>
                         <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.next.centre)])</onclick>
-                        <onup>noop</onup><ondown>SetFocus(5720)</ondown><onleft condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.next.live))">SetFocus(5711)</onleft><onleft condition="String.IsEmpty(Window(Home).Property(silokodi.hub.next.live))">SetFocus(5710)</onleft><onright>noop</onright>
+                        <onup>noop</onup><ondown>SetFocus(5720)</ondown><onleft condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.next.live))">SetFocus(5711)</onleft><onleft condition="String.IsEmpty(Window(Home).Property(silokodi.hub.next.live))">SetFocus(5710)</onleft><onright>SetFocus(5713)</onright>
                     </control>
+
                     <control type="image">
                         <left>26</left><top>15</top><width>26</width><height>26</height>
                         <texture colordiffuse="$VAR[SiloSportsButton5712]">silo/icon_info.png</texture>
@@ -146,6 +149,31 @@
                         <font>silo_meta</font>
                         <textcolor>$VAR[SiloSportsButton5712]</textcolor>
                         <label>Match preview</label>
+                    </control>
+                </control>
+                <control type="group">
+                    <width>250</width><height>56</height>
+                    <visible>true</visible>
+                    <control type="button" id="5713">
+                        <width>250</width><height>56</height>
+                        <label />
+                        <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
+                        <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>
+                        <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=sports_team)</onclick>
+                        <onup>noop</onup><ondown>SetFocus(5720)</ondown><onleft condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.next.centre))">SetFocus(5712)</onleft><onleft condition="String.IsEmpty(Window(Home).Property(silokodi.hub.next.centre)) + !String.IsEmpty(Window(Home).Property(silokodi.hub.next.live))">SetFocus(5711)</onleft><onleft condition="String.IsEmpty(Window(Home).Property(silokodi.hub.next.centre)) + String.IsEmpty(Window(Home).Property(silokodi.hub.next.live))">SetFocus(5710)</onleft><onright>noop</onright>
+                    </control>
+
+                    <control type="image">
+                        <left>20</left><top>10</top><width>36</width><height>36</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[Window(Home).Property(silokodi.hub.team.badge)]</texture>
+                    </control>
+                    <control type="label">
+                        <left>66</left><width>170</width><height>56</height>
+                        <aligny>center</aligny>
+                        <font>silo_meta</font>
+                        <textcolor>$VAR[SiloSportsButton5713]</textcolor>
+                        <label>Your team</label>
                     </control>
                 </control>
                 </control>

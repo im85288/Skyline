@@ -30,7 +30,7 @@ from build_tv import LIVE_RED, live_badge, sky_key  # noqa: E402
 from skyline_common import ROOT, SAFE_X, TEXT, TITLE_DIM, focus_sheen, focus_zoom, write_section  # noqa: E402
 
 PAGE_ID, CENTRE_ID = 1186, 1187
-HERO, REMIND, WATCH, PREVIEW = 5709, 5710, 5711, 5712
+HERO, REMIND, WATCH, PREVIEW, TEAM = 5709, 5710, 5711, 5712, 5713
 TABS_LIST = 5720
 ON_TV, FIXTURE_ROW, RESULT_ROW, TABLE_ROW, HIGHLIGHT_ROW = 5721, 5722, 5723, 5724, 5725
 ROWS = ((ON_TV, 'On TV'), (FIXTURE_ROW, 'Fixtures'), (RESULT_ROW, 'Results'), (TABLE_ROW, 'Table'),
@@ -107,9 +107,9 @@ def image(x, y, w, h, texture, colour=None, extra='', aspect=None):
                                  ' colordiffuse="%s"' % colour if colour else '', texture, extra)
 
 
-def pill_button(control_id, text, icon, clicks, visible, moves, width=300):
+def pill_button(control_id, text, icon, clicks, visible, moves, width=300, picture=False):
     """A hero button, as the TV page's: an icon and a label in a pill, white
-    when focused."""
+    when focused. picture: the icon is a picture (a team's badge), not tinted."""
     return """
                 <control type="group">
                     <width>%(w)d</width><height>56</height>
@@ -121,10 +121,7 @@ def pill_button(control_id, text, icon, clicks, visible, moves, width=300):
                         <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>%(clicks)s
                         %(moves)s
                     </control>
-                    <control type="image">
-                        <left>26</left><top>15</top><width>26</width><height>26</height>
-                        <texture colordiffuse="$VAR[SiloSportsButton%(id)d]">%(icon)s</texture>
-                    </control>
+%(icon_xml)s
                     <control type="label">
                         <left>66</left><width>%(lw)d</width><height>56</height>
                         <aligny>center</aligny>
@@ -134,6 +131,16 @@ def pill_button(control_id, text, icon, clicks, visible, moves, width=300):
                     </control>
                 </control>""" % {'id': control_id, 'w': width, 'lw': width - 80, 'text': TEXT, 'icon': icon,
                                  'label': text, 'visible': visible, 'moves': moves,
+                                 'icon_xml': ("""
+                    <control type="image">
+                        <left>20</left><top>10</top><width>36</width><height>36</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">%s</texture>
+                    </control>""" % icon) if picture else ("""
+                    <control type="image">
+                        <left>26</left><top>15</top><width>26</width><height>26</height>
+                        <texture colordiffuse="$VAR[SiloSportsButton%d]">%s</texture>
+                    </control>""" % (control_id, icon)),
                                  'clicks': ''.join('\n                        <onclick%s>%s</onclick>' % (
                                      (' condition="%s"' % c[0], c[1]) if isinstance(c, tuple) else ('', c))
                                      for c in clicks)}
@@ -337,8 +344,14 @@ def page():
     to_tabs = 'SetFocus(%d)' % TABS_LIST
     button_moves = '<onup>noop</onup><ondown>%s</ondown>' % to_tabs
     has_preview = '!String.IsEmpty(%s)' % n('next.centre')
+    # Right: Match preview, else Your team.
     to_preview = '<onleft>noop</onleft><onright condition="%s">SetFocus(%d)</onright>' \
-        '<onright condition="!%s">noop</onright>' % (has_preview, PREVIEW, has_preview)
+        '<onright condition="!%s">SetFocus(%d)</onright>' % (has_preview, PREVIEW, has_preview, TEAM)
+    # Your team's Left: Match preview, else Watch or Remind me.
+    from_team = ('<onleft condition="%s">SetFocus(%d)</onleft>'
+                 '<onleft condition="!%s + %s">SetFocus(%d)</onleft>'
+                 '<onleft condition="!%s + !%s">SetFocus(%d)</onleft><onright>noop</onright>'
+                 % (has_preview, PREVIEW, has_preview, live, WATCH, has_preview, live, REMIND))
     hero_buttons = (
         pill_button(REMIND, '$VAR[SiloSportsRemind]', 'silo/bell.png', ['RunPlugin($INFO[%s])' % n('next.remind')],
                     '!' + live, button_moves + to_preview)
@@ -347,8 +360,12 @@ def page():
                       button_moves + to_preview, 220)
         + pill_button(PREVIEW, 'Match preview', 'silo/icon_info.png', ['RunPlugin($INFO[%s])' % n('next.centre')],
                       has_preview, button_moves + '<onleft condition="%s">SetFocus(%d)</onleft>'
-                      '<onleft condition="!%s">SetFocus(%d)</onleft><onright>noop</onright>'
-                      % (live, WATCH, live, REMIND), 320))
+                      '<onleft condition="!%s">SetFocus(%d)</onleft><onright>SetFocus(%d)</onright>'
+                      % (live, WATCH, live, REMIND, TEAM), 320)
+        # The Premier League's clubs, badges and all (sportshub.choose_team).
+        + pill_button(TEAM, 'Your team', '$INFO[%s]' % n('team.badge'),
+                      ['RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=sports_team)'], 'true',
+                      button_moves + from_team, 250, picture=True))
     downs = ''.join('<ondown condition="%s">%s</ondown>' % (tab_shown(i + 1), (
         'SetFocus(%d,$INFO[%s],absolute)' % (TABLE_ROW, n('table.mine')) if list_id == TABLE_ROW else 'SetFocus(%d)' % list_id))
         for i, (list_id, _) in enumerate(ROWS))
@@ -979,7 +996,7 @@ CENTRE_XML = """<?xml version="1.0" encoding="UTF-8"?>
 
 def variables():
     out = '    %s\n' % VAR_START
-    for control_id in (REMIND, WATCH, PREVIEW, ACTION):
+    for control_id in (REMIND, WATCH, PREVIEW, TEAM, ACTION):
         out += """    <variable name="SiloSportsButton%(id)d">
         <value condition="Control.HasFocus(%(id)d)">SkylineFocusText</value>
         <value>%(text)s</value>
