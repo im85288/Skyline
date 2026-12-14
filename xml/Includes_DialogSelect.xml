@@ -76,6 +76,7 @@
 						<param name="title_color" value="FFEDEDED" />
 						<param name="sub_color" value="99EDEDED" />
 						<param name="scroll" value="false" />
+						<param name="selected_color" value="selected" />
 					</include>
 				</itemlayout>
 				<focusedlayout height="104" width="560">
@@ -91,6 +92,8 @@
 						<param name="title_color" value="SkylineFocusText" />
 						<param name="sub_color" value="SkylineFocusTextDim" />
 						<param name="scroll" value="true" />
+						<!-- The current choice (Kodi's "selected", gold) on the white focus: the focus text. -->
+						<param name="selected_color" value="SkylineFocusText" />
 					</include>
 				</focusedlayout>
 			</control>
@@ -171,6 +174,7 @@
 				<param name="title_color" value="$PARAM[title_color]" />
 				<param name="sub_color" value="$PARAM[sub_color]" />
 				<param name="scroll" value="$PARAM[scroll]" />
+				<param name="selected_color" value="$PARAM[selected_color]" />
 			</include>
 		</control>
 		<control type="group">
@@ -180,6 +184,7 @@
 				<param name="title_color" value="$PARAM[title_color]" />
 				<param name="sub_color" value="$PARAM[sub_color]" />
 				<param name="scroll" value="$PARAM[scroll]" />
+				<param name="selected_color" value="$PARAM[selected_color]" />
 			</include>
 		</control>
 	</include>
@@ -194,6 +199,7 @@
 			<scroll>$PARAM[scroll]</scroll>
 			<scrollsuffix>     ·     </scrollsuffix>
 			<textcolor>$PARAM[title_color]</textcolor>
+			<selectedcolor>$PARAM[selected_color]</selectedcolor>
 			<label>$INFO[ListItem.Label]</label>
 		</control>
 		<control type="label">
