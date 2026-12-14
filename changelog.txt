@@ -1,3 +1,7 @@
+[B]0.48.1[/B]
+• Live TV: the TV page no longer shows a line of channel names running into the Watch, Guide and Sports buttons
+• YouTube: a two-line title no longer cuts off the bottom of letters like g and y on its second line
+
 [B]0.48.0[/B]
 • Live TV: a Sports page from the TV page's Sports button. Your next match at the top (Remind me or Watch, Match preview), then On TV, Fixtures, Results, Table and Highlights, over a darkened photo of your team. Needs KodiConnectForSilo 0.50.0
 • Match centre: OK on a result or fixture opens it. Lineups on a pitch in each side's formation, stats, a timeline of goals, cards and substitutions, each side's form, past meetings and the league table around both sides
