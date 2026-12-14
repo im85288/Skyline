@@ -129,7 +129,7 @@ def pill_button(control_id, text, icon, clicks, visible, moves, width=300, pictu
                         <textcolor>$VAR[SiloSportsButton%(id)d]</textcolor>
                         <label>%(label)s</label>
                     </control>
-                </control>""" % {'id': control_id, 'w': width, 'lw': width - 80, 'text': TEXT, 'icon': icon,
+                </control>""" % {'id': control_id, 'w': width, 'lw': width - 80, 'text': TEXT,
                                  'label': text, 'visible': visible, 'moves': moves,
                                  'icon_xml': ("""
                     <control type="image">
