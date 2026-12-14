@@ -2427,11 +2427,15 @@ def build():
                 <label>$VAR[SiloPlot]</label>
                 <autoscroll>false</autoscroll>
             </control>
+            <!-- Cast, or a programme's channels: not on the TV page, whose Watch,
+                 Guide and Sports buttons sit here (516); its info line names
+                 the first channel. -->
             <control type="grouplist">
                 <top>504</top>
                 <width>1000</width><height>34</height>
                 <orientation>horizontal</orientation>
                 <itemgap>8</itemgap>
+                <visible>!%(tv_page)s</visible>
                 <control type="label">
                     <width>auto</width><height>34</height>
                     <font>silo_detail</font>
