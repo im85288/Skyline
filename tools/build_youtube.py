@@ -291,9 +291,10 @@ def tv_window():
                 <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
                 <animation effect="fade" start="0" end="100" time="320">Visible</animation>
             </control>
-            <!-- Two lines at most: a textbox shows only the lines its box holds (with aligny it showed a third). -->
+            <!-- Two lines at most: a textbox shows only the lines its box holds (with aligny it showed a third).
+                 164, not 148: 148 cut the second line's descenders ("Biggest"); a third needs ~220. -->
             <control type="textbox">
-                <left>%(left)d</left><top>124</top><width>1060</width><height>148</height>
+                <left>%(left)d</left><top>124</top><width>1060</width><height>164</height>
                 <font>silo_tv_title</font>
                 <textcolor>%(text)s</textcolor>
                 <label>$INFO[Container(%(row)d).ListItem.Label]</label>
