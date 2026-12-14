@@ -160,6 +160,12 @@
 			<size>60</size>
 		</font>
 		<font>
+			<name>silo_tv_title_spaced</name>
+			<filename>Inter-Bold.ttf</filename>
+			<size>60</size>
+			<linespacing>1.1</linespacing>
+		</font>
+		<font>
 			<name>silo_meta</name>
 			<filename>Inter-Medium.ttf</filename>
 			<size>28</size>
@@ -467,6 +473,12 @@
 			<name>silo_tv_title</name>
 			<filename>Inter-Bold.ttf</filename>
 			<size>60</size>
+		</font>
+		<font>
+			<name>silo_tv_title_spaced</name>
+			<filename>Inter-Bold.ttf</filename>
+			<size>60</size>
+			<linespacing>1.1</linespacing>
 		</font>
 		<font>
 			<name>silo_meta</name>

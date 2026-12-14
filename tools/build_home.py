@@ -206,6 +206,9 @@ FONTS = [  # name, file, size, and line spacing when not Kodi's
     ('silo_title', 'Inter-Bold.ttf', 76),
     ('silo_osd_title', 'Inter-Bold.ttf', 46),  # the player's episode or film title
     ('silo_tv_title', 'Inter-Bold.ttf', 60),  # the TV page's hero: a match's long title, on two lines
+    # silo_tv_title in a textbox (YouTube's hero): a textbox draws only whole lines at the font's height,
+    # which at Kodi's spacing cut the second line's descenders ("Biggest").
+    ('silo_tv_title_spaced', 'Inter-Bold.ttf', 60, 1.1),
     ('silo_meta', 'Inter-Medium.ttf', 28),
     ('silo_plot', 'Inter-Regular.ttf', 28),
     ('silo_detail', 'Inter-Medium.ttf', 24),
