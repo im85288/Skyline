@@ -7804,6 +7804,19 @@
     <!-- end Silo Skyline -->
 
     <!-- Silo Skyline detail (tools/build_info.py) -->
+    <!-- The Cast & Crew and Trailers & More rows: playlists KodiConnectForSilo
+         writes as it opens the page, so they show with it (its plugin lists
+         each waited for a Python start, 0.3 s on the Ugoos, after the page
+         opened); the plugin's lists for a page opened without them. Their
+         cards read silo.thumb and silo.role, which both have. -->
+    <variable name="SiloInfoCastPath">
+        <value condition="!String.IsEmpty(ListItem.Property(silo.cast_file))">$INFO[ListItem.Property(silo.cast_file)]</value>
+        <value>plugin://plugin.video.kodiconnectforsilo/?mode=cast&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID]&amp;rtype=$INFO[ListItem.Property(silo.request.type)]&amp;tmdb=$INFO[ListItem.Property(silo.request.tmdb)]</value>
+    </variable>
+    <variable name="SiloInfoVideosPath">
+        <value condition="!String.IsEmpty(ListItem.Property(silo.videos_file))">$INFO[ListItem.Property(silo.videos_file)]</value>
+        <value>plugin://plugin.video.kodiconnectforsilo/?mode=videos&amp;id=$INFO[Window(movieinformation).Property(silo.content_id)]</value>
+    </variable>
     <variable name="SiloDetailArt">
         <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>

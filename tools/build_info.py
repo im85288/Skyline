@@ -606,7 +606,7 @@ def build():
                     <onclick condition="!String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) | %(box_set_page)s">Dialog.Close(movieinformation)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) | %(box_set_page)s">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=movie&amp;dbid=$INFO[ListItem.DBID])</onclick>
                     <onclick condition="String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) + !%(box_set_page)s">SetFocus(5000)</onclick>
-                    <content target="videos" sortby="year" sortorder="ascending">videodb://movies/sets/$INFO[ListItem.Property(silo.set_id)]/</content>
+                    <content target="videos" sortby="year" sortorder="ascending">$INFO[ListItem.Property(silo.set_id),videodb://movies/sets/,/]</content>
                     <itemlayout width="%(similar_item_w)d" height="%(similar_item_h)d">%(box_card)s
                     </itemlayout>
                     <focusedlayout width="%(similar_item_w)d" height="%(similar_item_h)d">%(box_card_focused)s
@@ -629,7 +629,7 @@ def build():
                 <control type="list" id="70">
                     <!-- Not Kodi's cast list (control 50), which searches the library for a
                          chosen name: KodiConnectForSilo's, so a name opens the person page. -->
-                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=cast&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID]&amp;rtype=$INFO[ListItem.Property(silo.request.type)]&amp;tmdb=$INFO[ListItem.Property(silo.request.tmdb)]</content>
+                    <content target="videos">$VAR[SiloInfoCastPath]</content>
                     <left>%(lx)d</left><top>60</top>
                     <width>%(lw)d</width><height>280</height>
                     <orientation>horizontal</orientation>
@@ -662,7 +662,7 @@ def build():
                     <label>Trailers &amp; More</label>
                 </control>
                 <control type="list" id="71">
-                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=videos&amp;id=$INFO[Window(movieinformation).Property(silo.content_id)]</content>
+                    <content target="videos">$VAR[SiloInfoVideosPath]</content>
                     <left>%(lx)d</left><top>56</top>
                     <width>%(lw)d</width><height>%(video_item_h)d</height>
                     <orientation>horizontal</orientation>
@@ -680,7 +680,11 @@ def build():
                 </control>
             </control>
             <!-- More Like This: same-genre titles from the library, best rated
-                 first (KodiConnectForSilo's silo.similar). -->
+                 first (KodiConnectForSilo's silo.similar). The list sorts and keeps
+                 20 itself (browse="never": no "More..." card after them): Kodi
+                 drops a film query's own order and limit (its GetMoviesByWhere
+                 sorts with the caller's), and listed all 427 dramas, fetching
+                 each one's art. -->
             <control type="group">
                 <height>%(similar_h)d</height>
                 <visible>%(has_similar)s | Container(63).IsUpdating</visible>
@@ -711,7 +715,7 @@ def build():
                     <onclick>Dialog.Close(movieinformation)</onclick>
                     <onclick condition="String.IsEmpty(ListItem.Property(silo.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=request_info&amp;type=$INFO[ListItem.Property(silo.request.type)]&amp;tmdb=$INFO[ListItem.Property(silo.request.tmdb)])</onclick>
-                    <content target="videos" sortby="rating" sortorder="descending">$INFO[ListItem.Property(silo.similar)]</content>
+                    <content target="videos" sortby="rating" sortorder="descending" limit="20" browse="never">$INFO[ListItem.Property(silo.similar)]</content>
                     <itemlayout width="%(similar_item_w)d" height="%(similar_item_h)d">%(similar_card)s
                     </itemlayout>
                     <focusedlayout width="%(similar_item_w)d" height="%(similar_item_h)d">%(similar_card_focused)s
@@ -1018,7 +1022,7 @@ def video_card(focused):
                                  stays the card's size (scalediffuse="false") so the corners
                                  stay round; scaled with the picture they were cut off. -->
                             <aspectratio scalediffuse="false">scale</aspectratio>
-                            <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Art(thumb)]</texture>
+                            <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Property(silo.thumb)]</texture>
                         </control>
                         <control type="image">
                             <left>%(px)d</left><top>%(py)d</top><width>56</width><height>56</height>
@@ -1036,7 +1040,7 @@ def video_card(focused):
                             <align>center</align>
                             <font>silo_card_sub</font>
                             <textcolor>%(hint)s</textcolor>
-                            <label>$INFO[ListItem.Label2]</label>
+                            <label>YouTube</label>
                         </control>
                     </control>''' % {'hint': HINT_DIM, 'zoom': focus_zoom(lit) if focused else '', 'w': VIDEO_W, 'h': VIDEO_H,
                                       'px': 6 + VIDEO_W // 2 - 28, 'py': 6 + VIDEO_H // 2 - 28,
@@ -1068,7 +1072,7 @@ def person(focused):
                         <!-- Cropped to fill the circle; scalediffuse="false" keeps the round
                              mask on the control instead of stretching it with the photo. -->
                         <aspectratio scalediffuse="false">scale</aspectratio>
-                        <texture background="true" diffuse="silo/person_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Art(thumb)]</texture>%(zoom)s
+                        <texture background="true" diffuse="silo/person_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Property(silo.thumb)]</texture>%(zoom)s
                     </control>
                     <control type="label">
                         <left>0</left><top>196</top>
@@ -1084,12 +1088,25 @@ def person(focused):
                         <align>center</align>
                         <font>silo_card_sub</font>
                         <textcolor>%(dim)s</textcolor>
-                        <label>$INFO[ListItem.Label2]</label>
+                        <label>$INFO[ListItem.Property(silo.role)]</label>
                     </control>''' % {'zoom': zoom, 'text': TEXT, 'dim': TEXT_DIM}
 
 
 VARIABLES = '''
     <!-- Silo Skyline detail (tools/build_info.py) -->
+    <!-- The Cast & Crew and Trailers & More rows: playlists KodiConnectForSilo
+         writes as it opens the page, so they show with it (its plugin lists
+         each waited for a Python start, 0.3 s on the Ugoos, after the page
+         opened); the plugin's lists for a page opened without them. Their
+         cards read silo.thumb and silo.role, which both have. -->
+    <variable name="SiloInfoCastPath">
+        <value condition="!String.IsEmpty(ListItem.Property(silo.cast_file))">$INFO[ListItem.Property(silo.cast_file)]</value>
+        <value>plugin://plugin.video.kodiconnectforsilo/?mode=cast&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID]&amp;rtype=$INFO[ListItem.Property(silo.request.type)]&amp;tmdb=$INFO[ListItem.Property(silo.request.tmdb)]</value>
+    </variable>
+    <variable name="SiloInfoVideosPath">
+        <value condition="!String.IsEmpty(ListItem.Property(silo.videos_file))">$INFO[ListItem.Property(silo.videos_file)]</value>
+        <value>plugin://plugin.video.kodiconnectforsilo/?mode=videos&amp;id=$INFO[Window(movieinformation).Property(silo.content_id)]</value>
+    </variable>
     <variable name="SiloDetailArt">
         <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>

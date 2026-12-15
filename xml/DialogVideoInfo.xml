@@ -1572,7 +1572,7 @@
                     <onclick condition="!String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) | String.IsEqual(Window(movieinformation).Property(silo.page_type),set)">Dialog.Close(movieinformation)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) | String.IsEqual(Window(movieinformation).Property(silo.page_type),set)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=movie&amp;dbid=$INFO[ListItem.DBID])</onclick>
                     <onclick condition="String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) + !String.IsEqual(Window(movieinformation).Property(silo.page_type),set)">SetFocus(5000)</onclick>
-                    <content target="videos" sortby="year" sortorder="ascending">videodb://movies/sets/$INFO[ListItem.Property(silo.set_id)]/</content>
+                    <content target="videos" sortby="year" sortorder="ascending">$INFO[ListItem.Property(silo.set_id),videodb://movies/sets/,/]</content>
                     <itemlayout width="216" height="352">
                     <include>SiloCardPoster</include>
                     <control type="image">
@@ -1607,7 +1607,7 @@
                 <control type="list" id="70">
                     <!-- Not Kodi's cast list (control 50), which searches the library for a
                          chosen name: KodiConnectForSilo's, so a name opens the person page. -->
-                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=cast&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID]&amp;rtype=$INFO[ListItem.Property(silo.request.type)]&amp;tmdb=$INFO[ListItem.Property(silo.request.tmdb)]</content>
+                    <content target="videos">$VAR[SiloInfoCastPath]</content>
                     <left>82</left><top>60</top>
                     <width>1838</width><height>280</height>
                     <orientation>horizontal</orientation>
@@ -1628,7 +1628,7 @@
                         <!-- Cropped to fill the circle; scalediffuse="false" keeps the round
                              mask on the control instead of stretching it with the photo. -->
                         <aspectratio scalediffuse="false">scale</aspectratio>
-                        <texture background="true" diffuse="silo/person_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Art(thumb)]</texture>
+                        <texture background="true" diffuse="silo/person_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Property(silo.thumb)]</texture>
                     </control>
                     <control type="label">
                         <left>0</left><top>196</top>
@@ -1644,7 +1644,7 @@
                         <align>center</align>
                         <font>silo_card_sub</font>
                         <textcolor>BFEDEDED</textcolor>
-                        <label>$INFO[ListItem.Label2]</label>
+                        <label>$INFO[ListItem.Property(silo.role)]</label>
                     </control>
                     </itemlayout>
                     <focusedlayout width="220" height="280">
@@ -1654,7 +1654,7 @@
                         <!-- Cropped to fill the circle; scalediffuse="false" keeps the round
                              mask on the control instead of stretching it with the photo. -->
                         <aspectratio scalediffuse="false">scale</aspectratio>
-                        <texture background="true" diffuse="silo/person_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Art(thumb)]</texture>
+                        <texture background="true" diffuse="silo/person_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Property(silo.thumb)]</texture>
                     <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(70)">Conditional</animation>
                     </control>
                     <control type="label">
@@ -1671,7 +1671,7 @@
                         <align>center</align>
                         <font>silo_card_sub</font>
                         <textcolor>BFEDEDED</textcolor>
-                        <label>$INFO[ListItem.Label2]</label>
+                        <label>$INFO[ListItem.Property(silo.role)]</label>
                     </control>
                     </focusedlayout>
                 </control>
@@ -1689,7 +1689,7 @@
                     <label>Trailers &amp; More</label>
                 </control>
                 <control type="list" id="71">
-                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=videos&amp;id=$INFO[Window(movieinformation).Property(silo.content_id)]</content>
+                    <content target="videos">$VAR[SiloInfoVideosPath]</content>
                     <left>82</left><top>56</top>
                     <width>1838</width><height>348</height>
                     <orientation>horizontal</orientation>
@@ -1714,7 +1714,7 @@
                                  stays the card's size (scalediffuse="false") so the corners
                                  stay round; scaled with the picture they were cut off. -->
                             <aspectratio scalediffuse="false">scale</aspectratio>
-                            <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Art(thumb)]</texture>
+                            <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Property(silo.thumb)]</texture>
                         </control>
                         <control type="image">
                             <left>202</left><top>104</top><width>56</width><height>56</height>
@@ -1732,7 +1732,7 @@
                             <align>center</align>
                             <font>silo_card_sub</font>
                             <textcolor>99EDEDED</textcolor>
-                            <label>$INFO[ListItem.Label2]</label>
+                            <label>YouTube</label>
                         </control>
                     </control>
                     </itemlayout>
@@ -1745,7 +1745,7 @@
                                  stays the card's size (scalediffuse="false") so the corners
                                  stay round; scaled with the picture they were cut off. -->
                             <aspectratio scalediffuse="false">scale</aspectratio>
-                            <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Art(thumb)]</texture>
+                            <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Property(silo.thumb)]</texture>
                         </control>
                         <control type="image">
                             <left>202</left><top>104</top><width>56</width><height>56</height>
@@ -1775,14 +1775,18 @@
                             <align>center</align>
                             <font>silo_card_sub</font>
                             <textcolor>99EDEDED</textcolor>
-                            <label>$INFO[ListItem.Label2]</label>
+                            <label>YouTube</label>
                         </control>
                     </control>
                     </focusedlayout>
                 </control>
             </control>
             <!-- More Like This: same-genre titles from the library, best rated
-                 first (KodiConnectForSilo's silo.similar). -->
+                 first (KodiConnectForSilo's silo.similar). The list sorts and keeps
+                 20 itself (browse="never": no "More..." card after them): Kodi
+                 drops a film query's own order and limit (its GetMoviesByWhere
+                 sorts with the caller's), and listed all 427 dramas, fetching
+                 each one's art. -->
             <control type="group">
                 <height>404</height>
                 <visible>Integer.IsGreater(Container(63).NumItems,0) | Container(63).IsUpdating</visible>
@@ -1813,7 +1817,7 @@
                     <onclick>Dialog.Close(movieinformation)</onclick>
                     <onclick condition="String.IsEmpty(ListItem.Property(silo.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=request_info&amp;type=$INFO[ListItem.Property(silo.request.type)]&amp;tmdb=$INFO[ListItem.Property(silo.request.tmdb)])</onclick>
-                    <content target="videos" sortby="rating" sortorder="descending">$INFO[ListItem.Property(silo.similar)]</content>
+                    <content target="videos" sortby="rating" sortorder="descending" limit="20" browse="never">$INFO[ListItem.Property(silo.similar)]</content>
                     <itemlayout width="216" height="352">
                     <include>SiloCardPoster</include>
                     </itemlayout>
