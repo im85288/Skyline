@@ -24,6 +24,13 @@ from skyline_common import ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, HER
 
 # The add-on version these layouts were written against (checked by hand at each update).
 ADDON_CONTRACT = '8.0.0~beta15'
+# The menu's test for a bar button having chosen something (YOUTUBE_LEAVE holds the button's id): its own
+# condition, read nowhere else. Kodi keeps a condition's answer until the frame has been drawn, and shares it
+# between every condition that reads it. The fallback timer (build_home.py youtube_leave_timers) reads
+# String.IsEmpty(...) of the same property, and now and then it did so in the frame of the click, before the
+# click set the property: the menu's <onfocus> then had the stale "empty", sent no Back, and the timer closed
+# the window a second later (1 trip in 7-10, measured on the Ugoos).
+LEAVING_NOW = 'Integer.IsGreater(Window(Home).Property(%s),0)' % YOUTUBE_LEAVE
 
 # The add-on's own pictures (its rail icons come with the items; these are its masks and app icon).
 ADDON_MEDIA = 'special://home/addons/plugin.video.youtube/resources/tv/media'
@@ -398,14 +405,16 @@ def tv_window():
             <onup>SetFocus(%(youtube_tab)d)</onup>
             <!-- Back: up to the bar, as on Skyline's pages; the add-on, seeing Back away from its menu, focuses
                  the menu again, which goes on to the bar (see build_home.py, YOUTUBE_TO_BAR). -->
-            <onback condition="String.IsEmpty(Window(Home).Property(%(leave)s))">SetProperty(%(to_bar)s,1,home)</onback>
-            <onback condition="String.IsEmpty(Window(Home).Property(%(leave)s))">SetFocus(%(youtube_tab)d)</onback>
+            <onback condition="!%(leaving_now)s">SetProperty(%(to_bar)s,1,home)</onback>
+            <onback condition="!%(leaving_now)s">SetFocus(%(youtube_tab)d)</onback>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(%(to_bar)s))">SetFocus(%(youtube_tab)d)</onfocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(%(to_bar)s))">ClearProperty(%(to_bar)s,home)</onfocus>
             <!-- A button on the bar chose a page: Back here closes the window, marked as sent so the
-                 fallback timer doesn't send another (build_home.py, youtube_leave_timers). -->
-            <onfocus condition="!String.IsEmpty(Window(Home).Property(%(leave)s))">SetProperty(%(leaving)s,1,home)</onfocus>
-            <onfocus condition="!String.IsEmpty(Window(Home).Property(%(leave)s))">Action(Back)</onfocus>
+                 fallback timer doesn't send another (build_home.py, youtube_leave_timers). <onfocus> actions
+                 run a moment later, after the click's own Select has reached the add-on: Back sent with the
+                 click came first, and the add-on, closed by it, opened again on the Select. -->
+            <onfocus condition="%(leaving_now)s">SetProperty(%(leaving)s,1,home)</onfocus>
+            <onfocus condition="%(leaving_now)s">Action(Back)</onfocus>
             <scrolltime>160</scrolltime>
             <itemlayout width="%(rail_open_w)d" height="84">%(rail_item)s
             </itemlayout>
@@ -440,7 +449,7 @@ def tv_window():
        'list_x': LEFT - ROOM - 2, 'list_w': 1920 - (LEFT - ROOM - 2), 'slot_w': SLOT_W, 'slot_h': SLOT_H,
        'card': card(False), 'card_focused': card(True), 'rail_open_w': RAIL_OPEN_W,
        'rail_slide': RAIL_OPEN_W - RAIL_W, 'rail_item': rail_item(False), 'rail_item_focused': rail_item(True),
-       'bar': youtube_bar(), 'youtube_tab': YOUTUBE_TAB, 'leave': YOUTUBE_LEAVE, 'leaving': YOUTUBE_LEAVING,
+       'bar': youtube_bar(), 'youtube_tab': YOUTUBE_TAB, 'leaving_now': LEAVING_NOW, 'leaving': YOUTUBE_LEAVING,
        'to_bar': YOUTUBE_TO_BAR}
 
 

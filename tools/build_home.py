@@ -1749,7 +1749,8 @@ def youtube_tab():
 # The YouTube screen (the add-on's window, laid out by build_youtube.py) shows this bar too, YouTube's tab
 # lit. Its buttons can't act on Home from there: one names itself in this property and puts the focus on the
 # add-on's menu, which then sends Back (build_youtube.py): the add-on closes its window on Back in its menu.
-# (Sent with the click, Back reached the add-on before the focus had moved, and it focused its menu instead.)
+# (Sent with the click, Back reached the add-on before the click's own Select: closed by the Back, the add-on
+# took the Select for a skin reload and opened the window again.)
 # Home, shown again, presses the button.
 YOUTUBE_LEAVE = 'silo.youtube.leave'
 # Back in the add-on's menu goes up to the bar, as on Skyline's pages: the menu's <onback> sets this and focuses
@@ -1826,12 +1827,12 @@ def youtube_return_timer():
 def youtube_leave_timers():
     """Skin timers (xml/Timers.xml), the fallback for closing the YouTube screen once a button on its
     bar chose something on Home (YOUTUBE_LEAVE): the button puts focus on the add-on's menu, whose
-    <onfocus> sends Back (build_youtube.py), which closes the screen. That Back was now and then lost (1
-    in 8 tries), leaving the screen open on its menu: the add-on reads the focus when its Python callback
-    runs, and a Back it doesn't see on its menu only focuses the menu. The <onfocus> marks its Back
+    <onfocus> sends Back (build_youtube.py), which closes the screen. The <onfocus> marks its Back
     (YOUTUBE_LEAVING); a timer sends one when none was sent, or again should the screen still show
     YOUTUBE_RETRY seconds on: one at a time, as a second Back reaching the closed screen opens it again.
-    Not the timer alone: timers run about twice a second and need two runs, so leaving took a second."""
+    Not the timer alone: timers run about twice a second and need two runs, so leaving took a second.
+    Its start condition reads YOUTUBE_LEAVE, so the menu tests it with a condition of its own
+    (build_youtube.py LEAVING_NOW): sharing this one's, the menu now and then had its stale answer."""
     leave, leaving = prop(YOUTUBE_LEAVE), prop(YOUTUBE_LEAVING)
     return ('    <timer>\n'
             '        <name>silo_youtube_leave</name>\n'

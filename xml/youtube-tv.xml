@@ -544,14 +544,16 @@
             <onup>SetFocus(9007)</onup>
             <!-- Back: up to the bar, as on Skyline's pages; the add-on, seeing Back away from its menu, focuses
                  the menu again, which goes on to the bar (see build_home.py, YOUTUBE_TO_BAR). -->
-            <onback condition="String.IsEmpty(Window(Home).Property(silo.youtube.leave))">SetProperty(silo.youtube.tobar,1,home)</onback>
-            <onback condition="String.IsEmpty(Window(Home).Property(silo.youtube.leave))">SetFocus(9007)</onback>
+            <onback condition="!Integer.IsGreater(Window(Home).Property(silo.youtube.leave),0)">SetProperty(silo.youtube.tobar,1,home)</onback>
+            <onback condition="!Integer.IsGreater(Window(Home).Property(silo.youtube.leave),0)">SetFocus(9007)</onback>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(silo.youtube.tobar))">SetFocus(9007)</onfocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(silo.youtube.tobar))">ClearProperty(silo.youtube.tobar,home)</onfocus>
             <!-- A button on the bar chose a page: Back here closes the window, marked as sent so the
-                 fallback timer doesn't send another (build_home.py, youtube_leave_timers). -->
-            <onfocus condition="!String.IsEmpty(Window(Home).Property(silo.youtube.leave))">SetProperty(silo.youtube.leaving,1,home)</onfocus>
-            <onfocus condition="!String.IsEmpty(Window(Home).Property(silo.youtube.leave))">Action(Back)</onfocus>
+                 fallback timer doesn't send another (build_home.py, youtube_leave_timers). <onfocus> actions
+                 run a moment later, after the click's own Select has reached the add-on: Back sent with the
+                 click came first, and the add-on, closed by it, opened again on the Select. -->
+            <onfocus condition="Integer.IsGreater(Window(Home).Property(silo.youtube.leave),0)">SetProperty(silo.youtube.leaving,1,home)</onfocus>
+            <onfocus condition="Integer.IsGreater(Window(Home).Property(silo.youtube.leave),0)">Action(Back)</onfocus>
             <scrolltime>160</scrolltime>
             <itemlayout width="440" height="84">
                 <!-- The page showing: Skyline's faint pill, as the bar's selected tab. -->
