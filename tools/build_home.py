@@ -1752,19 +1752,28 @@ def custom_name_property(slot):
     return 'silo.youtube.custom.%d' % slot
 
 
-def youtube_return():
-    """Home's <onload>: back from the YouTube screen's bar, press the button chosen there: focus it and
-    send Select to Home (10000), as OK would. SendClick only tells the window, not the button's onclick;
-    and while Home loads Kodi's active window is still the YouTube screen closing, so Home is named."""
+def youtube_return_timer():
+    """A skin timer (xml/Timers.xml): back from the YouTube screen's bar, press the button chosen
+    there: focus it and send Select, as OK would (SendClick tells the window, not the button's
+    onclick). Not from Home's <onload>: Kodi runs those before it restores Home's focus
+    (<defaultcontrol always="true">), which then landed on whatever row showed first (Movies'
+    Collections row while its other rows waited for their paths) and left silo.row set, so the
+    first-row timer never ran and the rows drew as blank cards. A timer runs once Home is up."""
     leave = prop(YOUTUBE_LEAVE)
-    out = ''
+    actions = ''
     for control_id in BAR_ORDER:
         if control_id == YOUTUBE_TAB:
             continue
         chosen = 'String.IsEqual(%s,%d)' % (leave, control_id)
-        out += ('    <onload condition="%s">SetFocus(%d)</onload>\n'
-                '    <onload condition="%s">Action(Select,10000)</onload>\n' % (chosen, control_id, chosen))
-    return out + '    <onload condition="!String.IsEmpty(%s)">ClearProperty(%s,home)</onload>\n' % (leave, YOUTUBE_LEAVE)
+        actions += ('        <onstop condition="%s">SetFocus(%d)</onstop>\n'
+                    '        <onstop condition="%s">Action(Select,10000)</onstop>\n' % (chosen, control_id, chosen))
+    return ('    <timer>\n'
+            '        <name>silo_youtube_return</name>\n'
+            '        <description>Press the button chosen on the YouTube screen\'s bar (tools/build_home.py)</description>\n'
+            '        <start>Window.IsActive(home) + !String.IsEmpty(%s)</start>\n'
+            '        <stop>true</stop>\n%s'
+            '        <onstop>ClearProperty(%s,home)</onstop>\n'
+            '    </timer>\n' % (leave, actions, YOUTUBE_LEAVE))
 
 
 def youtube_bar():
@@ -2354,7 +2363,7 @@ def build():
     <onload condition="String.IsEmpty(Window(Home).Property(silo.home.count))">AlarmClock(silostartup,ClearProperty(silo.startup,home),00:%(splash_max)d,silent)</onload>
     <!-- Skin Shortcuts writes the user's menu into script-skinshortcuts-includes.xml when it changed. -->
     <onload condition="System.HasAddon(script.skinshortcuts)">RunScript(script.skinshortcuts,type=buildxml&amp;mainmenuID=%(shortcuts)d&amp;group=mainmenu)</onload>
-%(youtube_return)s    <backgroundcolor>%(background)s</backgroundcolor>
+    <backgroundcolor>%(background)s</backgroundcolor>
     <controls>
         <!-- Silo's ambient wash: the focused title's colour, richest behind the art
              (top right) and carried dimmed to the bottom left. -->
@@ -2639,7 +2648,6 @@ def build():
 ''' % {'outline': BADGE_OUTLINE, 'x': SAFE_X, 'text': TEXT, 'dim': TEXT_DIM, 'meta': HERO_META, 'plot': PLOT, 'cast': CAST, 'rows_top': ROWS_TOP, 'rows_h': BAND_H, 'hero_room': HERO_ROOM,
        'row_overlap': ROW_PITCH - BAND_H,
        'rows': rows, 'no_rows': no_rows, 'tabs_top': BAR_TOP + 2, 'tabs': tabs,
-       'youtube_return': youtube_return(),
        'bar_down': bar_down(), 'avatar': avatar(), 'custom': shortcuts_list, 'preload': preload(),
        'bar_left': BAR_LEFT, 'bar_w': BAR_RIGHT - BAR_LEFT, 'shortcuts': SHORTCUTS, 'sections': sections, 'drop_dim': dropdown_dim(), 'pills': page_pills() + custom_pills(),
        'bar_dim': BAR_DIM, 'row_prop': prop('silo.row'), 'wordmark': wordmark(SAFE_X, BAR_TOP, '\n            <animation effect="fade" start="100" end="70" time="200" condition="%s">Conditional</animation>' % BAR_DIM), 'waiting': ' | '.join('[%s]' % c for c, _ in waiting_rows()), 'background': BACKGROUND, 'splash_max': SPLASH_MAX,
@@ -3020,7 +3028,7 @@ def first_row_timer():
             '        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(%s),1) | !Window.IsActive(home) | '
             '!String.IsEmpty(%s)</stop>\n%s'
             '    </timer>\n' % (name, prop('silo.row'), ' | '.join(ready), name, prop('silo.row'), ''.join(focus))
-            + splash_timer() + TIMER_END)
+            + splash_timer() + youtube_return_timer() + TIMER_END)
 
 
 SPLASH_MAX = 20  # seconds: the splash never holds longer, whatever happens
