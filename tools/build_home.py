@@ -44,18 +44,20 @@ YOUTUBE_SHOWN = YOUTUBE_TV + ' + !Skin.HasSetting(%s)' % HIDE_YOUTUBE
 SHORTCUTS = 9100  # hidden list holding Skin Shortcuts' main menu
 SUBMENU = 9240    # the dropdown of a custom item's submenu
 HOME_CARDS = 20   # cards in a published row (KodiConnectForSilo rows.CARDS): each adds ~9 ms to Home's load
-# Pages whose rows are KodiConnectForSilo's published cards (Movies' and
-# Series' rows are native Kodi lists where they can be, plugin rows otherwise).
-PUBLISHED_PAGES = ('home', 'requests', 'tv')
-# Home's first rows only are published cards (at hand the moment Home opens);
-# the rest load from KodiConnectForSilo's rows as Movies' do, filling while the
-# first are looked at. Each published card costs Home about 9 ms to load.
-HOME_PUBLISHED_ROWS = 4
+# Pages whose rows are KodiConnectForSilo's published cards.
+PUBLISHED_PAGES = ('home', 'movies', 'series', 'requests', 'tv')
+# Home's, Movies' and Series' first rows only are published cards (at hand the
+# moment the page opens); the rest load from their paths (Kodi's library, or
+# KodiConnectForSilo's rows), filling while the first are looked at. When all
+# Movies' and Series' rows loaded from paths, a page took 2-3 s on the Ugoos to
+# fill, each plugin row a Python run. Each published card costs
+# Home's load at Kodi's start (Home stays loaded), about 9 ms on a SHIELD.
+PUBLISHED_ROWS = {'home': 4, 'movies': 4, 'series': 4}
 HOME_ROWS = 18  # Silo's Home rows (its admin's choice)
 POSTER_ONLY = ('requests',)  # Silo's request rows are all posters
 # Cards per published row: every slot is parsed as the skin loads (on a SHIELD,
 # 2,200 slots took 25 s; Home's 600, 1 s), so other pages show fewer.
-PAGE_CARDS = {'home': HOME_CARDS}
+PAGE_CARDS = {'home': HOME_CARDS, 'movies': HOME_CARDS, 'series': HOME_CARDS}
 OTHER_CARDS = 12
 HOME_CARD_FIELDS = ('type', 'dbid', 'card.title', 'card.sub', 'card.wide_sub', 'hero.title', 'hero.meta',
                     'hero.facts', 'rating.imdb', 'rating.tmdb', 'rating.rtcritic',
@@ -69,6 +71,9 @@ HOME_CARD_FIELDS = ('type', 'dbid', 'card.title', 'card.sub', 'card.wide_sub', '
 # all posters (no wide caption or art). Each unused field cost every Home card.
 PAGE_FIELDS = {
     'home': tuple(f for f in HOME_CARD_FIELDS if not f.startswith(('request.', 'status.'))),
+    # A library's rows: no request, chart rank or TV channel.
+    'movies': tuple(f for f in HOME_CARD_FIELDS if not f.startswith(('request.', 'status.', 'tv.'))
+                    and f not in ('rank', 'place')),
     'requests': tuple(f for f in HOME_CARD_FIELDS if f not in ('card.wide_sub', 'art.landscape', 'art.still', 'episodes_left', 'new', 'left',
                                                                       'dismiss', 'rank', 'place')),
     # The TV page's cards (KodiConnectForSilo's tvrows.py): a match or a
@@ -82,6 +87,7 @@ PAGE_FIELDS = {
            # an iPlayer card Kodi has played: the watched tick (KodiConnectForSilo's iplayer.watched)
            'playcount'),
 }
+PAGE_FIELDS['series'] = PAGE_FIELDS['movies']
 # Rows a page can show; Requests has Silo's Discover rows (six title rows,
 # then Studios, Networks and Genres), and every slot costs Home.xml size.
 # Silo's libraries have 6 rows each: fewer slots keep Home.xml quick to load.
@@ -92,7 +98,7 @@ PAGE_ROWS = {'home': HOME_ROWS, 'movies': 8, 'series': 8, 'requests': 12, 'tv': 
 
 def published(page, slot):
     """Whether a page's row slot holds published cards, not a path to load."""
-    return page in PUBLISHED_PAGES and not (page == 'home' and slot > HOME_PUBLISHED_ROWS)
+    return page in PUBLISHED_PAGES and slot <= PUBLISHED_ROWS.get(page, slot)
 
 
 def rows_of(page):
