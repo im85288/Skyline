@@ -179,14 +179,20 @@
                      (OK shows all of it, or its replies). -->
                 <control type="group">
                     <visible>String.IsEqual(ListItem.Property(kind),comment)</visible>
+                    <!-- The author's picture beside the name and details; the text below keeps the full
+                         width, which the hidden measuring textbox (MEASURE) counts its lines at. -->
+                    <control type="image">
+                        <left>24</left><top>16</top><width>66</width><height>66</height>
+                        <texture background="true" diffuse="silo/avatar_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
                     <control type="label">
-                        <left>24</left><top>16</top><width>592</width><height>34</height>
+                        <left>106</left><top>16</top><width>510</width><height>34</height>
                         <font>silo_card_title</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>24</left><top>52</top><width>592</width><height>30</height>
+                        <left>106</left><top>52</top><width>510</width><height>30</height>
                         <font>silo_detail</font>
                         <textcolor>99EDEDED</textcolor>
                         <label>$INFO[ListItem.Label2]</label>
@@ -241,14 +247,20 @@
                      (OK shows all of it, or its replies). -->
                 <control type="group">
                     <visible>String.IsEqual(ListItem.Property(kind),comment)</visible>
+                    <!-- The author's picture beside the name and details; the text below keeps the full
+                         width, which the hidden measuring textbox (MEASURE) counts its lines at. -->
+                    <control type="image">
+                        <left>24</left><top>16</top><width>66</width><height>66</height>
+                        <texture background="true" diffuse="silo/avatar_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
                     <control type="label">
-                        <left>24</left><top>16</top><width>592</width><height>34</height>
+                        <left>106</left><top>16</top><width>510</width><height>34</height>
                         <font>silo_card_title</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>24</left><top>52</top><width>592</width><height>30</height>
+                        <left>106</left><top>52</top><width>510</width><height>30</height>
                         <font>silo_detail</font>
                         <textcolor>99EDEDED</textcolor>
                         <label>$INFO[ListItem.Label2]</label>
@@ -303,14 +315,20 @@
                      (OK shows all of it, or its replies). -->
                 <control type="group">
                     <visible>String.IsEqual(ListItem.Property(kind),comment)</visible>
+                    <!-- The author's picture beside the name and details; the text below keeps the full
+                         width, which the hidden measuring textbox (MEASURE) counts its lines at. -->
+                    <control type="image">
+                        <left>24</left><top>16</top><width>66</width><height>66</height>
+                        <texture background="true" diffuse="silo/avatar_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
                     <control type="label">
-                        <left>24</left><top>16</top><width>592</width><height>34</height>
+                        <left>106</left><top>16</top><width>510</width><height>34</height>
                         <font>silo_card_title</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>24</left><top>52</top><width>592</width><height>30</height>
+                        <left>106</left><top>52</top><width>510</width><height>30</height>
                         <font>silo_detail</font>
                         <textcolor>99EDEDED</textcolor>
                         <label>$INFO[ListItem.Label2]</label>
@@ -365,14 +383,20 @@
                      (OK shows all of it, or its replies). -->
                 <control type="group">
                     <visible>String.IsEqual(ListItem.Property(kind),comment)</visible>
+                    <!-- The author's picture beside the name and details; the text below keeps the full
+                         width, which the hidden measuring textbox (MEASURE) counts its lines at. -->
+                    <control type="image">
+                        <left>24</left><top>16</top><width>66</width><height>66</height>
+                        <texture background="true" diffuse="silo/avatar_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
                     <control type="label">
-                        <left>24</left><top>16</top><width>592</width><height>34</height>
+                        <left>106</left><top>16</top><width>510</width><height>34</height>
                         <font>silo_card_title</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>24</left><top>52</top><width>592</width><height>30</height>
+                        <left>106</left><top>52</top><width>510</width><height>30</height>
                         <font>silo_detail</font>
                         <textcolor>99EDEDED</textcolor>
                         <label>$INFO[ListItem.Label2]</label>
@@ -427,14 +451,20 @@
                      (OK shows all of it, or its replies). -->
                 <control type="group">
                     <visible>String.IsEqual(ListItem.Property(kind),comment)</visible>
+                    <!-- The author's picture beside the name and details; the text below keeps the full
+                         width, which the hidden measuring textbox (MEASURE) counts its lines at. -->
+                    <control type="image">
+                        <left>24</left><top>16</top><width>66</width><height>66</height>
+                        <texture background="true" diffuse="silo/avatar_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
                     <control type="label">
-                        <left>24</left><top>16</top><width>592</width><height>34</height>
+                        <left>106</left><top>16</top><width>510</width><height>34</height>
                         <font>silo_card_title</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>24</left><top>52</top><width>592</width><height>30</height>
+                        <left>106</left><top>52</top><width>510</width><height>30</height>
                         <font>silo_detail</font>
                         <textcolor>99EDEDED</textcolor>
                         <label>$INFO[ListItem.Label2]</label>
@@ -489,14 +519,20 @@
                      (OK shows all of it, or its replies). -->
                 <control type="group">
                     <visible>String.IsEqual(ListItem.Property(kind),comment)</visible>
+                    <!-- The author's picture beside the name and details; the text below keeps the full
+                         width, which the hidden measuring textbox (MEASURE) counts its lines at. -->
+                    <control type="image">
+                        <left>24</left><top>16</top><width>66</width><height>66</height>
+                        <texture background="true" diffuse="silo/avatar_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
                     <control type="label">
-                        <left>24</left><top>16</top><width>592</width><height>34</height>
+                        <left>106</left><top>16</top><width>510</width><height>34</height>
                         <font>silo_card_title</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>24</left><top>52</top><width>592</width><height>30</height>
+                        <left>106</left><top>52</top><width>510</width><height>30</height>
                         <font>silo_detail</font>
                         <textcolor>99EDEDED</textcolor>
                         <label>$INFO[ListItem.Label2]</label>
@@ -552,14 +588,20 @@
                      (OK shows all of it, or its replies). -->
                 <control type="group">
                     <visible>String.IsEqual(ListItem.Property(kind),comment)</visible>
+                    <!-- The author's picture beside the name and details; the text below keeps the full
+                         width, which the hidden measuring textbox (MEASURE) counts its lines at. -->
+                    <control type="image">
+                        <left>24</left><top>16</top><width>66</width><height>66</height>
+                        <texture background="true" diffuse="silo/avatar_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
                     <control type="label">
-                        <left>24</left><top>16</top><width>592</width><height>34</height>
+                        <left>106</left><top>16</top><width>510</width><height>34</height>
                         <font>silo_card_title</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>24</left><top>52</top><width>592</width><height>30</height>
+                        <left>106</left><top>52</top><width>510</width><height>30</height>
                         <font>silo_detail</font>
                         <textcolor>99EDEDED</textcolor>
                         <label>$INFO[ListItem.Label2]</label>
@@ -614,14 +656,20 @@
                      (OK shows all of it, or its replies). -->
                 <control type="group">
                     <visible>String.IsEqual(ListItem.Property(kind),comment)</visible>
+                    <!-- The author's picture beside the name and details; the text below keeps the full
+                         width, which the hidden measuring textbox (MEASURE) counts its lines at. -->
+                    <control type="image">
+                        <left>24</left><top>16</top><width>66</width><height>66</height>
+                        <texture background="true" diffuse="silo/avatar_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
                     <control type="label">
-                        <left>24</left><top>16</top><width>592</width><height>34</height>
+                        <left>106</left><top>16</top><width>510</width><height>34</height>
                         <font>silo_card_title</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>24</left><top>52</top><width>592</width><height>30</height>
+                        <left>106</left><top>52</top><width>510</width><height>30</height>
                         <font>silo_detail</font>
                         <textcolor>99EDEDED</textcolor>
                         <label>$INFO[ListItem.Label2]</label>
@@ -676,8 +724,13 @@
             <scrolltime>150</scrolltime>
             <visible>String.IsEqual(Window.Property(tab),chat)</visible>
             <itemlayout height="120">
+                <!-- The author's picture beside their name; the message keeps the full width. -->
+                <control type="image">
+                    <left>24</left><top>8</top><width>34</width><height>34</height>
+                    <texture background="true" diffuse="silo/avatar_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Art(thumb)]</texture>
+                </control>
                 <control type="label">
-                    <left>24</left><top>10</top><width>592</width><height>30</height>
+                    <left>68</left><top>10</top><width>548</width><height>30</height>
                     <font>silo_detail</font>
                     <textcolor>99EDEDED</textcolor>
                     <label>$INFO[ListItem.Label]</label>
@@ -695,8 +748,13 @@
                     <texture border="24" colordiffuse="1FFFFFFF">silo/card_landscape_mask.png</texture>
                     <visible>Control.HasFocus(51)</visible>
                 </control>
+                <!-- The author's picture beside their name; the message keeps the full width. -->
+                <control type="image">
+                    <left>24</left><top>8</top><width>34</width><height>34</height>
+                    <texture background="true" diffuse="silo/avatar_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Art(thumb)]</texture>
+                </control>
                 <control type="label">
-                    <left>24</left><top>10</top><width>592</width><height>30</height>
+                    <left>68</left><top>10</top><width>548</width><height>30</height>
                     <font>silo_detail</font>
                     <textcolor>99EDEDED</textcolor>
                     <label>$INFO[ListItem.Label]</label>
