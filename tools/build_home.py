@@ -46,12 +46,13 @@ SUBMENU = 9240    # the dropdown of a custom item's submenu
 HOME_CARDS = 20   # cards in a published row (KodiConnectForSilo rows.CARDS): each adds ~9 ms to Home's load
 # Pages whose rows are KodiConnectForSilo's published cards.
 PUBLISHED_PAGES = ('home', 'movies', 'series', 'requests', 'tv')
-# Home's, Movies' and Series' first rows only are published cards (at hand the
-# moment the page opens); the rest load from their paths (Kodi's library, or
-# KodiConnectForSilo's rows), filling while the first are looked at. When all
-# Movies' and Series' rows loaded from paths, a page took 2-3 s on the Ugoos to
-# fill, each plugin row a Python run. Each published card costs
-# Home's load at Kodi's start (Home stays loaded), about 9 ms on a SHIELD.
+# Home's, Movies' and Series' first rows are published cards written into
+# Home.xml (at hand the moment the page opens); the rest are playlist files
+# KodiConnectForSilo writes (row()), which Kodi lists in a few ms. Published
+# cards cost Home's load at Kodi's start (Home stays loaded), and more than
+# in proportion: Kodi took 6 s with four rows a page on the Ugoos, 16 s with
+# all 34. Through the plugin instead, each row was a Python run: Movies' and
+# Series' pages took 2-3 s to fill, Home's lower rows 8 s.
 PUBLISHED_ROWS = {'home': 4, 'movies': 4, 'series': 4}
 HOME_ROWS = 18  # Silo's Home rows (its admin's choice)
 POSTER_ONLY = ('requests',)  # Silo's request rows are all posters
@@ -837,9 +838,12 @@ def row(page, page_index, slot, landscape):
     # Kodi reads a $VAR in a content path only once, so this must stay $INFO.
     path = '$INFO[%s]' % prop(key + ('.landscape' if landscape else '.poster'))
     if page in PUBLISHED_PAGES:
-        # A Home row past the published ones: its one list loads whichever
-        # path its style has (the others are empty).
-        path = '$INFO[%s]$INFO[%s]$INFO[%s]' % (prop(key + '.poster'), prop(key + '.landscape'), prop(key + '.ranked'))
+        # A row past the published ones: KodiConnectForSilo writes its cards
+        # to a playlist file (#KODIPROP lines give its items the published
+        # cards' home.* properties), which Kodi lists itself. Through the
+        # plugin, a row was a Python run: Home's lower rows filled one at a
+        # time, 8 s on the Ugoos, and Movies' and Series' took 1-2 s.
+        path = '$INFO[%s]' % prop(key + '.file')
     if page == 'custom':
         # A Skin Shortcuts widget: Kodi's library rows as they are; add-on lists and
         # folders through KodiConnectForSilo's custom_row (kept listed in the
@@ -851,7 +855,7 @@ def row(page, page_index, slot, landscape):
     # Python) and keeps Silo's ranking. A custom page's widgets are any
     # Kodi path, so they load as they are.
     content = '<content target="videos">%s</content>' % path
-    if page != 'custom':
+    if page != 'custom' and page not in PUBLISHED_PAGES:
         # A Kodi library row (Movies' and Series' Recently Added, say) comes
         # in its sort from KodiConnectForSilo: Kodi ignores a videodb path's own
         # order, and sorts before it cuts the row to its limit. Empty for a
