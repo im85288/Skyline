@@ -59,32 +59,39 @@
     </timer>
     <timer>
         <name>silo_youtube_return</name>
-        <description>Press the button chosen on the YouTube screen's bar (tools/build_home.py)</description>
-        <start>Window.IsActive(home) + !String.IsEmpty(Window(Home).Property(silo.youtube.leave))</start>
+        <description>Back from the YouTube screen's bar: the chosen page's rows have focus (tools/build_home.py)</description>
+        <start>Window.IsActive(home) + !String.IsEmpty(Window(Home).Property(silo.youtube.returned))</start>
         <stop>true</stop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9001)">SetFocus(9001)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9001)">Action(Select,10000)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9002)">SetFocus(9002)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9002)">Action(Select,10000)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9003)">SetFocus(9003)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9003)">Action(Select,10000)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9004)">SetFocus(9004)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9004)">Action(Select,10000)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9005)">SetFocus(9005)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9005)">Action(Select,10000)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9006)">SetFocus(9006)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9006)">Action(Select,10000)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9031)">SetFocus(9031)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9031)">Action(Select,10000)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9032)">SetFocus(9032)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9032)">Action(Select,10000)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9009)">SetFocus(9009)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9009)">Action(Select,10000)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9010)">SetFocus(9010)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9010)">Action(Select,10000)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9011)">SetFocus(9011)</onstop>
-        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9011)">Action(Select,10000)</onstop>
-        <onstop>ClearProperty(silo.youtube.leave,home)</onstop>
+        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9002) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),50)">SetFocus(9002)</onstop>
+        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9002) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),50)">Action(Select,10000)</onstop>
+        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9003) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),51)">SetFocus(9003)</onstop>
+        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9003) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),51)">Action(Select,10000)</onstop>
+        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9004) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),52)">SetFocus(9004)</onstop>
+        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9004) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),52)">Action(Select,10000)</onstop>
+        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9005) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),53)">SetFocus(9005)</onstop>
+        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9005) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),53)">Action(Select,10000)</onstop>
+        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9006) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),54)">SetFocus(9006)</onstop>
+        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9006) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),54)">Action(Select,10000)</onstop>
+        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9031) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),55)">SetFocus(9031)</onstop>
+        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9031) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),55)">Action(Select,10000)</onstop>
+        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9032) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),55)">SetFocus(9032)</onstop>
+        <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9032) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),55)">Action(Select,10000)</onstop>
+        <onstop>ClearProperty(silo.youtube.returned,home)</onstop>
+    </timer>
+    <timer>
+        <name>silo_youtube_leave</name>
+        <description>Close the YouTube screen for the button chosen on its bar (tools/build_home.py)</description>
+        <start>Window.IsActive(youtube-tv.xml) + Control.HasFocus(100) + !String.IsEmpty(Window(Home).Property(silo.youtube.leave)) + String.IsEmpty(Window(Home).Property(silo.youtube.leaving))</start>
+        <stop>true</stop>
+        <onstop>SetProperty(silo.youtube.leaving,1,home)</onstop>
+        <onstop>Action(Back)</onstop>
+    </timer>
+    <timer>
+        <name>silo_youtube_leaving</name>
+        <description>Let silo_youtube_leave send Back again, should the screen still show (tools/build_home.py)</description>
+        <start reset="true">!String.IsEmpty(Window(Home).Property(silo.youtube.leaving))</start>
+        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(silo_youtube_leaving),2)</stop>
+        <onstop>ClearProperty(silo.youtube.leaving,home)</onstop>
     </timer>
     <!-- end Silo Skyline -->
     <!-- Silo Skyline detail (tools/build_info.py) -->

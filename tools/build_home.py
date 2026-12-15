@@ -1728,12 +1728,14 @@ def youtube_tab():
                     <onclick condition="%(previewing)s">PlayerControl(Stop)</onclick>
 %(custom_names)s
                     <onclick>ClearProperty(%(leave)s,home)</onclick>
+                    <onclick>ClearProperty(%(leaving)s,home)</onclick>
+                    <onclick>ClearProperty(%(returned)s,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.youtube/tv/)</onclick>%(moves)s
                 </control>
             </control>''' % {'group': YOUTUBE_TAB + 300, 'id': YOUTUBE_TAB, 'width': YOUTUBE_WIDTH,
                             'shown': YOUTUBE_SHOWN, 'label': YOUTUBE_LABEL, 'dim': TAB_DIM, 'text': TEXT,
                             'previewing': TV_PREVIEWING, 'moves': bar_moves(YOUTUBE_TAB),
-                            'leave': YOUTUBE_LEAVE,
+                            'leave': YOUTUBE_LEAVE, 'leaving': YOUTUBE_LEAVING, 'returned': YOUTUBE_RETURNED,
                             'custom_names': ''.join('\n                    <onclick>SetProperty(%s,$INFO[%s],home)</onclick>'
                                                     % (custom_name_property(slot), shortcut(slot, 'Label'))
                                                     for slot in range(CUSTOM_SLOTS))}
@@ -1750,6 +1752,11 @@ YOUTUBE_LEAVE = 'silo.youtube.leave'
 # the bar; the add-on, seeing Back away from its menu, focuses its menu again, whose <onfocus> then goes on to
 # the bar (build_youtube.py). Back on the bar focuses the menu, where the add-on's Back closes the window.
 YOUTUBE_TO_BAR = 'silo.youtube.tobar'
+# Set while the YouTube screen has been sent Back to leave (youtube_leave_timers): one Back at a time.
+YOUTUBE_LEAVING = 'silo.youtube.leaving'
+# The button pressed on Home's return from the YouTube screen, for youtube_return_timer's check.
+YOUTUBE_RETURNED = 'silo.youtube.returned'
+YOUTUBE_RETRY = 2  # seconds before leaving sends Back again, should the screen still show
 YOUTUBE_RAIL, YOUTUBE_ROW = 100, 200  # the add-on's menu and focused row (build_youtube.py)
 
 
@@ -1758,28 +1765,85 @@ def custom_name_property(slot):
     return 'silo.youtube.custom.%d' % slot
 
 
-def youtube_return_timer():
-    """A skin timer (xml/Timers.xml): back from the YouTube screen's bar, press the button chosen
-    there: focus it and send Select, as OK would (SendClick tells the window, not the button's
-    onclick). Not from Home's <onload>: Kodi runs those before it restores Home's focus
-    (<defaultcontrol always="true">), which then landed on whatever row showed first (Movies'
-    Collections row while its other rows waited for their paths) and left silo.row set, so the
-    first-row timer never ran and the rows drew as blank cards. A timer runs once Home is up."""
+def youtube_page_of(control_id):
+    """The page a button of the bar opens (a tab's, or a custom item's), else None."""
+    if 9002 <= control_id < 9002 + len(TABBED):
+        return PAGES.index(TABBED[control_id - 9002])
+    return PAGES.index('custom') if control_id in CUSTOM_IDS else None
+
+
+def youtube_return():
+    """Home's <onload>: back from the YouTube screen's bar, press the button chosen there: focus it and
+    send Select to Home (10000), as OK would. SendClick only tells the window, not the button's onclick;
+    and while Home loads Kodi's active window is still the YouTube screen closing, so Home is named.
+    Kodi restores Home's focus (<defaultcontrol always="true">) after these: a tab chosen there has set
+    its page already (youtube_bar), so that lands on the page's first row. youtube_return_timer checks."""
     leave = prop(YOUTUBE_LEAVE)
-    actions = ''
+    out = ''
     for control_id in BAR_ORDER:
         if control_id == YOUTUBE_TAB:
             continue
         chosen = 'String.IsEqual(%s,%d)' % (leave, control_id)
+        out += ('    <onload condition="%s">SetFocus(%d)</onload>\n'
+                '    <onload condition="%s">Action(Select,10000)</onload>\n' % (chosen, control_id, chosen))
+    # Cleared at once: Home runs its <onload> each time it shows again, so a window the button
+    # opened (Search, Settings) would open again as it closed.
+    shown = '!String.IsEmpty(%s)' % leave
+    return out + ('    <onload condition="%s">SetProperty(%s,$INFO[%s],home)</onload>\n'
+                  '    <onload condition="%s">ClearProperty(%s,home)</onload>\n'
+                  % (shown, YOUTUBE_RETURNED, leave, shown, YOUTUBE_LEAVE))
+
+
+def youtube_return_timer():
+    """A skin timer (xml/Timers.xml), once Home is up after the YouTube screen: should focus have landed
+    on a row of another page than the one chosen (Kodi restores Home's focus after its <onload>, to the
+    first row showing then: Movies' Collections row while its other rows waited, say), press the tab
+    again. silo.row set elsewhere keeps the first-row timer from running, and rows away from it draw
+    blank cards. Timers run about twice a second, so the <onload> press does the work, not this."""
+    returned = prop(YOUTUBE_RETURNED)
+    actions = ''
+    for control_id in BAR_ORDER:
+        index = youtube_page_of(control_id)
+        if index is None:
+            continue
+        wrong = ('String.IsEqual(%s,%d) + !String.IsEmpty(%s) + !String.StartsWith(%s,%d)'
+                 % (returned, control_id, prop('silo.row'), prop('silo.row'), 50 + index))
         actions += ('        <onstop condition="%s">SetFocus(%d)</onstop>\n'
-                    '        <onstop condition="%s">Action(Select,10000)</onstop>\n' % (chosen, control_id, chosen))
+                    '        <onstop condition="%s">Action(Select,10000)</onstop>\n' % (wrong, control_id, wrong))
     return ('    <timer>\n'
             '        <name>silo_youtube_return</name>\n'
-            '        <description>Press the button chosen on the YouTube screen\'s bar (tools/build_home.py)</description>\n'
+            '        <description>Back from the YouTube screen\'s bar: the chosen page\'s rows have focus (tools/build_home.py)</description>\n'
             '        <start>Window.IsActive(home) + !String.IsEmpty(%s)</start>\n'
             '        <stop>true</stop>\n%s'
             '        <onstop>ClearProperty(%s,home)</onstop>\n'
-            '    </timer>\n' % (leave, actions, YOUTUBE_LEAVE))
+            '    </timer>\n' % (returned, actions, YOUTUBE_RETURNED))
+
+
+def youtube_leave_timers():
+    """Skin timers (xml/Timers.xml), the fallback for closing the YouTube screen once a button on its
+    bar chose something on Home (YOUTUBE_LEAVE): the button puts focus on the add-on's menu, whose
+    <onfocus> sends Back (build_youtube.py), which closes the screen. That Back was now and then lost (1
+    in 8 tries), leaving the screen open on its menu: the add-on reads the focus when its Python callback
+    runs, and a Back it doesn't see on its menu only focuses the menu. The <onfocus> marks its Back
+    (YOUTUBE_LEAVING); a timer sends one when none was sent, or again should the screen still show
+    YOUTUBE_RETRY seconds on: one at a time, as a second Back reaching the closed screen opens it again.
+    Not the timer alone: timers run about twice a second and need two runs, so leaving took a second."""
+    leave, leaving = prop(YOUTUBE_LEAVE), prop(YOUTUBE_LEAVING)
+    return ('    <timer>\n'
+            '        <name>silo_youtube_leave</name>\n'
+            '        <description>Close the YouTube screen for the button chosen on its bar (tools/build_home.py)</description>\n'
+            '        <start>Window.IsActive(youtube-tv.xml) + Control.HasFocus(%d) + !String.IsEmpty(%s) + String.IsEmpty(%s)</start>\n'
+            '        <stop>true</stop>\n'
+            '        <onstop>SetProperty(%s,1,home)</onstop>\n'
+            '        <onstop>Action(Back)</onstop>\n'
+            '    </timer>\n'
+            '    <timer>\n'
+            '        <name>silo_youtube_leaving</name>\n'
+            '        <description>Let silo_youtube_leave send Back again, should the screen still show (tools/build_home.py)</description>\n'
+            '        <start reset="true">!String.IsEmpty(%s)</start>\n'
+            '        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(silo_youtube_leaving),%d)</stop>\n'
+            '        <onstop>ClearProperty(%s,home)</onstop>\n'
+            '    </timer>\n' % (YOUTUBE_RAIL, leave, leaving, YOUTUBE_LEAVING, leaving, YOUTUBE_RETRY, YOUTUBE_LEAVING))
 
 
 def youtube_bar():
@@ -2369,7 +2433,7 @@ def build():
     <onload condition="String.IsEmpty(Window(Home).Property(silo.home.count))">AlarmClock(silostartup,ClearProperty(silo.startup,home),00:%(splash_max)d,silent)</onload>
     <!-- Skin Shortcuts writes the user's menu into script-skinshortcuts-includes.xml when it changed. -->
     <onload condition="System.HasAddon(script.skinshortcuts)">RunScript(script.skinshortcuts,type=buildxml&amp;mainmenuID=%(shortcuts)d&amp;group=mainmenu)</onload>
-    <backgroundcolor>%(background)s</backgroundcolor>
+%(youtube_return)s    <backgroundcolor>%(background)s</backgroundcolor>
     <controls>
         <!-- Silo's ambient wash: the focused title's colour, richest behind the art
              (top right) and carried dimmed to the bottom left. -->
@@ -2654,6 +2718,7 @@ def build():
 ''' % {'outline': BADGE_OUTLINE, 'x': SAFE_X, 'text': TEXT, 'dim': TEXT_DIM, 'meta': HERO_META, 'plot': PLOT, 'cast': CAST, 'rows_top': ROWS_TOP, 'rows_h': BAND_H, 'hero_room': HERO_ROOM,
        'row_overlap': ROW_PITCH - BAND_H,
        'rows': rows, 'no_rows': no_rows, 'tabs_top': BAR_TOP + 2, 'tabs': tabs,
+       'youtube_return': youtube_return(),
        'bar_down': bar_down(), 'avatar': avatar(), 'custom': shortcuts_list, 'preload': preload(),
        'bar_left': BAR_LEFT, 'bar_w': BAR_RIGHT - BAR_LEFT, 'shortcuts': SHORTCUTS, 'sections': sections, 'drop_dim': dropdown_dim(), 'pills': page_pills() + custom_pills(),
        'bar_dim': BAR_DIM, 'row_prop': prop('silo.row'), 'wordmark': wordmark(SAFE_X, BAR_TOP, '\n            <animation effect="fade" start="100" end="70" time="200" condition="%s">Conditional</animation>' % BAR_DIM), 'waiting': ' | '.join('[%s]' % c for c, _ in waiting_rows()), 'background': BACKGROUND, 'splash_max': SPLASH_MAX,
@@ -3034,7 +3099,7 @@ def first_row_timer():
             '        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(%s),1) | !Window.IsActive(home) | '
             '!String.IsEmpty(%s)</stop>\n%s'
             '    </timer>\n' % (name, prop('silo.row'), ' | '.join(ready), name, prop('silo.row'), ''.join(focus))
-            + splash_timer() + youtube_return_timer() + TIMER_END)
+            + splash_timer() + youtube_return_timer() + youtube_leave_timers() + TIMER_END)
 
 
 SPLASH_MAX = 20  # seconds: the splash never holds longer, whatever happens

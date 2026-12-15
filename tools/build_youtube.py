@@ -19,7 +19,7 @@ follows it: check the contract against the add-on's own templates
 """
 import os
 
-from build_home import YOUTUBE_LEAVE, YOUTUBE_TAB, YOUTUBE_TO_BAR, youtube_bar
+from build_home import YOUTUBE_LEAVE, YOUTUBE_LEAVING, YOUTUBE_TAB, YOUTUBE_TO_BAR, youtube_bar
 from skyline_common import ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, HERO_META, HINT_DIM, PLOT, write_section
 
 # The add-on version these layouts were written against (checked by hand at each update).
@@ -402,7 +402,9 @@ def tv_window():
             <onback condition="String.IsEmpty(Window(Home).Property(%(leave)s))">SetFocus(%(youtube_tab)d)</onback>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(%(to_bar)s))">SetFocus(%(youtube_tab)d)</onfocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(%(to_bar)s))">ClearProperty(%(to_bar)s,home)</onfocus>
-            <!-- A button on the bar chose a page: Back here closes the window (see build_home.py, YOUTUBE_LEAVE). -->
+            <!-- A button on the bar chose a page: Back here closes the window, marked as sent so the
+                 fallback timer doesn't send another (build_home.py, youtube_leave_timers). -->
+            <onfocus condition="!String.IsEmpty(Window(Home).Property(%(leave)s))">SetProperty(%(leaving)s,1,home)</onfocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(%(leave)s))">Action(Back)</onfocus>
             <scrolltime>160</scrolltime>
             <itemlayout width="%(rail_open_w)d" height="84">%(rail_item)s
@@ -438,7 +440,7 @@ def tv_window():
        'list_x': LEFT - ROOM - 2, 'list_w': 1920 - (LEFT - ROOM - 2), 'slot_w': SLOT_W, 'slot_h': SLOT_H,
        'card': card(False), 'card_focused': card(True), 'rail_open_w': RAIL_OPEN_W,
        'rail_slide': RAIL_OPEN_W - RAIL_W, 'rail_item': rail_item(False), 'rail_item_focused': rail_item(True),
-       'bar': youtube_bar(), 'youtube_tab': YOUTUBE_TAB, 'leave': YOUTUBE_LEAVE,
+       'bar': youtube_bar(), 'youtube_tab': YOUTUBE_TAB, 'leave': YOUTUBE_LEAVE, 'leaving': YOUTUBE_LEAVING,
        'to_bar': YOUTUBE_TO_BAR}
 
 
