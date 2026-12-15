@@ -367,15 +367,17 @@
 						<visible>!VideoPlayer.Content(LiveTV) | VideoPlayer.HasSubtitles</visible>
 					</control>
 					<!-- A YouTube video's comments (and related videos, live chat): the YouTube
-					     add-on's overlay, the video in a box beside them. The add-on names its
-					     playing video in a Home property while it plays. -->
+					     add-on's overlay, the video in a box beside them; a live stream's chat
+					     instead. The add-on names its playing video, and whether it is live,
+					     in Home properties while it plays. -->
 					<control type="radiobutton" id="70052">
 						<visible>!$EXP[ShowcaseOSD]</visible>
 						<include content="OSDButton">
 							<param name="texture" value="silo/osd_comments.png"/>
 						</include>
 						<onclick>Dialog.Close(videoosd)</onclick>
-						<onclick>RunPlugin(plugin://plugin.video.youtube/overlay/comments/)</onclick>
+						<onclick condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.live),1)">RunPlugin(plugin://plugin.video.youtube/overlay/chat/)</onclick>
+						<onclick condition="!String.IsEqual(Window(Home).Property(plugin.video.youtube.live),1)">RunPlugin(plugin://plugin.video.youtube/overlay/comments/)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(plugin.video.youtube.video_id))</visible>
 					</control>
 					<!-- A YouTube video's Like and Dislike, one press each (again takes it away); filled
@@ -515,10 +517,10 @@
 						<onclick>ActivateWindow(osdsubtitlesettings)</onclick>
 						<visible>$EXP[ShowcaseOSD]</visible>
 					</control>
-					<!-- A YouTube video's comments (the YouTube add-on's overlay), as 70052. -->
+					<!-- A YouTube video's comments, or a live stream's chat (the YouTube add-on's overlay), as 70052. -->
 					<control type="radiobutton" id="70065">
 						<width>250</width><height>60</height>
-						<label>Comments</label>
+						<label>$VAR[SiloOSDYouTubeTalk]</label>
 						<font>silo_card_title</font>
 						<textcolor>FFEDEDED</textcolor>
 						<focusedcolor>SkylineFocusText</focusedcolor>
@@ -535,7 +537,8 @@
 						<radiowidth>56</radiowidth><radioheight>56</radioheight>
 						<pulseonselect>false</pulseonselect>
 						<onclick>Dialog.Close(videoosd)</onclick>
-						<onclick>RunPlugin(plugin://plugin.video.youtube/overlay/comments/)</onclick>
+						<onclick condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.live),1)">RunPlugin(plugin://plugin.video.youtube/overlay/chat/)</onclick>
+						<onclick condition="!String.IsEqual(Window(Home).Property(plugin.video.youtube.live),1)">RunPlugin(plugin://plugin.video.youtube/overlay/comments/)</onclick>
 						<visible>$EXP[ShowcaseOSD] + !String.IsEmpty(Window(Home).Property(plugin.video.youtube.video_id))</visible>
 					</control>
 					<!-- Like and Dislike (YouTube), as 70066 and 70067. -->

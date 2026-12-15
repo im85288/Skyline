@@ -300,11 +300,15 @@ def tv_window():
                 <textcolor>%(text)s</textcolor>
                 <label>$INFO[Container(%(row)d).ListItem.Label]</label>
             </control>
-            <!-- The add-on's description starts with the channel, views and age. -->
+            <!-- The add-on's description starts with the channel, views and age. One too long for the box
+                 scrolls up while the row has focus, after a pause to start reading: a line every 3 seconds,
+                 back to the top 10 seconds after the end. The add-on clears plot.scroll for a moment after
+                 each move, so every description starts at the top with the full pause. -->
             <control type="textbox">
                 <left>%(left)d</left><top>294</top><width>860</width><height>138</height>
                 <font>silo_plot</font>
                 <textcolor>%(plot)s</textcolor>
+                <autoscroll delay="5000" time="3000" repeat="10000">Control.HasFocus(%(row)d) + !String.IsEmpty(Window.Property(plot.scroll))</autoscroll>
                 <label>$INFO[Container(%(row)d).ListItem.Property(plot)]</label>
             </control>
         </control>

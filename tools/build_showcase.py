@@ -91,6 +91,10 @@ AUDIO = (('eac3_ddp_atmos', 'ATMOS'), ('truehd_atmos', 'ATMOS'), ('truehd', 'TRU
 CHANNELS = (('8', ' 7.1'), ('7', ' 6.1'), ('6', ' 5.1'), ('2', ' 2.0'), ('1', ' MONO'))
 
 
+# The YouTube add-on sets this Home property to 1 while a live stream plays.
+YOUTUBE_LIVE = 'String.IsEqual(Window(Home).Property(plugin.video.youtube.live),1)'
+
+
 def variables():
     def variable(name, values):
         return '    <variable name="%s">\n%s    </variable>\n' % (name, ''.join(
@@ -146,6 +150,8 @@ def variables():
         ('Control.HasFocus(602) + Player.Paused', 'Play'),
         ('Control.HasFocus(602)', 'Pause'),
         ('Control.HasFocus(610)', 'Forward 30 seconds')])
+    # The YouTube button's name in the showcase player: a live stream opens its chat (VideoOSD.xml 70065).
+    out += variable('SiloOSDYouTubeTalk', [(YOUTUBE_LIVE, 'Live chat'), (None, 'Comments')])
     out += variable('SiloOSDRightName', [
         ('Control.HasFocus(70051) + !String.IsEmpty(Window(Home).Property(silo.osd.episodes))', 'Hide episodes'),
         ('Control.HasFocus(70051)', 'Episodes'),
@@ -153,6 +159,7 @@ def variables():
          'Next episode  ·  $INFO[%s]' % PLAYING % 'next_label'),
         ('Control.HasFocus(70050)', 'Next episode'),
         ('Control.HasFocus(70046)', 'Subtitles'),
+        ('Control.HasFocus(70052) + %s' % YOUTUBE_LIVE, 'Live chat'),
         ('Control.HasFocus(70052)', 'Comments'),
         ('Control.HasFocus(70066) + String.IsEqual(Window(Home).Property(plugin.video.youtube.like_status),LIKE)',
          'Liked  ·  press again to remove'),

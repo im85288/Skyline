@@ -10454,12 +10454,17 @@
         <value condition="Control.HasFocus(602)">Pause</value>
         <value condition="Control.HasFocus(610)">Forward 30 seconds</value>
     </variable>
+    <variable name="SiloOSDYouTubeTalk">
+        <value condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.live),1)">Live chat</value>
+        <value>Comments</value>
+    </variable>
     <variable name="SiloOSDRightName">
         <value condition="Control.HasFocus(70051) + !String.IsEmpty(Window(Home).Property(silo.osd.episodes))">Hide episodes</value>
         <value condition="Control.HasFocus(70051)">Episodes</value>
         <value condition="Control.HasFocus(70050) + !String.IsEmpty(Window(Home).Property(silokodi.playing.next_label))">Next episode  ·  $INFO[Window(Home).Property(silokodi.playing.next_label)]</value>
         <value condition="Control.HasFocus(70050)">Next episode</value>
         <value condition="Control.HasFocus(70046)">Subtitles</value>
+        <value condition="Control.HasFocus(70052) + String.IsEqual(Window(Home).Property(plugin.video.youtube.live),1)">Live chat</value>
         <value condition="Control.HasFocus(70052)">Comments</value>
         <value condition="Control.HasFocus(70066) + String.IsEqual(Window(Home).Property(plugin.video.youtube.like_status),LIKE)">Liked  ·  press again to remove</value>
         <value condition="Control.HasFocus(70066)">Like</value>
