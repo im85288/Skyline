@@ -19,7 +19,7 @@ follows it: check the contract against the add-on's own templates
 """
 import os
 
-from build_home import YOUTUBE_LEAVE, YOUTUBE_TAB, youtube_bar
+from build_home import YOUTUBE_LEAVE, YOUTUBE_TAB, YOUTUBE_TO_BAR, youtube_bar
 from skyline_common import ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, HERO_META, HINT_DIM, PLOT, write_section
 
 # The add-on version these layouts were written against (checked by hand at each update).
@@ -396,6 +396,12 @@ def tv_window():
             <onleft>%(rail)d</onleft>
             <!-- Up from the first entry: Skyline's bar, on YouTube's tab. -->
             <onup>SetFocus(%(youtube_tab)d)</onup>
+            <!-- Back: up to the bar, as on Skyline's pages; the add-on, seeing Back away from its menu, focuses
+                 the menu again, which goes on to the bar (see build_home.py, YOUTUBE_TO_BAR). -->
+            <onback condition="String.IsEmpty(Window(Home).Property(%(leave)s))">SetProperty(%(to_bar)s,1,home)</onback>
+            <onback condition="String.IsEmpty(Window(Home).Property(%(leave)s))">SetFocus(%(youtube_tab)d)</onback>
+            <onfocus condition="!String.IsEmpty(Window(Home).Property(%(to_bar)s))">SetFocus(%(youtube_tab)d)</onfocus>
+            <onfocus condition="!String.IsEmpty(Window(Home).Property(%(to_bar)s))">ClearProperty(%(to_bar)s,home)</onfocus>
             <!-- A button on the bar chose a page: Back here closes the window (see build_home.py, YOUTUBE_LEAVE). -->
             <onfocus condition="!String.IsEmpty(Window(Home).Property(%(leave)s))">Action(Back)</onfocus>
             <scrolltime>160</scrolltime>
@@ -432,7 +438,8 @@ def tv_window():
        'list_x': LEFT - ROOM - 2, 'list_w': 1920 - (LEFT - ROOM - 2), 'slot_w': SLOT_W, 'slot_h': SLOT_H,
        'card': card(False), 'card_focused': card(True), 'rail_open_w': RAIL_OPEN_W,
        'rail_slide': RAIL_OPEN_W - RAIL_W, 'rail_item': rail_item(False), 'rail_item_focused': rail_item(True),
-       'bar': youtube_bar(), 'youtube_tab': YOUTUBE_TAB, 'leave': YOUTUBE_LEAVE}
+       'bar': youtube_bar(), 'youtube_tab': YOUTUBE_TAB, 'leave': YOUTUBE_LEAVE,
+       'to_bar': YOUTUBE_TO_BAR}
 
 
 # --- The player overlay -----------------------------------------------------------------------------

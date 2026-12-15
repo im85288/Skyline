@@ -1740,6 +1740,10 @@ def youtube_tab():
 # (Sent with the click, Back reached the add-on before the focus had moved, and it focused its menu instead.)
 # Home, shown again, presses the button.
 YOUTUBE_LEAVE = 'silo.youtube.leave'
+# Back in the add-on's menu goes up to the bar, as on Skyline's pages: the menu's <onback> sets this and focuses
+# the bar; the add-on, seeing Back away from its menu, focuses its menu again, whose <onfocus> then goes on to
+# the bar (build_youtube.py). Back on the bar focuses the menu, where the add-on's Back closes the window.
+YOUTUBE_TO_BAR = 'silo.youtube.tobar'
 YOUTUBE_RAIL, YOUTUBE_ROW = 100, 200  # the add-on's menu and focused row (build_youtube.py)
 
 
@@ -1769,7 +1773,13 @@ def youtube_bar():
     def moves(control_id):
         kept = [line for line in bar_moves(control_id).split('\n')
                 if line.strip() and '<ondown' not in line and '<onback' not in line]
-        return '\n' + '\n'.join(kept) + '\n                    <ondown>SetFocus(%d)</ondown>' % YOUTUBE_ROW
+        return '\n' + '\n'.join(kept) + '\n                    <ondown>SetFocus(%d)</ondown>' % YOUTUBE_ROW + close_back()
+
+    def close_back():
+        # Back on the bar: focus the add-on's menu, so that the add-on, given the same Back, finds it there and
+        # closes its window. Only that one Back: one more after the window closed makes the add-on open it again
+        # (its skin-reload check, 8.0.0~beta16+).
+        return '\n                    <onback>SetFocus(%d)</onback>' % YOUTUBE_RAIL
 
     def leave(control_id):
         return ''.join('\n                    <onclick>%s</onclick>' % action for action in (
@@ -1825,8 +1835,8 @@ def youtube_bar():
                 <focusedcolor>FF000000</focusedcolor>
                 <texturefocus border="30" colordiffuse="%(text)s">silo/pill.png</texturefocus>
                 <texturenofocus />%(clicks)s
-                <ondown>SetFocus(%(row)d)</ondown>
-            </control>''' % {'id': control_id, 'name': name, 'max_w': custom_button_max(), 'dim': TAB_DIM, 'text': TEXT,
+                <ondown>SetFocus(%(row)d)</ondown>%(back)s
+            </control>''' % {'back': close_back(), 'id': control_id, 'name': name, 'max_w': custom_button_max(), 'dim': TAB_DIM, 'text': TEXT,
                               'clicks': leave(control_id), 'row': YOUTUBE_ROW}
     buttons += icon(9009, 'icons/settings.png') + icon(9010, 'icons/power.png')
     profile = avatar()
