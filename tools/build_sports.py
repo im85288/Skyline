@@ -344,6 +344,8 @@ def page():
     to_tabs = 'SetFocus(%d)' % TABS_LIST
     button_moves = '<onup>noop</onup><ondown>%s</ondown>' % to_tabs
     has_preview = '!String.IsEmpty(%s)' % n('next.centre')
+    # On now or just over (sportshub.next_match): the score, clock and scorers.
+    playing_not = 'String.IsEmpty(%s)' % n('next.state')
     # Right: Match preview, else Your team.
     to_preview = '<onleft>noop</onleft><onright condition="%s">SetFocus(%d)</onright>' \
         '<onright condition="!%s">SetFocus(%d)</onright>' % (has_preview, PREVIEW, has_preview, TEAM)
@@ -354,11 +356,11 @@ def page():
                  % (has_preview, PREVIEW, has_preview, live, WATCH, has_preview, live, REMIND))
     hero_buttons = (
         pill_button(REMIND, '$VAR[SiloSportsRemind]', 'silo/bell.png', ['RunPlugin($INFO[%s])' % n('next.remind')],
-                    '!' + live, button_moves + to_preview)
+                    '!%s + %s' % (live, playing_not), button_moves + to_preview)
         + pill_button(WATCH, 'Watch', 'silo/icon_play.png',
                       ['Dialog.Close(%d)' % PAGE_ID, 'RunPlugin($INFO[%s])' % n('next.watch')], live,
                       button_moves + to_preview, 220)
-        + pill_button(PREVIEW, 'Match preview', 'silo/icon_info.png', ['RunPlugin($INFO[%s])' % n('next.centre')],
+        + pill_button(PREVIEW, '$INFO[%s]' % n('next.centre_label'), 'silo/icon_info.png', ['RunPlugin($INFO[%s])' % n('next.centre')],
                       has_preview, button_moves + '<onleft condition="%s">SetFocus(%d)</onleft>'
                       '<onleft condition="!%s">SetFocus(%d)</onleft><onright>SetFocus(%d)</onright>'
                       % (live, WATCH, live, REMIND, TEAM), 320)
@@ -414,7 +416,10 @@ def page():
         'id': PAGE_ID, 'tabs_list': TABS_LIST, 'bg': BACKGROUND, 'x': SAFE_X, 'dim': DIM, 'text': TEXT,
         'known': known, 'hero': HERO, 'hero_buttons': hero_buttons,
         'competition': n('next.competition'), 'title': n('next.title'), 'when': n('next.when'),
-        'facts': n('next.facts'), 'channel': n('next.channel'),
+        'facts': n('next.facts'), 'channel': n('next.channel'), 'heading': n('next.heading'),
+        'versus': n('next.versus'), 'playing': '!' + playing_not,
+        'on_now': 'String.IsEqual(%s,in)' % n('next.state'),
+        'hero_live_badge': live_badge('String.IsEqual(%s,in)' % n('next.state'), indent='                        '),
         'home_badge': n('next.home_badge'), 'away_badge': n('next.away_badge'),
         'tabs': pill_list(TABS_LIST, [name for _, name in ROWS], SAFE_X, 520, tab_moves),
         'rows': rows, 'league': n('table.name'), 'table_shown': tab_shown(4), 'headings': headings,
@@ -471,7 +476,7 @@ PAGE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                     <left>%(x)d</left><top>118</top><width>900</width><height>36</height>
                     <font>silo_meta</font>
                     <textcolor>%(dim)s</textcolor>
-                    <label>Next match$INFO[%(competition)s,  ·  ]</label>
+                    <label>$INFO[%(heading)s]$INFO[%(competition)s,  ·  ]</label>
                 </control>
                 <control type="label">
                     <left>%(x)d</left><top>158</top><width>900</width><height>84</height>
@@ -479,11 +484,16 @@ PAGE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                     <textcolor>%(text)s</textcolor>
                     <label>$INFO[%(title)s]</label>
                 </control>
+                <control type="group">
+                    <left>%(x)d</left><top>258</top>
+                    <visible>%(on_now)s</visible>%(hero_live_badge)s
+                </control>
                 <control type="label">
                     <left>%(x)d</left><top>250</top><width>900</width><height>44</height>
                     <font>silo_row</font>
                     <textcolor>%(text)s</textcolor>
                     <label>$INFO[%(when)s]</label>
+                    <animation effect="slide" end="76,0" time="0" condition="%(on_now)s">Conditional</animation>
                 </control>
                 <control type="label">
                     <left>%(x)d</left><top>300</top><width>900</width><height>36</height>
@@ -502,22 +512,46 @@ PAGE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                     <orientation>horizontal</orientation>
                     <itemgap>16</itemgap>%(hero_buttons)s
                 </control>
-                <control type="image">
-                    <left>1110</left><top>120</top><width>300</width><height>300</height>
-                    <aspectratio>keep</aspectratio>
-                    <texture background="true">$INFO[%(home_badge)s]</texture>
+                <control type="group">
+                    <visible>!%(playing)s</visible>
+                    <control type="image">
+                        <left>1110</left><top>120</top><width>300</width><height>300</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[%(home_badge)s]</texture>
+                    </control>
+                    <control type="label">
+                        <left>1410</left><top>120</top><width>100</width><height>300</height>
+                        <align>center</align><aligny>center</aligny>
+                        <font>silo_tv_title</font>
+                        <textcolor>%(dim)s</textcolor>
+                        <label>v</label>
+                    </control>
+                    <control type="image">
+                        <left>1510</left><top>120</top><width>300</width><height>300</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[%(away_badge)s]</texture>
+                    </control>
                 </control>
-                <control type="label">
-                    <left>1410</left><top>120</top><width>100</width><height>300</height>
-                    <align>center</align><aligny>center</aligny>
-                    <font>silo_tv_title</font>
-                    <textcolor>%(dim)s</textcolor>
-                    <label>v</label>
-                </control>
-                <control type="image">
-                    <left>1510</left><top>120</top><width>300</width><height>300</height>
-                    <aspectratio>keep</aspectratio>
-                    <texture background="true">$INFO[%(away_badge)s]</texture>
+                <!-- On now or just over: the score between the badges. -->
+                <control type="group">
+                    <visible>%(playing)s</visible>
+                    <control type="image">
+                        <left>1100</left><top>150</top><width>240</width><height>240</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[%(home_badge)s]</texture>
+                    </control>
+                    <control type="label">
+                        <left>1340</left><top>120</top><width>240</width><height>300</height>
+                        <align>center</align><aligny>center</aligny>
+                        <font>silo_tv_title</font>
+                        <textcolor>%(text)s</textcolor>
+                        <label>$INFO[%(versus)s]</label>
+                    </control>
+                    <control type="image">
+                        <left>1580</left><top>150</top><width>240</width><height>240</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[%(away_badge)s]</texture>
+                    </control>
                 </control>
             </control>
             <control type="textbox">
@@ -705,6 +739,38 @@ def form_section(visible):
         visible, out)
 
 
+NEWS_COLOURS = (('out', 'FFF09595'), ('doubt', 'FFF3D3A0'))  # out: light red; doubtful: Kodi's selected gold
+
+
+def news_section(visible):
+    """Team news before kick-off (matchcentre.news_values): whether the
+    lineups are out, then each side's injured, doubtful and suspended
+    players, its own column."""
+    out = label(SAFE_X, 492, 1744, 44, 'Lineups are in: see Lineups', 'silo_meta', TEXT,
+                extra='\n                    <visible>!String.IsEmpty(%s)</visible>' % mc('lineups_out'))
+    out += label(SAFE_X, 492, 1744, 44, 'Lineups usually come out about an hour before kick-off', 'silo_meta', DIM,
+                 extra='\n                    <visible>String.IsEmpty(%s)</visible>' % mc('lineups_out'))
+    for side, x in (('home', SAFE_X), ('away', 1020)):
+        out += badge_image(x, 552, 44, side + '_badge') + label(x + 60, 548, 700, 52, '$INFO[%s]' % mc(side),
+                                                               'silo_meta', TEXT)
+        for n in range(1, 9):
+            key = 'news.%s.%d.' % (side, n)
+            y = 610 + (n - 1) * 48
+            out += ('\n                <control type="group">%s' % when_set(key + 'name')
+                    + label(x, y, 240, 48, '$INFO[%s]' % mc(key + 'name'), 'silo_meta', TEXT)
+                    + ''.join(label(x + 250, y, 560, 48, '$INFO[%s]' % mc(key + 'text'), 'silo_card_sub', colour,
+                                    extra='\n                    <visible>String.IsEqual(%s,%s)</visible>' % (
+                                        mc(key + 'status'), status)) for status, colour in NEWS_COLOURS)
+                    + '\n                </control>')
+        out += label(x, 610, 780, 48, 'No injuries or suspensions reported', 'silo_meta', DIM, extra=(
+            '\n                    <visible>!String.IsEmpty(%s) + String.IsEmpty(%s)</visible>' % (
+                mc('news.' + side), mc('news.%s.1.name' % side))))
+        out += label(x, 610, 780, 48, 'Team news is for Premier League clubs', 'silo_meta', DIM, extra=(
+            '\n                    <visible>String.IsEmpty(%s)</visible>' % mc('news.' + side)))
+    return '\n            <control type="group">\n                <visible>%s</visible>%s\n            </control>' % (
+        visible, out)
+
+
 def meetings_section(visible):
     """The two sides' last meetings, as the result cards, a row each."""
     out = label(SAFE_X, 496, 1744, 48, '$INFO[%s]' % mc('h2h'), 'silo_meta', DIM)
@@ -815,9 +881,11 @@ def centre():
         'pre': pre, 'live_state': 'String.IsEqual(%s,in)' % m('state'),
         'live_badge': live_badge('true', indent='                    '),
         'actions': ACTIONS, 'action': action,
-        'sections': pill_list(SECTIONS, [('Lineups', '!' + pre), ('Stats', '!' + pre), ('Timeline', '!' + pre),
-                                         'Form', 'Head to head', 'Table', ('Lineups', pre)], SAFE_X, 420, sections),
-        'lineups': shown('Lineups'), 'more': form_section(shown('Form')) + meetings_section(shown('Head to head'))
+        'sections': pill_list(SECTIONS, [('Team news', pre), ('Lineups', '!' + pre), ('Stats', '!' + pre),
+                                         ('Timeline', '!' + pre), 'Form', 'Head to head', 'Table', ('Lineups', pre)],
+                              SAFE_X, 420, sections),
+        'lineups': shown('Lineups'), 'more': news_section(shown('Team news')) + form_section(shown('Form'))
+        + meetings_section(shown('Head to head'))
         + table_section(shown('Table')), 'has_lineup': '!String.IsEmpty(%s)' % m('home_lineup'), 'pitch': pitch(),
         'subs': subs_block('home', 1376) + subs_block('away', 1612),
         'stats': stats, 'no_stats': '%s + String.IsEmpty(%s)' % (shown('Stats'), m('stat.1.label')),

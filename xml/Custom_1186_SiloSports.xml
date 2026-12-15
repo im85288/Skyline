@@ -48,7 +48,7 @@
                     <left>88</left><top>118</top><width>900</width><height>36</height>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
-                    <label>Next match$INFO[Window(Home).Property(silokodi.hub.next.competition),  ·  ]</label>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.next.heading)]$INFO[Window(Home).Property(silokodi.hub.next.competition),  ·  ]</label>
                 </control>
                 <control type="label">
                     <left>88</left><top>158</top><width>900</width><height>84</height>
@@ -56,11 +56,29 @@
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.hub.next.title)]</label>
                 </control>
+                <control type="group">
+                    <left>88</left><top>258</top>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.hub.next.state),in)</visible>
+                        <control type="image">
+                            <width>60</width><height>28</height>
+                            <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
+                            <visible>String.IsEqual(Window(Home).Property(silokodi.hub.next.state),in)</visible>
+                        </control>
+                        <control type="label">
+                            <width>60</width><height>28</height>
+                            <align>center</align><aligny>center</aligny>
+                            <font>silo_badge</font>
+                            <textcolor>FFFFFFFF</textcolor>
+                            <label>LIVE</label>
+                            <visible>String.IsEqual(Window(Home).Property(silokodi.hub.next.state),in)</visible>
+                        </control>
+                </control>
                 <control type="label">
                     <left>88</left><top>250</top><width>900</width><height>44</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.hub.next.when)]</label>
+                    <animation effect="slide" end="76,0" time="0" condition="String.IsEqual(Window(Home).Property(silokodi.hub.next.state),in)">Conditional</animation>
                 </control>
                 <control type="label">
                     <left>88</left><top>300</top><width>900</width><height>36</height>
@@ -80,7 +98,7 @@
                     <itemgap>16</itemgap>
                 <control type="group">
                     <width>300</width><height>56</height>
-                    <visible>String.IsEmpty(Window(Home).Property(silokodi.hub.next.live))</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.hub.next.live)) + String.IsEmpty(Window(Home).Property(silokodi.hub.next.state))</visible>
                     <control type="button" id="5710">
                         <width>300</width><height>56</height>
                         <label />
@@ -148,7 +166,7 @@
                         <aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>$VAR[SiloSportsButton5712]</textcolor>
-                        <label>Match preview</label>
+                        <label>$INFO[Window(Home).Property(silokodi.hub.next.centre_label)]</label>
                     </control>
                 </control>
                 <control type="group">
@@ -177,22 +195,46 @@
                     </control>
                 </control>
                 </control>
-                <control type="image">
-                    <left>1110</left><top>120</top><width>300</width><height>300</height>
-                    <aspectratio>keep</aspectratio>
-                    <texture background="true">$INFO[Window(Home).Property(silokodi.hub.next.home_badge)]</texture>
+                <control type="group">
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.hub.next.state))</visible>
+                    <control type="image">
+                        <left>1110</left><top>120</top><width>300</width><height>300</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[Window(Home).Property(silokodi.hub.next.home_badge)]</texture>
+                    </control>
+                    <control type="label">
+                        <left>1410</left><top>120</top><width>100</width><height>300</height>
+                        <align>center</align><aligny>center</aligny>
+                        <font>silo_tv_title</font>
+                        <textcolor>B3EDEDED</textcolor>
+                        <label>v</label>
+                    </control>
+                    <control type="image">
+                        <left>1510</left><top>120</top><width>300</width><height>300</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[Window(Home).Property(silokodi.hub.next.away_badge)]</texture>
+                    </control>
                 </control>
-                <control type="label">
-                    <left>1410</left><top>120</top><width>100</width><height>300</height>
-                    <align>center</align><aligny>center</aligny>
-                    <font>silo_tv_title</font>
-                    <textcolor>B3EDEDED</textcolor>
-                    <label>v</label>
-                </control>
-                <control type="image">
-                    <left>1510</left><top>120</top><width>300</width><height>300</height>
-                    <aspectratio>keep</aspectratio>
-                    <texture background="true">$INFO[Window(Home).Property(silokodi.hub.next.away_badge)]</texture>
+                <!-- On now or just over: the score between the badges. -->
+                <control type="group">
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.next.state))</visible>
+                    <control type="image">
+                        <left>1100</left><top>150</top><width>240</width><height>240</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[Window(Home).Property(silokodi.hub.next.home_badge)]</texture>
+                    </control>
+                    <control type="label">
+                        <left>1340</left><top>120</top><width>240</width><height>300</height>
+                        <align>center</align><aligny>center</aligny>
+                        <font>silo_tv_title</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>$INFO[Window(Home).Property(silokodi.hub.next.versus)]</label>
+                    </control>
+                    <control type="image">
+                        <left>1580</left><top>150</top><width>240</width><height>240</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[Window(Home).Property(silokodi.hub.next.away_badge)]</texture>
+                    </control>
                 </control>
             </control>
             <control type="textbox">
