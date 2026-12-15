@@ -1781,11 +1781,15 @@ def youtube_bar():
         # (its skin-reload check, 8.0.0~beta16+).
         return '\n                    <onback>SetFocus(%d)</onback>' % YOUTUBE_RAIL
 
-    def leave(control_id):
-        return ''.join('\n                    <onclick>%s</onclick>' % action for action in (
+    def leave(control_id, page=None):
+        # A tab sets its page before the window closes: Home, shown again, focuses its rows
+        # (<defaultcontrol always="true">) before it has drawn a page the tab's press changes, so
+        # it would focus the old page's first row, and the hero would show that row's title.
+        early = ('SetProperty(silo.page,%s,home)' % page, 'ClearProperty(silo.row,home)') if page else ()
+        return ''.join('\n                    <onclick>%s</onclick>' % action for action in early + (
             'SetProperty(%s,%d,home)' % (YOUTUBE_LEAVE, control_id), 'SetFocus(%d)' % YOUTUBE_RAIL))
 
-    def text_tab(control_id, label, width, visible, lit):
+    def text_tab(control_id, label, width, visible, lit, page=None):
         return '''
             <control type="group" id="%(group)d">
                 <width>%(width)d</width><height>60</height>%(visible)s
@@ -1808,7 +1812,7 @@ def youtube_bar():
                               'visible': '\n                <visible>%s</visible>' % visible if visible else '',
                               'lit': 'true' if lit else 'false', 'dim': TAB_DIM, 'text': TEXT,
                               'clicks': '\n                    <onclick>SetFocus(%d)</onclick>' % YOUTUBE_ROW if lit
-                              else leave(control_id), 'moves': moves(control_id)}
+                              else leave(control_id, page), 'moves': moves(control_id)}
 
     def icon(control_id, texture):
         return re.sub(r'\n\s*<onclick>.*?</onclick>(\n\s*<on(left|right|down|back)[^\n]*)*', '',
@@ -1819,7 +1823,8 @@ def youtube_bar():
     for index, page in enumerate(TABBED):
         tab_xml = tab(9002 + index, page, index)
         visible = re.search(r'<visible>(.*?)</visible>', tab_xml.split('<control type="image">')[0])
-        buttons += text_tab(9002 + index, TAB_LABELS[page], tab_width(page), visible.group(1) if visible else '', False)
+        buttons += text_tab(9002 + index, TAB_LABELS[page], tab_width(page), visible.group(1) if visible else '', False,
+                            page)
     buttons += text_tab(YOUTUBE_TAB, YOUTUBE_LABEL, YOUTUBE_WIDTH, YOUTUBE_SHOWN, True)
     for slot, control_id in enumerate(CUSTOM_IDS):
         name = prop(custom_name_property(slot))
