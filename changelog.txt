@@ -1,3 +1,10 @@
+[B]0.51.0[/B]
+• Movies and Series: the first rows show the moment you switch to the page, and every lower row loads without waiting. Home's lower rows are full as soon as Kodi has started. Needs KodiConnectForSilo 0.53.0
+• Info page: the cast and Trailers & More rows appear with the page instead of a second later, and More Like This loads faster. A film outside a box set no longer loads every box set in the background
+• YouTube: Skyline's menu bar is now at the top of the YouTube screen, so YouTube is one of its pages. Up from YouTube's menu reaches the bar, Back goes from the videos to YouTube's menu, then the bar, then out, and choosing another page leaves YouTube straight for it
+• YouTube: the player's YouTube button opens Live chat for a live stream, and a long description scrolls
+• YouTube: comments and live chat show each author's picture beside their name (YouTube add-on 8.0.0~beta17 or later)
+
 [B]0.50.0[/B]
 • Sports page: while your team's match is on, the top shows the live score, the minute and the scorers, then the result. Needs KodiConnectForSilo 0.52.0
 • Match preview: a new Team news section lists each Premier League side's injured, suspended and doubtful players, and says when the lineups are in
