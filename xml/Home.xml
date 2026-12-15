@@ -14,6 +14,29 @@
     <onload condition="String.IsEmpty(Window(Home).Property(silo.home.count))">AlarmClock(silostartup,ClearProperty(silo.startup,home),00:20,silent)</onload>
     <!-- Skin Shortcuts writes the user's menu into script-skinshortcuts-includes.xml when it changed. -->
     <onload condition="System.HasAddon(script.skinshortcuts)">RunScript(script.skinshortcuts,type=buildxml&amp;mainmenuID=9100&amp;group=mainmenu)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9001)">SetFocus(9001)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9001)">Action(Select,10000)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9002)">SetFocus(9002)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9002)">Action(Select,10000)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9003)">SetFocus(9003)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9003)">Action(Select,10000)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9004)">SetFocus(9004)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9004)">Action(Select,10000)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9005)">SetFocus(9005)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9005)">Action(Select,10000)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9006)">SetFocus(9006)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9006)">Action(Select,10000)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9031)">SetFocus(9031)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9031)">Action(Select,10000)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9032)">SetFocus(9032)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9032)">Action(Select,10000)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9009)">SetFocus(9009)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9009)">Action(Select,10000)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9010)">SetFocus(9010)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9010)">Action(Select,10000)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9011)">SetFocus(9011)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9011)">Action(Select,10000)</onload>
+    <onload condition="!String.IsEmpty(Window(Home).Property(silo.youtube.leave))">ClearProperty(silo.youtube.leave,home)</onload>
     <backgroundcolor>SkylineBackground</backgroundcolor>
     <controls>
         <!-- Silo's ambient wash: the focused title's colour, richest behind the art
@@ -10161,6 +10184,10 @@
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus />
                     <onclick condition="VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv)">PlayerControl(Stop)</onclick>
+
+                    <onclick>SetProperty(silo.youtube.custom.0,$INFO[Container(9100).ListItemAbsolute(0).Label],home)</onclick>
+                    <onclick>SetProperty(silo.youtube.custom.1,$INFO[Container(9100).ListItemAbsolute(1).Label],home)</onclick>
+                    <onclick>ClearProperty(silo.youtube.leave,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.youtube/tv/)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>

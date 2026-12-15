@@ -1720,12 +1720,131 @@ def youtube_tab():
                     <texturefocus border="30" colordiffuse="%(text)s">silo/pill.png</texturefocus>
                     <texturenofocus />
                     <onclick condition="%(previewing)s">PlayerControl(Stop)</onclick>
+%(custom_names)s
+                    <onclick>ClearProperty(%(leave)s,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.youtube/tv/)</onclick>%(moves)s
                 </control>
             </control>''' % {'group': YOUTUBE_TAB + 300, 'id': YOUTUBE_TAB, 'width': YOUTUBE_WIDTH,
                             'shown': YOUTUBE_SHOWN, 'label': YOUTUBE_LABEL, 'dim': TAB_DIM, 'text': TEXT,
-                            'previewing': TV_PREVIEWING, 'moves': bar_moves(YOUTUBE_TAB)}
+                            'previewing': TV_PREVIEWING, 'moves': bar_moves(YOUTUBE_TAB),
+                            'leave': YOUTUBE_LEAVE,
+                            'custom_names': ''.join('\n                    <onclick>SetProperty(%s,$INFO[%s],home)</onclick>'
+                                                    % (custom_name_property(slot), shortcut(slot, 'Label'))
+                                                    for slot in range(CUSTOM_SLOTS))}
 
+
+
+# The YouTube screen (the add-on's window, laid out by build_youtube.py) shows this bar too, YouTube's tab
+# lit. Its buttons can't act on Home from there: one names itself in this property and puts the focus on the
+# add-on's menu, which then sends Back (build_youtube.py): the add-on closes its window on Back in its menu.
+# (Sent with the click, Back reached the add-on before the focus had moved, and it focused its menu instead.)
+# Home, shown again, presses the button.
+YOUTUBE_LEAVE = 'silo.youtube.leave'
+YOUTUBE_RAIL, YOUTUBE_ROW = 100, 200  # the add-on's menu and focused row (build_youtube.py)
+
+
+def custom_name_property(slot):
+    """A custom item's name, for the YouTube screen's bar (Home's menu list isn't there)."""
+    return 'silo.youtube.custom.%d' % slot
+
+
+def youtube_return():
+    """Home's <onload>: back from the YouTube screen's bar, press the button chosen there: focus it and
+    send Select to Home (10000), as OK would. SendClick only tells the window, not the button's onclick;
+    and while Home loads Kodi's active window is still the YouTube screen closing, so Home is named."""
+    leave = prop(YOUTUBE_LEAVE)
+    out = ''
+    for control_id in BAR_ORDER:
+        if control_id == YOUTUBE_TAB:
+            continue
+        chosen = 'String.IsEqual(%s,%d)' % (leave, control_id)
+        out += ('    <onload condition="%s">SetFocus(%d)</onload>\n'
+                '    <onload condition="%s">Action(Select,10000)</onload>\n' % (chosen, control_id, chosen))
+    return out + '    <onload condition="!String.IsEmpty(%s)">ClearProperty(%s,home)</onload>\n' % (leave, YOUTUBE_LEAVE)
+
+
+def youtube_bar():
+    """Home's bar for the YouTube screen: the same buttons where Home has them, YouTube's lit. OK on
+    another closes the YouTube screen and presses it on Home; Down goes to the rows."""
+    def moves(control_id):
+        kept = [line for line in bar_moves(control_id).split('\n')
+                if line.strip() and '<ondown' not in line and '<onback' not in line]
+        return '\n' + '\n'.join(kept) + '\n                    <ondown>SetFocus(%d)</ondown>' % YOUTUBE_ROW
+
+    def leave(control_id):
+        return ''.join('\n                    <onclick>%s</onclick>' % action for action in (
+            'SetProperty(%s,%d,home)' % (YOUTUBE_LEAVE, control_id), 'SetFocus(%d)' % YOUTUBE_RAIL))
+
+    def text_tab(control_id, label, width, visible, lit):
+        return '''
+            <control type="group" id="%(group)d">
+                <width>%(width)d</width><height>60</height>%(visible)s
+                <control type="image">
+                    <width>%(width)d</width><height>60</height>
+                    <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
+                    <visible>%(lit)s + !Control.HasFocus(%(id)d)</visible>
+                </control>
+                <control type="button" id="%(id)d">%(visible)s
+                    <width>%(width)d</width><height>60</height>
+                    <label>%(label)s</label>
+                    <font>silo_tab</font>
+                    <align>center</align><aligny>center</aligny>
+                    <textcolor>%(dim)s</textcolor>
+                    <focusedcolor>FF000000</focusedcolor>
+                    <texturefocus border="30" colordiffuse="%(text)s">silo/pill.png</texturefocus>
+                    <texturenofocus />%(clicks)s%(moves)s
+                </control>
+            </control>''' % {'group': control_id + 300, 'id': control_id, 'width': width, 'label': label,
+                              'visible': '\n                <visible>%s</visible>' % visible if visible else '',
+                              'lit': 'true' if lit else 'false', 'dim': TAB_DIM, 'text': TEXT,
+                              'clicks': '\n                    <onclick>SetFocus(%d)</onclick>' % YOUTUBE_ROW if lit
+                              else leave(control_id), 'moves': moves(control_id)}
+
+    def icon(control_id, texture):
+        return re.sub(r'\n\s*<onclick>.*?</onclick>(\n\s*<on(left|right|down|back)[^\n]*)*', '',
+                      icon_tab(control_id, texture, 'noop'), flags=re.S).replace(
+            '<texturenofocus />', '<texturenofocus />%s%s' % (leave(control_id), moves(control_id)))
+
+    buttons = icon(9001, 'icons/search.png')
+    for index, page in enumerate(TABBED):
+        tab_xml = tab(9002 + index, page, index)
+        visible = re.search(r'<visible>(.*?)</visible>', tab_xml.split('<control type="image">')[0])
+        buttons += text_tab(9002 + index, TAB_LABELS[page], tab_width(page), visible.group(1) if visible else '', False)
+    buttons += text_tab(YOUTUBE_TAB, YOUTUBE_LABEL, YOUTUBE_WIDTH, YOUTUBE_SHOWN, True)
+    for slot, control_id in enumerate(CUSTOM_IDS):
+        name = prop(custom_name_property(slot))
+        buttons += '''
+            <control type="button" id="%(id)d">
+                <visible>!String.IsEmpty(%(name)s)</visible>
+                <width max="%(max_w)d">auto</width><height>60</height>
+                <label>$INFO[%(name)s]</label>
+                <font>silo_tab</font>
+                <textoffsetx>24</textoffsetx>
+                <align>center</align><aligny>center</aligny>
+                <textcolor>%(dim)s</textcolor>
+                <focusedcolor>FF000000</focusedcolor>
+                <texturefocus border="30" colordiffuse="%(text)s">silo/pill.png</texturefocus>
+                <texturenofocus />%(clicks)s
+                <ondown>SetFocus(%(row)d)</ondown>
+            </control>''' % {'id': control_id, 'name': name, 'max_w': custom_button_max(), 'dim': TAB_DIM, 'text': TEXT,
+                              'clicks': leave(control_id), 'row': YOUTUBE_ROW}
+    buttons += icon(9009, 'icons/settings.png') + icon(9010, 'icons/power.png')
+    profile = avatar()
+    profile = re.sub(r'<onclick>SetFocus\(%d,0,absolute\)</onclick>.*?(\n\s*</control>)' % AVATAR_MENU,
+                     lambda m: leave(9011).lstrip() + moves(9011) + m.group(1), profile, count=1, flags=re.S)
+    profile = re.sub(r'\n\s*<!-- Its card has focus.*?</control>', '', profile, count=1, flags=re.S)
+    return '''
+        <!-- Skyline's bar (tools/build_home.py, youtube_bar), YouTube's tab lit. -->
+        <control type="grouplist" id="9000">
+            <animation effect="fade" start="100" end="70" time="200" condition="%(dim_when)s">Conditional</animation>
+            <left>164</left><top>58</top>
+            <width>1588</width><height>60</height>
+            <orientation>horizontal</orientation>
+            <align>center</align>
+            <itemgap>%(gap)d</itemgap>
+            <ondown>SetFocus(%(row)d)</ondown>%(buttons)s
+        </control>%(profile)s''' % {'dim_when': BAR_DIM, 'gap': BAR_GAP, 'row': YOUTUBE_ROW, 'buttons': buttons,
+                                       'profile': profile}
 
 TV_PAGE = 'String.IsEqual(Window(Home).Property(silo.page),tv)'
 # Settings > Home > Plays on opening (Skin.SelectBool): none set is the last channel.
@@ -2220,7 +2339,7 @@ def build():
     <onload condition="String.IsEmpty(Window(Home).Property(silo.home.count))">AlarmClock(silostartup,ClearProperty(silo.startup,home),00:%(splash_max)d,silent)</onload>
     <!-- Skin Shortcuts writes the user's menu into script-skinshortcuts-includes.xml when it changed. -->
     <onload condition="System.HasAddon(script.skinshortcuts)">RunScript(script.skinshortcuts,type=buildxml&amp;mainmenuID=%(shortcuts)d&amp;group=mainmenu)</onload>
-    <backgroundcolor>%(background)s</backgroundcolor>
+%(youtube_return)s    <backgroundcolor>%(background)s</backgroundcolor>
     <controls>
         <!-- Silo's ambient wash: the focused title's colour, richest behind the art
              (top right) and carried dimmed to the bottom left. -->
@@ -2505,6 +2624,7 @@ def build():
 ''' % {'outline': BADGE_OUTLINE, 'x': SAFE_X, 'text': TEXT, 'dim': TEXT_DIM, 'meta': HERO_META, 'plot': PLOT, 'cast': CAST, 'rows_top': ROWS_TOP, 'rows_h': BAND_H, 'hero_room': HERO_ROOM,
        'row_overlap': ROW_PITCH - BAND_H,
        'rows': rows, 'no_rows': no_rows, 'tabs_top': BAR_TOP + 2, 'tabs': tabs,
+       'youtube_return': youtube_return(),
        'bar_down': bar_down(), 'avatar': avatar(), 'custom': shortcuts_list, 'preload': preload(),
        'bar_left': BAR_LEFT, 'bar_w': BAR_RIGHT - BAR_LEFT, 'shortcuts': SHORTCUTS, 'sections': sections, 'drop_dim': dropdown_dim(), 'pills': page_pills() + custom_pills(),
        'bar_dim': BAR_DIM, 'row_prop': prop('silo.row'), 'wordmark': wordmark(SAFE_X, BAR_TOP, '\n            <animation effect="fade" start="100" end="70" time="200" condition="%s">Conditional</animation>' % BAR_DIM), 'waiting': ' | '.join('[%s]' % c for c, _ in waiting_rows()), 'background': BACKGROUND, 'splash_max': SPLASH_MAX,

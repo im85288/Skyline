@@ -19,6 +19,7 @@ follows it: check the contract against the add-on's own templates
 """
 import os
 
+from build_home import YOUTUBE_LEAVE, YOUTUBE_TAB, youtube_bar
 from skyline_common import ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, HERO_META, HINT_DIM, PLOT, write_section
 
 # The add-on version these layouts were written against (checked by hand at each update).
@@ -295,7 +296,7 @@ def tv_window():
                  It draws whole lines at the font's line height, so the spaced font: at Kodi's own the
                  second line's descenders were cut ("Biggest"). -->
             <control type="textbox">
-                <left>%(left)d</left><top>124</top><width>1060</width><height>164</height>
+                <left>%(left)d</left><top>172</top><width>1060</width><height>164</height>
                 <font>silo_tv_title_spaced</font>
                 <textcolor>%(text)s</textcolor>
                 <label>$INFO[Container(%(row)d).ListItem.Label]</label>
@@ -305,16 +306,16 @@ def tv_window():
                  back to the top 10 seconds after the end. The add-on clears plot.scroll for a moment after
                  each move, so every description starts at the top with the full pause. -->
             <control type="textbox">
-                <left>%(left)d</left><top>294</top><width>860</width><height>138</height>
+                <left>%(left)d</left><top>340</top><width>860</width><height>104</height>
                 <font>silo_plot</font>
                 <textcolor>%(plot)s</textcolor>
                 <autoscroll delay="5000" time="3000" repeat="10000">Control.HasFocus(%(row)d) + !String.IsEmpty(Window.Property(plot.scroll))</autoscroll>
                 <label>$INFO[Container(%(row)d).ListItem.Property(plot)]</label>
             </control>
         </control>
-        <!-- Which page: Home, Subscriptions, a channel... -->
+        <!-- Which page: Home, Subscriptions, a channel... (under Skyline's bar) -->
         <control type="label">
-            <left>%(left)d</left><top>56</top><width>1200</width><height>40</height>
+            <left>%(left)d</left><top>132</top><width>1200</width><height>40</height>
             <font>silo_meta</font>
             <textcolor>%(hint)s</textcolor>
             <label>[UPPERCASE]$INFO[Window.Property(screen.title)][/UPPERCASE]</label>
@@ -393,6 +394,10 @@ def tv_window():
             <orientation>vertical</orientation>
             <onright>%(row)d</onright>
             <onleft>%(rail)d</onleft>
+            <!-- Up from the first entry: Skyline's bar, on YouTube's tab. -->
+            <onup>SetFocus(%(youtube_tab)d)</onup>
+            <!-- A button on the bar chose a page: Back here closes the window (see build_home.py, YOUTUBE_LEAVE). -->
+            <onfocus condition="!String.IsEmpty(Window(Home).Property(%(leave)s))">Action(Back)</onfocus>
             <scrolltime>160</scrolltime>
             <itemlayout width="%(rail_open_w)d" height="84">%(rail_item)s
             </itemlayout>
@@ -400,9 +405,11 @@ def tv_window():
             </focusedlayout>
         </control>
 
-        <!-- Loading: a pill at the top right. -->
+%(bar)s
+
+        <!-- Loading: a pill at the top right, under the bar. -->
         <control type="group">
-            <left>1592</left><top>48</top>
+            <left>1592</left><top>132</top>
             <visible>!String.IsEmpty(Window.Property(busy))</visible>
             <animation effect="fade" start="0" end="100" time="200" delay="250">Visible</animation>
             <control type="image">
@@ -424,7 +431,8 @@ def tv_window():
        'row0_title': ROW0_TITLE, 'row0_list': ROW0_LIST, 'row1_title': ROW1_TITLE, 'row1_list': ROW1_LIST,
        'list_x': LEFT - ROOM - 2, 'list_w': 1920 - (LEFT - ROOM - 2), 'slot_w': SLOT_W, 'slot_h': SLOT_H,
        'card': card(False), 'card_focused': card(True), 'rail_open_w': RAIL_OPEN_W,
-       'rail_slide': RAIL_OPEN_W - RAIL_W, 'rail_item': rail_item(False), 'rail_item_focused': rail_item(True)}
+       'rail_slide': RAIL_OPEN_W - RAIL_W, 'rail_item': rail_item(False), 'rail_item_focused': rail_item(True),
+       'bar': youtube_bar(), 'youtube_tab': YOUTUBE_TAB, 'leave': YOUTUBE_LEAVE}
 
 
 # --- The player overlay -----------------------------------------------------------------------------

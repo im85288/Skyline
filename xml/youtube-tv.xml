@@ -36,7 +36,7 @@
                  It draws whole lines at the font's line height, so the spaced font: at Kodi's own the
                  second line's descenders were cut ("Biggest"). -->
             <control type="textbox">
-                <left>200</left><top>124</top><width>1060</width><height>164</height>
+                <left>200</left><top>172</top><width>1060</width><height>164</height>
                 <font>silo_tv_title_spaced</font>
                 <textcolor>FFEDEDED</textcolor>
                 <label>$INFO[Container(200).ListItem.Label]</label>
@@ -46,16 +46,16 @@
                  back to the top 10 seconds after the end. The add-on clears plot.scroll for a moment after
                  each move, so every description starts at the top with the full pause. -->
             <control type="textbox">
-                <left>200</left><top>294</top><width>860</width><height>138</height>
+                <left>200</left><top>340</top><width>860</width><height>104</height>
                 <font>silo_plot</font>
                 <textcolor>8AEDEDED</textcolor>
                 <autoscroll delay="5000" time="3000" repeat="10000">Control.HasFocus(200) + !String.IsEmpty(Window.Property(plot.scroll))</autoscroll>
                 <label>$INFO[Container(200).ListItem.Property(plot)]</label>
             </control>
         </control>
-        <!-- Which page: Home, Subscriptions, a channel... -->
+        <!-- Which page: Home, Subscriptions, a channel... (under Skyline's bar) -->
         <control type="label">
-            <left>200</left><top>56</top><width>1200</width><height>40</height>
+            <left>200</left><top>132</top><width>1200</width><height>40</height>
             <font>silo_meta</font>
             <textcolor>99EDEDED</textcolor>
             <label>[UPPERCASE]$INFO[Window.Property(screen.title)][/UPPERCASE]</label>
@@ -540,6 +540,10 @@
             <orientation>vertical</orientation>
             <onright>200</onright>
             <onleft>100</onleft>
+            <!-- Up from the first entry: Skyline's bar, on YouTube's tab. -->
+            <onup>SetFocus(9007)</onup>
+            <!-- A button on the bar chose a page: Back here closes the window (see build_home.py, YOUTUBE_LEAVE). -->
+            <onfocus condition="!String.IsEmpty(Window(Home).Property(silo.youtube.leave))">Action(Back)</onfocus>
             <scrolltime>160</scrolltime>
             <itemlayout width="440" height="84">
                 <!-- The page showing: Skyline's faint pill, as the bar's selected tab. -->
@@ -670,9 +674,441 @@
             </focusedlayout>
         </control>
 
-        <!-- Loading: a pill at the top right. -->
+
+        <!-- Skyline's bar (tools/build_home.py, youtube_bar), YouTube's tab lit. -->
+        <control type="grouplist" id="9000">
+            <animation effect="fade" start="100" end="70" time="200" condition="!ControlGroup(9000).HasFocus() + !Control.HasFocus(9011)">Conditional</animation>
+            <left>164</left><top>58</top>
+            <width>1588</width><height>60</height>
+            <orientation>horizontal</orientation>
+            <align>center</align>
+            <itemgap>8</itemgap>
+            <ondown>SetFocus(200)</ondown>
+            <control type="group" id="9301">
+                <width>60</width><height>60</height>
+                <control type="button" id="9001">
+                    <width>60</width><height>60</height>
+                    <label />
+                    <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+                    <texturenofocus />
+                    <onclick>SetProperty(silo.youtube.leave,9001,home)</onclick>
+                    <onclick>SetFocus(100)</onclick>
+                    <onleft>ClearProperty(silo.drop.closed,home)</onleft>
+                    <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <onright condition="Control.IsVisible(9002)">SetFocus(9002)</onright>
+                    <onright condition="Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9003)</onright>
+                    <onright condition="Control.IsVisible(9004) + !Control.IsVisible(9002) + !Control.IsVisible(9003)">SetFocus(9004)</onright>
+                    <onright condition="Control.IsVisible(9005) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004)">SetFocus(9005)</onright>
+                    <onright condition="Control.IsVisible(9006) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005)">SetFocus(9006)</onright>
+                    <onright condition="Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006)">SetFocus(9007)</onright>
+                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007)">SetFocus(9031)</onright>
+                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <ondown>SetFocus(200)</ondown>
+                </control>
+                <control type="image">
+                    <left>14</left><top>14</top>
+                    <width>32</width><height>32</height>
+                    <texture colordiffuse="SkylineFocusText">icons/search.png</texture>
+                    <visible>Control.HasFocus(9001)</visible>
+                </control>
+                <control type="image">
+                    <left>14</left><top>14</top>
+                    <width>32</width><height>32</height>
+                    <texture colordiffuse="B3EDEDED">icons/search.png</texture>
+                    <visible>!Control.HasFocus(9001)</visible>
+                </control>
+            </control>
+            <control type="group" id="9302">
+                <width>128</width><height>60</height>
+                <control type="image">
+                    <width>128</width><height>60</height>
+                    <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
+                    <visible>false + !Control.HasFocus(9002)</visible>
+                </control>
+                <control type="button" id="9002">
+                    <width>128</width><height>60</height>
+                    <label>Home</label>
+                    <font>silo_tab</font>
+                    <align>center</align><aligny>center</aligny>
+                    <textcolor>B3EDEDED</textcolor>
+                    <focusedcolor>SkylineFocusText</focusedcolor>
+                    <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+                    <texturenofocus />
+                    <onclick>SetProperty(silo.youtube.leave,9002,home)</onclick>
+                    <onclick>SetFocus(100)</onclick>
+                    <onleft>ClearProperty(silo.drop.closed,home)</onleft>
+                    <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <onright condition="Control.IsVisible(9003)">SetFocus(9003)</onright>
+                    <onright condition="Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9004)</onright>
+                    <onright condition="Control.IsVisible(9005) + !Control.IsVisible(9003) + !Control.IsVisible(9004)">SetFocus(9005)</onright>
+                    <onright condition="Control.IsVisible(9006) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005)">SetFocus(9006)</onright>
+                    <onright condition="Control.IsVisible(9007) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006)">SetFocus(9007)</onright>
+                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007)">SetFocus(9031)</onright>
+                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onleft condition="Control.IsVisible(9001)">SetFocus(9001)</onleft>
+                    <ondown>SetFocus(200)</ondown>
+                </control>
+            </control>
+            <control type="group" id="9303">
+                <width>162</width><height>60</height>
+                <visible>String.Contains(Window(Home).Property(silo.pages),movies)</visible>
+                <control type="image">
+                    <width>162</width><height>60</height>
+                    <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
+                    <visible>false + !Control.HasFocus(9003)</visible>
+                </control>
+                <control type="button" id="9003">
+                <visible>String.Contains(Window(Home).Property(silo.pages),movies)</visible>
+                    <width>162</width><height>60</height>
+                    <label>Movies</label>
+                    <font>silo_tab</font>
+                    <align>center</align><aligny>center</aligny>
+                    <textcolor>B3EDEDED</textcolor>
+                    <focusedcolor>SkylineFocusText</focusedcolor>
+                    <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+                    <texturenofocus />
+                    <onclick>SetProperty(silo.youtube.leave,9003,home)</onclick>
+                    <onclick>SetFocus(100)</onclick>
+                    <onleft>ClearProperty(silo.drop.closed,home)</onleft>
+                    <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <onright condition="Control.IsVisible(9004)">SetFocus(9004)</onright>
+                    <onright condition="Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9005)</onright>
+                    <onright condition="Control.IsVisible(9006) + !Control.IsVisible(9004) + !Control.IsVisible(9005)">SetFocus(9006)</onright>
+                    <onright condition="Control.IsVisible(9007) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006)">SetFocus(9007)</onright>
+                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007)">SetFocus(9031)</onright>
+                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onleft condition="Control.IsVisible(9002)">SetFocus(9002)</onleft>
+                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9002)">SetFocus(9001)</onleft>
+                    <ondown>SetFocus(200)</ondown>
+                </control>
+            </control>
+            <control type="group" id="9304">
+                <width>162</width><height>60</height>
+                <visible>String.Contains(Window(Home).Property(silo.pages),series)</visible>
+                <control type="image">
+                    <width>162</width><height>60</height>
+                    <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
+                    <visible>false + !Control.HasFocus(9004)</visible>
+                </control>
+                <control type="button" id="9004">
+                <visible>String.Contains(Window(Home).Property(silo.pages),series)</visible>
+                    <width>162</width><height>60</height>
+                    <label>Series</label>
+                    <font>silo_tab</font>
+                    <align>center</align><aligny>center</aligny>
+                    <textcolor>B3EDEDED</textcolor>
+                    <focusedcolor>SkylineFocusText</focusedcolor>
+                    <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+                    <texturenofocus />
+                    <onclick>SetProperty(silo.youtube.leave,9004,home)</onclick>
+                    <onclick>SetFocus(100)</onclick>
+                    <onleft>ClearProperty(silo.drop.closed,home)</onleft>
+                    <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <onright condition="Control.IsVisible(9005)">SetFocus(9005)</onright>
+                    <onright condition="Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9006)</onright>
+                    <onright condition="Control.IsVisible(9007) + !Control.IsVisible(9005) + !Control.IsVisible(9006)">SetFocus(9007)</onright>
+                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007)">SetFocus(9031)</onright>
+                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onleft condition="Control.IsVisible(9003)">SetFocus(9003)</onleft>
+                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
+                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9001)</onleft>
+                    <ondown>SetFocus(200)</ondown>
+                </control>
+            </control>
+            <control type="group" id="9305">
+                <width>196</width><height>60</height>
+                <visible>String.Contains(Window(Home).Property(silo.pages),requests) + !Skin.HasSetting(SkylineHideRequestsTab)</visible>
+                <control type="image">
+                    <width>196</width><height>60</height>
+                    <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
+                    <visible>false + !Control.HasFocus(9005)</visible>
+                </control>
+                <control type="button" id="9005">
+                <visible>String.Contains(Window(Home).Property(silo.pages),requests) + !Skin.HasSetting(SkylineHideRequestsTab)</visible>
+                    <width>196</width><height>60</height>
+                    <label>Requests</label>
+                    <font>silo_tab</font>
+                    <align>center</align><aligny>center</aligny>
+                    <textcolor>B3EDEDED</textcolor>
+                    <focusedcolor>SkylineFocusText</focusedcolor>
+                    <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+                    <texturenofocus />
+                    <onclick>SetProperty(silo.youtube.leave,9005,home)</onclick>
+                    <onclick>SetFocus(100)</onclick>
+                    <onleft>ClearProperty(silo.drop.closed,home)</onleft>
+                    <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <onright condition="Control.IsVisible(9006)">SetFocus(9006)</onright>
+                    <onright condition="Control.IsVisible(9007) + !Control.IsVisible(9006)">SetFocus(9007)</onright>
+                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9006) + !Control.IsVisible(9007)">SetFocus(9031)</onright>
+                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onleft condition="Control.IsVisible(9004)">SetFocus(9004)</onleft>
+                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
+                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
+                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9001)</onleft>
+                    <ondown>SetFocus(200)</ondown>
+                </control>
+            </control>
+            <control type="group" id="9306">
+                <width>94</width><height>60</height>
+                <visible>PVR.HasTVChannels + !Skin.HasSetting(SkylineHideTvTab)</visible>
+                <control type="image">
+                    <width>94</width><height>60</height>
+                    <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
+                    <visible>false + !Control.HasFocus(9006)</visible>
+                </control>
+                <control type="button" id="9006">
+                <visible>PVR.HasTVChannels + !Skin.HasSetting(SkylineHideTvTab)</visible>
+                    <width>94</width><height>60</height>
+                    <label>TV</label>
+                    <font>silo_tab</font>
+                    <align>center</align><aligny>center</aligny>
+                    <textcolor>B3EDEDED</textcolor>
+                    <focusedcolor>SkylineFocusText</focusedcolor>
+                    <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+                    <texturenofocus />
+                    <onclick>SetProperty(silo.youtube.leave,9006,home)</onclick>
+                    <onclick>SetFocus(100)</onclick>
+                    <onleft>ClearProperty(silo.drop.closed,home)</onleft>
+                    <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <onright condition="Control.IsVisible(9007)">SetFocus(9007)</onright>
+                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9007)">SetFocus(9031)</onright>
+                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9007) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onleft condition="Control.IsVisible(9005)">SetFocus(9005)</onleft>
+                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
+                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
+                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
+                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9001)</onleft>
+                    <ondown>SetFocus(200)</ondown>
+                </control>
+            </control>
+            <control type="group" id="9307">
+                <width>179</width><height>60</height>
+                <visible>System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.) + !Skin.HasSetting(SkylineHideYouTubeTab)</visible>
+                <control type="image">
+                    <width>179</width><height>60</height>
+                    <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
+                    <visible>true + !Control.HasFocus(9007)</visible>
+                </control>
+                <control type="button" id="9007">
+                <visible>System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.) + !Skin.HasSetting(SkylineHideYouTubeTab)</visible>
+                    <width>179</width><height>60</height>
+                    <label>YouTube</label>
+                    <font>silo_tab</font>
+                    <align>center</align><aligny>center</aligny>
+                    <textcolor>B3EDEDED</textcolor>
+                    <focusedcolor>SkylineFocusText</focusedcolor>
+                    <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+                    <texturenofocus />
+                    <onclick>SetFocus(200)</onclick>
+                    <onleft>ClearProperty(silo.drop.closed,home)</onleft>
+                    <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <onright condition="Control.IsVisible(9031)">SetFocus(9031)</onright>
+                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onleft condition="Control.IsVisible(9006)">SetFocus(9006)</onleft>
+                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
+                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
+                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
+                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
+                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9001)</onleft>
+                    <ondown>SetFocus(200)</ondown>
+                </control>
+            </control>
+            <control type="button" id="9031">
+                <visible>!String.IsEmpty(Window(Home).Property(silo.youtube.custom.0))</visible>
+                <width max="199">auto</width><height>60</height>
+                <label>$INFO[Window(Home).Property(silo.youtube.custom.0)]</label>
+                <font>silo_tab</font>
+                <textoffsetx>24</textoffsetx>
+                <align>center</align><aligny>center</aligny>
+                <textcolor>B3EDEDED</textcolor>
+                <focusedcolor>SkylineFocusText</focusedcolor>
+                <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+                <texturenofocus />
+                    <onclick>SetProperty(silo.youtube.leave,9031,home)</onclick>
+                    <onclick>SetFocus(100)</onclick>
+                <ondown>SetFocus(200)</ondown>
+            </control>
+            <control type="button" id="9032">
+                <visible>!String.IsEmpty(Window(Home).Property(silo.youtube.custom.1))</visible>
+                <width max="199">auto</width><height>60</height>
+                <label>$INFO[Window(Home).Property(silo.youtube.custom.1)]</label>
+                <font>silo_tab</font>
+                <textoffsetx>24</textoffsetx>
+                <align>center</align><aligny>center</aligny>
+                <textcolor>B3EDEDED</textcolor>
+                <focusedcolor>SkylineFocusText</focusedcolor>
+                <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+                <texturenofocus />
+                    <onclick>SetProperty(silo.youtube.leave,9032,home)</onclick>
+                    <onclick>SetFocus(100)</onclick>
+                <ondown>SetFocus(200)</ondown>
+            </control>
+            <control type="group" id="9309">
+                <width>60</width><height>60</height>
+                <control type="button" id="9009">
+                    <width>60</width><height>60</height>
+                    <label />
+                    <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+                    <texturenofocus />
+                    <onclick>SetProperty(silo.youtube.leave,9009,home)</onclick>
+                    <onclick>SetFocus(100)</onclick>
+                    <onleft>ClearProperty(silo.drop.closed,home)</onleft>
+                    <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <onright condition="Control.IsVisible(9010)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onleft condition="Control.IsVisible(9032)">SetFocus(9032)</onleft>
+                    <onleft condition="Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9031)</onleft>
+                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9032) + !Control.IsVisible(9031)">SetFocus(9007)</onleft>
+                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007)">SetFocus(9006)</onleft>
+                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
+                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
+                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
+                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
+                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9001)</onleft>
+                    <ondown>SetFocus(200)</ondown>
+                </control>
+                <control type="image">
+                    <left>14</left><top>14</top>
+                    <width>32</width><height>32</height>
+                    <texture colordiffuse="SkylineFocusText">icons/settings.png</texture>
+                    <visible>Control.HasFocus(9009)</visible>
+                </control>
+                <control type="image">
+                    <left>14</left><top>14</top>
+                    <width>32</width><height>32</height>
+                    <texture colordiffuse="B3EDEDED">icons/settings.png</texture>
+                    <visible>!Control.HasFocus(9009)</visible>
+                </control>
+            </control>
+            <control type="group" id="9310">
+                <width>60</width><height>60</height>
+                <control type="button" id="9010">
+                    <width>60</width><height>60</height>
+                    <label />
+                    <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+                    <texturenofocus />
+                    <onclick>SetProperty(silo.youtube.leave,9010,home)</onclick>
+                    <onclick>SetFocus(100)</onclick>
+                    <onleft>ClearProperty(silo.drop.closed,home)</onleft>
+                    <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <onright condition="Control.IsVisible(9011)">SetFocus(9011)</onright>
+                    <onleft condition="Control.IsVisible(9009)">SetFocus(9009)</onleft>
+                    <onleft condition="Control.IsVisible(9032) + !Control.IsVisible(9009)">SetFocus(9032)</onleft>
+                    <onleft condition="Control.IsVisible(9031) + !Control.IsVisible(9009) + !Control.IsVisible(9032)">SetFocus(9031)</onleft>
+                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9009) + !Control.IsVisible(9032) + !Control.IsVisible(9031)">SetFocus(9007)</onleft>
+                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9009) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007)">SetFocus(9006)</onleft>
+                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9009) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
+                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9009) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
+                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9009) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
+                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9009) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
+                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9009) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9001)</onleft>
+                    <ondown>SetFocus(200)</ondown>
+                </control>
+                <control type="image">
+                    <left>14</left><top>14</top>
+                    <width>32</width><height>32</height>
+                    <texture colordiffuse="SkylineFocusText">icons/power.png</texture>
+                    <visible>Control.HasFocus(9010)</visible>
+                </control>
+                <control type="image">
+                    <left>14</left><top>14</top>
+                    <width>32</width><height>32</height>
+                    <texture colordiffuse="B3EDEDED">icons/power.png</texture>
+                    <visible>!Control.HasFocus(9010)</visible>
+                </control>
+            </control>
+        </control>
         <control type="group">
-            <left>1592</left><top>48</top>
+            <left>1768</left><top>56</top>
+            <width>64</width><height>64</height>
+            <visible>!String.IsEmpty(Window(Home).Property(silo.profile_name))</visible>
+            <animation effect="fade" start="100" end="70" time="200" condition="!ControlGroup(9000).HasFocus() + !Control.HasFocus(9011)">Conditional</animation>
+            <control type="button" id="9011">
+                <width>64</width><height>64</height>
+                <label />
+                <texturefocus />
+                <texturenofocus />
+                <onclick>SetProperty(silo.youtube.leave,9011,home)</onclick>
+                    <onclick>SetFocus(100)</onclick>
+                    <onleft>ClearProperty(silo.drop.closed,home)</onleft>
+                    <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <onleft condition="Control.IsVisible(9010)">SetFocus(9010)</onleft>
+                    <onleft condition="Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9009)</onleft>
+                    <onleft condition="Control.IsVisible(9032) + !Control.IsVisible(9010) + !Control.IsVisible(9009)">SetFocus(9032)</onleft>
+                    <onleft condition="Control.IsVisible(9031) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9032)">SetFocus(9031)</onleft>
+                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9032) + !Control.IsVisible(9031)">SetFocus(9007)</onleft>
+                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007)">SetFocus(9006)</onleft>
+                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
+                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
+                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
+                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
+                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9001)</onleft>
+                    <ondown>SetFocus(200)</ondown>
+            </control>
+            <control type="image">
+                <left>4</left><top>4</top>
+                <width>56</width><height>56</height>
+                <texture colordiffuse="33FFFFFF">silo/avatar_mask.png</texture>
+                <visible>String.IsEmpty(Window(Home).Property(silo.avatar))</visible>
+            </control>
+            <control type="label">
+                <left>4</left><top>4</top>
+                <width>56</width><height>56</height>
+                <align>center</align><aligny>center</aligny>
+                <font>silo_tab</font>
+                <textcolor>FFEDEDED</textcolor>
+                <label>$INFO[Window(Home).Property(silo.profile_initial)]</label>
+                <visible>String.IsEmpty(Window(Home).Property(silo.avatar))</visible>
+            </control>
+            <control type="image">
+                <left>4</left><top>4</top>
+                <width>56</width><height>56</height>
+                <aspectratio>scale</aspectratio>
+                <texture background="true" diffuse="silo/avatar_mask.png">$INFO[Window(Home).Property(silo.avatar)]</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silo.avatar))</visible>
+            </control>
+            <control type="image">
+                <width>64</width><height>64</height>
+                <texture colordiffuse="SkylineFocus">silo/avatar_ring.png</texture>
+                <visible>Control.HasFocus(9011)</visible>
+            </control>
+        </control>
+        <!-- The time, left of the avatar (Skin settings' Look > Clock on Home, on unless switched off). -->
+        <control type="label">
+            <left>1588</left><top>56</top>
+            <width>160</width><height>64</height>
+            <align>right</align><aligny>center</aligny>
+            <font>silo_meta</font>
+            <textcolor>BFEDEDED</textcolor>
+            <label>$INFO[System.Time]</label>
+            <animation effect="fade" start="100" end="70" time="200" condition="!ControlGroup(9000).HasFocus() + !Control.HasFocus(9011)">Conditional</animation>
+            <visible>!Skin.HasSetting(SkylineNoClock)</visible>
+        </control>
+
+        <!-- Loading: a pill at the top right, under the bar. -->
+        <control type="group">
+            <left>1592</left><top>132</top>
             <visible>!String.IsEmpty(Window.Property(busy))</visible>
             <animation effect="fade" start="0" end="100" time="200" delay="250">Visible</animation>
             <control type="image">
