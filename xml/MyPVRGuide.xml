@@ -76,8 +76,9 @@
             <right>88</right><top>40</top><width>400</width><height>48</height>
             <align>right</align><aligny>center</aligny>
             <font>silo_meta</font>
-            <textcolor>FFEDEDED</textcolor>
+            <textcolor>FFEDEDED</textcolor><shadowcolor>99000000</shadowcolor>
             <label>$INFO[System.Time]</label>
+            <visible>!Skin.HasSetting(SkylineNoClock)</visible>
         </control>
 
         <!-- At the left, over the picture's fade: the channel, the title, Sky's

@@ -73,6 +73,7 @@ def includes():
 	</include>
 	<include name="SiloClock">
 		<control type="group">
+			<visible>!Skin.HasSetting(SkylineNoClock)</visible>
 			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
 			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
 			<control type="label">
@@ -672,7 +673,7 @@ TV = 'PVR.HasTVChannels + ' + SILO
 # screensaver as Kodi's in one press (the add-on switches Kodi's setting and
 # says how it stands: SkylineSiloScreensaver), and its titles' logos.
 LOOK_SETTINGS = (
-    setting('radiobutton', 789, 'Clock on Home', 'Skin.ToggleSetting(SkylineNoClock)',
+    setting('radiobutton', 789, 'Clock', 'Skin.ToggleSetting(SkylineNoClock)',
             selected='!Skin.HasSetting(SkylineNoClock)')
     # The backdrop's slow zoom on Home and in the library. Off, a still menu
     # lets Kodi stop redrawing (on a 4K GUI the drift keeps a core busy).

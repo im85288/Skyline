@@ -55,7 +55,7 @@
 					<onclick>Skin.ToggleSetting(no_slide_animations)</onclick>
 				</control>
 				<control type="radiobutton" id="789">
-					<label>Clock on Home</label>
+					<label>Clock</label>
 					<include>DefaultSettingButton</include>
 					<selected>!Skin.HasSetting(SkylineNoClock)</selected>
 					<onclick>Skin.ToggleSetting(SkylineNoClock)</onclick>

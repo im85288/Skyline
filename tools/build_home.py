@@ -2254,7 +2254,7 @@ def avatar():
                 <visible>Control.HasFocus(%(menu)d)</visible>
             </control>
         </control>
-        <!-- The time, left of the avatar (Skin settings' Look > Clock on Home, on unless switched off). -->
+        <!-- The time, left of the avatar (Skin settings' Look > Clock, on unless switched off). -->
         <control type="label">
             <left>%(clock_left)d</left><top>%(top)d</top>
             <width>160</width><height>64</height>

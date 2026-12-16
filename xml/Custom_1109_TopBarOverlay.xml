@@ -228,19 +228,22 @@
 			<control type="group">
 				<visible>!Window.IsVisible(extendedprogressdialog)</visible>
 				<animation effect="fade" time="150">VisibleChange</animation>
+				<!-- Skyline's small clock over video, as on the Showcase player and Live TV. -->
 				<control type="label">
-					<font>font_clock</font>
-					<shadowcolor>text_shadow</shadowcolor>
-					<top>0</top>
-					<right>20</right>
-					<height>200</height>
+					<font>silo_meta</font>
+					<textcolor>FFEDEDED</textcolor>
+					<shadowcolor>99000000</shadowcolor>
+					<top>40</top>
+					<right>88</right>
+					<height>48</height>
 					<width>600</width>
-					<align>right</align>
+					<align>right</align><aligny>center</aligny>
 					<label>$INFO[System.Time]</label>
+					<visible>!Skin.HasSetting(SkylineNoClock)</visible>
 				</control>
 				<control type="grouplist">
-					<right>24</right>
-					<top>74</top>
+					<right>88</right>
+					<top>92</top>
 					<width>800</width>
 					<height>100</height>
 					<align>right</align>

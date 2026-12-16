@@ -496,11 +496,12 @@ PAGE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <label>Sports</label>
             </control>
             <control type="label">
-                <left>1232</left><top>44</top><width>600</width><height>36</height>
-                <align>right</align>
-                <font>silo_detail</font>
+                <left>1232</left><top>40</top><width>600</width><height>48</height>
+                <align>right</align><aligny>center</aligny>
+                <font>silo_meta</font>
                 <textcolor>%(dim)s</textcolor>
-                <label>$INFO[System.Date(ddd d mmm)]  ·  $INFO[System.Time]</label>
+                <label>$INFO[System.Date(ddd d mmm)]$INFO[System.Time,  ·  ,]</label>
+                <visible>!Skin.HasSetting(SkylineNoClock)</visible>
             </control>
             <control type="group">
                 <visible>%(known)s</visible>

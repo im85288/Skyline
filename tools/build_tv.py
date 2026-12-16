@@ -452,8 +452,9 @@ def build():
             <right>%(x)d</right><top>40</top><width>400</width><height>48</height>
             <align>right</align><aligny>center</aligny>
             <font>silo_meta</font>
-            <textcolor>%(text)s</textcolor>
+            <textcolor>%(text)s</textcolor><shadowcolor>99000000</shadowcolor>
             <label>$INFO[System.Time]</label>
+            <visible>!Skin.HasSetting(SkylineNoClock)</visible>
         </control>
 
         <!-- At the left, over the picture's fade: the channel, the title, Sky's
@@ -1079,7 +1080,8 @@ def sky_banner():
                 <aligny>center</aligny>
                 <font>silo_card_sub</font>
                 <textcolor>%(text)s</textcolor><shadowcolor>%(shadow)s</shadowcolor>
-                <label>$INFO[System.Date(dddd)]$INFO[System.Time,  ·  ,]</label>
+                <label>$INFO[System.Date(ddd d mmm)]$INFO[System.Time,  ·  ,]</label>
+                <visible>!Skin.HasSetting(SkylineNoClock)</visible>
             </control>
             <!-- The card, as Sky Stream's (measured from its banner): frosted glass
                  that lightens the picture a little (BANNER_GLASS), a dark hairline
@@ -1358,8 +1360,9 @@ def corners():
                 <right>88</right><top>40</top><width>600</width><height>56</height>
                 <align>right</align>
                 <font>silo_meta</font>
-                <textcolor>%(text)s</textcolor>
+                <textcolor>%(text)s</textcolor><shadowcolor>99000000</shadowcolor>
                 <label>$INFO[System.Date(ddd d mmm)]$INFO[System.Time,  ·  ,]</label>
+                <visible>!Skin.HasSetting(SkylineNoClock)</visible>
             </control>''' % {'text': TEXT}
 
 

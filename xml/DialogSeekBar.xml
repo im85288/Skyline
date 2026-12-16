@@ -46,7 +46,8 @@
                 <aligny>center</aligny>
                 <font>silo_card_sub</font>
                 <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
-                <label>$INFO[System.Date(dddd)]$INFO[System.Time,  ·  ,]</label>
+                <label>$INFO[System.Date(ddd d mmm)]$INFO[System.Time,  ·  ,]</label>
+                <visible>!Skin.HasSetting(SkylineNoClock)</visible>
             </control>
             <!-- The card, as Sky Stream's (measured from its banner): frosted glass
                  that lightens the picture a little (BANNER_GLASS), a dark hairline
@@ -1082,18 +1083,20 @@
 					</control>
 				</control>
 				<control type="label">
-					<left>1424</left><top>40</top><width>400</width><height>60</height>
+					<left>1224</left><top>40</top><width>600</width><height>48</height>
 					<!-- The window slides down as it closes (Animation_BottomSlide); the clock,
 					     at the top, stays put and is gone first: fading over the window's 300 ms,
 					     alone and unmoving, its shadow stayed after its light text had faded
 					     into a bright picture, a dark clock left on the screen. -->
 					<animation type="WindowOpen" reversible="False"><effect type="slide" start="0,-200" end="0,0" time="300" tween="cubic" easing="out" /></animation>
 					<animation type="WindowClose" reversible="False"><effect type="slide" start="0,0" end="0,-200" time="300" tween="cubic" easing="out" /><effect type="fade" start="100" end="0" time="120" /></animation>
-					<align>right</align>
-					<font>silo_osd_title</font>
+					<align>right</align><aligny>center</aligny>
+					<!-- Skyline's small clock over video (as Live TV's): silo_meta, white, shadowed. -->
+					<font>silo_meta</font>
 					<textcolor>FFEDEDED</textcolor>
 					<label>$INFO[System.Time]</label>
 					<shadowcolor>99000000</shadowcolor>
+					<visible>!Skin.HasSetting(SkylineNoClock)</visible>
 				</control>
 			</control>
 			<!-- end Silo Skyline Showcase overlay -->

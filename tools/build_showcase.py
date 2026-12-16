@@ -298,18 +298,20 @@ def overlay():
 					<usecontrolcoords>true</usecontrolcoords>%(badges)s
 				</control>
 				<control type="label">
-					<left>1424</left><top>40</top><width>400</width><height>60</height>
+					<left>1224</left><top>40</top><width>600</width><height>48</height>
 					<!-- The window slides down as it closes (Animation_BottomSlide); the clock,
 					     at the top, stays put and is gone first: fading over the window's 300 ms,
 					     alone and unmoving, its shadow stayed after its light text had faded
 					     into a bright picture, a dark clock left on the screen. -->
 					<animation type="WindowOpen" reversible="False"><effect type="slide" start="0,-200" end="0,0" time="300" tween="cubic" easing="out" /></animation>
 					<animation type="WindowClose" reversible="False"><effect type="slide" start="0,0" end="0,-200" time="300" tween="cubic" easing="out" /><effect type="fade" start="100" end="0" time="120" /></animation>
-					<align>right</align>
-					<font>silo_osd_title</font>
+					<align>right</align><aligny>center</aligny>
+					<!-- Skyline's small clock over video (as Live TV's): silo_meta, white, shadowed. -->
+					<font>silo_meta</font>
 					<textcolor>%(text)s</textcolor>
 					<label>$INFO[System.Time]</label>
 					<shadowcolor>99000000</shadowcolor>
+					<visible>!Skin.HasSetting(SkylineNoClock)</visible>
 				</control>
 			</control>''' % {
         'on': ON, 'text': TEXT, 'chlogo': CATCHUP_LOGO, 'after_logo': CATCHUP_LINE_X, 'after_logo_w': 1596 - CATCHUP_LINE_X,
