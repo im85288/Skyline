@@ -171,6 +171,7 @@
                         <texturenofocus />
                         <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.live))">Dialog.Close(1187)</onclick>
                         <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.live))">Dialog.Close(1186)</onclick>
+                        <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.live))">Dialog.Close(1184)</onclick>
                         <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.mc.play)])</onclick>
                         <onup>noop</onup><ondown>SetFocus(5810)</ondown><onleft>noop</onleft><onright>noop</onright>
                     </control>

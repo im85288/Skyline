@@ -25,7 +25,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_hub import DIM, FIXTURES, HIGHLIGHTS, LIVE, OUTCOME, RESULTS, TABLE  # noqa: E402
+from build_hub import DIM, FIXTURES, HIGHLIGHTS, HUB_ID, LIVE, OUTCOME, RESULTS, TABLE  # noqa: E402
 from build_tv import LIVE_RED, live_badge, sky_key  # noqa: E402
 from skyline_common import ROOT, SAFE_X, SUB_DIM, TEXT, TITLE_DIM, focus_sheen, focus_zoom, write_section  # noqa: E402
 
@@ -867,6 +867,7 @@ def centre():
     action = pill_button(ACTION, '$VAR[SiloCentreAction]', '$VAR[SiloCentreIcon]', [
         ('!String.IsEmpty(%s)' % m('live'), 'Dialog.Close(%d)' % CENTRE_ID),
         ('!String.IsEmpty(%s)' % m('live'), 'Dialog.Close(%d)' % PAGE_ID),
+        ('!String.IsEmpty(%s)' % m('live'), 'Dialog.Close(%d)' % HUB_ID),  # opened from the Sports Hub
         'RunPlugin($INFO[%s])' % m('play')], fixture,
         '<onup>noop</onup><ondown>SetFocus(%d)</ondown><onleft>noop</onleft><onright>noop</onright>' % SECTIONS, 260,
         # "Remove reminder" needs a longer pill: it grows from the centre, as the row is centred.

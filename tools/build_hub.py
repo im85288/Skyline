@@ -4,9 +4,9 @@ over a match, opened from the overlay's Sports Hub button while sport plays
 (KodiConnectForSilo's tv.playing_sport). The TV page's Sports button opens
 the same values full screen: the Sports page (build_sports.py). Its tabs are
 five lists in one place, each shown while it has focus: On TV (OK watches
-what's on, or sets a reminder for what's to come), Fixtures (OK sets a
-reminder, or watches), Results (with their scores; OK opens the match
-centre), Table (the viewer's team marked) and Highlights (OK plays). Left
+what's on, or sets a reminder for what's to come), Fixtures and Results
+(with their scores; OK on either opens the match centre, where a fixture
+has its Remind me or Watch, as on the Sports page), Table (the viewer's team marked) and Highlights (OK plays). Left
 and Right change tab, Up and Down move in it, Back closes.
 KodiConnectForSilo's sportshub.py publishes every value (silokodi.hub.*)
 and refreshes them while the hub is open.
@@ -551,19 +551,18 @@ def build_hub():
         return lambda n: (('%s' % on(n), 'Dialog.Close(%d)' % HUB_ID),
                           'RunPlugin($INFO[%s])' % prop('%s.%d.play' % (kind, n)))
     live_on = lambda n: 'String.IsEqual(%s,LIVE)' % prop('live.%d.tag' % n)  # noqa: E731
-    fixture_on = lambda n: '!String.IsEmpty(%s)' % prop('fx.%d.live' % n)  # noqa: E731
+    centre = lambda kind: lambda n: ('RunPlugin($INFO[%s])' % prop('%s.%d.centre' % (kind, n)),)  # noqa: E731
     lists = (
         list_xml(LIVE_LIST, 132, 120, items('live', LIVE, ('title', 'sub', 'logo', 'picture', 'tag', 'progress', 'score', 'clock'),
                                        'No live sport on TV in the next two days', play_or_remind('live', live_on)),
                  live_layout, 'noop', FIXTURES_LIST)
         + list_xml(FIXTURES_LIST, 116, 104, items(
             'fx', FIXTURES, ('home', 'away', 'line', 'time', 'home_badge', 'away_badge', 'reminded', 'live'),
-            'No fixtures: add your teams in KodiConnectForSilo\'s Live TV settings', play_or_remind('fx', fixture_on)),
+            'No fixtures: add your teams in KodiConnectForSilo\'s Live TV settings', centre('fx')),
             fixture_layout, LIVE_LIST, RESULTS_LIST)
         + list_xml(RESULTS_LIST, 116, 104, items(
             'result', RESULTS, ('home', 'away', 'date', 'competition', 'home_badge', 'away_badge', 'score', 'outcome'),
-            'No results: add your teams in KodiConnectForSilo\'s Live TV settings',
-            lambda n: ('RunPlugin($INFO[%s])' % prop('result.%d.centre' % n),)),
+            'No results: add your teams in KodiConnectForSilo\'s Live TV settings', centre('result')),
             result_layout, FIXTURES_LIST, to_table())
         + list_xml(TABLE_LIST, 60, 56, items('table', TABLE, ('name', 'rank', 'badge', 'played', 'gd', 'points', 'mine'),
                                          'No table for your team\'s league'),
@@ -582,13 +581,11 @@ def build_hub():
     on = lambda list_id: 'Control.HasFocus(%d)' % list_id  # noqa: E731
     keys = (sky_key('◀ ▶', 'Tabs', 'true')
             + sky_key('OK', 'Watch', on(LIVE_LIST) + ' + String.IsEqual(ListItem.Property(tag),LIVE)')
-            + sky_key('OK', 'Remind me', '[%s | %s] + String.IsEmpty(ListItem.Property(empty))'
-                      ' + String.IsEmpty(ListItem.Property(reminded)) + !String.IsEqual(ListItem.Property(tag),LIVE)'
-                      ' + String.IsEmpty(ListItem.Property(live))' % (on(LIVE_LIST), on(FIXTURES_LIST)))
-            + sky_key('OK', 'Remove reminder', '[%s | %s] + !String.IsEmpty(ListItem.Property(reminded))'
-                      % (on(LIVE_LIST), on(FIXTURES_LIST)))
-            + sky_key('OK', 'Watch', on(FIXTURES_LIST) + ' + !String.IsEmpty(ListItem.Property(live))')
-            + sky_key('OK', 'Match centre', on(RESULTS_LIST) + ' + String.IsEmpty(ListItem.Property(empty))')
+            + sky_key('OK', 'Remind me', on(LIVE_LIST) + ' + String.IsEmpty(ListItem.Property(empty))'
+                      ' + String.IsEmpty(ListItem.Property(reminded)) + !String.IsEqual(ListItem.Property(tag),LIVE)')
+            + sky_key('OK', 'Remove reminder', on(LIVE_LIST) + ' + !String.IsEmpty(ListItem.Property(reminded))')
+            + sky_key('OK', 'Match centre', '[%s | %s] + String.IsEmpty(ListItem.Property(empty))'
+                      % (on(FIXTURES_LIST), on(RESULTS_LIST)))
             + sky_key('OK', 'Play', on(HIGHLIGHTS_LIST) + ' + String.IsEmpty(ListItem.Property(empty))')
             + sky_key('Back', 'Close', 'true'))
     return HUB_XML % {'id': HUB_ID, 'first': LIVE_LIST, 'x': HUB_X, 'w': HUB_W, 'panel': PANEL,

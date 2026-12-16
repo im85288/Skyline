@@ -644,8 +644,7 @@
                     <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.fx.1.away_badge)]</property>
                     <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.fx.1.reminded)]</property>
                     <property name="live">$INFO[Window(Home).Property(silokodi.hub.fx.1.live)]</property>
-                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.1.live))">Dialog.Close(1184)</onclick>
-                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.fx.1.play)])</onclick>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.fx.1.centre)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.1.home))</visible>
                 </item>
                 <item>
@@ -658,8 +657,7 @@
                     <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.fx.2.away_badge)]</property>
                     <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.fx.2.reminded)]</property>
                     <property name="live">$INFO[Window(Home).Property(silokodi.hub.fx.2.live)]</property>
-                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.2.live))">Dialog.Close(1184)</onclick>
-                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.fx.2.play)])</onclick>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.fx.2.centre)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.2.home))</visible>
                 </item>
                 <item>
@@ -672,8 +670,7 @@
                     <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.fx.3.away_badge)]</property>
                     <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.fx.3.reminded)]</property>
                     <property name="live">$INFO[Window(Home).Property(silokodi.hub.fx.3.live)]</property>
-                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.3.live))">Dialog.Close(1184)</onclick>
-                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.fx.3.play)])</onclick>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.fx.3.centre)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.3.home))</visible>
                 </item>
                 <item>
@@ -686,8 +683,7 @@
                     <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.fx.4.away_badge)]</property>
                     <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.fx.4.reminded)]</property>
                     <property name="live">$INFO[Window(Home).Property(silokodi.hub.fx.4.live)]</property>
-                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.4.live))">Dialog.Close(1184)</onclick>
-                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.fx.4.play)])</onclick>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.fx.4.centre)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.4.home))</visible>
                 </item>
                 <item>
@@ -700,8 +696,7 @@
                     <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.fx.5.away_badge)]</property>
                     <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.fx.5.reminded)]</property>
                     <property name="live">$INFO[Window(Home).Property(silokodi.hub.fx.5.live)]</property>
-                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.5.live))">Dialog.Close(1184)</onclick>
-                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.fx.5.play)])</onclick>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.fx.5.centre)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.5.home))</visible>
                 </item>
                 <item>
@@ -714,8 +709,7 @@
                     <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.fx.6.away_badge)]</property>
                     <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.fx.6.reminded)]</property>
                     <property name="live">$INFO[Window(Home).Property(silokodi.hub.fx.6.live)]</property>
-                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.6.live))">Dialog.Close(1184)</onclick>
-                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.fx.6.play)])</onclick>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.fx.6.centre)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.6.home))</visible>
                 </item>
                 <item>
@@ -728,8 +722,7 @@
                     <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.fx.7.away_badge)]</property>
                     <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.fx.7.reminded)]</property>
                     <property name="live">$INFO[Window(Home).Property(silokodi.hub.fx.7.live)]</property>
-                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.7.live))">Dialog.Close(1184)</onclick>
-                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.fx.7.play)])</onclick>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.fx.7.centre)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.7.home))</visible>
                 </item>
                 <item>
@@ -742,8 +735,7 @@
                     <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.fx.8.away_badge)]</property>
                     <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.fx.8.reminded)]</property>
                     <property name="live">$INFO[Window(Home).Property(silokodi.hub.fx.8.live)]</property>
-                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.8.live))">Dialog.Close(1184)</onclick>
-                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.fx.8.play)])</onclick>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.fx.8.centre)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.8.home))</visible>
                 </item>
                 <item>
@@ -1817,7 +1809,7 @@
                         <disabledcolor>FFEDEDED</disabledcolor>
                         <texturenofocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturenofocus>
                         <texturefocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturefocus>
-                        <visible>[Control.HasFocus(5701) | Control.HasFocus(5705)] + String.IsEmpty(ListItem.Property(empty)) + String.IsEmpty(ListItem.Property(reminded)) + !String.IsEqual(ListItem.Property(tag),LIVE) + String.IsEmpty(ListItem.Property(live))</visible>
+                        <visible>Control.HasFocus(5701) + String.IsEmpty(ListItem.Property(empty)) + String.IsEmpty(ListItem.Property(reminded)) + !String.IsEqual(ListItem.Property(tag),LIVE)</visible>
                     </control>
                 <control type="label">
                     <width>auto</width><height>38</height>
@@ -1825,7 +1817,7 @@
                     <font>silo_card_sub</font>
                     <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
                     <label>Remind me</label>
-                    <visible>[Control.HasFocus(5701) | Control.HasFocus(5705)] + String.IsEmpty(ListItem.Property(empty)) + String.IsEmpty(ListItem.Property(reminded)) + !String.IsEqual(ListItem.Property(tag),LIVE) + String.IsEmpty(ListItem.Property(live))</visible>
+                    <visible>Control.HasFocus(5701) + String.IsEmpty(ListItem.Property(empty)) + String.IsEmpty(ListItem.Property(reminded)) + !String.IsEqual(ListItem.Property(tag),LIVE)</visible>
                 </control>
                     <control type="button">
                         <top>4</top><width>auto</width><height>30</height>
@@ -1837,7 +1829,7 @@
                         <disabledcolor>FFEDEDED</disabledcolor>
                         <texturenofocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturenofocus>
                         <texturefocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturefocus>
-                        <visible>[Control.HasFocus(5701) | Control.HasFocus(5705)] + !String.IsEmpty(ListItem.Property(reminded))</visible>
+                        <visible>Control.HasFocus(5701) + !String.IsEmpty(ListItem.Property(reminded))</visible>
                     </control>
                 <control type="label">
                     <width>auto</width><height>38</height>
@@ -1845,7 +1837,7 @@
                     <font>silo_card_sub</font>
                     <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
                     <label>Remove reminder</label>
-                    <visible>[Control.HasFocus(5701) | Control.HasFocus(5705)] + !String.IsEmpty(ListItem.Property(reminded))</visible>
+                    <visible>Control.HasFocus(5701) + !String.IsEmpty(ListItem.Property(reminded))</visible>
                 </control>
                     <control type="button">
                         <top>4</top><width>auto</width><height>30</height>
@@ -1857,27 +1849,7 @@
                         <disabledcolor>FFEDEDED</disabledcolor>
                         <texturenofocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturenofocus>
                         <texturefocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturefocus>
-                        <visible>Control.HasFocus(5705) + !String.IsEmpty(ListItem.Property(live))</visible>
-                    </control>
-                <control type="label">
-                    <width>auto</width><height>38</height>
-                    <aligny>center</aligny>
-                    <font>silo_card_sub</font>
-                    <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
-                    <label>Watch</label>
-                    <visible>Control.HasFocus(5705) + !String.IsEmpty(ListItem.Property(live))</visible>
-                </control>
-                    <control type="button">
-                        <top>4</top><width>auto</width><height>30</height>
-                        <label>OK</label>
-                        <font>silo_badge</font>
-                        <textoffsetx>8</textoffsetx>
-                        <aligny>center</aligny>
-                        <enable>false</enable>
-                        <disabledcolor>FFEDEDED</disabledcolor>
-                        <texturenofocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturenofocus>
-                        <texturefocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturefocus>
-                        <visible>Control.HasFocus(5702) + String.IsEmpty(ListItem.Property(empty))</visible>
+                        <visible>[Control.HasFocus(5705) | Control.HasFocus(5702)] + String.IsEmpty(ListItem.Property(empty))</visible>
                     </control>
                 <control type="label">
                     <width>auto</width><height>38</height>
@@ -1885,7 +1857,7 @@
                     <font>silo_card_sub</font>
                     <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
                     <label>Match centre</label>
-                    <visible>Control.HasFocus(5702) + String.IsEmpty(ListItem.Property(empty))</visible>
+                    <visible>[Control.HasFocus(5705) | Control.HasFocus(5702)] + String.IsEmpty(ListItem.Property(empty))</visible>
                 </control>
                     <control type="button">
                         <top>4</top><width>auto</width><height>30</height>
