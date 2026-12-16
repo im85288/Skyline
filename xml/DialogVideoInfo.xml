@@ -1899,8 +1899,10 @@
                     <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(70).NumItems,0)">70</onup>
                     <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0)">5000</onup>
                     <onclick>Dialog.Close(movieinformation)</onclick>
-                    <onclick>ActivateWindow(Videos,$ESCINFO[ListItem.FolderPath],return)</onclick>
-                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=also_in&amp;id=$INFO[Window(movieinformation).Property(silo.content_id)]</content>
+                    <!-- From the add-on's file (silo.also_file) a card names its collection (silo.open). -->
+                    <onclick condition="!String.IsEmpty(ListItem.Property(silo.open))">ActivateWindow(Videos,$ESCINFO[ListItem.Property(silo.open)],return)</onclick>
+                    <onclick condition="String.IsEmpty(ListItem.Property(silo.open))">ActivateWindow(Videos,$ESCINFO[ListItem.FolderPath],return)</onclick>
+                    <content target="videos">$VAR[SiloInfoAlsoPath]</content>
                     <itemlayout width="216" height="352">
                     <include>SiloCardPoster</include>
                     </itemlayout>

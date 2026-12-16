@@ -775,8 +775,10 @@ def build():
                     <onup condition="!%(has_similar)s + !%(has_videos)s + Integer.IsGreater(Container(70).NumItems,0)">70</onup>
                     <onup condition="!%(has_similar)s + !%(has_videos)s + !Integer.IsGreater(Container(70).NumItems,0)">5000</onup>
                     <onclick>Dialog.Close(movieinformation)</onclick>
-                    <onclick>ActivateWindow(Videos,$ESCINFO[ListItem.FolderPath],return)</onclick>
-                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=also_in&amp;id=$INFO[Window(movieinformation).Property(silo.content_id)]</content>
+                    <!-- From the add-on's file (silo.also_file) a card names its collection (silo.open). -->
+                    <onclick condition="!String.IsEmpty(ListItem.Property(silo.open))">ActivateWindow(Videos,$ESCINFO[ListItem.Property(silo.open)],return)</onclick>
+                    <onclick condition="String.IsEmpty(ListItem.Property(silo.open))">ActivateWindow(Videos,$ESCINFO[ListItem.FolderPath],return)</onclick>
+                    <content target="videos">$VAR[SiloInfoAlsoPath]</content>
                     <itemlayout width="%(similar_item_w)d" height="%(similar_item_h)d">%(also_card)s
                     </itemlayout>
                     <focusedlayout width="%(similar_item_w)d" height="%(similar_item_h)d">%(also_card_focused)s
@@ -1139,6 +1141,10 @@ VARIABLES = '''
     <variable name="SiloInfoVideosPath">
         <value condition="!String.IsEmpty(ListItem.Property(silo.videos_file))">$INFO[ListItem.Property(silo.videos_file)]</value>
         <value>plugin://plugin.video.kodiconnectforsilo/?mode=videos&amp;id=$INFO[Window(movieinformation).Property(silo.content_id)]</value>
+    </variable>
+    <variable name="SiloInfoAlsoPath">
+        <value condition="!String.IsEmpty(ListItem.Property(silo.also_file))">$INFO[ListItem.Property(silo.also_file)]</value>
+        <value>plugin://plugin.video.kodiconnectforsilo/?mode=also_in&amp;id=$INFO[Window(movieinformation).Property(silo.content_id)]</value>
     </variable>
     <variable name="SiloDetailArt">
         <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>

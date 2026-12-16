@@ -8000,6 +8000,10 @@
         <value condition="!String.IsEmpty(ListItem.Property(silo.videos_file))">$INFO[ListItem.Property(silo.videos_file)]</value>
         <value>plugin://plugin.video.kodiconnectforsilo/?mode=videos&amp;id=$INFO[Window(movieinformation).Property(silo.content_id)]</value>
     </variable>
+    <variable name="SiloInfoAlsoPath">
+        <value condition="!String.IsEmpty(ListItem.Property(silo.also_file))">$INFO[ListItem.Property(silo.also_file)]</value>
+        <value>plugin://plugin.video.kodiconnectforsilo/?mode=also_in&amp;id=$INFO[Window(movieinformation).Property(silo.content_id)]</value>
+    </variable>
     <variable name="SiloDetailArt">
         <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
