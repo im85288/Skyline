@@ -3,7 +3,7 @@
 <!-- The YouTube add-on's TV interface, as a Skyline page: the focused video as the hero (its
      picture faded in from the right, its title, details and description), the focused row of
      cards and a look at the next, and the add-on's menu at the left edge. Written for
-     plugin.video.youtube 8.0.0~beta15: the add-on fills the menu (100), the focused row
+     plugin.video.youtube 8.0.0~beta18: the add-on fills the menu (100), the focused row
      (200) and the next (201), and Window.Property(screen.title | row0.title |
      row1.title | plot.scroll | busy | message). -->
 <window>

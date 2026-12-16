@@ -1,3 +1,15 @@
+[B]0.52.0[/B]
+• Info page: Back returns to the page you came from, with the card you picked focused again (More Like This, a box set's films, an episode's Show, a person's titles), instead of going Home. Needs KodiConnectForSilo 0.54.0
+• Info key: opens Silo's own info page from Home's lower rows, Browse, Search, Collections and a person's titles, with badges, Watchlist and More Like This, instead of Kodi's bare one
+• Menu and a held OK open Silo's menu on every page, with Kodi's own menu under More options
+• Player: Back stops a film or episode too, as it does Live TV and YouTube, back to where you started it
+• OK on a part-watched episode resumes it without asking, and Home's button reads Resume when it will
+• One name for each action: Start over, Mark watched, Add to Watchlist, Remind me / Remove reminder. Episode codes read S1 E5 everywhere, and row titles are in Title Case
+• Times: time left reads one way everywhere ("55 min left", "1 h 20 min left"), and Up Next says "Ends 22:10"
+• Ratings: a rating source you hide in Skin settings no longer shows on the info line, and sorting by rating and More Like This use the next one you show
+• Sports: the reminder button fits its name, and On TV's OK hint says what OK does on each card
+• Settings: one theme music switch, shared with KodiConnectForSilo
+
 [B]0.51.1[/B]
 • Player: when the controls close, the clock fades out first instead of lingering on the picture in black
 

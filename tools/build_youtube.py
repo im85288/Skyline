@@ -23,7 +23,7 @@ from build_home import YOUTUBE_LEAVE, YOUTUBE_LEAVING, YOUTUBE_TAB, YOUTUBE_TO_B
 from skyline_common import ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, HERO_META, HINT_DIM, PLOT, write_section
 
 # The add-on version these layouts were written against (checked by hand at each update).
-ADDON_CONTRACT = '8.0.0~beta15'
+ADDON_CONTRACT = '8.0.0~beta18'
 # The menu's test for a bar button having chosen something (YOUTUBE_LEAVE holds the button's id): its own
 # condition, read nowhere else. Kodi keeps a condition's answer until the frame has been drawn, and shares it
 # between every condition that reads it. The fallback timer (build_home.py youtube_leave_timers) reads
