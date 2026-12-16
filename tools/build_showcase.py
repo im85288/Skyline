@@ -300,9 +300,11 @@ def overlay():
 				<control type="label">
 					<left>1424</left><top>40</top><width>400</width><height>60</height>
 					<!-- The window slides down as it closes (Animation_BottomSlide); the clock,
-					     at the top, stays put and only fades. -->
+					     at the top, stays put and is gone first: fading over the window's 300 ms,
+					     alone and unmoving, its shadow stayed after its light text had faded
+					     into a bright picture, a dark clock left on the screen. -->
 					<animation type="WindowOpen" reversible="False"><effect type="slide" start="0,-200" end="0,0" time="300" tween="cubic" easing="out" /></animation>
-					<animation type="WindowClose" reversible="False"><effect type="slide" start="0,0" end="0,-200" time="300" tween="cubic" easing="out" /></animation>
+					<animation type="WindowClose" reversible="False"><effect type="slide" start="0,0" end="0,-200" time="300" tween="cubic" easing="out" /><effect type="fade" start="100" end="0" time="120" /></animation>
 					<align>right</align>
 					<font>silo_osd_title</font>
 					<textcolor>%(text)s</textcolor>
