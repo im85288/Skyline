@@ -141,13 +141,34 @@
                 <orientation>horizontal</orientation>
                 <align>center</align>
                 <control type="group">
-                    <width>330</width><height>56</height>
+                    <width>260</width><height>56</height>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.play))</visible>
+                    <animation effect="slide" end="-35,0" time="0" condition="String.IsEmpty(Window(Home).Property(silokodi.mc.live)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))">Conditional</animation>
+                    <control type="image">
+                        <width>260</width><height>56</height>
+                        <texture border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texture>
+                        <visible>Control.HasFocus(5802) + ![String.IsEmpty(Window(Home).Property(silokodi.mc.live)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))]</visible>
+                    </control>
+                    <control type="image">
+                        <width>260</width><height>56</height>
+                        <texture border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texture>
+                        <visible>!Control.HasFocus(5802) + ![String.IsEmpty(Window(Home).Property(silokodi.mc.live)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))]</visible>
+                    </control>
+                    <control type="image">
+                        <width>330</width><height>56</height>
+                        <texture border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texture>
+                        <visible>Control.HasFocus(5802) + [String.IsEmpty(Window(Home).Property(silokodi.mc.live)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))]</visible>
+                    </control>
+                    <control type="image">
+                        <width>330</width><height>56</height>
+                        <texture border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texture>
+                        <visible>!Control.HasFocus(5802) + [String.IsEmpty(Window(Home).Property(silokodi.mc.live)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))]</visible>
+                    </control>
                     <control type="button" id="5802">
                         <width>330</width><height>56</height>
                         <label />
-                        <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
-                        <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>
+                        <texturefocus />
+                        <texturenofocus />
                         <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.live))">Dialog.Close(1187)</onclick>
                         <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.live))">Dialog.Close(1186)</onclick>
                         <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.mc.play)])</onclick>

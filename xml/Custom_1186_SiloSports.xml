@@ -97,13 +97,33 @@
                     <orientation>horizontal</orientation>
                     <itemgap>16</itemgap>
                 <control type="group">
-                    <width>330</width><height>56</height>
+                    <width>260</width><height>56</height>
                     <visible>String.IsEmpty(Window(Home).Property(silokodi.hub.next.live)) + String.IsEmpty(Window(Home).Property(silokodi.hub.next.state))</visible>
+                    <control type="image">
+                        <width>260</width><height>56</height>
+                        <texture border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texture>
+                        <visible>Control.HasFocus(5710) + ![!String.IsEmpty(Window(Home).Property(silokodi.hub.next.reminded))]</visible>
+                    </control>
+                    <control type="image">
+                        <width>260</width><height>56</height>
+                        <texture border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texture>
+                        <visible>!Control.HasFocus(5710) + ![!String.IsEmpty(Window(Home).Property(silokodi.hub.next.reminded))]</visible>
+                    </control>
+                    <control type="image">
+                        <width>330</width><height>56</height>
+                        <texture border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texture>
+                        <visible>Control.HasFocus(5710) + [!String.IsEmpty(Window(Home).Property(silokodi.hub.next.reminded))]</visible>
+                    </control>
+                    <control type="image">
+                        <width>330</width><height>56</height>
+                        <texture border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texture>
+                        <visible>!Control.HasFocus(5710) + [!String.IsEmpty(Window(Home).Property(silokodi.hub.next.reminded))]</visible>
+                    </control>
                     <control type="button" id="5710">
                         <width>330</width><height>56</height>
                         <label />
-                        <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
-                        <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>
+                        <texturefocus />
+                        <texturenofocus />
                         <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.next.remind)])</onclick>
                         <onup>noop</onup><ondown>SetFocus(5720)</ondown><onleft>noop</onleft><onright condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.next.centre))">SetFocus(5712)</onright><onright condition="String.IsEmpty(Window(Home).Property(silokodi.hub.next.centre))">SetFocus(5713)</onright>
                     </control>
@@ -148,6 +168,7 @@
                 <control type="group">
                     <width>320</width><height>56</height>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.next.centre))</visible>
+                    <animation effect="slide" end="70,0" time="0" condition="Control.IsVisible(5710) + !String.IsEmpty(Window(Home).Property(silokodi.hub.next.reminded))">Conditional</animation>
                     <control type="button" id="5712">
                         <width>320</width><height>56</height>
                         <label />
@@ -172,6 +193,7 @@
                 <control type="group">
                     <width>250</width><height>56</height>
                     <visible>true</visible>
+                    <animation effect="slide" end="70,0" time="0" condition="Control.IsVisible(5710) + !String.IsEmpty(Window(Home).Property(silokodi.hub.next.reminded))">Conditional</animation>
                     <control type="button" id="5713">
                         <width>250</width><height>56</height>
                         <label />

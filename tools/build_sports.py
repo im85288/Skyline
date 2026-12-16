@@ -107,18 +107,39 @@ def image(x, y, w, h, texture, colour=None, extra='', aspect=None):
                                  ' colordiffuse="%s"' % colour if colour else '', texture, extra)
 
 
-def pill_button(control_id, text, icon, clicks, visible, moves, width=300, picture=False):
+def pill_button(control_id, text, icon, clicks, visible, moves, width=300, picture=False, wider=None, slide=None):
     """A hero button, as the TV page's: an icon and a label in a pill, white
-    when focused. picture: the icon is a picture (a team's badge), not tinted."""
+    when focused. picture: the icon is a picture (a team's badge), not tinted.
+    wider: (condition, width) for a longer name the label takes under that
+    condition: the pill grows to fit it (Kodi can't size a pill to its label)
+    and the buttons after it slide over by the difference (slide: (condition,
+    pixels) on those)."""
+    def pill(w, condition):
+        return """
+                    <control type="image">
+                        <width>%(w)d</width><height>56</height>
+                        <texture border="28" colordiffuse="%(text)s">silo/pill_28.png</texture>
+                        <visible>Control.HasFocus(%(id)d)%(when)s</visible>
+                    </control>
+                    <control type="image">
+                        <width>%(w)d</width><height>56</height>
+                        <texture border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texture>
+                        <visible>!Control.HasFocus(%(id)d)%(when)s</visible>
+                    </control>""" % {'w': w, 'id': control_id, 'text': TEXT, 'when': ' + %s' % condition if condition else ''}
+    if wider:
+        pills = pill(width, '![%s]' % wider[0]) + pill(wider[1], '[%s]' % wider[0])
+        textures = '\n                        <texturefocus />\n                        <texturenofocus />'
+    else:
+        pills = ''
+        textures = ('\n                        <texturefocus border="28" colordiffuse="%s">silo/pill_28.png</texturefocus>'
+                    '\n                        <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>' % TEXT)
     return """
                 <control type="group">
                     <width>%(w)d</width><height>56</height>
-                    <visible>%(visible)s</visible>
+                    <visible>%(visible)s</visible>%(slide)s%(pills)s
                     <control type="button" id="%(id)d">
-                        <width>%(w)d</width><height>56</height>
-                        <label />
-                        <texturefocus border="28" colordiffuse="%(text)s">silo/pill_28.png</texturefocus>
-                        <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>%(clicks)s
+                        <width>%(bw)d</width><height>56</height>
+                        <label />%(textures)s%(clicks)s
                         %(moves)s
                     </control>
 %(icon_xml)s
@@ -129,7 +150,10 @@ def pill_button(control_id, text, icon, clicks, visible, moves, width=300, pictu
                         <textcolor>$VAR[SiloSportsButton%(id)d]</textcolor>
                         <label>%(label)s</label>
                     </control>
-                </control>""" % {'id': control_id, 'w': width, 'lw': width - 80, 'text': TEXT,
+                </control>""" % {'id': control_id, 'w': width, 'bw': wider[1] if wider else width,
+                                 'lw': (wider[1] if wider else width) - 80, 'pills': pills, 'textures': textures,
+                                 'slide': ('\n                    <animation effect="slide" end="%d,0" time="0" condition="%s">Conditional</animation>'
+                                           % (slide[1], slide[0])) if slide else '',
                                  'label': text, 'visible': visible, 'moves': moves,
                                  'icon_xml': ("""
                     <control type="image">
@@ -355,20 +379,24 @@ def page():
                  '<onleft condition="!%s + %s">SetFocus(%d)</onleft>'
                  '<onleft condition="!%s + !%s">SetFocus(%d)</onleft><onright>noop</onright>'
                  % (has_preview, PREVIEW, has_preview, live, WATCH, has_preview, live, REMIND))
+    # The reminder button grows for "Remove reminder"; the buttons after it make room.
+    reminded = '!String.IsEmpty(%s)' % n('next.reminded')
+    remind_w, remove_w = 260, 330
+    after_remind = ('Control.IsVisible(%d) + %s' % (REMIND, reminded), remove_w - remind_w)
     hero_buttons = (
         pill_button(REMIND, '$VAR[SiloSportsRemind]', 'silo/bell.png', ['RunPlugin($INFO[%s])' % n('next.remind')],
-                    '!%s + %s' % (live, playing_not), button_moves + to_preview, width=330)
+                    '!%s + %s' % (live, playing_not), button_moves + to_preview, remind_w, wider=(reminded, remove_w))
         + pill_button(WATCH, 'Watch', 'silo/icon_play.png',
                       ['Dialog.Close(%d)' % PAGE_ID, 'RunPlugin($INFO[%s])' % n('next.watch')], live,
                       button_moves + to_preview, 220)
         + pill_button(PREVIEW, '$INFO[%s]' % n('next.centre_label'), 'silo/icon_info.png', ['RunPlugin($INFO[%s])' % n('next.centre')],
                       has_preview, button_moves + '<onleft condition="%s">SetFocus(%d)</onleft>'
                       '<onleft condition="!%s">SetFocus(%d)</onleft><onright>SetFocus(%d)</onright>'
-                      % (live, WATCH, live, REMIND, TEAM), 320)
+                      % (live, WATCH, live, REMIND, TEAM), 320, slide=after_remind)
         # The Premier League's clubs, badges and all (sportshub.choose_team).
         + pill_button(TEAM, 'Your team', '$INFO[%s]' % n('team.badge'),
                       ['RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=sports_team)'], 'true',
-                      button_moves + from_team, 250, picture=True))
+                      button_moves + from_team, 250, picture=True, slide=after_remind))
     downs = ''.join('<ondown condition="%s">%s</ondown>' % (tab_shown(i + 1), (
         'SetFocus(%d,$INFO[%s],absolute)' % (TABLE_ROW, n('table.mine')) if list_id == TABLE_ROW else 'SetFocus(%d)' % list_id))
         for i, (list_id, _) in enumerate(ROWS))
@@ -832,11 +860,14 @@ def centre():
     sections = '<onup condition="%s">SetFocus(%d)</onup><onup condition="!%s">noop</onup>' \
         '<ondown condition="%s">SetFocus(%d)</ondown><ondown condition="!%s">noop</ondown>' % (
             fixture, ACTION, fixture, shown('Timeline'), TIMELINE, shown('Timeline'))
+    centre_remove = 'String.IsEmpty(%s) + !String.IsEmpty(%s)' % (m('live'), m('reminded'))
     action = pill_button(ACTION, '$VAR[SiloCentreAction]', '$VAR[SiloCentreIcon]', [
         ('!String.IsEmpty(%s)' % m('live'), 'Dialog.Close(%d)' % CENTRE_ID),
         ('!String.IsEmpty(%s)' % m('live'), 'Dialog.Close(%d)' % PAGE_ID),
         'RunPlugin($INFO[%s])' % m('play')], fixture,
-        '<onup>noop</onup><ondown>SetFocus(%d)</ondown><onleft>noop</onleft><onright>noop</onright>' % SECTIONS, width=330)
+        '<onup>noop</onup><ondown>SetFocus(%d)</ondown><onleft>noop</onleft><onright>noop</onright>' % SECTIONS, 260,
+        # "Remove reminder" needs a longer pill: it grows from the centre, as the row is centred.
+        wider=(centre_remove, 330), slide=(centre_remove, -35))
     stats = """
             <control type="list" id="%(id)d">
                 <left>0</left><top>496</top><width>1920</width><height>470</height>
