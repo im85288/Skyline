@@ -1,3 +1,6 @@
+[B]0.51.1[/B]
+• Player: when the controls close, the clock fades out first instead of lingering on the picture in black
+
 [B]0.51.0[/B]
 • Movies and Series: the first rows show the moment you switch to the page, and every lower row loads without waiting. Home's lower rows are full as soon as Kodi has started. Needs KodiConnectForSilo 0.53.0
 • Info page: the cast and Trailers & More rows appear with the page instead of a second later, and More Like This loads faster. A film outside a box set no longer loads every box set in the background
