@@ -153,6 +153,9 @@ def build():
     <onload>SetProperty(silo.tint,$INFO[ListItem.Property(silo.tint)],movieinformation)</onload>
     <onload>SetProperty(silo.content_id,$INFO[ListItem.Property(silo.content_id)],movieinformation)</onload>
     <!-- For Trailers & More, where ListItem is the video: the page's own title and art. -->
+    <!-- KodiConnectForSilo's token for this page: Back (window 1194) goes back along
+         its trail of pages only from the page that token names (infotrail.py). -->
+    <onload>SetProperty(silo.page_token,$INFO[ListItem.Property(silo.page_token)],movieinformation)</onload>
     <onload>SetProperty(silo.page_type,$INFO[ListItem.DBType],movieinformation)</onload>
     <onload>SetProperty(silo.page_dbid,$INFO[ListItem.DBID],movieinformation)</onload>
     <onload>SetProperty(silo.page_fanart,$INFO[ListItem.Art(fanart)],movieinformation)</onload>
@@ -609,6 +612,8 @@ def build():
                     <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + %(has_similar)s">63</ondown>
                     <!-- Another film: this page closes and KodiConnectForSilo opens its page. -->
                     <onclick condition="!String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) | %(box_set_page)s">SetProperty(silo.from_rail,1,home)</onclick>
+                    <!-- Where it was picked, for Back from its page (KodiConnectForSilo's infotrail). -->
+                    <onclick condition="!String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) | %(box_set_page)s">SetProperty(silo.trail.from,$INFO[Window(movieinformation).Property(silo.page_token)]|66|$INFO[Container(66).CurrentItem],home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) | %(box_set_page)s">Dialog.Close(movieinformation)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) | %(box_set_page)s">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=movie&amp;dbid=$INFO[ListItem.DBID])</onclick>
                     <onclick condition="String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) + !%(box_set_page)s">SetFocus(5000)</onclick>
@@ -718,6 +723,8 @@ def build():
                          the column below still scrolled to this rail; silo.from_rail has
                          its onload scroll it back to the top. -->
                     <onclick>SetProperty(silo.from_rail,1,home)</onclick>
+                    <!-- Where it was picked, for Back from its page (KodiConnectForSilo's infotrail). -->
+                    <onclick>SetProperty(silo.trail.from,$INFO[Window(movieinformation).Property(silo.page_token)]|63|$INFO[Container(63).CurrentItem],home)</onclick>
                     <onclick>Dialog.Close(movieinformation)</onclick>
                     <onclick condition="String.IsEmpty(ListItem.Property(silo.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=request_info&amp;type=$INFO[ListItem.Property(silo.request.type)]&amp;tmdb=$INFO[ListItem.Property(silo.request.tmdb)])</onclick>
@@ -811,6 +818,8 @@ def build():
            'SetProperty(silokodi.trailer_art,$INFO[ListItem.Art(fanart)],home)</onclick>\n'
            '                    <onclick condition="System.HasAddon(plugin.video.youtube)">'
            'SetProperty(silokodi.trailer_return,$INFO[ListItem.DBType]|$INFO[ListItem.DBID],home)</onclick>\n'
+           '                    <onclick condition="System.HasAddon(plugin.video.youtube)">'
+           'SetProperty(silokodi.trailer_focus,351|,home)</onclick>\n'
            '                    <onclick condition="System.HasAddon(plugin.video.youtube)">'
            'SetProperty(silokodi.trailer_playing,1,home)</onclick>\n'
            '                    <onclick condition="System.HasAddon(plugin.video.youtube)">'
@@ -913,6 +922,7 @@ def show_pill():
                     <onright>65</onright>
                     <ondown>64</ondown>
                     <onclick>SetProperty(silo.from_rail,1,home)</onclick>
+                    <onclick>SetProperty(silo.trail.from,$INFO[Window(movieinformation).Property(silo.page_token)]|309|,home)</onclick>
                     <!-- The episode's id while this page is open (RunPlugin runs later). -->
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=show&amp;episode=$INFO[ListItem.DBID])</onclick>
                     <onclick>Dialog.Close(movieinformation)</onclick>
@@ -1061,6 +1071,7 @@ def video_play():
     youtube = 'System.HasAddon(plugin.video.youtube)'
     steps = [('SetProperty(silokodi.trailer_art,$INFO[%s],home)' % (PAGE % 'fanart')),
              ('SetProperty(silokodi.trailer_return,$INFO[%s]|$INFO[%s],home)' % (PAGE % 'type', PAGE % 'dbid')),
+             'SetProperty(silokodi.trailer_focus,71|$INFO[Container(71).CurrentItem],home)',
              'SetProperty(silokodi.trailer_playing,1,home)',
              'PlayMedia(plugin://plugin.video.youtube/play/?video_id=$INFO[ListItem.Property(silo.video.key)])',
              'Dialog.Close(movieinformation)']
@@ -1562,9 +1573,31 @@ def with_action_moves(xml):
     return xml
 
 
+INFO_BACK = 1194
+TRAIL_PAGE = ('[!String.IsEmpty(Window(Home).Property(silokodi.trail_token)) + '
+              'String.IsEqual(Window(Home).Property(silokodi.trail_token),Window(movieinformation).Property(silo.page_token))]')
+INFO_BACK_WINDOW = '''<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated by tools/build_info.py: edit that, not this. -->
+<!-- Back on an info page (KodiConnectForSilo's zz_skyline_infoback.xml keymap): on a
+     page reached from another (More Like This, a box set's films, an episode's Show,
+     a person's titles), this page closes and KodiConnectForSilo opens that one again,
+     with the card picked there focused (its infotrail.py); on any other page, Kodi's
+     own Back. Decided here, in the skin, so a plain Back waits for no Python. -->
+<window type="dialog" id="%(id)d">
+    <onload>Dialog.Close(%(id)d,true)</onload>
+    <onload condition="!%(trail)s">Action(Back)</onload>
+    <onload condition="%(trail)s">Dialog.Close(movieinformation)</onload>
+    <onload condition="%(trail)s">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=infoback)</onload>
+    <controls />
+</window>
+''' % {'id': INFO_BACK, 'trail': TRAIL_PAGE}
+
+
 if __name__ == '__main__':
     with open(os.path.join(ROOT, 'xml', 'DialogVideoInfo.xml'), 'w', encoding='utf-8') as handle:
         handle.write(with_action_moves(build()))
+    with open(os.path.join(ROOT, 'xml', 'Custom_%d_SiloInfoBack.xml' % INFO_BACK), 'w', encoding='utf-8') as handle:
+        handle.write(INFO_BACK_WINDOW)
     add_variables()
     add_timers()
     print('Wrote xml/DialogVideoInfo.xml, its variables in xml/Variables.xml and its timers in xml/Timers.xml')

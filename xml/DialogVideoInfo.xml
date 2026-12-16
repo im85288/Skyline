@@ -11,6 +11,9 @@
     <onload>SetProperty(silo.tint,$INFO[ListItem.Property(silo.tint)],movieinformation)</onload>
     <onload>SetProperty(silo.content_id,$INFO[ListItem.Property(silo.content_id)],movieinformation)</onload>
     <!-- For Trailers & More, where ListItem is the video: the page's own title and art. -->
+    <!-- KodiConnectForSilo's token for this page: Back (window 1194) goes back along
+         its trail of pages only from the page that token names (infotrail.py). -->
+    <onload>SetProperty(silo.page_token,$INFO[ListItem.Property(silo.page_token)],movieinformation)</onload>
     <onload>SetProperty(silo.page_type,$INFO[ListItem.DBType],movieinformation)</onload>
     <onload>SetProperty(silo.page_dbid,$INFO[ListItem.DBID],movieinformation)</onload>
     <onload>SetProperty(silo.page_fanart,$INFO[ListItem.Art(fanart)],movieinformation)</onload>
@@ -798,6 +801,7 @@
                     <onclick>noop</onclick>
                     <onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(silokodi.trailer_art,$INFO[ListItem.Art(fanart)],home)</onclick>
                     <onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(silokodi.trailer_return,$INFO[ListItem.DBType]|$INFO[ListItem.DBID],home)</onclick>
+                    <onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(silokodi.trailer_focus,351|,home)</onclick>
                     <onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(silokodi.trailer_playing,1,home)</onclick>
                     <onclick condition="System.HasAddon(plugin.video.youtube)">PlayMedia(plugin://plugin.video.youtube/play/?video_id=$INFO[ListItem.Property(silo.trailer)])</onclick>
                     <onclick condition="System.HasAddon(plugin.video.youtube)">Dialog.Close(movieinformation)</onclick>
@@ -1334,6 +1338,7 @@
                     <onright>65</onright>
                     <ondown>64</ondown>
                     <onclick>SetProperty(silo.from_rail,1,home)</onclick>
+                    <onclick>SetProperty(silo.trail.from,$INFO[Window(movieinformation).Property(silo.page_token)]|309|,home)</onclick>
                     <!-- The episode's id while this page is open (RunPlugin runs later). -->
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=show&amp;episode=$INFO[ListItem.DBID])</onclick>
                     <onclick>Dialog.Close(movieinformation)</onclick>
@@ -1575,6 +1580,8 @@
                     <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
                     <!-- Another film: this page closes and KodiConnectForSilo opens its page. -->
                     <onclick condition="!String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) | String.IsEqual(Window(movieinformation).Property(silo.page_type),set)">SetProperty(silo.from_rail,1,home)</onclick>
+                    <!-- Where it was picked, for Back from its page (KodiConnectForSilo's infotrail). -->
+                    <onclick condition="!String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) | String.IsEqual(Window(movieinformation).Property(silo.page_type),set)">SetProperty(silo.trail.from,$INFO[Window(movieinformation).Property(silo.page_token)]|66|$INFO[Container(66).CurrentItem],home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) | String.IsEqual(Window(movieinformation).Property(silo.page_type),set)">Dialog.Close(movieinformation)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) | String.IsEqual(Window(movieinformation).Property(silo.page_type),set)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=movie&amp;dbid=$INFO[ListItem.DBID])</onclick>
                     <onclick condition="String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) + !String.IsEqual(Window(movieinformation).Property(silo.page_type),set)">SetFocus(5000)</onclick>
@@ -1708,6 +1715,7 @@
                     <ondown condition="!Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
                     <onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(silokodi.trailer_art,$INFO[Window(movieinformation).Property(silo.page_fanart)],home)</onclick>
                     <onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(silokodi.trailer_return,$INFO[Window(movieinformation).Property(silo.page_type)]|$INFO[Window(movieinformation).Property(silo.page_dbid)],home)</onclick>
+                    <onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(silokodi.trailer_focus,71|$INFO[Container(71).CurrentItem],home)</onclick>
                     <onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(silokodi.trailer_playing,1,home)</onclick>
                     <onclick condition="System.HasAddon(plugin.video.youtube)">PlayMedia(plugin://plugin.video.youtube/play/?video_id=$INFO[ListItem.Property(silo.video.key)])</onclick>
                     <onclick condition="System.HasAddon(plugin.video.youtube)">Dialog.Close(movieinformation)</onclick>
@@ -1820,6 +1828,8 @@
                          the column below still scrolled to this rail; silo.from_rail has
                          its onload scroll it back to the top. -->
                     <onclick>SetProperty(silo.from_rail,1,home)</onclick>
+                    <!-- Where it was picked, for Back from its page (KodiConnectForSilo's infotrail). -->
+                    <onclick>SetProperty(silo.trail.from,$INFO[Window(movieinformation).Property(silo.page_token)]|63|$INFO[Container(63).CurrentItem],home)</onclick>
                     <onclick>Dialog.Close(movieinformation)</onclick>
                     <onclick condition="String.IsEmpty(ListItem.Property(silo.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=request_info&amp;type=$INFO[ListItem.Property(silo.request.type)]&amp;tmdb=$INFO[ListItem.Property(silo.request.tmdb)])</onclick>

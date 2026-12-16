@@ -184,6 +184,9 @@ def build():
                 </focusedlayout>
                 <!-- A title's own page: this one and the info page close for it (an
                      info page can't open another over itself). -->
+                <!-- Where it was picked, for Back from its page: the info page under this one,
+                     then this page again at that title (KodiConnectForSilo's infotrail). -->
+                <onclick>SetProperty(silo.trail.from,$INFO[Window(movieinformation).Property(silo.page_token)]|person|$INFO[Container(%(grid)d).CurrentItem],home)</onclick>
                 <onclick>Dialog.Close(%(window)d)</onclick>
                 <onclick>Dialog.Close(movieinformation)</onclick>
                 <onclick condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=request_info&amp;type=$INFO[ListItem.Property(silo.request.type)]&amp;tmdb=$INFO[ListItem.Property(silo.request.tmdb)])</onclick>
