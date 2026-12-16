@@ -1307,11 +1307,11 @@ def banner_variables():
             '    </variable>\n' +
             '    <variable name="SiloBannerChannelName">\n        <value condition="%s">$INFO[%s]</value>\n'
             '        <value>$INFO[VideoPlayer.ChannelName]</value>\n    </variable>\n' % (BANNER_STEPPED, STEPPED % 'channel') +
-            # Sky's time left: "55m left", "1h 20m left".
+            # Time left as every screen words it (KodiConnectForSilo's seconds_left): "55 min left", "1 h 20 min left".
             '    <variable name="SiloBannerLeft">\n'
-            '        <value condition="Integer.IsGreater(PVR.EpgEventRemainingTime(h),0) + Integer.IsGreater(PVR.EpgEventRemainingTime(m),0)">$INFO[PVR.EpgEventRemainingTime(h)]h $INFO[PVR.EpgEventRemainingTime(m)]m left</value>\n'
-            '        <value condition="Integer.IsGreater(PVR.EpgEventRemainingTime(h),0)">$INFO[PVR.EpgEventRemainingTime(h)]h left</value>\n'
-            '        <value condition="!String.IsEmpty(PVR.EpgEventRemainingTime(m))">$INFO[PVR.EpgEventRemainingTime(m)]m left</value>\n'
+            '        <value condition="Integer.IsGreater(PVR.EpgEventRemainingTime(h),0) + Integer.IsGreater(PVR.EpgEventRemainingTime(m),0)">$INFO[PVR.EpgEventRemainingTime(h)] h $INFO[PVR.EpgEventRemainingTime(m)] min left</value>\n'
+            '        <value condition="Integer.IsGreater(PVR.EpgEventRemainingTime(h),0)">$INFO[PVR.EpgEventRemainingTime(h)] h left</value>\n'
+            '        <value condition="!String.IsEmpty(PVR.EpgEventRemainingTime(m))">$INFO[PVR.EpgEventRemainingTime(m)] min left</value>\n'
             '    </variable>\n')
 
 

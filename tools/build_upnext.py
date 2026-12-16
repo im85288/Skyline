@@ -123,7 +123,7 @@ def showcase():
                 <left>%(x)d</left><top>462</top><width>900</width><height>40</height>
                 <font>silo_meta</font>
                 <textcolor>%(dim)s</textcolor>
-                <label>$INFO[Window.Property(year)]$INFO[Window.Property(endtime),  ·  Ends at ,]</label>
+                <label>$INFO[Window.Property(year)]$INFO[Window.Property(endtime),  ·  Ends ,]</label>
             </control>
             <control type="textbox">
                 <left>%(x)d</left><top>520</top><width>900</width><height>170</height>
@@ -369,7 +369,7 @@ def popup(still_watching):
        'episode': label(top + 110, 40, 'silo_meta', '9EEDEDED',
                         '$INFO[Window.Property(season),S,]$INFO[Window.Property(episode), E,  ]'
                         '[COLOR %s]$INFO[Window.Property(title)][/COLOR]'
-                        '$INFO[Window.Property(endtime),  ·  Ends at ,]' % TEXT),
+                        '$INFO[Window.Property(endtime),  ·  Ends ,]' % TEXT),
        'plot': '''
             <control type="textbox">
                 <left>%d</left><top>%d</top>

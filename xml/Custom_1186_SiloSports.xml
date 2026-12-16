@@ -2416,7 +2416,7 @@
                         <disabledcolor>FFEDEDED</disabledcolor>
                         <texturenofocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturenofocus>
                         <texturefocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturefocus>
-                        <visible>Control.HasFocus(5721) + String.IsEqual(ListItem.Property(tag),LIVE)</visible>
+                        <visible>Control.HasFocus(5721) + !String.Contains(ListItem.Property(play),mode=tv_remind)</visible>
                     </control>
                 <control type="label">
                     <width>auto</width><height>38</height>
@@ -2424,7 +2424,7 @@
                     <font>silo_card_sub</font>
                     <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
                     <label>Watch</label>
-                    <visible>Control.HasFocus(5721) + String.IsEqual(ListItem.Property(tag),LIVE)</visible>
+                    <visible>Control.HasFocus(5721) + !String.Contains(ListItem.Property(play),mode=tv_remind)</visible>
                 </control>
                     <control type="button">
                         <top>4</top><width>auto</width><height>30</height>
@@ -2436,7 +2436,7 @@
                         <disabledcolor>FFEDEDED</disabledcolor>
                         <texturenofocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturenofocus>
                         <texturefocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturefocus>
-                        <visible>Control.HasFocus(5721) + String.IsEqual(ListItem.Property(tag),UPCOMING)</visible>
+                        <visible>Control.HasFocus(5721) + String.Contains(ListItem.Property(play),mode=tv_remind) + String.IsEmpty(ListItem.Property(reminded))</visible>
                     </control>
                 <control type="label">
                     <width>auto</width><height>38</height>
@@ -2444,7 +2444,27 @@
                     <font>silo_card_sub</font>
                     <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
                     <label>Remind me</label>
-                    <visible>Control.HasFocus(5721) + String.IsEqual(ListItem.Property(tag),UPCOMING)</visible>
+                    <visible>Control.HasFocus(5721) + String.Contains(ListItem.Property(play),mode=tv_remind) + String.IsEmpty(ListItem.Property(reminded))</visible>
+                </control>
+                    <control type="button">
+                        <top>4</top><width>auto</width><height>30</height>
+                        <label>OK</label>
+                        <font>silo_badge</font>
+                        <textoffsetx>8</textoffsetx>
+                        <aligny>center</aligny>
+                        <enable>false</enable>
+                        <disabledcolor>FFEDEDED</disabledcolor>
+                        <texturenofocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturenofocus>
+                        <texturefocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturefocus>
+                        <visible>Control.HasFocus(5721) + String.Contains(ListItem.Property(play),mode=tv_remind) + !String.IsEmpty(ListItem.Property(reminded))</visible>
+                    </control>
+                <control type="label">
+                    <width>auto</width><height>38</height>
+                    <aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
+                    <label>Remove reminder</label>
+                    <visible>Control.HasFocus(5721) + String.Contains(ListItem.Property(play),mode=tv_remind) + !String.IsEmpty(ListItem.Property(reminded))</visible>
                 </control>
                     <control type="button">
                         <top>4</top><width>auto</width><height>30</height>

@@ -57,7 +57,7 @@
                 <left>120</left><top>462</top><width>900</width><height>40</height>
                 <font>silo_meta</font>
                 <textcolor>87EDEDED</textcolor>
-                <label>$INFO[Window.Property(year)]$INFO[Window.Property(endtime),  ·  Ends at ,]</label>
+                <label>$INFO[Window.Property(year)]$INFO[Window.Property(endtime),  ·  Ends ,]</label>
             </control>
             <control type="textbox">
                 <left>120</left><top>520</top><width>900</width><height>170</height>
@@ -190,7 +190,7 @@
                 <aligny>center</aligny>
                 <font>silo_meta</font>
                 <textcolor>9EEDEDED</textcolor>
-                <label>$INFO[Window.Property(season),S,]$INFO[Window.Property(episode), E,  ][COLOR FFEDEDED]$INFO[Window.Property(title)][/COLOR]$INFO[Window.Property(endtime),  ·  Ends at ,]</label>
+                <label>$INFO[Window.Property(season),S,]$INFO[Window.Property(episode), E,  ][COLOR FFEDEDED]$INFO[Window.Property(title)][/COLOR]$INFO[Window.Property(endtime),  ·  Ends ,]</label>
             </control>
             <control type="textbox">
                 <left>816</left><top>362</top>

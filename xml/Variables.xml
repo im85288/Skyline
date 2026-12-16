@@ -8241,11 +8241,12 @@
         <value>$INFO[ListItem.AudioChannels, ,]</value>
     </variable>
     <!-- The rating named by its source, as Silo shows it (KodiConnectForSilo stores
-         IMDb's, else TMDB's). -->
+         IMDb's, else TMDB's): a source hidden in Skin settings isn't shown, and
+         Kodi's unnamed rating only for a title with neither (an add-on's). -->
     <variable name="SiloDetailRating">
-        <value condition="!String.IsEmpty(ListItem.Rating(imdb))">$INFO[ListItem.Rating(imdb),  [COLOR 80EDEDED]·[/COLOR]  [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]</value>
-        <value condition="!String.IsEmpty(ListItem.Rating(themoviedb))">$INFO[ListItem.Rating(themoviedb),  [COLOR 80EDEDED]·[/COLOR]  [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]</value>
-        <value>$INFO[ListItem.Rating,  [COLOR 80EDEDED]·[/COLOR]  ★ ,]</value>
+        <value condition="!String.IsEmpty(ListItem.Rating(imdb)) + !Skin.HasSetting(SkylineHideImdb)">$INFO[ListItem.Rating(imdb),  [COLOR 80EDEDED]·[/COLOR]  [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]</value>
+        <value condition="!String.IsEmpty(ListItem.Rating(themoviedb)) + !Skin.HasSetting(SkylineHideTmdb)">$INFO[ListItem.Rating(themoviedb),  [COLOR 80EDEDED]·[/COLOR]  [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]</value>
+        <value condition="String.IsEmpty(ListItem.Rating(imdb)) + String.IsEmpty(ListItem.Rating(themoviedb))">$INFO[ListItem.Rating,  [COLOR 80EDEDED]·[/COLOR]  ★ ,]</value>
     </variable>
     <variable name="SiloDetailSeasons">
         <value condition="Integer.IsEqual(ListItem.Property(TotalSeasons),1)">  [COLOR 80EDEDED]·[/COLOR]  1 Season</value>
@@ -8910,9 +8911,9 @@
         <value>$INFO[VideoPlayer.ChannelName]</value>
     </variable>
     <variable name="SiloBannerLeft">
-        <value condition="Integer.IsGreater(PVR.EpgEventRemainingTime(h),0) + Integer.IsGreater(PVR.EpgEventRemainingTime(m),0)">$INFO[PVR.EpgEventRemainingTime(h)]h $INFO[PVR.EpgEventRemainingTime(m)]m left</value>
-        <value condition="Integer.IsGreater(PVR.EpgEventRemainingTime(h),0)">$INFO[PVR.EpgEventRemainingTime(h)]h left</value>
-        <value condition="!String.IsEmpty(PVR.EpgEventRemainingTime(m))">$INFO[PVR.EpgEventRemainingTime(m)]m left</value>
+        <value condition="Integer.IsGreater(PVR.EpgEventRemainingTime(h),0) + Integer.IsGreater(PVR.EpgEventRemainingTime(m),0)">$INFO[PVR.EpgEventRemainingTime(h)] h $INFO[PVR.EpgEventRemainingTime(m)] min left</value>
+        <value condition="Integer.IsGreater(PVR.EpgEventRemainingTime(h),0)">$INFO[PVR.EpgEventRemainingTime(h)] h left</value>
+        <value condition="!String.IsEmpty(PVR.EpgEventRemainingTime(m))">$INFO[PVR.EpgEventRemainingTime(m)] min left</value>
     </variable>
     <!-- end Silo Skyline TV guide -->
     <!-- Silo Skyline request browse (tools/build_requests.py) -->

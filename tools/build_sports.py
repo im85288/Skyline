@@ -434,10 +434,13 @@ def page():
     headings = ''.join(label(SAFE_X + x, ROW_Y - 44, w, 36, h, 'silo_badge', DIM, 'right') for x, w, _, h in COLUMNS)
     has = lambda control: 'Control.HasFocus(%d)' % control  # noqa: E731
     item = lambda field: '!String.IsEmpty(ListItem.Property(%s))' % field  # noqa: E731
+    reminds = 'String.Contains(ListItem.Property(play),mode=tv_remind)'  # sportshub.remind_url
     keys = (sky_key('◀ ▶', 'Tabs', has(TABS_LIST))
             + sky_key('▼', 'Cards', has(TABS_LIST))
-            + sky_key('OK', 'Watch', has(ON_TV) + ' + String.IsEqual(ListItem.Property(tag),LIVE)')
-            + sky_key('OK', 'Remind me', has(ON_TV) + ' + String.IsEqual(ListItem.Property(tag),UPCOMING)')
+            # On TV's OK: watch the channel (on now, or its build-up), else set or remove the reminder.
+            + sky_key('OK', 'Watch', has(ON_TV) + ' + !' + reminds)
+            + sky_key('OK', 'Remind me', has(ON_TV) + ' + %s + !%s' % (reminds, item('reminded')))
+            + sky_key('OK', 'Remove reminder', has(ON_TV) + ' + %s + %s' % (reminds, item('reminded')))
             + sky_key('OK', 'Match centre', '[%s | %s] + !%s' % (has(FIXTURE_ROW), has(RESULT_ROW), item('empty')))
             + sky_key('OK', 'Play', has(HIGHLIGHT_ROW) + ' + !' + item('empty'))
             + sky_key('Back', 'Close', 'true'))

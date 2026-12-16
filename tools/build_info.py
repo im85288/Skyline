@@ -1309,11 +1309,12 @@ VARIABLES = '''
         <value>$INFO[ListItem.AudioChannels, ,]</value>
     </variable>
     <!-- The rating named by its source, as Silo shows it (KodiConnectForSilo stores
-         IMDb's, else TMDB's). -->
+         IMDb's, else TMDB's): a source hidden in Skin settings isn't shown, and
+         Kodi's unnamed rating only for a title with neither (an add-on's). -->
     <variable name="SiloDetailRating">
-        <value condition="!String.IsEmpty(ListItem.Rating(imdb))">$INFO[ListItem.Rating(imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]</value>
-        <value condition="!String.IsEmpty(ListItem.Rating(themoviedb))">$INFO[ListItem.Rating(themoviedb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]</value>
-        <value>$INFO[ListItem.Rating, · ★ ,]</value>
+        <value condition="!String.IsEmpty(ListItem.Rating(imdb)) + !Skin.HasSetting(SkylineHideImdb)">$INFO[ListItem.Rating(imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]</value>
+        <value condition="!String.IsEmpty(ListItem.Rating(themoviedb)) + !Skin.HasSetting(SkylineHideTmdb)">$INFO[ListItem.Rating(themoviedb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]</value>
+        <value condition="String.IsEmpty(ListItem.Rating(imdb)) + String.IsEmpty(ListItem.Rating(themoviedb))">$INFO[ListItem.Rating, · ★ ,]</value>
     </variable>
     <variable name="SiloDetailSeasons">
         <value condition="Integer.IsEqual(ListItem.Property(TotalSeasons),1)"> · 1 Season</value>
