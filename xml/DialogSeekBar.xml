@@ -799,7 +799,7 @@
 			<control type="label">
 				<left>120</left><top>150</top><width>900</width><height>32</height>
 				<font>silo_badge</font>
-				<textcolor>87EDEDED</textcolor>
+				<textcolor>BFEDEDED</textcolor>
 				<label>YOU'RE WATCHING</label>
 			</control>
 			<control type="image">
@@ -831,7 +831,7 @@
 					<width>auto</width><height>36</height>
 					<aligny>center</aligny>
 					<font>silo_meta</font>
-					<textcolor>87EDEDED</textcolor>
+					<textcolor>BFEDEDED</textcolor>
 					<label>$VAR[SiloShowcaseFacts]  </label>
 				</control>
 				<control type="image">
@@ -904,14 +904,14 @@
 			<control type="label">
 				<left>120</left><top>980</top><width>800</width><height>36</height>
 				<font>silo_detail</font>
-				<textcolor>87EDEDED</textcolor>
+				<textcolor>BFEDEDED</textcolor>
 				<label>$INFO[Player.Time]$INFO[Player.Duration, / ,]</label>
 			</control>
 			<control type="label">
 				<left>1000</left><top>980</top><width>800</width><height>36</height>
 				<align>right</align>
 				<font>silo_detail</font>
-				<textcolor>87EDEDED</textcolor>
+				<textcolor>BFEDEDED</textcolor>
 				<label>$INFO[Player.FinishTime,Ends ,]</label>
 			</control>
 		</control>
@@ -1297,7 +1297,7 @@
 					<left>1224</left><top>974</top><width>600</width><height>36</height>
 					<align>right</align><aligny>center</aligny>
 					<font>silo_detail</font>
-					<textcolor>87EDEDED</textcolor>
+					<textcolor>BFEDEDED</textcolor>
 					<label>$INFO[Player.FinishTime,Ends ,]</label>
 					<shadowcolor>99000000</shadowcolor>
 				</control>

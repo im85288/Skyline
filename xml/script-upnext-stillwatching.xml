@@ -56,7 +56,7 @@
             <control type="label">
                 <left>120</left><top>462</top><width>900</width><height>40</height>
                 <font>silo_meta</font>
-                <textcolor>87EDEDED</textcolor>
+                <textcolor>BFEDEDED</textcolor>
                 <label>$INFO[Window.Property(year)]$INFO[Window.Property(endtime),  ·  Ends ,]</label>
             </control>
             <control type="textbox">
@@ -86,7 +86,7 @@
                 <control type="label">
                     <left>216</left><top>0</top><width>424</width><height>30</height>
                     <font>silo_detail</font>
-                    <textcolor>87EDEDED</textcolor>
+                    <textcolor>BFEDEDED</textcolor>
                     <label>NOW FINISHING$VAR[SiloFinishingCode]</label>
                 </control>
                 <!-- The title alone on its line, scrolling when longer: with the
@@ -122,7 +122,7 @@
                     <left>466</left><top>68</top><width>174</width><height>36</height>
                     <align>right</align>
                     <font>silo_detail</font>
-                    <textcolor>87EDEDED</textcolor>
+                    <textcolor>BFEDEDED</textcolor>
                     <label>$VAR[SiloFinishingLeft]</label>
                 </control>
             </control>

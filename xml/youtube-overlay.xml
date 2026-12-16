@@ -24,7 +24,7 @@
         <control type="label">
             <left>88</left><top>840</top><width>1072</width><height>40</height>
             <font>silo_meta</font>
-            <textcolor>87EDEDED</textcolor>
+            <textcolor>BFEDEDED</textcolor>
             <label>$INFO[VideoPlayer.Studio]</label>
         </control>
         <control type="progress">

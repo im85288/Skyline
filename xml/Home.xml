@@ -186,7 +186,7 @@
                     <width>auto</width><height>40</height>
                     <aligny>center</aligny>
                     <font>silo_meta</font>
-                    <textcolor>87EDEDED</textcolor>
+                    <textcolor>BFEDEDED</textcolor>
                     <label>$VAR[SiloHeroFacts]</label>
                 </control>
                 <!-- The ratings' marks, as the info page: images, so the line is in parts. -->
@@ -194,7 +194,7 @@
                     <width>auto</width><height>40</height>
                     <aligny>center</aligny>
                     <font>silo_meta</font>
-                    <textcolor>87EDEDED</textcolor>
+                    <textcolor>BFEDEDED</textcolor>
                     <label>[COLOR 80EDEDED]·[/COLOR]</label>
                     <visible>$EXP[HasSiloHeroImdb]</visible>
                 </control>
@@ -207,7 +207,7 @@
                     <width>auto</width><height>40</height>
                     <aligny>center</aligny>
                     <font>silo_meta</font>
-                    <textcolor>87EDEDED</textcolor>
+                    <textcolor>BFEDEDED</textcolor>
                     <label>  [B]$VAR[SiloHeroImdb][/B]</label>
                     <visible>$EXP[HasSiloHeroImdb]</visible>
                 </control>
@@ -215,7 +215,7 @@
                     <width>auto</width><height>40</height>
                     <aligny>center</aligny>
                     <font>silo_meta</font>
-                    <textcolor>87EDEDED</textcolor>
+                    <textcolor>BFEDEDED</textcolor>
                     <label>[COLOR 80EDEDED]·[/COLOR]</label>
                     <visible>$EXP[HasSiloHeroTmdb]</visible>
                 </control>
@@ -228,7 +228,7 @@
                     <width>auto</width><height>40</height>
                     <aligny>center</aligny>
                     <font>silo_meta</font>
-                    <textcolor>87EDEDED</textcolor>
+                    <textcolor>BFEDEDED</textcolor>
                     <label>  [B]$VAR[SiloHeroTmdb][/B]</label>
                     <visible>$EXP[HasSiloHeroTmdb]</visible>
                 </control>
@@ -237,7 +237,7 @@
                     <width>auto</width><height>40</height>
                     <aligny>center</aligny>
                     <font>silo_meta</font>
-                    <textcolor>87EDEDED</textcolor>
+                    <textcolor>BFEDEDED</textcolor>
                     <label>[COLOR 80EDEDED]·[/COLOR]</label>
                     <visible>$EXP[HasSiloHeroRtCritic]</visible>
                 </control>
@@ -250,7 +250,7 @@
                     <width>auto</width><height>40</height>
                     <aligny>center</aligny>
                     <font>silo_meta</font>
-                    <textcolor>87EDEDED</textcolor>
+                    <textcolor>BFEDEDED</textcolor>
                     <label> [B]$VAR[SiloHeroRtCritic]%[/B]</label>
                     <visible>$EXP[HasSiloHeroRtCritic]</visible>
                 </control>
@@ -259,7 +259,7 @@
                 <top>424</top>
                 <width>860</width><height>76</height>
                 <font>silo_plot</font>
-                <textcolor>8AEDEDED</textcolor>
+                <textcolor>BFEDEDED</textcolor>
                 <label>$VAR[SiloPlot]</label>
                 <autoscroll>false</autoscroll>
             </control>
@@ -275,7 +275,7 @@
                 <control type="label">
                     <width>auto</width><height>34</height>
                     <font>silo_detail</font>
-                    <textcolor>73EDEDED</textcolor>
+                    <textcolor>B3EDEDED</textcolor>
                     <label>$VAR[SiloStatusDot]$VAR[SiloDetail]</label>
                 </control>
             </control>

@@ -23,12 +23,12 @@ TAB_DIM = 'B3EDEDED'       # Silo's dimmed bar items: 70%
 # Measured on Silo's Apple TV app (October 2026) against Kodi on the SHIELD.
 TITLE_DIM = '66EDEDED'     # a card's title until it has focus: 40%
 SUB_DIM = '4AEDEDED'       # its second line until it has focus: 29%
-HERO_META = '87EDEDED'     # the hero's info line: 53%
+HERO_META = 'BFEDEDED'     # the hero's info line: 75%, as the info page's plot (53% until 2026-12-16, dim over a picture)
 HINT_DIM = '99EDEDED'      # headings, counts, hints and spinners: 60%
 BADGE_OUTLINE = 'B3FFFFFF'  # an outlined badge's rim: 70%
 GRID_BACKDROP = '40FFFFFF'  # the focused title's backdrop behind a grid or list page: 25%
-PLOT = '8AEDEDED'          # its plot: 54%
-CAST = '73EDEDED'          # its cast line: 45%
+PLOT = 'BFEDEDED'          # its plot: 75%, as the info page's (was 54%)
+CAST = 'B3EDEDED'          # its cast line: 70%, as the info page's credits (was 45%)
 BACKGROUND = 'FF0D0F12'     # Silo's near-black page
 
 # The YouTube add-on's TV interface (the bar's YouTube button opens it) came with its version 8: the button and
