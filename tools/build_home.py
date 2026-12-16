@@ -41,6 +41,10 @@ YOUTUBE_TAB = 9007
 HIDE_YOUTUBE = 'SkylineHideYouTubeTab'
 YOUTUBE_LABEL = 'YouTube'
 YOUTUBE_SHOWN = YOUTUBE_TV + ' + !Skin.HasSetting(%s)' % HIDE_YOUTUBE
+# Cameras: an icon button beside Settings (build_cameras.py's page, 1185), when
+# KodiConnectForSilo has a camera server's cameras.
+CAMERAS_TAB = 9008
+CAMERAS_SHOWN = '!String.IsEmpty(Window(Home).Property(silokodi.cam.count))'
 SHORTCUTS = 9100  # hidden list holding Skin Shortcuts' main menu
 SUBMENU = 9240    # the dropdown of a custom item's submenu
 HOME_CARDS = 20   # cards in a published row (KodiConnectForSilo rows.CARDS): each adds ~9 ms to Home's load
@@ -955,7 +959,7 @@ def row(page, page_index, slot, landscape):
 
 # Silo dims the whole bar to 70% while focus is down in the rows.
 BAR_DIM = '!ControlGroup(9000).HasFocus() + !Control.HasFocus(9011)'
-BAR_ORDER = [9001, 9002, 9003, 9004, 9005, TV_TAB, YOUTUBE_TAB] + CUSTOM_IDS + [9009, 9010, 9011]  # Search, tabs, TV, YouTube, custom items, Settings, Power, profile
+BAR_ORDER = [9001, 9002, 9003, 9004, 9005, TV_TAB, YOUTUBE_TAB] + CUSTOM_IDS + [CAMERAS_TAB, 9009, 9010, 9011]  # Search, tabs, TV, YouTube, custom items, Cameras, Settings, Power, profile
 
 
 def bar_moves(control_id, down=None, menu=None):
@@ -1044,8 +1048,8 @@ BAR_LEFT, BAR_RIGHT = SAFE_X + 52 + 24, 1920 - SAFE_X - 64 - 16
 
 def custom_button_max():
     """A custom item's widest: the bar's spare room shared between the slots."""
-    # Search, the tabs (TV among them), YouTube, Settings and Power.
-    widths = [60] + [tab_width(page) for page in TABBED] + [YOUTUBE_WIDTH, 60, 60]
+    # Search, the tabs (TV among them), YouTube, Cameras, Settings and Power.
+    widths = [60] + [tab_width(page) for page in TABBED] + [YOUTUBE_WIDTH, 60, 60, 60]
     built_in = sum(widths) + BAR_GAP * len(widths)
     return (BAR_RIGHT - BAR_LEFT - built_in) // CUSTOM_SLOTS - BAR_GAP
 
@@ -1927,6 +1931,7 @@ def youtube_bar():
                 <ondown>SetFocus(%(row)d)</ondown>%(back)s
             </control>''' % {'back': close_back(), 'id': control_id, 'name': name, 'max_w': custom_button_max(), 'dim': TAB_DIM, 'text': TEXT,
                               'clicks': leave(control_id), 'row': YOUTUBE_ROW}
+    buttons += only_shown(icon(CAMERAS_TAB, 'silo/camera_icon.png'), CAMERAS_SHOWN)
     buttons += icon(9009, 'icons/settings.png') + icon(9010, 'icons/power.png')
     profile = avatar()
     profile = re.sub(r'<onclick>SetFocus\(%d,0,absolute\)</onclick>.*?(\n\s*</control>)' % AVATAR_MENU,
@@ -2191,6 +2196,12 @@ def icon_tab(control_id, icon, action):
                             'moves': bar_moves(control_id)}
 
 
+def only_shown(button, condition):
+    """An icon button (icon_tab) shown only when condition holds."""
+    return button.replace('<width>60</width><height>60</height>',
+                          '<width>60</width><height>60</height>\n                <visible>%s</visible>' % condition, 1)
+
+
 def avatar():
     """The profile's avatar at the bar's right edge, as in Silo: its picture,
     or its initial in a circle; its card (avatar_menu) drops under it."""
@@ -2418,6 +2429,7 @@ def build():
     tabs += youtube_tab()
     shortcuts_list, custom_tabs = custom_items()
     tabs += custom_tabs
+    tabs += only_shown(icon_tab(CAMERAS_TAB, 'silo/camera_icon.png', 'ActivateWindow(1185)'), CAMERAS_SHOWN)
     tabs += icon_tab(9009, 'icons/settings.png', 'ActivateWindow(Settings)')
     # Estuary keeps the power menu on its home screen; this replaces it.
     tabs += icon_tab(9010, 'icons/power.png', 'ActivateWindow(ShutdownMenu)')

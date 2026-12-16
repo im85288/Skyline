@@ -415,8 +415,35 @@ def rotten_tomatoes_marks():
     write_png('rt_rotten.png', 64, 64, layered([(lambda x, y: any(b(x, y) for b in blobs), green)]))
 
 
+def camera_icon(name='camera_icon.png', size=80):
+    """The bar's Cameras button, as its other icons (filled, edge to edge): a
+    video camera's body and its lens wedge to the right."""
+    def inside_wedge(x, y):
+        # A wedge from the body's right edge to the icon's right edge, narrow to wide.
+        left, right, top_at, bottom_at = 52.0, 78.0, (36.0, 22.0), (44.0, 58.0)
+        if not left <= x <= right:
+            return 0.0
+        t = (x - left) / (right - left)
+        top = top_at[0] + (top_at[1] - top_at[0]) * t
+        bottom = bottom_at[0] + (bottom_at[1] - bottom_at[0]) * t
+        return 1.0 if top <= y <= bottom else 0.0
+
+    def alpha(x, y):
+        total = 0.0
+        for i in range(SUB):
+            for j in range(SUB):
+                sx, sy = x - 0.5 + (i + 0.5) / SUB, y - 0.5 + (j + 0.5) / SUB
+                body = rounded_rect_coverage(sx - 2, sy - 18, 52, 44, 10) > 0.5
+                total += 1.0 if body or inside_wedge(sx, sy) else 0.0
+        return total / (SUB * SUB)
+    write_png(name, size, size, alpha)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
+    camera_icon()
+    # The Cameras page's focus: 6 px outside the tile's rounded corners, stretched with border="32".
+    focus_ring('camera_ring.png', 96, 96, 30, 5)
     hero_mask()
     tint_wash()
     card_mask('card_poster_mask.png', 176, 264, 18)
