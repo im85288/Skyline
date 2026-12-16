@@ -210,8 +210,8 @@
 				<control type="radiobutton" id="795">
 					<label>Theme music on show pages</label>
 					<include>DefaultSettingButton</include>
-					<selected>!Skin.HasSetting(SkylineNoThemeMusic)</selected>
-					<onclick>Skin.ToggleSetting(SkylineNoThemeMusic)</onclick>
+					<selected>Skin.HasSetting(SkylineThemeMusic)</selected>
+					<onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=skin_option&amp;name=theme_music)</onclick>
 					<visible>System.HasAddon(plugin.video.kodiconnectforsilo)</visible>
 				</control>
 				<control type="button" id="771">
@@ -219,7 +219,7 @@
 					<label2>$INFO[Skin.String(SkylineThemeVolume)]</label2>
 					<include>DefaultSettingButton</include>
 					<onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=skin_choice&amp;name=theme_volume)</onclick>
-					<enable>!Skin.HasSetting(SkylineNoThemeMusic)</enable>
+					<enable>Skin.HasSetting(SkylineThemeMusic)</enable>
 					<visible>System.HasAddon(plugin.video.kodiconnectforsilo)</visible>
 				</control>
 				<control type="radiobutton" id="785">

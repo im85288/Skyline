@@ -727,10 +727,11 @@ TITLE_SETTINGS = (
     + setting('radiobutton', 799, 'Dolby Vision profile on badges', 'Skin.ToggleSetting(SkylineHideDVProfile)',
               selected='!Skin.HasSetting(SkylineHideDVProfile)', visible=SILO,
               comment='Off unless chosen: DOLBY VISION 7.6 rather than DOLBY VISION (KodiConnectForSilo 0.22.0+).')
-    + setting('radiobutton', 795, 'Theme music on show pages', 'Skin.ToggleSetting(SkylineNoThemeMusic)',
-              selected='!Skin.HasSetting(SkylineNoThemeMusic)', visible=SILO)
+    # KodiConnectForSilo's own switch (one switch, whichever screen sets it): SkylineThemeMusic.
+    + setting('radiobutton', 795, 'Theme music on show pages', SILO_OPTION % 'theme_music',
+              selected='Skin.HasSetting(SkylineThemeMusic)', visible=SILO)
     + setting('button', 771, '- Theme music volume', SILO_CHOICE % 'theme_volume',
-              label2='$INFO[Skin.String(SkylineThemeVolume)]', enable='!Skin.HasSetting(SkylineNoThemeMusic)', visible=SILO)
+              label2='$INFO[Skin.String(SkylineThemeVolume)]', enable='Skin.HasSetting(SkylineThemeMusic)', visible=SILO)
     # Kodi's own setting (Show information for unwatched items), switched by the add-on: SkylineHideSpoilers.
     + setting('radiobutton', 785, 'Hide spoilers for unwatched episodes', SILO_OPTION % 'spoilers',
               selected='Skin.HasSetting(SkylineHideSpoilers)', visible=SILO))
