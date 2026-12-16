@@ -17,7 +17,7 @@ from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import POSTER, card_layout  # noqa: E402
 from build_library import box_set_marks, BOX_SET_MEMBER  # noqa: E402
-from skyline_common import focus_sheen, focus_zoom, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
+from skyline_common import empty_message, spinner, focus_sheen, focus_zoom, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
 
 WINDOW_ID = 1190
 QUERY = 'Skin.String(silo.search)'
@@ -301,14 +301,7 @@ def build():
             </control>
         </control>
 
-        <control type="label">
-            <left>%(x)d</left><top>%(rows_top)d</top>
-            <width>1500</width><height>46</height>
-            <font>silo_row</font>
-            <textcolor>%(dim)s</textcolor>
-            <label>No titles match "$INFO[%(query)s]"</label>
-            <visible>!String.IsEmpty(%(query)s) + %(nothing)s</visible>
-        </control>
+%(empty)s%(spinner)s
         <control type="grouplist">
             <top>%(rows_top)d</top>
             <width>1920</width><height>%(rows_h)d</height>
@@ -322,8 +315,14 @@ def build():
     </controls>
 </window>
 ''' % {'backdrop': GRID_BACKDROP, 'window': WINDOW_ID, 'pill': PILL_ID, 'background': BACKGROUND, 'x': SAFE_X, 'text': TEXT, 'dim': TEXT_DIM,
+       'empty': empty_message(SAFE_X, ROWS_TOP, 1500, 'No titles match "$INFO[%s]"' % QUERY,
+                              'Try fewer words, or check the spelling.', '!String.IsEmpty(%s) + %s' % (QUERY, nothing)),
+       'spinner': spinner('!String.IsEmpty(%s) + %s + [%s]' % (
+           QUERY, ' + '.join('!' + has_items(k) for k in lists),
+           ' | '.join(['Container(%d).IsUpdating' % k for k in lists]
+                      + ['String.IsEqual(Window(Home).Property(%s),1)' % LOADING])), cy=ROWS_TOP + 160),
        'pill_down': pill_down, 'rows_top': ROWS_TOP, 'rows_h': 1080 - ROWS_TOP, 'query': QUERY,
-       'nothing': nothing, 'rows': ''.join(row(i, *r) for i, r in enumerate(ROWS)), 'loading': LOADING}
+       'rows': ''.join(row(i, *r) for i, r in enumerate(ROWS)), 'loading': LOADING}
 
 
 VARIABLES = '''

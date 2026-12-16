@@ -22,7 +22,7 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import HINT_DIM, art_badge_variables, rt_list_marks, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
+from skyline_common import HINT_DIM, art_badge_variables, rt_list_marks, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, empty_message, spinner, write_section  # noqa: E402
 
 WINDOW_ID = 1191
 TYPE = 'Window(Home).Property(silo.browse.type)'
@@ -883,21 +883,28 @@ def is_list(key):
     return 'String.IsEqual(%s,%s) + %s' % (TYPE, key, IS_PERSONAL)
 
 
+# What an empty personal list says: (heading, hint).
+EMPTY_NOTES = {'comingsoon': ('Nothing coming up', 'No new episodes of your shows in the next two weeks.'),
+               'boxsets': ('No box sets yet', "Silo groups a library's films into box sets once they're turned on for it.")}
+EMPTY_NOTE = ('Nothing here yet', 'Add titles from Silo and they appear here.')
+
+
 def empty_note(key, list_id):
     """Shown when a personal list has nothing in it."""
-    return '''        <control type="label">
-            <left>%(gx)d</left><top>%(top)d</top>
-            <width>%(gw)d</width><height>60</height>
-            <font>silo_plot</font>
-            <textcolor>%(dim)s</textcolor>
-            <label>%(note)s</label>
-            <visible>%(personal)s + !Container(%(list)d).IsUpdating + Integer.IsEqual(Container(%(list)d).NumItems,0)</visible>
-        </control>
-''' % {'gx': SAFE_X, 'top': GRID_TOP + 20, 'gw': 1920 - 2 * SAFE_X, 'dim': TEXT_DIM, 'personal': is_list(key),
-       'list': list_id, 'note': {'comingsoon': 'No new episodes of your shows in the next two weeks.',
-                                 'boxsets': "No box sets yet: Silo groups a library's films into box sets "
-                                            "once they're turned on for it."}.get(
-           key, 'Nothing here yet. Add titles from Silo and they appear here.')}
+    heading, hint = EMPTY_NOTES.get(key, EMPTY_NOTE)
+    return empty_message(SAFE_X, GRID_TOP + 20, 1920 - 2 * SAFE_X, heading, hint,
+                         '%s + !Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)'
+                         % (is_list(key), list_id, list_id)) + '\n'
+
+
+def browse_empty():
+    """Shown when Browse's open view has no titles: a filter (Unwatched, a
+    letter) left none, or the library has none yet."""
+    empty = ' | '.join('[%s + !Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)]'
+                       % (view_is(view), list_id, list_id) for _, view, list_id in VIEWS)
+    return empty_message(SAFE_X, GRID_TOP + 20, 1920 - 2 * SAFE_X - AZ_W - 24, '$VAR[SiloBrowseEmpty]',
+                         '$VAR[SiloBrowseEmptyHint]', '!%s + [%s]' % (IS_PERSONAL, empty)) + '\n'
+
 
 
 # Silo's collections, here rather than in Kodi's library window (where OK
@@ -1143,22 +1150,16 @@ def build():
             <content>%(items)s
             </content>
         </control>
-        <!-- A list from KodiConnectForSilo still loading. -->
-        <control type="image">
-            <left>928</left><top>508</top><width>64</width><height>64</height>
-            <texture colordiffuse="%(hint)s">silo/spinner_arc.png</texture>
-            <animation effect="rotate" start="0" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
-            <visible>%(loading)s</visible>
-        </control>
+        <!-- A list from KodiConnectForSilo still loading. -->%(spinner)s
         <!-- A trailer from an info page: its cover (Includes_SiloFrame.xml). -->
         <include>SiloTrailerCover</include>
     </controls>
 </window>
-''' % {'hint': HINT_DIM, 'backdrop': GRID_BACKDROP, 'window': WINDOW_ID, 'grid': GRID_ID, 'background': BACKGROUND, 
+''' % {'backdrop': GRID_BACKDROP, 'window': WINDOW_ID, 'grid': GRID_ID, 'background': BACKGROUND, 
        'gy': GRID_TOP, 'gh': 1080 - GRID_TOP, 'az': AZ_ID, 'personal': IS_PERSONAL, 'genre': GENRE,
-       'loading': ' | '.join('[%s + Container(%d).IsUpdating]' % (is_list(key), list_id)
-                             for key, list_id in [('collections', 56), ('collection', 55)]
-                             + [(key, list_id) for key, (_, list_id) in PERSONAL.items()]),
+       'spinner': spinner(' | '.join('[%s + Container(%d).IsUpdating]' % (is_list(key), list_id)
+                                     for key, list_id in [('collections', 56), ('collection', 55)]
+                                     + [(key, list_id) for key, (_, list_id) in PERSONAL.items()])),
        'onload': ''.join('    <onload condition="String.IsEqual(%s,%s)">SetProperty(silo.browse.sort,%s,home)</onload>\n'
                          '    <onload condition="String.IsEqual(%s,%s) + !String.IsEmpty(Skin.String(silo.sort.%s))">'
                          'SetProperty(silo.browse.sort,$INFO[Skin.String(silo.sort.%s)],home)</onload>\n'
@@ -1190,7 +1191,7 @@ def build():
                  + ''.join(panel(list_id, '<content target="videos">$INFO[Window(Home).Property(silo.browse.list.%s)]'
                                  '</content>' % key, 'noop', is_list(key))
                            + empty_note(key, list_id) for key, (_, list_id) in PERSONAL.items())
-                 + collection_controls(),
+                 + browse_empty() + collection_controls(),
        'ax': 1920 - SAFE_X - AZ_W,
        'aw': AZ_W, 'layouts': letter_layouts(), 'items': letter_items(),
        'az_left': ''.join('            <onleft condition="%s">%d</onleft>\n' % (c, ctrl) for c, ctrl in
@@ -1286,11 +1287,22 @@ def filter_variables():
         <value condition="%(hero_box)s + !String.IsEmpty(Container(%(hero_id)d).ListItem.Art(set.fanart))">$INFO[Container(%(hero_id)d).ListItem.Art(set.fanart)]</value>
         <value>$INFO[Container(%(hero_id)d).ListItem.Art(fanart)]</value>
     </variable>
+    <!-- Browse with no titles to show (browse_empty): why, and what to do. -->
+    <variable name="SiloBrowseEmpty">
+        <value condition="%(unwatched)s">Nothing unwatched here</value>
+        <value condition="!String.IsEmpty(%(letter)s)">No titles under $INFO[%(letter)s]</value>
+        <value>No titles here</value>
+    </variable>
+    <variable name="SiloBrowseEmptyHint">
+        <value condition="%(unwatched)s">Set Show to All to see everything.</value>
+        <value condition="!String.IsEmpty(%(letter)s)">Choose another letter, or All.</value>
+        <value>Titles appear here once Silo adds them to this library.</value>
+    </variable>
     <variable name="SiloBrowseShowLabel">
         <value condition="%(unwatched)s">Unwatched</value>
         <value>All</value>
     </variable>
-''' % {'unwatched': UNWATCHED, 'box': BOX_SET, 'hero_id': HERO_ID,
+''' % {'unwatched': UNWATCHED, 'box': BOX_SET, 'hero_id': HERO_ID, 'letter': LETTER,
        'hero_box': BOX_SET.replace('ListItem.', 'Container(%d).ListItem.' % HERO_ID)}
     for _, view, _ in VIEWS:
         path = VPATH % view

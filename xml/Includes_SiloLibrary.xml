@@ -1628,13 +1628,24 @@
             </focusedlayout>
             <content target="videos">$INFO[Window(Home).Property(silo.browse.list.watchlist)]</content>
         </control>
-        <control type="label">
+
+        <control type="group">
             <left>88</left><top>272</top>
-            <width>1744</width><height>60</height>
-            <font>silo_plot</font>
-            <textcolor>BFEDEDED</textcolor>
-            <label>Nothing here yet. Add titles from Silo and they appear here.</label>
             <visible>String.IsEqual(Window(Home).Property(silo.browse.type),watchlist) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + !Container(51).IsUpdating + Integer.IsEqual(Container(51).NumItems,0)</visible>
+            <control type="label">
+                <width>1744</width><height>44</height>
+                <align>left</align>
+                <font>silo_meta</font>
+                <textcolor>FFEDEDED</textcolor>
+                <label>Nothing here yet</label>
+            </control>
+            <control type="label">
+                <top>50</top><width>1744</width><height>40</height>
+                <align>left</align>
+                <font>silo_detail</font>
+                <textcolor>99EDEDED</textcolor>
+                <label>Add titles from Silo and they appear here.</label>
+            </control>
         </control>
         <control type="panel" id="52">
             <left>82</left><top>252</top>
@@ -2042,13 +2053,24 @@
             </focusedlayout>
             <content target="videos">$INFO[Window(Home).Property(silo.browse.list.favorites)]</content>
         </control>
-        <control type="label">
+
+        <control type="group">
             <left>88</left><top>272</top>
-            <width>1744</width><height>60</height>
-            <font>silo_plot</font>
-            <textcolor>BFEDEDED</textcolor>
-            <label>Nothing here yet. Add titles from Silo and they appear here.</label>
             <visible>String.IsEqual(Window(Home).Property(silo.browse.type),favorites) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + !Container(52).IsUpdating + Integer.IsEqual(Container(52).NumItems,0)</visible>
+            <control type="label">
+                <width>1744</width><height>44</height>
+                <align>left</align>
+                <font>silo_meta</font>
+                <textcolor>FFEDEDED</textcolor>
+                <label>Nothing here yet</label>
+            </control>
+            <control type="label">
+                <top>50</top><width>1744</width><height>40</height>
+                <align>left</align>
+                <font>silo_detail</font>
+                <textcolor>99EDEDED</textcolor>
+                <label>Add titles from Silo and they appear here.</label>
+            </control>
         </control>
         <control type="panel" id="53">
             <left>82</left><top>252</top>
@@ -2456,13 +2478,24 @@
             </focusedlayout>
             <content target="videos">$INFO[Window(Home).Property(silo.browse.list.history)]</content>
         </control>
-        <control type="label">
+
+        <control type="group">
             <left>88</left><top>272</top>
-            <width>1744</width><height>60</height>
-            <font>silo_plot</font>
-            <textcolor>BFEDEDED</textcolor>
-            <label>Nothing here yet. Add titles from Silo and they appear here.</label>
             <visible>String.IsEqual(Window(Home).Property(silo.browse.type),history) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + !Container(53).IsUpdating + Integer.IsEqual(Container(53).NumItems,0)</visible>
+            <control type="label">
+                <width>1744</width><height>44</height>
+                <align>left</align>
+                <font>silo_meta</font>
+                <textcolor>FFEDEDED</textcolor>
+                <label>Nothing here yet</label>
+            </control>
+            <control type="label">
+                <top>50</top><width>1744</width><height>40</height>
+                <align>left</align>
+                <font>silo_detail</font>
+                <textcolor>99EDEDED</textcolor>
+                <label>Add titles from Silo and they appear here.</label>
+            </control>
         </control>
         <control type="panel" id="54">
             <left>82</left><top>252</top>
@@ -2870,13 +2903,24 @@
             </focusedlayout>
             <content target="videos">$INFO[Window(Home).Property(silo.browse.list.comingsoon)]</content>
         </control>
-        <control type="label">
+
+        <control type="group">
             <left>88</left><top>272</top>
-            <width>1744</width><height>60</height>
-            <font>silo_plot</font>
-            <textcolor>BFEDEDED</textcolor>
-            <label>No new episodes of your shows in the next two weeks.</label>
             <visible>String.IsEqual(Window(Home).Property(silo.browse.type),comingsoon) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + !Container(54).IsUpdating + Integer.IsEqual(Container(54).NumItems,0)</visible>
+            <control type="label">
+                <width>1744</width><height>44</height>
+                <align>left</align>
+                <font>silo_meta</font>
+                <textcolor>FFEDEDED</textcolor>
+                <label>Nothing coming up</label>
+            </control>
+            <control type="label">
+                <top>50</top><width>1744</width><height>40</height>
+                <align>left</align>
+                <font>silo_detail</font>
+                <textcolor>99EDEDED</textcolor>
+                <label>No new episodes of your shows in the next two weeks.</label>
+            </control>
         </control>
         <control type="panel" id="62">
             <left>82</left><top>252</top>
@@ -3284,13 +3328,43 @@
             </focusedlayout>
             <content target="videos">$INFO[Window(Home).Property(silo.browse.list.boxsets)]</content>
         </control>
-        <control type="label">
+
+        <control type="group">
             <left>88</left><top>272</top>
-            <width>1744</width><height>60</height>
-            <font>silo_plot</font>
-            <textcolor>BFEDEDED</textcolor>
-            <label>No box sets yet: Silo groups a library's films into box sets once they're turned on for it.</label>
             <visible>String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + !Container(62).IsUpdating + Integer.IsEqual(Container(62).NumItems,0)</visible>
+            <control type="label">
+                <width>1744</width><height>44</height>
+                <align>left</align>
+                <font>silo_meta</font>
+                <textcolor>FFEDEDED</textcolor>
+                <label>No box sets yet</label>
+            </control>
+            <control type="label">
+                <top>50</top><width>1744</width><height>40</height>
+                <align>left</align>
+                <font>silo_detail</font>
+                <textcolor>99EDEDED</textcolor>
+                <label>Silo groups a library's films into box sets once they're turned on for it.</label>
+            </control>
+        </control>
+
+        <control type="group">
+            <left>88</left><top>272</top>
+            <visible>String.IsEmpty(Window(Home).Property(silo.browse.list)) + [[[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]] + !Container(50).IsUpdating + Integer.IsEqual(Container(50).NumItems,0)] | [[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + !Container(57).IsUpdating + Integer.IsEqual(Container(57).NumItems,0)] | [[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + !Container(58).IsUpdating + Integer.IsEqual(Container(58).NumItems,0)]]</visible>
+            <control type="label">
+                <width>1624</width><height>44</height>
+                <align>left</align>
+                <font>silo_meta</font>
+                <textcolor>FFEDEDED</textcolor>
+                <label>$VAR[SiloBrowseEmpty]</label>
+            </control>
+            <control type="label">
+                <top>50</top><width>1624</width><height>40</height>
+                <align>left</align>
+                <font>silo_detail</font>
+                <textcolor>99EDEDED</textcolor>
+                <label>$VAR[SiloBrowseEmptyHint]</label>
+            </control>
         </control>
         <control type="panel" id="59">
             <left>82</left><top>252</top>
@@ -4848,11 +4922,13 @@
             </control>
         </control>
         <!-- A list from KodiConnectForSilo still loading. -->
-        <control type="image">
-            <left>928</left><top>508</top><width>64</width><height>64</height>
-            <texture colordiffuse="99EDEDED">silo/spinner_arc.png</texture>
-            <animation effect="rotate" start="0" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
+        <control type="group">
             <visible>[String.IsEqual(Window(Home).Property(silo.browse.type),collections) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Container(56).IsUpdating] | [String.IsEqual(Window(Home).Property(silo.browse.type),collection) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Container(55).IsUpdating] | [String.IsEqual(Window(Home).Property(silo.browse.type),watchlist) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Container(51).IsUpdating] | [String.IsEqual(Window(Home).Property(silo.browse.type),favorites) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Container(52).IsUpdating] | [String.IsEqual(Window(Home).Property(silo.browse.type),history) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Container(53).IsUpdating] | [String.IsEqual(Window(Home).Property(silo.browse.type),comingsoon) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Container(54).IsUpdating] | [String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Container(62).IsUpdating]</visible>
+            <control type="image">
+                <left>928</left><top>508</top><width>64</width><height>64</height>
+                <texture colordiffuse="99EDEDED">silo/spinner_arc.png</texture>
+                <animation effect="rotate" start="0" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
+            </control>
         </control>
         <!-- A trailer from an info page: its cover (Includes_SiloFrame.xml). -->
         <include>SiloTrailerCover</include>

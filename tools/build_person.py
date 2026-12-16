@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_library import card, COLS, ITEM_H, ITEM_W  # noqa: E402
-from skyline_common import HINT_DIM, BACKGROUND, ROOT, TEXT, write_section  # noqa: E402
+from skyline_common import HINT_DIM, BACKGROUND, ROOT, TEXT, empty_message, spinner, write_section  # noqa: E402
 
 WINDOW_ID = 1195
 PILLS_ID, GRID_ID = 5300, 5301
@@ -104,6 +104,19 @@ def variables():
                 '        <value condition="!%(focused)s + %(chosen)s">[COLOR %(text)s]%(label)s[/COLOR]</value>\n'
                 '        <value>%(label)s</value>\n'
                 '    </variable>\n') % {'i': index, 'focused': focused, 'chosen': chosen, 'text': TEXT, 'label': label}
+    # The grid with nothing in it, by the chosen filter (Not on server has its own note).
+    out += ('    <variable name="SiloPersonEmpty">\n'
+            '        <value condition="String.IsEqual(%(kind)s,movie)">None of their films are on your server</value>\n'
+            '        <value condition="String.IsEqual(%(kind)s,series)">None of their series are on your server</value>\n'
+            '        <value>None of their titles are on your server</value>\n'
+            '    </variable>\n'
+            '    <variable name="SiloPersonEmptyHint">\n'
+            '        <value condition="!String.IsEmpty(%(kind)s)">Choose All to see the rest.</value>\n'
+            '        <value condition="%(can_missing)s">Choose Not on server to see what Silo can request.</value>\n'
+            '    </variable>\n'
+            '    <variable name="SiloPersonLoading">\n'
+            '        <value condition="%(missing)s">Looking for their other titles…</value>\n'
+            '    </variable>\n') % {'kind': KIND, 'can_missing': CAN_LIST_MISSING, 'missing': MISSING}
     return out + '    <!-- end Silo Skyline person -->\n'
 
 
@@ -193,20 +206,7 @@ def build():
                 <onclick condition="String.IsEmpty(ListItem.Property(silo.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
                 <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=widget&amp;section=person&amp;person=$INFO[%(id)s]&amp;type=$INFO[%(kind)s]&amp;tmdb=$INFO[%(tmdb)s]</content>
             </control>
-            <control type="label">
-                <left>%(x)d</left><top>%(gtop)d</top><width>1600</width><height>60</height>
-                <font>silo_detail</font>
-                <textcolor>%(hint)s</textcolor>
-                <label>Looking for their other titles…</label>
-                <visible>%(missing)s + Container(%(grid)d).IsUpdating</visible>
-            </control>
-            <control type="label">
-                <left>%(x)d</left><top>%(gtop)d</top><width>1600</width><height>60</height>
-                <font>silo_detail</font>
-                <textcolor>%(hint)s</textcolor>
-                <label>Everything they're best known for is already on your server.</label>
-                <visible>%(missing)s + !Container(%(grid)d).IsUpdating + Integer.IsEqual(Container(%(grid)d).NumItems,0)</visible>
-            </control>
+%(loading)s%(missing_empty)s%(empty)s
         </control>
     </controls>
 </window>
@@ -216,9 +216,18 @@ def build():
        'chips': ''.join(chip(fact) for fact in ('born', 'died', 'age', 'place')),
        'ftop': FILMOGRAPHY_TOP, 'ptop': FILMOGRAPHY_TOP + 78,
        'filters': ''.join(filter_pill(index, kind, label) for index, (kind, label) in enumerate(FILTERS)),
+       'loading': spinner('Container(%d).IsUpdating' % GRID_ID, cy=GRID_TOP + 120, indent=12,
+                          caption='$VAR[SiloPersonLoading]'),
+       'missing_empty': empty_message(X, GRID_TOP, 1600, 'Nothing more to find',
+                                      "Everything they're best known for is already on your server.",
+                                      '%s + !Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)'
+                                      % (MISSING, GRID_ID, GRID_ID), indent=12),
+       'empty': empty_message(X, GRID_TOP, 1600, '$VAR[SiloPersonEmpty]', '$VAR[SiloPersonEmptyHint]',
+                              '!%s + !Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)'
+                              % (MISSING, GRID_ID, GRID_ID), indent=12),
        'gx': X - 6, 'gtop': GRID_TOP, 'gw': COLS * ITEM_W, 'gh': 1080 - GRID_TOP + LIFT,
        'iw': ITEM_W, 'ih': ITEM_H, 'card': card(False, GRID_ID), 'card_focused': card(True, GRID_ID),
-       'id': PERSON % 'id', 'kind': KIND, 'tmdb': PERSON % 'tmdb', 'missing': MISSING,
+       'id': PERSON % 'id', 'kind': KIND, 'tmdb': PERSON % 'tmdb',
        # Up from the grid: to the chosen filter.
        'grid_up': ''.join('\n                <onup condition="%s">%d</onup>' % (
            'String.IsEqual(%s,%s)' % (KIND, kind) if kind else 'String.IsEmpty(%s)' % KIND, PILLS_ID + 10 + index)

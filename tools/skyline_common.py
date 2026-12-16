@@ -142,6 +142,58 @@ def watched_mark(width, height, mask, visible, focus='', indent=24, left=False):
     return veil + watched_disc(width - 44, 16, visible, indent) + (episodes_left(width - 4, 16, indent) if left else '')
 
 
+def empty_message(x, y, width, heading, hint, visible, indent=8, align='left'):
+    """What a list with nothing in it says: what's empty (silo_meta, white),
+    then what to do about it or why (silo_detail, HINT_DIM), as Favourites'.
+    One look on every page. hint may be '' (the heading alone)."""
+    pad = ' ' * indent
+    out = ('\n%(p)s<control type="group">\n'
+           '%(p)s    <left>%(x)d</left><top>%(y)d</top>\n'
+           '%(p)s    <visible>%(visible)s</visible>\n'
+           '%(p)s    <control type="label">\n'
+           '%(p)s        <width>%(w)d</width><height>44</height>\n'
+           '%(p)s        <align>%(align)s</align>\n'
+           '%(p)s        <font>silo_meta</font>\n'
+           '%(p)s        <textcolor>%(text)s</textcolor>\n'
+           '%(p)s        <label>%(heading)s</label>\n'
+           '%(p)s    </control>\n') % {'p': pad, 'x': x, 'y': y, 'visible': visible, 'w': width, 'align': align,
+                                        'text': TEXT, 'heading': heading}
+    if hint:
+        out += ('%(p)s    <control type="label">\n'
+                '%(p)s        <top>50</top><width>%(w)d</width><height>40</height>\n'
+                '%(p)s        <align>%(align)s</align>\n'
+                '%(p)s        <font>silo_detail</font>\n'
+                '%(p)s        <textcolor>%(hint_dim)s</textcolor>\n'
+                '%(p)s        <label>%(hint)s</label>\n'
+                '%(p)s    </control>\n') % {'p': pad, 'w': width, 'align': align, 'hint_dim': HINT_DIM, 'hint': hint}
+    return out + '%s</control>' % pad
+
+
+def spinner(visible, cx=960, cy=540, caption='', indent=8, size=64):
+    """A list still loading: Skyline's arc turning, centred on (cx, cy), with
+    an optional line under it (silo_detail, HINT_DIM). One look on every page."""
+    pad = ' ' * indent
+    out = ('\n%(p)s<control type="group">\n'
+           '%(p)s    <visible>%(visible)s</visible>\n'
+           '%(p)s    <control type="image">\n'
+           '%(p)s        <left>%(x)d</left><top>%(y)d</top><width>%(s)d</width><height>%(s)d</height>\n'
+           '%(p)s        <texture colordiffuse="%(hint)s">silo/spinner_arc.png</texture>\n'
+           '%(p)s        <animation effect="rotate" start="0" end="-360" center="auto" time="900" loop="true" '
+           'condition="true">Conditional</animation>\n'
+           '%(p)s    </control>\n') % {'p': pad, 'visible': visible, 'x': cx - size // 2, 'y': cy - size // 2,
+                                        's': size, 'hint': HINT_DIM}
+    if caption:
+        out += ('%(p)s    <control type="label">\n'
+                '%(p)s        <left>%(x)d</left><top>%(y)d</top><width>1200</width><height>40</height>\n'
+                '%(p)s        <align>center</align>\n'
+                '%(p)s        <font>silo_detail</font>\n'
+                '%(p)s        <textcolor>%(hint)s</textcolor>\n'
+                '%(p)s        <label>%(caption)s</label>\n'
+                '%(p)s    </control>\n') % {'p': pad, 'x': cx - 600, 'y': cy + size // 2 + 20, 'hint': HINT_DIM,
+                                             'caption': caption}
+    return out + '%s</control>' % pad
+
+
 def outlined_badge(label, visible, height=36, font='silo_badge', indent=' ' * 16, step='    ', note=None):
     """Silo's Apple TV badge (4K, DOLBY VISION, an age rating): white text in a
     thin outline, as wide as its text. indent: the control's; step: one level

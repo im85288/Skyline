@@ -16,7 +16,8 @@ import re
 
 from skyline_common import (BACKGROUND, BADGE_OUTLINE, CAST, HERO_META, HINT_DIM, PLOT, RATING_SHOWN, ROOT, RT_MARKS,
                             SAFE_X, SUB_DIM, TAB_DIM, TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values,
-                            episodes_left, focus_sheen, focus_zoom, outlined_badge, watched_disc, write_section,
+                            empty_message, episodes_left, focus_sheen, focus_zoom, outlined_badge, spinner, watched_disc,
+                            write_section,
                             YOUTUBE_TV)
 
 # Pages with a tab in the bar, then 'custom': the rows of a custom menu item
@@ -2698,15 +2699,7 @@ def build():
             <onup>9000</onup>%(rows)s
         </control>
 
-        <!-- Before KodiConnectForSilo has published any rows. -->
-        <control type="label">
-            <left>%(x)d</left><top>%(rows_top)d</top>
-            <width>1600</width><height>60</height>
-            <font>silo_row</font>
-            <textcolor>%(dim)s</textcolor>
-            <label>$VAR[SiloEmptyHome]</label>
-            <visible>%(no_rows)s</visible>
-        </control>
+        <!-- Before KodiConnectForSilo has published any rows: why, or a spinner while it loads. -->%(empty_home)s%(loading_home)s
 
         <!-- Movies' and Series' sections as pills under the bar. -->%(pills)s
 
@@ -2732,9 +2725,13 @@ def build():
         <include>SiloTrailerCover</include>%(preload)s
     </controls>
 </window>
-''' % {'outline': BADGE_OUTLINE, 'x': SAFE_X, 'text': TEXT, 'dim': TEXT_DIM, 'meta': HERO_META, 'plot': PLOT, 'cast': CAST, 'rows_top': ROWS_TOP, 'rows_h': BAND_H, 'hero_room': HERO_ROOM,
+''' % {'outline': BADGE_OUTLINE, 'x': SAFE_X, 'text': TEXT, 'meta': HERO_META, 'plot': PLOT, 'cast': CAST, 'rows_top': ROWS_TOP, 'rows_h': BAND_H, 'hero_room': HERO_ROOM,
        'row_overlap': ROW_PITCH - BAND_H,
-       'rows': rows, 'no_rows': no_rows, 'tabs_top': BAR_TOP + 2, 'tabs': tabs,
+       'empty_home': empty_message(SAFE_X, ROWS_TOP, 1600, '$VAR[SiloEmptyHome]', '$VAR[SiloEmptyHomeHint]',
+                                   '%s + [%s | %s]' % (no_rows, NO_ADDON, SIGNED_OUT)),
+       'loading_home': spinner('%s + !%s + !%s' % (no_rows, NO_ADDON, SIGNED_OUT), cy=ROWS_TOP + 160,
+                               caption='Loading Silo…'),
+       'rows': rows, 'tabs_top': BAR_TOP + 2, 'tabs': tabs,
        'youtube_return': youtube_return(),
        'bar_down': bar_down(), 'avatar': avatar(), 'custom': shortcuts_list, 'preload': preload(),
        'bar_left': BAR_LEFT, 'bar_w': BAR_RIGHT - BAR_LEFT, 'shortcuts': SHORTCUTS, 'sections': sections, 'drop_dim': dropdown_dim(), 'pills': page_pills() + custom_pills(),
@@ -2903,12 +2900,17 @@ CARDS = '''
 
 # Home's message before KodiConnectForSilo has published any rows: it publishes
 # silokodi.signed_in as soon as its service starts.
+NO_ADDON = '!System.AddonIsEnabled(plugin.video.kodiconnectforsilo)'
+SIGNED_OUT = 'String.IsEqual(Window(Home).Property(silokodi.signed_in),false)'
 EMPTY_HOME = '''    <variable name="SiloEmptyHome">
-        <value condition="!System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Install KodiConnectForSilo and sign in to Silo to fill this screen.</value>
-        <value condition="String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">Sign in to Silo in KodiConnectForSilo to fill this screen.</value>
-        <value>Loading Silo…</value>
+        <value condition="%(no_addon)s">Nothing to show yet</value>
+        <value>Not signed in to Silo</value>
     </variable>
-'''
+    <variable name="SiloEmptyHomeHint">
+        <value condition="%(no_addon)s">Install KodiConnectForSilo and sign in to Silo to fill this screen.</value>
+        <value>Sign in to Silo in KodiConnectForSilo to fill this screen.</value>
+    </variable>
+''' % {'no_addon': NO_ADDON}
 
 
 def request_pill_variables():

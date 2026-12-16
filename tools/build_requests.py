@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import GRID_POSTER, REQUEST_BROWSE  # noqa: E402
-from skyline_common import ROOT, TEXT, TAB_DIM, GRID_BACKDROP, write_section  # noqa: E402
+from skyline_common import ROOT, TEXT, TAB_DIM, GRID_BACKDROP, empty_message, spinner, write_section  # noqa: E402
 
 GRID = 50
 MOVIES, SERIES = 70, 71
@@ -110,10 +110,13 @@ def build():
             <onleft>noop</onleft><onright>noop</onright>
             <scrolltime tween="cubic" easing="out">280</scrolltime>%(clicks)s%(cards)s
             <content target="videos">%(path)s</content>
-        </control>
+        </control>%(loading)s%(empty)s
     </controls>
 </window>
-''' % {'backdrop': GRID_BACKDROP, 'window': REQUEST_BROWSE, 'grid': GRID, 'genre': GENRE, 'movies': MOVIES, 
+''' % {'loading': spinner('Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)' % (GRID, GRID), cy=560),
+       'empty': empty_message(82, 272, 1600, 'Nothing to show here', "Silo found no titles for this one: try again later.",
+                              '!Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)' % (GRID, GRID)),
+       'backdrop': GRID_BACKDROP, 'window': REQUEST_BROWSE, 'grid': GRID, 'genre': GENRE, 'movies': MOVIES, 
        'path': PATH, 'clicks': CLICKS, 'cards': cards(GRID, item[0], item[1]),
        'pills': pill(MOVIES, 'Movies', 'movie', 'noop', SERIES) + pill(SERIES, 'Series', 'series', MOVIES, 'noop')}
 

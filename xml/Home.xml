@@ -7875,14 +7875,39 @@
             </control>
         </control>
 
-        <!-- Before KodiConnectForSilo has published any rows. -->
-        <control type="label">
+        <!-- Before KodiConnectForSilo has published any rows: why, or a spinner while it loads. -->
+        <control type="group">
             <left>88</left><top>592</top>
-            <width>1600</width><height>60</height>
-            <font>silo_row</font>
-            <textcolor>BFEDEDED</textcolor>
-            <label>$VAR[SiloEmptyHome]</label>
-            <visible>String.IsEmpty(Window(Home).Property(silo.home.count))</visible>
+            <visible>String.IsEmpty(Window(Home).Property(silo.home.count)) + [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) | String.IsEqual(Window(Home).Property(silokodi.signed_in),false)]</visible>
+            <control type="label">
+                <width>1600</width><height>44</height>
+                <align>left</align>
+                <font>silo_meta</font>
+                <textcolor>FFEDEDED</textcolor>
+                <label>$VAR[SiloEmptyHome]</label>
+            </control>
+            <control type="label">
+                <top>50</top><width>1600</width><height>40</height>
+                <align>left</align>
+                <font>silo_detail</font>
+                <textcolor>99EDEDED</textcolor>
+                <label>$VAR[SiloEmptyHomeHint]</label>
+            </control>
+        </control>
+        <control type="group">
+            <visible>String.IsEmpty(Window(Home).Property(silo.home.count)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEqual(Window(Home).Property(silokodi.signed_in),false)</visible>
+            <control type="image">
+                <left>928</left><top>720</top><width>64</width><height>64</height>
+                <texture colordiffuse="99EDEDED">silo/spinner_arc.png</texture>
+                <animation effect="rotate" start="0" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
+            </control>
+            <control type="label">
+                <left>360</left><top>804</top><width>1200</width><height>40</height>
+                <align>center</align>
+                <font>silo_detail</font>
+                <textcolor>99EDEDED</textcolor>
+                <label>Loading Silo…</label>
+            </control>
         </control>
 
         <!-- Movies' and Series' sections as pills under the bar. -->

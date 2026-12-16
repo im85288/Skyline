@@ -22,7 +22,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, YOUTUBE_TV  # noqa: E402
+from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, YOUTUBE_TV, empty_message  # noqa: E402
 
 CARD = 'F21C1F24'
 FACTS = 'Window(Home).Property(silo.library.facts)'
@@ -1531,19 +1531,13 @@ def event_log_window():
 			<texturesliderbackground />
 			<onleft>50</onleft><onright>9000</onright>
 		</control>
-		<control type="label">
-			<left>%(rx)d</left><top>%(ny)d</top><width>%(rw)d</width><height>60</height>
-			<font>silo_plot</font>
-			<textcolor>%(dim)s</textcolor>
-			<label>No events at this level</label>
-			<visible>Integer.IsEqual(Container(50).NumItems,0) + !Container(50).IsUpdating</visible>
-		</control>
+%(empty)s
 	</controls>
 </window>
 ''' % {'sep': PANEL_X + LEFT_W + 14, 'sy': PANEL_Y + 32, 'sh': PANEL_H - 64, 'lx': PANEL_X + 18, 'ly': PANEL_Y + 22,
        'lw': LEFT_W - 18, 'lh': PANEL_H - 44, 'rx': rows_x, 'rw': rows_w, 'rh': (PANEL_H - 44) // row_h * row_h,
        'row': row_h, 'normal': event(TEXT, TEXT_DIM, ''), 'focused': focused, 'scx': rows_x + rows_w + 12,
-       'ny': PANEL_Y + 40, 'dim': TEXT_DIM,
+       'empty': empty_message(rows_x, PANEL_Y + 40, rows_w, 'No events at this level', 'Choose another level on the left.', 'Integer.IsEqual(Container(50).NumItems,0) + !Container(50).IsUpdating', indent=2),
        'buttons': button('togglebutton', 4, '$LOCALIZE[31032]: $LOCALIZE[584]',
                          extra='\n\t\t\t\t\t<altlabel>$LOCALIZE[31032]: $LOCALIZE[585]</altlabel>'
                                '\n\t\t\t\t\t<alttexturefocus border="30" colordiffuse="%s">%s</alttexturefocus>'

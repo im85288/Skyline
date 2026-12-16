@@ -628,19 +628,57 @@
                 <onclick condition="String.IsEmpty(ListItem.Property(silo.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
                 <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=widget&amp;section=person&amp;person=$INFO[Window(Home).Property(silo.person.id)]&amp;type=$INFO[Window(Home).Property(silo.person.type)]&amp;tmdb=$INFO[Window(Home).Property(silo.person.tmdb)]</content>
             </control>
-            <control type="label">
-                <left>160</left><top>760</top><width>1600</width><height>60</height>
-                <font>silo_detail</font>
-                <textcolor>99EDEDED</textcolor>
-                <label>Looking for their other titles…</label>
-                <visible>String.IsEqual(Window(Home).Property(silo.person.type),missing) + Container(5301).IsUpdating</visible>
+
+            <control type="group">
+                <visible>Container(5301).IsUpdating</visible>
+                <control type="image">
+                    <left>928</left><top>848</top><width>64</width><height>64</height>
+                    <texture colordiffuse="99EDEDED">silo/spinner_arc.png</texture>
+                    <animation effect="rotate" start="0" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
+                </control>
+                <control type="label">
+                    <left>360</left><top>932</top><width>1200</width><height>40</height>
+                    <align>center</align>
+                    <font>silo_detail</font>
+                    <textcolor>99EDEDED</textcolor>
+                    <label>$VAR[SiloPersonLoading]</label>
+                </control>
             </control>
-            <control type="label">
-                <left>160</left><top>760</top><width>1600</width><height>60</height>
-                <font>silo_detail</font>
-                <textcolor>99EDEDED</textcolor>
-                <label>Everything they're best known for is already on your server.</label>
+            <control type="group">
+                <left>160</left><top>760</top>
                 <visible>String.IsEqual(Window(Home).Property(silo.person.type),missing) + !Container(5301).IsUpdating + Integer.IsEqual(Container(5301).NumItems,0)</visible>
+                <control type="label">
+                    <width>1600</width><height>44</height>
+                    <align>left</align>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>Nothing more to find</label>
+                </control>
+                <control type="label">
+                    <top>50</top><width>1600</width><height>40</height>
+                    <align>left</align>
+                    <font>silo_detail</font>
+                    <textcolor>99EDEDED</textcolor>
+                    <label>Everything they're best known for is already on your server.</label>
+                </control>
+            </control>
+            <control type="group">
+                <left>160</left><top>760</top>
+                <visible>!String.IsEqual(Window(Home).Property(silo.person.type),missing) + !Container(5301).IsUpdating + Integer.IsEqual(Container(5301).NumItems,0)</visible>
+                <control type="label">
+                    <width>1600</width><height>44</height>
+                    <align>left</align>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$VAR[SiloPersonEmpty]</label>
+                </control>
+                <control type="label">
+                    <top>50</top><width>1600</width><height>40</height>
+                    <align>left</align>
+                    <font>silo_detail</font>
+                    <textcolor>99EDEDED</textcolor>
+                    <label>$VAR[SiloPersonEmptyHint]</label>
+                </control>
             </control>
         </control>
     </controls>

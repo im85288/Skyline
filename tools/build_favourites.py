@@ -14,7 +14,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, TITLE_DIM, focus_sheen, focus_zoom  # noqa: E402
+from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, TITLE_DIM, empty_message, focus_sheen, focus_zoom  # noqa: E402
 from build_browse import VIDEO_GAP, VIDEO_H, VIDEO_W  # noqa: E402
 
 LIST_ID = 50
@@ -92,26 +92,12 @@ def build():
             <focusedlayout width="%(iw)d" height="%(ih)d">%(focus)s
             </focusedlayout>
         </control>
-        <control type="group">
-            <left>%(ex)d</left><top>%(top)d</top>
-            <visible>Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating</visible>
-            <control type="label">
-                <width>1400</width><height>60</height>
-                <font>silo_meta</font>
-                <textcolor>%(text)s</textcolor>
-                <label>No favourites yet</label>
-            </control>
-            <control type="label">
-                <top>54</top><width>1400</width><height>44</height>
-                <font>silo_detail</font>
-                <textcolor>%(hint)s</textcolor>
-                <label>Press Menu on a title in Browse or on its page, choose More options, then Add to favourites.</label>
-            </control>
-        </control>
+%(empty)s
     </controls>
 </window>
-''' % {'hint': HINT_DIM, 'list': LIST_ID, 'background': BACKGROUND, 'x': SAFE_X - 6, 'ex': SAFE_X, 'top': TOP, 'w': 1920 - 2 * (SAFE_X - 6),
-       'h': 1080 - TOP, 'iw': ITEM_W, 'ih': ITEM_H, 'normal': card(False), 'focus': card(True), 'text': TEXT}
+''' % {'empty': empty_message(SAFE_X, TOP, 1400, 'No favourites yet', 'Press Menu on a title in Browse or on its page, choose More options, then Add to favourites.', 'Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating'),
+       'list': LIST_ID, 'background': BACKGROUND, 'x': SAFE_X - 6, 'top': TOP, 'w': 1920 - 2 * (SAFE_X - 6),
+       'h': 1080 - TOP, 'iw': ITEM_W, 'ih': ITEM_H, 'normal': card(False), 'focus': card(True)}
 
 
 if __name__ == '__main__':

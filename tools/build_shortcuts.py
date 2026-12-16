@@ -15,7 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import CUSTOM_SLOTS, WIDGETS  # noqa: E402
-from skyline_common import HINT_DIM, ROOT, TEXT, TEXT_DIM, put_section  # noqa: E402
+from skyline_common import HINT_DIM, ROOT, TEXT, TEXT_DIM, empty_message, put_section  # noqa: E402
 
 ITEM = 'Container(211).ListItem'
 WIDGET_BUTTON = 9450   # + n: choose widget n
@@ -136,14 +136,7 @@ def dialog():
                 <focusedlayout width="560" height="84">%(item_focused)s
                 </focusedlayout>
             </control>
-            <control type="label">
-                <left>60</left><top>160</top>
-                <width>520</width><height>120</height>
-                <font>silo_meta</font>
-                <textcolor>%(hint)s</textcolor>
-                <label>No items yet: choose Add an item.</label>
-                <visible>!Integer.IsGreater(Container(211).NumItems,0)</visible>
-            </control>
+%(empty)s
 
             <!-- The menu's own actions, under the items. -->
             <control type="grouplist" id="9010">
@@ -184,7 +177,8 @@ def dialog():
         </control>
     </controls>
 </window>
-''' % {'hint': HINT_DIM, 'rows': rows, 'actions': menu_actions(), 'item': item_layout(False), 'item_focused': item_layout(True)}
+''' % {'empty': empty_message(60, 160, 520, 'No items yet', 'Choose Add an item.', '!Integer.IsGreater(Container(211).NumItems,0)', indent=12),
+       'rows': rows, 'actions': menu_actions(), 'item': item_layout(False), 'item_focused': item_layout(True)}
 
 
 def menu_actions():

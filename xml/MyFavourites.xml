@@ -96,17 +96,20 @@
                 </control>
             </focusedlayout>
         </control>
+
         <control type="group">
             <left>88</left><top>200</top>
             <visible>Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating</visible>
             <control type="label">
-                <width>1400</width><height>60</height>
+                <width>1400</width><height>44</height>
+                <align>left</align>
                 <font>silo_meta</font>
                 <textcolor>FFEDEDED</textcolor>
                 <label>No favourites yet</label>
             </control>
             <control type="label">
-                <top>54</top><width>1400</width><height>44</height>
+                <top>50</top><width>1400</width><height>40</height>
+                <align>left</align>
                 <font>silo_detail</font>
                 <textcolor>99EDEDED</textcolor>
                 <label>Press Menu on a title in Browse or on its page, choose More options, then Add to favourites.</label>

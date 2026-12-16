@@ -122,12 +122,17 @@
                     </control>
             </focusedlayout>
         </control>
-        <control type="label">
-            <left>88</left><top>200</top><width>940</width><height>60</height>
-            <font>silo_meta</font>
-            <textcolor>BFEDEDED</textcolor>
-            <label>Nothing here</label>
+
+        <control type="group">
+            <left>88</left><top>200</top>
             <visible>Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating</visible>
+            <control type="label">
+                <width>940</width><height>44</height>
+                <align>left</align>
+                <font>silo_meta</font>
+                <textcolor>FFEDEDED</textcolor>
+                <label>No add-ons here</label>
+            </control>
         </control>
         <!-- The focused add-on's details. -->
         <control type="group">

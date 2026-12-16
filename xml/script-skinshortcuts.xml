@@ -89,13 +89,24 @@
                     </control>
                 </focusedlayout>
             </control>
-            <control type="label">
+
+            <control type="group">
                 <left>60</left><top>160</top>
-                <width>520</width><height>120</height>
-                <font>silo_meta</font>
-                <textcolor>99EDEDED</textcolor>
-                <label>No items yet: choose Add an item.</label>
                 <visible>!Integer.IsGreater(Container(211).NumItems,0)</visible>
+                <control type="label">
+                    <width>520</width><height>44</height>
+                    <align>left</align>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>No items yet</label>
+                </control>
+                <control type="label">
+                    <top>50</top><width>520</width><height>40</height>
+                    <align>left</align>
+                    <font>silo_detail</font>
+                    <textcolor>99EDEDED</textcolor>
+                    <label>Choose Add an item.</label>
+                </control>
             </control>
 
             <!-- The menu's own actions, under the items. -->

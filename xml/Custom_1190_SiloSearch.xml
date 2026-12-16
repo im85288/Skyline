@@ -79,13 +79,32 @@
             </control>
         </control>
 
-        <control type="label">
+
+        <control type="group">
             <left>88</left><top>236</top>
-            <width>1500</width><height>46</height>
-            <font>silo_row</font>
-            <textcolor>BFEDEDED</textcolor>
-            <label>No titles match "$INFO[Skin.String(silo.search)]"</label>
             <visible>!String.IsEmpty(Skin.String(silo.search)) + ![!String.IsEqual(Window(Home).Property(silo.search.mode),requests) + Integer.IsGreater(Container(204).NumItems,0)] + !Container(204).IsUpdating + ![!String.IsEqual(Window(Home).Property(silo.search.mode),requests) + Integer.IsGreater(Container(201).NumItems,0)] + !Container(201).IsUpdating + ![!String.IsEqual(Window(Home).Property(silo.search.mode),requests) + Integer.IsGreater(Container(202).NumItems,0)] + !Container(202).IsUpdating + !Integer.IsGreater(Container(203).NumItems,0) + !Container(203).IsUpdating + !String.IsEqual(Window(Home).Property(silo.search.loading),1)</visible>
+            <control type="label">
+                <width>1500</width><height>44</height>
+                <align>left</align>
+                <font>silo_meta</font>
+                <textcolor>FFEDEDED</textcolor>
+                <label>No titles match "$INFO[Skin.String(silo.search)]"</label>
+            </control>
+            <control type="label">
+                <top>50</top><width>1500</width><height>40</height>
+                <align>left</align>
+                <font>silo_detail</font>
+                <textcolor>99EDEDED</textcolor>
+                <label>Try fewer words, or check the spelling.</label>
+            </control>
+        </control>
+        <control type="group">
+            <visible>!String.IsEmpty(Skin.String(silo.search)) + ![!String.IsEqual(Window(Home).Property(silo.search.mode),requests) + Integer.IsGreater(Container(204).NumItems,0)] + ![!String.IsEqual(Window(Home).Property(silo.search.mode),requests) + Integer.IsGreater(Container(201).NumItems,0)] + ![!String.IsEqual(Window(Home).Property(silo.search.mode),requests) + Integer.IsGreater(Container(202).NumItems,0)] + !Integer.IsGreater(Container(203).NumItems,0) + [Container(204).IsUpdating | Container(201).IsUpdating | Container(202).IsUpdating | Container(203).IsUpdating | String.IsEqual(Window(Home).Property(silo.search.loading),1)]</visible>
+            <control type="image">
+                <left>928</left><top>364</top><width>64</width><height>64</height>
+                <texture colordiffuse="99EDEDED">silo/spinner_arc.png</texture>
+                <animation effect="rotate" start="0" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
+            </control>
         </control>
         <control type="grouplist">
             <top>236</top>

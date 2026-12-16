@@ -70,5 +70,31 @@
             </focusedlayout>
             <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=requests&amp;row=$INFO[Window(Home).Property(silo.rbrowse.row)]$INFO[Window(Home).Property(silo.rbrowse.media),:,]</content>
         </control>
+        <control type="group">
+            <visible>Container(50).IsUpdating + Integer.IsEqual(Container(50).NumItems,0)</visible>
+            <control type="image">
+                <left>928</left><top>528</top><width>64</width><height>64</height>
+                <texture colordiffuse="99EDEDED">silo/spinner_arc.png</texture>
+                <animation effect="rotate" start="0" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
+            </control>
+        </control>
+        <control type="group">
+            <left>82</left><top>272</top>
+            <visible>!Container(50).IsUpdating + Integer.IsEqual(Container(50).NumItems,0)</visible>
+            <control type="label">
+                <width>1600</width><height>44</height>
+                <align>left</align>
+                <font>silo_meta</font>
+                <textcolor>FFEDEDED</textcolor>
+                <label>Nothing to show here</label>
+            </control>
+            <control type="label">
+                <top>50</top><width>1600</width><height>40</height>
+                <align>left</align>
+                <font>silo_detail</font>
+                <textcolor>99EDEDED</textcolor>
+                <label>Silo found no titles for this one: try again later.</label>
+            </control>
+        </control>
     </controls>
 </window>

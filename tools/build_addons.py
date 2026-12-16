@@ -22,7 +22,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, write_section  # noqa: E402
+from skyline_common import HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, empty_message, write_section  # noqa: E402
 
 LIST_ID = 50
 MENU_ID, MENU_W = 9000, 560
@@ -250,17 +250,12 @@ def build():
             <focusedlayout width="%(w)d" height="%(rh)d">%(row_focused)s
             </focusedlayout>
         </control>
-        <control type="label">
-            <left>%(x)d</left><top>%(top)d</top><width>%(w)d</width><height>60</height>
-            <font>silo_meta</font>
-            <textcolor>%(dim)s</textcolor>
-            <label>Nothing here</label>
-            <visible>Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating</visible>
-        </control>%(details)s%(menu_xml)s
+%(empty)s%(details)s%(menu_xml)s
     </controls>
 </window>
-''' % {'list': LIST_ID, 'background': BACKGROUND, 'x': SAFE_X, 'top': TOP, 'w': LIST_W, 'h': 1080 - TOP,
-       'rh': ROW_H, 'menu': MENU_ID, 'row': row(False), 'row_focused': row(True), 'dim': TEXT_DIM,
+''' % {'empty': empty_message(SAFE_X, TOP, LIST_W, 'No add-ons here', '', 'Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating'),
+       'list': LIST_ID, 'background': BACKGROUND, 'x': SAFE_X, 'top': TOP, 'w': LIST_W, 'h': 1080 - TOP,
+       'rh': ROW_H, 'menu': MENU_ID, 'row': row(False), 'row_focused': row(True),
        'details': details(), 'menu_xml': side_menu()}
 
 
