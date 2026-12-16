@@ -1948,7 +1948,7 @@ def youtube_bar():
 TV_PAGE = 'String.IsEqual(Window(Home).Property(silo.page),tv)'
 # Settings > Home > Plays on opening (Skin.SelectBool): none set is the last channel.
 TV_AUTOPLAY_LAST = '!Skin.HasSetting(SkylineTvAutoplayWatch) + !Skin.HasSetting(SkylineTvAutoplayOff)'
-TV_RESTART = 4812  # the TV hero's Start again
+TV_RESTART = 4812  # the TV hero's Start over
 # The channel playing has catch-up (KodiConnectForSilo's tv.playing_archive).
 TV_ARCHIVE = 'String.IsEqual(Window(Home).Property(silokodi.tv.playing_archive),1)'
 # A Live TV channel playing behind the TV page: Home doesn't stop it, and
@@ -2040,12 +2040,12 @@ def hero_pill_moves(up, down_page, left, right, back):
 def tv_hero():
     """The TV page's hero buttons, where the other pages' Play and More info
     sit: Watch (what's playing, full screen; else the last channel watched),
-    Start again (Apple TV's: the playing programme from its start, where its
+    Start over (Apple TV's: the playing programme from its start, where its
     channel has catch-up), Guide and Sports (the Sports Hub, full screen:
     KodiConnectForSilo's sports_hub&full=1)."""
     on_now = 'Window(Home).Property(silo.tv.1.1.tv.play)'  # Recent channels' first: the last channel watched (tvrows.ROWS)
     restart = '%s + VideoPlayer.Content(LiveTV) + %s' % (TV_PLAYING, TV_ARCHIVE)
-    # Left and Right step over Start again when it's hidden.
+    # Left and Right step over Start over when it's hidden.
     watch_moves = hero_pill_moves(TV_TAB, 'tv', 'noop', 'noop', TV_TAB) + (
         '\n                        <onright condition="%s">SetFocus(%d)</onright>'
         '\n                        <onright condition="!%s">SetFocus(%d)</onright>'
@@ -2063,7 +2063,7 @@ def tv_hero():
                       190, watch_moves)
     # The catch-up stream is already playing: seek it to the programme's start
     # (the mini guide's Start over), full screen.
-    again = hero_pill(TV_RESTART, 'Start again', 'silo/start_over.png',
+    again = hero_pill(TV_RESTART, 'Start over', 'silo/start_over.png',
                       [(None, 'PVR.SeekPercentage(0)'), (None, 'ActivateWindow(fullscreenvideo)')], 250,
                       hero_pill_moves(TV_TAB, 'tv', 'SetFocus(%d)' % TV_WATCH, 'SetFocus(%d)' % TV_GUIDE, TV_TAB),
                       visible=restart)
@@ -2073,7 +2073,7 @@ def tv_hero():
                        [(None, 'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=sports_hub&amp;full=1)')],
                        200, hero_pill_moves(TV_TAB, 'tv', 'SetFocus(%d)' % TV_GUIDE, 'noop', TV_TAB))
     return '''
-        <!-- The TV page's Watch, Start again, Guide and Sports (Up from its top row),
+        <!-- The TV page's Watch, Start over, Guide and Sports (Up from its top row),
              always shown: 16 px under the description (424-500), 20 px above
              the row titles (592), where 540 left them touching. -->
         <control type="grouplist" id="%(id)d">

@@ -419,7 +419,7 @@
                 </control>
             </control>
         </control>
-        <!-- The TV page's Watch, Start again, Guide and Sports (Up from its top row),
+        <!-- The TV page's Watch, Start over, Guide and Sports (Up from its top row),
              always shown: 16 px under the description (424-500), 20 px above
              the row titles (592), where 540 left them touching. -->
         <control type="grouplist" id="4820">
@@ -530,7 +530,7 @@
                         <aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>SkylineFocusText</textcolor>
-                        <label>Start again</label>
+                        <label>Start over</label>
                         <visible>Control.HasFocus(4812)</visible>
                     </control>
                     <control type="label">
@@ -538,7 +538,7 @@
                         <aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>FFEDEDED</textcolor>
-                        <label>Start again</label>
+                        <label>Start over</label>
                         <visible>!Control.HasFocus(4812)</visible>
                     </control>
                 </control>

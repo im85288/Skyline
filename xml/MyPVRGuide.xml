@@ -275,7 +275,7 @@
                     <aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
-                    <label>Watch from the start</label>
+                    <label>Start over</label>
                     <visible>Integer.IsEqual(ListItem.Progress,100) + ListItem.IsPlayable</visible>
                 </control>
                 <control type="label">

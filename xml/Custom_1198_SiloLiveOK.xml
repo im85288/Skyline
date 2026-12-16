@@ -709,15 +709,15 @@
                     <visible>Control.HasFocus(5615)</visible>
                     <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
                     <control type="image">
-                        <width>206</width><height>64</height>
+                        <width>254</width><height>64</height>
                         <texture border="32" colordiffuse="SkylineFocus">silo/pill_32.png</texture>
                     </control>
                     <control type="label">
-                        <left>62</left><width>138</width><height>64</height>
+                        <left>62</left><width>186</width><height>64</height>
                         <aligny>center</aligny>
                         <font>silo_tab</font>
                         <textcolor>SkylineFocusText</textcolor>
-                        <label>Restart</label>
+                        <label>Start over</label>
                     </control>
                 </control>
                 <control type="image">
@@ -733,7 +733,7 @@
             </control>
             <control type="group">
                 <left>168</left><top>758</top><width>64</width><height>64</height>
-                <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(5615)">Conditional</animation>
+                <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(5615)">Conditional</animation>
                 <control type="button" id="5616">
                     <width>64</width><height>64</height>
                     <label />
@@ -774,7 +774,7 @@
             <control type="group">
                 <left>248</left><top>758</top><width>64</width><height>64</height>
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.tv.playing_sport))</visible>
-                <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(5615)">Conditional</animation>
+                <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(5615)">Conditional</animation>
                 <animation effect="slide" end="94,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(5616)">Conditional</animation>
                 <control type="button" id="5623">
                     <width>64</width><height>64</height>

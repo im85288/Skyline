@@ -735,7 +735,7 @@ def build():
                     <aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>%s</textcolor>
-                    <label>Watch from the start</label>
+                    <label>Start over</label>
                     <visible>%s + ListItem.IsPlayable</visible>
                 </control>
                 <control type="label">
@@ -998,7 +998,7 @@ def sky_next(n, y):
 HINT = 'Window(Home).Property(silokodi.banner.hint)'
 # KodiConnectForSilo's hints (banner.py hint()) as Sky shows a key: the key
 # in an outline, then what it does, in white.
-HINT_ACTIONS = (('OK  Watch from the start', 'Watch from the start'), ('OK  Remind me', 'Remind me'),
+HINT_ACTIONS = (('OK  Start over', 'Start over'), ('OK  Remind me', 'Remind me'),
                 ('OK  Watch', 'Watch'), ('Reminder set  ·  OK to remove', 'Remove reminder'),
                 ('OK  Watch on iPlayer', 'Watch on iPlayer'))
 
@@ -1017,7 +1017,7 @@ def sky_key(key, text, condition):
 
 
 def sky_keys():
-    """The row's keys: OK (watch, remind, watch from the start) and Left/Right
+    """The row's keys: OK (watch, remind, start over) and Left/Right
     while stepping; OK to watch while browsing channels."""
     ok = '%s + [%s]' % (BANNER_STEPPED, ' | '.join('String.IsEqual(%s,%s)' % (HINT, h) for h, _ in HINT_ACTIONS))
     return (sky_key('OK', '$VAR[SiloBannerAction]', ok) +
@@ -2324,7 +2324,7 @@ def sports_pill(x, down):
                        [('Dialog.Close(%d,true)' % OK_ID, ''),
                         ('RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=sports_hub)', '')],
                        x, LIVE_PILL, PREV_CHANNEL, SEEK_BAR, down,
-                       after=((RESTART_PILL, 'Restart'), (LIVE_PILL, 'Live')))
+                       after=((RESTART_PILL, 'Start over'), (LIVE_PILL, 'Live')))
     return pill.replace('<width>%d</width><height>%d</height>' % (PILL, PILL),
                         '<width>%d</width><height>%d</height>\n                <visible>%s</visible>'
                         % (PILL, PILL, SPORT_PLAYING), 1)
@@ -2334,12 +2334,12 @@ def build_ok():
     centre = (1920 - 3 * BUTTON - 2 * 24) // 2
     left_x, right_x = SAFE_X, 1920 - SAFE_X - 2 * PILL - 16 - opened_by('Options')
     down = down_to_row()
-    pills = (pill_button(RESTART_PILL, 'silo/skip_back.png', 'Restart',
+    pills = (pill_button(RESTART_PILL, 'silo/skip_back.png', 'Start over',
                          [('PVR.SeekPercentage(0)', '')], left_x, 'noop', LIVE_PILL, SEEK_BAR, down)
              + pill_button(LIVE_PILL, 'silo/go_live.png', 'Live',  # skip to the live edge (was Kodi's record dot)
                            [('PVR.SeekPercentage(100)', ''), ('PlayerControl(Play)', 'Player.Paused')],
                            left_x + PILL + 16, RESTART_PILL, PREV_CHANNEL, SEEK_BAR, down,
-                           after=((RESTART_PILL, 'Restart'),)).replace(
+                           after=((RESTART_PILL, 'Start over'),)).replace(
                                '<onright>%d</onright>' % PREV_CHANNEL, sport_or(PREV_CHANNEL, 'right'), 1)
              + sports_pill(left_x + 2 * (PILL + 16), down)
              + pill_button(GUIDE_PILL, 'osd/fullscreen/buttons/guide.png', 'Guide',
