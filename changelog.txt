@@ -1,3 +1,12 @@
+[B]0.54.0[/B]
+• Info page: Also In shows with the page, from KodiConnectForSilo 0.56.0's file, instead of a moment later
+• Sports Hub: OK on a fixture or result opens its match centre, as on the Sports page (Remind me stays on the On TV list)
+• Empty lists and loading: one look everywhere, a heading with a hint of what to do (No titles match "…", No titles under Q, No favourites yet) and one spinner
+• Clocks: one style over video, dates as "Wed 16 Dec · 19:54", and Look > Clock now hides every clock, not just Home's
+• Colour themes: Live TV's glass and guide and the Sports pages follow OLED and Zephyr instead of staying navy
+• Home's hero: plot, info line and cast as bright as on the info page and in Silo's app
+• Search says Series for its TV row; the person page lines up 88 px from the left like every other page
+
 [B]0.53.0[/B]
 • Cameras: a camera button in the bar, before Settings, opens every camera live at once, as the Home app on Apple TV does; OK watches one full screen and Back returns to its tile. Needs KodiConnectForSilo 0.55.0 with a camera server set
 • Doorbell: when the doorbell rings, a panel top right shows who's at the door over whatever is on; Watch live plays it, and what you were watching carries on afterwards
