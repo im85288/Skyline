@@ -727,7 +727,7 @@
 				<left>990</left><top>300</top><width>810</width><height>36</height>
 				<font>silo_meta</font>
 				<textcolor>FFEDEDED</textcolor>
-				<label>Shows$INFO[Container(1202).NumItems,  ·  ,]</label>
+				<label>Series$INFO[Container(1202).NumItems,  ·  ,]</label>
 				<visible>Integer.IsGreater(Container(1202).NumItems,0) | Container(1202).IsUpdating</visible>
 			</control>
 			<control type="list" id="1202">

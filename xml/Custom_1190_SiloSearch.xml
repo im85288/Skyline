@@ -299,7 +299,7 @@
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
-                    <label>Shows$INFO[Container(202).NumItems,  ·  ,]</label>
+                    <label>Series$INFO[Container(202).NumItems,  ·  ,]</label>
                     <visible>!String.IsEqual(Window(Home).Property(silo.search.mode),requests) + [[!String.IsEqual(Window(Home).Property(silo.search.mode),requests) + Integer.IsGreater(Container(202).NumItems,0)] | Container(202).IsUpdating]</visible>
                 </control>
                 <control type="list" id="202">
