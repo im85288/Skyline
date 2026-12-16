@@ -4,11 +4,11 @@
     <!-- Opens on the restart row, as Sky's (timer silo_guide_rail: the grid if it has no cards). -->
     <defaultcontrol always="true">52</defaultcontrol>
     <views>51</views>
-    <backgroundcolor>FF2A3445</backgroundcolor>
+    <backgroundcolor>SkylineLiveGuide</backgroundcolor>
     <controls>
         <control type="image">
             <left>0</left><top>0</top><width>1920</width><height>1080</height>
-            <texture colordiffuse="FF2A3445">colors/white.png</texture>
+            <texture colordiffuse="SkylineLiveGuide">colors/white.png</texture>
         </control>
 
         <!-- Sky Stream's guide: the focused programme's picture across the top
@@ -37,18 +37,18 @@
         <control type="image">
             <left>72</left><top>528</top><width>1848</width><height>592</height>
             <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="!Control.HasFocus(51)">Conditional</animation>
-            <texture colordiffuse="FF2A3445">colors/white.png</texture>
+            <texture colordiffuse="SkylineLiveGuide">colors/white.png</texture>
         </control>
         <control type="image">
             <left>72</left><top>528</top><width>328</width><height>592</height>
             <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="!Control.HasFocus(51)">Conditional</animation>
             <!-- Square: a rounded corner let the picture show through as coloured triangles. -->
-            <texture colordiffuse="1A485A78">colors/white.png</texture>
+            <texture colordiffuse="SkylineLiveGlass10">colors/white.png</texture>
         </control>
         <control type="image">
             <left>400</left><top>528</top><width>1520</width><height>592</height>
             <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="!Control.HasFocus(51)">Conditional</animation>
-            <texture colordiffuse="1A485A78">colors/white.png</texture>
+            <texture colordiffuse="SkylineLiveGlass10">colors/white.png</texture>
         </control>
         <!-- The banner's raised edge along the top: a soft glow down from it, a
              dark hairline above a bright rim. -->
@@ -70,7 +70,7 @@
         <!-- A dark fade along the top, so the clock reads over a bright picture. -->
         <control type="image">
             <left>0</left><top>0</top><width>1920</width><height>200</height>
-            <texture flipy="true" colordiffuse="802A3445">silo/scrim_bottom_white.png</texture>
+            <texture flipy="true" colordiffuse="SkylineLiveGuide50">silo/scrim_bottom_white.png</texture>
         </control>
         <control type="label">
             <right>88</right><top>40</top><width>400</width><height>48</height>
@@ -1339,7 +1339,7 @@
         <control type="image">
             <left>400</left><top>482</top><width>16</width><height>46</height>
             <animation effect="slide" end="0,222" time="240" tween="cubic" easing="out" condition="!Control.HasFocus(51)">Conditional</animation>
-            <texture colordiffuse="FF2A3445">colors/white.png</texture>
+            <texture colordiffuse="SkylineLiveGuide">colors/white.png</texture>
         </control>
 
         <!-- What's playing, in a box at the bottom right over the grid, as Sky

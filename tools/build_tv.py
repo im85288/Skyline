@@ -1293,8 +1293,8 @@ def banner_variables():
     # Live TV's backgrounds, the overlay's shade and the notes' panel: one navy
     # glass (LIVE_GLASS), the mini TV guide's, everywhere while watching (the
     # programme's tint until 2026-11-27); the notes' label white on it.
-    tint = ('    <variable name="SiloLiveTint">\n        <value>%s</value>\n    </variable>\n' % LIVE_GLASS +
-            '    <variable name="SiloNoteTint">\n        <value>%s</value>\n    </variable>\n' % LIVE_GLASS +
+    tint = ('    <variable name="SiloLiveTint">\n        <value>%s</value>\n    </variable>\n' % THEMED_NAME.get(LIVE_GLASS, LIVE_GLASS) +
+            '    <variable name="SiloNoteTint">\n        <value>%s</value>\n    </variable>\n' % THEMED_NAME.get(LIVE_GLASS, LIVE_GLASS) +
             '    <variable name="SiloNoteLabel">\n        <value>FFEDEDED</value>\n    </variable>\n')
     return (tint + var('SiloBannerTitle', 'title', '$INFO[VideoPlayer.Title]') +
             var('SiloBannerTimes', 'times', '$INFO[VideoPlayer.StartTime]$INFO[VideoPlayer.EndTime, — ,]') +
@@ -1759,6 +1759,7 @@ def recent_card(focused, list_id=None, w=None):
 # a calm picture at about a quarter; at that, a busy one showed through the
 # text, so a darker blue-grey at half), over the window's dark fade.
 from glass import GLASS as BANNER_GLASS  # noqa: E402 (tools/glass.py: the one recipe)
+from build_colours import THEMED as THEMED_NAME  # noqa: E402 (the theme's name for a colour)
 LIVE_GLASS = BANNER_GLASS  # the banner's frosted blue-grey everywhere (80 per cent navy until 2026-11-27)
 
 NEXT_UP = '!String.IsEmpty(Window(Home).Property(silokodi.next.title))'

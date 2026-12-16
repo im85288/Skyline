@@ -39,6 +39,17 @@ THEMED = {
     'E6272A30': 'SkylineLiveCard',
     'CC272A30': 'SkylineLiveVeil',
     'FF33373E': 'SkylineLiveBar',
+    # Live TV's frosted glass and guide, and the Sports pages (Sky's navy in
+    # Silo's own theme; grey in OLED and Zephyr).
+    '1A485A78': 'SkylineLiveGlass10',
+    '80485A78': 'SkylineLiveGlass',
+    'B3485A78': 'SkylineLiveGlassText',
+    'E6485A78': 'SkylineLiveGlass90',
+    'F2485A78': 'SkylineLiveGlass95',
+    'FF2A3445': 'SkylineLiveGuide',
+    '802A3445': 'SkylineLiveGuide50',
+    'FF0B0E14': 'SkylineSportsBackground',
+    'FF1C2433': 'SkylineSportsTile',
 }
 # Textures that show focus (or Silo's white primary button), in Silo's white.
 FOCUS_TEXTURES = ('silo/pill.png', 'silo/pill_18.png', 'silo/pill_20.png', 'silo/pill_24.png', 'silo/pill_26.png', 'silo/pill_28.png', 'silo/pill_29.png', 'silo/pill_32.png', 'silo/pill_34.png', 'silo/pill_36.png', 'silo/dialog_button.png', 'silo/dialog_row_focus.png', 'silo/card_landscape_mask.png',

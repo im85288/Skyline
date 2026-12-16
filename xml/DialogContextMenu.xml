@@ -50,7 +50,7 @@
 				<top>0</top>
 				<width>640</width>
 				<height>1080</height>
-				<texture colordiffuse="B3485A78">colors/white.png</texture>
+				<texture colordiffuse="SkylineLiveGlassText">colors/white.png</texture>
 				<visible>Window.IsActive(fullscreenvideo) + VideoPlayer.Content(LiveTV)</visible>
 			</control>
 			<control type="grouplist" id="996">

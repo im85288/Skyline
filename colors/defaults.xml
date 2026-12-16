@@ -39,4 +39,14 @@
 	<color name="SkylineLiveCard">E6272A30</color>
 	<color name="SkylineLiveVeil">CC272A30</color>
 	<color name="SkylineLiveBar">FF33373E</color>
+	<!-- Live TV's glass and guide, the Sports pages (tools/build_colours.py). -->
+	<color name="SkylineLiveGlass10">1A485A78</color>
+	<color name="SkylineLiveGlass">80485A78</color>
+	<color name="SkylineLiveGlassText">B3485A78</color>
+	<color name="SkylineLiveGlass90">E6485A78</color>
+	<color name="SkylineLiveGlass95">F2485A78</color>
+	<color name="SkylineLiveGuide">FF2A3445</color>
+	<color name="SkylineLiveGuide50">802A3445</color>
+	<color name="SkylineSportsBackground">FF0B0E14</color>
+	<color name="SkylineSportsTile">FF1C2433</color>
 </colors>

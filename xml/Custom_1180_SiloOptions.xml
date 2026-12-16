@@ -108,7 +108,7 @@
             </control>
             <control type="image">
                 <width>1560</width><height>520</height>
-                <texture border="8" colordiffuse="B3485A78">silo/guide_cell.png</texture>
+                <texture border="8" colordiffuse="SkylineLiveGlassText">silo/guide_cell.png</texture>
             </control>
             <control type="image">
                 <left>3</left><top>3</top><width>1554</width><height>40</height>

@@ -8873,10 +8873,10 @@
         <value>$INFO[VideoPlayer.AudioChannels,, CH]</value>
     </variable>
     <variable name="SiloLiveTint">
-        <value>80485A78</value>
+        <value>SkylineLiveGlass</value>
     </variable>
     <variable name="SiloNoteTint">
-        <value>80485A78</value>
+        <value>SkylineLiveGlass</value>
     </variable>
     <variable name="SiloNoteLabel">
         <value>FFEDEDED</value>

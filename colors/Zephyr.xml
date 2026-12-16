@@ -16,6 +16,16 @@
 	<color name="SkylineLiveCard">E62A2B2E</color>
 	<color name="SkylineLiveVeil">CC2A2B2E</color>
 	<color name="SkylineLiveBar">FF38393D</color>
+	<!-- Live TV's glass and guide, the Sports pages (tools/build_colours.py). -->
+	<color name="SkylineLiveGlass10">1A575960</color>
+	<color name="SkylineLiveGlass">80575960</color>
+	<color name="SkylineLiveGlassText">B3575960</color>
+	<color name="SkylineLiveGlass90">E6575960</color>
+	<color name="SkylineLiveGlass95">F2575960</color>
+	<color name="SkylineLiveGuide">FF26272A</color>
+	<color name="SkylineLiveGuide50">8026272A</color>
+	<color name="SkylineSportsBackground">FF1A1B1D</color>
+	<color name="SkylineSportsTile">FF2A2B2E</color>
 	<!-- The screens still Estuary's. -->
 	<color name="primary_background">FF2A2B2E</color>
 	<color name="dialog_tint">FF232427</color>

@@ -31,7 +31,7 @@
 			    </control>
 			    <control type="image">
 			        <width>640</width><height>128</height>
-			        <texture border="8" colordiffuse="B3485A78">silo/guide_cell.png</texture>
+			        <texture border="8" colordiffuse="SkylineLiveGlassText">silo/guide_cell.png</texture>
 			    </control>
 			    <control type="image">
 			        <left>3</left><top>3</top><width>634</width><height>40</height>

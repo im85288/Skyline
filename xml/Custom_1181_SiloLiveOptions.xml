@@ -11,12 +11,12 @@
                  the same colour nearly solid, so the text stays readable. -->
             <control type="image">
                 <left>1280</left><top>0</top><width>640</width><height>1080</height>
-                <texture colordiffuse="B3485A78">colors/white.png</texture>
+                <texture colordiffuse="SkylineLiveGlassText">colors/white.png</texture>
                 <visible>Window.IsActive(fullscreenvideo) + !String.IsEqual(Window(Home).Property(silokodi.opt.style),home)</visible>
             </control>
             <control type="image">
                 <left>1280</left><top>0</top><width>640</width><height>1080</height>
-                <texture colordiffuse="F2485A78">colors/white.png</texture>
+                <texture colordiffuse="SkylineLiveGlass95">colors/white.png</texture>
                 <visible>!Window.IsActive(fullscreenvideo) + !String.IsEqual(Window(Home).Property(silokodi.opt.style),home)</visible>
             </control>
             <!-- Silo's cards (KodiConnectForSilo's style home): Home's pop-up menu's colour, the
@@ -31,7 +31,7 @@
                 <left>1336</left><top>56</top>
                 <control type="image">
                     <width>528</width><height>297</height>
-                    <texture diffuse="silo/card_landscape_mask.png" colordiffuse="FF1C2433">colors/white.png</texture>
+                    <texture diffuse="silo/card_landscape_mask.png" colordiffuse="SkylineSportsTile">colors/white.png</texture>
                 </control>
                 <control type="image">
                     <width>528</width><height>297</height>
