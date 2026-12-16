@@ -135,16 +135,16 @@
                 <textcolor>B3EDEDED</textcolor>
                 <label>$INFO[Window(Home).Property(silokodi.mc.venue)]</label>
             </control>
-            <!-- A fixture's: Remind me (Reminder set), or Watch while it's on. -->
+            <!-- A fixture's: Remind me (Remove reminder once set), or Watch while it's on. -->
             <control type="grouplist" id="5800">
                 <left>660</left><top>344</top><width>600</width><height>56</height>
                 <orientation>horizontal</orientation>
                 <align>center</align>
                 <control type="group">
-                    <width>300</width><height>56</height>
+                    <width>330</width><height>56</height>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.play))</visible>
                     <control type="button" id="5802">
-                        <width>300</width><height>56</height>
+                        <width>330</width><height>56</height>
                         <label />
                         <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
                         <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>
@@ -159,7 +159,7 @@
                         <texture colordiffuse="$VAR[SiloSportsButton5802]">$VAR[SiloCentreIcon]</texture>
                     </control>
                     <control type="label">
-                        <left>66</left><width>220</width><height>56</height>
+                        <left>66</left><width>250</width><height>56</height>
                         <aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>$VAR[SiloSportsButton5802]</textcolor>

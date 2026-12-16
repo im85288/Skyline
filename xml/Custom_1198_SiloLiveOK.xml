@@ -1120,7 +1120,7 @@
                         <aligny>center</aligny>
                         <font>silo_row</font>
                         <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
-                        <label>Recent channels</label>
+                        <label>Recent Channels</label>
                         <animation effect="fade" time="150">VisibleChange</animation>
                         <visible>ControlGroup(5640).HasFocus()</visible>
                     </control>

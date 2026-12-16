@@ -27,7 +27,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_hub import DIM, FIXTURES, HIGHLIGHTS, LIVE, OUTCOME, RESULTS, TABLE  # noqa: E402
 from build_tv import LIVE_RED, live_badge, sky_key  # noqa: E402
-from skyline_common import ROOT, SAFE_X, TEXT, TITLE_DIM, focus_sheen, focus_zoom, write_section  # noqa: E402
+from skyline_common import ROOT, SAFE_X, SUB_DIM, TEXT, TITLE_DIM, focus_sheen, focus_zoom, write_section  # noqa: E402
 
 PAGE_ID, CENTRE_ID = 1186, 1187
 HERO, REMIND, WATCH, PREVIEW, TEAM = 5709, 5710, 5711, 5712, 5713
@@ -261,8 +261,9 @@ def picture_card(tags):
             'bar': 'progress' if tags else 'percent',
             'title': label(0, CARD_H + 20, CARD_W, 40, '$INFO[ListItem.Property(title)]', 'silo_card_title',
                            TEXT if focused else TITLE_DIM),
+            # As Home's cards: the second line dimmer than the title until focused.
             'sub': label(0, CARD_H + 58, CARD_W, 34, '$INFO[ListItem.Property(sub)]', 'silo_card_sub',
-                         TEXT if focused else DIM),
+                         TEXT if focused else SUB_DIM),
             'empty': empty_card(focused)}
     return layout
 
@@ -356,7 +357,7 @@ def page():
                  % (has_preview, PREVIEW, has_preview, live, WATCH, has_preview, live, REMIND))
     hero_buttons = (
         pill_button(REMIND, '$VAR[SiloSportsRemind]', 'silo/bell.png', ['RunPlugin($INFO[%s])' % n('next.remind')],
-                    '!%s + %s' % (live, playing_not), button_moves + to_preview)
+                    '!%s + %s' % (live, playing_not), button_moves + to_preview, width=330)
         + pill_button(WATCH, 'Watch', 'silo/icon_play.png',
                       ['Dialog.Close(%d)' % PAGE_ID, 'RunPlugin($INFO[%s])' % n('next.watch')], live,
                       button_moves + to_preview, 220)
@@ -835,7 +836,7 @@ def centre():
         ('!String.IsEmpty(%s)' % m('live'), 'Dialog.Close(%d)' % CENTRE_ID),
         ('!String.IsEmpty(%s)' % m('live'), 'Dialog.Close(%d)' % PAGE_ID),
         'RunPlugin($INFO[%s])' % m('play')], fixture,
-        '<onup>noop</onup><ondown>SetFocus(%d)</ondown><onleft>noop</onleft><onright>noop</onright>' % SECTIONS)
+        '<onup>noop</onup><ondown>SetFocus(%d)</ondown><onleft>noop</onleft><onright>noop</onright>' % SECTIONS, width=330)
     stats = """
             <control type="list" id="%(id)d">
                 <left>0</left><top>496</top><width>1920</width><height>470</height>
@@ -1017,7 +1018,7 @@ CENTRE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <textcolor>%(dim)s</textcolor>
                 <label>$INFO[%(venue)s]</label>
             </control>
-            <!-- A fixture's: Remind me (Reminder set), or Watch while it's on. -->
+            <!-- A fixture's: Remind me (Remove reminder once set), or Watch while it's on. -->
             <control type="grouplist" id="%(actions)d">
                 <left>660</left><top>344</top><width>600</width><height>56</height>
                 <orientation>horizontal</orientation>
@@ -1071,12 +1072,12 @@ def variables():
     </variable>
 """ % {'id': control_id, 'text': TEXT}
     out += """    <variable name="SiloSportsRemind">
-        <value condition="!String.IsEmpty(%(reminded)s)">Reminder set</value>
+        <value condition="!String.IsEmpty(%(reminded)s)">Remove reminder</value>
         <value>Remind me</value>
     </variable>
     <variable name="SiloCentreAction">
         <value condition="!String.IsEmpty(%(live)s)">Watch</value>
-        <value condition="!String.IsEmpty(%(mc_reminded)s)">Reminder set</value>
+        <value condition="!String.IsEmpty(%(mc_reminded)s)">Remove reminder</value>
         <value>Remind me</value>
     </variable>
     <variable name="SiloCentreIcon">

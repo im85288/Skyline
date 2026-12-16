@@ -190,7 +190,7 @@
                 <aligny>center</aligny>
                 <font>silo_meta</font>
                 <textcolor>9EEDEDED</textcolor>
-                <label>$INFO[Window.Property(season),S,]$INFO[Window.Property(episode),·E,  ][COLOR FFEDEDED]$INFO[Window.Property(title)][/COLOR]$INFO[Window.Property(endtime),  ·  Ends at ,]</label>
+                <label>$INFO[Window.Property(season),S,]$INFO[Window.Property(episode), E,  ][COLOR FFEDEDED]$INFO[Window.Property(title)][/COLOR]$INFO[Window.Property(endtime),  ·  Ends at ,]</label>
             </control>
             <control type="textbox">
                 <left>816</left><top>362</top>

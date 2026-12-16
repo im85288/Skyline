@@ -1853,8 +1853,8 @@ SPORTS_PILL = 5623
 SPORT_PLAYING = '!String.IsEmpty(Window(Home).Property(silokodi.tv.playing_sport))'
 SEEK_BAR = 5630
 CHIPS = ((5620, 'Recent', 'recent', 5600, 'recent_channels'),
-         (5621, 'On now', 'now', 5601, 'on_now_channels'),
-         (5622, 'Coming up', 'next', 5602, 'next_on'))
+         (5621, 'On Now', 'now', 5601, 'on_now_channels'),
+         (5622, 'Coming Up', 'next', 5602, 'next_on'))
 OK_FIRST = PLAY_PAUSE
 ROW_PROP = 'Window(Home).Property(silo.ok.row)'
 # chips: the row below switched by chips (Recent / On now / Coming up);
@@ -2282,7 +2282,7 @@ def peek_rows():
                         <aligny>center</aligny>
                         <font>silo_row</font>
                         <textcolor>%s</textcolor><shadowcolor>CC000000</shadowcolor>
-                        <label>Recent channels</label>
+                        <label>Recent Channels</label>
                         <animation effect="fade" time="150">VisibleChange</animation>
                         <visible>%s</visible>
                     </control>""" % (SAFE_X, y - (PEEK_TOP - (BAR_Y - 60 + 9)), TEXT, in_rows()) if n == 0 else ''

@@ -367,7 +367,7 @@ def popup(still_watching):
        'deck_card': card_body(ON_DECK_CARD, False), 'deck_card_focused': card_body(ON_DECK_CARD, True, ON_DECK),
        'show': label(top + 44, 60, 'silo_wordmark', TEXT, '$INFO[Window.Property(tvshowtitle)]'),
        'episode': label(top + 110, 40, 'silo_meta', '9EEDEDED',
-                        '$INFO[Window.Property(season),S,]$INFO[Window.Property(episode),·E,  ]'
+                        '$INFO[Window.Property(season),S,]$INFO[Window.Property(episode), E,  ]'
                         '[COLOR %s]$INFO[Window.Property(title)][/COLOR]'
                         '$INFO[Window.Property(endtime),  ·  Ends at ,]' % TEXT),
        'plot': '''

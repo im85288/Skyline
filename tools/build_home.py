@@ -1014,7 +1014,7 @@ SECTIONS = {
     'movies': [('Recommended', None), ('Browse', 'videodb://movies/titles/'), ('Recently Added', None),
                ('Genres', 'videodb://movies/genres/'),
                # Silo's box sets (Kodi's movie sets, from KodiConnectForSilo), each opening its page.
-               ('Box sets', 'videodb://movies/sets/'),
+               ('Box Sets', 'videodb://movies/sets/'),
                ('Collections', '$INFO[Window(Home).Property(silo.movies.collections)]')],
     'series': [('Recommended', None), ('Browse', 'videodb://tvshows/titles/'), ('Recently Added', None),
                ('Genres', 'videodb://tvshows/genres/'), ('Coming Soon', None),
@@ -1202,7 +1202,7 @@ DROP_ICON = '''    <variable name="SiloDropIcon">
 SECTION_ICONS = {'Recommended': 'silo/menu_recommended.png', 'Browse': 'silo/menu_browse.png',
                  'Collections': 'silo/menu_collections.png', 'Discover': 'silo/menu_recommended.png',
                  'Recently Added': 'silo/menu_history.png',
-                 'Genres': 'silo/menu_default.png', 'Box sets': 'silo/icon_versions.png'}
+                 'Genres': 'silo/menu_default.png', 'Box Sets': 'silo/icon_versions.png'}
 
 
 COLLECTION_KEYS = ('collections', 'collection', 'genres')
@@ -1261,7 +1261,7 @@ def section_actions(page, label, path):
                 + ['ClearProperty(silo.browse.list.%s,home)' % other for other in PERSONAL_KEYS + COLLECTION_KEYS
                    if other != 'comingsoon']
                 + ['ActivateWindow(1191)'])
-    if label == 'Box sets':
+    if label == 'Box Sets':
         # The movie sets in Skyline's Browse window, as a grid of their own.
         return (['SetProperty(silo.browse.type,boxsets,home)', 'ClearProperty(silo.browse.from,home)',
                  'ClearProperty(silo.browse.letter,home)', 'SetProperty(silo.browse.list,%s,home)' % path,
@@ -1600,7 +1600,7 @@ def avatar_menu():
         ('Favorites', 'favorites', personal('favorites')),
         ('History', 'history', personal('history')),
         ('Settings', 'settings', ['ActivateWindow(Videos,%s,return)' % PLUGIN_URL]),
-        ('Sign Out', 'signout', ['RunPlugin(%s?mode=signout)' % PLUGIN_URL]),
+        ('Sign out', 'signout', ['RunPlugin(%s?mode=signout)' % PLUGIN_URL]),
     ]
     items = ''
     for label, icon, actions in entries:

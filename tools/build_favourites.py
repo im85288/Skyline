@@ -105,7 +105,7 @@ def build():
                 <top>54</top><width>1400</width><height>44</height>
                 <font>silo_detail</font>
                 <textcolor>%(hint)s</textcolor>
-                <label>Hold OK on anything in a list, then choose Add to favourites.</label>
+                <label>Press Menu on a title in Browse or on its page, choose More options, then Add to favourites.</label>
             </control>
         </control>
     </controls>

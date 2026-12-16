@@ -97,10 +97,10 @@
                     <orientation>horizontal</orientation>
                     <itemgap>16</itemgap>
                 <control type="group">
-                    <width>300</width><height>56</height>
+                    <width>330</width><height>56</height>
                     <visible>String.IsEmpty(Window(Home).Property(silokodi.hub.next.live)) + String.IsEmpty(Window(Home).Property(silokodi.hub.next.state))</visible>
                     <control type="button" id="5710">
-                        <width>300</width><height>56</height>
+                        <width>330</width><height>56</height>
                         <label />
                         <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
                         <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>
@@ -113,7 +113,7 @@
                         <texture colordiffuse="$VAR[SiloSportsButton5710]">silo/bell.png</texture>
                     </control>
                     <control type="label">
-                        <left>66</left><width>220</width><height>56</height>
+                        <left>66</left><width>250</width><height>56</height>
                         <aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>$VAR[SiloSportsButton5710]</textcolor>
@@ -598,7 +598,7 @@
                     <left>0</left><top>301</top><width>432</width><height>34</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
-                    <textcolor>B3EDEDED</textcolor>
+                    <textcolor>4AEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(sub)]</label>
                 </control>
                     </control>
@@ -782,7 +782,7 @@
                     <left>0</left><top>301</top><width>432</width><height>34</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
-                    <textcolor>B3EDEDED</textcolor>
+                    <textcolor>4AEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(sub)]</label>
                 </control>
                     </control>
@@ -2192,7 +2192,7 @@
                     <left>0</left><top>301</top><width>432</width><height>34</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
-                    <textcolor>B3EDEDED</textcolor>
+                    <textcolor>4AEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(sub)]</label>
                 </control>
                     </control>
@@ -2318,7 +2318,7 @@
                     <left>0</left><top>301</top><width>432</width><height>34</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
-                    <textcolor>B3EDEDED</textcolor>
+                    <textcolor>4AEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(sub)]</label>
                 </control>
                     </control>

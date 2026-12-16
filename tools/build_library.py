@@ -36,7 +36,7 @@ PERSONAL = {'watchlist': ('Watchlist', 51), 'favorites': ('Favorites', 52), 'his
             # Silo's calendar: each started show's next episode (KodiConnectForSilo).
             'comingsoon': ('Coming Soon', 54),
             # Silo's box sets (Kodi's movie sets): OK opens a box set's page.
-            'boxsets': ('Box sets', 62)}
+            'boxsets': ('Box Sets', 62)}
 IS_PERSONAL = '!String.IsEmpty(%s)' % LIST
 COLS = 6
 GRID_X, GRID_TOP = SAFE_X - 6, 252

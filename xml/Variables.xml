@@ -8260,20 +8260,13 @@
         <value condition="[String.IsEqual(Window(movieinformation).Property(silo.marked),watched) | [String.IsEmpty(Window(movieinformation).Property(silo.marked)) + [Integer.IsGreater(ListItem.PlayCount,0) | [String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]]">silo/watched_on.png</value>
         <value>silo/watched.png</value>
     </variable>
-    <variable name="SiloWatchedLabel">
-        <value condition="[String.IsEqual(Window(movieinformation).Property(silo.marked),watched) | [String.IsEmpty(Window(movieinformation).Property(silo.marked)) + [Integer.IsGreater(ListItem.PlayCount,0) | [String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]]">Mark unwatched</value>
-        <value>Mark watched</value>
-    </variable>
     <variable name="SiloDetailGenres">
         <value condition="!String.IsEmpty(ListItem.Property(silo.genres))">$INFO[ListItem.Property(silo.genres),  [COLOR 80EDEDED]·[/COLOR]  ,]</value>
         <value>$INFO[ListItem.Property(silo.genre),  [COLOR 80EDEDED]·[/COLOR]  ,]</value>
     </variable>
-    <!-- An episode card's code, as Silo writes it: S01E01. -->
+    <!-- An episode card's code, as every Skyline page writes it: S1 E5. -->
     <variable name="SiloEpisodeCode">
-        <value condition="Integer.IsLess(ListItem.Season,10) + Integer.IsLess(ListItem.Episode,10)">S0$INFO[ListItem.Season]E0$INFO[ListItem.Episode]</value>
-        <value condition="Integer.IsLess(ListItem.Season,10)">S0$INFO[ListItem.Season]E$INFO[ListItem.Episode]</value>
-        <value condition="Integer.IsLess(ListItem.Episode,10)">S$INFO[ListItem.Season]E0$INFO[ListItem.Episode]</value>
-        <value>S$INFO[ListItem.Season]E$INFO[ListItem.Episode]</value>
+        <value>S$INFO[ListItem.Season] E$INFO[ListItem.Episode]</value>
     </variable>
     <variable name="SiloDetailNextLabel">
         <value condition="[Integer.IsGreater(Container(61).NumItems,0) + !String.IsEqual(Container(61).ListItemAbsolute(0).Season,Container(62).ListItem.Season)]">Play S$INFO[Container(61).ListItemAbsolute(0).Season] E$INFO[Container(61).ListItemAbsolute(0).Episode]</value>
@@ -8670,7 +8663,7 @@
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),favorites) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">Favorites</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),history) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">History</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),comingsoon) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">Coming Soon</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">Box sets</value>
+        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">Box Sets</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collections)">Collections</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),genres)">Genres</value>
         <value condition="!String.IsEmpty(Window(Home).Property(silo.browse.genre))">$INFO[Window(Home).Property(silo.browse.genre)]</value>
@@ -9285,12 +9278,12 @@
         <value>FFEDEDED</value>
     </variable>
     <variable name="SiloSportsRemind">
-        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.next.reminded))">Reminder set</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.next.reminded))">Remove reminder</value>
         <value>Remind me</value>
     </variable>
     <variable name="SiloCentreAction">
         <value condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.live))">Watch</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))">Reminder set</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))">Remove reminder</value>
         <value>Remind me</value>
     </variable>
     <variable name="SiloCentreIcon">

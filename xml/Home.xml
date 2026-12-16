@@ -7993,7 +7993,7 @@
                 </control>
                 <control type="button" id="46014">
                     <width>auto</width><height>48</height>
-                    <label>Box sets</label>
+                    <label>Box Sets</label>
                     <font>silo_meta</font>
                     <textoffsetx>22</textoffsetx>
                     <align>center</align><aligny>center</aligny>
@@ -9570,7 +9570,7 @@
                         <onclick>ActivateWindow(Videos,plugin://plugin.video.kodiconnectforsilo/,return)</onclick>
                     </item>
                     <item>
-                        <label>Sign Out</label>
+                        <label>Sign out</label>
                         <icon>silo/menu_signout.png</icon>
                         <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=signout)</onclick>
                     </item>

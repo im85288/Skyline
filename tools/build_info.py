@@ -33,8 +33,6 @@ def badge(label, condition, font='silo_badge', height=36):
 # opens into a white pill with its name, as in Silo's Apple TV app.
 ROUND_BUTTONS = [(304, 'Start over'), (302, 'Previous'), (305, 'Shuffle'), (11, 'Trailer'), (351, 'Trailer'), (352, 'Watchlist'),
                  (353, 'Rate'), (14, 'Versions'), (303, 'Mark unwatched')]
-# A button whose name changes: its longest name above sets the pill's width.
-ROUND_LABELS = {303: '$VAR[SiloWatchedLabel]'}
 
 
 # A title watched (a show: every episode), or as its Watched button just set it.
@@ -69,6 +67,21 @@ def play_face(button, label):
     return out
 
 
+# Buttons whose name follows the title's state, as the side panel words them
+# (KodiConnectForSilo 30202/30203, 30205/30206): (condition, name when it
+# holds, name otherwise). Each name gets a pill of its own width.
+ROUND_STATES = {303: (WATCHED, 'Mark unwatched', 'Mark watched'),
+                352: ('$EXP[SiloOnWatchlist]', 'Remove from Watchlist', 'Add to Watchlist')}
+
+
+def round_names(control_id):
+    """A round button's names, each with the condition it shows under (None: always)."""
+    if control_id in ROUND_STATES:
+        condition, when, otherwise = ROUND_STATES[control_id]
+        return [(condition, when), ('![%s]' % condition, otherwise)]
+    return [(None, dict(ROUND_BUTTONS)[control_id])]
+
+
 def opened_by(label):
     """How much wider a round button is open: its name in silo_tab (about 16 px
     a character) and the pill's end."""
@@ -81,22 +94,14 @@ def round_button(control_id, icon, visible, onclick=''):
     pill reaches past it, and the buttons after it slide over to make room."""
     action = '\n                    <onclick>%s</onclick>' % onclick if onclick else ''
     lit = 'Control.HasFocus(%d)' % control_id
-    label = dict(ROUND_BUTTONS)[control_id]
-    earlier = [(other, opened_by(name)) for other, name in ROUND_BUTTONS[:[i for i, _ in ROUND_BUTTONS].index(control_id)]]
+    earlier = [other for other, _ in ROUND_BUTTONS[:[i for i, _ in ROUND_BUTTONS].index(control_id)]]
     slides = ''.join('\n                    <animation effect="slide" end="%d,0" time="180" tween="sine" easing="out" '
-                     'condition="Control.HasFocus(%d)">Conditional</animation>' % (width, other) for other, width in earlier)
-    return '''
-                <control type="group" id="%(group)d">
-                    <width>64</width><height>64</height>
-                    <visible>%(visible)s</visible>%(slides)s
-                    <control type="button" id="%(id)d">
-                        <width>64</width><height>64</height>
-                        <label />
-                        <texturefocus />
-                        <texturenofocus border="30" colordiffuse="33FFFFFF">silo/pill.png</texturenofocus>%(action)s
-                    </control>
+                     'condition="Control.HasFocus(%d)%s">Conditional</animation>'
+                     % (opened_by(name), other, ' + [%s]' % condition if condition else '')
+                     for other in earlier for condition, name in round_names(other))
+    pills = ''.join('''
                     <control type="group">
-                        <visible>%(lit)s</visible>
+                        <visible>%(lit)s%(when)s</visible>
                         <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
                         <control type="image">
                             <width>%(open_w)d</width><height>64</height>
@@ -109,7 +114,19 @@ def round_button(control_id, icon, visible, onclick=''):
                             <textcolor>FF000000</textcolor>
                             <label>%(name)s</label>
                         </control>
-                    </control>
+                    </control>''' % {'lit': lit, 'when': ' + [%s]' % condition if condition else '', 'text': TEXT, 'name': name,
+                                    'open_w': 64 + opened_by(name), 'label_w': opened_by(name) - 4}
+                    for condition, name in round_names(control_id))
+    return '''
+                <control type="group" id="%(group)d">
+                    <width>64</width><height>64</height>
+                    <visible>%(visible)s</visible>%(slides)s
+                    <control type="button" id="%(id)d">
+                        <width>64</width><height>64</height>
+                        <label />
+                        <texturefocus />
+                        <texturenofocus border="30" colordiffuse="33FFFFFF">silo/pill.png</texturenofocus>%(action)s
+                    </control>%(pills)s
                     <control type="image">
                         <left>16</left><top>16</top>
                         <width>32</width><height>32</height>
@@ -123,9 +140,8 @@ def round_button(control_id, icon, visible, onclick=''):
                         <visible>!%(lit)s</visible>
                     </control>
                 </control>''' % {'id': control_id, 'icon': icon, 'visible': visible, 'text': TEXT, 'action': action,
-                                  'group': control_id + 1000, 'lit': lit, 'name': ROUND_LABELS.get(control_id, label),
-                                  'slides': slides,
-                                  'open_w': 64 + opened_by(label), 'label_w': opened_by(label) - 4}
+                                  'group': control_id + 1000, 'lit': lit, 'pills': pills,
+                                  'slides': slides}
 
 
 def build():
@@ -746,7 +762,7 @@ def build():
                     <width>1000</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>%(text)s</textcolor>
-                    <label>Also in</label>
+                    <label>Also In</label>
                 </control>
                 <control type="list" id="72">
                     <visible>%(has_also)s | Container(72).IsUpdating</visible>
@@ -883,7 +899,7 @@ NEXT_EPISODE = 'videodb://tvshows/titles/$INFO[ListItem.DBID]/-1/?xsp=' + quote(
                        {'field': 'season', 'operator': 'greaterthan', 'value': ['0']}]}},
     separators=(',', ':')), safe='')
 LOWER_TOP = 676
-# An episode card: a 360x202 still, then "S1 · E2 · Title" and its runtime.
+# An episode card: a 360x202 still, then "S1 E2 · Title" and its runtime.
 EPISODE_H = 202 + 12 + 76
 # Each section below the actions is exactly as tall as the column, so the
 # column scrolls a whole section at a time: no strip of the one above.
@@ -960,7 +976,7 @@ def season(focused, list_id=60):
 
 
 def episode_title(scroll, visible):
-    """An episode card's "S01E01 · Title": scrolling only while its row has focus."""
+    """An episode card's "S1 E1 · Title": scrolling only while its row has focus."""
     return '''
                         <control type="label">
                             <left>6</left><top>222</top>
@@ -976,7 +992,7 @@ def episode_title(scroll, visible):
 
 def episode_card(focused, list_id=61, current='String.IsEqual(ListItem.DBID,Container(62).ListItem.DBID)'):
     """An episode card: a still with progress and watched marks, then
-    "S1 · E2 · Title" and the runtime. `current` marks Silo's current episode
+    "S1 E2 · Title" and the runtime. `current` marks Silo's current episode
     (the next one on a show's page, the opened one on an episode's)."""
     lit = 'Control.HasFocus(%d)' % list_id
     zoom = focus_zoom(lit) if focused else ''
@@ -1312,20 +1328,13 @@ VARIABLES = '''
         <value condition="''' + WATCHED + '''">silo/watched_on.png</value>
         <value>silo/watched.png</value>
     </variable>
-    <variable name="SiloWatchedLabel">
-        <value condition="''' + WATCHED + '''">Mark unwatched</value>
-        <value>Mark watched</value>
-    </variable>
     <variable name="SiloDetailGenres">
         <value condition="!String.IsEmpty(ListItem.Property(silo.genres))">$INFO[ListItem.Property(silo.genres), · ,]</value>
         <value>$INFO[ListItem.Property(silo.genre), · ,]</value>
     </variable>
-    <!-- An episode card's code, as Silo writes it: S01E01. -->
+    <!-- An episode card's code, as every Skyline page writes it: S1 E5. -->
     <variable name="SiloEpisodeCode">
-        <value condition="Integer.IsLess(ListItem.Season,10) + Integer.IsLess(ListItem.Episode,10)">S0$INFO[ListItem.Season]E0$INFO[ListItem.Episode]</value>
-        <value condition="Integer.IsLess(ListItem.Season,10)">S0$INFO[ListItem.Season]E$INFO[ListItem.Episode]</value>
-        <value condition="Integer.IsLess(ListItem.Episode,10)">S$INFO[ListItem.Season]E0$INFO[ListItem.Episode]</value>
-        <value>S$INFO[ListItem.Season]E$INFO[ListItem.Episode]</value>
+        <value>S$INFO[ListItem.Season] E$INFO[ListItem.Episode]</value>
     </variable>
     <variable name="SiloDetailNextLabel">
         <value condition="[Integer.IsGreater(Container(61).NumItems,0) + !String.IsEqual(Container(61).ListItemAbsolute(0).Season,Container(62).ListItem.Season)]">Play S$INFO[Container(61).ListItemAbsolute(0).Season] E$INFO[Container(61).ListItemAbsolute(0).Episode]</value>

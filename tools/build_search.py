@@ -29,7 +29,7 @@ PILL_ID = 100
 # Silo's search lists matching box sets ahead of the films (which it lists too):
 # the films whose box set's name has the words, less the films KodiConnectForSilo
 # tags (BOX_SET_MEMBER), leave one per box set, drawn as the box set.
-ROWS = [(204, 'Box sets', 'videodb://movies/titles/', 'boxsets'),
+ROWS = [(204, 'Box Sets', 'videodb://movies/titles/', 'boxsets'),
         (201, 'Movies', 'videodb://movies/titles/', 'movies'),
         (202, 'Shows', 'videodb://tvshows/titles/', 'tvshows'),
         (203, 'Request', 'plugin://plugin.video.kodiconnectforsilo/?mode=requests', None)]

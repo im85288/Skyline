@@ -102,7 +102,7 @@
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
-                    <label>Box sets$INFO[Container(204).NumItems,  ·  ,]</label>
+                    <label>Box Sets$INFO[Container(204).NumItems,  ·  ,]</label>
                     <visible>!String.IsEqual(Window(Home).Property(silo.search.mode),requests) + [[!String.IsEqual(Window(Home).Property(silo.search.mode),requests) + Integer.IsGreater(Container(204).NumItems,0)] | Container(204).IsUpdating]</visible>
                 </control>
                 <control type="list" id="204">
