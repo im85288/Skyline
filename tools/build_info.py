@@ -516,7 +516,10 @@ def build():
                     <ondown condition="Integer.IsGreater(Container(70).NumItems,0)">70</ondown>
                     <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + %(has_videos)s">71</ondown>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
-                    <onclick>PlayMedia($ESCINFO[ListItem.FileNameAndPath])</onclick>
+                    <!-- As the Play button: resume where it was left, else from the start
+                         (a bare PlayMedia raised Kodi's Resume from... / Play from beginning). -->
+                    <onclick condition="ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
+                    <onclick condition="!ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
                     <onclick>Dialog.Close(movieinformation)</onclick>
                     <content target="videos">$INFO[Container(60).ListItem.FolderPath]</content>
                     <itemlayout width="400" height="%(episode_h)d">%(episode_card)s
@@ -570,7 +573,10 @@ def build():
                     <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + %(has_videos)s">71</ondown>
                     <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s">63</ondown>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
-                    <onclick>PlayMedia($ESCINFO[ListItem.FileNameAndPath])</onclick>
+                    <!-- As the Play button: resume where it was left, else from the start
+                         (a bare PlayMedia raised Kodi's Resume from... / Play from beginning). -->
+                    <onclick condition="ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
+                    <onclick condition="!ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
                     <onclick>Dialog.Close(movieinformation)</onclick>
                     <!-- $INFO, not a $VAR: Kodi reads a $VAR here only when the page opens. -->
                     <content target="videos">$INFO[Container(65).ListItem.FolderPath]</content>

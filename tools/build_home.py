@@ -2158,8 +2158,8 @@ def hero_buttons():
                 <itemgap>14</itemgap>
                 <visible allowhiddenfocus="true">ControlGroup(%(id)d).HasFocus()</visible>%(play)s%(info)s
             </control>''' % {'id': HERO_BUTTONS,
-                         'play': button(HERO_PLAY, 'Play', 'silo/icon_play.png',
-                                        'RunPlugin(%s?mode=playitem&amp;%s)' % (plugin, item), 180),
+                         'play': button(HERO_PLAY, '$VAR[SiloHeroPlayLabel]', 'silo/icon_play.png',
+                                        'RunPlugin(%s?mode=playitem&amp;%s)' % (plugin, item), 200),  # fits Resume
                          'info': button(HERO_INFO, 'More info', 'silo/icon_info.png',
                                         'RunPlugin(%s?mode=info&amp;%s)' % (plugin, item), 230)}
 
@@ -2759,6 +2759,10 @@ HERO = [
                     (None, '$INFO[LI.Property(home.tv.logo)]')]),
     # The hero's title for its Play and More info buttons (a library title's).
     ('SiloHeroType', [(None, '$INFO[LI.DBType]')]),
+    # Its Play button's name: Resume when Play would resume (a Silo card's progress, or
+    # Kodi's resume point), as the info page's button says. No $LOCALIZE: LI is replaced.
+    ('SiloHeroPlayLabel', [('!String.IsEmpty(LI.Property(home.percent)) | LI.IsResumable', 'Resume'),
+                           (None, 'Play')]),
     ('SiloHeroDbid', [(None, '$INFO[LI.DBID]')]),
     # A custom menu's widget items often have only a thumb, a poster (an add-on's lists) or an icon.
     # An add-on often gives every item its own fanart.jpg (the same picture for the whole

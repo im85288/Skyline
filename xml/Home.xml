@@ -334,9 +334,9 @@
                 <itemgap>14</itemgap>
                 <visible allowhiddenfocus="true">ControlGroup(4800).HasFocus()</visible>
                 <control type="group" id="4901">
-                    <width>180</width><height>56</height>
+                    <width>200</width><height>56</height>
                     <control type="button" id="4801">
-                        <width>180</width><height>56</height>
+                        <width>200</width><height>56</height>
                         <label />
                         <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
                         <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>
@@ -359,19 +359,19 @@
                         <visible>!Control.HasFocus(4801)</visible>
                     </control>
                     <control type="label">
-                        <left>66</left><width>100</width><height>56</height>
+                        <left>66</left><width>120</width><height>56</height>
                         <aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>SkylineFocusText</textcolor>
-                        <label>Play</label>
+                        <label>$VAR[SiloHeroPlayLabel]</label>
                         <visible>Control.HasFocus(4801)</visible>
                     </control>
                     <control type="label">
-                        <left>66</left><width>100</width><height>56</height>
+                        <left>66</left><width>120</width><height>56</height>
                         <aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>FFEDEDED</textcolor>
-                        <label>Play</label>
+                        <label>$VAR[SiloHeroPlayLabel]</label>
                         <visible>!Control.HasFocus(4801)</visible>
                     </control>
                 </control>
