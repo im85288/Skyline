@@ -1,3 +1,7 @@
+[B]0.53.0[/B]
+• Cameras: a camera button in the bar, before Settings, opens every camera live at once, as the Home app on Apple TV does; OK watches one full screen and Back returns to its tile. Needs KodiConnectForSilo 0.55.0 with a camera server set
+• Doorbell: when the doorbell rings, a panel top right shows who's at the door over whatever is on; Watch live plays it, and what you were watching carries on afterwards
+
 [B]0.52.0[/B]
 • Info page: Back returns to the page you came from, with the card you picked focused again (More Like This, a box set's films, an episode's Show, a person's titles), instead of going Home. Needs KodiConnectForSilo 0.54.0
 • Info key: opens Silo's own info page from Home's lower rows, Browse, Search, Collections and a person's titles, with badges, Watchlist and More Like This, instead of Kodi's bare one
