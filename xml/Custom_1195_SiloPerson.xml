@@ -12,20 +12,20 @@
             <animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
             <animation effect="slide" end="0,-550" time="300" tween="cubic" easing="out" condition="Control.HasFocus(5301)">Conditional</animation>
             <control type="image">
-                <left>160</left><top>108</top><width>300</width><height>450</height>
+                <left>88</left><top>108</top><width>300</width><height>450</height>
                 <!-- Gone as the page slides up (its foot would show above Filmography). -->
                 <animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(5301)">Conditional</animation>
                 <aspectratio>scale</aspectratio>
                 <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/person_placeholder.png">$INFO[Window(Home).Property(silo.person.photo)]</texture>
             </control>
             <control type="label">
-                <left>508</left><top>118</top><width>1252</width><height>96</height>
+                <left>436</left><top>118</top><width>1396</width><height>96</height>
                 <font>silo_title</font>
                 <textcolor>FFEDEDED</textcolor>
                 <label>$INFO[Window(Home).Property(silo.person.name)]</label>
             </control>
             <control type="grouplist">
-                <left>508</left><top>226</top><width>1252</width><height>40</height>
+                <left>436</left><top>226</top><width>1396</width><height>40</height>
                 <orientation>horizontal</orientation>
                 <itemgap>12</itemgap>
                 <control type="button">
@@ -80,14 +80,14 @@
             <!-- KodiConnectForSilo trims a long biography to fit, ending it with "…" as
                  Silo's app does (Kodi's textbox would just cut it off). -->
             <control type="textbox">
-                <left>508</left><top>290</top><width>920</width><height>210</height>
+                <left>436</left><top>290</top><width>920</width><height>210</height>
                 <font>silo_bio</font>
                 <textcolor>A6EDEDED</textcolor>
                 <label>$INFO[Window(Home).Property(silo.person.bio)]</label>
             </control>
             <!-- Filmography: its count is the filter's. -->
             <control type="grouplist">
-                <left>160</left><top>600</top><width>1600</width><height>60</height>
+                <left>88</left><top>600</top><width>1600</width><height>60</height>
                 <orientation>horizontal</orientation>
                 <itemgap>40</itemgap>
                 <control type="label">
@@ -107,7 +107,7 @@
                 </control>
             </control>
             <control type="grouplist" id="5300">
-                <left>160</left><top>678</top><width>1000</width><height>52</height>
+                <left>88</left><top>678</top><width>1000</width><height>52</height>
                 <orientation>horizontal</orientation>
                 <itemgap>10</itemgap>
                 <control type="group" id="5320">
@@ -219,7 +219,7 @@
                 </control>
             </control>
             <control type="panel" id="5301">
-                <left>154</left><top>760</top><width>1620</width><height>870</height>
+                <left>82</left><top>760</top><width>1620</width><height>870</height>
                 <orientation>vertical</orientation>
 
                 <onup condition="String.IsEmpty(Window(Home).Property(silo.person.type))">5310</onup>
@@ -645,7 +645,7 @@
                 </control>
             </control>
             <control type="group">
-                <left>160</left><top>760</top>
+                <left>88</left><top>760</top>
                 <visible>String.IsEqual(Window(Home).Property(silo.person.type),missing) + !Container(5301).IsUpdating + Integer.IsEqual(Container(5301).NumItems,0)</visible>
                 <control type="label">
                     <width>1600</width><height>44</height>
@@ -663,7 +663,7 @@
                 </control>
             </control>
             <control type="group">
-                <left>160</left><top>760</top>
+                <left>88</left><top>760</top>
                 <visible>!String.IsEqual(Window(Home).Property(silo.person.type),missing) + !Container(5301).IsUpdating + Integer.IsEqual(Container(5301).NumItems,0)</visible>
                 <control type="label">
                     <width>1600</width><height>44</height>

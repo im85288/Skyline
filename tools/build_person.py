@@ -14,13 +14,13 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_library import card, COLS, ITEM_H, ITEM_W  # noqa: E402
-from skyline_common import HINT_DIM, BACKGROUND, ROOT, TEXT, empty_message, spinner, write_section  # noqa: E402
+from skyline_common import HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, empty_message, spinner, write_section  # noqa: E402
 
 WINDOW_ID = 1195
 PILLS_ID, GRID_ID = 5300, 5301
 PERSON = 'Window(Home).Property(silo.person.%s)'
 KIND = PERSON % 'type'
-X, TEXT_X = 160, 508            # the portrait, and the text beside it
+X, TEXT_X = SAFE_X, SAFE_X + 348  # the portrait, and the text beside it: 88 from the left, as every page (was 160)
 FILMOGRAPHY_TOP = 600
 GRID_TOP = FILMOGRAPHY_TOP + 160
 # Into the grid, the page slides up to leave Filmography and its pills at the top.
