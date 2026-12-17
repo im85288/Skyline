@@ -93,11 +93,6 @@
                         <texture border="20" colordiffuse="SkylineFocus">silo/card_landscape_mask.png</texture>
                         <animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
                     </control>
-                    <!-- On the white focus a dark plate, so a white logo still shows. -->
-                    <control type="image">
-                        <left>12</left><top>22</top><width>128</width><height>60</height>
-                        <texture border="20" colordiffuse="FF1A1D22">silo/card_landscape_mask.png</texture>
-                    </control>
                     <control type="image">
                         <left>20</left><top>30</top><width>112</width><height>44</height>
                         <aspectratio>keep</aspectratio>

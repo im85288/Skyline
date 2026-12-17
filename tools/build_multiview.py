@@ -362,13 +362,7 @@ def picker_row(focused):
         title, sub, mark, ring = 'SkylineFocusText', 'SkylineFocusTextDim', 'SkylineFocusText', '80000000'
     else:
         title, sub, mark, ring = TEXT, '99EDEDED', TEXT, '66FFFFFF'
-    plate = '''
-                    <!-- On the white focus a dark plate, so a white logo still shows. -->
-                    <control type="image">
-                        <left>12</left><top>22</top><width>128</width><height>60</height>
-                        <texture border="20" colordiffuse="%s">silo/card_landscape_mask.png</texture>
-                    </control>''' % EMPTY if focused else ''
-    return '''%(plate)s
+    return '''
                     <control type="image">
                         <left>20</left><top>30</top><width>112</width><height>44</height>
                         <aspectratio>keep</aspectratio>
@@ -401,7 +395,7 @@ def picker_row(focused):
                         <left>500</left><top>32</top><width>40</width><height>40</height>
                         <texture colordiffuse="%(ring)s">silo/pill_ring.png</texture>
                         <visible>!ListItem.IsSelected</visible>
-                    </control>''' % {'plate': plate, 'title': title, 'sub': sub, 'mark': mark, 'ring': ring,
+                    </control>''' % {'title': title, 'sub': sub, 'mark': mark, 'ring': ring,
                                      'scroll': 'true' if focused else 'false',
                                      # Ticked: Kodi's gold, as its own list; on the white focus, the focus text.
                                      'title_ticked': title if focused else 'selected',
