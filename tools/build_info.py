@@ -578,10 +578,11 @@ def build():
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <!-- As the Play button: resume where it was left, else from the start
                          (a bare PlayMedia raised Kodi's Resume from... / Play from beginning). -->
-                    <onclick condition="ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
-                    <onclick condition="!ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
-                    <onclick>Dialog.Close(movieinformation)</onclick>
-                    <content target="videos">$INFO[Container(60).ListItem.FolderPath]</content>
+                    <onclick condition="%(gap)s + !String.IsEmpty(ListItem.Property(silo.gap.action))">RunPlugin($ESCINFO[ListItem.Property(silo.gap.action)])</onclick>
+                    <onclick condition="!%(gap)s + ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
+                    <onclick condition="!%(gap)s + !ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
+                    <onclick condition="!%(gap)s">Dialog.Close(movieinformation)</onclick>
+                    <content target="videos">%(season_row)s$INFO[Container(60).ListItem.FolderPath]</content>
                     <itemlayout width="%(episode_item)d" height="%(episode_h)d">%(episode_card)s
                     </itemlayout>
                     <focusedlayout width="%(episode_item)d" height="%(episode_h)d">%(episode_card_focused)s
@@ -637,11 +638,12 @@ def build():
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <!-- As the Play button: resume where it was left, else from the start
                          (a bare PlayMedia raised Kodi's Resume from... / Play from beginning). -->
-                    <onclick condition="ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
-                    <onclick condition="!ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
-                    <onclick>Dialog.Close(movieinformation)</onclick>
+                    <onclick condition="%(gap)s + !String.IsEmpty(ListItem.Property(silo.gap.action))">RunPlugin($ESCINFO[ListItem.Property(silo.gap.action)])</onclick>
+                    <onclick condition="!%(gap)s + ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
+                    <onclick condition="!%(gap)s + !ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
+                    <onclick condition="!%(gap)s">Dialog.Close(movieinformation)</onclick>
                     <!-- $INFO, not a $VAR: Kodi reads a $VAR here only when the page opens. -->
-                    <content target="videos">$INFO[Container(65).ListItem.FolderPath]</content>
+                    <content target="videos">%(season_row)s$INFO[Container(65).ListItem.FolderPath]</content>
                     <itemlayout width="%(episode_item)d" height="%(episode_h)d">%(season_card)s
                     </itemlayout>
                     <focusedlayout width="%(episode_item)d" height="%(episode_h)d">%(season_card_focused)s
@@ -957,7 +959,7 @@ def build():
        'episode_season': season(False, 65), 'episode_season_focused': season(True, 65),
        'season_card': episode_card(False, 64), 'season_card_focused': episode_card(True, 64, CURRENT),
        'request': '!String.IsEmpty(ListItem.Property(silo.request.tmdb))', 'episode': episode, 'show': SHOW, 'has_next': HAS_NEXT, 'next_path': NEXT_EPISODE, 'lower_top': LOWER_TOP, 'lower_h': SECTION_H,
-       'episodes_h': SECTION_H, 'episode_h': EPISODE_H, 'episode_item': EPISODE_ITEM, 'cast_h': SECTION_H,
+       'episodes_h': SECTION_H, 'episode_h': EPISODE_H, 'season_row': SEASON_ROW, 'gap': GAP, 'episode_item': EPISODE_ITEM, 'cast_h': SECTION_H,
        'season': season(False), 'season_focused': season(True),
        'episode_card': episode_card(False), 'episode_card_focused': episode_card(True)}
 
@@ -993,6 +995,15 @@ LOWER_TOP = 676
 # "S1 E2 · Title" and its runtime. Taller than the column shows: the page
 # slides up (LIFT) while a show's seasons or episodes have focus.
 EPISODE_W, EPISODE_STILL_H = 480, 270
+# A show's episode rows: KodiConnectForSilo's season listing (the season's
+# folder last, as Kodi writes it), read again when the library changes.
+SEASON_ROW = ('plugin://plugin.video.kodiconnectforsilo/?mode=episodes'
+              '&amp;v=$INFO[Window(home).Property(silokodi.library_updated)]&amp;folder=')
+# A missing or upcoming episode's card (KodiConnectForSilo's silo.gap).
+GAP = '!String.IsEmpty(ListItem.Property(silo.gap))'
+# Its tag's text width in silo_badge, measured; the chip adds 22.
+GAP_TAG_W = {'UPCOMING': 112, 'MISSING': 86, 'REQUESTED': 119}
+REQUEST_W = (194, 207)     # "REQUEST SEASON 1", "REQUEST SEASON 10"
 EPISODE_ITEM = EPISODE_W + 54
 EPISODE_H = EPISODE_STILL_H + 12 + 76
 # How far the page slides up while a lower row that reaches the screen's edge
@@ -1168,11 +1179,58 @@ def episode_title(scroll, visible):
                             <width>%(w)d</width><height>34</height>
                             <font>silo_card_title</font>
                             <textcolor>%(text)s</textcolor>
-                            <label>$VAR[SiloEpisodeCode]$INFO[ListItem.Title, · ,]</label>%(scroll)s%(visible)s
+                            <label>$VAR[SiloEpisodeCardCode]$INFO[ListItem.Title, · ,]</label>%(scroll)s%(visible)s
                         </control>''' % {'text': TEXT, 'top': EPISODE_STILL_H + 20, 'w': EPISODE_W,
                                          'scroll': '\n                            <scroll>true</scroll><scrollspeed>50</scrollspeed>'
                                                    '<scrollsuffix>     ·     </scrollsuffix>' if scroll else '',
                                          'visible': '\n                            <visible>%s</visible>' % visible if visible else ''}
+
+
+def gap_chip(text, width, visible, light=False):
+    """A tag on a gap card: dark as the cards' quality chips, or light (OK requests)."""
+    return '''
+                            <control type="group">
+                                <visible>%(visible)s</visible>
+                                <control type="image">
+                                    <width>%(w)d</width><height>30</height>
+                                    <texture border="8" colordiffuse="%(bg)s">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>%(w)d</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>%(fg)s</textcolor>
+                                    <label>%(text)s</label>
+                                </control>
+                            </control>''' % {'visible': visible, 'w': width + 22, 'text': text,
+                                               'bg': 'F2FFFFFF' if light else 'CC16181C', 'fg': 'FF16181C' if light else TEXT}
+
+
+def gap_look(lit):
+    """A missing or upcoming episode's card: its still dimmed, UPCOMING,
+    MISSING or REQUESTED on it; with focus, a season OK requests says so."""
+    request = '!String.IsEmpty(ListItem.Property(silo.gap.focus_tag))'
+    asking = '%s + %s' % (lit, request) if lit else ''
+    chips = ''.join(gap_chip(text, width, 'String.IsEqual(ListItem.Property(silo.gap.tag),%s)%s'
+                             % (text, ' + ![%s]' % asking if asking else ''))
+                    for text, width in sorted(GAP_TAG_W.items()))
+    if asking:
+        chips += gap_chip('$INFO[ListItem.Property(silo.gap.focus_tag)]', REQUEST_W[0],
+                          '%s + !Integer.IsGreater(ListItem.Season,9)' % asking, light=True)
+        chips += gap_chip('$INFO[ListItem.Property(silo.gap.focus_tag)]', REQUEST_W[1],
+                          '%s + Integer.IsGreater(ListItem.Season,9)' % asking, light=True)
+    return '''
+                        <control type="group">
+                            <visible>%(gap)s</visible>
+                            <control type="image">
+                                <left>6</left><top>6</top>
+                                <width>%(w)d</width><height>%(h)d</height>
+                                <texture diffuse="silo/card_landscape_mask.png" colordiffuse="A6000000">colors/white.png</texture>
+                            </control>
+                            <control type="group">
+                                <left>22</left><top>22</top>%(chips)s
+                            </control>
+                        </control>''' % {'gap': GAP, 'w': EPISODE_W, 'h': EPISODE_STILL_H, 'chips': chips}
 
 
 def episode_card(focused, list_id=61, current='String.IsEqual(ListItem.DBID,Container(62).ListItem.DBID)'):
@@ -1205,7 +1263,7 @@ def episode_card(focused, list_id=61, current='String.IsEqual(ListItem.DBID,Cont
                             <midtexture colordiffuse="%(text)s">colors/white.png</midtexture>
                             <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
                         </control>
-%(sheen)s%(watched)s
+%(sheen)s%(watched)s%(gap_look)s
 %(titles)s
                         <control type="label">
                             <left>6</left><top>%(meta_top)d</top>
@@ -1217,6 +1275,7 @@ def episode_card(focused, list_id=61, current='String.IsEqual(ListItem.DBID,Cont
                     </control>''' % {'hint': HINT_DIM, 'zoom': zoom, 'sheen': sheen, 'text': TEXT, 
                                          'w': EPISODE_W, 'h': EPISODE_STILL_H, 'bar_top': EPISODE_STILL_H - 10,
                                          'bar_w': EPISODE_W - 24, 'meta_top': EPISODE_STILL_H + 54,
+                                         'gap_look': gap_look(lit if focused else ''),
                                          'watched': watched_mark(EPISODE_W, EPISODE_STILL_H, 'silo/card_landscape_mask.png', 'Integer.IsGreater(ListItem.PlayCount,0)',
                                                                 lit if focused else ''),
                                          'titles': ''.join(episode_title(scroll, visible) for scroll, visible in
@@ -1381,6 +1440,8 @@ VARIABLES = '''
         <value>$INFO[ListItem.Plot]</value>
     </variable>
     <variable name="SiloDetailTech">
+        <!-- A missing or upcoming episode's card: no file, so nothing. -->
+        <value condition="[Control.HasFocus(64) + !String.IsEmpty(Container(64).ListItem.Property(silo.gap))] | [Control.HasFocus(61) + !String.IsEmpty(Container(61).ListItem.Property(silo.gap))]"></value>
         <value condition="Control.HasFocus(64) | [Control.HasFocus(65) + Integer.IsGreater(Container(64).NumItems,0)]">$INFO[Container(64).ListItem.VideoResolution,[COLOR 8CEDEDED]VERSION[/COLOR]  ,]$VAR[SiloFocusHdr]          [COLOR 8CEDEDED]AUDIO[/COLOR]  $VAR[SiloFocusAudio]</value>
         <value condition="Control.HasFocus(61) | [Control.HasFocus(60) + Integer.IsGreater(Container(61).NumItems,0)]">$INFO[Container(61).ListItem.VideoResolution,[COLOR 8CEDEDED]VERSION[/COLOR]  ,]$VAR[SiloFocusHdr61]          [COLOR 8CEDEDED]AUDIO[/COLOR]  $VAR[SiloFocusAudio61]</value>
         <value>$VAR[SiloInfoVersion,[COLOR 8CEDEDED]VERSION[/COLOR]  ,          ]$VAR[SiloInfoAudio,[COLOR 8CEDEDED]AUDIO[/COLOR]  ,          ]$VAR[SiloInfoSubtitles,[COLOR 8CEDEDED]SUBTITLES[/COLOR]  ,]</value>
@@ -1541,6 +1602,11 @@ VARIABLES = '''
     </variable>
     <!-- An episode card's code, as every Skyline page writes it: S1 E5. -->
     <variable name="SiloEpisodeCode">
+        <value>S$INFO[ListItem.Season] E$INFO[ListItem.Episode]</value>
+    </variable>
+    <!-- An info page's episode card: a folded run of missing ones has its own (S1 E5–E12). -->
+    <variable name="SiloEpisodeCardCode">
+        <value condition="!String.IsEmpty(ListItem.Property(silo.gap.code))">$INFO[ListItem.Property(silo.gap.code)]</value>
         <value>S$INFO[ListItem.Season] E$INFO[ListItem.Episode]</value>
     </variable>
     <variable name="SiloDetailNextLabel">

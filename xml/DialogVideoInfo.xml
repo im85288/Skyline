@@ -1359,10 +1359,11 @@
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <!-- As the Play button: resume where it was left, else from the start
                          (a bare PlayMedia raised Kodi's Resume from... / Play from beginning). -->
-                    <onclick condition="ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
-                    <onclick condition="!ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
-                    <onclick>Dialog.Close(movieinformation)</onclick>
-                    <content target="videos">$INFO[Container(60).ListItem.FolderPath]</content>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(silo.gap)) + !String.IsEmpty(ListItem.Property(silo.gap.action))">RunPlugin($ESCINFO[ListItem.Property(silo.gap.action)])</onclick>
+                    <onclick condition="String.IsEmpty(ListItem.Property(silo.gap)) + ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
+                    <onclick condition="String.IsEmpty(ListItem.Property(silo.gap)) + !ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
+                    <onclick condition="String.IsEmpty(ListItem.Property(silo.gap))">Dialog.Close(movieinformation)</onclick>
+                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=episodes&amp;v=$INFO[Window(home).Property(silokodi.library_updated)]&amp;folder=$INFO[Container(60).ListItem.FolderPath]</content>
                     <itemlayout width="534" height="358">
                     <control type="group">
                         <control type="image">
@@ -1399,13 +1400,66 @@
                                 <texture colordiffuse="FF000000">OverlayWatched.png</texture>
                             </control>
                         </control>
+                        <control type="group">
+                            <visible>!String.IsEmpty(ListItem.Property(silo.gap))</visible>
+                            <control type="image">
+                                <left>6</left><top>6</top>
+                                <width>480</width><height>270</height>
+                                <texture diffuse="silo/card_landscape_mask.png" colordiffuse="A6000000">colors/white.png</texture>
+                            </control>
+                            <control type="group">
+                                <left>22</left><top>22</top>
+                            <control type="group">
+                                <visible>String.IsEqual(ListItem.Property(silo.gap.tag),MISSING)</visible>
+                                <control type="image">
+                                    <width>108</width><height>30</height>
+                                    <texture border="8" colordiffuse="CC16181C">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>108</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>FFEDEDED</textcolor>
+                                    <label>MISSING</label>
+                                </control>
+                            </control>
+                            <control type="group">
+                                <visible>String.IsEqual(ListItem.Property(silo.gap.tag),REQUESTED)</visible>
+                                <control type="image">
+                                    <width>141</width><height>30</height>
+                                    <texture border="8" colordiffuse="CC16181C">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>141</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>FFEDEDED</textcolor>
+                                    <label>REQUESTED</label>
+                                </control>
+                            </control>
+                            <control type="group">
+                                <visible>String.IsEqual(ListItem.Property(silo.gap.tag),UPCOMING)</visible>
+                                <control type="image">
+                                    <width>134</width><height>30</height>
+                                    <texture border="8" colordiffuse="CC16181C">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>134</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>FFEDEDED</textcolor>
+                                    <label>UPCOMING</label>
+                                </control>
+                            </control>
+                            </control>
+                        </control>
 
                         <control type="label">
                             <left>6</left><top>290</top>
                             <width>480</width><height>34</height>
                             <font>silo_card_title</font>
                             <textcolor>FFEDEDED</textcolor>
-                            <label>$VAR[SiloEpisodeCode]$INFO[ListItem.Title, · ,]</label>
+                            <label>$VAR[SiloEpisodeCardCode]$INFO[ListItem.Title, · ,]</label>
                         </control>
                         <control type="label">
                             <left>6</left><top>324</top>
@@ -1471,13 +1525,94 @@
                                 <texture colordiffuse="FF000000">OverlayWatched.png</texture>
                             </control>
                         </control>
+                        <control type="group">
+                            <visible>!String.IsEmpty(ListItem.Property(silo.gap))</visible>
+                            <control type="image">
+                                <left>6</left><top>6</top>
+                                <width>480</width><height>270</height>
+                                <texture diffuse="silo/card_landscape_mask.png" colordiffuse="A6000000">colors/white.png</texture>
+                            </control>
+                            <control type="group">
+                                <left>22</left><top>22</top>
+                            <control type="group">
+                                <visible>String.IsEqual(ListItem.Property(silo.gap.tag),MISSING) + ![Control.HasFocus(61) + !String.IsEmpty(ListItem.Property(silo.gap.focus_tag))]</visible>
+                                <control type="image">
+                                    <width>108</width><height>30</height>
+                                    <texture border="8" colordiffuse="CC16181C">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>108</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>FFEDEDED</textcolor>
+                                    <label>MISSING</label>
+                                </control>
+                            </control>
+                            <control type="group">
+                                <visible>String.IsEqual(ListItem.Property(silo.gap.tag),REQUESTED) + ![Control.HasFocus(61) + !String.IsEmpty(ListItem.Property(silo.gap.focus_tag))]</visible>
+                                <control type="image">
+                                    <width>141</width><height>30</height>
+                                    <texture border="8" colordiffuse="CC16181C">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>141</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>FFEDEDED</textcolor>
+                                    <label>REQUESTED</label>
+                                </control>
+                            </control>
+                            <control type="group">
+                                <visible>String.IsEqual(ListItem.Property(silo.gap.tag),UPCOMING) + ![Control.HasFocus(61) + !String.IsEmpty(ListItem.Property(silo.gap.focus_tag))]</visible>
+                                <control type="image">
+                                    <width>134</width><height>30</height>
+                                    <texture border="8" colordiffuse="CC16181C">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>134</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>FFEDEDED</textcolor>
+                                    <label>UPCOMING</label>
+                                </control>
+                            </control>
+                            <control type="group">
+                                <visible>Control.HasFocus(61) + !String.IsEmpty(ListItem.Property(silo.gap.focus_tag)) + !Integer.IsGreater(ListItem.Season,9)</visible>
+                                <control type="image">
+                                    <width>216</width><height>30</height>
+                                    <texture border="8" colordiffuse="F2FFFFFF">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>216</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>FF16181C</textcolor>
+                                    <label>$INFO[ListItem.Property(silo.gap.focus_tag)]</label>
+                                </control>
+                            </control>
+                            <control type="group">
+                                <visible>Control.HasFocus(61) + !String.IsEmpty(ListItem.Property(silo.gap.focus_tag)) + Integer.IsGreater(ListItem.Season,9)</visible>
+                                <control type="image">
+                                    <width>229</width><height>30</height>
+                                    <texture border="8" colordiffuse="F2FFFFFF">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>229</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>FF16181C</textcolor>
+                                    <label>$INFO[ListItem.Property(silo.gap.focus_tag)]</label>
+                                </control>
+                            </control>
+                            </control>
+                        </control>
 
                         <control type="label">
                             <left>6</left><top>290</top>
                             <width>480</width><height>34</height>
                             <font>silo_card_title</font>
                             <textcolor>FFEDEDED</textcolor>
-                            <label>$VAR[SiloEpisodeCode]$INFO[ListItem.Title, · ,]</label>
+                            <label>$VAR[SiloEpisodeCardCode]$INFO[ListItem.Title, · ,]</label>
                             <scroll>true</scroll><scrollspeed>50</scrollspeed><scrollsuffix>     ·     </scrollsuffix>
                             <visible>Control.HasFocus(61)</visible>
                         </control>
@@ -1486,7 +1621,7 @@
                             <width>480</width><height>34</height>
                             <font>silo_card_title</font>
                             <textcolor>FFEDEDED</textcolor>
-                            <label>$VAR[SiloEpisodeCode]$INFO[ListItem.Title, · ,]</label>
+                            <label>$VAR[SiloEpisodeCardCode]$INFO[ListItem.Title, · ,]</label>
                             <visible>!Control.HasFocus(61)</visible>
                         </control>
                         <control type="label">
@@ -1602,11 +1737,12 @@
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <!-- As the Play button: resume where it was left, else from the start
                          (a bare PlayMedia raised Kodi's Resume from... / Play from beginning). -->
-                    <onclick condition="ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
-                    <onclick condition="!ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
-                    <onclick>Dialog.Close(movieinformation)</onclick>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(silo.gap)) + !String.IsEmpty(ListItem.Property(silo.gap.action))">RunPlugin($ESCINFO[ListItem.Property(silo.gap.action)])</onclick>
+                    <onclick condition="String.IsEmpty(ListItem.Property(silo.gap)) + ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
+                    <onclick condition="String.IsEmpty(ListItem.Property(silo.gap)) + !ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
+                    <onclick condition="String.IsEmpty(ListItem.Property(silo.gap))">Dialog.Close(movieinformation)</onclick>
                     <!-- $INFO, not a $VAR: Kodi reads a $VAR here only when the page opens. -->
-                    <content target="videos">$INFO[Container(65).ListItem.FolderPath]</content>
+                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=episodes&amp;v=$INFO[Window(home).Property(silokodi.library_updated)]&amp;folder=$INFO[Container(65).ListItem.FolderPath]</content>
                     <itemlayout width="534" height="358">
                     <control type="group">
                         <control type="image">
@@ -1643,13 +1779,66 @@
                                 <texture colordiffuse="FF000000">OverlayWatched.png</texture>
                             </control>
                         </control>
+                        <control type="group">
+                            <visible>!String.IsEmpty(ListItem.Property(silo.gap))</visible>
+                            <control type="image">
+                                <left>6</left><top>6</top>
+                                <width>480</width><height>270</height>
+                                <texture diffuse="silo/card_landscape_mask.png" colordiffuse="A6000000">colors/white.png</texture>
+                            </control>
+                            <control type="group">
+                                <left>22</left><top>22</top>
+                            <control type="group">
+                                <visible>String.IsEqual(ListItem.Property(silo.gap.tag),MISSING)</visible>
+                                <control type="image">
+                                    <width>108</width><height>30</height>
+                                    <texture border="8" colordiffuse="CC16181C">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>108</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>FFEDEDED</textcolor>
+                                    <label>MISSING</label>
+                                </control>
+                            </control>
+                            <control type="group">
+                                <visible>String.IsEqual(ListItem.Property(silo.gap.tag),REQUESTED)</visible>
+                                <control type="image">
+                                    <width>141</width><height>30</height>
+                                    <texture border="8" colordiffuse="CC16181C">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>141</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>FFEDEDED</textcolor>
+                                    <label>REQUESTED</label>
+                                </control>
+                            </control>
+                            <control type="group">
+                                <visible>String.IsEqual(ListItem.Property(silo.gap.tag),UPCOMING)</visible>
+                                <control type="image">
+                                    <width>134</width><height>30</height>
+                                    <texture border="8" colordiffuse="CC16181C">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>134</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>FFEDEDED</textcolor>
+                                    <label>UPCOMING</label>
+                                </control>
+                            </control>
+                            </control>
+                        </control>
 
                         <control type="label">
                             <left>6</left><top>290</top>
                             <width>480</width><height>34</height>
                             <font>silo_card_title</font>
                             <textcolor>FFEDEDED</textcolor>
-                            <label>$VAR[SiloEpisodeCode]$INFO[ListItem.Title, · ,]</label>
+                            <label>$VAR[SiloEpisodeCardCode]$INFO[ListItem.Title, · ,]</label>
                         </control>
                         <control type="label">
                             <left>6</left><top>324</top>
@@ -1715,13 +1904,94 @@
                                 <texture colordiffuse="FF000000">OverlayWatched.png</texture>
                             </control>
                         </control>
+                        <control type="group">
+                            <visible>!String.IsEmpty(ListItem.Property(silo.gap))</visible>
+                            <control type="image">
+                                <left>6</left><top>6</top>
+                                <width>480</width><height>270</height>
+                                <texture diffuse="silo/card_landscape_mask.png" colordiffuse="A6000000">colors/white.png</texture>
+                            </control>
+                            <control type="group">
+                                <left>22</left><top>22</top>
+                            <control type="group">
+                                <visible>String.IsEqual(ListItem.Property(silo.gap.tag),MISSING) + ![Control.HasFocus(64) + !String.IsEmpty(ListItem.Property(silo.gap.focus_tag))]</visible>
+                                <control type="image">
+                                    <width>108</width><height>30</height>
+                                    <texture border="8" colordiffuse="CC16181C">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>108</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>FFEDEDED</textcolor>
+                                    <label>MISSING</label>
+                                </control>
+                            </control>
+                            <control type="group">
+                                <visible>String.IsEqual(ListItem.Property(silo.gap.tag),REQUESTED) + ![Control.HasFocus(64) + !String.IsEmpty(ListItem.Property(silo.gap.focus_tag))]</visible>
+                                <control type="image">
+                                    <width>141</width><height>30</height>
+                                    <texture border="8" colordiffuse="CC16181C">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>141</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>FFEDEDED</textcolor>
+                                    <label>REQUESTED</label>
+                                </control>
+                            </control>
+                            <control type="group">
+                                <visible>String.IsEqual(ListItem.Property(silo.gap.tag),UPCOMING) + ![Control.HasFocus(64) + !String.IsEmpty(ListItem.Property(silo.gap.focus_tag))]</visible>
+                                <control type="image">
+                                    <width>134</width><height>30</height>
+                                    <texture border="8" colordiffuse="CC16181C">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>134</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>FFEDEDED</textcolor>
+                                    <label>UPCOMING</label>
+                                </control>
+                            </control>
+                            <control type="group">
+                                <visible>Control.HasFocus(64) + !String.IsEmpty(ListItem.Property(silo.gap.focus_tag)) + !Integer.IsGreater(ListItem.Season,9)</visible>
+                                <control type="image">
+                                    <width>216</width><height>30</height>
+                                    <texture border="8" colordiffuse="F2FFFFFF">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>216</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>FF16181C</textcolor>
+                                    <label>$INFO[ListItem.Property(silo.gap.focus_tag)]</label>
+                                </control>
+                            </control>
+                            <control type="group">
+                                <visible>Control.HasFocus(64) + !String.IsEmpty(ListItem.Property(silo.gap.focus_tag)) + Integer.IsGreater(ListItem.Season,9)</visible>
+                                <control type="image">
+                                    <width>229</width><height>30</height>
+                                    <texture border="8" colordiffuse="F2FFFFFF">silo/badge_solid.png</texture>
+                                </control>
+                                <control type="label">
+                                    <width>229</width><height>30</height>
+                                    <align>center</align><aligny>center</aligny>
+                                    <font>silo_badge</font>
+                                    <textcolor>FF16181C</textcolor>
+                                    <label>$INFO[ListItem.Property(silo.gap.focus_tag)]</label>
+                                </control>
+                            </control>
+                            </control>
+                        </control>
 
                         <control type="label">
                             <left>6</left><top>290</top>
                             <width>480</width><height>34</height>
                             <font>silo_card_title</font>
                             <textcolor>FFEDEDED</textcolor>
-                            <label>$VAR[SiloEpisodeCode]$INFO[ListItem.Title, · ,]</label>
+                            <label>$VAR[SiloEpisodeCardCode]$INFO[ListItem.Title, · ,]</label>
                             <scroll>true</scroll><scrollspeed>50</scrollspeed><scrollsuffix>     ·     </scrollsuffix>
                             <visible>Control.HasFocus(64)</visible>
                         </control>
@@ -1730,7 +2000,7 @@
                             <width>480</width><height>34</height>
                             <font>silo_card_title</font>
                             <textcolor>FFEDEDED</textcolor>
-                            <label>$VAR[SiloEpisodeCode]$INFO[ListItem.Title, · ,]</label>
+                            <label>$VAR[SiloEpisodeCardCode]$INFO[ListItem.Title, · ,]</label>
                             <visible>!Control.HasFocus(64)</visible>
                         </control>
                         <control type="label">

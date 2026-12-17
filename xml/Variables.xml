@@ -8113,6 +8113,8 @@
         <value>$INFO[ListItem.Plot]</value>
     </variable>
     <variable name="SiloDetailTech">
+        <!-- A missing or upcoming episode's card: no file, so nothing. -->
+        <value condition="[Control.HasFocus(64) + !String.IsEmpty(Container(64).ListItem.Property(silo.gap))] | [Control.HasFocus(61) + !String.IsEmpty(Container(61).ListItem.Property(silo.gap))]"></value>
         <value condition="Control.HasFocus(64) | [Control.HasFocus(65) + Integer.IsGreater(Container(64).NumItems,0)]">$INFO[Container(64).ListItem.VideoResolution,[COLOR 8CEDEDED]VERSION[/COLOR]  ,]$VAR[SiloFocusHdr]          [COLOR 8CEDEDED]AUDIO[/COLOR]  $VAR[SiloFocusAudio]</value>
         <value condition="Control.HasFocus(61) | [Control.HasFocus(60) + Integer.IsGreater(Container(61).NumItems,0)]">$INFO[Container(61).ListItem.VideoResolution,[COLOR 8CEDEDED]VERSION[/COLOR]  ,]$VAR[SiloFocusHdr61]          [COLOR 8CEDEDED]AUDIO[/COLOR]  $VAR[SiloFocusAudio61]</value>
         <value>$VAR[SiloInfoVersion,[COLOR 8CEDEDED]VERSION[/COLOR]  ,          ]$VAR[SiloInfoAudio,[COLOR 8CEDEDED]AUDIO[/COLOR]  ,          ]$VAR[SiloInfoSubtitles,[COLOR 8CEDEDED]SUBTITLES[/COLOR]  ,]</value>
@@ -8289,6 +8291,11 @@
     </variable>
     <!-- An episode card's code, as every Skyline page writes it: S1 E5. -->
     <variable name="SiloEpisodeCode">
+        <value>S$INFO[ListItem.Season] E$INFO[ListItem.Episode]</value>
+    </variable>
+    <!-- An info page's episode card: a folded run of missing ones has its own (S1 E5–E12). -->
+    <variable name="SiloEpisodeCardCode">
+        <value condition="!String.IsEmpty(ListItem.Property(silo.gap.code))">$INFO[ListItem.Property(silo.gap.code)]</value>
         <value>S$INFO[ListItem.Season] E$INFO[ListItem.Episode]</value>
     </variable>
     <variable name="SiloDetailNextLabel">
