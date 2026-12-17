@@ -439,9 +439,21 @@ def camera_icon(name='camera_icon.png', size=80):
     write_png(name, size, size, alpha)
 
 
+def multiview_icon(name='multiview.png', size=64):
+    """The TV page's Multiview button: four rounded squares, two by two, as
+    Sky's Multiview icon (filled, edge to edge as the other icons)."""
+    gap, side = 6.0, (size - 6.0) / 2
+
+    def alpha(x, y):  # the squares don't overlap: their coverages add up
+        return min(1.0, sum(rounded_rect_coverage(x - ox, y - oy, side, side, 7)
+                            for ox in (0, side + gap) for oy in (0, side + gap)))
+    write_png(name, size, size, alpha)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     camera_icon()
+    multiview_icon()
     # The Cameras page's focus: 6 px outside the tile's rounded corners, stretched with border="32".
     focus_ring('camera_ring.png', 96, 96, 30, 5)
     hero_mask()

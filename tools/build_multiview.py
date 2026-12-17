@@ -1,0 +1,344 @@
+#!/usr/bin/env python3
+"""Write the Multiview page (KodiConnectForSilo's multiview.py):
+
+    python3 tools/build_multiview.py
+
+xml/Custom_1179_SiloMultiview.xml, the TV page's Multiview button: two to four
+TV channels at once, as Sky's Multiview. Kodi plays one video at a time, so the
+IPTV playlist server makes one picture of them (dmb's iptv-playlist/multiview.py:
+3840x2160, side by side or Spotlight), which the add-on plays in this page's
+video window, the whole screen. The page draws over each tile the focus, the
+mark of the one heard and, focused, its name and what's on:
+
+No hints at the foot: the picture is the page.
+
+- the sound follows the focus onto a tile (silo.mv.focus; the add-on tells the
+  server), as Sky's;
+- OK plays that channel full screen; Back comes back here, and the picture
+  starts again;
+- Up from the tiles: Channels (choose them), Side by side and Spotlight (the
+  focused channel big). The buttons keep the sound where it is.
+
+Until the picture comes, each tile shows its channel's logo and name.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM  # noqa: E402
+
+PAGE = 1179
+PLUGIN = 'plugin://plugin.video.kodiconnectforsilo/'
+MOST = 4
+# The server's picture (multiview.py tiles()), halved to the skin's 1920x1080.
+SHAPES = (('side', 2), ('side', 3), ('side', 4), ('spotlight', 2), ('spotlight', 3), ('spotlight', 4))
+TILE_BASE = 6201                       # shape s's tile n: TILE_BASE + 4 * s + n
+BUTTONS, CHANNELS, SIDE, SPOT = 6240, 6241, 6242, 6243
+# KodiConnectForSilo's multiview.py focuses a tile by these numbers (tile_control,
+# CHANNELS_BUTTON): keep SHAPES' order, TILE_BASE and CHANNELS in step with it.
+PILLS = ((CHANNELS, 'Channels', 'pick', '', 200),
+         (SIDE, 'Side by side', 'layout', 'side', 236),
+         (SPOT, 'Spotlight', 'layout', 'spotlight', 212))
+EMPTY = 'FF1A1D22'                     # a tile before the picture comes
+RING = 6                               # the focus's width, inside the tile (the tiles touch)
+
+
+def prop(name):
+    return 'Window(Home).Property(silokodi.%s)' % name
+
+
+LIVE = '!String.IsEmpty(%s)' % prop('mv.live')
+FOCUS = 'Window(Home).Property(silo.mv.focus)'
+LAST = 'Window(Home).Property(silo.mv.last)'
+
+
+def shape_name(layout, count):
+    return '%s%d' % ('spot' if layout == 'spotlight' else 'side', count)
+
+
+def is_shape(layout, count):
+    return 'String.IsEqual(%s,%s)' % (prop('mv.shape'), shape_name(layout, count))
+
+
+def tiles(layout, count):
+    """[(x, y, w, h)] of each tile on the 1920x1080 page, the first channel first
+    (multiview.py's tiles() at half size: keep the two in step)."""
+    if layout == 'spotlight':
+        spots = [(0, 0, 2880, 1620)] + [(2880, 540 * i, 960, 540) for i in range(count - 1)]
+    elif count <= 2:
+        spots = [(0, 0, 1920, 1080), (1920, 0, 1920, 1080)][:count]
+    else:
+        spots = [(x, y, 1920, 1080) for x, y in
+                 ([(0, 0), (1920, 0), (960, 1080)] if count == 3 else [(0, 0), (1920, 0), (0, 1080), (1920, 1080)])]
+    top = (2160 - max(y + h for _, y, _, h in spots)) // 2
+    return [(x // 2, (y + top) // 2, w // 2, h // 2) for x, y, w, h in spots]
+
+
+def tile_id(s, n):
+    return TILE_BASE + 4 * s + n
+
+
+def neighbours(spots, n):
+    """{'left': index or None, ...}: the nearest tile wholly that way; of those as
+    near, one in line with this one (the top or left one of several, as Spotlight's
+    small ones beside its big one), else the closest across."""
+    x, y, w, h = spots[n]
+    ways = {'left': lambda o: o[0] + o[2] <= x + 1, 'right': lambda o: o[0] >= x + w - 1,
+            'up': lambda o: o[1] + o[3] <= y + 1, 'down': lambda o: o[1] >= y + h - 1}
+    out = {}
+    for way, beyond in ways.items():
+        found = []
+        for k, o in enumerate(spots):
+            if k == n or not beyond(o):
+                continue
+            if way in ('left', 'right'):
+                along = abs(o[0] + o[2] / 2 - (x + w / 2))
+                start, size, mine, my_size = o[1], o[3], y, h
+            else:
+                along = abs(o[1] + o[3] / 2 - (y + h / 2))
+                start, size, mine, my_size = o[0], o[2], x, w
+            in_line = min(start + size, mine + my_size) - max(start, mine) > 0
+            found.append(((along, 0, start) if in_line else (along, 1, abs(start - mine)), k))
+        out[way] = min(found)[1] if found else None
+    return out
+
+
+def edge(left, top, width, height):
+    return '''
+                <control type="image">
+                    <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
+                    <texture colordiffuse="%s">colors/white.png</texture>
+                </control>''' % (left, top, width, height, TEXT)
+
+
+def tile(s, n):
+    layout, count = SHAPES[s]
+    spots = tiles(layout, count)
+    x, y, w, h = spots[n]
+    number = n + 1
+    control_id = tile_id(s, n)
+    moves = ''
+    for way, target in neighbours(spots, n).items():
+        if target is not None:
+            moves += '\n                <on%s>SetFocus(%d)</on%s>' % (way, tile_id(s, target), way)
+        elif way == 'up':
+            moves += '\n                <onup>SetFocus(%d)</onup>' % CHANNELS
+        else:
+            moves += '\n                <on%s>noop</on%s>' % (way, way)
+    small = h < 400
+    name_font, now_font = ('silo_detail', 'silo_detail') if small else ('silo_card_title', 'silo_detail')
+    scrim_h = 96 if small else 140
+    mark = 36 if small else 44
+    return '''
+        <!-- %(shape)s, tile %(number)d -->
+        <control type="group">
+            <left>%(x)d</left><top>%(y)d</top>
+            <visible>%(visible)s</visible>
+            <!-- Before the picture comes: the channel's logo and name. -->
+            <control type="group">
+                <visible>!%(live)s</visible>
+                <control type="image">
+                    <left>4</left><top>4</top><width>%(iw)d</width><height>%(ih)d</height>
+                    <texture colordiffuse="%(empty)s">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>%(logo_x)d</left><top>%(logo_y)d</top><width>%(logo_w)d</width><height>%(logo_h)d</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture>$INFO[%(logo)s]</texture>
+                </control>
+                <control type="label">
+                    <left>24</left><top>%(empty_name_y)d</top><width>%(name_w)d</width><height>44</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>%(name_font)s</font>
+                    <textcolor>%(dim)s</textcolor>
+                    <label>$INFO[%(name)s]</label>
+                </control>
+            </control>
+            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <control type="group">
+                <visible>Control.HasFocus(%(id)d) + %(live)s</visible>
+                <control type="image">
+                    <top>%(scrim_y)d</top><width>%(w)d</width><height>%(scrim_h)d</height>
+                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="label">
+                    <left>24</left><top>%(name_y)d</top><width>%(name_w)d</width><height>44</height>
+                    <aligny>center</aligny>
+                    <font>%(name_font)s</font>
+                    <textcolor>%(text)s</textcolor>
+                    <shadowcolor>80000000</shadowcolor>
+                    <label>$INFO[%(name)s]</label>
+                </control>
+                <control type="label">
+                    <left>24</left><top>%(now_y)d</top><width>%(name_w)d</width><height>36</height>
+                    <aligny>center</aligny>
+                    <font>%(now_font)s</font>
+                    <textcolor>%(dim)s</textcolor>
+                    <shadowcolor>80000000</shadowcolor>
+                    <label>$INFO[%(now)s]</label>
+                    <visible>!%(small)s</visible>
+                </control>
+            </control>
+            <!-- The one heard: its mark top right. -->
+            <control type="group">
+                <left>%(mark_x)d</left><top>16</top>
+                <visible>String.IsEqual(%(sound)s,%(number)d)</visible>
+                <control type="image">
+                    <width>%(mark)d</width><height>%(mark)d</height>
+                    <texture border="%(half)d" colordiffuse="B3000000">silo/pill.png</texture>
+                </control>
+                <control type="image">
+                    <left>%(icon_x)d</left><top>%(icon_x)d</top><width>%(icon)d</width><height>%(icon)d</height>
+                    <texture colordiffuse="%(text)s">silo/icon_audio.png</texture>
+                </control>
+            </control>
+            <!-- The focus: a white edge inside the tile. -->
+            <control type="group">
+                <visible>Control.HasFocus(%(id)d)</visible>
+                <animation effect="fade" start="0" end="100" time="120">Visible</animation>%(edges)s
+            </control>
+            <control type="button" id="%(id)d">
+                <width>%(w)d</width><height>%(h)d</height>
+                <label />
+                <texturefocus />
+                <texturenofocus />
+                <onfocus>SetProperty(silo.mv.focus,%(number)d,home)</onfocus>
+                <onfocus>SetProperty(silo.mv.last,%(number)d,home)</onfocus>
+                <onclick>RunPlugin(%(plugin)s?mode=multiview&amp;action=full&amp;n=%(number)d)</onclick>%(moves)s
+            </control>
+        </control>''' % {
+        'shape': shape_name(layout, count), 'number': number, 'x': x, 'y': y, 'w': w, 'h': h,
+        'visible': is_shape(layout, count), 'live': LIVE, 'iw': w - 8, 'ih': h - 8, 'empty': EMPTY,
+        'logo_x': w * 3 // 10, 'logo_y': h // 5, 'logo_w': w * 2 // 5, 'logo_h': h * 2 // 5,
+        'logo': prop('mv.%d.logo' % number), 'empty_name_y': h * 2 // 3, 'name_w': w - 48, 'name_font': name_font,
+        'now_font': now_font, 'dim': TEXT_DIM, 'name': prop('mv.%d.name' % number), 'id': control_id,
+        'scrim_y': h - scrim_h, 'scrim_h': scrim_h, 'text': TEXT,
+        'name_y': h - (52 if small else 96), 'now_y': h - 52, 'now': prop('mv.%d.now' % number),
+        'small': 'true' if small else 'false', 'mark_x': w - mark - 16, 'sound': prop('mv.sound'), 'mark': mark,
+        'half': mark // 2, 'icon_x': mark // 5, 'icon': mark - 2 * (mark // 5),
+        'edges': edge(0, 0, w, RING) + edge(0, h - RING, w, RING) + edge(0, RING, RING, h - 2 * RING)
+                 + edge(w - RING, RING, RING, h - 2 * RING),
+        'plugin': PLUGIN, 'moves': moves}
+
+
+def to_last_tile(action):
+    """Focus the tile focused last (silo.mv.last) in the shape shown, else its first."""
+    out = ''
+    for s, (layout, count) in enumerate(SHAPES):
+        for n in range(count):
+            out += '\n        <%s condition="%s + String.IsEqual(%s,%d)">SetFocus(%d)</%s>' % (
+                action, is_shape(layout, count), LAST, n + 1, tile_id(s, n), action)
+        others = ' + '.join('!String.IsEqual(%s,%d)' % (LAST, n + 1) for n in range(count))
+        out += '\n        <%s condition="%s + %s">SetFocus(%d)</%s>' % (
+            action, is_shape(layout, count), others, tile_id(s, 0), action)
+    return out
+
+
+def pill(control_id, label, action, layout, width, left, right):
+    chosen = ''
+    if layout:  # the layout showing: a lighter pill
+        chosen = '''
+                <control type="image">
+                    <width>%d</width><height>60</height>
+                    <texture border="30" colordiffuse="66FFFFFF">silo/pill.png</texture>
+                    <visible>String.IsEqual(%s,%s) + !Control.HasFocus(%d)</visible>
+                </control>''' % (width, prop('mv.layout'), layout, control_id)
+    click = 'RunPlugin(%s?mode=multiview&amp;action=%s%s)' % (PLUGIN, action, '&amp;layout=' + layout if layout else '')
+    downs = to_last_tile('ondown').replace('\n        ', '\n                    ')
+    return '''
+            <control type="group">
+                <width>%(w)d</width><height>60</height>%(chosen)s
+                <control type="button" id="%(id)d">
+                    <width>%(w)d</width><height>60</height>
+                    <label>%(label)s</label>
+                    <font>silo_tab</font>
+                    <align>center</align><aligny>center</aligny>
+                    <textcolor>%(text)s</textcolor>
+                    <focusedcolor>FF000000</focusedcolor>
+                    <texturefocus border="30" colordiffuse="%(text)s">silo/pill.png</texturefocus>
+                    <texturenofocus border="30" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+                    <onfocus>ClearProperty(silo.mv.focus,home)</onfocus>
+                    <onclick>%(click)s</onclick>
+                    <onleft>%(left)s</onleft><onright>%(right)s</onright>
+                    <onup>noop</onup>%(downs)s
+                </control>
+            </control>''' % {'w': width, 'chosen': chosen, 'id': control_id, 'label': label, 'text': TEXT,
+                             'click': click, 'downs': downs, 'left': left, 'right': right}
+
+
+def page():
+    buttons_w = sum(p[4] for p in PILLS) + 16 * (len(PILLS) - 1)
+    return '''<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated by tools/build_multiview.py: edit that, not this. -->
+<window id="%(page)d">
+    <!-- On a tile: the one focused last (and back from a channel full screen, that one),
+         else Channels (none chosen yet). -->
+    <defaultcontrol always="true">%(channels)d</defaultcontrol>%(onload)s
+    <backgroundcolor>%(background)s</backgroundcolor>
+    <controls>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="%(background)s">colors/white.png</texture>
+            <visible>!%(live)s</visible>
+        </control>
+        <!-- The server's picture, played here by KodiConnectForSilo: the whole screen,
+             its tiles where the tiles below are drawn. -->
+        <control type="videowindow">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <visible>%(live)s</visible>
+        </control>%(tiles)s
+        <!-- Up from the tiles: Channels and the layouts, over a shade at the top. -->
+        <control type="group">
+            <visible>ControlGroup(%(buttons)d).HasFocus() | String.IsEmpty(%(count)s)</visible>
+            <animation effect="slide" start="0,-200" end="0,0" time="200" tween="cubic" easing="out">Visible</animation>
+            <animation effect="slide" start="0,0" end="0,-200" time="160" tween="cubic" easing="in">Hidden</animation>
+            <control type="image">
+                <width>1920</width><height>200</height>
+                <texture flipy="true" colordiffuse="E6000000">silo/card_scrim.png</texture>
+            </control>
+            <control type="label">
+                <left>%(x)d</left><top>48</top><width>800</width><height>60</height>
+                <aligny>center</aligny>
+                <font>silo_meta</font>
+                <textcolor>%(text)s</textcolor>
+                <label>Multiview</label>
+            </control>
+            <control type="grouplist" id="%(buttons)d">
+                <left>%(buttons_x)d</left><top>48</top><width>%(buttons_w)d</width><height>60</height>
+                <orientation>horizontal</orientation>
+                <itemgap>16</itemgap>%(pills)s
+            </control>
+        </control>
+        <!-- What's happening: starting, opening a channel, a change, or why there's no picture. -->
+        <control type="group">
+            <left>510</left><top>880</top>
+            <visible>!String.IsEmpty(%(note)s)</visible>
+            <control type="image">
+                <width>900</width><height>72</height>
+                <texture border="36" colordiffuse="D90D0F12">silo/pill.png</texture>
+            </control>
+            <control type="label">
+                <left>36</left><width>828</width><height>72</height>
+                <align>center</align><aligny>center</aligny>
+                <font>silo_detail</font>
+                <textcolor>%(text)s</textcolor>
+                <label>$INFO[%(note)s]</label>
+            </control>
+        </control>
+    </controls>
+</window>
+''' % {'page': PAGE, 'channels': CHANNELS, 'onload': to_last_tile('onload').replace('\n        ', '\n    '),
+       'background': BACKGROUND, 'live': LIVE,
+       'tiles': ''.join(tile(s, n) for s, (_, count) in enumerate(SHAPES) for n in range(count)),
+       'buttons': BUTTONS, 'count': prop('mv.count'), 'x': SAFE_X, 'text': TEXT,
+       'buttons_x': 1920 - SAFE_X - buttons_w, 'buttons_w': buttons_w,
+       'pills': ''.join(pill(*p, left='SetFocus(%d)' % PILLS[k - 1][0] if k else 'noop',
+                             right='SetFocus(%d)' % PILLS[k + 1][0] if k + 1 < len(PILLS) else 'noop')
+                        for k, p in enumerate(PILLS)), 'note': prop('mv.note')}
+
+
+if __name__ == '__main__':
+    name = 'Custom_%d_SiloMultiview.xml' % PAGE
+    with open(os.path.join(ROOT, 'xml', name), 'w', encoding='utf-8') as handle:
+        handle.write(page())
+    print('Wrote xml/%s' % name)

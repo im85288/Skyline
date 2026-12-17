@@ -426,12 +426,12 @@
                 </control>
             </control>
         </control>
-        <!-- The TV page's Watch, Start over, Guide and Sports (Up from its top row),
+        <!-- The TV page's Watch, Start over, Guide, Sports and Multiview (Up from its top row),
              always shown: 16 px under the description (424-500), 20 px above
              the row titles (592), where 540 left them touching. -->
         <control type="grouplist" id="4820">
             <left>88</left><top>516</top>
-            <width>1000</width><height>56</height>
+            <width>1300</width><height>56</height>
             <orientation>horizontal</orientation>
             <itemgap>14</itemgap>
             <visible>String.IsEqual(Window(Home).Property(silo.page),tv)</visible>
@@ -629,7 +629,7 @@
                         <ondown condition="$EXP[SiloRow5413] + !$EXP[SiloRow5401] + !$EXP[SiloRow5402] + !$EXP[SiloRow5403] + !$EXP[SiloRow5404] + !$EXP[SiloRow5405] + !$EXP[SiloRow5406] + !$EXP[SiloRow5407] + !$EXP[SiloRow5408] + !$EXP[SiloRow5409] + !$EXP[SiloRow5410] + !$EXP[SiloRow5411] + !$EXP[SiloRow5412]">SetFocus(5413)</ondown>
                         <ondown condition="$EXP[SiloRow5414] + !$EXP[SiloRow5401] + !$EXP[SiloRow5402] + !$EXP[SiloRow5403] + !$EXP[SiloRow5404] + !$EXP[SiloRow5405] + !$EXP[SiloRow5406] + !$EXP[SiloRow5407] + !$EXP[SiloRow5408] + !$EXP[SiloRow5409] + !$EXP[SiloRow5410] + !$EXP[SiloRow5411] + !$EXP[SiloRow5412] + !$EXP[SiloRow5413]">SetFocus(5414)</ondown>
                         <ondown condition="$EXP[SiloRow5415] + !$EXP[SiloRow5401] + !$EXP[SiloRow5402] + !$EXP[SiloRow5403] + !$EXP[SiloRow5404] + !$EXP[SiloRow5405] + !$EXP[SiloRow5406] + !$EXP[SiloRow5407] + !$EXP[SiloRow5408] + !$EXP[SiloRow5409] + !$EXP[SiloRow5410] + !$EXP[SiloRow5411] + !$EXP[SiloRow5412] + !$EXP[SiloRow5413] + !$EXP[SiloRow5414]">SetFocus(5415)</ondown>
-                        <onleft>SetFocus(4811)</onleft><onright>noop</onright>
+                        <onleft>SetFocus(4811)</onleft><onright>SetFocus(4814)</onright>
                         <onback>SetFocus(9006)</onback>
                     </control>
                     <control type="image">
@@ -657,6 +657,60 @@
                         <textcolor>FFEDEDED</textcolor>
                         <label>Sports</label>
                         <visible>!Control.HasFocus(4813)</visible>
+                    </control>
+                </control>
+                <control type="group">
+                    <width>236</width><height>56</height>
+                    <control type="button" id="4814">
+                        <width>236</width><height>56</height>
+                        <label />
+                        <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
+                        <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>
+                        <onclick>ActivateWindow(1179)</onclick>
+                        <onup>SetFocus(9006)</onup>
+                        <ondown condition="$EXP[SiloRow5401]">SetFocus(5401)</ondown>
+                        <ondown condition="$EXP[SiloRow5402] + !$EXP[SiloRow5401]">SetFocus(5402)</ondown>
+                        <ondown condition="$EXP[SiloRow5403] + !$EXP[SiloRow5401] + !$EXP[SiloRow5402]">SetFocus(5403)</ondown>
+                        <ondown condition="$EXP[SiloRow5404] + !$EXP[SiloRow5401] + !$EXP[SiloRow5402] + !$EXP[SiloRow5403]">SetFocus(5404)</ondown>
+                        <ondown condition="$EXP[SiloRow5405] + !$EXP[SiloRow5401] + !$EXP[SiloRow5402] + !$EXP[SiloRow5403] + !$EXP[SiloRow5404]">SetFocus(5405)</ondown>
+                        <ondown condition="$EXP[SiloRow5406] + !$EXP[SiloRow5401] + !$EXP[SiloRow5402] + !$EXP[SiloRow5403] + !$EXP[SiloRow5404] + !$EXP[SiloRow5405]">SetFocus(5406)</ondown>
+                        <ondown condition="$EXP[SiloRow5407] + !$EXP[SiloRow5401] + !$EXP[SiloRow5402] + !$EXP[SiloRow5403] + !$EXP[SiloRow5404] + !$EXP[SiloRow5405] + !$EXP[SiloRow5406]">SetFocus(5407)</ondown>
+                        <ondown condition="$EXP[SiloRow5408] + !$EXP[SiloRow5401] + !$EXP[SiloRow5402] + !$EXP[SiloRow5403] + !$EXP[SiloRow5404] + !$EXP[SiloRow5405] + !$EXP[SiloRow5406] + !$EXP[SiloRow5407]">SetFocus(5408)</ondown>
+                        <ondown condition="$EXP[SiloRow5409] + !$EXP[SiloRow5401] + !$EXP[SiloRow5402] + !$EXP[SiloRow5403] + !$EXP[SiloRow5404] + !$EXP[SiloRow5405] + !$EXP[SiloRow5406] + !$EXP[SiloRow5407] + !$EXP[SiloRow5408]">SetFocus(5409)</ondown>
+                        <ondown condition="$EXP[SiloRow5410] + !$EXP[SiloRow5401] + !$EXP[SiloRow5402] + !$EXP[SiloRow5403] + !$EXP[SiloRow5404] + !$EXP[SiloRow5405] + !$EXP[SiloRow5406] + !$EXP[SiloRow5407] + !$EXP[SiloRow5408] + !$EXP[SiloRow5409]">SetFocus(5410)</ondown>
+                        <ondown condition="$EXP[SiloRow5411] + !$EXP[SiloRow5401] + !$EXP[SiloRow5402] + !$EXP[SiloRow5403] + !$EXP[SiloRow5404] + !$EXP[SiloRow5405] + !$EXP[SiloRow5406] + !$EXP[SiloRow5407] + !$EXP[SiloRow5408] + !$EXP[SiloRow5409] + !$EXP[SiloRow5410]">SetFocus(5411)</ondown>
+                        <ondown condition="$EXP[SiloRow5412] + !$EXP[SiloRow5401] + !$EXP[SiloRow5402] + !$EXP[SiloRow5403] + !$EXP[SiloRow5404] + !$EXP[SiloRow5405] + !$EXP[SiloRow5406] + !$EXP[SiloRow5407] + !$EXP[SiloRow5408] + !$EXP[SiloRow5409] + !$EXP[SiloRow5410] + !$EXP[SiloRow5411]">SetFocus(5412)</ondown>
+                        <ondown condition="$EXP[SiloRow5413] + !$EXP[SiloRow5401] + !$EXP[SiloRow5402] + !$EXP[SiloRow5403] + !$EXP[SiloRow5404] + !$EXP[SiloRow5405] + !$EXP[SiloRow5406] + !$EXP[SiloRow5407] + !$EXP[SiloRow5408] + !$EXP[SiloRow5409] + !$EXP[SiloRow5410] + !$EXP[SiloRow5411] + !$EXP[SiloRow5412]">SetFocus(5413)</ondown>
+                        <ondown condition="$EXP[SiloRow5414] + !$EXP[SiloRow5401] + !$EXP[SiloRow5402] + !$EXP[SiloRow5403] + !$EXP[SiloRow5404] + !$EXP[SiloRow5405] + !$EXP[SiloRow5406] + !$EXP[SiloRow5407] + !$EXP[SiloRow5408] + !$EXP[SiloRow5409] + !$EXP[SiloRow5410] + !$EXP[SiloRow5411] + !$EXP[SiloRow5412] + !$EXP[SiloRow5413]">SetFocus(5414)</ondown>
+                        <ondown condition="$EXP[SiloRow5415] + !$EXP[SiloRow5401] + !$EXP[SiloRow5402] + !$EXP[SiloRow5403] + !$EXP[SiloRow5404] + !$EXP[SiloRow5405] + !$EXP[SiloRow5406] + !$EXP[SiloRow5407] + !$EXP[SiloRow5408] + !$EXP[SiloRow5409] + !$EXP[SiloRow5410] + !$EXP[SiloRow5411] + !$EXP[SiloRow5412] + !$EXP[SiloRow5413] + !$EXP[SiloRow5414]">SetFocus(5415)</ondown>
+                        <onleft>SetFocus(4813)</onleft><onright>noop</onright>
+                        <onback>SetFocus(9006)</onback>
+                    </control>
+                    <control type="image">
+                        <left>26</left><top>15</top><width>26</width><height>26</height>
+                        <texture colordiffuse="SkylineFocusText">silo/multiview.png</texture>
+                        <visible>Control.HasFocus(4814)</visible>
+                    </control>
+                    <control type="image">
+                        <left>26</left><top>15</top><width>26</width><height>26</height>
+                        <texture colordiffuse="FFEDEDED">silo/multiview.png</texture>
+                        <visible>!Control.HasFocus(4814)</visible>
+                    </control>
+                    <control type="label">
+                        <left>66</left><width>156</width><height>56</height>
+                        <aligny>center</aligny>
+                        <font>silo_meta</font>
+                        <textcolor>SkylineFocusText</textcolor>
+                        <label>Multiview</label>
+                        <visible>Control.HasFocus(4814)</visible>
+                    </control>
+                    <control type="label">
+                        <left>66</left><width>156</width><height>56</height>
+                        <aligny>center</aligny>
+                        <font>silo_meta</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>Multiview</label>
+                        <visible>!Control.HasFocus(4814)</visible>
                     </control>
                 </control>
         </control>
