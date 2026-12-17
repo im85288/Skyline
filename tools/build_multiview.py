@@ -379,6 +379,7 @@ def picker_row(focused):
                         <aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>%(title)s</textcolor>
+                        <selectedcolor>%(title_ticked)s</selectedcolor>
                         <scroll>%(scroll)s</scroll>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
@@ -387,6 +388,7 @@ def picker_row(focused):
                         <aligny>center</aligny>
                         <font>silo_detail</font>
                         <textcolor>%(sub)s</textcolor>
+                        <selectedcolor>%(sub_ticked)s</selectedcolor>
                         <label>$INFO[ListItem.Label2]</label>
                     </control>
                     <control type="image">
@@ -400,7 +402,10 @@ def picker_row(focused):
                         <texture colordiffuse="%(ring)s">silo/pill_ring.png</texture>
                         <visible>!ListItem.IsSelected</visible>
                     </control>''' % {'plate': plate, 'title': title, 'sub': sub, 'mark': mark, 'ring': ring,
-                                     'scroll': 'true' if focused else 'false'}
+                                     'scroll': 'true' if focused else 'false',
+                                     # Ticked: Kodi's gold, as its own list; on the white focus, the focus text.
+                                     'title_ticked': title if focused else 'selected',
+                                     'sub_ticked': sub if focused else 'selected'}
 
 
 def picker():

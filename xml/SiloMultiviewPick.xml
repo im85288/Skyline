@@ -63,6 +63,7 @@
                         <aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>FFEDEDED</textcolor>
+                        <selectedcolor>selected</selectedcolor>
                         <scroll>false</scroll>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
@@ -71,6 +72,7 @@
                         <aligny>center</aligny>
                         <font>silo_detail</font>
                         <textcolor>99EDEDED</textcolor>
+                        <selectedcolor>selected</selectedcolor>
                         <label>$INFO[ListItem.Label2]</label>
                     </control>
                     <control type="image">
@@ -106,6 +108,7 @@
                         <aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>SkylineFocusText</textcolor>
+                        <selectedcolor>SkylineFocusText</selectedcolor>
                         <scroll>true</scroll><scrollsuffix>     ·     </scrollsuffix>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
@@ -114,6 +117,7 @@
                         <aligny>center</aligny>
                         <font>silo_detail</font>
                         <textcolor>SkylineFocusTextDim</textcolor>
+                        <selectedcolor>SkylineFocusTextDim</selectedcolor>
                         <label>$INFO[ListItem.Label2]</label>
                     </control>
                     <control type="image">
