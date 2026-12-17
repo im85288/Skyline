@@ -46,6 +46,10 @@ YOUTUBE_SHOWN = YOUTUBE_TV + ' + !Skin.HasSetting(%s)' % HIDE_YOUTUBE
 # KodiConnectForSilo has a camera server's cameras.
 CAMERAS_TAB = 9008
 CAMERAS_SHOWN = '!String.IsEmpty(Window(Home).Property(silokodi.cam.count))'
+# Home: an icon button beside Cameras (build_house.py's panel, 1178), when
+# KodiConnectForSilo's camera server answers with the house's values.
+HOUSE_TAB = 9012
+HOUSE_SHOWN = '!String.IsEmpty(Window(Home).Property(silokodi.house.on))'
 SHORTCUTS = 9100  # hidden list holding Skin Shortcuts' main menu
 SUBMENU = 9240    # the dropdown of a custom item's submenu
 HOME_CARDS = 20   # cards in a published row (KodiConnectForSilo rows.CARDS): each adds ~9 ms to Home's load
@@ -960,7 +964,7 @@ def row(page, page_index, slot, landscape):
 
 # Silo dims the whole bar to 70% while focus is down in the rows.
 BAR_DIM = '!ControlGroup(9000).HasFocus() + !Control.HasFocus(9011)'
-BAR_ORDER = [9001, 9002, 9003, 9004, 9005, TV_TAB, YOUTUBE_TAB] + CUSTOM_IDS + [CAMERAS_TAB, 9009, 9010, 9011]  # Search, tabs, TV, YouTube, custom items, Cameras, Settings, Power, profile
+BAR_ORDER = [9001, 9002, 9003, 9004, 9005, TV_TAB, YOUTUBE_TAB] + CUSTOM_IDS + [CAMERAS_TAB, HOUSE_TAB, 9009, 9010, 9011]  # Search, tabs, TV, YouTube, custom items, Cameras, Home, Settings, Power, profile
 
 
 def bar_moves(control_id, down=None, menu=None):
@@ -1933,6 +1937,7 @@ def youtube_bar():
             </control>''' % {'back': close_back(), 'id': control_id, 'name': name, 'max_w': custom_button_max(), 'dim': TAB_DIM, 'text': TEXT,
                               'clicks': leave(control_id), 'row': YOUTUBE_ROW}
     buttons += only_shown(icon(CAMERAS_TAB, 'silo/camera_icon.png'), CAMERAS_SHOWN)
+    buttons += only_shown(icon(HOUSE_TAB, 'silo/house_icon.png'), HOUSE_SHOWN)
     buttons += icon(9009, 'icons/settings.png') + icon(9010, 'icons/power.png')
     profile = avatar()
     profile = re.sub(r'<onclick>SetFocus\(%d,0,absolute\)</onclick>.*?(\n\s*</control>)' % AVATAR_MENU,
@@ -2431,6 +2436,7 @@ def build():
     shortcuts_list, custom_tabs = custom_items()
     tabs += custom_tabs
     tabs += only_shown(icon_tab(CAMERAS_TAB, 'silo/camera_icon.png', 'ActivateWindow(1185)'), CAMERAS_SHOWN)
+    tabs += only_shown(icon_tab(HOUSE_TAB, 'silo/house_icon.png', 'ActivateWindow(1178)'), HOUSE_SHOWN)
     tabs += icon_tab(9009, 'icons/settings.png', 'ActivateWindow(Settings)')
     # Estuary keeps the power menu on its home screen; this replaces it.
     tabs += icon_tab(9010, 'icons/power.png', 'ActivateWindow(ShutdownMenu)')
