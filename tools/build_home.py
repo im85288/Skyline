@@ -493,9 +493,7 @@ def card_body(card, focused, control_id='$PARAM[id]', near=None):
                             <font>silo_card_title</font>
                             <textcolor>%(text)s</textcolor>
                             <label>$VAR[SiloCardTitle]</label>
-                            <!-- The whole title, scrolling, on the focused card. -->
-                            <scroll>true</scroll>
-                            <scrollspeed>50</scrollspeed><scrollsuffix>      </scrollsuffix>
+                            <!-- Cut short like the others, not scrolled: the hero above has the whole title. -->
                             <visible>Control.HasFocus(%(id)s)</visible>
                         </control>''' % {'t1': card['height'] + 20, 'w': card['width'], 'text': TEXT, 'id': control_id}
         sub_focused = '''

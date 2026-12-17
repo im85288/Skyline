@@ -500,9 +500,7 @@
                             <font>silo_card_title</font>
                             <textcolor>FFEDEDED</textcolor>
                             <label>$VAR[SiloCardTitle]</label>
-                            <!-- The whole title, scrolling, on the focused card. -->
-                            <scroll>true</scroll>
-                            <scrollspeed>50</scrollspeed><scrollsuffix>     ·     </scrollsuffix>
+                            <!-- Cut short like the others, not scrolled: the hero above has the whole title. -->
                             <visible>Control.HasFocus($PARAM[id])</visible>
                         </control>
                         <control type="label">
@@ -927,9 +925,7 @@
                             <font>silo_card_title</font>
                             <textcolor>FFEDEDED</textcolor>
                             <label>$VAR[SiloCardTitle]</label>
-                            <!-- The whole title, scrolling, on the focused card. -->
-                            <scroll>true</scroll>
-                            <scrollspeed>50</scrollspeed><scrollsuffix>     ·     </scrollsuffix>
+                            <!-- Cut short like the others, not scrolled: the hero above has the whole title. -->
                             <visible>Control.HasFocus($PARAM[id])</visible>
                         </control>
                         <control type="label">
@@ -1473,9 +1469,7 @@
                             <font>silo_card_title</font>
                             <textcolor>FFEDEDED</textcolor>
                             <label>$VAR[SiloCardTitle]</label>
-                            <!-- The whole title, scrolling, on the focused card. -->
-                            <scroll>true</scroll>
-                            <scrollspeed>50</scrollspeed><scrollsuffix>     ·     </scrollsuffix>
+                            <!-- Cut short like the others, not scrolled: the hero above has the whole title. -->
                             <visible>Control.HasFocus($PARAM[id])</visible>
                         </control>
                         <control type="label">
