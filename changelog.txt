@@ -1,3 +1,12 @@
+[B]0.55.0[/B]
+• Shows: the tab, Browse, Search, the person page and Requests say Shows, not Series, as your rows do
+• Info page: each title opens scrolled to the top, so a show's seasons aren't hidden after More Like This or Also In
+• Info page: the page slides up for Also In too, so its cards' names stay on screen and scroll as More Like This does
+• Hero: a title without a logo sits just above its info line instead of ~80 px higher (Requests' titles)
+• Sports: UPCOMING on a grey pill like LIVE, readable over a club's badge
+• Page clocks show the short date, "Thu 17 Dec", as every other clock
+• Needs KodiConnectForSilo 0.57.0
+
 [B]0.54.0[/B]
 • Info page: Also In shows with the page, from KodiConnectForSilo 0.56.0's file, instead of a moment later
 • Sports Hub: OK on a fixture or result opens its match centre, as on the Sports page (Remind me stays on the On TV list)
