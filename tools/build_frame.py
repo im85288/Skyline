@@ -88,7 +88,7 @@ def includes():
 				<align>right</align><aligny>center</aligny>
 				<font>silo_detail</font>
 				<textcolor>%(dim)s</textcolor>
-				<label>$INFO[System.Date]</label>
+				<label>$INFO[System.Date(ddd d mmm)]</label>
 			</control>
 		</control>
 	</include>

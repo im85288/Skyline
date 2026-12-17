@@ -508,13 +508,22 @@
                                 <visible>true</visible>
                             </control>
                         </control>
-                        <control type="label">
-                            <left>580</left><top>16</top><width>140</width><height>28</height>
-                            <align>right</align><aligny>center</aligny>
-                            <font>silo_badge</font>
-                            <textcolor>B3EDEDED</textcolor>
-                            <label>UPCOMING</label>
-                            <visible>String.IsEqual(ListItem.Property(tag),UPCOMING)</visible>
+                        <control type="group">
+                            <left>602</left><top>16</top>
+                            <visible>String.IsEmpty(ListItem.Property(score)) + String.IsEqual(ListItem.Property(tag),UPCOMING)</visible>
+                            <control type="image">
+                                <width>118</width><height>28</height>
+                                <texture border="8" colordiffuse="E65F636B">silo/badge_solid.png</texture>
+                                <visible>true</visible>
+                            </control>
+                            <control type="label">
+                                <width>118</width><height>28</height>
+                                <align>center</align><aligny>center</aligny>
+                                <font>silo_badge</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>UPCOMING</label>
+                                <visible>true</visible>
+                            </control>
                         </control>
                     </control>
                     <control type="label">
@@ -608,13 +617,22 @@
                                 <visible>true</visible>
                             </control>
                         </control>
-                        <control type="label">
-                            <left>580</left><top>16</top><width>140</width><height>28</height>
-                            <align>right</align><aligny>center</aligny>
-                            <font>silo_badge</font>
-                            <textcolor>SkylineFocusTextDim</textcolor>
-                            <label>UPCOMING</label>
-                            <visible>String.IsEqual(ListItem.Property(tag),UPCOMING)</visible>
+                        <control type="group">
+                            <left>602</left><top>16</top>
+                            <visible>String.IsEmpty(ListItem.Property(score)) + String.IsEqual(ListItem.Property(tag),UPCOMING)</visible>
+                            <control type="image">
+                                <width>118</width><height>28</height>
+                                <texture border="8" colordiffuse="E65F636B">silo/badge_solid.png</texture>
+                                <visible>true</visible>
+                            </control>
+                            <control type="label">
+                                <width>118</width><height>28</height>
+                                <align>center</align><aligny>center</aligny>
+                                <font>silo_badge</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>UPCOMING</label>
+                                <visible>true</visible>
+                            </control>
                         </control>
                     </control>
                     <control type="label">

@@ -26,7 +26,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_hub import DIM, FIXTURES, HIGHLIGHTS, HUB_ID, LIVE, OUTCOME, RESULTS, TABLE  # noqa: E402
-from build_tv import LIVE_RED, live_badge, sky_key  # noqa: E402
+from build_tv import LIVE_RED, UPCOMING_W, live_badge, sky_key, upcoming_badge  # noqa: E402
 from skyline_common import ROOT, SAFE_X, SUB_DIM, TEXT, TITLE_DIM, focus_sheen, focus_zoom, write_section  # noqa: E402
 
 PAGE_ID, CENTRE_ID = 1186, 1187
@@ -258,9 +258,11 @@ def picture_card(tags):
                             <left>%d</left><top>16</top>
                             <visible>String.IsEqual(ListItem.Property(tag),LIVE)</visible>%s
                         </control>""" % (CARD_W - 80, live_badge('true', indent='                            ')) if tags else ''
-        upcoming = label(CARD_W - 196, 14, 180, 32, 'UPCOMING', 'silo_badge', TEXT, 'right',
-                         '\n                    <visible>String.IsEqual(ListItem.Property(tag),UPCOMING)</visible>'
-                         ) if tags else ''
+        upcoming = """
+                        <control type="group">
+                            <left>%d</left><top>16</top>
+                            <visible>String.IsEqual(ListItem.Property(tag),UPCOMING)</visible>%s
+                        </control>""" % (CARD_W - 20 - UPCOMING_W, upcoming_badge('true', indent='                            ')) if tags else ''
         return """
                     <control type="group">%(lift)s
                         <visible>String.IsEmpty(ListItem.Property(empty))</visible>%(tile)s%(logo)s%(picture)s%(scrim)s%(sheen)s%(badge)s%(upcoming)s

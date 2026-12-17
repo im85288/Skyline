@@ -1261,23 +1261,32 @@ def live_tag(condition, top=4, indent='                    ', height=32):
 %(p)s</control>''' % {'p': indent, 'top': top, 'h': height, 'red': LIVE_RED, 'condition': condition}
 
 
-def live_badge(condition, indent='                        '):
+# UPCOMING's pill, as Home's TV cards draw it (build_home's TV_TAGS).
+UPCOMING_GREY, UPCOMING_W = 'E65F636B', 118
+
+
+def live_badge(condition, indent='                        ', text='LIVE', fill=None, width=60):
     """The LIVE tag inside a list's item layout, where Kodi draws no buttons:
-    an image and a label."""
+    an image and a label (text, fill and width for another tag's pill)."""
     return '''
 %(p)s<control type="image">
-%(p)s    <width>60</width><height>28</height>
+%(p)s    <width>%(w)d</width><height>28</height>
 %(p)s    <texture border="8" colordiffuse="%(red)s">silo/badge_solid.png</texture>
 %(p)s    <visible>%(c)s</visible>
 %(p)s</control>
 %(p)s<control type="label">
-%(p)s    <width>60</width><height>28</height>
+%(p)s    <width>%(w)d</width><height>28</height>
 %(p)s    <align>center</align><aligny>center</aligny>
 %(p)s    <font>silo_badge</font>
 %(p)s    <textcolor>FFFFFFFF</textcolor>
-%(p)s    <label>LIVE</label>
+%(p)s    <label>%(t)s</label>
 %(p)s    <visible>%(c)s</visible>
-%(p)s</control>''' % {'p': indent, 'red': LIVE_RED, 'c': condition}
+%(p)s</control>''' % {'p': indent, 'red': fill or LIVE_RED, 'c': condition, 't': text, 'w': width}
+
+
+def upcoming_badge(condition, indent='                        '):
+    """UPCOMING's grey pill, LIVE's shape (Home's TV cards' tag)."""
+    return live_badge(condition, indent, 'UPCOMING', UPCOMING_GREY, UPCOMING_W)
 
 
 def genre_live(item):

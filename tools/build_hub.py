@@ -17,7 +17,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_tv import ACCENT, LIVE_GLASS, LIVE_RED, genre_live, live_badge, sky_key  # noqa: E402
+from build_tv import ACCENT, LIVE_GLASS, LIVE_RED, UPCOMING_W, genre_live, live_badge, sky_key, upcoming_badge  # noqa: E402
 from skyline_common import ROOT, TEXT, write_section  # noqa: E402
 
 HUB_ID = 1184
@@ -186,18 +186,15 @@ def live_layout(focused):
                             <left>%(bx)d</left><top>16</top>
                             <visible>String.IsEmpty(ListItem.Property(score)) + String.IsEqual(ListItem.Property(tag),LIVE)</visible>%(badge)s
                         </control>
-                        <control type="label">
-                            <left>%(ux)d</left><top>16</top><width>140</width><height>28</height>
-                            <align>right</align><aligny>center</aligny>
-                            <font>silo_badge</font>
-                            <textcolor>%(soft)s</textcolor>
-                            <label>UPCOMING</label>
-                            <visible>String.IsEqual(ListItem.Property(tag),UPCOMING)</visible>
+                        <control type="group">
+                            <left>%(ux)d</left><top>16</top>
+                            <visible>String.IsEmpty(ListItem.Property(score)) + String.IsEqual(ListItem.Property(tag),UPCOMING)</visible>%(upcoming)s
                         </control>
                     </control>""" % {
         'real': real, 'ink': ink, 'soft': soft, 'tw': CW - 200 - 170, 'sw': CW - 200 - 24, 'bw': CW - 200 - 24,
-        'track': '33000000' if focused else '33FFFFFF', 'sx': CW - 164, 'bx': CW - 84, 'ux': CW - 164,
-        'clock': soft, 'badge': live_badge('true', indent='                            ')}
+        'track': '33000000' if focused else '33FFFFFF', 'sx': CW - 164, 'bx': CW - 84, 'ux': CW - 24 - UPCOMING_W,
+        'clock': soft, 'badge': live_badge('true', indent='                            '),
+        'upcoming': upcoming_badge('true', indent='                            ')}
 
 
 def result_layout(focused):
