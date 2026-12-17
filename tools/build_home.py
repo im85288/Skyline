@@ -145,9 +145,10 @@ NEW_H = 30
 
 
 def new_tag(card, indent=24):
-    """Netflix's New Episode tab across the poster's foot: a show you've
+    """Netflix's New Episode tab across a landscape card's foot: a show you've
     started with an episode you haven't watched that aired this week
-    (KodiConnectForSilo's silo.new). It covers a poster's own next-episode text."""
+    (KodiConnectForSilo's silo.new). A poster says it under its title instead
+    (SiloCardYear), so its own next-episode banner shows."""
     pad = ' ' * indent
     return '''
 %(p)s<control type="group">
@@ -580,7 +581,8 @@ def card_body(card, focused, control_id='$PARAM[id]', near=None):
                                     # From the poster's left: <right> is the item's edge, gap included.
                                     'watched': watched_disc(6 + card['width'] - 10 - 40, 16, WATCHED)
                                                + (episodes_left(6 + card['width'] - 10, 16) if card['name'] != 'Landscape' else '')
-                                               + new_tag(card) + (rank_numeral(card) if card['name'] == 'Poster' else ''),
+                                               + (new_tag(card) if card['name'] == 'Landscape' else '')
+                                               + (rank_numeral(card) if card['name'] == 'Poster' else ''),
                                     'no_art': no_art_card(card) + request_tags(card),
                                     'dim': watched_dim(card, 'Control.HasFocus(%s)' % control_id if focused else '')}
     if card is LANDSCAPE:
@@ -2859,12 +2861,17 @@ CARDS = '''
         <value condition="!String.IsEmpty(ListItem.Property(silo.request.caption))">$INFO[ListItem.Property(silo.request.caption)]</value>
         <value condition="!String.IsEmpty(ListItem.Property(home.status.tint))">[COLOR $INFO[ListItem.Property(home.status.tint)]]•[/COLOR] $INFO[ListItem.Property(home.card.sub)]</value>
         <value condition="!String.IsEmpty(ListItem.Property(home.left))">$INFO[ListItem.Property(home.card.sub),, · ]$INFO[ListItem.Property(home.left)]</value>
+        <!-- A show you've started with an episode aired this week you haven't
+             watched: said here instead of its year (both don't fit), so the
+             poster's own art (its next-episode banner) stays clear. -->
+        <value condition="!String.IsEmpty(ListItem.Property(home.type)) + [!String.IsEmpty(ListItem.Property(home.new)) | !String.IsEmpty(ListItem.Property(silo.new))]">[COLOR FFEDEDED]New episode[/COLOR]</value>
         <value condition="!String.IsEmpty(ListItem.Property(home.type))">$INFO[ListItem.Property(home.card.sub)]</value>
         <value condition="!String.IsEmpty(ListItem.Property(silo.left)) + String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Property(silo.code),, · ]$INFO[ListItem.Property(silo.left)]</value>
         <value condition="!String.IsEmpty(ListItem.Property(silo.left))">$INFO[ListItem.Year,, · ]$INFO[ListItem.Property(silo.left)]</value>
         <value condition="!String.IsEmpty(ListItem.Property(silo.request.tint))">[COLOR $INFO[ListItem.Property(silo.request.tint)]]•[/COLOR] $INFO[ListItem.Property(silo.request.label)]</value>
         <value condition="!String.IsEmpty(ListItem.Property(silo.request.label))">$INFO[ListItem.Property(silo.request.label)]</value>
         <value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Property(silo.code)]</value>
+        <value condition="[!String.IsEmpty(ListItem.Property(home.new)) | !String.IsEmpty(ListItem.Property(silo.new))]">[COLOR FFEDEDED]New episode[/COLOR]</value>
         <value>$INFO[ListItem.Year]</value>
     </variable>
     <!-- A title with no poster (often one Silo can request) shows its
