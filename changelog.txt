@@ -1,3 +1,11 @@
+[B]0.56.0[/B]
+• Info page: Audio and Subtitles buttons after Rate, with what will play on the info line; your choice is kept on Silo
+• Info page: a Details section at the bottom (director, writer, studio or network, country, dates), as in Silo's Apple TV app
+• Info page: coloured from the title's backdrop as Silo's apps colour it
+• Cards: a 4K / Dolby Vision / HDR chip at the top left; 1080p and SD stay unmarked
+• Lists: a highlighted row's second line stays grey instead of turning amber
+• Needs KodiConnectForSilo 0.58.0
+
 [B]0.55.0[/B]
 • Shows: the tab, Browse, Search, the person page and Requests say Shows, not Series, as your rows do
 • Info page: each title opens scrolled to the top, so a show's seasons aren't hidden after More Like This or Also In
