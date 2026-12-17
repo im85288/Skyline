@@ -1810,26 +1810,6 @@ def youtube_return():
                   % (shown, YOUTUBE_RETURNED, leave, shown, YOUTUBE_LEAVE))
 
 
-RESELECT = 'silo.reselect'
-
-
-def reselect_timer():
-    """A skin timer (xml/Timers.xml), a timer round after youtube_return_timer: select the focused row's
-    card again. Back on Home from the YouTube screen, the row with focus (Continue Watching, on its third
-    card) kept its items and focus but drew no cards until focus moved; selecting the same card again
-    (SetFocus on the row at its own position) draws them, with no change of layout, so nothing blanks.
-    A row only, never the bar or the hero's buttons."""
-    on_row = 'Integer.IsGreater(System.CurrentControlId,4999) + Integer.IsLess(System.CurrentControlId,6000)'
-    return ('    <timer>\n'
-            '        <name>silo_row_reselect</name>\n'
-            '        <description>The focused row drawn again after the YouTube screen (tools/build_home.py)</description>\n'
-            '        <start>Window.IsActive(home) + String.IsEqual(%s,1)</start>\n'
-            '        <stop>true</stop>\n'
-            '        <onstop condition="%s">SetFocus($INFO[System.CurrentControlId],$INFO[Container.Position])</onstop>\n'
-            '        <onstop>ClearProperty(%s,home)</onstop>\n'
-            '    </timer>\n' % (prop(RESELECT), on_row, RESELECT))
-
-
 def youtube_return_timer():
     """A skin timer (xml/Timers.xml), once Home is up after the YouTube screen: should focus have landed
     on a row of another page than the one chosen (Kodi restores Home's focus after its <onload>, to the
@@ -1846,8 +1826,6 @@ def youtube_return_timer():
                  % (returned, control_id, prop('silo.row'), prop('silo.row'), 50 + index))
         actions += ('        <onstop condition="%s">SetFocus(%d)</onstop>\n'
                     '        <onstop condition="%s">Action(Select,10000)</onstop>\n' % (wrong, control_id, wrong))
-    # Then the focused row's card is selected again (silo_row_reselect, the next timer round).
-    actions += '        <onstop>SetProperty(%s,1,home)</onstop>\n' % RESELECT
     return ('    <timer>\n'
             '        <name>silo_youtube_return</name>\n'
             '        <description>Back from the YouTube screen\'s bar: the chosen page\'s rows have focus (tools/build_home.py)</description>\n'
@@ -3161,7 +3139,7 @@ def first_row_timer():
             '        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(%s),1) | !Window.IsActive(home) | '
             '!String.IsEmpty(%s)</stop>\n%s'
             '    </timer>\n' % (name, prop('silo.row'), ' | '.join(ready), name, prop('silo.row'), ''.join(focus))
-            + splash_timer() + youtube_return_timer() + reselect_timer() + youtube_leave_timers() + TIMER_END)
+            + splash_timer() + youtube_return_timer() + youtube_leave_timers() + TIMER_END)
 
 
 SPLASH_MAX = 20  # seconds: the splash never holds longer, whatever happens
