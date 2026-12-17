@@ -7,8 +7,10 @@ xml/Custom_1179_SiloMultiview.xml, the TV page's Multiview button: two to four
 TV channels at once, as Sky's Multiview. Kodi plays one video at a time, so the
 IPTV playlist server makes one picture of them (dmb's iptv-playlist/multiview.py:
 3840x2160, side by side or Spotlight), which the add-on plays in this page's
-video window, the whole screen. The page draws over each tile the focus, the
-mark of the one heard and, focused, its name and what's on:
+video window, the whole screen. The page draws over each tile the focus (an
+edge in the theme's focus colour), the mark of the one heard and, focused, its
+channel's logo top left as the TV page's cards (its name where it has none),
+over a shade so a white logo reads on a bright picture:
 
 No hints at the foot: the picture is the page.
 
@@ -40,7 +42,8 @@ PILLS = ((CHANNELS, 'Channels', 'pick', '', 200),
          (SIDE, 'Side by side', 'layout', 'side', 236),
          (SPOT, 'Spotlight', 'layout', 'spotlight', 212))
 EMPTY = 'FF1A1D22'                     # a tile before the picture comes
-RING = 6                               # the focus's width, inside the tile (the tiles touch)
+RING = 8                               # the focus's width, inside the tile (the tiles touch)
+INNER = 2                              # a dark line inside it, so it shows on a bright picture
 
 
 def prop(name):
@@ -103,12 +106,20 @@ def neighbours(spots, n):
     return out
 
 
-def edge(left, top, width, height):
+def edge(left, top, width, height, colour):
     return '''
                 <control type="image">
                     <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
                     <texture colordiffuse="%s">colors/white.png</texture>
-                </control>''' % (left, top, width, height, TEXT)
+                </control>''' % (left, top, width, height, colour)
+
+
+def ring(width, height, inset, thick, colour):
+    """A frame thick wide, inset from a width x height tile's sides."""
+    w, h = width - 2 * inset, height - 2 * inset
+    return (edge(inset, inset, w, thick, colour) + edge(inset, inset + h - thick, w, thick, colour)
+            + edge(inset, inset + thick, thick, h - 2 * thick, colour)
+            + edge(inset + w - thick, inset + thick, thick, h - 2 * thick, colour))
 
 
 def tile(s, n):
@@ -126,8 +137,12 @@ def tile(s, n):
         else:
             moves += '\n                <on%s>noop</on%s>' % (way, way)
     small = h < 400
-    name_font, now_font = ('silo_detail', 'silo_detail') if small else ('silo_card_title', 'silo_detail')
-    scrim_h = 96 if small else 140
+    name_font = 'silo_detail' if small else 'silo_card_title'
+    # The logo's box: the channels' logos run from wide strips (Sky's, 7-10:1)
+    # to nearly square (BBC's), kept to their shape at its top left.
+    pad = 16 if small else 28
+    badge_w = min(w // 3, 400)
+    badge_h = badge_w // 5
     mark = 36 if small else 44
     return '''
         <!-- %(shape)s, tile %(number)d -->
@@ -154,29 +169,29 @@ def tile(s, n):
                     <label>$INFO[%(name)s]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(%(id)d) + %(live)s</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>%(scrim_y)d</top><width>%(w)d</width><height>%(scrim_h)d</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>%(w)d</width><height>%(shade_h)d</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>%(pad)d</left><top>%(pad)d</top><width>%(badge_w)d</width><height>%(badge_h)d</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[%(logo)s]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>%(name_y)d</top><width>%(name_w)d</width><height>44</height>
+                    <left>%(pad)d</left><top>%(pad)d</top><width>%(name_w)d</width><height>%(badge_h)d</height>
                     <aligny>center</aligny>
                     <font>%(name_font)s</font>
                     <textcolor>%(text)s</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[%(name)s]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>%(now_y)d</top><width>%(name_w)d</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>%(now_font)s</font>
-                    <textcolor>%(dim)s</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[%(now)s]</label>
-                    <visible>!%(small)s</visible>
+                    <visible>String.IsEmpty(%(logo)s)</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -185,14 +200,14 @@ def tile(s, n):
                 <visible>String.IsEqual(%(sound)s,%(number)d)</visible>
                 <control type="image">
                     <width>%(mark)d</width><height>%(mark)d</height>
-                    <texture border="%(half)d" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>%(icon_x)d</left><top>%(icon_x)d</top><width>%(icon)d</width><height>%(icon)d</height>
                     <texture colordiffuse="%(text)s">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(%(id)d)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>%(edges)s
@@ -211,13 +226,11 @@ def tile(s, n):
         'visible': is_shape(layout, count), 'live': LIVE, 'iw': w - 8, 'ih': h - 8, 'empty': EMPTY,
         'logo_x': w * 3 // 10, 'logo_y': h // 5, 'logo_w': w * 2 // 5, 'logo_h': h * 2 // 5,
         'logo': prop('mv.%d.logo' % number), 'empty_name_y': h * 2 // 3, 'name_w': w - 48, 'name_font': name_font,
-        'now_font': now_font, 'dim': TEXT_DIM, 'name': prop('mv.%d.name' % number), 'id': control_id,
-        'scrim_y': h - scrim_h, 'scrim_h': scrim_h, 'text': TEXT,
-        'name_y': h - (52 if small else 96), 'now_y': h - 52, 'now': prop('mv.%d.now' % number),
-        'small': 'true' if small else 'false', 'mark_x': w - mark - 16, 'sound': prop('mv.sound'), 'mark': mark,
-        'half': mark // 2, 'icon_x': mark // 5, 'icon': mark - 2 * (mark // 5),
-        'edges': edge(0, 0, w, RING) + edge(0, h - RING, w, RING) + edge(0, RING, RING, h - 2 * RING)
-                 + edge(w - RING, RING, RING, h - 2 * RING),
+        'dim': TEXT_DIM, 'name': prop('mv.%d.name' % number), 'id': control_id, 'text': TEXT,
+        'pad': pad, 'badge_w': badge_w, 'badge_h': badge_h, 'shade_h': 3 * pad + badge_h + 24,
+        'mark_x': w - mark - 16, 'sound': prop('mv.sound'), 'mark': mark,
+        'icon_x': mark // 5, 'icon': mark - 2 * (mark // 5),
+        'edges': ring(w, h, 0, RING, 'SkylineFocus') + ring(w, h, RING, INNER, '66000000'),
         'plugin': PLUGIN, 'moves': moves}
 
 

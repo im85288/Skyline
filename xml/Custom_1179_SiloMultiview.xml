@@ -65,29 +65,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.1.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6201) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>400</top><width>960</width><height>140</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>960</width><height>172</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>444</top><width>912</width><height>44</height>
+                    <left>28</left><top>28</top><width>912</width><height>64</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.1.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>488</top><width>912</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.1.now)]</label>
-                    <visible>!false</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.1.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -96,32 +96,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),1)</visible>
                 <control type="image">
                     <width>44</width><height>44</height>
-                    <texture border="22" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>8</left><top>8</top><width>28</width><height>28</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6201)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>534</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>532</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>954</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>952</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>530</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>950</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6201">
@@ -162,29 +178,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.2.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6202) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>400</top><width>960</width><height>140</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>960</width><height>172</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.2.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>444</top><width>912</width><height>44</height>
+                    <left>28</left><top>28</top><width>912</width><height>64</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.2.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>488</top><width>912</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.2.now)]</label>
-                    <visible>!false</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.2.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -193,32 +209,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),2)</visible>
                 <control type="image">
                     <width>44</width><height>44</height>
-                    <texture border="22" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>8</left><top>8</top><width>28</width><height>28</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6202)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>534</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>532</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>954</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>952</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>530</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>950</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6202">
@@ -259,29 +291,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.1.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6205) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>400</top><width>960</width><height>140</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>960</width><height>172</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>444</top><width>912</width><height>44</height>
+                    <left>28</left><top>28</top><width>912</width><height>64</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.1.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>488</top><width>912</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.1.now)]</label>
-                    <visible>!false</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.1.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -290,32 +322,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),1)</visible>
                 <control type="image">
                     <width>44</width><height>44</height>
-                    <texture border="22" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>8</left><top>8</top><width>28</width><height>28</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6205)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>534</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>532</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>954</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>952</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>530</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>950</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6205">
@@ -356,29 +404,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.2.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6206) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>400</top><width>960</width><height>140</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>960</width><height>172</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.2.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>444</top><width>912</width><height>44</height>
+                    <left>28</left><top>28</top><width>912</width><height>64</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.2.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>488</top><width>912</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.2.now)]</label>
-                    <visible>!false</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.2.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -387,32 +435,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),2)</visible>
                 <control type="image">
                     <width>44</width><height>44</height>
-                    <texture border="22" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>8</left><top>8</top><width>28</width><height>28</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6206)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>534</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>532</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>954</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>952</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>530</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>950</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6206">
@@ -453,29 +517,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.3.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6207) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>400</top><width>960</width><height>140</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>960</width><height>172</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.3.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>444</top><width>912</width><height>44</height>
+                    <left>28</left><top>28</top><width>912</width><height>64</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.3.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>488</top><width>912</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.3.now)]</label>
-                    <visible>!false</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.3.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -484,32 +548,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),3)</visible>
                 <control type="image">
                     <width>44</width><height>44</height>
-                    <texture border="22" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>8</left><top>8</top><width>28</width><height>28</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6207)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>534</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>532</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>954</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>952</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>530</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>950</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6207">
@@ -550,29 +630,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.1.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6209) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>400</top><width>960</width><height>140</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>960</width><height>172</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>444</top><width>912</width><height>44</height>
+                    <left>28</left><top>28</top><width>912</width><height>64</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.1.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>488</top><width>912</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.1.now)]</label>
-                    <visible>!false</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.1.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -581,32 +661,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),1)</visible>
                 <control type="image">
                     <width>44</width><height>44</height>
-                    <texture border="22" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>8</left><top>8</top><width>28</width><height>28</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6209)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>534</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>532</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>954</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>952</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>530</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>950</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6209">
@@ -647,29 +743,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.2.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6210) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>400</top><width>960</width><height>140</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>960</width><height>172</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.2.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>444</top><width>912</width><height>44</height>
+                    <left>28</left><top>28</top><width>912</width><height>64</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.2.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>488</top><width>912</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.2.now)]</label>
-                    <visible>!false</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.2.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -678,32 +774,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),2)</visible>
                 <control type="image">
                     <width>44</width><height>44</height>
-                    <texture border="22" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>8</left><top>8</top><width>28</width><height>28</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6210)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>534</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>532</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>954</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>952</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>530</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>950</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6210">
@@ -744,29 +856,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.3.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6211) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>400</top><width>960</width><height>140</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>960</width><height>172</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.3.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>444</top><width>912</width><height>44</height>
+                    <left>28</left><top>28</top><width>912</width><height>64</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.3.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>488</top><width>912</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.3.now)]</label>
-                    <visible>!false</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.3.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -775,32 +887,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),3)</visible>
                 <control type="image">
                     <width>44</width><height>44</height>
-                    <texture border="22" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>8</left><top>8</top><width>28</width><height>28</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6211)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>534</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>532</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>954</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>952</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>530</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>950</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6211">
@@ -841,29 +969,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.4.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6212) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>400</top><width>960</width><height>140</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>960</width><height>172</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.4.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>444</top><width>912</width><height>44</height>
+                    <left>28</left><top>28</top><width>912</width><height>64</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.4.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>488</top><width>912</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.4.now)]</label>
-                    <visible>!false</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.4.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -872,32 +1000,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),4)</visible>
                 <control type="image">
                     <width>44</width><height>44</height>
-                    <texture border="22" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>8</left><top>8</top><width>28</width><height>28</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6212)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>534</top><width>960</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>532</top><width>960</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>954</left><top>6</top><width>6</width><height>528</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>952</left><top>8</top><width>8</width><height>524</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>530</top><width>944</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>950</left><top>10</top><width>2</width><height>520</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6212">
@@ -938,29 +1082,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.1.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6213) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>670</top><width>1440</width><height>140</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>1440</width><height>188</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>28</left><top>28</top><width>400</width><height>80</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>714</top><width>1392</width><height>44</height>
+                    <left>28</left><top>28</top><width>1392</width><height>80</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.1.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>758</top><width>1392</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.1.now)]</label>
-                    <visible>!false</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.1.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -969,32 +1113,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),1)</visible>
                 <control type="image">
                     <width>44</width><height>44</height>
-                    <texture border="22" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>8</left><top>8</top><width>28</width><height>28</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6213)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>1440</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>1440</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>804</top><width>1440</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>802</top><width>1440</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>798</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>794</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>1434</left><top>6</top><width>6</width><height>798</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>1432</left><top>8</top><width>8</width><height>794</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>1424</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>800</top><width>1424</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>790</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>1430</left><top>10</top><width>2</width><height>790</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6213">
@@ -1035,29 +1195,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.2.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6214) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>174</top><width>480</width><height>96</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>480</width><height>104</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>16</left><top>16</top><width>160</width><height>32</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.2.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>218</top><width>432</width><height>44</height>
+                    <left>16</left><top>16</top><width>432</width><height>32</height>
                     <aligny>center</aligny>
                     <font>silo_detail</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.2.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>218</top><width>432</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.2.now)]</label>
-                    <visible>!true</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.2.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -1066,32 +1226,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),2)</visible>
                 <control type="image">
                     <width>36</width><height>36</height>
-                    <texture border="18" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>7</left><top>7</top><width>22</width><height>22</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6214)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>480</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>480</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>264</top><width>480</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>262</top><width>480</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>258</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>254</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>474</left><top>6</top><width>6</width><height>258</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>472</left><top>8</top><width>8</width><height>254</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>464</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>260</top><width>464</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>250</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>470</left><top>10</top><width>2</width><height>250</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6214">
@@ -1132,29 +1308,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.1.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6217) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>670</top><width>1440</width><height>140</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>1440</width><height>188</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>28</left><top>28</top><width>400</width><height>80</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>714</top><width>1392</width><height>44</height>
+                    <left>28</left><top>28</top><width>1392</width><height>80</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.1.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>758</top><width>1392</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.1.now)]</label>
-                    <visible>!false</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.1.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -1163,32 +1339,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),1)</visible>
                 <control type="image">
                     <width>44</width><height>44</height>
-                    <texture border="22" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>8</left><top>8</top><width>28</width><height>28</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6217)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>1440</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>1440</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>804</top><width>1440</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>802</top><width>1440</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>798</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>794</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>1434</left><top>6</top><width>6</width><height>798</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>1432</left><top>8</top><width>8</width><height>794</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>1424</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>800</top><width>1424</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>790</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>1430</left><top>10</top><width>2</width><height>790</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6217">
@@ -1229,29 +1421,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.2.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6218) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>174</top><width>480</width><height>96</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>480</width><height>104</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>16</left><top>16</top><width>160</width><height>32</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.2.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>218</top><width>432</width><height>44</height>
+                    <left>16</left><top>16</top><width>432</width><height>32</height>
                     <aligny>center</aligny>
                     <font>silo_detail</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.2.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>218</top><width>432</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.2.now)]</label>
-                    <visible>!true</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.2.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -1260,32 +1452,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),2)</visible>
                 <control type="image">
                     <width>36</width><height>36</height>
-                    <texture border="18" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>7</left><top>7</top><width>22</width><height>22</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6218)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>480</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>480</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>264</top><width>480</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>262</top><width>480</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>258</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>254</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>474</left><top>6</top><width>6</width><height>258</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>472</left><top>8</top><width>8</width><height>254</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>464</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>260</top><width>464</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>250</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>470</left><top>10</top><width>2</width><height>250</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6218">
@@ -1326,29 +1534,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.3.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6219) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>174</top><width>480</width><height>96</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>480</width><height>104</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>16</left><top>16</top><width>160</width><height>32</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.3.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>218</top><width>432</width><height>44</height>
+                    <left>16</left><top>16</top><width>432</width><height>32</height>
                     <aligny>center</aligny>
                     <font>silo_detail</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.3.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>218</top><width>432</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.3.now)]</label>
-                    <visible>!true</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.3.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -1357,32 +1565,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),3)</visible>
                 <control type="image">
                     <width>36</width><height>36</height>
-                    <texture border="18" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>7</left><top>7</top><width>22</width><height>22</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6219)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>480</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>480</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>264</top><width>480</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>262</top><width>480</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>258</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>254</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>474</left><top>6</top><width>6</width><height>258</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>472</left><top>8</top><width>8</width><height>254</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>464</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>260</top><width>464</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>250</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>470</left><top>10</top><width>2</width><height>250</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6219">
@@ -1423,29 +1647,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.1.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6221) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>670</top><width>1440</width><height>140</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>1440</width><height>188</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>28</left><top>28</top><width>400</width><height>80</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>714</top><width>1392</width><height>44</height>
+                    <left>28</left><top>28</top><width>1392</width><height>80</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.1.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>758</top><width>1392</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.1.now)]</label>
-                    <visible>!false</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.1.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -1454,32 +1678,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),1)</visible>
                 <control type="image">
                     <width>44</width><height>44</height>
-                    <texture border="22" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>8</left><top>8</top><width>28</width><height>28</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6221)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>1440</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>1440</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>804</top><width>1440</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>802</top><width>1440</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>798</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>794</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>1434</left><top>6</top><width>6</width><height>798</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>1432</left><top>8</top><width>8</width><height>794</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>1424</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>800</top><width>1424</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>790</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>1430</left><top>10</top><width>2</width><height>790</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6221">
@@ -1520,29 +1760,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.2.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6222) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>174</top><width>480</width><height>96</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>480</width><height>104</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>16</left><top>16</top><width>160</width><height>32</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.2.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>218</top><width>432</width><height>44</height>
+                    <left>16</left><top>16</top><width>432</width><height>32</height>
                     <aligny>center</aligny>
                     <font>silo_detail</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.2.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>218</top><width>432</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.2.now)]</label>
-                    <visible>!true</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.2.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -1551,32 +1791,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),2)</visible>
                 <control type="image">
                     <width>36</width><height>36</height>
-                    <texture border="18" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>7</left><top>7</top><width>22</width><height>22</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6222)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>480</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>480</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>264</top><width>480</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>262</top><width>480</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>258</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>254</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>474</left><top>6</top><width>6</width><height>258</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>472</left><top>8</top><width>8</width><height>254</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>464</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>260</top><width>464</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>250</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>470</left><top>10</top><width>2</width><height>250</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6222">
@@ -1617,29 +1873,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.3.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6223) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>174</top><width>480</width><height>96</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>480</width><height>104</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>16</left><top>16</top><width>160</width><height>32</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.3.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>218</top><width>432</width><height>44</height>
+                    <left>16</left><top>16</top><width>432</width><height>32</height>
                     <aligny>center</aligny>
                     <font>silo_detail</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.3.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>218</top><width>432</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.3.now)]</label>
-                    <visible>!true</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.3.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -1648,32 +1904,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),3)</visible>
                 <control type="image">
                     <width>36</width><height>36</height>
-                    <texture border="18" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>7</left><top>7</top><width>22</width><height>22</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6223)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>480</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>480</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>264</top><width>480</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>262</top><width>480</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>258</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>254</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>474</left><top>6</top><width>6</width><height>258</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>472</left><top>8</top><width>8</width><height>254</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>464</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>260</top><width>464</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>250</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>470</left><top>10</top><width>2</width><height>250</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6223">
@@ -1714,29 +1986,29 @@
                     <label>$INFO[Window(Home).Property(silokodi.mv.4.name)]</label>
                 </control>
             </control>
-            <!-- Focused: its name and what's on, over a shade at its foot. -->
+            <!-- Focused: its channel's logo top left, as the TV page's cards, over a
+                 shade from the top so a white logo reads on a bright picture; its
+                 name where it has no logo. -->
             <control type="group">
                 <visible>Control.HasFocus(6224) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <top>174</top><width>480</width><height>96</height>
-                    <texture colordiffuse="CC000000">silo/card_scrim.png</texture>
+                    <width>480</width><height>104</height>
+                    <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
+                </control>
+                <control type="image">
+                    <left>16</left><top>16</top><width>160</width><height>32</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Window(Home).Property(silokodi.mv.4.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>218</top><width>432</width><height>44</height>
+                    <left>16</left><top>16</top><width>432</width><height>32</height>
                     <aligny>center</aligny>
                     <font>silo_detail</font>
                     <textcolor>FFEDEDED</textcolor>
                     <shadowcolor>80000000</shadowcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mv.4.name)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>218</top><width>432</width><height>36</height>
-                    <aligny>center</aligny>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <shadowcolor>80000000</shadowcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.mv.4.now)]</label>
-                    <visible>!true</visible>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.4.logo))</visible>
                 </control>
             </control>
             <!-- The one heard: its mark top right. -->
@@ -1745,32 +2017,48 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),4)</visible>
                 <control type="image">
                     <width>36</width><height>36</height>
-                    <texture border="18" colordiffuse="B3000000">silo/pill.png</texture>
+                    <texture colordiffuse="B3000000">silo/pill.png</texture>
                 </control>
                 <control type="image">
                     <left>7</left><top>7</top><width>22</width><height>22</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: a white edge inside the tile. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
             <control type="group">
                 <visible>Control.HasFocus(6224)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>480</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>0</top><width>480</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>264</top><width>480</width><height>6</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>262</top><width>480</width><height>8</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>6</top><width>6</width><height>258</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>0</left><top>8</top><width>8</width><height>254</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>474</left><top>6</top><width>6</width><height>258</height>
-                    <texture colordiffuse="FFEDEDED">colors/white.png</texture>
+                    <left>472</left><top>8</top><width>8</width><height>254</height>
+                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>464</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>260</top><width>464</width><height>2</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>10</top><width>2</width><height>250</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>470</left><top>10</top><width>2</width><height>250</height>
+                    <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6224">
