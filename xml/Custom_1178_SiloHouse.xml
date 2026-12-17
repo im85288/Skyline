@@ -3,7 +3,8 @@
 <!-- The Home panel: the house at a glance (KodiConnectForSilo's house.py publishes
      silokodi.house.*, read from Home Assistant through the camera server). -->
 <window id="1178" type="dialog">
-    <defaultcontrol always="true">1781</defaultcontrol>
+    <defaultcontrol always="true">1782</defaultcontrol>
+    <onload condition="![!String.IsEmpty(Window(Home).Property(silokodi.cam.count))]">SetFocus(1781)</onload>
     <controls>
         <control type="group">
             <left>1088</left><top>64</top>
@@ -25,11 +26,10 @@
                     <label>Home</label>
                 </control>
                 <control type="label">
-                    <left>332</left><top>40</top><width>396</width><height>36</height>
+                    <left>182</left><top>44</top><width>260</width><height>36</height>
                     <font>silo_detail</font>
                     <textcolor>99EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.updated),Updated ,]</label>
-                    <align>right</align>
                 </control>
                 <control type="label">
                     <left>32</left><top>78</top><width>696</width><height>30</height>
@@ -226,7 +226,47 @@
                     <label>$INFO[Window(Home).Property(silokodi.house.car.age)]</label>
                 </control>
             </control>
-            <!-- Nothing to choose: OK or Back closes it. -->
+            <!-- Cameras: the Cameras page, in this panel's place. -->
+            <control type="button" id="1782">
+                <left>508</left><top>28</top><width>220</width><height>60</height>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.count))</visible>
+                <label />
+                <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+                <texturenofocus border="30" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+                <onclick>Dialog.Close(1178)</onclick>
+                <onclick>ActivateWindow(1185)</onclick>
+                <onleft>noop</onleft><onright>noop</onright><onup>noop</onup><ondown>noop</ondown>
+            </control>
+            <control type="image">
+                <left>532</left><top>40</top><width>36</width><height>36</height>
+                <aspectratio>keep</aspectratio>
+                <texture colordiffuse="FFEDEDED">silo/camera_icon.png</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.count)) + !Control.HasFocus(1782)</visible>
+            </control>
+            <control type="image">
+                <left>532</left><top>40</top><width>36</width><height>36</height>
+                <aspectratio>keep</aspectratio>
+                <texture colordiffuse="SkylineFocusText">silo/camera_icon.png</texture>
+                <visible>Control.HasFocus(1782)</visible>
+            </control>
+            <!-- Its label, beside the icon (a button's own label went under the icon). -->
+            <control type="label">
+                <left>580</left><top>28</top><width>136</width><height>60</height>
+                <font>silo_tab</font>
+                <aligny>center</aligny>
+                <textcolor>FFEDEDED</textcolor>
+                <label>Cameras</label>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.count)) + !Control.HasFocus(1782)</visible>
+            </control>
+            <control type="label">
+                <left>580</left><top>28</top><width>136</width><height>60</height>
+                <font>silo_tab</font>
+                <aligny>center</aligny>
+                <textcolor>SkylineFocusText</textcolor>
+                <label>Cameras</label>
+                <visible>Control.HasFocus(1782)</visible>
+            </control>
+            <!-- Without cameras, nothing to choose: OK or Back closes it. -->
             <control type="button" id="1781">
                 <width>1</width><height>1</height>
                 <label />

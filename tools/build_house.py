@@ -6,8 +6,10 @@
 - xml/Custom_1178_SiloHouse.xml: the house at a glance, from the bar's house
   button. A card at the right over the page, as the doorbell's: the battery,
   what the house is using and the price, today's cost, hot water, outside,
-  Octopus's next free electricity, and the car with its picture. Read-only;
-  OK or Back closes it. The add-on publishes every value as text
+  Octopus's next free electricity, and the car with its picture. A Cameras
+  button at the top right (when there are cameras: the bar's one house button
+  stands for both) opens the Cameras page; without cameras OK closes it.
+  Back closes it. The add-on publishes every value as text
   (silokodi.house.*) and asks again every 30 s while it shows.
 """
 import os
@@ -18,6 +20,10 @@ from skyline_common import HINT_DIM, ROOT, TEXT, TEXT_DIM  # noqa: E402
 
 PANEL = 1178
 CLOSE = 1781
+CAMERAS = 1782  # the Cameras button: build_cameras.py's page
+CAMERAS_PAGE = 1185
+HAS_CAMERAS = '!String.IsEmpty(Window(Home).Property(silokodi.cam.count))'
+CAMERAS_W, CAMERAS_H = 220, 60
 PANEL_W, PANEL_H = 760, 952
 PANEL_X, PANEL_Y = 1920 - 72 - PANEL_W, 64
 PAD, GAP, TOP = 32, 24, 112
@@ -95,7 +101,8 @@ def panel():
 <!-- The Home panel: the house at a glance (KodiConnectForSilo's house.py publishes
      silokodi.house.*, read from Home Assistant through the camera server). -->
 <window id="%(panel)d" type="dialog">
-    <defaultcontrol always="true">%(close)d</defaultcontrol>
+    <defaultcontrol always="true">%(cameras)d</defaultcontrol>
+    <onload condition="![%(has_cameras)s]">SetFocus(%(close)d)</onload>
     <controls>
         <control type="group">
             <left>%(x)d</left><top>%(y)d</top>
@@ -110,7 +117,47 @@ def panel():
                 <width>%(w)d</width><height>%(h)d</height>
                 <texture border="28" colordiffuse="SkylineGlass">silo/menu_panel.png</texture>
             </control>%(title)s%(updated)s%(error)s%(tiles)s%(car)s
-            <!-- Nothing to choose: OK or Back closes it. -->
+            <!-- Cameras: the Cameras page, in this panel's place. -->
+            <control type="button" id="%(cameras)d">
+                <left>%(cx)d</left><top>%(cy)d</top><width>%(cw)d</width><height>%(ch)d</height>
+                <visible>%(has_cameras)s</visible>
+                <label />
+                <texturefocus border="30" colordiffuse="%(text)s">silo/pill.png</texturefocus>
+                <texturenofocus border="30" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+                <onclick>Dialog.Close(%(panel)d)</onclick>
+                <onclick>ActivateWindow(%(page)d)</onclick>
+                <onleft>noop</onleft><onright>noop</onright><onup>noop</onup><ondown>noop</ondown>
+            </control>
+            <control type="image">
+                <left>%(ix)d</left><top>%(iy)d</top><width>36</width><height>36</height>
+                <aspectratio>keep</aspectratio>
+                <texture colordiffuse="%(text)s">silo/camera_icon.png</texture>
+                <visible>%(has_cameras)s + !Control.HasFocus(%(cameras)d)</visible>
+            </control>
+            <control type="image">
+                <left>%(ix)d</left><top>%(iy)d</top><width>36</width><height>36</height>
+                <aspectratio>keep</aspectratio>
+                <texture colordiffuse="FF000000">silo/camera_icon.png</texture>
+                <visible>Control.HasFocus(%(cameras)d)</visible>
+            </control>
+            <!-- Its label, beside the icon (a button's own label went under the icon). -->
+            <control type="label">
+                <left>%(tx)d</left><top>%(cy)d</top><width>%(tw)d</width><height>%(ch)d</height>
+                <font>silo_tab</font>
+                <aligny>center</aligny>
+                <textcolor>%(text)s</textcolor>
+                <label>Cameras</label>
+                <visible>%(has_cameras)s + !Control.HasFocus(%(cameras)d)</visible>
+            </control>
+            <control type="label">
+                <left>%(tx)d</left><top>%(cy)d</top><width>%(tw)d</width><height>%(ch)d</height>
+                <font>silo_tab</font>
+                <aligny>center</aligny>
+                <textcolor>FF000000</textcolor>
+                <label>Cameras</label>
+                <visible>Control.HasFocus(%(cameras)d)</visible>
+            </control>
+            <!-- Without cameras, nothing to choose: OK or Back closes it. -->
             <control type="button" id="%(close)d">
                 <width>1</width><height>1</height>
                 <label />
@@ -121,11 +168,12 @@ def panel():
         </control>
     </controls>
 </window>
-''' % {'panel': PANEL, 'close': CLOSE, 'x': PANEL_X, 'y': PANEL_Y, 'w': PANEL_W, 'h': PANEL_H,
+''' % {'panel': PANEL, 'close': CLOSE, 'cameras': CAMERAS, 'page': CAMERAS_PAGE, 'has_cameras': HAS_CAMERAS,
+       'text': TEXT, 'cx': PANEL_W - PAD - CAMERAS_W, 'cy': 28, 'cw': CAMERAS_W, 'ch': CAMERAS_H,
+       'tx': PANEL_W - PAD - CAMERAS_W + 72, 'tw': CAMERAS_W - 84,
+       'ix': PANEL_W - PAD - CAMERAS_W + 24, 'iy': 28 + (CAMERAS_H - 36) // 2, 'x': PANEL_X, 'y': PANEL_Y, 'w': PANEL_W, 'h': PANEL_H,
        'title': label(PAD, 26, 300, 60, 'Home', 'silo_osd_title', TEXT),
-       'updated': label(PAD + 300, 40, PANEL_W - 2 * PAD - 300, 36,
-                        '$INFO[%s,Updated ,]' % prop('updated'), 'silo_detail', HINT_DIM,
-                        '\n                    <align>right</align>'),
+       'updated': label(PAD + 150, 44, 260, 36, '$INFO[%s,Updated ,]' % prop('updated'), 'silo_detail', HINT_DIM),
        'error': label(PAD, 78, PANEL_W - 2 * PAD, 30, "Home Assistant isn't answering: these may be old",
                       'silo_detail', 'FFE8A33D', '\n                    <visible>!String.IsEmpty(%s)</visible>'
                       % prop('error')),
