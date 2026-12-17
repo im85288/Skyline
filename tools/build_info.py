@@ -230,9 +230,10 @@ def build():
 
         <control type="group">
             <left>%(x)d</left><top>%(top)d</top>
-            <!-- The box set, Trailers &amp; More, More Like This and Also In fill the screen
-                 to its edge: the page slides up so a focused poster's title and year stay on screen. -->
-            <animation effect="slide" end="0,-%(lift)d" time="300" tween="cubic" easing="out" condition="Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72)">Conditional</animation>
+            <!-- A show's seasons and episodes, the box set, Trailers &amp; More, More Like This
+                 and Also In fill the screen to its edge: the page slides up so a focused
+                 card's title and year stay on screen. -->
+            <animation effect="slide" end="0,-%(lift)d" time="300" tween="cubic" easing="out" condition="Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72)">Conditional</animation>
             <!-- Logo, or the title in text. -->
             <control type="image">
                 <width>820</width><height>160</height>
@@ -520,9 +521,10 @@ def build():
              the column scrolls to whichever has focus. -->
         <control type="grouplist" id="7000">
             <top>%(lower_top)d</top>
-            <!-- The box set, Trailers &amp; More, More Like This and Also In fill the screen
-                 to its edge: the page slides up so a focused poster's title and year stay on screen. -->
-            <animation effect="slide" end="0,-%(lift)d" time="300" tween="cubic" easing="out" condition="Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72)">Conditional</animation>
+            <!-- A show's seasons and episodes, the box set, Trailers &amp; More, More Like This
+                 and Also In fill the screen to its edge: the page slides up so a focused
+                 card's title and year stay on screen. -->
+            <animation effect="slide" end="0,-%(lift)d" time="300" tween="cubic" easing="out" condition="Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72)">Conditional</animation>
             <width>1920</width><height>%(lower_h)d</height>
             <orientation>vertical</orientation>
             <itemgap>0</itemgap>
@@ -580,9 +582,9 @@ def build():
                     <onclick condition="!ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
                     <onclick>Dialog.Close(movieinformation)</onclick>
                     <content target="videos">$INFO[Container(60).ListItem.FolderPath]</content>
-                    <itemlayout width="400" height="%(episode_h)d">%(episode_card)s
+                    <itemlayout width="%(episode_item)d" height="%(episode_h)d">%(episode_card)s
                     </itemlayout>
-                    <focusedlayout width="400" height="%(episode_h)d">%(episode_card_focused)s
+                    <focusedlayout width="%(episode_item)d" height="%(episode_h)d">%(episode_card_focused)s
                     </focusedlayout>
                 </control>
             </control>
@@ -640,9 +642,9 @@ def build():
                     <onclick>Dialog.Close(movieinformation)</onclick>
                     <!-- $INFO, not a $VAR: Kodi reads a $VAR here only when the page opens. -->
                     <content target="videos">$INFO[Container(65).ListItem.FolderPath]</content>
-                    <itemlayout width="400" height="%(episode_h)d">%(season_card)s
+                    <itemlayout width="%(episode_item)d" height="%(episode_h)d">%(season_card)s
                     </itemlayout>
-                    <focusedlayout width="400" height="%(episode_h)d">%(season_card_focused)s
+                    <focusedlayout width="%(episode_item)d" height="%(episode_h)d">%(season_card_focused)s
                     </focusedlayout>
                 </control>
             </control>
@@ -941,7 +943,7 @@ def build():
        'has_facts': HAS_FACTS, 'details_h': SECTION_H, 'details_rows': details_rows(),
        'details_x': SAFE_X - 28, 'details_w': DETAILS_W + 56, 'details_rows_h': DETAILS_TOP - 64 + FACT_H * MAX_FACTS + 14,
        'details_up': details_up(), 'page_copies': page_copies(),
-       'lift': 64, 'has_videos': HAS_VIDEOS, 'videos_h': SECTION_H, 'video_play': video_play(),
+       'lift': LIFT, 'has_videos': HAS_VIDEOS, 'videos_h': SECTION_H, 'video_play': video_play(),
        'video_item_w': VIDEO_W + 40, 'video_item_h': VIDEO_H + 12 + 84,
        'video_card': video_card(False), 'video_card_focused': video_card(True),
        'similar_item_w': POSTER['width'] + POSTER['gap'], 'similar_item_h': POSTER['height'] + 12 + 76,
@@ -954,8 +956,8 @@ def build():
        'has_season': 'Integer.IsGreater(Container(64).NumItems,0)', 'episode_pills': EPISODE_PILLS,
        'episode_season': season(False, 65), 'episode_season_focused': season(True, 65),
        'season_card': episode_card(False, 64), 'season_card_focused': episode_card(True, 64, CURRENT),
-       'request': '!String.IsEmpty(ListItem.Property(silo.request.tmdb))', 'episode': episode, 'show': SHOW, 'has_next': HAS_NEXT, 'next_path': NEXT_EPISODE, 'lower_top': LOWER_TOP, 'lower_h': 1080 - LOWER_TOP,
-       'episodes_h': SECTION_H, 'episode_h': EPISODE_H, 'cast_h': SECTION_H,
+       'request': '!String.IsEmpty(ListItem.Property(silo.request.tmdb))', 'episode': episode, 'show': SHOW, 'has_next': HAS_NEXT, 'next_path': NEXT_EPISODE, 'lower_top': LOWER_TOP, 'lower_h': SECTION_H,
+       'episodes_h': SECTION_H, 'episode_h': EPISODE_H, 'episode_item': EPISODE_ITEM, 'cast_h': SECTION_H,
        'season': season(False), 'season_focused': season(True),
        'episode_card': episode_card(False), 'episode_card_focused': episode_card(True)}
 
@@ -987,11 +989,20 @@ NEXT_EPISODE = 'videodb://tvshows/titles/$INFO[ListItem.DBID]/-1/?xsp=' + quote(
                        {'field': 'season', 'operator': 'greaterthan', 'value': ['0']}]}},
     separators=(',', ':')), safe='')
 LOWER_TOP = 676
-# An episode card: a 360x202 still, then "S1 E2 · Title" and its runtime.
-EPISODE_H = 202 + 12 + 76
+# An episode card: a still as Silo's Apple TV app's (480x270, 54 apart), then
+# "S1 E2 · Title" and its runtime. Taller than the column shows: the page
+# slides up (LIFT) while a show's seasons or episodes have focus.
+EPISODE_W, EPISODE_STILL_H = 480, 270
+EPISODE_ITEM = EPISODE_W + 54
+EPISODE_H = EPISODE_STILL_H + 12 + 76
+# How far the page slides up while a lower row that reaches the screen's edge
+# has focus.
+LIFT = 64
 # Each section below the actions is exactly as tall as the column, so the
-# column scrolls a whole section at a time: no strip of the one above.
-SECTION_H = 1080 - LOWER_TOP
+# column scrolls a whole section at a time: no strip of the one above. Both
+# reach LIFT below the screen: the column clips what it shows and slides up
+# with the page, so slid up it still reaches the screen's bottom edge.
+SECTION_H = 1080 - LOWER_TOP + LIFT
 
 
 # The Details section (KodiConnectForSilo's pagefacts: six facts at most).
@@ -1153,12 +1164,12 @@ def episode_title(scroll, visible):
     """An episode card's "S1 E1 · Title": scrolling only while its row has focus."""
     return '''
                         <control type="label">
-                            <left>6</left><top>222</top>
-                            <width>360</width><height>34</height>
+                            <left>6</left><top>%(top)d</top>
+                            <width>%(w)d</width><height>34</height>
                             <font>silo_card_title</font>
                             <textcolor>%(text)s</textcolor>
                             <label>$VAR[SiloEpisodeCode]$INFO[ListItem.Title, · ,]</label>%(scroll)s%(visible)s
-                        </control>''' % {'text': TEXT,
+                        </control>''' % {'text': TEXT, 'top': EPISODE_STILL_H + 20, 'w': EPISODE_W,
                                          'scroll': '\n                            <scroll>true</scroll><scrollspeed>50</scrollspeed>'
                                                    '<scrollsuffix>     ·     </scrollsuffix>' if scroll else '',
                                          'visible': '\n                            <visible>%s</visible>' % visible if visible else ''}
@@ -1171,24 +1182,24 @@ def episode_card(focused, list_id=61, current='String.IsEqual(ListItem.DBID,Cont
     lit = 'Control.HasFocus(%d)' % list_id
     zoom = focus_zoom(lit) if focused else ''
     # Focus as on Silo's Apple TV app; Silo's current episode keeps the rim alone.
-    sheen = (focus_sheen(360, 202, 'silo/card_landscape_mask.png', 'silo/card_landscape_rim.png', lit) + '''
+    sheen = (focus_sheen(EPISODE_W, EPISODE_STILL_H, 'silo/card_landscape_mask.png', 'silo/card_landscape_rim.png', lit) + '''
                         <control type="image">
                             <left>6</left><top>6</top>
-                            <width>360</width><height>202</height>
+                            <width>%d</width><height>%d</height>
                             <texture colordiffuse="33FFFFFF">silo/card_landscape_rim.png</texture>
                             <visible>!%s + %s</visible>
-                        </control>''' % (lit, current)) if focused else ''
+                        </control>''' % (EPISODE_W, EPISODE_STILL_H, lit, current)) if focused else ''
     return '''
                     <control type="group">%(zoom)s
                         <control type="image">
                             <left>6</left><top>6</top>
-                            <width>360</width><height>202</height>
+                            <width>%(w)d</width><height>%(h)d</height>
                             <aspectratio>scale</aspectratio>
                             <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="DefaultTVShows.png">$INFO[ListItem.Art(thumb)]</texture>
                         </control>
                         <control type="progress">
-                            <left>18</left><top>192</top>
-                            <width>336</width><height>6</height>
+                            <left>18</left><top>%(bar_top)d</top>
+                            <width>%(bar_w)d</width><height>6</height>
                             <info>ListItem.PercentPlayed</info>
                             <texturebg colordiffuse="66FFFFFF">colors/white.png</texturebg>
                             <midtexture colordiffuse="%(text)s">colors/white.png</midtexture>
@@ -1197,14 +1208,16 @@ def episode_card(focused, list_id=61, current='String.IsEqual(ListItem.DBID,Cont
 %(sheen)s%(watched)s
 %(titles)s
                         <control type="label">
-                            <left>6</left><top>256</top>
-                            <width>360</width><height>30</height>
+                            <left>6</left><top>%(meta_top)d</top>
+                            <width>%(w)d</width><height>30</height>
                             <font>silo_detail</font>
                             <textcolor>%(hint)s</textcolor>
                             <label>$INFO[ListItem.Art(siloaired)]$INFO[ListItem.Duration(mins), · , min]</label>
                         </control>
                     </control>''' % {'hint': HINT_DIM, 'zoom': zoom, 'sheen': sheen, 'text': TEXT, 
-                                         'watched': watched_mark(360, 202, 'silo/card_landscape_mask.png', 'Integer.IsGreater(ListItem.PlayCount,0)',
+                                         'w': EPISODE_W, 'h': EPISODE_STILL_H, 'bar_top': EPISODE_STILL_H - 10,
+                                         'bar_w': EPISODE_W - 24, 'meta_top': EPISODE_STILL_H + 54,
+                                         'watched': watched_mark(EPISODE_W, EPISODE_STILL_H, 'silo/card_landscape_mask.png', 'Integer.IsGreater(ListItem.PlayCount,0)',
                                                                 lit if focused else ''),
                                          'titles': ''.join(episode_title(scroll, visible) for scroll, visible in
                                                            (((True, lit), (False, '!' + lit)) if focused else ((False, ''),)))}

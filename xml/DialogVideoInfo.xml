@@ -86,9 +86,10 @@
 
         <control type="group">
             <left>88</left><top>100</top>
-            <!-- The box set, Trailers &amp; More, More Like This and Also In fill the screen
-                 to its edge: the page slides up so a focused poster's title and year stay on screen. -->
-            <animation effect="slide" end="0,-64" time="300" tween="cubic" easing="out" condition="Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72)">Conditional</animation>
+            <!-- A show's seasons and episodes, the box set, Trailers &amp; More, More Like This
+                 and Also In fill the screen to its edge: the page slides up so a focused
+                 card's title and year stay on screen. -->
+            <animation effect="slide" end="0,-64" time="300" tween="cubic" easing="out" condition="Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72)">Conditional</animation>
             <!-- Logo, or the title in text. -->
             <control type="image">
                 <width>820</width><height>160</height>
@@ -1268,10 +1269,11 @@
              the column scrolls to whichever has focus. -->
         <control type="grouplist" id="7000">
             <top>676</top>
-            <!-- The box set, Trailers &amp; More, More Like This and Also In fill the screen
-                 to its edge: the page slides up so a focused poster's title and year stay on screen. -->
-            <animation effect="slide" end="0,-64" time="300" tween="cubic" easing="out" condition="Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72)">Conditional</animation>
-            <width>1920</width><height>404</height>
+            <!-- A show's seasons and episodes, the box set, Trailers &amp; More, More Like This
+                 and Also In fill the screen to its edge: the page slides up so a focused
+                 card's title and year stay on screen. -->
+            <animation effect="slide" end="0,-64" time="300" tween="cubic" easing="out" condition="Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72)">Conditional</animation>
+            <width>1920</width><height>468</height>
             <orientation>vertical</orientation>
             <itemgap>0</itemgap>
             <scrolltime tween="cubic" easing="out">300</scrolltime>
@@ -1291,7 +1293,7 @@
             </control>
             <!-- Seasons (Kodi's own season folders), then the chosen season's episodes. -->
             <control type="group">
-                <height>404</height>
+                <height>468</height>
                 <visible>[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]</visible>
                 <control type="list" id="60">
                     <left>82</left><top>0</top>
@@ -1345,7 +1347,7 @@
                 </control>
                 <control type="list" id="61">
                     <left>82</left><top>76</top>
-                    <width>1838</width><height>290</height>
+                    <width>1838</width><height>358</height>
                     <orientation>horizontal</orientation>
                     <animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(61).ListItem.TVShowTitle,ListItem.Title)">Conditional</animation>
                     <onup>60</onup>
@@ -1361,17 +1363,17 @@
                     <onclick condition="!ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
                     <onclick>Dialog.Close(movieinformation)</onclick>
                     <content target="videos">$INFO[Container(60).ListItem.FolderPath]</content>
-                    <itemlayout width="400" height="290">
+                    <itemlayout width="534" height="358">
                     <control type="group">
                         <control type="image">
                             <left>6</left><top>6</top>
-                            <width>360</width><height>202</height>
+                            <width>480</width><height>270</height>
                             <aspectratio>scale</aspectratio>
                             <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="DefaultTVShows.png">$INFO[ListItem.Art(thumb)]</texture>
                         </control>
                         <control type="progress">
-                            <left>18</left><top>192</top>
-                            <width>336</width><height>6</height>
+                            <left>18</left><top>260</top>
+                            <width>456</width><height>6</height>
                             <info>ListItem.PercentPlayed</info>
                             <texturebg colordiffuse="66FFFFFF">colors/white.png</texturebg>
                             <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
@@ -1380,13 +1382,13 @@
 
                         <control type="image">
                             <left>6</left><top>6</top>
-                            <width>360</width><height>202</height>
+                            <width>480</width><height>270</height>
                             <texture diffuse="silo/card_landscape_mask.png" colordiffuse="99000000">colors/white.png</texture>
                             <visible>[Integer.IsGreater(ListItem.PlayCount,0)]</visible>
                             <animation effect="fade" time="160">VisibleChange</animation>
                         </control>
                         <control type="group">
-                            <left>316</left><top>16</top>
+                            <left>436</left><top>16</top>
                             <visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
                             <control type="image">
                                 <width>40</width><height>40</height>
@@ -1399,33 +1401,33 @@
                         </control>
 
                         <control type="label">
-                            <left>6</left><top>222</top>
-                            <width>360</width><height>34</height>
+                            <left>6</left><top>290</top>
+                            <width>480</width><height>34</height>
                             <font>silo_card_title</font>
                             <textcolor>FFEDEDED</textcolor>
                             <label>$VAR[SiloEpisodeCode]$INFO[ListItem.Title, · ,]</label>
                         </control>
                         <control type="label">
-                            <left>6</left><top>256</top>
-                            <width>360</width><height>30</height>
+                            <left>6</left><top>324</top>
+                            <width>480</width><height>30</height>
                             <font>silo_detail</font>
                             <textcolor>99EDEDED</textcolor>
                             <label>$INFO[ListItem.Art(siloaired)]$INFO[ListItem.Duration(mins), · , min]</label>
                         </control>
                     </control>
                     </itemlayout>
-                    <focusedlayout width="400" height="290">
+                    <focusedlayout width="534" height="358">
                     <control type="group">
                         <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(61)">Conditional</animation>
                         <control type="image">
                             <left>6</left><top>6</top>
-                            <width>360</width><height>202</height>
+                            <width>480</width><height>270</height>
                             <aspectratio>scale</aspectratio>
                             <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="DefaultTVShows.png">$INFO[ListItem.Art(thumb)]</texture>
                         </control>
                         <control type="progress">
-                            <left>18</left><top>192</top>
-                            <width>336</width><height>6</height>
+                            <left>18</left><top>260</top>
+                            <width>456</width><height>6</height>
                             <info>ListItem.PercentPlayed</info>
                             <texturebg colordiffuse="66FFFFFF">colors/white.png</texturebg>
                             <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
@@ -1436,29 +1438,29 @@
                             <left>6</left><top>6</top>
                             <visible>Control.HasFocus(61)</visible>
                             <control type="image">
-                                <width>360</width><height>202</height>
+                                <width>480</width><height>270</height>
                                 <texture diffuse="silo/card_landscape_mask.png" colordiffuse="0FFFFFFF">colors/white.png</texture>
                             </control>
                             <control type="image">
-                                <width>360</width><height>202</height>
+                                <width>480</width><height>270</height>
                                 <texture colordiffuse="33FFFFFF">silo/card_landscape_rim.png</texture>
                             </control>
                         </control>
                         <control type="image">
                             <left>6</left><top>6</top>
-                            <width>360</width><height>202</height>
+                            <width>480</width><height>270</height>
                             <texture colordiffuse="33FFFFFF">silo/card_landscape_rim.png</texture>
                             <visible>!Control.HasFocus(61) + String.IsEqual(ListItem.DBID,Container(62).ListItem.DBID)</visible>
                         </control>
                         <control type="image">
                             <left>6</left><top>6</top>
-                            <width>360</width><height>202</height>
+                            <width>480</width><height>270</height>
                             <texture diffuse="silo/card_landscape_mask.png" colordiffuse="99000000">colors/white.png</texture>
                             <visible>[Integer.IsGreater(ListItem.PlayCount,0)] + !Control.HasFocus(61)</visible>
                             <animation effect="fade" time="160">VisibleChange</animation>
                         </control>
                         <control type="group">
-                            <left>316</left><top>16</top>
+                            <left>436</left><top>16</top>
                             <visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
                             <control type="image">
                                 <width>40</width><height>40</height>
@@ -1471,8 +1473,8 @@
                         </control>
 
                         <control type="label">
-                            <left>6</left><top>222</top>
-                            <width>360</width><height>34</height>
+                            <left>6</left><top>290</top>
+                            <width>480</width><height>34</height>
                             <font>silo_card_title</font>
                             <textcolor>FFEDEDED</textcolor>
                             <label>$VAR[SiloEpisodeCode]$INFO[ListItem.Title, · ,]</label>
@@ -1480,16 +1482,16 @@
                             <visible>Control.HasFocus(61)</visible>
                         </control>
                         <control type="label">
-                            <left>6</left><top>222</top>
-                            <width>360</width><height>34</height>
+                            <left>6</left><top>290</top>
+                            <width>480</width><height>34</height>
                             <font>silo_card_title</font>
                             <textcolor>FFEDEDED</textcolor>
                             <label>$VAR[SiloEpisodeCode]$INFO[ListItem.Title, · ,]</label>
                             <visible>!Control.HasFocus(61)</visible>
                         </control>
                         <control type="label">
-                            <left>6</left><top>256</top>
-                            <width>360</width><height>30</height>
+                            <left>6</left><top>324</top>
+                            <width>480</width><height>30</height>
                             <font>silo_detail</font>
                             <textcolor>99EDEDED</textcolor>
                             <label>$INFO[ListItem.Art(siloaired)]$INFO[ListItem.Duration(mins), · , min]</label>
@@ -1500,7 +1502,7 @@
             </control>
             <!-- An episode: the rest of its season, as in Silo, on the current one. -->
             <control type="group">
-                <height>404</height>
+                <height>468</height>
                 <!-- Shown while the pills load too: the rail loads from them, and Kodi
                      doesn't load a list inside a hidden group. -->
                 <visible>String.IsEqual(ListItem.DBType,episode) + [Integer.IsGreater(Container(64).NumItems,0) | Container(64).IsUpdating | Integer.IsGreater(Container(65).NumItems,0) | Container(65).IsUpdating]</visible>
@@ -1588,7 +1590,7 @@
                 <control type="list" id="64">
                     <visible>String.IsEqual(ListItem.DBType,episode)</visible>
                     <left>82</left><top>76</top>
-                    <width>1838</width><height>290</height>
+                    <width>1838</width><height>358</height>
                     <orientation>horizontal</orientation>
                     <onup condition="[Integer.IsGreater(Container(65).NumItems,1) | Container(65).IsUpdating]">65</onup>
                     <onup condition="![Integer.IsGreater(Container(65).NumItems,1) | Container(65).IsUpdating]">5000</onup>
@@ -1605,17 +1607,17 @@
                     <onclick>Dialog.Close(movieinformation)</onclick>
                     <!-- $INFO, not a $VAR: Kodi reads a $VAR here only when the page opens. -->
                     <content target="videos">$INFO[Container(65).ListItem.FolderPath]</content>
-                    <itemlayout width="400" height="290">
+                    <itemlayout width="534" height="358">
                     <control type="group">
                         <control type="image">
                             <left>6</left><top>6</top>
-                            <width>360</width><height>202</height>
+                            <width>480</width><height>270</height>
                             <aspectratio>scale</aspectratio>
                             <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="DefaultTVShows.png">$INFO[ListItem.Art(thumb)]</texture>
                         </control>
                         <control type="progress">
-                            <left>18</left><top>192</top>
-                            <width>336</width><height>6</height>
+                            <left>18</left><top>260</top>
+                            <width>456</width><height>6</height>
                             <info>ListItem.PercentPlayed</info>
                             <texturebg colordiffuse="66FFFFFF">colors/white.png</texturebg>
                             <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
@@ -1624,13 +1626,13 @@
 
                         <control type="image">
                             <left>6</left><top>6</top>
-                            <width>360</width><height>202</height>
+                            <width>480</width><height>270</height>
                             <texture diffuse="silo/card_landscape_mask.png" colordiffuse="99000000">colors/white.png</texture>
                             <visible>[Integer.IsGreater(ListItem.PlayCount,0)]</visible>
                             <animation effect="fade" time="160">VisibleChange</animation>
                         </control>
                         <control type="group">
-                            <left>316</left><top>16</top>
+                            <left>436</left><top>16</top>
                             <visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
                             <control type="image">
                                 <width>40</width><height>40</height>
@@ -1643,33 +1645,33 @@
                         </control>
 
                         <control type="label">
-                            <left>6</left><top>222</top>
-                            <width>360</width><height>34</height>
+                            <left>6</left><top>290</top>
+                            <width>480</width><height>34</height>
                             <font>silo_card_title</font>
                             <textcolor>FFEDEDED</textcolor>
                             <label>$VAR[SiloEpisodeCode]$INFO[ListItem.Title, · ,]</label>
                         </control>
                         <control type="label">
-                            <left>6</left><top>256</top>
-                            <width>360</width><height>30</height>
+                            <left>6</left><top>324</top>
+                            <width>480</width><height>30</height>
                             <font>silo_detail</font>
                             <textcolor>99EDEDED</textcolor>
                             <label>$INFO[ListItem.Art(siloaired)]$INFO[ListItem.Duration(mins), · , min]</label>
                         </control>
                     </control>
                     </itemlayout>
-                    <focusedlayout width="400" height="290">
+                    <focusedlayout width="534" height="358">
                     <control type="group">
                         <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(64)">Conditional</animation>
                         <control type="image">
                             <left>6</left><top>6</top>
-                            <width>360</width><height>202</height>
+                            <width>480</width><height>270</height>
                             <aspectratio>scale</aspectratio>
                             <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="DefaultTVShows.png">$INFO[ListItem.Art(thumb)]</texture>
                         </control>
                         <control type="progress">
-                            <left>18</left><top>192</top>
-                            <width>336</width><height>6</height>
+                            <left>18</left><top>260</top>
+                            <width>456</width><height>6</height>
                             <info>ListItem.PercentPlayed</info>
                             <texturebg colordiffuse="66FFFFFF">colors/white.png</texturebg>
                             <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
@@ -1680,29 +1682,29 @@
                             <left>6</left><top>6</top>
                             <visible>Control.HasFocus(64)</visible>
                             <control type="image">
-                                <width>360</width><height>202</height>
+                                <width>480</width><height>270</height>
                                 <texture diffuse="silo/card_landscape_mask.png" colordiffuse="0FFFFFFF">colors/white.png</texture>
                             </control>
                             <control type="image">
-                                <width>360</width><height>202</height>
+                                <width>480</width><height>270</height>
                                 <texture colordiffuse="33FFFFFF">silo/card_landscape_rim.png</texture>
                             </control>
                         </control>
                         <control type="image">
                             <left>6</left><top>6</top>
-                            <width>360</width><height>202</height>
+                            <width>480</width><height>270</height>
                             <texture colordiffuse="33FFFFFF">silo/card_landscape_rim.png</texture>
                             <visible>!Control.HasFocus(64) + String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.episode_id))</visible>
                         </control>
                         <control type="image">
                             <left>6</left><top>6</top>
-                            <width>360</width><height>202</height>
+                            <width>480</width><height>270</height>
                             <texture diffuse="silo/card_landscape_mask.png" colordiffuse="99000000">colors/white.png</texture>
                             <visible>[Integer.IsGreater(ListItem.PlayCount,0)] + !Control.HasFocus(64)</visible>
                             <animation effect="fade" time="160">VisibleChange</animation>
                         </control>
                         <control type="group">
-                            <left>316</left><top>16</top>
+                            <left>436</left><top>16</top>
                             <visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
                             <control type="image">
                                 <width>40</width><height>40</height>
@@ -1715,8 +1717,8 @@
                         </control>
 
                         <control type="label">
-                            <left>6</left><top>222</top>
-                            <width>360</width><height>34</height>
+                            <left>6</left><top>290</top>
+                            <width>480</width><height>34</height>
                             <font>silo_card_title</font>
                             <textcolor>FFEDEDED</textcolor>
                             <label>$VAR[SiloEpisodeCode]$INFO[ListItem.Title, · ,]</label>
@@ -1724,16 +1726,16 @@
                             <visible>Control.HasFocus(64)</visible>
                         </control>
                         <control type="label">
-                            <left>6</left><top>222</top>
-                            <width>360</width><height>34</height>
+                            <left>6</left><top>290</top>
+                            <width>480</width><height>34</height>
                             <font>silo_card_title</font>
                             <textcolor>FFEDEDED</textcolor>
                             <label>$VAR[SiloEpisodeCode]$INFO[ListItem.Title, · ,]</label>
                             <visible>!Control.HasFocus(64)</visible>
                         </control>
                         <control type="label">
-                            <left>6</left><top>256</top>
-                            <width>360</width><height>30</height>
+                            <left>6</left><top>324</top>
+                            <width>480</width><height>30</height>
                             <font>silo_detail</font>
                             <textcolor>99EDEDED</textcolor>
                             <label>$INFO[ListItem.Art(siloaired)]$INFO[ListItem.Duration(mins), · , min]</label>
@@ -1745,7 +1747,7 @@
             <!-- A box set's films in release order: on its page ("Movies") and on
                  each film's (the box set's name), the film itself outlined. -->
             <control type="group">
-                <height>404</height>
+                <height>468</height>
                 <visible>!String.IsEmpty(ListItem.Property(silo.set_id))</visible>
                 <control type="label">
                     <left>88</left>
@@ -1793,7 +1795,7 @@
             </control>
             <!-- Cast & crew: Kodi fills list 50. -->
             <control type="group">
-                <height>404</height>
+                <height>468</height>
                 <!-- From the title's own cast, not list 50's items: Kodi doesn't
                      refresh a list inside a hidden group. -->
                 <visible>Integer.IsGreater(Container(70).NumItems,0) | !String.IsEmpty(ListItem.Cast)</visible>
@@ -1880,7 +1882,7 @@
             <!-- Trailers & More: the title's YouTube videos from Silo (KodiConnectForSilo),
                  as Silo's Apple TV app; one plays as the Trailer button's does. -->
             <control type="group">
-                <height>404</height>
+                <height>468</height>
                 <visible>Integer.IsGreater(Container(71).NumItems,0) | Container(71).IsUpdating</visible>
                 <control type="label">
                     <left>88</left>
@@ -1991,7 +1993,7 @@
                  sorts with the caller's), and listed all 427 dramas, fetching
                  each one's art. -->
             <control type="group">
-                <height>404</height>
+                <height>468</height>
                 <visible>Integer.IsGreater(Container(63).NumItems,0) | Container(63).IsUpdating</visible>
                 <control type="label">
                     <left>88</left>
@@ -2036,7 +2038,7 @@
                  title page lists them (KodiConnectForSilo's also_in); one opens
                  the collection's titles. -->
             <control type="group">
-                <height>404</height>
+                <height>468</height>
                 <visible>Integer.IsGreater(Container(72).NumItems,0) | Container(72).IsUpdating</visible>
                 <control type="label">
                     <left>88</left>
@@ -2073,7 +2075,7 @@
                  studio or network, country, release (KodiConnectForSilo's silo.fact.*).
                  One quiet button over it, so the column can scroll to it. -->
             <control type="group">
-                <height>404</height>
+                <height>468</height>
                 <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))</visible>
                 <control type="label">
                     <left>88</left>
