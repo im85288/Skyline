@@ -1810,6 +1810,26 @@ def youtube_return():
                   % (shown, YOUTUBE_RETURNED, leave, shown, YOUTUBE_LEAVE))
 
 
+RELAYOUT = 'silo.relayout'
+
+
+def relayout_timer():
+    """A skin timer (xml/Timers.xml): after youtube_return_timer moved silo.row away from every row,
+    put it back on the focused row (or clear it, the first rows' state, when focus is on the bar), so
+    the rows' near layouts are chosen again and Kodi draws their cards."""
+    relayout = prop(RELAYOUT)
+    on_row = 'Integer.IsGreater(System.CurrentControlId,4999) + Integer.IsLess(System.CurrentControlId,6000)'
+    return ('    <timer>\n'
+            '        <name>silo_row_relayout</name>\n'
+            '        <description>Rows drawn afresh after the YouTube screen (tools/build_home.py)</description>\n'
+            '        <start>Window.IsActive(home) + String.IsEqual(%s,1)</start>\n'
+            '        <stop>true</stop>\n'
+            '        <onstop condition="%s">SetProperty(silo.row,$INFO[System.CurrentControlId],home)</onstop>\n'
+            '        <onstop condition="![%s]">ClearProperty(silo.row,home)</onstop>\n'
+            '        <onstop>ClearProperty(%s,home)</onstop>\n'
+            '    </timer>\n' % (relayout, on_row, on_row, RELAYOUT))
+
+
 def youtube_return_timer():
     """A skin timer (xml/Timers.xml), once Home is up after the YouTube screen: should focus have landed
     on a row of another page than the one chosen (Kodi restores Home's focus after its <onload>, to the
@@ -1826,6 +1846,12 @@ def youtube_return_timer():
                  % (returned, control_id, prop('silo.row'), prop('silo.row'), 50 + index))
         actions += ('        <onstop condition="%s">SetFocus(%d)</onstop>\n'
                     '        <onstop condition="%s">Action(Select,10000)</onstop>\n' % (wrong, control_id, wrong))
+    # Then the rows are laid out afresh (silo_row_relayout): a row scrolled along when the YouTube screen
+    # opened came back with no cards drawn (Kodi kept its items, R.J. Decker's had focus, but drew none)
+    # until focus left it and came back. Its layout changing does it: silo.row away from every row here,
+    # back on the focused row in the next timer round, frames later.
+    actions += ('        <onstop>SetProperty(%s,1,home)</onstop>\n'
+                '        <onstop>SetProperty(silo.row,relayout,home)</onstop>\n' % RELAYOUT)
     return ('    <timer>\n'
             '        <name>silo_youtube_return</name>\n'
             '        <description>Back from the YouTube screen\'s bar: the chosen page\'s rows have focus (tools/build_home.py)</description>\n'
@@ -3139,7 +3165,7 @@ def first_row_timer():
             '        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(%s),1) | !Window.IsActive(home) | '
             '!String.IsEmpty(%s)</stop>\n%s'
             '    </timer>\n' % (name, prop('silo.row'), ' | '.join(ready), name, prop('silo.row'), ''.join(focus))
-            + splash_timer() + youtube_return_timer() + youtube_leave_timers() + TIMER_END)
+            + splash_timer() + youtube_return_timer() + relayout_timer() + youtube_leave_timers() + TIMER_END)
 
 
 SPLASH_MAX = 20  # seconds: the splash never holds longer, whatever happens
