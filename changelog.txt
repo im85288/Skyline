@@ -1,3 +1,9 @@
+[B]0.60.0[/B]
+• TV page: a Multiview button after Sports opens a page with 2 to 4 TV channels at once: side by side (a grid of 4) or Spotlight (one big, the rest down the side); the focused tile shows its channel's logo top left and the sound follows it
+• Multiview's Channels: every TV channel with what's on now and a tick on each chosen one; it stops at the IPTV account's connections and says so
+• OK on a tile plays that channel full screen; Back returns to Multiview
+• Needs KodiConnectForSilo 0.62.0 and the IPTV playlist server's Multiview
+
 [B]0.59.0[/B]
 • Home: the bar's house button opens a full-screen page in place of the side panel: battery, Predbat's action now and next, today's bill, Predbat's plan as a chart (Charge blue, Hold grey, Export purple) with each time's forecast, power now, used today, heating and hot water, and the car; the weather beside the clock; alerts in amber
 • Needs KodiConnectForSilo 0.61.0 and its camera server's plan chart
