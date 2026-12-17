@@ -1,3 +1,6 @@
+[B]0.57.1[/B]
+• Info page: Play for a season whose first episodes are missing plays its first episode you have, not the missing ones' card
+
 [B]0.57.0[/B]
 • Info page: a season's episode row also shows the episodes you don't have: UPCOMING with the day they air, MISSING with the date they aired, a long run of missing ones as one card; OK on a missing one offers to request the season
 • Info page: episode stills at Silo's Apple TV size (480 wide), with the page sliding up so their dates stay on screen
