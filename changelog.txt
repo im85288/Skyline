@@ -1,3 +1,10 @@
+[B]0.58.0[/B]
+• Home: Continue Watching cards from BBC iPlayer and YouTube carry their service's badge (KodiConnectForSilo 0.60.0 merges them into the row)
+• Home panel: a house button on the bar, beside Cameras, opens a panel with the battery, power use and price, today's cost, hot water, outside, free electricity and the car (shown when KodiConnectForSilo's camera server has the house's values)
+• Bar: centred in the room left of the clock, so a full bar no longer runs under the time
+• Home: a row scrolled along before opening YouTube showed no cards when you came back with the bar; it's drawn again
+• Needs KodiConnectForSilo 0.60.0
+
 [B]0.57.1[/B]
 • Info page: Play for a season whose first episodes are missing plays its first episode you have, not the missing ones' card
 
