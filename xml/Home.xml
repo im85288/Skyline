@@ -130,10 +130,13 @@
                 <fadetime>240</fadetime>
                 <texture background="true">$VAR[SiloLogoArt]</texture>
             </control>
+            <!-- The name where there's no logo, ending where a logo does (y 360).
+                 Kodi has no aligny bottom for a label (it draws from the top),
+                 so the box is one line high, set just above the info line. -->
             <control type="label">
-                <top>190</top>
-                <width>1100</width><height>170</height>
-                <aligny>bottom</aligny>
+                <top>262</top>
+                <width>1100</width><height>98</height>
+                <aligny>center</aligny>
                 <font>silo_title</font>
                 <textcolor>FFEDEDED</textcolor>
                 <label>$VAR[SiloTitle]</label>
