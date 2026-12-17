@@ -167,7 +167,7 @@ def build():
          scrolls it back up; the button then gives the page its first focus. -->
     <onload>SetFocus(7001)</onload>
     <onload>SetProperty(silo.tint,$INFO[ListItem.Property(silo.tint)],movieinformation)</onload>
-    <onload>SetProperty(silo.content_id,$INFO[ListItem.Property(silo.content_id)],movieinformation)</onload>
+%(page_copies)s    <onload>SetProperty(silo.content_id,$INFO[ListItem.Property(silo.content_id)],movieinformation)</onload>
     <!-- For Trailers & More, where ListItem is the video: the page's own title and art. -->
     <!-- KodiConnectForSilo's token for this page: Back (window 1194) goes back along
          its trail of pages only from the page that token names (infotrail.py). -->
@@ -188,13 +188,35 @@ def build():
             <left>0</left><top>0</top><width>1920</width><height>1080</height>
             <texture colordiffuse="%(background)s">colors/white.png</texture>
         </control>
-        <!-- Silo's ambient wash in the title's colour (widget items carry it). -->
+        <!-- Silo's ambient wash in the title's colour, for a page without the
+             backdrop's colours below (a widget item carries only silo.tint). -->
         <control type="image">
             <left>0</left><top>0</top><width>1920</width><height>1080</height>
             <!-- The page's own copy: with another dialog over it (More's menu), ListItem
                  is that dialog's, and an empty colour would draw the wash white. -->
             <texture colordiffuse="$INFO[Window(movieinformation).Property(silo.tint)]">silo/tint_wash.png</texture>
-            <visible>!String.IsEmpty(Window(movieinformation).Property(silo.tint))</visible>
+            <visible>!String.IsEmpty(Window(movieinformation).Property(silo.tint)) + String.IsEmpty(Window(movieinformation).Property(silo.tint.base))</visible>
+        </control>
+        <!-- The page as Silo's Apple TV app colours it (TVDetailPageSurface), from the
+             backdrop (KodiConnectForSilo's pagefacts): its average colour over the dark
+             page, a glow of its most vivid hue under the artwork, and one of its shadows
+             at the bottom left. Each colour carries its strength (42%%, 30%%, 55%%). -->
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="$INFO[Window(movieinformation).Property(silo.tint.base)]">colors/white.png</texture>
+            <visible>!String.IsEmpty(Window(movieinformation).Property(silo.tint.base))</visible>
+        </control>
+        <control type="image">
+            <!-- Centred 70%% across the foot of the screen, reaching 30%% of it. -->
+            <left>768</left><top>756</top><width>1152</width><height>648</height>
+            <texture colordiffuse="$INFO[Window(movieinformation).Property(silo.tint.accent)]">silo/glow_radial.png</texture>
+            <visible>!String.IsEmpty(Window(movieinformation).Property(silo.tint.accent))</visible>
+        </control>
+        <control type="image">
+            <!-- Centred on the bottom-left corner, reaching 42%% of the screen. -->
+            <left>-806</left><top>626</top><width>1612</width><height>908</height>
+            <texture colordiffuse="$INFO[Window(movieinformation).Property(silo.tint.shadow)]">silo/glow_radial.png</texture>
+            <visible>!String.IsEmpty(Window(movieinformation).Property(silo.tint.shadow))</visible>
         </control>
         <control type="image">
             <!-- 16:9 like the artwork, so Kodi draws it whole: cropped to fit,
@@ -548,6 +570,9 @@ def build():
                     <onup>60</onup>
                     <ondown condition="Integer.IsGreater(Container(70).NumItems,0)">70</ondown>
                     <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + %(has_videos)s">71</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + %(has_similar)s">63</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + !%(has_similar)s + %(has_also)s">72</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + !%(has_similar)s + !%(has_also)s + %(has_facts)s">7090</ondown>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <!-- As the Play button: resume where it was left, else from the start
                          (a bare PlayMedia raised Kodi's Resume from... / Play from beginning). -->
@@ -604,7 +629,9 @@ def build():
                     <onup condition="!%(episode_pills)s">5000</onup>
                     <ondown condition="Integer.IsGreater(Container(70).NumItems,0)">70</ondown>
                     <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + %(has_videos)s">71</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s">63</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + %(has_similar)s">63</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + !%(has_similar)s + %(has_also)s">72</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + !%(has_similar)s + !%(has_also)s + %(has_facts)s">7090</ondown>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <!-- As the Play button: resume where it was left, else from the start
                          (a bare PlayMedia raised Kodi's Resume from... / Play from beginning). -->
@@ -640,6 +667,8 @@ def build():
                     <ondown condition="Integer.IsGreater(Container(70).NumItems,0)">70</ondown>
                     <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + %(has_videos)s">71</ondown>
                     <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + %(has_similar)s">63</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + !%(has_similar)s + %(has_also)s">72</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + !%(has_similar)s + !%(has_also)s + %(has_facts)s">7090</ondown>
                     <!-- Another film: this page closes and KodiConnectForSilo opens its page. -->
                     <onclick condition="!String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) | %(box_set_page)s">SetProperty(silo.from_rail,1,home)</onclick>
                     <!-- Where it was picked, for Back from its page (KodiConnectForSilo's infotrail). -->
@@ -684,6 +713,7 @@ def build():
                     <ondown condition="%(has_videos)s">71</ondown>
                     <ondown condition="!%(has_videos)s + %(has_similar)s">63</ondown>
                     <ondown condition="!%(has_videos)s + !%(has_similar)s + %(has_also)s">72</ondown>
+                    <ondown condition="!%(has_videos)s + !%(has_similar)s + !%(has_also)s + %(has_facts)s">7090</ondown>
                     <itemlayout width="220" height="280">%(person)s
                     </itemlayout>
                     <focusedlayout width="220" height="280">%(person_focused)s
@@ -713,7 +743,8 @@ def build():
                     <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + %(box_row)s">66</onup>
                     <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(show)s + !%(box_row)s">5000</onup>
                     <ondown condition="%(has_similar)s">63</ondown>
-                    <ondown condition="!%(has_similar)s + %(has_also)s">72</ondown>%(video_play)s
+                    <ondown condition="!%(has_similar)s + %(has_also)s">72</ondown>
+                    <ondown condition="!%(has_similar)s + !%(has_also)s + %(has_facts)s">7090</ondown>%(video_play)s
                     <itemlayout width="%(video_item_w)d" height="%(video_item_h)d">%(video_card)s
                     </itemlayout>
                     <focusedlayout width="%(video_item_w)d" height="%(video_item_h)d">%(video_card_focused)s
@@ -748,6 +779,7 @@ def build():
                     <onup condition="!%(has_videos)s + !Integer.IsGreater(Container(70).NumItems,0) + %(box_row)s">66</onup>
                     <onup condition="!%(has_videos)s + !Integer.IsGreater(Container(70).NumItems,0) + !%(show)s + !%(box_row)s">5000</onup>
                     <ondown condition="%(has_also)s">72</ondown>
+                    <ondown condition="!%(has_also)s + %(has_facts)s">7090</ondown>
                     <!-- Kodi can't open an info page from inside one: close this one and
                          have KodiConnectForSilo open the chosen title's. That page opens with
                          the column below still scrolled to this rail; silo.from_rail has
@@ -788,6 +820,7 @@ def build():
                     <onup condition="!%(has_similar)s + %(has_videos)s">71</onup>
                     <onup condition="!%(has_similar)s + !%(has_videos)s + Integer.IsGreater(Container(70).NumItems,0)">70</onup>
                     <onup condition="!%(has_similar)s + !%(has_videos)s + !Integer.IsGreater(Container(70).NumItems,0)">5000</onup>
+                    <ondown condition="%(has_facts)s">7090</ondown>
                     <onclick>Dialog.Close(movieinformation)</onclick>
                     <!-- From the add-on's file (silo.also_file) a card names its collection (silo.open). -->
                     <onclick condition="!String.IsEmpty(ListItem.Property(silo.open))">ActivateWindow(Videos,$ESCINFO[ListItem.Property(silo.open)],return)</onclick>
@@ -798,6 +831,28 @@ def build():
                     <focusedlayout width="%(similar_item_w)d" height="%(similar_item_h)d">%(also_card_focused)s
                     </focusedlayout>
                 </control>
+            </control>
+            <!-- Details, as Silo's Apple TV app ends a title's page: director, writers,
+                 studio or network, country, release (KodiConnectForSilo's silo.fact.*).
+                 One quiet button over it, so the column can scroll to it. -->
+            <control type="group">
+                <height>%(details_h)d</height>
+                <visible>%(has_facts)s</visible>
+                <control type="label">
+                    <left>%(x)d</left>
+                    <width>1000</width><height>46</height>
+                    <font>silo_row</font>
+                    <textcolor>%(text)s</textcolor>
+                    <label>Details</label>
+                </control>
+                <control type="button" id="7090">
+                    <left>%(details_x)d</left><top>64</top>
+                    <width>%(details_w)d</width><height>%(details_rows_h)d</height>
+                    <label />
+                    <texturefocus />
+                    <texturenofocus />
+%(details_up)s
+                </control>%(details_rows)s
             </control>
         </control>
     </controls>
@@ -883,6 +938,9 @@ def build():
                                 'String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.VideoVersionsCount,1)'),
        'lx': SAFE_X - 6, 'lw': 1920 - SAFE_X + 6, 'person': person(False), 'person_focused': person(True),
        'has_similar': 'Integer.IsGreater(Container(63).NumItems,0)', 'similar_h': SECTION_H,
+       'has_facts': HAS_FACTS, 'details_h': SECTION_H, 'details_rows': details_rows(),
+       'details_x': SAFE_X - 28, 'details_w': DETAILS_W + 56, 'details_rows_h': DETAILS_TOP - 64 + FACT_H * MAX_FACTS + 14,
+       'details_up': details_up(), 'page_copies': page_copies(),
        'lift': 64, 'has_videos': HAS_VIDEOS, 'videos_h': SECTION_H, 'video_play': video_play(),
        'video_item_w': VIDEO_W + 40, 'video_item_h': VIDEO_H + 12 + 84,
        'video_card': video_card(False), 'video_card_focused': video_card(True),
@@ -934,6 +992,92 @@ EPISODE_H = 202 + 12 + 76
 # Each section below the actions is exactly as tall as the column, so the
 # column scrolls a whole section at a time: no strip of the one above.
 SECTION_H = 1080 - LOWER_TOP
+
+
+# The Details section (KodiConnectForSilo's pagefacts: six facts at most).
+MAX_FACTS = 6
+FACT_H = 54                # a fact's row
+DETAILS_TOP = 78           # the first row, under the heading
+DETAILS_W = 1400           # as wide as Silo's (a 260 label column, then the value)
+FACT = 'Window(movieinformation).Property(silo.fact.%d.%s)'
+HAS_FACTS = '!String.IsEmpty(%s)' % (FACT % (1, 'label'))
+
+
+def page_copies():
+    """The page's own copies of its facts and colours: with a row focused,
+    ListItem is the row's item (a cast member, a trailer)."""
+    names = ['silo.tint.base', 'silo.tint.accent', 'silo.tint.shadow']
+    names += ['silo.fact.%d.%s' % (n, part) for n in range(1, MAX_FACTS + 1) for part in ('label', 'value')]
+    # $ESCINFO: quoted, as a value's commas would split SetProperty's arguments.
+    return ''.join('    <onload>SetProperty(%s,$ESCINFO[ListItem.Property(%s)],movieinformation)</onload>\n' % (name, name)
+                   for name in names)
+
+
+def details_rows():
+    """Label and value per fact, a hairline between them, as Silo's grid;
+    with focus, a faint box round the rows there are."""
+    out = ''
+    for n in range(1, MAX_FACTS + 1):
+        last = '!String.IsEmpty(%s)' % (FACT % (n, 'label'))
+        if n < MAX_FACTS:
+            last += ' + String.IsEmpty(%s)' % (FACT % (n + 1, 'label'))
+        out += """
+                <control type="image">
+                    <left>%(x)d</left><top>%(top)d</top>
+                    <width>%(w)d</width><height>%(h)d</height>
+                    <texture border="20" colordiffuse="0FFFFFFF">silo/card_landscape_mask.png</texture>
+                    <visible>Control.HasFocus(7090) + %(last)s</visible>
+                </control>""" % {'x': SAFE_X - 28, 'top': DETAILS_TOP - 14, 'w': DETAILS_W + 56, 'h': n * FACT_H + 28,
+                                   'last': last}
+    for n in range(1, MAX_FACTS + 1):
+        top = DETAILS_TOP + (n - 1) * FACT_H
+        shown = '!String.IsEmpty(%s)' % (FACT % (n, 'label'))
+        if n > 1:
+            out += """
+                <control type="image">
+                    <left>%(x)d</left><top>%(line)d</top>
+                    <width>%(w)d</width><height>1</height>
+                    <texture colordiffuse="14FFFFFF">colors/white.png</texture>
+                    <visible>%(shown)s</visible>
+                </control>""" % {'x': SAFE_X, 'line': top, 'w': DETAILS_W, 'shown': shown}
+        out += """
+                <control type="label">
+                    <left>%(x)d</left><top>%(top)d</top>
+                    <width>260</width><height>%(h)d</height>
+                    <aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>80EDEDED</textcolor>
+                    <label>$INFO[%(label)s]</label>
+                    <visible>%(shown)s</visible>
+                </control>
+                <control type="label">
+                    <left>%(vx)d</left><top>%(top)d</top>
+                    <width>%(vw)d</width><height>%(h)d</height>
+                    <aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>%(text)s</textcolor>
+                    <label>$INFO[%(value)s]</label>
+                    <visible>%(shown)s</visible>
+                </control>""" % {'x': SAFE_X, 'vx': SAFE_X + 324, 'vw': DETAILS_W - 324, 'top': top, 'h': FACT_H,
+                                 'text': TEXT, 'label': FACT % (n, 'label'), 'value': FACT % (n, 'value'),
+                                 'shown': shown}
+    return out
+
+
+def details_up():
+    """Up from Details: the nearest row above that shows."""
+    cast = 'Integer.IsGreater(Container(70).NumItems,0)'
+    HAS_ALSO, HAS_SIMILAR = 'Integer.IsGreater(Container(72).NumItems,0)', 'Integer.IsGreater(Container(63).NumItems,0)'
+    EPISODE, HAS_SEASON = 'String.IsEqual(ListItem.DBType,episode)', 'Integer.IsGreater(Container(64).NumItems,0)'
+    none_after = '!%s + !%s + !%s' % (HAS_ALSO, HAS_SIMILAR, HAS_VIDEOS)
+    rules = [(HAS_ALSO, 72), ('!%s + %s' % (HAS_ALSO, HAS_SIMILAR), 63),
+             ('!%s + !%s + %s' % (HAS_ALSO, HAS_SIMILAR, HAS_VIDEOS), 71),
+             ('%s + %s' % (none_after, cast), 70),
+             ('%s + !%s + %s' % (none_after, cast, SHOW), 61),
+             ('%s + !%s + %s + %s' % (none_after, cast, EPISODE, HAS_SEASON), 64),
+             ('%s + !%s + %s' % (none_after, cast, BOX_ROW), 66),
+             ('%s + !%s + !%s + ![%s + %s] + !%s' % (none_after, cast, SHOW, EPISODE, HAS_SEASON, BOX_ROW), 5000)]
+    return '\n'.join('                    <onup condition="%s">%d</onup>' % rule for rule in rules)
 
 
 PILL_W, PILL_ITEM_W = 168, 184  # a season pill, and its slot with the gap

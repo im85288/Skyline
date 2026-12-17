@@ -578,7 +578,7 @@ def card_body(card, focused, control_id='$PARAM[id]', near=None):
                                     'sheen': focus_sheen(card['width'], card['height'], card['mask'], card['rim'],
                                                          'Control.HasFocus(%s)' % control_id) if focused else '',
                                     # From the poster's left: <right> is the item's edge, gap included.
-                                    'watched': watched_disc(6 + card['width'] - 10 - 40, 16, WATCHED)
+                                    'watched': quality_badge(card) + watched_disc(6 + card['width'] - 10 - 40, 16, WATCHED)
                                                + (episodes_left(6 + card['width'] - 10, 16) if card['name'] != 'Landscape' else '')
                                                + new_tag(card) + (rank_numeral(card) if card['name'] == 'Poster' else ''),
                                     'no_art': no_art_card(card) + request_tags(card),
@@ -590,6 +590,64 @@ def card_body(card, focused, control_id='$PARAM[id]', near=None):
         close_at = body.index('</control>', start) + len('</control>')
         body = body[:open_at] + tv_tag_subs(body[open_at:close_at], card['width']).lstrip() + body[close_at:]
     return body
+
+
+# A card's quality, as Silo's apps' Resolution + HDR badge: 4K, its dynamic
+# range (KodiConnectForSilo's badges: badge1 the resolution, badge2 the HDR),
+# both on one chip ("4K DV"). 1080p and SD go unmarked: most of a library is.
+# Each source a card may carry them in: a published row's, a plugin item's,
+# a library item's art.
+QUALITY_SOURCES = ('ListItem.Property(home.badge%d)', 'ListItem.Property(silo.badge%d)', 'ListItem.Art(silobadge%d)')
+QUALITY_HDR = (('DV', 'DOLBY VISION'), ('HDR10', 'HDR10'), ('HDR10+', 'HDR10+'), ('HLG', 'HLG'))
+# Its text's width in silo_badge (Inter SemiBold 20), measured; the chip adds 22.
+QUALITY_TEXT_W = {'4K': 27, 'DV': 29, 'HDR10': 63, 'HDR10+': 76, 'HLG': 41,
+                  '4K DV': 61, '4K HDR10': 95, '4K HDR10+': 108, '4K HLG': 73}
+
+
+def quality_is(value, badge):
+    """A card's badge (1 or 2) is value: from any of its sources. '+' is
+    Kodi's 'and', so HDR10+ is HDR10 with more after it."""
+    if value.endswith('+'):
+        stem = value[:-1]
+        return '[%s]' % ' | '.join('[String.StartsWith(%s,%s) + !String.IsEqual(%s,%s)]'
+                                   % (src % badge, stem, src % badge, stem) for src in QUALITY_SOURCES)
+    return '[%s]' % ' | '.join('String.IsEqual(%s,%s)' % (src % badge, value) for src in QUALITY_SOURCES)
+
+
+def quality_combos():
+    """[(text, condition)] for each chip a card can have."""
+    uhd = quality_is('4K', 1)
+    hdrs = [(short, quality_is(value, 2)) for short, value in QUALITY_HDR]
+    no_hdr = ' + '.join('!' + condition for _, condition in hdrs)
+    combos = [('4K ' + short, '%s + %s' % (uhd, condition)) for short, condition in hdrs]
+    combos.append(('4K', '%s + %s' % (uhd, no_hdr)))
+    combos += [(short, '!%s + %s' % (uhd, condition)) for short, condition in hdrs]
+    return combos
+
+
+def quality_badge(card, indent=24):
+    """The quality chip at a card's top left: dark, as the Requests tags."""
+    p = ' ' * indent
+    chips = ''.join('''
+%(p)s    <control type="group">
+%(p)s        <visible>%(when)s</visible>
+%(p)s        <control type="image">
+%(p)s            <width>%(w)d</width><height>30</height>
+%(p)s            <texture border="8" colordiffuse="CC16181C">silo/badge_solid.png</texture>
+%(p)s        </control>
+%(p)s        <control type="label">
+%(p)s            <width>%(w)d</width><height>30</height>
+%(p)s            <align>center</align><aligny>center</aligny>
+%(p)s            <font>silo_badge</font>
+%(p)s            <textcolor>%(text)s</textcolor>
+%(p)s            <label>%(label)s</label>
+%(p)s        </control>
+%(p)s    </control>''' % {'p': p, 'when': when, 'w': QUALITY_TEXT_W[label] + 22, 'text': TEXT, 'label': label}
+                    for label, when in quality_combos())
+    return '''
+%(p)s<control type="group">
+%(p)s    <left>14</left><top>14</top>%(chips)s
+%(p)s</control>''' % {'p': p, 'chips': chips}
 
 
 def request_tags(card):

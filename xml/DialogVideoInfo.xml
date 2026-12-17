@@ -8,6 +8,21 @@
          scrolls it back up; the button then gives the page its first focus. -->
     <onload>SetFocus(7001)</onload>
     <onload>SetProperty(silo.tint,$INFO[ListItem.Property(silo.tint)],movieinformation)</onload>
+    <onload>SetProperty(silo.tint.base,$ESCINFO[ListItem.Property(silo.tint.base)],movieinformation)</onload>
+    <onload>SetProperty(silo.tint.accent,$ESCINFO[ListItem.Property(silo.tint.accent)],movieinformation)</onload>
+    <onload>SetProperty(silo.tint.shadow,$ESCINFO[ListItem.Property(silo.tint.shadow)],movieinformation)</onload>
+    <onload>SetProperty(silo.fact.1.label,$ESCINFO[ListItem.Property(silo.fact.1.label)],movieinformation)</onload>
+    <onload>SetProperty(silo.fact.1.value,$ESCINFO[ListItem.Property(silo.fact.1.value)],movieinformation)</onload>
+    <onload>SetProperty(silo.fact.2.label,$ESCINFO[ListItem.Property(silo.fact.2.label)],movieinformation)</onload>
+    <onload>SetProperty(silo.fact.2.value,$ESCINFO[ListItem.Property(silo.fact.2.value)],movieinformation)</onload>
+    <onload>SetProperty(silo.fact.3.label,$ESCINFO[ListItem.Property(silo.fact.3.label)],movieinformation)</onload>
+    <onload>SetProperty(silo.fact.3.value,$ESCINFO[ListItem.Property(silo.fact.3.value)],movieinformation)</onload>
+    <onload>SetProperty(silo.fact.4.label,$ESCINFO[ListItem.Property(silo.fact.4.label)],movieinformation)</onload>
+    <onload>SetProperty(silo.fact.4.value,$ESCINFO[ListItem.Property(silo.fact.4.value)],movieinformation)</onload>
+    <onload>SetProperty(silo.fact.5.label,$ESCINFO[ListItem.Property(silo.fact.5.label)],movieinformation)</onload>
+    <onload>SetProperty(silo.fact.5.value,$ESCINFO[ListItem.Property(silo.fact.5.value)],movieinformation)</onload>
+    <onload>SetProperty(silo.fact.6.label,$ESCINFO[ListItem.Property(silo.fact.6.label)],movieinformation)</onload>
+    <onload>SetProperty(silo.fact.6.value,$ESCINFO[ListItem.Property(silo.fact.6.value)],movieinformation)</onload>
     <onload>SetProperty(silo.content_id,$INFO[ListItem.Property(silo.content_id)],movieinformation)</onload>
     <!-- For Trailers & More, where ListItem is the video: the page's own title and art. -->
     <!-- KodiConnectForSilo's token for this page: Back (window 1194) goes back along
@@ -29,13 +44,35 @@
             <left>0</left><top>0</top><width>1920</width><height>1080</height>
             <texture colordiffuse="SkylineBackground">colors/white.png</texture>
         </control>
-        <!-- Silo's ambient wash in the title's colour (widget items carry it). -->
+        <!-- Silo's ambient wash in the title's colour, for a page without the
+             backdrop's colours below (a widget item carries only silo.tint). -->
         <control type="image">
             <left>0</left><top>0</top><width>1920</width><height>1080</height>
             <!-- The page's own copy: with another dialog over it (More's menu), ListItem
                  is that dialog's, and an empty colour would draw the wash white. -->
             <texture colordiffuse="$INFO[Window(movieinformation).Property(silo.tint)]">silo/tint_wash.png</texture>
-            <visible>!String.IsEmpty(Window(movieinformation).Property(silo.tint))</visible>
+            <visible>!String.IsEmpty(Window(movieinformation).Property(silo.tint)) + String.IsEmpty(Window(movieinformation).Property(silo.tint.base))</visible>
+        </control>
+        <!-- The page as Silo's Apple TV app colours it (TVDetailPageSurface), from the
+             backdrop (KodiConnectForSilo's pagefacts): its average colour over the dark
+             page, a glow of its most vivid hue under the artwork, and one of its shadows
+             at the bottom left. Each colour carries its strength (42%, 30%, 55%). -->
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="$INFO[Window(movieinformation).Property(silo.tint.base)]">colors/white.png</texture>
+            <visible>!String.IsEmpty(Window(movieinformation).Property(silo.tint.base))</visible>
+        </control>
+        <control type="image">
+            <!-- Centred 70% across the foot of the screen, reaching 30% of it. -->
+            <left>768</left><top>756</top><width>1152</width><height>648</height>
+            <texture colordiffuse="$INFO[Window(movieinformation).Property(silo.tint.accent)]">silo/glow_radial.png</texture>
+            <visible>!String.IsEmpty(Window(movieinformation).Property(silo.tint.accent))</visible>
+        </control>
+        <control type="image">
+            <!-- Centred on the bottom-left corner, reaching 42% of the screen. -->
+            <left>-806</left><top>626</top><width>1612</width><height>908</height>
+            <texture colordiffuse="$INFO[Window(movieinformation).Property(silo.tint.shadow)]">silo/glow_radial.png</texture>
+            <visible>!String.IsEmpty(Window(movieinformation).Property(silo.tint.shadow))</visible>
         </control>
         <control type="image">
             <!-- 16:9 like the artwork, so Kodi draws it whole: cropped to fit,
@@ -1314,6 +1351,9 @@
                     <onup>60</onup>
                     <ondown condition="Integer.IsGreater(Container(70).NumItems,0)">70</ondown>
                     <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + Integer.IsGreater(Container(71).NumItems,0)">71</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <!-- As the Play button: resume where it was left, else from the start
                          (a bare PlayMedia raised Kodi's Resume from... / Play from beginning). -->
@@ -1554,7 +1594,9 @@
                     <onup condition="![Integer.IsGreater(Container(65).NumItems,1) | Container(65).IsUpdating]">5000</onup>
                     <ondown condition="Integer.IsGreater(Container(70).NumItems,0)">70</ondown>
                     <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + Integer.IsGreater(Container(71).NumItems,0)">71</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0)">63</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <!-- As the Play button: resume where it was left, else from the start
                          (a bare PlayMedia raised Kodi's Resume from... / Play from beginning). -->
@@ -1721,6 +1763,8 @@
                     <ondown condition="Integer.IsGreater(Container(70).NumItems,0)">70</ondown>
                     <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + Integer.IsGreater(Container(71).NumItems,0)">71</ondown>
                     <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
                     <!-- Another film: this page closes and KodiConnectForSilo opens its page. -->
                     <onclick condition="!String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) | String.IsEqual(Window(movieinformation).Property(silo.page_type),set)">SetProperty(silo.from_rail,1,home)</onclick>
                     <!-- Where it was picked, for Back from its page (KodiConnectForSilo's infotrail). -->
@@ -1777,6 +1821,7 @@
                     <ondown condition="Integer.IsGreater(Container(71).NumItems,0)">71</ondown>
                     <ondown condition="!Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
                     <ondown condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
                     <itemlayout width="220" height="280">
                     <control type="image">
                         <left>20</left><top>6</top>
@@ -1856,6 +1901,7 @@
                     <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
                     <ondown condition="Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
                     <ondown condition="!Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
                     <onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(silokodi.trailer_art,$INFO[Window(movieinformation).Property(silo.page_fanart)],home)</onclick>
                     <onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(silokodi.trailer_return,$INFO[Window(movieinformation).Property(silo.page_type)]|$INFO[Window(movieinformation).Property(silo.page_dbid)],home)</onclick>
                     <onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(silokodi.trailer_focus,71|$INFO[Container(71).CurrentItem],home)</onclick>
@@ -1966,6 +2012,7 @@
                     <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(ListItem.Property(silo.set_id))">66</onup>
                     <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
                     <ondown condition="Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
                     <!-- Kodi can't open an info page from inside one: close this one and
                          have KodiConnectForSilo open the chosen title's. That page opens with
                          the column below still scrolled to this rail; silo.from_rail has
@@ -2008,6 +2055,7 @@
                     <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(71).NumItems,0)">71</onup>
                     <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(70).NumItems,0)">70</onup>
                     <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0)">5000</onup>
+                    <ondown condition="!String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
                     <onclick>Dialog.Close(movieinformation)</onclick>
                     <!-- From the add-on's file (silo.also_file) a card names its collection (silo.open). -->
                     <onclick condition="!String.IsEmpty(ListItem.Property(silo.open))">ActivateWindow(Videos,$ESCINFO[ListItem.Property(silo.open)],return)</onclick>
@@ -2019,6 +2067,209 @@
                     <focusedlayout width="216" height="352">
                     <include content="SiloCardFocusedPoster"><param name="id" value="72" /></include>
                     </focusedlayout>
+                </control>
+            </control>
+            <!-- Details, as Silo's Apple TV app ends a title's page: director, writers,
+                 studio or network, country, release (KodiConnectForSilo's silo.fact.*).
+                 One quiet button over it, so the column can scroll to it. -->
+            <control type="group">
+                <height>404</height>
+                <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))</visible>
+                <control type="label">
+                    <left>88</left>
+                    <width>1000</width><height>46</height>
+                    <font>silo_row</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>Details</label>
+                </control>
+                <control type="button" id="7090">
+                    <left>60</left><top>64</top>
+                    <width>1456</width><height>352</height>
+                    <label />
+                    <texturefocus />
+                    <texturenofocus />
+                    <onup condition="Integer.IsGreater(Container(72).NumItems,0)">72</onup>
+                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + Integer.IsGreater(Container(63).NumItems,0)">63</onup>
+                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(71).NumItems,0)">71</onup>
+                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(70).NumItems,0)">70</onup>
+                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + [String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">61</onup>
+                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)">64</onup>
+                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(ListItem.Property(silo.set_id))">66</onup>
+                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + ![String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
+                </control>
+                <control type="image">
+                    <left>60</left><top>64</top>
+                    <width>1456</width><height>82</height>
+                    <texture border="20" colordiffuse="0FFFFFFF">silo/card_landscape_mask.png</texture>
+                    <visible>Control.HasFocus(7090) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label)) + String.IsEmpty(Window(movieinformation).Property(silo.fact.2.label))</visible>
+                </control>
+                <control type="image">
+                    <left>60</left><top>64</top>
+                    <width>1456</width><height>136</height>
+                    <texture border="20" colordiffuse="0FFFFFFF">silo/card_landscape_mask.png</texture>
+                    <visible>Control.HasFocus(7090) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.2.label)) + String.IsEmpty(Window(movieinformation).Property(silo.fact.3.label))</visible>
+                </control>
+                <control type="image">
+                    <left>60</left><top>64</top>
+                    <width>1456</width><height>190</height>
+                    <texture border="20" colordiffuse="0FFFFFFF">silo/card_landscape_mask.png</texture>
+                    <visible>Control.HasFocus(7090) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.3.label)) + String.IsEmpty(Window(movieinformation).Property(silo.fact.4.label))</visible>
+                </control>
+                <control type="image">
+                    <left>60</left><top>64</top>
+                    <width>1456</width><height>244</height>
+                    <texture border="20" colordiffuse="0FFFFFFF">silo/card_landscape_mask.png</texture>
+                    <visible>Control.HasFocus(7090) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.4.label)) + String.IsEmpty(Window(movieinformation).Property(silo.fact.5.label))</visible>
+                </control>
+                <control type="image">
+                    <left>60</left><top>64</top>
+                    <width>1456</width><height>298</height>
+                    <texture border="20" colordiffuse="0FFFFFFF">silo/card_landscape_mask.png</texture>
+                    <visible>Control.HasFocus(7090) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.5.label)) + String.IsEmpty(Window(movieinformation).Property(silo.fact.6.label))</visible>
+                </control>
+                <control type="image">
+                    <left>60</left><top>64</top>
+                    <width>1456</width><height>352</height>
+                    <texture border="20" colordiffuse="0FFFFFFF">silo/card_landscape_mask.png</texture>
+                    <visible>Control.HasFocus(7090) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.6.label))</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>78</top>
+                    <width>260</width><height>54</height>
+                    <aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>80EDEDED</textcolor>
+                    <label>$INFO[Window(movieinformation).Property(silo.fact.1.label)]</label>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))</visible>
+                </control>
+                <control type="label">
+                    <left>412</left><top>78</top>
+                    <width>1076</width><height>54</height>
+                    <aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(movieinformation).Property(silo.fact.1.value)]</label>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))</visible>
+                </control>
+                <control type="image">
+                    <left>88</left><top>132</top>
+                    <width>1400</width><height>1</height>
+                    <texture colordiffuse="14FFFFFF">colors/white.png</texture>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.2.label))</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>132</top>
+                    <width>260</width><height>54</height>
+                    <aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>80EDEDED</textcolor>
+                    <label>$INFO[Window(movieinformation).Property(silo.fact.2.label)]</label>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.2.label))</visible>
+                </control>
+                <control type="label">
+                    <left>412</left><top>132</top>
+                    <width>1076</width><height>54</height>
+                    <aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(movieinformation).Property(silo.fact.2.value)]</label>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.2.label))</visible>
+                </control>
+                <control type="image">
+                    <left>88</left><top>186</top>
+                    <width>1400</width><height>1</height>
+                    <texture colordiffuse="14FFFFFF">colors/white.png</texture>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.3.label))</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>186</top>
+                    <width>260</width><height>54</height>
+                    <aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>80EDEDED</textcolor>
+                    <label>$INFO[Window(movieinformation).Property(silo.fact.3.label)]</label>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.3.label))</visible>
+                </control>
+                <control type="label">
+                    <left>412</left><top>186</top>
+                    <width>1076</width><height>54</height>
+                    <aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(movieinformation).Property(silo.fact.3.value)]</label>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.3.label))</visible>
+                </control>
+                <control type="image">
+                    <left>88</left><top>240</top>
+                    <width>1400</width><height>1</height>
+                    <texture colordiffuse="14FFFFFF">colors/white.png</texture>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.4.label))</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>240</top>
+                    <width>260</width><height>54</height>
+                    <aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>80EDEDED</textcolor>
+                    <label>$INFO[Window(movieinformation).Property(silo.fact.4.label)]</label>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.4.label))</visible>
+                </control>
+                <control type="label">
+                    <left>412</left><top>240</top>
+                    <width>1076</width><height>54</height>
+                    <aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(movieinformation).Property(silo.fact.4.value)]</label>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.4.label))</visible>
+                </control>
+                <control type="image">
+                    <left>88</left><top>294</top>
+                    <width>1400</width><height>1</height>
+                    <texture colordiffuse="14FFFFFF">colors/white.png</texture>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.5.label))</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>294</top>
+                    <width>260</width><height>54</height>
+                    <aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>80EDEDED</textcolor>
+                    <label>$INFO[Window(movieinformation).Property(silo.fact.5.label)]</label>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.5.label))</visible>
+                </control>
+                <control type="label">
+                    <left>412</left><top>294</top>
+                    <width>1076</width><height>54</height>
+                    <aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(movieinformation).Property(silo.fact.5.value)]</label>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.5.label))</visible>
+                </control>
+                <control type="image">
+                    <left>88</left><top>348</top>
+                    <width>1400</width><height>1</height>
+                    <texture colordiffuse="14FFFFFF">colors/white.png</texture>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.6.label))</visible>
+                </control>
+                <control type="label">
+                    <left>88</left><top>348</top>
+                    <width>260</width><height>54</height>
+                    <aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>80EDEDED</textcolor>
+                    <label>$INFO[Window(movieinformation).Property(silo.fact.6.label)]</label>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.6.label))</visible>
+                </control>
+                <control type="label">
+                    <left>412</left><top>348</top>
+                    <width>1076</width><height>54</height>
+                    <aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(movieinformation).Property(silo.fact.6.value)]</label>
+                    <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.6.label))</visible>
                 </control>
             </control>
         </control>
