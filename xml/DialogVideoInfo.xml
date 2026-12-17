@@ -973,6 +973,99 @@
                         <visible>!Control.HasFocus(353)</visible>
                     </control>
                 </control>
+                <control type="group" id="1354">
+                    <width>64</width><height>64</height>
+                    <visible>!String.IsEmpty(ListItem.Property(silo.content_id)) + String.IsEmpty(ListItem.Property(silo.request.tmdb)) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode)]</visible>
+                    <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
+                    <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(11)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(351)">Conditional</animation>
+                    <animation effect="slide" end="366,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [$EXP[SiloOnWatchlist]]">Conditional</animation>
+                    <animation effect="slide" end="286,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [![$EXP[SiloOnWatchlist]]]">Conditional</animation>
+                    <animation effect="slide" end="94,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(353)">Conditional</animation>
+                    <control type="button" id="354">
+                        <width>64</width><height>64</height>
+                        <label />
+                        <texturefocus />
+                        <texturenofocus border="30" colordiffuse="33FFFFFF">silo/pill.png</texturenofocus>
+                    <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=track_choice&amp;kind=audio&amp;id=$INFO[ListItem.Property(silo.content_id)]&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
+                    </control>
+                    <control type="group">
+                        <visible>Control.HasFocus(354)</visible>
+                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                        <control type="image">
+                            <width>174</width><height>64</height>
+                            <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
+                        </control>
+                        <control type="label">
+                            <left>62</left><width>106</width><height>64</height>
+                            <aligny>center</aligny>
+                            <font>silo_tab</font>
+                            <textcolor>SkylineFocusText</textcolor>
+                            <label>Audio</label>
+                        </control>
+                    </control>
+                    <control type="image">
+                        <left>16</left><top>16</top>
+                        <width>32</width><height>32</height>
+                        <texture colordiffuse="SkylineFocusText">silo/icon_audio.png</texture>
+                        <visible>Control.HasFocus(354)</visible>
+                    </control>
+                    <control type="image">
+                        <left>16</left><top>16</top>
+                        <width>32</width><height>32</height>
+                        <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
+                        <visible>!Control.HasFocus(354)</visible>
+                    </control>
+                </control>
+                <control type="group" id="1355">
+                    <width>64</width><height>64</height>
+                    <visible>!String.IsEmpty(ListItem.Property(silo.content_id)) + String.IsEmpty(ListItem.Property(silo.request.tmdb)) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode)]</visible>
+                    <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
+                    <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(11)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(351)">Conditional</animation>
+                    <animation effect="slide" end="366,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [$EXP[SiloOnWatchlist]]">Conditional</animation>
+                    <animation effect="slide" end="286,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [![$EXP[SiloOnWatchlist]]]">Conditional</animation>
+                    <animation effect="slide" end="94,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(353)">Conditional</animation>
+                    <animation effect="slide" end="110,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(354)">Conditional</animation>
+                    <control type="button" id="355">
+                        <width>64</width><height>64</height>
+                        <label />
+                        <texturefocus />
+                        <texturenofocus border="30" colordiffuse="33FFFFFF">silo/pill.png</texturenofocus>
+                    <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=track_choice&amp;kind=subtitles&amp;id=$INFO[ListItem.Property(silo.content_id)]&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
+                    </control>
+                    <control type="group">
+                        <visible>Control.HasFocus(355)</visible>
+                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                        <control type="image">
+                            <width>238</width><height>64</height>
+                            <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
+                        </control>
+                        <control type="label">
+                            <left>62</left><width>170</width><height>64</height>
+                            <aligny>center</aligny>
+                            <font>silo_tab</font>
+                            <textcolor>SkylineFocusText</textcolor>
+                            <label>Subtitles</label>
+                        </control>
+                    </control>
+                    <control type="image">
+                        <left>16</left><top>16</top>
+                        <width>32</width><height>32</height>
+                        <texture colordiffuse="SkylineFocusText">silo/icon_subtitles.png</texture>
+                        <visible>Control.HasFocus(355)</visible>
+                    </control>
+                    <control type="image">
+                        <left>16</left><top>16</top>
+                        <width>32</width><height>32</height>
+                        <texture colordiffuse="FFEDEDED">silo/icon_subtitles.png</texture>
+                        <visible>!Control.HasFocus(355)</visible>
+                    </control>
+                </control>
                 <control type="group" id="1014">
                     <width>64</width><height>64</height>
                     <visible>String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.VideoVersionsCount,1)</visible>
@@ -984,6 +1077,8 @@
                     <animation effect="slide" end="366,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [$EXP[SiloOnWatchlist]]">Conditional</animation>
                     <animation effect="slide" end="286,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [![$EXP[SiloOnWatchlist]]]">Conditional</animation>
                     <animation effect="slide" end="94,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(353)">Conditional</animation>
+                    <animation effect="slide" end="110,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(354)">Conditional</animation>
+                    <animation effect="slide" end="174,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(355)">Conditional</animation>
                     <control type="button" id="14">
                     <ondown condition="[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">60</ondown>
                     <ondown condition="String.IsEqual(ListItem.DBType,episode) + [Integer.IsGreater(Container(65).NumItems,1) | Container(65).IsUpdating]">65</ondown>
@@ -1046,6 +1141,8 @@
                     <animation effect="slide" end="366,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [$EXP[SiloOnWatchlist]]">Conditional</animation>
                     <animation effect="slide" end="286,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [![$EXP[SiloOnWatchlist]]]">Conditional</animation>
                     <animation effect="slide" end="94,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(353)">Conditional</animation>
+                    <animation effect="slide" end="110,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(354)">Conditional</animation>
+                    <animation effect="slide" end="174,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(355)">Conditional</animation>
                     <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(14)">Conditional</animation>
                     <control type="button" id="303">
                     <ondown condition="[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">60</ondown>

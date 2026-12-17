@@ -32,7 +32,8 @@ def badge(label, condition, font='silo_badge', height=36):
 # The round buttons in the row's order, with their names: the focused one
 # opens into a white pill with its name, as in Silo's Apple TV app.
 ROUND_BUTTONS = [(304, 'Start over'), (302, 'Previous'), (305, 'Shuffle'), (11, 'Trailer'), (351, 'Trailer'), (352, 'Watchlist'),
-                 (353, 'Rate'), (14, 'Versions'), (303, 'Mark unwatched')]
+                 (353, 'Rate'), (354, 'Audio'), (355, 'Subtitles'),
+                 (14, 'Versions'), (303, 'Mark unwatched')]
 
 
 # A title watched (a show: every episode), or as its Watched button just set it.
@@ -478,7 +479,7 @@ def build():
                         <texture colordiffuse="%(text)s">silo/icon_play.png</texture>
                         <visible>!Control.HasFocus(318)</visible>
                     </control>
-                </control>%(start_over)s%(previous)s%(shuffle)s%(trailer)s%(silo_trailer)s%(watchlist)s%(rate)s%(versions)s%(more)s
+                </control>%(start_over)s%(previous)s%(shuffle)s%(trailer)s%(silo_trailer)s%(watchlist)s%(rate)s%(audio)s%(subtitles)s%(versions)s%(more)s
             </control>
         </control>
 
@@ -873,6 +874,11 @@ def build():
            353, '$VAR[SiloRateIcon]', '!String.IsEmpty(ListItem.Property(silo.myrating))',
            'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=rate'
            '&amp;id=$INFO[ListItem.Property(silo.content_id)]&amp;current=$VAR[SiloMyRating])'),
+       # Audio and Subtitles, as Silo's Apple TV app has them: a list of the
+       # tracks of the file Play starts (a show's: its next episode's); the
+       # choice is kept on Silo for the film or the whole show.
+       'audio': round_button(354, 'silo/icon_audio.png', TRACKS, track_choice('audio')),
+       'subtitles': round_button(355, 'silo/icon_subtitles.png', TRACKS, track_choice('subtitles')),
        'versions': round_button(14, 'silo/icon_versions.png',
                                 'String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.VideoVersionsCount,1)'),
        'lx': SAFE_X - 6, 'lw': 1920 - SAFE_X + 6, 'person': person(False), 'person_focused': person(True),
@@ -899,6 +905,15 @@ def build():
 # A series Silo can request is a tvshow to Kodi too, but has no library
 # seasons or episodes: those sections are for library shows only.
 NOT_REQUEST = 'String.IsEmpty(ListItem.Property(silo.request.tmdb))'
+# The Audio and Subtitles buttons: a Silo film, show or episode in the library.
+TRACKS = ('!String.IsEmpty(ListItem.Property(silo.content_id)) + %s + [String.IsEqual(ListItem.DBType,movie) | '
+          'String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode)]' % NOT_REQUEST)
+
+
+def track_choice(kind):
+    return ('RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=track_choice&amp;kind=%s'
+            '&amp;id=$INFO[ListItem.Property(silo.content_id)]&amp;type=$INFO[ListItem.DBType]'
+            '&amp;dbid=$INFO[ListItem.DBID])' % kind)
 # Silo's box sets, as Kodi's movie sets (KodiConnectForSilo): a box set's page, and
 # the row of a box set's films on its page and on each film's (silo.set_id).
 BOX_SET = 'String.IsEqual(ListItem.DBType,set)'
@@ -1211,7 +1226,22 @@ VARIABLES = '''
     <variable name="SiloDetailTech">
         <value condition="Control.HasFocus(64) | [Control.HasFocus(65) + Integer.IsGreater(Container(64).NumItems,0)]">$INFO[Container(64).ListItem.VideoResolution,[COLOR 8CEDEDED]VERSION[/COLOR]  ,]$VAR[SiloFocusHdr]          [COLOR 8CEDEDED]AUDIO[/COLOR]  $VAR[SiloFocusAudio]</value>
         <value condition="Control.HasFocus(61) | [Control.HasFocus(60) + Integer.IsGreater(Container(61).NumItems,0)]">$INFO[Container(61).ListItem.VideoResolution,[COLOR 8CEDEDED]VERSION[/COLOR]  ,]$VAR[SiloFocusHdr61]          [COLOR 8CEDEDED]AUDIO[/COLOR]  $VAR[SiloFocusAudio61]</value>
-        <value>$VAR[SiloInfoVersion,[COLOR 8CEDEDED]VERSION[/COLOR]  ,          ]$INFO[ListItem.Property(silo.audio),[COLOR 8CEDEDED]AUDIO[/COLOR]  ,          ]$INFO[ListItem.Property(silo.subtitles),[COLOR 8CEDEDED]SUBTITLES[/COLOR]  ,]</value>
+        <value>$VAR[SiloInfoVersion,[COLOR 8CEDEDED]VERSION[/COLOR]  ,          ]$VAR[SiloInfoAudio,[COLOR 8CEDEDED]AUDIO[/COLOR]  ,          ]$VAR[SiloInfoSubtitles,[COLOR 8CEDEDED]SUBTITLES[/COLOR]  ,]</value>
+    </variable>
+    <!-- The tech line's Audio and Subtitles: a track chosen with the Audio or
+         Subtitles button (KodiConnectForSilo: silo.<kind>.now as just chosen on
+         this page, silo.<kind>.choice as kept on Silo), else the file's own. -->
+    <variable name="SiloInfoAudio">
+        <value condition="String.IsEqual(Window(movieinformation).Property(silo.audio.for),ListItem.Property(silo.content_id)) + !String.IsEmpty(Window(movieinformation).Property(silo.audio.now))">$INFO[Window(movieinformation).Property(silo.audio.now)]</value>
+        <value condition="String.IsEqual(Window(movieinformation).Property(silo.audio.for),ListItem.Property(silo.content_id))">$INFO[ListItem.Property(silo.audio)]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(silo.audio.choice))">$INFO[ListItem.Property(silo.audio.choice)]</value>
+        <value>$INFO[ListItem.Property(silo.audio)]</value>
+    </variable>
+    <variable name="SiloInfoSubtitles">
+        <value condition="String.IsEqual(Window(movieinformation).Property(silo.subtitles.for),ListItem.Property(silo.content_id)) + !String.IsEmpty(Window(movieinformation).Property(silo.subtitles.now))">$INFO[Window(movieinformation).Property(silo.subtitles.now)]</value>
+        <value condition="String.IsEqual(Window(movieinformation).Property(silo.subtitles.for),ListItem.Property(silo.content_id))">$INFO[ListItem.Property(silo.subtitles)]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(silo.subtitles.choice))">$INFO[ListItem.Property(silo.subtitles.choice)]</value>
+        <value>$INFO[ListItem.Property(silo.subtitles)]</value>
     </variable>
     <!-- The episode row's focused card: its formats, as the tech line names them. -->
     <variable name="SiloFocusHdr">

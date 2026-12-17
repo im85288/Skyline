@@ -8115,7 +8115,22 @@
     <variable name="SiloDetailTech">
         <value condition="Control.HasFocus(64) | [Control.HasFocus(65) + Integer.IsGreater(Container(64).NumItems,0)]">$INFO[Container(64).ListItem.VideoResolution,[COLOR 8CEDEDED]VERSION[/COLOR]  ,]$VAR[SiloFocusHdr]          [COLOR 8CEDEDED]AUDIO[/COLOR]  $VAR[SiloFocusAudio]</value>
         <value condition="Control.HasFocus(61) | [Control.HasFocus(60) + Integer.IsGreater(Container(61).NumItems,0)]">$INFO[Container(61).ListItem.VideoResolution,[COLOR 8CEDEDED]VERSION[/COLOR]  ,]$VAR[SiloFocusHdr61]          [COLOR 8CEDEDED]AUDIO[/COLOR]  $VAR[SiloFocusAudio61]</value>
-        <value>$VAR[SiloInfoVersion,[COLOR 8CEDEDED]VERSION[/COLOR]  ,          ]$INFO[ListItem.Property(silo.audio),[COLOR 8CEDEDED]AUDIO[/COLOR]  ,          ]$INFO[ListItem.Property(silo.subtitles),[COLOR 8CEDEDED]SUBTITLES[/COLOR]  ,]</value>
+        <value>$VAR[SiloInfoVersion,[COLOR 8CEDEDED]VERSION[/COLOR]  ,          ]$VAR[SiloInfoAudio,[COLOR 8CEDEDED]AUDIO[/COLOR]  ,          ]$VAR[SiloInfoSubtitles,[COLOR 8CEDEDED]SUBTITLES[/COLOR]  ,]</value>
+    </variable>
+    <!-- The tech line's Audio and Subtitles: a track chosen with the Audio or
+         Subtitles button (KodiConnectForSilo: silo.<kind>.now as just chosen on
+         this page, silo.<kind>.choice as kept on Silo), else the file's own. -->
+    <variable name="SiloInfoAudio">
+        <value condition="String.IsEqual(Window(movieinformation).Property(silo.audio.for),ListItem.Property(silo.content_id)) + !String.IsEmpty(Window(movieinformation).Property(silo.audio.now))">$INFO[Window(movieinformation).Property(silo.audio.now)]</value>
+        <value condition="String.IsEqual(Window(movieinformation).Property(silo.audio.for),ListItem.Property(silo.content_id))">$INFO[ListItem.Property(silo.audio)]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(silo.audio.choice))">$INFO[ListItem.Property(silo.audio.choice)]</value>
+        <value>$INFO[ListItem.Property(silo.audio)]</value>
+    </variable>
+    <variable name="SiloInfoSubtitles">
+        <value condition="String.IsEqual(Window(movieinformation).Property(silo.subtitles.for),ListItem.Property(silo.content_id)) + !String.IsEmpty(Window(movieinformation).Property(silo.subtitles.now))">$INFO[Window(movieinformation).Property(silo.subtitles.now)]</value>
+        <value condition="String.IsEqual(Window(movieinformation).Property(silo.subtitles.for),ListItem.Property(silo.content_id))">$INFO[ListItem.Property(silo.subtitles)]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(silo.subtitles.choice))">$INFO[ListItem.Property(silo.subtitles.choice)]</value>
+        <value>$INFO[ListItem.Property(silo.subtitles)]</value>
     </variable>
     <!-- The episode row's focused card: its formats, as the tech line names them. -->
     <variable name="SiloFocusHdr">
