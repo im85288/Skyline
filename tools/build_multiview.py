@@ -369,7 +369,7 @@ def picker_row(focused):
                         <texture background="true">$INFO[ListItem.Icon]</texture>
                     </control>
                     <control type="label">
-                        <left>164</left><top>14</top><width>316</width><height>40</height>
+                        <left>156</left><top>14</top><width>324</width><height>40</height>
                         <aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>%(title)s</textcolor>
@@ -378,7 +378,7 @@ def picker_row(focused):
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>164</left><top>54</top><width>316</width><height>34</height>
+                        <left>156</left><top>54</top><width>324</width><height>34</height>
                         <aligny>center</aligny>
                         <font>silo_detail</font>
                         <textcolor>%(sub)s</textcolor>
@@ -460,10 +460,8 @@ def picker():
                 <itemlayout height="104" width="560">%(row)s
                 </itemlayout>
                 <focusedlayout height="104" width="560">
-                    <!-- The focus starts after the logo: on the white, a logo's white lettering
-                         would vanish and the logo look split. -->
                     <control type="image">
-                        <left>144</left><top>4</top><width>416</width><height>96</height>
+                        <top>4</top><width>560</width><height>96</height>
                         <texture border="20" colordiffuse="SkylineFocus">silo/card_landscape_mask.png</texture>
                         <animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
                     </control>%(focused_row)s
