@@ -689,7 +689,7 @@
         <control type="grouplist" id="9000">
             <animation effect="fade" start="100" end="70" time="200" condition="!ControlGroup(9000).HasFocus() + !Control.HasFocus(9011)">Conditional</animation>
             <left>164</left><top>58</top>
-            <width>1588</width><height>60</height>
+            <width>1484</width><height>60</height>
             <orientation>horizontal</orientation>
             <align>center</align>
             <itemgap>8</itemgap>
@@ -977,7 +977,7 @@
             </control>
             <control type="button" id="9031">
                 <visible>!String.IsEmpty(Window(Home).Property(silo.youtube.custom.0))</visible>
-                <width max="174">auto</width><height>60</height>
+                <width max="122">auto</width><height>60</height>
                 <label>$INFO[Window(Home).Property(silo.youtube.custom.0)]</label>
                 <font>silo_tab</font>
                 <textoffsetx>24</textoffsetx>
@@ -993,7 +993,7 @@
             </control>
             <control type="button" id="9032">
                 <visible>!String.IsEmpty(Window(Home).Property(silo.youtube.custom.1))</visible>
-                <width max="174">auto</width><height>60</height>
+                <width max="122">auto</width><height>60</height>
                 <label>$INFO[Window(Home).Property(silo.youtube.custom.1)]</label>
                 <font>silo_tab</font>
                 <textoffsetx>24</textoffsetx>

@@ -1047,8 +1047,10 @@ def open_sections(page, control_id):
     return ''
 
 
-# The bar's span: from just after the mark to just before the avatar.
-BAR_LEFT, BAR_RIGHT = SAFE_X + 52 + 24, 1920 - SAFE_X - 64 - 16
+# The bar's span: from just after the mark to just before the clock (left of
+# the avatar; its time is ~90 px of its 160): centred over the whole width up
+# to the avatar, a full bar ran under the clock.
+BAR_LEFT, BAR_RIGHT = SAFE_X + 52 + 24, 1920 - SAFE_X - 64 - 20 - 100
 
 
 def custom_button_max():
@@ -1065,7 +1067,7 @@ def bar_positions():
     widths = [60] + [tab_width(page) for page in TABBED] + [60, 60]
     ids = [9001] + [9002 + index for index in range(len(TABBED))] + [9009, 9010]
     total = sum(widths) + BAR_GAP * (len(widths) - 1)
-    x, out = (1920 - total) // 2, {}
+    x, out = (BAR_LEFT + BAR_RIGHT - total) // 2, {}  # centred in the bar's span
     for control_id, width in zip(ids, widths):
         out[control_id] = x
         x += width + BAR_GAP
@@ -1947,13 +1949,14 @@ def youtube_bar():
         <!-- Skyline's bar (tools/build_home.py, youtube_bar), YouTube's tab lit. -->
         <control type="grouplist" id="9000">
             <animation effect="fade" start="100" end="70" time="200" condition="%(dim_when)s">Conditional</animation>
-            <left>164</left><top>58</top>
-            <width>1588</width><height>60</height>
+            <left>%(bar_left)d</left><top>58</top>
+            <width>%(bar_w)d</width><height>60</height>
             <orientation>horizontal</orientation>
             <align>center</align>
             <itemgap>%(gap)d</itemgap>
             <ondown>SetFocus(%(row)d)</ondown>%(buttons)s
         </control>%(profile)s''' % {'dim_when': BAR_DIM, 'gap': BAR_GAP, 'row': YOUTUBE_ROW, 'buttons': buttons,
+                                       'bar_left': BAR_LEFT, 'bar_w': BAR_RIGHT - BAR_LEFT,
                                        'profile': profile}
 
 TV_PAGE = 'String.IsEqual(Window(Home).Property(silo.page),tv)'
