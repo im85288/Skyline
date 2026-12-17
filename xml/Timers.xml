@@ -76,18 +76,7 @@
         <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9031) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),55)">Action(Select,10000)</onstop>
         <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9032) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),55)">SetFocus(9032)</onstop>
         <onstop condition="String.IsEqual(Window(Home).Property(silo.youtube.returned),9032) + !String.IsEmpty(Window(Home).Property(silo.row)) + !String.StartsWith(Window(Home).Property(silo.row),55)">Action(Select,10000)</onstop>
-        <onstop>SetProperty(silo.relayout,1,home)</onstop>
-        <onstop>SetProperty(silo.row,relayout,home)</onstop>
         <onstop>ClearProperty(silo.youtube.returned,home)</onstop>
-    </timer>
-    <timer>
-        <name>silo_row_relayout</name>
-        <description>Rows drawn afresh after the YouTube screen (tools/build_home.py)</description>
-        <start>Window.IsActive(home) + String.IsEqual(Window(Home).Property(silo.relayout),1)</start>
-        <stop>true</stop>
-        <onstop condition="Integer.IsGreater(System.CurrentControlId,4999) + Integer.IsLess(System.CurrentControlId,6000)">SetProperty(silo.row,$INFO[System.CurrentControlId],home)</onstop>
-        <onstop condition="![Integer.IsGreater(System.CurrentControlId,4999) + Integer.IsLess(System.CurrentControlId,6000)]">ClearProperty(silo.row,home)</onstop>
-        <onstop>ClearProperty(silo.relayout,home)</onstop>
     </timer>
     <timer>
         <name>silo_youtube_leave</name>
