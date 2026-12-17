@@ -1,3 +1,12 @@
+[B]0.57.0[/B]
+• Info page: a season's episode row also shows the episodes you don't have: UPCOMING with the day they air, MISSING with the date they aired, a long run of missing ones as one card; OK on a missing one offers to request the season
+• Info page: episode stills at Silo's Apple TV size (480 wide), with the page sliding up so their dates stay on screen
+• Cards: the 4K / Dolby Vision / HDR chips are gone again, for a cleaner look; the hero still shows the quality
+• Posters: "New episode" under the title instead of a tab across the poster, so the poster's own artwork shows
+• Cards: a selected card's long title ends in "…" like the others instead of scrolling; the hero shows it in full
+• Info page: no stray dot after an episode title that has no synopsis yet
+• Needs KodiConnectForSilo 0.59.0
+
 [B]0.56.0[/B]
 • Info page: Audio and Subtitles buttons after Rate, with what will play on the info line; your choice is kept on Silo
 • Info page: a Details section at the bottom (director, writer, studio or network, country, dates), as in Silo's Apple TV app
