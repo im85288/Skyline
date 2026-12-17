@@ -1434,9 +1434,9 @@ VARIABLES = '''
         <value>$INFO[ListItem.Year]$INFO[ListItem.Genre, · ,]$VAR[SiloDetailRating]$INFO[ListItem.Duration(mins), · , min]</value>
     </variable>
     <variable name="SiloDetailPlot">
-        <value condition="Control.HasFocus(64) | [Control.HasFocus(65) + Integer.IsGreater(Container(64).NumItems,0)]">$INFO[Container(64).ListItem.Title,, · ]$INFO[Container(64).ListItem.Plot]</value>
-        <value condition="Control.HasFocus(61) | [Control.HasFocus(60) + Integer.IsGreater(Container(61).NumItems,0)]">$INFO[Container(61).ListItem.Title,, · ]$INFO[Container(61).ListItem.Plot]</value>
-        <value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Title,, · ]$INFO[ListItem.Plot]</value>
+        <value condition="Control.HasFocus(64) | [Control.HasFocus(65) + Integer.IsGreater(Container(64).NumItems,0)]">$INFO[Container(64).ListItem.Title]$INFO[Container(64).ListItem.Plot, · ,]</value>
+        <value condition="Control.HasFocus(61) | [Control.HasFocus(60) + Integer.IsGreater(Container(61).NumItems,0)]">$INFO[Container(61).ListItem.Title]$INFO[Container(61).ListItem.Plot, · ,]</value>
+        <value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Title]$INFO[ListItem.Plot, · ,]</value>
         <value>$INFO[ListItem.Plot]</value>
     </variable>
     <variable name="SiloDetailTech">
