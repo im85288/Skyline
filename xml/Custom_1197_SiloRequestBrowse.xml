@@ -39,14 +39,14 @@
             </control>
             <control type="button" id="71">
                 <width>auto</width><height>48</height>
-                <label>Series</label>
+                <label>Shows</label>
                 <font>silo_meta</font>
                 <textoffsetx>22</textoffsetx>
                 <align>center</align><aligny>center</aligny>
-                <textcolor>$VAR[SiloRequestPillSeries]</textcolor>
+                <textcolor>$VAR[SiloRequestPillShows]</textcolor>
                 <focusedcolor>SkylineFocusText</focusedcolor>
                 <texturefocus border="24" colordiffuse="SkylineFocus">silo/pill_24.png</texturefocus>
-                <texturenofocus border="24" colordiffuse="$VAR[SiloRequestPillFillSeries]">silo/pill_24.png</texturenofocus>
+                <texturenofocus border="24" colordiffuse="$VAR[SiloRequestPillFillShows]">silo/pill_24.png</texturenofocus>
                 <onleft>70</onleft><onright>noop</onright>
                 <ondown>50</ondown>
                 <onclick>SetProperty(silo.rbrowse.media,series,home)</onclick>

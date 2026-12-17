@@ -26,7 +26,7 @@ GRID_TOP = FILMOGRAPHY_TOP + 160
 # Into the grid, the page slides up to leave Filmography and its pills at the top.
 LIFT = FILMOGRAPHY_TOP - 50
 BIO = 'A6EDEDED'                # the biography: grey, as Silo's
-FILTERS = (('', 'All'), ('movie', 'Movies'), ('series', 'Series'), ('missing', 'Not on server'))
+FILTERS = (('', 'All'), ('movie', 'Movies'), ('series', 'Shows'), ('missing', 'Not on server'))
 MISSING = 'String.IsEqual(%s,missing)' % KIND
 # Not on server: from TMDb Helper, by the person's TMDB id (KodiConnectForSilo's credits.py).
 CAN_LIST_MISSING = 'System.HasAddon(plugin.video.themoviedb.helper) + !String.IsEmpty(%s)' % (PERSON % 'tmdb')
@@ -107,7 +107,7 @@ def variables():
     # The grid with nothing in it, by the chosen filter (Not on server has its own note).
     out += ('    <variable name="SiloPersonEmpty">\n'
             '        <value condition="String.IsEqual(%(kind)s,movie)">None of their films are on your server</value>\n'
-            '        <value condition="String.IsEqual(%(kind)s,series)">None of their series are on your server</value>\n'
+            '        <value condition="String.IsEqual(%(kind)s,series)">None of their shows are on your server</value>\n'
             '        <value>None of their titles are on your server</value>\n'
             '    </variable>\n'
             '    <variable name="SiloPersonEmptyHint">\n'

@@ -24,7 +24,7 @@ from skyline_common import (BACKGROUND, BADGE_OUTLINE, CAST, HERO_META, HINT_DIM
 # (Skin Shortcuts) the user opened.
 TABBED = ('home', 'movies', 'series', 'requests', 'tv')
 PAGES = TABBED + ('custom',)
-TAB_LABELS = {'home': 'Home', 'movies': 'Movies', 'series': 'Series', 'requests': 'Requests', 'tv': 'TV'}
+TAB_LABELS = {'home': 'Home', 'movies': 'Movies', 'series': 'Shows', 'requests': 'Requests', 'tv': 'TV'}
 MAX_ROWS = 12
 # Custom menu items (Skin Shortcuts): bar slots, and widgets per item.
 # Two fit beside the built-in buttons (measured: 425 px spare between the

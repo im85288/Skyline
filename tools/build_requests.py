@@ -65,7 +65,7 @@ def cards(control_id, width, height):
 def variables():
     """The genre pills' colours: the media type showing lit."""
     out = ''
-    for label, shown in (('Movies', '!String.IsEqual(%s,series)' % MEDIA), ('Series', 'String.IsEqual(%s,series)' % MEDIA)):
+    for label, shown in (('Movies', '!String.IsEqual(%s,series)' % MEDIA), ('Shows', 'String.IsEqual(%s,series)' % MEDIA)):
         out += ('    <variable name="SiloRequestPill%s">\n        <value condition="%s">%s</value>\n'
                 '        <value>%s</value>\n    </variable>\n' % (label, shown, TEXT, TAB_DIM))
         out += ('    <variable name="SiloRequestPillFill%s">\n        <value condition="%s">33FFFFFF</value>\n'
@@ -118,7 +118,7 @@ def build():
                               '!Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)' % (GRID, GRID)),
        'backdrop': GRID_BACKDROP, 'window': REQUEST_BROWSE, 'grid': GRID, 'genre': GENRE, 'movies': MOVIES, 
        'path': PATH, 'clicks': CLICKS, 'cards': cards(GRID, item[0], item[1]),
-       'pills': pill(MOVIES, 'Movies', 'movie', 'noop', SERIES) + pill(SERIES, 'Series', 'series', MOVIES, 'noop')}
+       'pills': pill(MOVIES, 'Movies', 'movie', 'noop', SERIES) + pill(SERIES, 'Shows', 'series', MOVIES, 'noop')}
 
 
 START, END = '    <!-- Silo Skyline request browse (tools/build_requests.py) -->\n', '    <!-- end Silo Skyline request browse -->\n'

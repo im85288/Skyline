@@ -31,7 +31,7 @@ PILL_ID = 100
 # tags (BOX_SET_MEMBER), leave one per box set, drawn as the box set.
 ROWS = [(204, 'Box Sets', 'videodb://movies/titles/', 'boxsets'),
         (201, 'Movies', 'videodb://movies/titles/', 'movies'),
-        (202, 'Series', 'videodb://tvshows/titles/', 'tvshows'),
+        (202, 'Shows', 'videodb://tvshows/titles/', 'tvshows'),
         (203, 'Request', 'plugin://plugin.video.kodiconnectforsilo/?mode=requests', None)]
 # Requests' search box (tools/build_home.py) sets Window(Home).Property(silo.search.mode)
 # to requests: only Silo's row shows (the menu bar's Search clears it).
@@ -71,7 +71,7 @@ LIVE_START = '\t\t<!-- Silo live search (tools/build_search.py) -->\n'
 LIVE_END = '\t\t<!-- end Silo live search -->\n'
 LIVE_POSTER = (120, 180)
 LIVE_ROWS = (('Movies', 'videodb://movies/titles/', 'movies', 120),
-             ('Series', 'videodb://tvshows/titles/', 'tvshows', 990))
+             ('Shows', 'videodb://tvshows/titles/', 'tvshows', 990))
 
 
 def live_rows():

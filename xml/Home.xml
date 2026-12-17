@@ -8654,17 +8654,17 @@
                 </control>
             </control>
             <control type="group" id="9304">
-                <width>162</width><height>60</height>
+                <width>145</width><height>60</height>
                 <visible>String.Contains(Window(Home).Property(silo.pages),series)</visible>
                 <control type="image">
-                    <width>162</width><height>60</height>
+                    <width>145</width><height>60</height>
                     <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
                     <visible>[String.IsEqual(Window(Home).Property(silo.page),series) | Control.HasFocus(9204)] + !Control.HasFocus(9004)</visible>
                 </control>
                 <control type="button" id="9004">
                 <visible>String.Contains(Window(Home).Property(silo.pages),series)</visible>
-                    <width>162</width><height>60</height>
-                    <label>Series</label>
+                    <width>145</width><height>60</height>
+                    <label>Shows</label>
                     <font>silo_tab</font>
                     <align>center</align><aligny>center</aligny>
                     <textcolor>B3EDEDED</textcolor>
@@ -8951,7 +8951,7 @@
             </control>
                 <control type="button" id="9031">
                     <visible>!String.IsEmpty(Container(9100).ListItemAbsolute(0).Label)</visible>
-                    <width max="165">auto</width><height>60</height>
+                    <width max="174">auto</width><height>60</height>
                     <label>$INFO[Container(9100).ListItemAbsolute(0).Label]</label>
                     <font>silo_tab</font>
                     <textoffsetx>24</textoffsetx>
@@ -9053,7 +9053,7 @@
                 </control>
                 <control type="button" id="9032">
                     <visible>!String.IsEmpty(Container(9100).ListItemAbsolute(1).Label)</visible>
-                    <width max="165">auto</width><height>60</height>
+                    <width max="174">auto</width><height>60</height>
                     <label>$INFO[Container(9100).ListItemAbsolute(1).Label]</label>
                     <font>silo_tab</font>
                     <textoffsetx>24</textoffsetx>

@@ -758,7 +758,7 @@ SETTING_HELP = (
     (781, "Show the TV tab in Home's bar, with live channels and the guide."),
     (773, "Teams whose matches the TV tab's My teams row looks for, in any group. Several: separate them with commas."),
     (774, "What the TV tab plays behind its rows as it opens: the last channel you watched, nothing until Watch has focus, or nothing at all (a channel then plays only when you choose one)."),
-    (786, "Episodes in the rows on Home, Movies and Series, such as Continue Watching, show their own picture instead of their show's artwork."),
+    (786, "Episodes in the rows on Home, Movies and Shows, such as Continue Watching, show their own picture instead of their show's artwork."),
     (796, "Show IMDb's rating on Home, info pages and lists."),
     (797, "Show TMDB's rating on Home, info pages and lists."),
     (798, "Show Rotten Tomatoes' critics' score on Home, info pages and lists."),

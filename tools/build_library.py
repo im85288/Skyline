@@ -1205,7 +1205,7 @@ VARIABLES = '''
         <value condition="String.IsEqual(%(type)s,genres)">Genres</value>
         <value condition="!String.IsEmpty(%(genre)s)">$INFO[%(genre)s]</value>
         <value condition="String.IsEqual(%(type)s,collection)">$INFO[Window(Home).Property(silo.browse.title)]</value>
-        <value condition="String.IsEqual(%(type)s,tvshows)">Series</value>
+        <value condition="String.IsEqual(%(type)s,tvshows)">Shows</value>
         <value>Movies</value>
     </variable>
     <variable name="SiloLibrarySub">

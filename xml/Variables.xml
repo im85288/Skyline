@@ -265,7 +265,7 @@
 		<value condition="Control.HasFocus(781)">Show the TV tab in Home's bar, with live channels and the guide.</value>
 		<value condition="Control.HasFocus(773)">Teams whose matches the TV tab's My teams row looks for, in any group. Several: separate them with commas.</value>
 		<value condition="Control.HasFocus(774)">What the TV tab plays behind its rows as it opens: the last channel you watched, nothing until Watch has focus, or nothing at all (a channel then plays only when you choose one).</value>
-		<value condition="Control.HasFocus(786)">Episodes in the rows on Home, Movies and Series, such as Continue Watching, show their own picture instead of their show's artwork.</value>
+		<value condition="Control.HasFocus(786)">Episodes in the rows on Home, Movies and Shows, such as Continue Watching, show their own picture instead of their show's artwork.</value>
 		<value condition="Control.HasFocus(796)">Show IMDb's rating on Home, info pages and lists.</value>
 		<value condition="Control.HasFocus(797)">Show TMDB's rating on Home, info pages and lists.</value>
 		<value condition="Control.HasFocus(798)">Show Rotten Tomatoes' critics' score on Home, info pages and lists.</value>
@@ -8341,7 +8341,7 @@
         <value condition="String.IsEqual(Container.FolderPath,plugin://plugin.video.kodiconnectforsilo/)">KodiConnectForSilo</value>
         <value condition="!String.IsEmpty(Container.PluginCategory)">$INFO[Container.PluginCategory]</value>
         <value condition="String.StartsWith(Container.FolderPath,videodb://movies/titles/)">Movies</value>
-        <value condition="String.StartsWith(Container.FolderPath,videodb://tvshows/titles/) + Container.Content(tvshows)">Series</value>
+        <value condition="String.StartsWith(Container.FolderPath,videodb://tvshows/titles/) + Container.Content(tvshows)">Shows</value>
         <value condition="Container.Content(episodes) + String.IsEqual(Container.FolderName,Container.ShowTitle)">$INFO[Container.ShowTitle]</value>
         <value condition="!String.IsEmpty(Container.ShowTitle) + Container.Content(episodes)">$INFO[Container.ShowTitle] · $INFO[Container.FolderName]</value>
         <value>$INFO[Container.FolderName]</value>
@@ -8687,7 +8687,7 @@
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),genres)">Genres</value>
         <value condition="!String.IsEmpty(Window(Home).Property(silo.browse.genre))">$INFO[Window(Home).Property(silo.browse.genre)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collection)">$INFO[Window(Home).Property(silo.browse.title)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Series</value>
+        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Shows</value>
         <value>Movies</value>
     </variable>
     <variable name="SiloLibrarySub">
@@ -8781,8 +8781,8 @@
         <value>Movies</value>
     </variable>
     <variable name="SiloPersonFilter2">
-        <value condition="!Control.HasFocus(5312) + String.IsEqual(Window(Home).Property(silo.person.type),series)">[COLOR FFEDEDED]Series[/COLOR]</value>
-        <value>Series</value>
+        <value condition="!Control.HasFocus(5312) + String.IsEqual(Window(Home).Property(silo.person.type),series)">[COLOR FFEDEDED]Shows[/COLOR]</value>
+        <value>Shows</value>
     </variable>
     <variable name="SiloPersonFilter3">
         <value condition="!Control.HasFocus(5313) + String.IsEqual(Window(Home).Property(silo.person.type),missing)">[COLOR FFEDEDED]Not on server[/COLOR]</value>
@@ -8790,7 +8790,7 @@
     </variable>
     <variable name="SiloPersonEmpty">
         <value condition="String.IsEqual(Window(Home).Property(silo.person.type),movie)">None of their films are on your server</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.person.type),series)">None of their series are on your server</value>
+        <value condition="String.IsEqual(Window(Home).Property(silo.person.type),series)">None of their shows are on your server</value>
         <value>None of their titles are on your server</value>
     </variable>
     <variable name="SiloPersonEmptyHint">
@@ -8955,11 +8955,11 @@
         <value condition="!String.IsEqual(Window(Home).Property(silo.rbrowse.media),series)">33FFFFFF</value>
         <value>12FFFFFF</value>
     </variable>
-    <variable name="SiloRequestPillSeries">
+    <variable name="SiloRequestPillShows">
         <value condition="String.IsEqual(Window(Home).Property(silo.rbrowse.media),series)">FFEDEDED</value>
         <value>B3EDEDED</value>
     </variable>
-    <variable name="SiloRequestPillFillSeries">
+    <variable name="SiloRequestPillFillShows">
         <value condition="String.IsEqual(Window(Home).Property(silo.rbrowse.media),series)">33FFFFFF</value>
         <value>12FFFFFF</value>
     </variable>
