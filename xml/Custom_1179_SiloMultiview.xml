@@ -72,16 +72,16 @@
                 <visible>Control.HasFocus(6201) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>960</width><height>172</height>
+                    <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <left>24</left><top>24</top><width>240</width><height>43</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>28</left><top>28</top><width>912</width><height>64</height>
+                    <left>24</left><top>24</top><width>912</width><height>43</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -185,16 +185,16 @@
                 <visible>Control.HasFocus(6202) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>960</width><height>172</height>
+                    <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <left>24</left><top>24</top><width>240</width><height>43</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.2.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>28</left><top>28</top><width>912</width><height>64</height>
+                    <left>24</left><top>24</top><width>912</width><height>43</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -298,16 +298,16 @@
                 <visible>Control.HasFocus(6205) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>960</width><height>172</height>
+                    <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <left>24</left><top>24</top><width>240</width><height>43</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>28</left><top>28</top><width>912</width><height>64</height>
+                    <left>24</left><top>24</top><width>912</width><height>43</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -411,16 +411,16 @@
                 <visible>Control.HasFocus(6206) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>960</width><height>172</height>
+                    <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <left>24</left><top>24</top><width>240</width><height>43</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.2.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>28</left><top>28</top><width>912</width><height>64</height>
+                    <left>24</left><top>24</top><width>912</width><height>43</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -524,16 +524,16 @@
                 <visible>Control.HasFocus(6207) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>960</width><height>172</height>
+                    <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <left>24</left><top>24</top><width>240</width><height>43</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.3.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>28</left><top>28</top><width>912</width><height>64</height>
+                    <left>24</left><top>24</top><width>912</width><height>43</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -637,16 +637,16 @@
                 <visible>Control.HasFocus(6209) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>960</width><height>172</height>
+                    <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <left>24</left><top>24</top><width>240</width><height>43</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>28</left><top>28</top><width>912</width><height>64</height>
+                    <left>24</left><top>24</top><width>912</width><height>43</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -750,16 +750,16 @@
                 <visible>Control.HasFocus(6210) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>960</width><height>172</height>
+                    <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <left>24</left><top>24</top><width>240</width><height>43</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.2.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>28</left><top>28</top><width>912</width><height>64</height>
+                    <left>24</left><top>24</top><width>912</width><height>43</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -863,16 +863,16 @@
                 <visible>Control.HasFocus(6211) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>960</width><height>172</height>
+                    <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <left>24</left><top>24</top><width>240</width><height>43</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.3.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>28</left><top>28</top><width>912</width><height>64</height>
+                    <left>24</left><top>24</top><width>912</width><height>43</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -976,16 +976,16 @@
                 <visible>Control.HasFocus(6212) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>960</width><height>172</height>
+                    <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>28</left><top>28</top><width>320</width><height>64</height>
+                    <left>24</left><top>24</top><width>240</width><height>43</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.4.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>28</left><top>28</top><width>912</width><height>64</height>
+                    <left>24</left><top>24</top><width>912</width><height>43</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -1089,16 +1089,16 @@
                 <visible>Control.HasFocus(6213) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>1440</width><height>188</height>
+                    <width>1440</width><height>150</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>28</left><top>28</top><width>400</width><height>80</height>
+                    <left>24</left><top>24</top><width>300</width><height>54</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>28</left><top>28</top><width>1392</width><height>80</height>
+                    <left>24</left><top>24</top><width>1392</width><height>54</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -1202,16 +1202,16 @@
                 <visible>Control.HasFocus(6214) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>480</width><height>104</height>
+                    <width>480</width><height>87</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>16</left><top>16</top><width>160</width><height>32</height>
+                    <left>14</left><top>14</top><width>120</width><height>21</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.2.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>16</left><top>16</top><width>432</width><height>32</height>
+                    <left>14</left><top>14</top><width>432</width><height>21</height>
                     <aligny>center</aligny>
                     <font>silo_detail</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -1315,16 +1315,16 @@
                 <visible>Control.HasFocus(6217) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>1440</width><height>188</height>
+                    <width>1440</width><height>150</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>28</left><top>28</top><width>400</width><height>80</height>
+                    <left>24</left><top>24</top><width>300</width><height>54</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>28</left><top>28</top><width>1392</width><height>80</height>
+                    <left>24</left><top>24</top><width>1392</width><height>54</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -1428,16 +1428,16 @@
                 <visible>Control.HasFocus(6218) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>480</width><height>104</height>
+                    <width>480</width><height>87</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>16</left><top>16</top><width>160</width><height>32</height>
+                    <left>14</left><top>14</top><width>120</width><height>21</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.2.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>16</left><top>16</top><width>432</width><height>32</height>
+                    <left>14</left><top>14</top><width>432</width><height>21</height>
                     <aligny>center</aligny>
                     <font>silo_detail</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -1541,16 +1541,16 @@
                 <visible>Control.HasFocus(6219) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>480</width><height>104</height>
+                    <width>480</width><height>87</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>16</left><top>16</top><width>160</width><height>32</height>
+                    <left>14</left><top>14</top><width>120</width><height>21</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.3.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>16</left><top>16</top><width>432</width><height>32</height>
+                    <left>14</left><top>14</top><width>432</width><height>21</height>
                     <aligny>center</aligny>
                     <font>silo_detail</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -1654,16 +1654,16 @@
                 <visible>Control.HasFocus(6221) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>1440</width><height>188</height>
+                    <width>1440</width><height>150</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>28</left><top>28</top><width>400</width><height>80</height>
+                    <left>24</left><top>24</top><width>300</width><height>54</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>28</left><top>28</top><width>1392</width><height>80</height>
+                    <left>24</left><top>24</top><width>1392</width><height>54</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -1767,16 +1767,16 @@
                 <visible>Control.HasFocus(6222) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>480</width><height>104</height>
+                    <width>480</width><height>87</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>16</left><top>16</top><width>160</width><height>32</height>
+                    <left>14</left><top>14</top><width>120</width><height>21</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.2.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>16</left><top>16</top><width>432</width><height>32</height>
+                    <left>14</left><top>14</top><width>432</width><height>21</height>
                     <aligny>center</aligny>
                     <font>silo_detail</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -1880,16 +1880,16 @@
                 <visible>Control.HasFocus(6223) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>480</width><height>104</height>
+                    <width>480</width><height>87</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>16</left><top>16</top><width>160</width><height>32</height>
+                    <left>14</left><top>14</top><width>120</width><height>21</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.3.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>16</left><top>16</top><width>432</width><height>32</height>
+                    <left>14</left><top>14</top><width>432</width><height>21</height>
                     <aligny>center</aligny>
                     <font>silo_detail</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -1993,16 +1993,16 @@
                 <visible>Control.HasFocus(6224) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>480</width><height>104</height>
+                    <width>480</width><height>87</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
-                    <left>16</left><top>16</top><width>160</width><height>32</height>
+                    <left>14</left><top>14</top><width>120</width><height>21</height>
                     <aspectratio align="left" aligny="top">keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.4.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>16</left><top>16</top><width>432</width><height>32</height>
+                    <left>14</left><top>14</top><width>432</width><height>21</height>
                     <aligny>center</aligny>
                     <font>silo_detail</font>
                     <textcolor>FFEDEDED</textcolor>

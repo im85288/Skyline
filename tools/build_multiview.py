@@ -140,9 +140,9 @@ def tile(s, n):
     name_font = 'silo_detail' if small else 'silo_card_title'
     # The logo's box: the channels' logos run from wide strips (Sky's, 7-10:1)
     # to nearly square (BBC's), kept to their shape at its top left.
-    pad = 16 if small else 28
-    badge_w = min(w // 3, 400)
-    badge_h = badge_w // 5
+    pad = 14 if small else 24
+    badge_w = min(w // 4, 300)
+    badge_h = badge_w * 2 // 11
     mark = 36 if small else 44
     return '''
         <!-- %(shape)s, tile %(number)d -->
