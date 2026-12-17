@@ -371,8 +371,8 @@ def build():
                     <label />
                     <texturefocus border="30" colordiffuse="%(text)s">silo/pill.png</texturefocus>
                     <texturenofocus border="30" colordiffuse="33FFFFFF">silo/pill.png</texturenofocus>
-                    <!-- Another season chosen: its first episode, as Silo's Apple TV app does. -->
-                    <onclick condition="%(other_season)s">PlayMedia($ESCINFO[Container(61).ListItemAbsolute(0).FileNameAndPath],noresume)</onclick>
+                    <!-- Another season chosen: its first episode, as Silo's Apple TV app does
+                         (its first card you have: missing ones may come first). -->%(play_first)s
                     <onclick condition="!%(other_season)s + %(has_next)s + Integer.IsGreater(Container(62).ListItem.PercentPlayed,0)">PlayMedia($ESCINFO[Container(62).ListItem.FileNameAndPath],resume)</onclick>
                     <onclick condition="!%(other_season)s + %(has_next)s + !Integer.IsGreater(Container(62).ListItem.PercentPlayed,0)">PlayMedia($ESCINFO[Container(62).ListItem.FileNameAndPath],noresume)</onclick>
                     <!-- Nothing to play next (every episode watched): the page's own seasons, not Kodi's folder. -->
@@ -862,7 +862,7 @@ def build():
     </controls>
 </window>
 ''' % {'background': BACKGROUND, 'x': SAFE_X, 'top': TOP, 'text': TEXT, 'dim': TEXT_DIM, 'has_logo': has_logo,
-       'rt_marks': rt_marks(), 'facts_dot': FACTS_DOT, 'imdb_shown': split_ratings(VARIABLES)[1], 'tmdb_shown': split_ratings(VARIABLES)[2], 'other_season': OTHER_SEASON,
+       'rt_marks': rt_marks(), 'facts_dot': FACTS_DOT, 'imdb_shown': split_ratings(VARIABLES)[1], 'tmdb_shown': split_ratings(VARIABLES)[2], 'other_season': OTHER_SEASON, 'play_first': play_first(),
        'mpaa': badge('$VAR[SiloDetailMpaa]', '[!String.IsEmpty(ListItem.Mpaa) | '
                      '!String.IsEmpty(ListItem.Property(silo.mpaa))]', 'silo_badge', 34).replace(
                          '<height>34</height>', '<top>3</top><height>34</height>', 1),
@@ -1610,8 +1610,7 @@ VARIABLES = '''
         <value>S$INFO[ListItem.Season] E$INFO[ListItem.Episode]</value>
     </variable>
     <variable name="SiloDetailNextLabel">
-        <value condition="[Integer.IsGreater(Container(61).NumItems,0) + !String.IsEqual(Container(61).ListItemAbsolute(0).Season,Container(62).ListItem.Season)]">Play S$INFO[Container(61).ListItemAbsolute(0).Season] E$INFO[Container(61).ListItemAbsolute(0).Episode]</value>
-        <value condition="Integer.IsGreater(Container(62).NumItems,0) + Integer.IsGreater(Container(62).ListItem.PercentPlayed,0)">Resume S$INFO[Container(62).ListItem.Season] E$INFO[Container(62).ListItem.Episode]</value>
+%(first_labels)s        <value condition="Integer.IsGreater(Container(62).NumItems,0) + Integer.IsGreater(Container(62).ListItem.PercentPlayed,0)">Resume S$INFO[Container(62).ListItem.Season] E$INFO[Container(62).ListItem.Episode]</value>
         <value condition="Integer.IsGreater(Container(62).NumItems,0)">Play S$INFO[Container(62).ListItem.Season] E$INFO[Container(62).ListItem.Episode]</value>
         <value condition="Container(62).IsUpdating">$LOCALIZE[208]</value>
         <value>$LOCALIZE[1024]</value>
@@ -1759,7 +1758,7 @@ VARIABLES = VARIABLES.replace('    <variable name="SiloDetailHdr">', property_ba
 
 def add_variables():
     write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), '<!-- Silo Skyline detail (tools/build_info.py) -->', '<!-- end Silo Skyline detail -->',
-                  split_ratings(VARIABLES)[0], '</includes>')
+                  split_ratings(VARIABLES.replace('%(first_labels)s', first_labels()))[0], '</includes>')
 
 
 JUMP = 'Window(movieinformation).Property(silo.jump)'
@@ -1768,6 +1767,27 @@ JUMP = 'Window(movieinformation).Property(silo.jump)'
 OTHER_SEASON = ('[Integer.IsGreater(Container(61).NumItems,0) + '
                 '!String.IsEqual(Container(61).ListItemAbsolute(0).Season,Container(62).ListItem.Season)]')
 NEXT = 'Container(62).ListItem'
+# A season's row may start with missing episodes' cards (KodiConnectForSilo's
+# gaps; more than three in a row are one card): its first episode you have is
+# among its first few cards.
+FIRST_CARDS = 6
+
+
+def first_is(k):
+    """Card k of a season's row is the first one you have."""
+    gap = '!String.IsEmpty(Container(61).ListItemAbsolute(%d).Property(silo.gap))'
+    return ' + '.join(['String.IsEmpty(Container(61).ListItemAbsolute(%d).Property(silo.gap))' % k]
+                      + [gap % j for j in range(k)])
+
+
+def play_first():
+    return ''.join('\n                    <onclick condition="%s + %s">PlayMedia($ESCINFO[Container(61).ListItemAbsolute(%d).FileNameAndPath],noresume)</onclick>'
+                   % (OTHER_SEASON, first_is(k), k) for k in range(FIRST_CARDS))
+
+
+def first_labels():
+    return ''.join('        <value condition="%s + %s">Play S$INFO[Container(61).ListItemAbsolute(%d).Season] E$INFO[Container(61).ListItemAbsolute(%d).Episode]</value>\n'
+                   % (OTHER_SEASON, first_is(k), k, k) for k in range(FIRST_CARDS))
 MAX_SEASONS, MAX_EPISODES = 40, 60
 
 
