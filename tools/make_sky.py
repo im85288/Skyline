@@ -10,6 +10,12 @@ Drawn, not photographs: a sky's colours top to bottom, soft fractal clouds, and 
 sun's glow, the moon and stars, rain, snow, fog or a storm's light. Each sky is drawn
 by day and by night (the add-on chooses by the sunrise and sunset). Fixed seeds, so a
 rebuild draws the same pictures.
+
+A soft sky (cloud, fog or a clear day: nothing small or sharp, no stars, rain or snow) is
+saved at half size, 960x540: Kodi stretches it to the screen and it draws within 5/255 of
+the full one, but loaded it is 2 MB, not 8 MB (every pixel costs 4 bytes); saved at
+quality 90, so its grain still keeps the gradients from banding. The camera
+server's veiled copies stay full size (drawn afresh, not from these files).
 """
 import os
 import sys
@@ -68,7 +74,20 @@ def blur(a, radius):
     return np.asarray(img.filter(ImageFilter.GaussianBlur(radius)), float) / 255
 
 
-def draw(name, sky, night, seed):
+def soft(sky, night):
+    """Nothing small or sharp in it: no stars, rain or snow."""
+    return not (night and sky.get('stars')) and not sky.get('rain') and not sky.get('snow')
+
+
+def skies():
+    """Each sky by day and by night: (file name, sky, night, seed)."""
+    for k, (name, sky) in enumerate(SKIES.items()):
+        for night in (False, True):
+            yield '%s-%s.jpg' % (name, 'night' if night else 'day'), sky, night, 1000 + 2 * k + night
+
+
+def draw(sky, night, seed, full=False):
+    """The sky as a picture: a soft one at half size, unless full."""
     rng = np.random.default_rng(seed)
     img = gradient(*sky['night' if night else 'day'])
     yy, xx = np.mgrid[0:H, 0:W]
@@ -128,10 +147,11 @@ def draw(name, sky, night, seed):
     if sky.get('flash'):
         d = np.hypot(xx - W * 0.5, yy - H * 0.15) / W
         img += (np.exp(-(d / 0.3) ** 2) * (0.35 if night else 0.25))[..., None] * np.array([150, 150, 210])[None, None]
-    # A little grain so the gradients don't band on the TV.
+    if soft(sky, night) and not full:
+        img = img.reshape(H // 2, 2, W // 2, 2, 3).mean(axis=(1, 3))  # each 2x2 block's mean
+    # A little grain so the gradients don't band on the TV (at the size it's saved).
     img += rng.normal(0, 1.6, img.shape)
-    out = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
-    out.save(os.path.join(OUT, '%s-%s.jpg' % (name, 'night' if night else 'day')), quality=82, optimize=True)
+    return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
 
 
 def veiled(folder):
@@ -148,10 +168,8 @@ def veiled(folder):
         layer = Image.new('RGBA', (W, height), (0, 0, 0, 0))
         layer.putalpha(alpha.point(lambda a: a * strength // 255))
         return layer
-    for name in sorted(os.listdir(OUT)):
-        if not name.endswith('.jpg'):
-            continue
-        sky = Image.open(os.path.join(OUT, name)).convert('RGBA').resize((W, H))
+    for name, kind, night, seed in skies():
+        sky = draw(kind, night, seed, full=True).convert('RGBA')
         sky.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, 0x8C)))
         sky.alpha_composite(shade(260, 0x99, True), (0, 0))
         sky.alpha_composite(shade(440, 0x80, False), (0, 640))
@@ -163,10 +181,11 @@ def main():
     if len(sys.argv) == 3 and sys.argv[1] == '--veiled':
         return veiled(sys.argv[2])
     os.makedirs(OUT, exist_ok=True)
-    for k, (name, sky) in enumerate(SKIES.items()):
-        for night in (False, True):
-            draw(name, sky, night, 1000 + 2 * k + night)
-            print('Wrote media/silo/sky/%s-%s.jpg' % (name, 'night' if night else 'day'))
+    for name, sky, night, seed in skies():
+        # A half-size sky at quality 90: at 82 too much of its grain was lost, and on the 4K screen under
+        # the veil it showed flatter patches (bands) than the full-size one.
+        draw(sky, night, seed).save(os.path.join(OUT, name), quality=90 if soft(sky, night) else 82, optimize=True)
+        print('Wrote media/silo/sky/%s' % name)
 
 
 if __name__ == '__main__':
