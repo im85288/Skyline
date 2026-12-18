@@ -2088,11 +2088,14 @@ def tv_hero():
     sports = hero_pill(TV_SPORTS, 'Sports', 'silo/sports_hub.png',
                        [(None, 'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=sports_hub&amp;full=1)')],
                        200, hero_pill_moves(TV_TAB, 'tv', 'SetFocus(%d)' % TV_GUIDE, 'SetFocus(%d)' % TV_MULTIVIEW, TV_TAB))
+    # Only when the IPTV playlist server has Multiview (the add-on asks it: silokodi.mv.on); Right
+    # from Sports onto it while it's hidden stays on Sports.
     multiview = hero_pill(TV_MULTIVIEW, 'Multiview', 'silo/multiview.png', [(None, 'ActivateWindow(1179)')],
-                          236, hero_pill_moves(TV_TAB, 'tv', 'SetFocus(%d)' % TV_SPORTS, 'noop', TV_TAB))
+                          236, hero_pill_moves(TV_TAB, 'tv', 'SetFocus(%d)' % TV_SPORTS, 'noop', TV_TAB),
+                          visible='!String.IsEmpty(Window(Home).Property(silokodi.mv.on))')
     return '''
         <!-- The TV page's Watch, Start over, Guide, Sports and Multiview (Up from its top row),
-             always shown: 16 px under the description (424-500), 20 px above
+             shown (Multiview when the playlist server has it): 16 px under the description (424-500), 20 px above
              the row titles (592), where 540 left them touching. -->
         <control type="grouplist" id="%(id)d">
             <left>%(x)d</left><top>516</top>

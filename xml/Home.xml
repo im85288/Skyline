@@ -427,7 +427,7 @@
             </control>
         </control>
         <!-- The TV page's Watch, Start over, Guide, Sports and Multiview (Up from its top row),
-             always shown: 16 px under the description (424-500), 20 px above
+             shown (Multiview when the playlist server has it): 16 px under the description (424-500), 20 px above
              the row titles (592), where 540 left them touching. -->
         <control type="grouplist" id="4820">
             <left>88</left><top>516</top>
@@ -661,6 +661,7 @@
                 </control>
                 <control type="group">
                     <width>236</width><height>56</height>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.on))</visible>
                     <control type="button" id="4814">
                         <width>236</width><height>56</height>
                         <label />
