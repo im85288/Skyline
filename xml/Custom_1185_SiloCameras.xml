@@ -406,6 +406,30 @@
             </control>
             <control type="button">
                 <width>auto</width><height>52</height>
+                <label>$INFO[Window(Home).Property(silokodi.house.door)]</label>
+                <font>silo_detail</font>
+                <textcolor>FFEDEDED</textcolor>
+                <focusedcolor>FFEDEDED</focusedcolor>
+                <textoffsetx>24</textoffsetx>
+                <aligny>center</aligny>
+                <texturenofocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+                <texturefocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturefocus>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.door)) + !String.IsEmpty(Window(Home).Property(silokodi.house.door.ok))</visible>
+            </control>
+            <control type="button">
+                <width>auto</width><height>52</height>
+                <label>$INFO[Window(Home).Property(silokodi.house.door)]</label>
+                <font>silo_detail</font>
+                <textcolor>FFE8A33D</textcolor>
+                <focusedcolor>FFE8A33D</focusedcolor>
+                <textoffsetx>24</textoffsetx>
+                <aligny>center</aligny>
+                <texturenofocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+                <texturefocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturefocus>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.door)) + String.IsEmpty(Window(Home).Property(silokodi.house.door.ok))</visible>
+            </control>
+            <control type="button">
+                <width>auto</width><height>52</height>
                 <label>$INFO[Window(Home).Property(silokodi.cam.recent.ring)]</label>
                 <font>silo_detail</font>
                 <textcolor>FFEDEDED</textcolor>

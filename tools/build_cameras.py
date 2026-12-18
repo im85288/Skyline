@@ -24,7 +24,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_house import WEATHER_ICON, sky_group  # noqa: E402
+from build_house import AMBER, WEATHER_ICON, sky_group  # noqa: E402
 from build_house import prop as house_prop  # noqa: E402
 from skyline_common import BACKGROUND, HINT_DIM, ROOT, TEXT, TEXT_DIM  # noqa: E402
 
@@ -146,7 +146,7 @@ HINT_W = 560
 STRIP = ('cam.recent.ring', 'cam.recent.sighting', 'cam.recent.motion')
 
 
-def strip_pill(label, condition):
+def strip_pill(label, condition, colour=TEXT):
     """A glass pill as wide as its text (a button: a grouplist sizes it), never focused."""
     return '''
             <control type="button">
@@ -160,14 +160,19 @@ def strip_pill(label, condition):
                 <texturenofocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
                 <texturefocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturefocus>
                 <visible>%(visible)s</visible>
-            </control>''' % {'h': STRIP_H, 'label': label, 'text': TEXT, 'visible': condition}
+            </control>''' % {'h': STRIP_H, 'label': label, 'text': colour, 'visible': condition}
 
 
 def strip():
     """Under the grid: the weather (its icon over the first pill's start, where its label leaves room with
-    non-breaking spaces: Kodi draws even a clear [COLOR]), then the last ring, sighting and motion, each only when known."""
+    non-breaking spaces: Kodi draws even a clear [COLOR]), the front door's lock, then the last ring, sighting
+    and motion, each only when known."""
     weather = house_prop('outside.line')
     pills = strip_pill('%s$INFO[%s]' % ('&#160;' * 7, weather), '!String.IsEmpty(%s)' % weather)
+    # The front door's lock: amber when it isn't locked, or its battery is low.
+    door, ok = house_prop('door'), '!String.IsEmpty(%s)' % house_prop('door.ok')
+    pills += strip_pill('$INFO[%s]' % door, '!String.IsEmpty(%s) + %s' % (door, ok))
+    pills += strip_pill('$INFO[%s]' % door, '!String.IsEmpty(%s) + !%s' % (door, ok), AMBER)
     pills += ''.join(strip_pill('$INFO[%s]' % prop(key), '!String.IsEmpty(%s)' % prop(key)) for key in STRIP)
     return '''        <!-- What happened lately (KodiConnectForSilo's cam.recent.*) and the weather. -->
         <control type="grouplist">
