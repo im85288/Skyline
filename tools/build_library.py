@@ -82,18 +82,23 @@ SHUFFLE_ID = 75
 SHUFFLE_SHOWN = ('[String.IsEqual(%s,movies) | String.IsEqual(%s,tvshows)] + String.IsEmpty(%s) + '
                  'System.AddonIsEnabled(plugin.video.kodiconnectforsilo)')
 UNWATCHED = 'Skin.HasSetting(silo.unwatched)'
-# Silo's box sets in a films grid: KodiConnectForSilo tags each box set's films but
-# its first by title, which the grid hides (BOX_SET_MEMBER, kodidb.py); the
-# first stands for the box set there, with the set's art, as Silo's grouped
-# browse. Not in a set's own folder, which lists them all.
-GROUPED = ('[String.StartsWith(%s,videodb://movies/) + !String.StartsWith(%s,videodb://movies/sets/)]' % (PATH, PATH))
+# Silo's box sets in the films browse: KodiConnectForSilo tags each box set's
+# films but its first by title, which the list leaves out (BOX_SET_MEMBER,
+# kodidb.py); the first stands for the box set there, with the set's art, as
+# Silo's grouped browse. Only in the plain films browse (videodb://movies/titles/,
+# a letter's too), Unwatched off and not sorted by date added: the tag is the
+# whole library's, so a list without a set's first film (a genre it isn't in,
+# watched, added before the others) would lose the set's other films with it.
+# A genre, a set's own folder, Unwatched and Date Added list every film.
+GROUPED = ('[String.StartsWith(%s,videodb://movies/titles/) + !%s + !String.IsEqual(%s,dateadded)]'
+           % (PATH, UNWATCHED, SORT_BY))
 BOX_SET = '[Integer.IsGreater(ListItem.SetId,0) + %s]' % GROUPED
 BOX_SET_MEMBER = 'Silo box set member'
 
 
 def library_filter(kind, unwatched, grouped):
     """Kodi's library filter: titles not watched (a show: not every episode),
-    and in a films grid without its box sets' other films (BOX_SET)."""
+    or the films browse without its box sets' other films (GROUPED)."""
     rules = ([{'field': 'playcount', 'operator': 'is', 'value': ['0']}] if unwatched else []) + \
         ([{'field': 'tag', 'operator': 'isnot', 'value': [BOX_SET_MEMBER]}] if grouped else [])
     rule = {'type': kind, 'rules': {'and': rules}}
@@ -358,8 +363,9 @@ def sort_controls():
             this = 'String.IsEqual(%s,%s)' % (TYPE, kind)
             same, other = '%s + %s' % (this, sort_current(kind, value)), '%s + !%s' % (this, sort_current(kind, value))
             desc_now = 'Skin.HasSetting(silo.sort.%s.desc)' % kind
-            # The same sort again flips it. The skin string is set last, so
-            # the conditions before it still see the old sort.
+            # The same sort again flips it. Kodi checks every condition of a
+            # click before it runs any of its actions, so all of them see the
+            # old sort, whatever their order.
             clicks += [(same + ' + ' + desc_now, 'SetProperty(silo.browse.order,ascending,home)'),
                        (same + ' + !' + desc_now, 'SetProperty(silo.browse.order,descending,home)'),
                        (same, 'Skin.ToggleSetting(silo.sort.%s.desc)' % kind),
@@ -1265,8 +1271,8 @@ VARIABLES = '''
 
 def filter_variables():
     """The Show pill's label, and each view's filter for its list path while
-    Unwatched is on, and for a films grid always (its box sets' other films
-    hidden): Kodi's filter option, '&' when the path has a query."""
+    Unwatched is on, and for the films browse (GROUPED: its box sets' other
+    films left out): Kodi's filter option, '&' when the path has a query."""
     out = '''    <!-- A grid card's line under its title: its own (Coming Soon's date and
          episode, KodiConnectForSilo's silo.caption), else its year. -->
     <variable name="SiloBrowseCardSub">
@@ -1307,9 +1313,9 @@ def filter_variables():
     for _, view, _ in VIEWS:
         path = VPATH % view
         out += '    <variable name="SiloBrowseFilter_%s">\n' % view
-        # A films grid hides its box sets' other films (BOX_SET) whether or not Unwatched is on.
+        # The films browse leaves out its box sets' other films (GROUPED, never
+        # with Unwatched on); Unwatched lists every title not watched.
         cases = [('tvshows', ['String.IsEqual(%s,tvshows)' % TYPE, UNWATCHED], True, False),
-                 ('movies', [UNWATCHED, GROUPED], True, True),
                  ('movies', [GROUPED], False, True),
                  ('movies', [UNWATCHED], True, False)]
         for kind, conditions, unwatched, grouped in cases:
