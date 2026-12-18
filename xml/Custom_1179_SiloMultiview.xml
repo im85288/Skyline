@@ -1060,22 +1060,22 @@
         </control>
         <!-- spot2, tile 1 -->
         <control type="group">
-            <left>0</left><top>135</top>
+            <left>0</left><top>0</top>
             <visible>String.IsEqual(Window(Home).Property(silokodi.mv.shape),spot2)</visible>
             <!-- Before the picture comes: the channel's logo and name. -->
             <control type="group">
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <control type="image">
-                    <left>4</left><top>4</top><width>1432</width><height>802</height>
+                    <left>4</left><top>4</top><width>1912</width><height>1072</height>
                     <texture colordiffuse="FF1A1D22">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>432</left><top>162</top><width>576</width><height>324</height>
+                    <left>576</left><top>216</top><width>768</width><height>432</height>
                     <aspectratio>keep</aspectratio>
                     <texture>$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>540</top><width>1392</width><height>44</height>
+                    <left>24</left><top>720</top><width>1872</width><height>44</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>BFEDEDED</textcolor>
@@ -1089,7 +1089,7 @@
                 <visible>Control.HasFocus(6213) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>1440</width><height>150</height>
+                    <width>1920</width><height>150</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
@@ -1098,7 +1098,7 @@
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>24</top><width>1392</width><height>54</height>
+                    <left>24</left><top>24</top><width>1872</width><height>54</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -1109,7 +1109,7 @@
             </control>
             <!-- The one heard: its mark top right. -->
             <control type="group">
-                <left>1380</left><top>16</top>
+                <left>1860</left><top>16</top>
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),1)</visible>
                 <control type="image">
                     <width>44</width><height>44</height>
@@ -1125,40 +1125,40 @@
                 <visible>Control.HasFocus(6213)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>1440</width><height>8</height>
+                    <left>0</left><top>0</top><width>1920</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>802</top><width>1440</width><height>8</height>
+                    <left>0</left><top>1072</top><width>1920</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>8</top><width>8</width><height>794</height>
+                    <left>0</left><top>8</top><width>8</width><height>1064</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>1432</left><top>8</top><width>8</width><height>794</height>
+                    <left>1912</left><top>8</top><width>8</width><height>1064</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>8</left><top>8</top><width>1424</width><height>2</height>
+                    <left>8</left><top>8</top><width>1904</width><height>2</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>8</left><top>800</top><width>1424</width><height>2</height>
+                    <left>8</left><top>1070</top><width>1904</width><height>2</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>8</left><top>10</top><width>2</width><height>790</height>
+                    <left>8</left><top>10</top><width>2</width><height>1060</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>1430</left><top>10</top><width>2</width><height>790</height>
+                    <left>1910</left><top>10</top><width>2</width><height>1060</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6213">
-                <width>1440</width><height>810</height>
+                <width>1920</width><height>1080</height>
                 <label />
                 <texturefocus />
                 <texturenofocus />
@@ -1173,8 +1173,25 @@
         </control>
         <!-- spot2, tile 2 -->
         <control type="group">
-            <left>1440</left><top>135</top>
+            <left>1416</left><top>405</top>
             <visible>String.IsEqual(Window(Home).Property(silokodi.mv.shape),spot2)</visible>
+            <!-- Over the big picture: a dark edge. -->
+                <control type="image">
+                    <left>0</left><top>0</top><width>480</width><height>2</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>268</top><width>480</width><height>2</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>2</top><width>2</width><height>266</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>478</left><top>2</top><width>2</width><height>266</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
             <!-- Before the picture comes: the channel's logo and name. -->
             <control type="group">
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
@@ -1286,22 +1303,22 @@
         </control>
         <!-- spot3, tile 1 -->
         <control type="group">
-            <left>0</left><top>135</top>
+            <left>0</left><top>0</top>
             <visible>String.IsEqual(Window(Home).Property(silokodi.mv.shape),spot3)</visible>
             <!-- Before the picture comes: the channel's logo and name. -->
             <control type="group">
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <control type="image">
-                    <left>4</left><top>4</top><width>1432</width><height>802</height>
+                    <left>4</left><top>4</top><width>1912</width><height>1072</height>
                     <texture colordiffuse="FF1A1D22">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>432</left><top>162</top><width>576</width><height>324</height>
+                    <left>576</left><top>216</top><width>768</width><height>432</height>
                     <aspectratio>keep</aspectratio>
                     <texture>$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>540</top><width>1392</width><height>44</height>
+                    <left>24</left><top>720</top><width>1872</width><height>44</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>BFEDEDED</textcolor>
@@ -1315,7 +1332,7 @@
                 <visible>Control.HasFocus(6217) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>1440</width><height>150</height>
+                    <width>1920</width><height>150</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
@@ -1324,7 +1341,7 @@
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>24</top><width>1392</width><height>54</height>
+                    <left>24</left><top>24</top><width>1872</width><height>54</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -1335,7 +1352,7 @@
             </control>
             <!-- The one heard: its mark top right. -->
             <control type="group">
-                <left>1380</left><top>16</top>
+                <left>1860</left><top>16</top>
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),1)</visible>
                 <control type="image">
                     <width>44</width><height>44</height>
@@ -1351,40 +1368,40 @@
                 <visible>Control.HasFocus(6217)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>1440</width><height>8</height>
+                    <left>0</left><top>0</top><width>1920</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>802</top><width>1440</width><height>8</height>
+                    <left>0</left><top>1072</top><width>1920</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>8</top><width>8</width><height>794</height>
+                    <left>0</left><top>8</top><width>8</width><height>1064</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>1432</left><top>8</top><width>8</width><height>794</height>
+                    <left>1912</left><top>8</top><width>8</width><height>1064</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>8</left><top>8</top><width>1424</width><height>2</height>
+                    <left>8</left><top>8</top><width>1904</width><height>2</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>8</left><top>800</top><width>1424</width><height>2</height>
+                    <left>8</left><top>1070</top><width>1904</width><height>2</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>8</left><top>10</top><width>2</width><height>790</height>
+                    <left>8</left><top>10</top><width>2</width><height>1060</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>1430</left><top>10</top><width>2</width><height>790</height>
+                    <left>1910</left><top>10</top><width>2</width><height>1060</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6217">
-                <width>1440</width><height>810</height>
+                <width>1920</width><height>1080</height>
                 <label />
                 <texturefocus />
                 <texturenofocus />
@@ -1399,8 +1416,25 @@
         </control>
         <!-- spot3, tile 2 -->
         <control type="group">
-            <left>1440</left><top>135</top>
+            <left>1416</left><top>264</top>
             <visible>String.IsEqual(Window(Home).Property(silokodi.mv.shape),spot3)</visible>
+            <!-- Over the big picture: a dark edge. -->
+                <control type="image">
+                    <left>0</left><top>0</top><width>480</width><height>2</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>268</top><width>480</width><height>2</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>2</top><width>2</width><height>266</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>478</left><top>2</top><width>2</width><height>266</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
             <!-- Before the picture comes: the channel's logo and name. -->
             <control type="group">
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
@@ -1512,8 +1546,25 @@
         </control>
         <!-- spot3, tile 3 -->
         <control type="group">
-            <left>1440</left><top>405</top>
+            <left>1416</left><top>546</top>
             <visible>String.IsEqual(Window(Home).Property(silokodi.mv.shape),spot3)</visible>
+            <!-- Over the big picture: a dark edge. -->
+                <control type="image">
+                    <left>0</left><top>0</top><width>480</width><height>2</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>268</top><width>480</width><height>2</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>2</top><width>2</width><height>266</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>478</left><top>2</top><width>2</width><height>266</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
             <!-- Before the picture comes: the channel's logo and name. -->
             <control type="group">
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
@@ -1625,22 +1676,22 @@
         </control>
         <!-- spot4, tile 1 -->
         <control type="group">
-            <left>0</left><top>135</top>
+            <left>0</left><top>0</top>
             <visible>String.IsEqual(Window(Home).Property(silokodi.mv.shape),spot4)</visible>
             <!-- Before the picture comes: the channel's logo and name. -->
             <control type="group">
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <control type="image">
-                    <left>4</left><top>4</top><width>1432</width><height>802</height>
+                    <left>4</left><top>4</top><width>1912</width><height>1072</height>
                     <texture colordiffuse="FF1A1D22">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>432</left><top>162</top><width>576</width><height>324</height>
+                    <left>576</left><top>216</top><width>768</width><height>432</height>
                     <aspectratio>keep</aspectratio>
                     <texture>$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>540</top><width>1392</width><height>44</height>
+                    <left>24</left><top>720</top><width>1872</width><height>44</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>BFEDEDED</textcolor>
@@ -1654,7 +1705,7 @@
                 <visible>Control.HasFocus(6221) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
                 <control type="image">
-                    <width>1440</width><height>150</height>
+                    <width>1920</width><height>150</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
                 </control>
                 <control type="image">
@@ -1663,7 +1714,7 @@
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mv.1.logo)]</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>24</top><width>1392</width><height>54</height>
+                    <left>24</left><top>24</top><width>1872</width><height>54</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -1674,7 +1725,7 @@
             </control>
             <!-- The one heard: its mark top right. -->
             <control type="group">
-                <left>1380</left><top>16</top>
+                <left>1860</left><top>16</top>
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mv.sound),1)</visible>
                 <control type="image">
                     <width>44</width><height>44</height>
@@ -1690,40 +1741,40 @@
                 <visible>Control.HasFocus(6221)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
                 <control type="image">
-                    <left>0</left><top>0</top><width>1440</width><height>8</height>
+                    <left>0</left><top>0</top><width>1920</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>802</top><width>1440</width><height>8</height>
+                    <left>0</left><top>1072</top><width>1920</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>0</left><top>8</top><width>8</width><height>794</height>
+                    <left>0</left><top>8</top><width>8</width><height>1064</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>1432</left><top>8</top><width>8</width><height>794</height>
+                    <left>1912</left><top>8</top><width>8</width><height>1064</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>8</left><top>8</top><width>1424</width><height>2</height>
+                    <left>8</left><top>8</top><width>1904</width><height>2</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>8</left><top>800</top><width>1424</width><height>2</height>
+                    <left>8</left><top>1070</top><width>1904</width><height>2</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>8</left><top>10</top><width>2</width><height>790</height>
+                    <left>8</left><top>10</top><width>2</width><height>1060</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>1430</left><top>10</top><width>2</width><height>790</height>
+                    <left>1910</left><top>10</top><width>2</width><height>1060</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
             <control type="button" id="6221">
-                <width>1440</width><height>810</height>
+                <width>1920</width><height>1080</height>
                 <label />
                 <texturefocus />
                 <texturenofocus />
@@ -1738,8 +1789,25 @@
         </control>
         <!-- spot4, tile 2 -->
         <control type="group">
-            <left>1440</left><top>135</top>
+            <left>1416</left><top>123</top>
             <visible>String.IsEqual(Window(Home).Property(silokodi.mv.shape),spot4)</visible>
+            <!-- Over the big picture: a dark edge. -->
+                <control type="image">
+                    <left>0</left><top>0</top><width>480</width><height>2</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>268</top><width>480</width><height>2</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>2</top><width>2</width><height>266</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>478</left><top>2</top><width>2</width><height>266</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
             <!-- Before the picture comes: the channel's logo and name. -->
             <control type="group">
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
@@ -1851,8 +1919,25 @@
         </control>
         <!-- spot4, tile 3 -->
         <control type="group">
-            <left>1440</left><top>405</top>
+            <left>1416</left><top>405</top>
             <visible>String.IsEqual(Window(Home).Property(silokodi.mv.shape),spot4)</visible>
+            <!-- Over the big picture: a dark edge. -->
+                <control type="image">
+                    <left>0</left><top>0</top><width>480</width><height>2</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>268</top><width>480</width><height>2</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>2</top><width>2</width><height>266</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>478</left><top>2</top><width>2</width><height>266</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
             <!-- Before the picture comes: the channel's logo and name. -->
             <control type="group">
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
@@ -1964,8 +2049,25 @@
         </control>
         <!-- spot4, tile 4 -->
         <control type="group">
-            <left>1440</left><top>675</top>
+            <left>1416</left><top>687</top>
             <visible>String.IsEqual(Window(Home).Property(silokodi.mv.shape),spot4)</visible>
+            <!-- Over the big picture: a dark edge. -->
+                <control type="image">
+                    <left>0</left><top>0</top><width>480</width><height>2</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>268</top><width>480</width><height>2</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>2</top><width>2</width><height>266</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>478</left><top>2</top><width>2</width><height>266</height>
+                    <texture colordiffuse="99000000">colors/white.png</texture>
+                </control>
             <!-- Before the picture comes: the channel's logo and name. -->
             <control type="group">
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>

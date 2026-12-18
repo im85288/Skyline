@@ -69,11 +69,19 @@ def is_shape(layout, count):
     return 'String.IsEqual(%s,%s)' % (prop('mv.shape'), shape_name(layout, count))
 
 
-def tiles(layout, count):
+def tiles(layout, count, moves=False):
     """[(x, y, w, h)] of each tile on the 1920x1080 page, the first channel first
-    (multiview.py's tiles() at half size: keep the two in step)."""
-    if layout == 'spotlight':
+    (multiview.py's tiles() at half size: keep the two in step). Spotlight is
+    picture-in-picture: the first full screen, the others over its right edge;
+    moves: where they'd be beside it, for the arrow keys (neighbours() looks for
+    tiles wholly one way, and every small one is inside the big one)."""
+    if layout == 'spotlight' and moves:
         spots = [(0, 0, 2880, 1620)] + [(2880, 540 * i, 960, 540) for i in range(count - 1)]
+    elif layout == 'spotlight':
+        small = count - 1
+        top = (2160 - small * 540 - (small - 1) * PIP_GAP) // 2
+        spots = [(0, 0, 3840, 2160)] + [(3840 - PIP_MARGIN - 960, top + i * (540 + PIP_GAP), 960, 540)
+                                         for i in range(small)]
     elif count <= 2:
         spots = [(0, 0, 1920, 1080), (1920, 0, 1920, 1080)][:count]
     else:
@@ -81,6 +89,9 @@ def tiles(layout, count):
                  ([(0, 0), (1920, 0), (960, 1080)] if count == 3 else [(0, 0), (1920, 0), (0, 1080), (1920, 1080)])]
     top = (2160 - max(y + h for _, y, _, h in spots)) // 2
     return [(x // 2, (y + top) // 2, w // 2, h // 2) for x, y, w, h in spots]
+
+
+PIP_MARGIN, PIP_GAP = 48, 24  # multiview.py's: Spotlight's small tiles in from the edge, apart
 
 
 def tile_id(s, n):
@@ -135,7 +146,7 @@ def tile(s, n):
     number = n + 1
     control_id = tile_id(s, n)
     moves = ''
-    for way, target in neighbours(spots, n).items():
+    for way, target in neighbours(tiles(layout, count, moves=True), n).items():
         if target is not None:
             moves += '\n                <on%s>SetFocus(%d)</on%s>' % (way, tile_id(s, target), way)
         elif way == 'up':
@@ -154,7 +165,7 @@ def tile(s, n):
         <!-- %(shape)s, tile %(number)d -->
         <control type="group">
             <left>%(x)d</left><top>%(y)d</top>
-            <visible>%(visible)s</visible>
+            <visible>%(visible)s</visible>%(outline)s
             <!-- Before the picture comes: the channel's logo and name. -->
             <control type="group">
                 <visible>!%(live)s</visible>
@@ -237,7 +248,10 @@ def tile(s, n):
         'mark_x': w - mark - 16, 'sound': prop('mv.sound'), 'mark': mark,
         'icon_x': mark // 5, 'icon': mark - 2 * (mark // 5),
         'edges': ring(w, h, 0, RING, 'SkylineFocus') + ring(w, h, RING, INNER, '66000000'),
-        'plugin': PLUGIN, 'moves': moves}
+        'plugin': PLUGIN, 'moves': moves,
+        # Spotlight's small tiles lie over the big picture: a dark edge sets them apart.
+        'outline': ('\n            <!-- Over the big picture: a dark edge. -->' + ring(w, h, 0, 2, '99000000')
+                    if layout == 'spotlight' and n else '')}
 
 
 def to_last_tile(action):
