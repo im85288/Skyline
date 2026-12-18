@@ -44,7 +44,6 @@ ROW_Y = 616
 WIDE = 1920 - SAFE_X  # rows run off the right edge, as the TV page's
 LINES, PER_LINE, SUBS, EVENTS, STATS = 5, 5, 7, 24, 10  # matchcentre.py's places
 PITCH_X, PITCH_Y, PITCH_W, PITCH_H = SAFE_X, 496, 1240, 496
-TABS_HAS = 'Control.HasFocus(%d)' % TABS_LIST
 VAR_START, VAR_END = '<!-- Silo Skyline Sports page (tools/build_sports.py) -->', '<!-- end Silo Skyline Sports page -->'
 
 

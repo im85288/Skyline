@@ -32,7 +32,6 @@ from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM  # noqa: E40
 
 PAGE = 1179
 PLUGIN = 'plugin://plugin.video.kodiconnectforsilo/'
-MOST = 4
 # The server's picture (multiview.py tiles()), halved to the skin's 1920x1080.
 SHAPES = (('side', 2), ('side', 3), ('side', 4), ('spotlight', 2), ('spotlight', 3), ('spotlight', 4))
 TILE_BASE = 6201                       # shape s's tile n: TILE_BASE + 4 * s + n
@@ -251,12 +250,7 @@ def tile(s, n):
                     <left>%(icon_x)d</left><top>%(icon_x)d</top><width>%(icon)d</width><height>%(icon)d</height>
                     <texture colordiffuse="%(text)s">silo/icon_audio.png</texture>
                 </control>
-            </control>
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
-            <control type="group">
-                <visible>Control.HasFocus(%(id)d)</visible>
-                <animation effect="fade" start="0" end="100" time="120">Visible</animation>%(edges)s
-            </control>
+            </control>%(focus)s
             <control type="button" id="%(id)d">
                 <width>%(w)d</width><height>%(h)d</height>
                 <label />
@@ -276,8 +270,12 @@ def tile(s, n):
         'mark_x': w - mark - 16, 'sound': prop('mv.sound'), 'mark': mark,
         'icon_x': mark // 5, 'icon': mark - 2 * (mark // 5),
         # Spotlight's big tile fills the screen: its sound mark shows the focus, no frame.
-        'edges': '' if layout == 'spotlight' and not n else
-                 ring(w, h, 0, RING, 'SkylineFocus') + ring(w, h, RING, INNER, '66000000'),
+        'focus': '' if layout == 'spotlight' and not n else '''
+            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <control type="group">
+                <visible>Control.HasFocus(%d)</visible>
+                <animation effect="fade" start="0" end="100" time="120">Visible</animation>%s
+            </control>''' % (control_id, ring(w, h, 0, RING, 'SkylineFocus') + ring(w, h, RING, INNER, '66000000')),
         'plugin': PLUGIN, 'moves': moves,
         # Spotlight's small tiles lie over the big picture: a dark edge sets them apart.
         'outline': ('\n            <!-- Over the big picture: a dark edge. -->' + ring(w, h, 0, 2, '99000000')
