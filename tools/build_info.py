@@ -20,7 +20,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import POSTER, card_layout  # noqa: E402
-from skyline_common import outlined_badge, HINT_DIM, dv_variable, property_badge_variables, DV_PROFILE, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, write_section  # noqa: E402
+from skyline_common import outlined_badge, HINT_DIM, dv_variable, property_badge_variables, DV_PROFILE, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, opened_by, write_section  # noqa: E402
 
 # Silo's detail hero: 100 px down (tvOS 100pt on a 1080pt canvas).
 TOP = 100
@@ -82,12 +82,6 @@ def round_names(control_id):
         condition, when, otherwise = ROUND_STATES[control_id]
         return [(condition, when), ('![%s]' % condition, otherwise)]
     return [(None, dict(ROUND_BUTTONS)[control_id])]
-
-
-def opened_by(label):
-    """How much wider a round button is open: its name in silo_tab (about 16 px
-    a character) and the pill's end."""
-    return 16 * len(label) + 30
 
 
 def round_button(control_id, icon, visible, onclick=''):

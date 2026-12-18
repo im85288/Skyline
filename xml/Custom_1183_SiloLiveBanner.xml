@@ -42,22 +42,25 @@
             <!-- The card, as Sky Stream's (measured from its banner): frosted glass
                  that lightens the picture a little (BANNER_GLASS), a dark hairline
                  just outside it, a bright rim, and a soft glow down from its top
-                 edge, which together read as raised glass. -->
-            <control type="image">
-                <left>490</left><top>772</top><width>1090</width><height>274</height>
-                <texture border="8" colordiffuse="8C000000">silo/guide_rim.png</texture>
-            </control>
-            <control type="image">
-                <left>492</left><top>774</top><width>1086</width><height>270</height>
-                <texture border="8" colordiffuse="SkylineLiveGlass">silo/guide_cell.png</texture>
-            </control>
-            <control type="image">
-                <left>495</left><top>777</top><width>1080</width><height>40</height>
-                <texture flipy="true" colordiffuse="1AFFFFFF">silo/scrim_bottom_white.png</texture>
-            </control>
-            <control type="image">
-                <left>492</left><top>774</top><width>1086</width><height>270</height>
-                <texture border="8" colordiffuse="B3E6EEFF">silo/guide_rim.png</texture>
+                 edge, which together read as raised glass (glass.raised_glass). -->
+            <control type="group">
+                <left>492</left><top>774</top>
+                <control type="image">
+                    <left>-2</left><top>-2</top><width>1090</width><height>274</height>
+                    <texture border="8" colordiffuse="8C000000">silo/guide_rim.png</texture>
+                </control>
+                <control type="image">
+                    <width>1086</width><height>270</height>
+                    <texture border="8" colordiffuse="SkylineLiveGlass">silo/guide_cell.png</texture>
+                </control>
+                <control type="image">
+                    <left>3</left><top>3</top><width>1080</width><height>40</height>
+                    <texture flipy="true" colordiffuse="1AFFFFFF">silo/scrim_bottom_white.png</texture>
+                </control>
+                <control type="image">
+                    <width>1086</width><height>270</height>
+                    <texture border="8" colordiffuse="B3E6EEFF">silo/guide_rim.png</texture>
+                </control>
             </control>
             <!-- The picture, the channel's logo on its corner and the progress
                  line along its foot; no picture, the logo alone. -->

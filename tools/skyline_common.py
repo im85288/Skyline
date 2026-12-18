@@ -386,3 +386,10 @@ def remove_section(path, start, end):
     """drop_section on a file."""
     if os.path.exists(path):
         edit_file(path, lambda text: drop_section(text, start, end))
+
+
+def opened_by(label):
+    """How much wider a pill or round button opens for its name: the name in
+    silo_tab (about 16 px a character) and the pill's end. The info page's
+    buttons (build_info.py) and the Live TV overlay's pills (build_tv.py)."""
+    return 16 * len(label) + 30

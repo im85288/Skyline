@@ -16,7 +16,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, focus_zoom, write_section  # noqa: E402
+from skyline_common import HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, focus_zoom, opened_by, write_section  # noqa: E402
 
 GROUPS_ID, GRID_ID = 11, 51
 RAIL_ID = 52                # the guide's "Restart what's on now" row (KodiConnectForSilo's restart_now)
@@ -993,23 +993,7 @@ def sky_banner():
             <!-- The card, as Sky Stream's (measured from its banner): frosted glass
                  that lightens the picture a little (BANNER_GLASS), a dark hairline
                  just outside it, a bright rim, and a soft glow down from its top
-                 edge, which together read as raised glass. -->
-            <control type="image">
-                <left>%(shadow_x)d</left><top>%(shadow_y)d</top><width>%(shadow_w)d</width><height>%(shadow_h)d</height>
-                <texture border="8" colordiffuse="8C000000">silo/guide_rim.png</texture>
-            </control>
-            <control type="image">
-                <left>%(card_x)d</left><top>%(y)d</top><width>%(card_w)d</width><height>%(card_h)d</height>
-                <texture border="8" colordiffuse="%(glass)s">silo/guide_cell.png</texture>
-            </control>
-            <control type="image">
-                <left>%(glow_x)d</left><top>%(glow_y)d</top><width>%(glow_w)d</width><height>40</height>
-                <texture flipy="true" colordiffuse="1AFFFFFF">silo/scrim_bottom_white.png</texture>
-            </control>
-            <control type="image">
-                <left>%(card_x)d</left><top>%(y)d</top><width>%(card_w)d</width><height>%(card_h)d</height>
-                <texture border="8" colordiffuse="B3E6EEFF">silo/guide_rim.png</texture>
-            </control>
+                 edge, which together read as raised glass (glass.raised_glass). -->%(glass)s
             <!-- The picture, the channel's logo on its corner and the progress
                  line along its foot; no picture, the logo alone. -->
             <control type="image">
@@ -1097,9 +1081,7 @@ def sky_banner():
                 </control>%(badges)s
 %(keys)s
             </control>%(nexts)s""" % {
-        'y': y, 'card_x': SKY_CARD_X, 'card_w': SKY_CARD_W, 'card_h': SKY_H,
-        'shadow_x': SKY_CARD_X - 2, 'shadow_y': y - 2, 'shadow_w': SKY_CARD_W + 4, 'shadow_h': SKY_H + 4,
-        'glow_x': SKY_CARD_X + 3, 'glow_y': y + 3, 'glow_w': SKY_CARD_W - 6,
+        'glass': raised_glass(SKY_CARD_X, y, SKY_CARD_W, SKY_H, BANNER_GLASS, indent='            '),
         'col_x': SKY_COL_X, 'col_w': SKY_COL_W, 'up_y': y + 10, 'name_y': y + 62, 'down_y': y + 134,
         'clock_y': y + SKY_H - 44,
         'px': px, 'pic_y': pic_y, 'pw': SKY_PIC_W, 'ph': SKY_PIC_H,
@@ -1108,7 +1090,7 @@ def sky_banner():
         'logo_alone_h': SKY_PIC_H - 60,
         'bar_x': px + 12, 'bar_y': pic_y + SKY_PIC_H - 12, 'bar_w': SKY_PIC_W - 24, 'times_y': times_y,
         'tx': tx, 'tw': tw, 'text_h': times_y - pic_y - 8,
-        'text': TEXT, 'shadow': 'CC000000', 'progress': PROGRESS, 'playing': playing, 'glass': BANNER_GLASS,
+        'text': TEXT, 'shadow': 'CC000000', 'progress': PROGRESS, 'playing': playing,
         'picture': BANNER_HAS_PICTURE, 'picture_or': '[%s]' % BANNER_HAS_PICTURE,
         'live': live_tag(BANNER_SHOWS_LIVE, top=4, indent='                ', height=30),  # as the badges beside it
         'quality': outline_badge('$VAR[SiloBannerQuality]',
@@ -1617,7 +1599,7 @@ def recent_card(focused):
 # The banner's card, as Sky Stream's: a frosted blue-grey glass (Sky's lifts
 # a calm picture at about a quarter; at that, a busy one showed through the
 # text, so a darker blue-grey at half), over the window's dark fade.
-from glass import GLASS as BANNER_GLASS  # noqa: E402 (tools/glass.py: the one recipe)
+from glass import GLASS as BANNER_GLASS, raised_glass  # noqa: E402 (tools/glass.py: the one recipe)
 from build_colours import THEMED as THEMED_NAME  # noqa: E402 (the theme's name for a colour)
 LIVE_GLASS = BANNER_GLASS  # the banner's frosted blue-grey everywhere (80 per cent navy until 2026-11-27)
 
@@ -1723,11 +1705,6 @@ CARDS_Y = 897
 # where the banner's card does (36 from the bottom).
 PEEK_TOP = SKY_Y + SKY_H - PEEK_W * 9 // 16
 PILL = 64
-
-
-def opened_by(label):
-    """How much wider a pill opens for its name (as the info page's: silo_tab, ~16 px a character)."""
-    return 16 * len(label) + 30
 
 
 PILL_XML = """
@@ -2223,24 +2200,9 @@ def mini_card():
                          (0, '$INFO[ListItem.Property(silo.quality)]', '!%s + !String.IsEmpty(ListItem.Property(silo.quality))' % playing),
                          (1, '$VAR[SiloLiveAudio]', '%s + !String.IsEmpty(VideoPlayer.AudioChannels)' % playing)))
     return """
-                <!-- The banner's raised glass (sky_banner): a dark hairline outside, a
-                     frosted fill, a soft glow down from the top edge, a bright rim. -->
-                <control type="image">
-                    <left>%(hair_x)d</left><top>%(hair_y)d</top><width>%(hair_w)d</width><height>%(hair_h)d</height>
-                    <texture border="8" colordiffuse="8C000000">silo/guide_rim.png</texture>
-                </control>
-                <control type="image">
-                    <left>%(m)d</left><top>%(g)d</top><width>%(w)d</width><height>%(ch)d</height>
-                    <texture border="8" colordiffuse="%(glass)s">silo/guide_cell.png</texture>
-                </control>
-                <control type="image">
-                    <left>%(gx)d</left><top>%(gy)d</top><width>%(gw)d</width><height>40</height>
-                    <texture flipy="true" colordiffuse="1AFFFFFF">silo/scrim_bottom_white.png</texture>
-                </control>
-                <control type="image">
-                    <left>%(m)d</left><top>%(g)d</top><width>%(w)d</width><height>%(ch)d</height>
-                    <texture border="8" colordiffuse="B3E6EEFF">silo/guide_rim.png</texture>
-                </control>
+                <!-- The banner's raised glass (glass.raised_glass, as sky_banner's): a dark
+                     hairline outside, a frosted fill, a soft glow down from the top edge,
+                     a bright rim. -->%(glass)s
                 <control type="image">
                     <left>%(lx)d</left><top>%(ly)d</top><width>160</width><height>56</height>
                     <aspectratio align="left">keep</aspectratio>
@@ -2280,9 +2242,8 @@ def mini_card():
                     <textcolor>BEEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(silo.next_time)]</label>
                 </control>""" % {
-        'g': g, 'w': w, 'm': MINI_MARGIN, 'lx': MINI_MARGIN + MINI_INSET, 'ch': MINI_CARD,
-        'hair_x': MINI_MARGIN - 2, 'hair_y': g - 2, 'hair_w': w + 4, 'hair_h': MINI_CARD + 4,
-        'gx': MINI_MARGIN + 3, 'gy': g + 3, 'gw': w - 6, 'glass': BANNER_GLASS, 'ly': g + 34, 'tx': MINI_TX, 'tw': tw, 'text': TEXT,
+        'glass': raised_glass(MINI_MARGIN, g, w, MINI_CARD, BANNER_GLASS, indent='                '),
+        'lx': MINI_MARGIN + MINI_INSET, 'ly': g + 34, 'tx': MINI_TX, 'tw': tw, 'text': TEXT,
         'title_plain': title % (MINI_TX, tw, '!' + live), 'title_live': title % (MINI_TX + 76, tw - 76, live),
         'lvy': g + 34, 'live_tag': live_badge(live, indent='                    '),
         'cy': g + 78, 'sy': g + 114, 'badges': badges, 'py': g + 166, 'ny': g + 190}
