@@ -37,13 +37,13 @@
 				<texture colordiffuse="SkylineGlass">silo/menu_panel_flat.png</texture>
 				<visible>!Window.IsVisible(1179)</visible>
 			</control>
-			<!-- Over Multiview: Live TV's glass, as the OK screen's channel menu (DialogContextMenu.xml), at 80 per cent: 70 read poorly over the small tiles. -->
+			<!-- Over Multiview: Live TV's glass, as the OK screen's channel menu (DialogContextMenu.xml), at 90 per cent: 70 read poorly over the small tiles. -->
 			<control type="image">
 				<left>0</left>
 				<top>0</top>
 				<width>640</width>
 				<height>1080</height>
-				<texture colordiffuse="SkylineLiveGlass80">colors/white.png</texture>
+				<texture colordiffuse="SkylineLiveGlass90">colors/white.png</texture>
 				<visible>Window.IsVisible(1179)</visible>
 			</control>
 			<control type="label" id="1">
