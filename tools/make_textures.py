@@ -516,8 +516,6 @@ if __name__ == '__main__':
         grey = int(255 * ring_part * 0.24 / alpha)
         return alpha, (grey, grey, grey)
     write_png('osd_button_rest.png', 76, 76, osd_button)
-    # Dialog buttons: a rounded bar inset 10 px, so neighbours in a row don't
-    # touch; stretched with border="46".
     # The busy spinner: Silo's Material arc, three quarters of a 6 px ring.
     def arc(x, y, size=96.0, stroke=6.0):
         import math
@@ -532,12 +530,12 @@ if __name__ == '__main__':
                     hits += 1
         return hits / float(SUB * SUB)
     write_png('spinner_arc.png', 96, 96, arc)
+    # Dialog buttons: a rounded bar inset 10 px, so neighbours in a row don't
+    # touch; stretched with border="46". Also the focused row in a dialog's
+    # list (the player's settings, Silo's options): the white bar, clear
+    # around it so the glass shows through (tinted SkylineFocus by
+    # build_colours). One texture for both, so a dialog loads it once.
     write_png('dialog_button.png', 100, 100, lambda x, y: rounded_rect_coverage(x, y, 100, 100, 36, inset=10))
-    # A focused row in the player's settings list: the white bar on the
-    # dialog's own colour, as a Kodi button draws only its focus texture.
-    # The focused row in a dialog's list: a white bar inset 10 px, clear around
-    # it so the glass shows through (tinted SkylineFocus by build_colours).
-    write_png('dialog_row_focus.png', 100, 100, lambda x, y: rounded_rect_coverage(x, y, 100, 100, 36, inset=10))
     # Start over (an info page's Play from beginning): a ring open at its top
     # left, an arrowhead on the open end turning it anticlockwise, and a
     # small play triangle inside.
