@@ -44,6 +44,7 @@ THEMED = {
     '1A485A78': 'SkylineLiveGlass10',
     '80485A78': 'SkylineLiveGlass',
     'B3485A78': 'SkylineLiveGlassText',
+    'CC485A78': 'SkylineLiveGlass80',
     'E6485A78': 'SkylineLiveGlass90',
     'F2485A78': 'SkylineLiveGlass95',
     'FF2A3445': 'SkylineLiveGuide',
