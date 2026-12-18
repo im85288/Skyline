@@ -64,9 +64,6 @@ def hero_mask(width=640, height=400):
         from_bottom = min(1.0, max(0.0, (height - y) / (height * 0.42)))
         return from_left * from_bottom
     write_png('hero_mask.png', width, height, alpha)
-    # A video can't take a mask: the TV page's preview, as the backdrop, is
-    # covered by the page's colour where the mask is clear (hero_cover).
-    write_png('hero_cover.png', width, height, lambda x, y: 1.0 - alpha(x, y))
 
 
 def guide_mask(width=640, height=360):
@@ -122,16 +119,6 @@ def focus_ring(name, width, height, radius, thickness):
     write_png(name, width, height, alpha)
 
 
-def badge_fill(name='badge_fill.png', size=32, radius=8, rim=1.5):
-    """Silo's badge: a faint white fill with a slightly brighter rim (both
-    white; the alpha carries them), stretched with border="8"."""
-    def alpha(x, y):
-        outer = rounded_rect_coverage(x, y, size, size, radius)
-        inner = rounded_rect_coverage(x, y, size, size, radius, inset=rim)
-        return (outer - inner) * 0.34 + inner * 0.14
-    write_png(name, size, size, alpha)
-
-
 def badge_solid(name='badge_solid.png', size=32, radius=6):
     """TiviMate's stream badges (4K, 50 FPS, 5.1): a filled rounded tag,
     coloured by colordiffuse, stretched with border="8"."""
@@ -158,7 +145,7 @@ def menu_panel(name='menu_panel.png', size=96, radius=24, rim=1.5):
     write_png(name, size, size, pixel)
 
 
-def epg_now(name='epg_now.png', width=28, height=28, dot=12, line=3, shade=0.4, gap=0):
+def epg_now(name, width=28, height=28, dot=12, line=3, shade=0.4, gap=0):
     """The guide's "now" marker: Kodi stretches it from the grid's start to
     the current time. Its right edge is a white line with a blue dot at
     its top, as TiviMate's (border="0,16,18,0": the dot and the line's column keep
@@ -462,7 +449,6 @@ if __name__ == '__main__':
     card_mask('card_landscape_mask.png', 360, 202, 20)
     card_corners()
     # Rings sit 6 px outside the card on each side.
-    focus_ring('card_poster_focus.png', 188, 276, 18, 4)
     focus_ring('card_landscape_focus.png', 372, 214, 20, 4)
     # Silo's Apple TV focus: a thin rim just inside the card, at the card's size.
     focus_ring('card_poster_rim.png', 176, 264, 18, 1)
@@ -472,11 +458,9 @@ if __name__ == '__main__':
     card_mask('guide_cell.png', 32, 32, 8)
     # Badges: a 2 px outline, stretched with border="8".
     focus_ring('badge_outline.png', 32, 32, 8, 2)
-    badge_fill()
     badge_solid()
     menu_panel()
     menu_panel('glass_pill.png', 72, 36)
-    epg_now()
     guide_mask()
     # Sky's guide shades nothing: what has finished is dimmed text instead (build_tv.py).
     # Clear for the time row's 46 px, so the line starts at the rows (border="0,58,18,0").
@@ -490,11 +474,9 @@ if __name__ == '__main__':
     pills()
     switches()
     scrim()
-    # Cast photos: round, with a ring 6 px outside the photo.
-    # Cast photos: a round mask, and a ring 6 px outside the photo.
+    # Cast photos: a round mask.
     card_mask('person_mask.png', 172, 172, 86)
-    focus_ring('person_ring.png', 184, 184, 92, 4)
-    # A YouTube channel's round picture in a row (216 px; build_youtube.py): its focus ring, the same way.
+    # A YouTube channel's round picture in a row (216 px; build_youtube.py): its focus ring, 6 px outside it.
     focus_ring('channel_ring.png', 228, 228, 114, 4)
     # The profile avatar in the menu bar, and its focus ring 4 px outside it.
     card_mask('avatar_mask.png', 56, 56, 28)
@@ -780,8 +762,11 @@ if __name__ == '__main__':
                     hits += 0 <= u <= 1 and 0 <= v <= 1 and SHAPES[shape](u, v, w)
             return hits / float(SUB * SUB)
         return alpha
-    for shape in SHAPES:
+    # Only the ones the skin draws: icon_ (the info page's buttons, Home's) and
+    # osd_ (the player's play, pause and subtitles).
+    for shape in ('info', 'shuffle', 'play', 'previous', 'trailer', 'versions', 'subtitles'):
         write_png('icon_%s.png' % shape, 96, 96, glyph(shape, 96, 1.0, 7.0))
+    for shape in ('play', 'pause', 'subtitles'):
         write_png('osd_%s.png' % shape, 96, 96, glyph(shape, 96, 0.36, 5.0))
 
     write_png('watched.png', 96, 96, lambda x, y: watched(x, y, False))
@@ -824,22 +809,6 @@ if __name__ == '__main__':
         colour = tuple(int(c * (1 - lit) + w * lit) for c, w in zip(sky, CITY))
         return disc, colour
     write_png('skyline_mark.png', 192, 192, skyline)
-    # The bar's up chevron (a tab with a sub-menu): two strokes meeting at the top.
-    def chevron_up(x, y, w=56.0, h=32.0, stroke=5.0):
-        import math
-        hits = 0
-        for sy in range(SUB):
-            for sx in range(SUB):
-                px = x - 0.5 + (sx + 0.5) / SUB
-                py = y - 0.5 + (sy + 0.5) / SUB
-                # Distance to the polyline (6, h-6) -> (w/2, 6) -> (w-6, h-6).
-                def seg(ax, ay, bx, by):
-                    t = max(0.0, min(1.0, ((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)))
-                    return math.hypot(px - ax - t * (bx - ax), py - ay - t * (by - ay))
-                d = min(seg(6, h - 6, w / 2, 6), seg(w / 2, 6, w - 6, h - 6))
-                hits += d <= stroke / 2
-        return hits / float(SUB * SUB)
-    write_png('chevron_up.png', 56, 32, chevron_up)
 
     # The sub-menu's icons (Silo's dropdown): Recommended (a four-point
     # sparkle and a small one), Browse (a 2x2 grid), Collections (stacked cards).
@@ -897,8 +866,6 @@ if __name__ == '__main__':
         frame = (8 <= x <= 12 and 8 <= y <= 40) or (8 <= x <= 25 and (8 <= y <= 12 or 36 <= y <= 40))
         arrow = (18 <= x <= 34 and 22 <= y <= 26) or (31 <= x <= 42 and abs(y - 24) <= (42 - x) * 0.85)
         return frame or arrow
-    def magnifier(x, y):
-        return 13 <= math.hypot(x - 20, y - 20) <= 17.5 or (abs((x - y)) <= 3.2 and 30 <= (x + y) / 2 <= 42)
     # Silo's Sort icons (Material SwapVert, Check, ArrowUpward/Downward).
     def seg_dist(px, py, ax, ay, bx, by):
         t = max(0.0, min(1.0, ((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / float((bx - ax) ** 2 + (by - ay) ** 2)))
@@ -937,7 +904,7 @@ if __name__ == '__main__':
         """Not rated: the star's outline, about 3.5 px."""
         inner = [(24 + (x0 - 24) * 0.66, 25.5 + (y0 - 25.5) * 0.66) for x0, y0 in star_points]
         return star(x, y) and not in_polygon(x, y, inner)
-    for name, inside in (('default', list_rows), ('search', magnifier), ('profile', person), ('watchlist', bookmark), ('watchlist_add', bookmark_outline), ('favorites', heart),
+    for name, inside in (('default', list_rows), ('profile', person), ('watchlist', bookmark), ('watchlist_add', bookmark_outline), ('favorites', heart),
                          ('history', clock), ('settings', gear), ('signout', sign_out), ('rated', star), ('rate', star_outline)):
         write_png('menu_%s.png' % name, 48, 48, shape(inside))
 
