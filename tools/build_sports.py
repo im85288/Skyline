@@ -623,25 +623,41 @@ def pitch():
            + line(0, top, box_w, 2) + line(0, top + box_h, box_w, 2) + line(box_w, top, 2, box_h)
            + line(PITCH_W - box_w, top, box_w, 2) + line(PITCH_W - box_w, top + box_h, box_w, 2)
            + line(PITCH_W - box_w, top, 2, box_h))
-    def grouplist(side, line_n, x, visible):
+    def grouplist(side, line_n, x, visible=None, slides=()):
+        """A line's column, its centre x from the side's own goal line (the away
+        side's mirrored); slides: (condition, dx), each moving it dx further up
+        the pitch at once while its condition holds."""
         centre = x if side == 'home' else PITCH_W - x
+        ahead = 1 if side == 'home' else -1
         order = range(1, PER_LINE + 1) if side == 'home' else range(PER_LINE, 0, -1)
         return """
                 <control type="grouplist">
                     <left>%d</left><top>%d</top><width>140</width><height>%d</height>
                     <orientation>vertical</orientation>
                     <align>center</align><aligny>center</aligny>
-                    <itemgap>0</itemgap>%s%s
+                    <itemgap>0</itemgap>%s%s%s
                 </control>""" % (PITCH_X + centre - 70, PITCH_Y + 8, PITCH_H - 16,
                                  '\n                    <visible>%s</visible>' % visible if visible else '',
+                                 ''.join('\n                    <animation effect="slide" end="%d,0" time="0" '
+                                         'condition="%s">Conditional</animation>' % (ahead * dx, condition)
+                                         for condition, dx in slides),
                                  ''.join(player_slot(side, line_n, n, dark) for n in order))
-    # The keeper's column, then the lines' spread evenly to near halfway, by how many there are.
+
+    def places(count):
+        """Each line's centre with count outfield lines: spread evenly to near halfway."""
+        return [340] if count == 1 else [160 + i * 360 // (count - 1) for i in range(count)]
+    # The keeper's column, then one column a line, shown while the side has that
+    # many lines (matchcentre.py's <side>_lines): at its place with the most
+    # lines, slid at once to its place with fewer. (A column for every line of
+    # every count was 32 columns, 900 controls, built each time the window opens.)
     for side, dark in (('home', False), ('away', True)):
-        out += grouplist(side, 0, 50, None)
-        for count in range(1, LINES + 1):
-            xs = [340] if count == 1 else [160 + i * 360 // (count - 1) for i in range(count)]
-            for line_n, x in enumerate(xs, 1):
-                out += grouplist(side, line_n, x, 'String.IsEqual(%s,%d)' % (mc(side + '_lines'), count))
+        out += grouplist(side, 0, 50)
+        lines = mc(side + '_lines')
+        for line_n in range(1, LINES + 1):
+            x = places(LINES)[line_n - 1]
+            slides = [('String.IsEqual(%s,%d)' % (lines, count), places(count)[line_n - 1] - x)
+                      for count in range(line_n, LINES) if places(count)[line_n - 1] != x]
+            out += grouplist(side, line_n, x, 'Integer.IsGreaterOrEqual(%s,%d)' % (lines, line_n), slides)
     return out
 
 
