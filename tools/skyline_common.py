@@ -438,3 +438,10 @@ def title_art(item, left, top, width, height, hidden=None, indent=' ' * 12):
 %(i)s</control>""" % {'i': indent, 'x': left, 'y': top, 'w': width, 'h': height, 'item': item, 'text': TEXT,
                        'image_shown': '\n%s    <visible>%s</visible>' % (indent, shown) if shown else '',
                        'label_shown': ' + '.join(c for c in ('String.IsEmpty(%s.Art(clearlogo))' % item, shown) if c)}
+
+
+def opened_by(label):
+    """How much wider a pill or round button opens for its name: the name in
+    silo_tab (about 16 px a character) and the pill's end. The info page's
+    buttons (build_info.py) and the Live TV overlay's pills (build_tv.py)."""
+    return 16 * len(label) + 30

@@ -15,11 +15,12 @@ import json
 import os
 import re
 import sys
+import xml.etree.ElementTree as ElementTree
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import POSTER, card_layout  # noqa: E402
-from skyline_common import outlined_badge, HINT_DIM, dv_variable, property_badge_variables, DV_PROFILE, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, write_section  # noqa: E402
+from skyline_common import outlined_badge, HINT_DIM, dv_variable, property_badge_variables, DV_PROFILE, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, opened_by, write_section  # noqa: E402
 
 # Silo's detail hero: 100 px down (tvOS 100pt on a 1080pt canvas).
 TOP = 100
@@ -81,12 +82,6 @@ def round_names(control_id):
         condition, when, otherwise = ROUND_STATES[control_id]
         return [(condition, when), ('![%s]' % condition, otherwise)]
     return [(None, dict(ROUND_BUTTONS)[control_id])]
-
-
-def opened_by(label):
-    """How much wider a round button is open: its name in silo_tab (about 16 px
-    a character) and the pill's end."""
-    return 16 * len(label) + 30
 
 
 def round_button(control_id, icon, visible, onclick=''):
@@ -570,11 +565,7 @@ def build():
                     <orientation>horizontal</orientation>
                     <animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(61).ListItem.TVShowTitle,ListItem.Title)">Conditional</animation>
                     <onup>60</onup>
-                    <ondown condition="Integer.IsGreater(Container(70).NumItems,0)">70</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + %(has_videos)s">71</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + %(has_similar)s">63</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + !%(has_similar)s + %(has_also)s">72</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + !%(has_similar)s + !%(has_also)s + %(has_facts)s">7090</ondown>
+%(down_own)s
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <!-- As the Play button: resume where it was left, else from the start
                          (a bare PlayMedia raised Kodi's Resume from... / Play from beginning). -->
@@ -630,11 +621,7 @@ def build():
                     <orientation>horizontal</orientation>
                     <onup condition="%(episode_pills)s">65</onup>
                     <onup condition="!%(episode_pills)s">5000</onup>
-                    <ondown condition="Integer.IsGreater(Container(70).NumItems,0)">70</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + %(has_videos)s">71</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + %(has_similar)s">63</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + !%(has_similar)s + %(has_also)s">72</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + !%(has_similar)s + !%(has_also)s + %(has_facts)s">7090</ondown>
+%(down_own)s
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <!-- As the Play button: resume where it was left, else from the start
                          (a bare PlayMedia raised Kodi's Resume from... / Play from beginning). -->
@@ -668,11 +655,7 @@ def build():
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <onup>5000</onup>
-                    <ondown condition="Integer.IsGreater(Container(70).NumItems,0)">70</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + %(has_videos)s">71</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + %(has_similar)s">63</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + !%(has_similar)s + %(has_also)s">72</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(has_videos)s + !%(has_similar)s + !%(has_also)s + %(has_facts)s">7090</ondown>
+%(down_own)s
                     <!-- Another film: this page closes and KodiConnectForSilo opens its page. -->
                     <onclick condition="!String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) | %(box_set_page)s">SetProperty(silo.from_rail,1,home)</onclick>
                     <!-- Where it was picked, for Back from its page (KodiConnectForSilo's infotrail). -->
@@ -707,17 +690,11 @@ def build():
                     <left>%(lx)d</left><top>60</top>
                     <width>%(lw)d</width><height>280</height>
                     <orientation>horizontal</orientation>
-                    <onup condition="%(show)s">61</onup>
-                    <onup condition="%(episode)s + %(has_season)s">64</onup>
-                    <onup condition="%(box_row)s">66</onup>
-                    <onup condition="!%(box_row)s + !%(show)s + ![%(episode)s + %(has_season)s]">5000</onup>
+%(up_70)s
                     <!-- A cast member's page (KodiConnectForSilo: Silo's person, their titles here). -->
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=person&amp;id=$INFO[Window(movieinformation).Property(silo.content_id)]&amp;name=$INFO[ListItem.Label])</onclick>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
-                    <ondown condition="%(has_videos)s">71</ondown>
-                    <ondown condition="!%(has_videos)s + %(has_similar)s">63</ondown>
-                    <ondown condition="!%(has_videos)s + !%(has_similar)s + %(has_also)s">72</ondown>
-                    <ondown condition="!%(has_videos)s + !%(has_similar)s + !%(has_also)s + %(has_facts)s">7090</ondown>
+%(down_70)s
                     <itemlayout width="220" height="280">%(person)s
                     </itemlayout>
                     <focusedlayout width="220" height="280">%(person_focused)s
@@ -742,13 +719,8 @@ def build():
                     <width>%(lw)d</width><height>%(video_item_h)d</height>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
-                    <onup condition="Integer.IsGreater(Container(70).NumItems,0)">70</onup>
-                    <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + %(show)s">61</onup>
-                    <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + %(box_row)s">66</onup>
-                    <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + !%(show)s + !%(box_row)s">5000</onup>
-                    <ondown condition="%(has_similar)s">63</ondown>
-                    <ondown condition="!%(has_similar)s + %(has_also)s">72</ondown>
-                    <ondown condition="!%(has_similar)s + !%(has_also)s + %(has_facts)s">7090</ondown>%(video_play)s
+%(up_71)s
+%(down_71)s%(video_play)s
                     <itemlayout width="%(video_item_w)d" height="%(video_item_h)d">%(video_card)s
                     </itemlayout>
                     <focusedlayout width="%(video_item_w)d" height="%(video_item_h)d">%(video_card_focused)s
@@ -777,13 +749,8 @@ def build():
                     <width>%(lw)d</width><height>%(similar_item_h)d</height>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
-                    <onup condition="%(has_videos)s">71</onup>
-                    <onup condition="!%(has_videos)s + Integer.IsGreater(Container(70).NumItems,0)">70</onup>
-                    <onup condition="!%(has_videos)s + !Integer.IsGreater(Container(70).NumItems,0) + %(show)s">61</onup>
-                    <onup condition="!%(has_videos)s + !Integer.IsGreater(Container(70).NumItems,0) + %(box_row)s">66</onup>
-                    <onup condition="!%(has_videos)s + !Integer.IsGreater(Container(70).NumItems,0) + !%(show)s + !%(box_row)s">5000</onup>
-                    <ondown condition="%(has_also)s">72</ondown>
-                    <ondown condition="!%(has_also)s + %(has_facts)s">7090</ondown>
+%(up_63)s
+%(down_63)s
                     <!-- Kodi can't open an info page from inside one: close this one and
                          have KodiConnectForSilo open the chosen title's. That page opens with
                          the column below still scrolled to this rail; silo.from_rail has
@@ -820,11 +787,8 @@ def build():
                     <width>%(lw)d</width><height>%(similar_item_h)d</height>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
-                    <onup condition="%(has_similar)s">63</onup>
-                    <onup condition="!%(has_similar)s + %(has_videos)s">71</onup>
-                    <onup condition="!%(has_similar)s + !%(has_videos)s + Integer.IsGreater(Container(70).NumItems,0)">70</onup>
-                    <onup condition="!%(has_similar)s + !%(has_videos)s + !Integer.IsGreater(Container(70).NumItems,0)">5000</onup>
-                    <ondown condition="%(has_facts)s">7090</ondown>
+%(up_72)s
+%(down_72)s
                     <onclick>Dialog.Close(movieinformation)</onclick>
                     <!-- From the add-on's file (silo.also_file) a card names its collection (silo.open). -->
                     <onclick condition="!String.IsEmpty(ListItem.Property(silo.open))">ActivateWindow(Videos,$ESCINFO[ListItem.Property(silo.open)],return)</onclick>
@@ -941,21 +905,22 @@ def build():
        'versions': round_button(14, 'silo/icon_versions.png',
                                 'String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.VideoVersionsCount,1)'),
        'lx': SAFE_X - 6, 'lw': 1920 - SAFE_X + 6, 'person': person(False), 'person_focused': person(True),
-       'has_similar': 'Integer.IsGreater(Container(63).NumItems,0)', 'similar_h': SECTION_H,
+       'has_similar': HAS_SIMILAR, 'similar_h': SECTION_H,
        'has_facts': HAS_FACTS, 'details_h': SECTION_H, 'details_rows': details_rows(),
        'details_x': SAFE_X - 28, 'details_w': DETAILS_W + 56, 'details_rows_h': DETAILS_TOP - 64 + FACT_H * MAX_FACTS + 14,
-       'details_up': details_up(), 'page_copies': page_copies(),
+       'details_up': up_from(7090), 'page_copies': page_copies(), 'down_own': down_from(61),
+       **{'%s_%d' % (move, row): moves(row) for row in (70, 71, 63, 72) for move, moves in (('up', up_from), ('down', down_from))},
        'lift': LIFT, 'has_videos': HAS_VIDEOS, 'videos_h': SECTION_H, 'video_play': video_play(),
        'video_item_w': VIDEO_W + 40, 'video_item_h': VIDEO_H + 12 + 84,
        'video_card': video_card(False), 'video_card_focused': video_card(True),
        'similar_item_w': POSTER['width'] + POSTER['gap'], 'similar_item_h': POSTER['height'] + 12 + 76,
        'similar_card': card_layout(POSTER, False), 'similar_card_focused': card_layout(POSTER, True, 63),
        'also_card': card_layout(POSTER, False), 'also_card_focused': card_layout(POSTER, True, 72),
-       'has_also': 'Integer.IsGreater(Container(72).NumItems,0)',
+       'has_also': HAS_ALSO,
        'show_play_face': play_face(300, '$VAR[SiloDetailNextLabel]').replace('%(text)s', TEXT),
        'box_card': box_card(False), 'box_card_focused': box_card(True), 'box_set': BOX_SET, 'box_row': BOX_ROW,
        'box_set_page': 'String.IsEqual(Window(movieinformation).Property(silo.page_type),set)',
-       'has_season': 'Integer.IsGreater(Container(64).NumItems,0)', 'episode_pills': EPISODE_PILLS,
+       'has_season': HAS_SEASON, 'episode_pills': EPISODE_PILLS,
        'episode_season': season(False, 65), 'episode_season_focused': season(True, 65),
        'season_card': episode_card(False, 64), 'season_card_focused': episode_card(True, 64, CURRENT),
        'request': '!String.IsEmpty(ListItem.Property(silo.request.tmdb))', 'episode': episode, 'show': SHOW, 'has_next': HAS_NEXT, 'next_path': NEXT_EPISODE, 'lower_top': LOWER_TOP, 'lower_h': SECTION_H,
@@ -1086,20 +1051,55 @@ def details_rows():
     return out
 
 
-def details_up():
-    """Up from Details: the nearest row above that shows."""
-    cast = 'Integer.IsGreater(Container(70).NumItems,0)'
-    HAS_ALSO, HAS_SIMILAR = 'Integer.IsGreater(Container(72).NumItems,0)', 'Integer.IsGreater(Container(63).NumItems,0)'
-    EPISODE, HAS_SEASON = 'String.IsEqual(ListItem.DBType,episode)', 'Integer.IsGreater(Container(64).NumItems,0)'
-    none_after = '!%s + !%s + !%s' % (HAS_ALSO, HAS_SIMILAR, HAS_VIDEOS)
-    rules = [(HAS_ALSO, 72), ('!%s + %s' % (HAS_ALSO, HAS_SIMILAR), 63),
-             ('!%s + !%s + %s' % (HAS_ALSO, HAS_SIMILAR, HAS_VIDEOS), 71),
-             ('%s + %s' % (none_after, cast), 70),
-             ('%s + !%s + %s' % (none_after, cast, SHOW), 61),
-             ('%s + !%s + %s + %s' % (none_after, cast, EPISODE, HAS_SEASON), 64),
-             ('%s + !%s + %s' % (none_after, cast, BOX_ROW), 66),
-             ('%s + !%s + !%s + ![%s + %s] + !%s' % (none_after, cast, SHOW, EPISODE, HAS_SEASON, BOX_ROW), 5000)]
-    return '\n'.join('                    <onup condition="%s">%d</onup>' % rule for rule in rules)
+# The column under the action row, top to bottom. First the title's own row,
+# where Up from below lands: a show's episodes (under its seasons), an
+# episode's season (under its pills) or a box set's films, one at most, by
+# the title's type. Then the rows any title can have, each shown while it
+# has items, and Details last. Up and Down go to the nearest row that shows.
+HAS_CAST = 'Integer.IsGreater(Container(70).NumItems,0)'
+HAS_SIMILAR = 'Integer.IsGreater(Container(63).NumItems,0)'
+HAS_ALSO = 'Integer.IsGreater(Container(72).NumItems,0)'
+EPISODE = 'String.IsEqual(ListItem.DBType,episode)'
+HAS_SEASON = 'Integer.IsGreater(Container(64).NumItems,0)'
+OWN_ROWS = ((61, SHOW), (64, '%s + %s' % (EPISODE, HAS_SEASON)), (66, BOX_ROW))
+
+
+def lower_rows():
+    """The rows under the title's own, top to bottom: (id, shown)."""
+    return ((70, HAS_CAST), (71, HAS_VIDEOS), (63, HAS_SIMILAR), (72, HAS_ALSO), (7090, HAS_FACTS))
+
+
+def negated(condition):
+    """!condition, in brackets when it is more than one term."""
+    single = ' + ' not in condition or (condition.startswith('[') and condition.endswith(']'))
+    return '!' + (condition if single else '[%s]' % condition)
+
+
+def nearest(move, rows, own=False):
+    """move (onup/ondown) to the first of rows (id, shown) that shows; with own,
+    else the title's own row, else the action row."""
+    rules, passed = [], []
+    for row, shown in rows:
+        rules.append((passed + [shown], row))
+        passed = passed + [negated(shown)]
+    if own:
+        rules += [(passed + [shown], row) for row, shown in OWN_ROWS]
+        rules.append((passed + [negated(shown) for _, shown in OWN_ROWS], 5000))
+    return '\n'.join('                    <%s condition="%s">%d</%s>' % (move, ' + '.join(terms), row, move)
+                     for terms, row in rules)
+
+
+def up_from(row):
+    """Up from a lower row: the nearest row above it that shows."""
+    rows = lower_rows()
+    return nearest('onup', rows[:[other for other, _ in rows].index(row)][::-1], own=True)
+
+
+def down_from(row):
+    """Down from a row of the column (the title's own: into the lower rows)."""
+    rows = lower_rows()
+    ids = [other for other, _ in rows]
+    return nearest('ondown', rows[ids.index(row) + 1:] if row in ids else rows)
 
 
 PILL_W, PILL_ITEM_W = 168, 184  # a season pill, and its slot with the gap
@@ -1590,19 +1590,15 @@ VARIABLES = '''
         <value condition="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsEqual(Container(60).NumItems,1)"> · 1 Season</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(Container(60).NumItems,1)">$INFO[Container(60).NumItems, · , Seasons]</value>
     </variable>
-    <!-- Silo's first two genres ("Drama, Crime"), from KodiConnectForSilo. -->
     <!-- The Watched button: its icon and name (a show's marks every episode). -->
     <variable name="SiloWatchedIcon">
         <value condition="''' + WATCHED + '''">silo/watched_on.png</value>
         <value>silo/watched.png</value>
     </variable>
+    <!-- Silo's first two genres ("Drama, Crime"), from KodiConnectForSilo. -->
     <variable name="SiloDetailGenres">
         <value condition="!String.IsEmpty(ListItem.Property(silo.genres))">$INFO[ListItem.Property(silo.genres), · ,]</value>
         <value>$INFO[ListItem.Property(silo.genre), · ,]</value>
-    </variable>
-    <!-- An episode card's code, as every Skyline page writes it: S1 E5. -->
-    <variable name="SiloEpisodeCode">
-        <value>S$INFO[ListItem.Season] E$INFO[ListItem.Episode]</value>
     </variable>
     <!-- An info page's episode card: a folded run of missing ones has its own (S1 E5–E12). -->
     <variable name="SiloEpisodeCardCode">
@@ -1850,12 +1846,21 @@ def add_timers():
 
 # The action row's buttons in order, with the control whose visibility counts
 # (round buttons and Play sit in groups, which Kodi's grouplist can't move
-# between, so each button names its neighbours).
-ACTIONS = [(300, 1300), (301, 301), (308, 1008), (318, 1018), (304, 1304), (302, 1302), (305, 1305), (11, 1011), (351, 1351), (352, 1352),
-           (353, 1353), (14, 1014), (303, 1303)]
+# between, so each button names its neighbours): a show's Play, Request, Play,
+# a box set's Play, then every round button (round_button's group: id + 1000).
+ACTIONS = [(300, 1300), (301, 301), (308, 1008), (318, 1018)] + [(button, button + 1000) for button, _ in ROUND_BUTTONS]
+
+
+def row_buttons(xml):
+    """The action row's buttons (grouplist 5000), in order."""
+    row = next(control for control in ElementTree.fromstring(xml.encode('utf-8')).iter('control')
+               if control.get('id') == '5000')
+    return [int(control.get('id')) for control in row.iter('control') if control.get('type') == 'button']
 
 
 def with_action_moves(xml):
+    # A button left out of ACTIONS gets no Left or Right, and the remote can't reach it.
+    assert row_buttons(xml) == [button for button, _ in ACTIONS], 'ACTIONS must list the action row\'s buttons in order'
     # Down (and Up) as the action row's own: Kodi moves from the focused
     # button, and a button inside a group has none of its own.
     row = re.search(r'<control type="grouplist" id="5000">(.*?)<control type="button"', xml, re.S).group(1)

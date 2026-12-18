@@ -33,7 +33,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.1.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.1.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.1.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.1.name))</visible>
                 </item>
@@ -51,7 +50,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.2.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.2.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.2.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.2.name))</visible>
                 </item>
@@ -69,7 +67,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.3.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.3.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.3.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.3.name))</visible>
                 </item>
@@ -87,7 +84,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.4.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.4.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.4.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.4.name))</visible>
                 </item>
@@ -105,7 +101,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.5.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.5.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.5.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.5.name))</visible>
                 </item>
@@ -123,7 +118,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.6.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.6.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.6.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.6.name))</visible>
                 </item>
@@ -141,7 +135,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.7.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.7.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.7.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.7.name))</visible>
                 </item>
@@ -159,7 +152,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.8.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.8.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.8.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.8.name))</visible>
                 </item>
@@ -177,7 +169,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.9.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.9.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.9.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.9.name))</visible>
                 </item>
@@ -195,7 +186,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.10.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.10.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.10.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.10.name))</visible>
                 </item>
@@ -213,7 +203,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.11.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.11.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.11.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.11.name))</visible>
                 </item>
@@ -231,7 +220,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.12.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.12.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.12.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.12.name))</visible>
                 </item>
@@ -249,7 +237,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.13.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.13.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.13.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.13.name))</visible>
                 </item>
@@ -267,7 +254,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.14.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.14.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.14.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.14.name))</visible>
                 </item>
@@ -285,7 +271,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.15.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.15.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.15.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.15.name))</visible>
                 </item>
@@ -303,7 +288,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.16.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.16.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.16.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.16.name))</visible>
                 </item>
@@ -321,7 +305,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.17.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.17.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.17.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.17.name))</visible>
                 </item>
@@ -339,7 +322,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.18.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.18.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.18.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.18.name))</visible>
                 </item>
@@ -357,7 +339,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.19.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.19.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.19.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.19.name))</visible>
                 </item>
@@ -375,7 +356,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.20.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.20.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.20.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.20.name))</visible>
                 </item>
@@ -393,7 +373,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.21.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.21.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.21.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.21.name))</visible>
                 </item>
@@ -411,7 +390,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.22.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.22.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.22.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.22.name))</visible>
                 </item>
@@ -429,7 +407,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.23.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.23.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.23.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.23.name))</visible>
                 </item>
@@ -447,7 +424,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.24.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.24.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.24.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.24.name))</visible>
                 </item>
@@ -465,7 +441,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.25.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.25.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.25.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.25.name))</visible>
                 </item>
@@ -483,7 +458,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.26.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.26.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.26.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.26.name))</visible>
                 </item>
@@ -501,7 +475,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.27.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.27.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.27.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.27.name))</visible>
                 </item>
@@ -519,7 +492,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.28.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.28.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.28.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.28.name))</visible>
                 </item>
@@ -537,7 +509,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.29.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.29.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.29.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.29.name))</visible>
                 </item>
@@ -555,7 +526,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.30.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.30.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.30.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.30.name))</visible>
                 </item>
@@ -573,7 +543,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.31.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.31.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.31.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.31.name))</visible>
                 </item>
@@ -591,7 +560,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.32.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.32.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.32.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.32.name))</visible>
                 </item>
@@ -609,7 +577,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.33.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.33.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.33.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.33.name))</visible>
                 </item>
@@ -627,7 +594,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.34.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.34.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.34.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.34.name))</visible>
                 </item>
@@ -645,7 +611,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.35.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.35.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.35.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.35.name))</visible>
                 </item>
@@ -663,7 +628,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.36.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.36.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.36.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.36.name))</visible>
                 </item>
@@ -681,7 +645,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.37.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.37.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.37.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.37.name))</visible>
                 </item>
@@ -699,7 +662,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.38.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.38.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.38.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.38.name))</visible>
                 </item>
@@ -717,7 +679,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.39.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.39.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.39.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.39.name))</visible>
                 </item>
@@ -735,7 +696,6 @@
                     <property name="silo.playing">$INFO[Window(Home).Property(silokodi.mini.40.playing)]</property>
                     <property name="silo.quality">$INFO[Window(Home).Property(silokodi.mini.40.quality)]</property>
                     <onclick>Dialog.Close(1199)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[Window(Home).Property(silokodi.mini.40.channelid)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mini.40.name))</visible>
                 </item>
@@ -755,23 +715,27 @@
                 </control>
                 </itemlayout>
                 <focusedlayout height="290" width="920">
-                <!-- The banner's raised glass (sky_banner): a dark hairline outside, a
-                     frosted fill, a soft glow down from the top edge, a bright rim. -->
-                <control type="image">
-                    <left>22</left><top>12</top><width>876</width><height>266</height>
-                    <texture border="8" colordiffuse="8C000000">silo/guide_rim.png</texture>
-                </control>
-                <control type="image">
-                    <left>24</left><top>14</top><width>872</width><height>262</height>
-                    <texture border="8" colordiffuse="SkylineLiveGlass">silo/guide_cell.png</texture>
-                </control>
-                <control type="image">
-                    <left>27</left><top>17</top><width>866</width><height>40</height>
-                    <texture flipy="true" colordiffuse="1AFFFFFF">silo/scrim_bottom_white.png</texture>
-                </control>
-                <control type="image">
-                    <left>24</left><top>14</top><width>872</width><height>262</height>
-                    <texture border="8" colordiffuse="B3E6EEFF">silo/guide_rim.png</texture>
+                <!-- The banner's raised glass (glass.raised_glass, as sky_banner's): a dark
+                     hairline outside, a frosted fill, a soft glow down from the top edge,
+                     a bright rim. -->
+                <control type="group">
+                    <left>24</left><top>14</top>
+                    <control type="image">
+                        <left>-2</left><top>-2</top><width>876</width><height>266</height>
+                        <texture border="8" colordiffuse="8C000000">silo/guide_rim.png</texture>
+                    </control>
+                    <control type="image">
+                        <width>872</width><height>262</height>
+                        <texture border="8" colordiffuse="SkylineLiveGlass">silo/guide_cell.png</texture>
+                    </control>
+                    <control type="image">
+                        <left>3</left><top>3</top><width>866</width><height>40</height>
+                        <texture flipy="true" colordiffuse="1AFFFFFF">silo/scrim_bottom_white.png</texture>
+                    </control>
+                    <control type="image">
+                        <width>872</width><height>262</height>
+                        <texture border="8" colordiffuse="B3E6EEFF">silo/guide_rim.png</texture>
+                    </control>
                 </control>
                 <control type="image">
                     <left>50</left><top>48</top><width>160</width><height>56</height>

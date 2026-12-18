@@ -5,15 +5,13 @@
     <!-- Browsing channels in the banner (Up/Down, Kodi's Confirm channel switch):
          OK watches the one shown, as Sky's mini guide, not this screen. -->
     <onload condition="Player.ChannelPreviewActive + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))]">Dialog.Close(1198,true)</onload>
-    <onload condition="Player.ChannelPreviewActive + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))] + String.IsEmpty(Window(Home).Property(silokodi.banner.title))">SetProperty(silo.live.hide,1,home)</onload>
     <onload condition="Player.ChannelPreviewActive + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))] + String.IsEmpty(Window(Home).Property(silokodi.banner.title))">Action(Select)</onload>
     <!-- On an earlier or later programme the banner stepped to (Left/Right):
          catch-up or a reminder, not this screen. -->
     <onload condition="!Player.ChannelPreviewActive + !String.IsEmpty(Window(Home).Property(silokodi.banner.title))">Dialog.Close(1198,true)</onload>
     <onload condition="!String.IsEmpty(Window(Home).Property(silokodi.banner.title))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=banner_play)</onload>
-    <!-- The rows reload as it opens (timer silo_recent_first selects the first card). -->
+    <!-- The row reloads as it opens (timer silo_recent_first selects the first card). -->
     <onload>ClearProperty(silo.recent.placed,home)</onload>
-    <onload>SetProperty(silo.ok.row,recent,home)</onload>
     <onload>SetProperty(silokodi.recent_changed,$INFO[System.Time(hh:mm:ss)],home)</onload>
     <onunload>ClearProperty(silo.ok.from,home)</onunload>
     <controls>
@@ -188,510 +186,513 @@
                 <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_scrub&amp;go=1)</onclick>
                 <onup>noop</onup><ondown>5613</ondown>
             </control>
-            <control type="image">
-                <left>85</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),0)</visible>
-            </control>
-            <control type="image">
-                <left>102</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),1)</visible>
-            </control>
-            <control type="image">
-                <left>119</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),2)</visible>
-            </control>
-            <control type="image">
-                <left>137</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),3)</visible>
-            </control>
-            <control type="image">
-                <left>154</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),4)</visible>
-            </control>
-            <control type="image">
-                <left>172</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),5)</visible>
-            </control>
-            <control type="image">
-                <left>189</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),6)</visible>
-            </control>
-            <control type="image">
-                <left>207</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),7)</visible>
-            </control>
-            <control type="image">
-                <left>224</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),8)</visible>
-            </control>
-            <control type="image">
-                <left>241</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),9)</visible>
-            </control>
-            <control type="image">
-                <left>259</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),10)</visible>
-            </control>
-            <control type="image">
-                <left>276</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),11)</visible>
-            </control>
-            <control type="image">
-                <left>294</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),12)</visible>
-            </control>
-            <control type="image">
-                <left>311</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),13)</visible>
-            </control>
-            <control type="image">
-                <left>329</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),14)</visible>
-            </control>
-            <control type="image">
-                <left>346</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),15)</visible>
-            </control>
-            <control type="image">
-                <left>364</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),16)</visible>
-            </control>
-            <control type="image">
-                <left>381</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),17)</visible>
-            </control>
-            <control type="image">
-                <left>398</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),18)</visible>
-            </control>
-            <control type="image">
-                <left>416</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),19)</visible>
-            </control>
-            <control type="image">
-                <left>433</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),20)</visible>
-            </control>
-            <control type="image">
-                <left>451</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),21)</visible>
-            </control>
-            <control type="image">
-                <left>468</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),22)</visible>
-            </control>
-            <control type="image">
-                <left>486</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),23)</visible>
-            </control>
-            <control type="image">
-                <left>503</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),24)</visible>
-            </control>
-            <control type="image">
-                <left>521</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),25)</visible>
-            </control>
-            <control type="image">
-                <left>538</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),26)</visible>
-            </control>
-            <control type="image">
-                <left>555</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),27)</visible>
-            </control>
-            <control type="image">
-                <left>573</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),28)</visible>
-            </control>
-            <control type="image">
-                <left>590</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),29)</visible>
-            </control>
-            <control type="image">
-                <left>608</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),30)</visible>
-            </control>
-            <control type="image">
-                <left>625</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),31)</visible>
-            </control>
-            <control type="image">
-                <left>643</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),32)</visible>
-            </control>
-            <control type="image">
-                <left>660</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),33)</visible>
-            </control>
-            <control type="image">
-                <left>677</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),34)</visible>
-            </control>
-            <control type="image">
-                <left>695</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),35)</visible>
-            </control>
-            <control type="image">
-                <left>712</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),36)</visible>
-            </control>
-            <control type="image">
-                <left>730</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),37)</visible>
-            </control>
-            <control type="image">
-                <left>747</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),38)</visible>
-            </control>
-            <control type="image">
-                <left>765</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),39)</visible>
-            </control>
-            <control type="image">
-                <left>782</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),40)</visible>
-            </control>
-            <control type="image">
-                <left>800</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),41)</visible>
-            </control>
-            <control type="image">
-                <left>817</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),42)</visible>
-            </control>
-            <control type="image">
-                <left>834</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),43)</visible>
-            </control>
-            <control type="image">
-                <left>852</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),44)</visible>
-            </control>
-            <control type="image">
-                <left>869</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),45)</visible>
-            </control>
-            <control type="image">
-                <left>887</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),46)</visible>
-            </control>
-            <control type="image">
-                <left>904</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),47)</visible>
-            </control>
-            <control type="image">
-                <left>922</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),48)</visible>
-            </control>
-            <control type="image">
-                <left>939</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),49)</visible>
-            </control>
-            <control type="image">
-                <left>957</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),50)</visible>
-            </control>
-            <control type="image">
-                <left>974</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),51)</visible>
-            </control>
-            <control type="image">
-                <left>991</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),52)</visible>
-            </control>
-            <control type="image">
-                <left>1009</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),53)</visible>
-            </control>
-            <control type="image">
-                <left>1026</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),54)</visible>
-            </control>
-            <control type="image">
-                <left>1044</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),55)</visible>
-            </control>
-            <control type="image">
-                <left>1061</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),56)</visible>
-            </control>
-            <control type="image">
-                <left>1079</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),57)</visible>
-            </control>
-            <control type="image">
-                <left>1096</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),58)</visible>
-            </control>
-            <control type="image">
-                <left>1113</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),59)</visible>
-            </control>
-            <control type="image">
-                <left>1131</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),60)</visible>
-            </control>
-            <control type="image">
-                <left>1148</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),61)</visible>
-            </control>
-            <control type="image">
-                <left>1166</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),62)</visible>
-            </control>
-            <control type="image">
-                <left>1183</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),63)</visible>
-            </control>
-            <control type="image">
-                <left>1201</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),64)</visible>
-            </control>
-            <control type="image">
-                <left>1218</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),65)</visible>
-            </control>
-            <control type="image">
-                <left>1236</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),66)</visible>
-            </control>
-            <control type="image">
-                <left>1253</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),67)</visible>
-            </control>
-            <control type="image">
-                <left>1270</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),68)</visible>
-            </control>
-            <control type="image">
-                <left>1288</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),69)</visible>
-            </control>
-            <control type="image">
-                <left>1305</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),70)</visible>
-            </control>
-            <control type="image">
-                <left>1323</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),71)</visible>
-            </control>
-            <control type="image">
-                <left>1340</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),72)</visible>
-            </control>
-            <control type="image">
-                <left>1358</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),73)</visible>
-            </control>
-            <control type="image">
-                <left>1375</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),74)</visible>
-            </control>
-            <control type="image">
-                <left>1393</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),75)</visible>
-            </control>
-            <control type="image">
-                <left>1410</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),76)</visible>
-            </control>
-            <control type="image">
-                <left>1427</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),77)</visible>
-            </control>
-            <control type="image">
-                <left>1445</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),78)</visible>
-            </control>
-            <control type="image">
-                <left>1462</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),79)</visible>
-            </control>
-            <control type="image">
-                <left>1480</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),80)</visible>
-            </control>
-            <control type="image">
-                <left>1497</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),81)</visible>
-            </control>
-            <control type="image">
-                <left>1515</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),82)</visible>
-            </control>
-            <control type="image">
-                <left>1532</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),83)</visible>
-            </control>
-            <control type="image">
-                <left>1549</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),84)</visible>
-            </control>
-            <control type="image">
-                <left>1567</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),85)</visible>
-            </control>
-            <control type="image">
-                <left>1584</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),86)</visible>
-            </control>
-            <control type="image">
-                <left>1602</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),87)</visible>
-            </control>
-            <control type="image">
-                <left>1619</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),88)</visible>
-            </control>
-            <control type="image">
-                <left>1637</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),89)</visible>
-            </control>
-            <control type="image">
-                <left>1654</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),90)</visible>
-            </control>
-            <control type="image">
-                <left>1672</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),91)</visible>
-            </control>
-            <control type="image">
-                <left>1689</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),92)</visible>
-            </control>
-            <control type="image">
-                <left>1706</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),93)</visible>
-            </control>
-            <control type="image">
-                <left>1724</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),94)</visible>
-            </control>
-            <control type="image">
-                <left>1741</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),95)</visible>
-            </control>
-            <control type="image">
-                <left>1759</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),96)</visible>
-            </control>
-            <control type="image">
-                <left>1776</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),97)</visible>
-            </control>
-            <control type="image">
-                <left>1794</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),98)</visible>
-            </control>
-            <control type="image">
-                <left>1811</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),99)</visible>
-            </control>
-            <control type="image">
-                <left>1829</left><top>702</top><width>6</width><height>28</height>
-                <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),100)</visible>
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silo.scrub.pct))</visible>
+                <control type="image">
+                    <left>85</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),0)</visible>
+                </control>
+                <control type="image">
+                    <left>102</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),1)</visible>
+                </control>
+                <control type="image">
+                    <left>119</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),2)</visible>
+                </control>
+                <control type="image">
+                    <left>137</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),3)</visible>
+                </control>
+                <control type="image">
+                    <left>154</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),4)</visible>
+                </control>
+                <control type="image">
+                    <left>172</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),5)</visible>
+                </control>
+                <control type="image">
+                    <left>189</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),6)</visible>
+                </control>
+                <control type="image">
+                    <left>207</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),7)</visible>
+                </control>
+                <control type="image">
+                    <left>224</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),8)</visible>
+                </control>
+                <control type="image">
+                    <left>241</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),9)</visible>
+                </control>
+                <control type="image">
+                    <left>259</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),10)</visible>
+                </control>
+                <control type="image">
+                    <left>276</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),11)</visible>
+                </control>
+                <control type="image">
+                    <left>294</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),12)</visible>
+                </control>
+                <control type="image">
+                    <left>311</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),13)</visible>
+                </control>
+                <control type="image">
+                    <left>329</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),14)</visible>
+                </control>
+                <control type="image">
+                    <left>346</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),15)</visible>
+                </control>
+                <control type="image">
+                    <left>364</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),16)</visible>
+                </control>
+                <control type="image">
+                    <left>381</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),17)</visible>
+                </control>
+                <control type="image">
+                    <left>398</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),18)</visible>
+                </control>
+                <control type="image">
+                    <left>416</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),19)</visible>
+                </control>
+                <control type="image">
+                    <left>433</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),20)</visible>
+                </control>
+                <control type="image">
+                    <left>451</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),21)</visible>
+                </control>
+                <control type="image">
+                    <left>468</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),22)</visible>
+                </control>
+                <control type="image">
+                    <left>486</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),23)</visible>
+                </control>
+                <control type="image">
+                    <left>503</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),24)</visible>
+                </control>
+                <control type="image">
+                    <left>521</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),25)</visible>
+                </control>
+                <control type="image">
+                    <left>538</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),26)</visible>
+                </control>
+                <control type="image">
+                    <left>555</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),27)</visible>
+                </control>
+                <control type="image">
+                    <left>573</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),28)</visible>
+                </control>
+                <control type="image">
+                    <left>590</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),29)</visible>
+                </control>
+                <control type="image">
+                    <left>608</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),30)</visible>
+                </control>
+                <control type="image">
+                    <left>625</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),31)</visible>
+                </control>
+                <control type="image">
+                    <left>643</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),32)</visible>
+                </control>
+                <control type="image">
+                    <left>660</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),33)</visible>
+                </control>
+                <control type="image">
+                    <left>677</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),34)</visible>
+                </control>
+                <control type="image">
+                    <left>695</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),35)</visible>
+                </control>
+                <control type="image">
+                    <left>712</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),36)</visible>
+                </control>
+                <control type="image">
+                    <left>730</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),37)</visible>
+                </control>
+                <control type="image">
+                    <left>747</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),38)</visible>
+                </control>
+                <control type="image">
+                    <left>765</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),39)</visible>
+                </control>
+                <control type="image">
+                    <left>782</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),40)</visible>
+                </control>
+                <control type="image">
+                    <left>800</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),41)</visible>
+                </control>
+                <control type="image">
+                    <left>817</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),42)</visible>
+                </control>
+                <control type="image">
+                    <left>834</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),43)</visible>
+                </control>
+                <control type="image">
+                    <left>852</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),44)</visible>
+                </control>
+                <control type="image">
+                    <left>869</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),45)</visible>
+                </control>
+                <control type="image">
+                    <left>887</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),46)</visible>
+                </control>
+                <control type="image">
+                    <left>904</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),47)</visible>
+                </control>
+                <control type="image">
+                    <left>922</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),48)</visible>
+                </control>
+                <control type="image">
+                    <left>939</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),49)</visible>
+                </control>
+                <control type="image">
+                    <left>957</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),50)</visible>
+                </control>
+                <control type="image">
+                    <left>974</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),51)</visible>
+                </control>
+                <control type="image">
+                    <left>991</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),52)</visible>
+                </control>
+                <control type="image">
+                    <left>1009</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),53)</visible>
+                </control>
+                <control type="image">
+                    <left>1026</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),54)</visible>
+                </control>
+                <control type="image">
+                    <left>1044</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),55)</visible>
+                </control>
+                <control type="image">
+                    <left>1061</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),56)</visible>
+                </control>
+                <control type="image">
+                    <left>1079</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),57)</visible>
+                </control>
+                <control type="image">
+                    <left>1096</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),58)</visible>
+                </control>
+                <control type="image">
+                    <left>1113</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),59)</visible>
+                </control>
+                <control type="image">
+                    <left>1131</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),60)</visible>
+                </control>
+                <control type="image">
+                    <left>1148</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),61)</visible>
+                </control>
+                <control type="image">
+                    <left>1166</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),62)</visible>
+                </control>
+                <control type="image">
+                    <left>1183</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),63)</visible>
+                </control>
+                <control type="image">
+                    <left>1201</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),64)</visible>
+                </control>
+                <control type="image">
+                    <left>1218</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),65)</visible>
+                </control>
+                <control type="image">
+                    <left>1236</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),66)</visible>
+                </control>
+                <control type="image">
+                    <left>1253</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),67)</visible>
+                </control>
+                <control type="image">
+                    <left>1270</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),68)</visible>
+                </control>
+                <control type="image">
+                    <left>1288</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),69)</visible>
+                </control>
+                <control type="image">
+                    <left>1305</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),70)</visible>
+                </control>
+                <control type="image">
+                    <left>1323</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),71)</visible>
+                </control>
+                <control type="image">
+                    <left>1340</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),72)</visible>
+                </control>
+                <control type="image">
+                    <left>1358</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),73)</visible>
+                </control>
+                <control type="image">
+                    <left>1375</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),74)</visible>
+                </control>
+                <control type="image">
+                    <left>1393</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),75)</visible>
+                </control>
+                <control type="image">
+                    <left>1410</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),76)</visible>
+                </control>
+                <control type="image">
+                    <left>1427</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),77)</visible>
+                </control>
+                <control type="image">
+                    <left>1445</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),78)</visible>
+                </control>
+                <control type="image">
+                    <left>1462</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),79)</visible>
+                </control>
+                <control type="image">
+                    <left>1480</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),80)</visible>
+                </control>
+                <control type="image">
+                    <left>1497</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),81)</visible>
+                </control>
+                <control type="image">
+                    <left>1515</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),82)</visible>
+                </control>
+                <control type="image">
+                    <left>1532</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),83)</visible>
+                </control>
+                <control type="image">
+                    <left>1549</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),84)</visible>
+                </control>
+                <control type="image">
+                    <left>1567</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),85)</visible>
+                </control>
+                <control type="image">
+                    <left>1584</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),86)</visible>
+                </control>
+                <control type="image">
+                    <left>1602</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),87)</visible>
+                </control>
+                <control type="image">
+                    <left>1619</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),88)</visible>
+                </control>
+                <control type="image">
+                    <left>1637</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),89)</visible>
+                </control>
+                <control type="image">
+                    <left>1654</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),90)</visible>
+                </control>
+                <control type="image">
+                    <left>1672</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),91)</visible>
+                </control>
+                <control type="image">
+                    <left>1689</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),92)</visible>
+                </control>
+                <control type="image">
+                    <left>1706</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),93)</visible>
+                </control>
+                <control type="image">
+                    <left>1724</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),94)</visible>
+                </control>
+                <control type="image">
+                    <left>1741</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),95)</visible>
+                </control>
+                <control type="image">
+                    <left>1759</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),96)</visible>
+                </control>
+                <control type="image">
+                    <left>1776</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),97)</visible>
+                </control>
+                <control type="image">
+                    <left>1794</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),98)</visible>
+                </control>
+                <control type="image">
+                    <left>1811</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),99)</visible>
+                </control>
+                <control type="image">
+                    <left>1829</left><top>702</top><width>6</width><height>28</height>
+                    <texture colordiffuse="FF3A9DFF">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),100)</visible>
+                </control>
             </control>
             <control type="group">
                 <left>88</left><top>758</top><width>64</width><height>64</height>
@@ -1106,7 +1107,6 @@
                     <label>$INFO[Window(Home).Property(silokodi.tv.chnext.title)]$INFO[Window(Home).Property(silokodi.tv.chnext.left),  ·  ]</label>
                 </control>
             </control>
-
         </control>
         <control type="group">
             <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
@@ -1114,7 +1114,6 @@
             <control type="group" id="5640">
                 <control type="group">
                     <animation effect="slide" end="0,-163" time="300" tween="cubic" easing="out" condition="ControlGroup(5640).HasFocus()">Conditional</animation>
-                    <animation effect="fade" start="100" end="0" time="150" condition="ControlGroup(5640).HasFocus() + !Control.HasFocus(5600)">Conditional</animation>
                     <control type="label">
                         <left>88</left><top>825</top><width>1000</width><height>46</height>
                         <aligny>center</aligny>
@@ -1127,13 +1126,11 @@
             <control type="list" id="5600">
                 <animation effect="fade" start="100" end="0" time="0" condition="String.IsEmpty(Window(Home).Property(silo.recent.placed))">Conditional</animation>
                 <left>80</left><top>897</top><width>1840</width><height>359</height>
-                <visible>true</visible>
                 <orientation>horizontal</orientation>
                 <onup>5613</onup><ondown>noop</ondown>
                 <scrolltime tween="cubic" easing="out">200</scrolltime>
                 <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=recent_channels&amp;v=$INFO[Window(Home).Property(silokodi.recent_changed)]</content>
                 <onclick>Dialog.Close(1198)</onclick>
-                <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[ListItem.Property(silo.channelid)])</onclick>
                 <itemlayout width="588" height="359">
                 <control type="group">
