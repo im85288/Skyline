@@ -23,6 +23,9 @@ from skyline_common import ROOT  # noqa: E402
 
 OUT = os.path.join(ROOT, 'media', 'silo', 'house')
 S = 2  # drawn at twice the size
+# house.png keeps only the picture's rows, with a clear one each side: it was clear above row 90 and from
+# 792 down, which cost 415 KB once loaded. build_house.py draws it at this top and height in the frame.
+HOUSE_TOP, HOUSE_H = 89, 704
 
 
 def sc(points):
@@ -181,7 +184,10 @@ def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
-    house().save(os.path.join(OUT, 'house.png'), optimize=True)
+    picture = house()
+    box = picture.getchannel('A').getbbox()
+    assert HOUSE_TOP < box[1] and box[3] < HOUSE_TOP + HOUSE_H, 'the house now reaches rows %d-%d' % (box[1], box[3])
+    picture.crop((0, HOUSE_TOP, picture.width, HOUSE_TOP + HOUSE_H)).save(os.path.join(OUT, 'house.png'), optimize=True)
     for route, ways in WAYS.items():
         for folder, colour, backwards in ways.values():
             flow_frames(route, folder, ROUTE_COLOURS[colour], backwards)

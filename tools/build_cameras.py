@@ -97,9 +97,11 @@ def tile(n):
                 <texture diffuse="silo/camera_tile_mask.png">$INFO[%(image)s]</texture>
                 <visible>!%(live)s</visible>
             </control>
+            <!-- The shade behind the name: over the tile's foot only, stretched
+                 sideways between its rounded ends (tools/make_tile_mask.py). -->
             <control type="image">
-                <width>%(w)d</width><height>%(h)d</height>
-                <texture colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
+                <top>%(scrim_y)d</top><width>%(w)d</width><height>48</height>
+                <texture border="24,0,24,0" colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
             </control>
             <control type="label">
                 <left>20</left><top>%(name_y)d</top><width>%(name_w)d</width><height>40</height>
@@ -134,7 +136,7 @@ def tile(n):
             </control>
         </control>''' % {
         'number': n + 1, 'x': x, 'y': y, 'w': TILE_W, 'h': TILE_H, 'shown': shown(n), 'tile': TILE, 'live': LIVE,
-        'image': prop(cam + '.image'), 'name_y': TILE_H - 56,
+        'image': prop(cam + '.image'), 'name_y': TILE_H - 56, 'scrim_y': TILE_H - 48,
         'name_w': TILE_W - 160, 'text': TEXT, 'name': prop(cam + '.name'), 'age_x': TILE_W - 140, 'dim': TEXT_DIM,
         'age': prop(cam + '.age'), 'ring_w': TILE_W + 20, 'ring_h': TILE_H + 20, 'id': TILE_IDS[n], 'plugin': PLUGIN,
         'camera_id': prop(cam + '.id'), 'moves': moves(n)}

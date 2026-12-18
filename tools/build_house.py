@@ -18,7 +18,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from house_layout import (FRAME_MS, GAP, PIC_H, PIC_W, PIC_X, PIC_Y, ROUTES, TILE_H, TILE_W, TOP,  # noqa: E402
+from house_layout import (FRAME_MS, GAP, PIC_W, PIC_X, PIC_Y, ROUTES, TILE_H, TILE_W, TOP,  # noqa: E402
                           WAYS, route_box)
 from skyline_common import HINT_DIM, ROOT, SAFE_X, TEXT, TEXT_DIM, write_section  # noqa: E402
 
@@ -180,10 +180,11 @@ def house():
             <control type="group">
                 <left>%d</left><top>%d</top>
                 <control type="image">
-                    <width>%d</width><height>%d</height>
+                    <!-- Only the picture's rows (make_house.py's HOUSE_TOP, HOUSE_H): clear above and below. -->
+                    <top>89</top><width>%d</width><height>704</height>
                     <texture>silo/house/house.png</texture>
                 </control>%s
-            </control>''' % (PIC_X, PIC_Y, PIC_W, PIC_H, flows)
+            </control>''' % (PIC_X, PIC_Y, PIC_W, flows)
 
 
 def sky_group(condition):
