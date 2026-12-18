@@ -13,6 +13,8 @@
 			<animation effect="fade" start="0" end="100" time="260">WindowOpen</animation>
 			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
 			<texture colordiffuse="66FFFFFF">colors/black.png</texture>
+			<!-- Over Multiview (a tile's menu) no dim: as Live TV's menus, the picture stays as it is. -->
+			<visible>!Window.IsVisible(1179)</visible>
 		</control>
 		<control type="button">
 			<left>0</left>
@@ -33,6 +35,16 @@
 				<width>640</width>
 				<height>1080</height>
 				<texture colordiffuse="SkylineGlass">silo/menu_panel_flat.png</texture>
+				<visible>!Window.IsVisible(1179)</visible>
+			</control>
+			<!-- Over Multiview: Live TV's glass, as the OK screen's channel menu (DialogContextMenu.xml). -->
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>640</width>
+				<height>1080</height>
+				<texture colordiffuse="SkylineLiveGlassText">colors/white.png</texture>
+				<visible>Window.IsVisible(1179)</visible>
 			</control>
 			<control type="label" id="1">
 				<left>40</left>
