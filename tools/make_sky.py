@@ -15,8 +15,10 @@ A soft sky (cloud, fog or a clear day: nothing small or sharp, no stars, rain or
 saved at half size, 960x540: Kodi stretches it to the screen and it draws within 5/255 of
 the full one, but loaded it is 2 MB, not 8 MB (every pixel costs 4 bytes); saved at
 quality 90, so its grain still keeps the gradients from banding. The camera
-server's veiled copies stay full size (drawn afresh, not from these files).
+server's veiled copies stay full size and as they were (drawn afresh, not read from
+these files).
 """
+import io
 import os
 import sys
 
@@ -169,7 +171,10 @@ def veiled(folder):
         layer.putalpha(alpha.point(lambda a: a * strength // 255))
         return layer
     for name, kind, night, seed in skies():
-        sky = draw(kind, night, seed, full=True).convert('RGBA')
+        # Full size, through the JPEG the skin's files once all were (quality 82), so the copies come out as before.
+        jpeg = io.BytesIO()
+        draw(kind, night, seed, full=True).save(jpeg, 'JPEG', quality=82, optimize=True)
+        sky = Image.open(jpeg).convert('RGBA')
         sky.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, 0x8C)))
         sky.alpha_composite(shade(260, 0x99, True), (0, 0))
         sky.alpha_composite(shade(440, 0x80, False), (0, 640))
