@@ -89,10 +89,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6201) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6201) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -224,10 +227,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6202) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6202) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -359,10 +365,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6205) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6205) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -494,10 +503,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6206) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6206) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -629,10 +641,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6207) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6207) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -764,10 +779,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6209) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6209) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -899,10 +917,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6210) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6210) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -1034,10 +1055,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6211) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6211) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -1169,10 +1193,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6212) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6212) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>960</width><height>139</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -1304,10 +1331,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6213) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6213) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>1920</width><height>150</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -1419,10 +1449,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6214) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6214) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>480</width><height>87</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -1554,10 +1587,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6217) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6217) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>1920</width><height>150</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -1669,10 +1705,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6218) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6218) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>480</width><height>87</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -1821,10 +1860,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6219) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6219) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>480</width><height>87</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -1956,10 +1998,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6221) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6221) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>1920</width><height>150</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -2071,10 +2116,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6222) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6222) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>480</width><height>87</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -2223,10 +2271,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6223) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6223) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>480</width><height>87</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -2375,10 +2426,13 @@
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 3 s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(6224) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <visible>Control.HasFocus(6224) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live)) + !System.IdleTime(3)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>480</width><height>87</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>

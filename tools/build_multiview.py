@@ -10,14 +10,17 @@ IPTV playlist server makes one picture of them (dmb's iptv-playlist/multiview.py
 video window, the whole screen. The page draws over each tile the focus (an
 edge in the theme's focus colour), the mark of the one heard and, focused, its
 channel's logo top left as the TV page's cards (its name where it has none),
-over a shade so a white logo reads on a bright picture:
+over a shade so a white logo reads on a bright picture, until no key has been
+pressed for LOGO_FOR seconds: then it fades, as the broadcaster's own score and
+clock sit top left:
 
 No hints at the foot: the picture is the page.
 
 - the sound follows the focus onto a tile (silo.mv.focus; the add-on tells the
   server), as Sky's;
-- OK plays that channel full screen; Back comes back here, and the picture
-  starts again;
+- OK on a small Spotlight tile makes it the big one; OK on the big one, or on
+  any in Side by side, plays that channel full screen; Back comes back here,
+  and the picture starts again;
 - Up from the tiles: Channels (choose them), Side by side and Spotlight (the
   focused channel big). The buttons keep the sound where it is.
 
@@ -54,6 +57,7 @@ AMBER = 'FFE8A33D'                     # a refused tick's note (build_house's am
 # read poorly over the small tiles behind).
 MENU_GLASS = 'E6485A78'
 RING = 8                               # the focus's width, inside the tile (the tiles touch)
+LOGO_FOR = 3                           # seconds a focused tile's logo stays after the last key press
 INNER = 2                              # a dark line inside it, so it shows on a bright picture
 
 
@@ -215,10 +219,13 @@ def tile(s, n):
             </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
-                 name where it has no logo. -->
+                 name where it has no logo. Only while keys are pressed: it fades
+                 %(logo_for)d s after the last, as the broadcaster's score and clock
+                 sit there. -->
             <control type="group">
-                <visible>Control.HasFocus(%(id)d) + %(live)s</visible>
+                <visible>Control.HasFocus(%(id)d) + %(live)s + !System.IdleTime(%(logo_for)d)</visible>
                 <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
                 <control type="image">
                     <width>%(w)d</width><height>%(shade_h)d</height>
                     <texture flipy="true" colordiffuse="B3000000">silo/card_scrim.png</texture>
@@ -267,6 +274,7 @@ def tile(s, n):
         'logo': prop('mv.%d.logo' % number), 'down': prop('mv.%d.down' % number), 'empty_name_y': h * 2 // 3, 'name_w': w - 48, 'name_font': name_font,
         'dim': TEXT_DIM, 'name': prop('mv.%d.name' % number), 'id': control_id, 'text': TEXT,
         'pad': pad, 'badge_w': badge_w, 'badge_h': badge_h, 'shade_h': 3 * pad + badge_h + 24,
+        'logo_for': LOGO_FOR,
         'mark_x': w - mark - 16, 'sound': prop('mv.sound'), 'mark': mark,
         'icon_x': mark // 5, 'icon': mark - 2 * (mark // 5),
         # Spotlight's big tile fills the screen: its sound mark shows the focus, no frame.
