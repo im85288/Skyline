@@ -25,7 +25,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import outlined_badge, HERO_META, property_badge_variables, RATING_SHOWN, ROOT, TEXT, TEXT_DIM, drop_section, put_section  # noqa: E402
+from skyline_common import outlined_badge, HERO_META, property_badge_variables, RATING_SHOWN, ROOT, TEXT, TEXT_DIM, edit_file, put_section  # noqa: E402
 
 # Showcase is the default: the setting (off until chosen) picks Silo's player.
 SETTING = 'SkylineSiloOSD'
@@ -64,11 +64,6 @@ PLAYING = 'Window(Home).Property(silokodi.playing.%s)'
 def block(name):
     return ('<!-- Silo Skyline %s (tools/build_showcase.py) -->' % name,
             '<!-- end Silo Skyline %s -->' % name)
-
-
-def drop(text, name):
-    """text without name's block, if it has one."""
-    return drop_section(text, *block(name))
 
 
 def put(text, name, content, anchor, before=True):
@@ -459,7 +454,6 @@ def pause_screen():
     """Screen 2: after ten idle seconds paused, what's playing over the dimmed picture."""
     return '''
 		<control type="group">
-			<visible>$EXP[SiloVideoPlayer]</visible>
 			<visible>$EXP[SiloPauseScreen] + %(details)s</visible>
 			<animation effect="fade" start="0" end="100" time="400">Visible</animation>
 			<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
@@ -608,9 +602,7 @@ SETTING_BUTTON = '''
 
 def main():
     def edit(name, change):
-        path = os.path.join(ROOT, 'xml', name)
-        text = open(path, encoding='utf-8').read()
-        open(path, 'w', encoding='utf-8').write(change(text))
+        edit_file(os.path.join(ROOT, 'xml', name), change)
 
     def seekbar(text):
         # Silo's eyebrow and title give way to Showcase's, and the chrome to the pause screen.
@@ -629,13 +621,11 @@ def main():
         if episodes not in text:
             text = text.replace(paused, paused.replace('</visible>', episodes + '</visible>', 1), 1)
         text = put(text, 'Showcase overlay', overlay() + '\n\t\t\t', '\t\t\t<!-- The bar: track, buffered, played. -->')
-        text = drop(text, 'Showcase chapters')  # now on Showcase's own bar
         return put(text, 'Showcase bar', bar(), "\t\t\t<!-- Showcase's bar. -->", before=False)
 
     edit('DialogSeekBar.xml', seekbar)
     edit('DialogSeekBar.xml', lambda text: put(text, 'Showcase pause screen', pause_screen(),
                                                "\t\t<!-- Silo Skyline: Silo's player chrome for video."))
-    edit('VideoFullScreen.xml', lambda text: drop(text, 'Showcase pause screen'))
     edit('Timers.xml', lambda text: put(text, 'Showcase timer', TIMER, '</timers>'))
     with open(os.path.join(ROOT, 'xml', 'Custom_%d_SiloPauseBack.xml' % PAUSE_BACK), 'w', encoding='utf-8') as handle:
         handle.write(PAUSE_BACK_WINDOW)

@@ -596,7 +596,7 @@ def focused_layouts():
     return out
 
 
-def tab(control_id, label, text, tab_name, x, width, others):
+def tab(control_id, label, text, tab_name, x, width):
     moves = ''
     ids = [t[0] for t in TABS]
     index = ids.index(control_id)
@@ -637,7 +637,7 @@ def tab(control_id, label, text, tab_name, x, width, others):
 def overlay_window():
     tabs, x = '', 0
     for control_id, label, text, tab_name, width in TABS:
-        tabs += tab(control_id, label, text, tab_name, x, width, None)
+        tabs += tab(control_id, label, text, tab_name, x, width)
         x += width + 12
     chat_row = '''
                 <!-- The author's picture beside their name; the message keeps the full width. -->
