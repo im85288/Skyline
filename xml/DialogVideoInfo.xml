@@ -2156,7 +2156,7 @@
                     <onup condition="[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">61</onup>
                     <onup condition="String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)">64</onup>
                     <onup condition="!String.IsEmpty(ListItem.Property(silo.set_id))">66</onup>
-                    <onup condition="String.IsEmpty(ListItem.Property(silo.set_id)) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + ![String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)]">5000</onup>
+                    <onup condition="![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + ![String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
                     <!-- A cast member's page (KodiConnectForSilo: Silo's person, their titles here). -->
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=person&amp;id=$INFO[Window(movieinformation).Property(silo.content_id)]&amp;name=$INFO[ListItem.Label])</onclick>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
@@ -2239,8 +2239,9 @@
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <onup condition="Integer.IsGreater(Container(70).NumItems,0)">70</onup>
                     <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + [String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">61</onup>
+                    <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)">64</onup>
                     <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(ListItem.Property(silo.set_id))">66</onup>
-                    <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
+                    <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + ![String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
                     <ondown condition="Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
                     <ondown condition="!Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
                     <ondown condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
@@ -2351,8 +2352,9 @@
                     <onup condition="Integer.IsGreater(Container(71).NumItems,0)">71</onup>
                     <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(70).NumItems,0)">70</onup>
                     <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + [String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">61</onup>
+                    <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)">64</onup>
                     <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(ListItem.Property(silo.set_id))">66</onup>
-                    <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
+                    <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + ![String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
                     <ondown condition="Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
                     <ondown condition="!Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
                     <!-- Kodi can't open an info page from inside one: close this one and
@@ -2396,7 +2398,10 @@
                     <onup condition="Integer.IsGreater(Container(63).NumItems,0)">63</onup>
                     <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(71).NumItems,0)">71</onup>
                     <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(70).NumItems,0)">70</onup>
-                    <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0)">5000</onup>
+                    <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + [String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">61</onup>
+                    <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)">64</onup>
+                    <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(ListItem.Property(silo.set_id))">66</onup>
+                    <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + ![String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
                     <ondown condition="!String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
                     <onclick>Dialog.Close(movieinformation)</onclick>
                     <!-- From the add-on's file (silo.also_file) a card names its collection (silo.open). -->
