@@ -816,7 +816,7 @@ def seek_preview():
         lefts = [min(highest, max(lowest, int(bar_left + bar_width * step / float(PREVIEW_STEPS) - PREVIEW_W / 2)))
                  for step in range(PREVIEW_STEPS + 1)]
         places = ''.join(
-            '\n\t\t\t\t<animation effect="slide" end="%d,0" time="0" condition="String.IsEqual(%s,%d)">Conditional</animation>'
+            '\n\t\t\t\t\t<animation effect="slide" end="%d,0" time="0" condition="String.IsEqual(%s,%d)">Conditional</animation>'
             % (left - lowest, PREVIEW % '.at', step) for step, left in enumerate(lefts) if left != lowest)
         # One picture per place in the grid, at fixed coordinates: Kodi clips a grouplist's controls where they are
         # placed, but moves the clip with an animated control, so sliding one picture can't pick the frame.
@@ -825,27 +825,31 @@ def seek_preview():
             for row in range(grid):
                 for column in range(grid):
                     sheets += """
-					<control type="image">
-						<left>%(left)d</left><top>%(top)d</top><width>%(w)d</width><height>%(h)d</height>
-						<texture background="true">$INFO[%(sheet)s]</texture>
-						<aspectratio>stretch</aspectratio>
-						<visible>String.IsEqual(%(grid_property)s,%(grid)d) + String.IsEqual(%(col_property)s,%(column)d) + String.IsEqual(%(row_property)s,%(row)d)</visible>
-					</control>""" % {'left': -column * PREVIEW_W, 'top': -row * PREVIEW_H, 'w': grid * PREVIEW_W,
-                                     'h': grid * PREVIEW_H, 'sheet': sheet, 'grid_property': PREVIEW % '.grid',
-                                     'grid': grid, 'col_property': PREVIEW % '.col', 'column': column,
-                                     'row_property': PREVIEW % '.row', 'row': row}
+						<control type="image">
+							<left>%(left)d</left><top>%(top)d</top><width>%(w)d</width><height>%(h)d</height>
+							<texture background="true">$INFO[%(sheet)s]</texture>
+							<aspectratio>stretch</aspectratio>
+							<visible>String.IsEqual(%(grid_property)s,%(grid)d) + String.IsEqual(%(col_property)s,%(column)d) + String.IsEqual(%(row_property)s,%(row)d)</visible>
+						</control>""" % {'left': -column * PREVIEW_W, 'top': -row * PREVIEW_H, 'w': grid * PREVIEW_W,
+                                         'h': grid * PREVIEW_H, 'sheet': sheet, 'grid_property': PREVIEW % '.grid',
+                                         'grid': grid, 'col_property': PREVIEW % '.col', 'column': column,
+                                         'row_property': PREVIEW % '.row', 'row': row}
+        # The places go on a group inside: Kodi checks a control's animation conditions every
+        # frame, shown or not, so on the outer group they ran while any video's seek bar showed.
         parts.append("""			<!-- Over the %(name)s style's bar. -->
 			<control type="group">
 				<left>%(left)d</left><top>%(top)d</top><width>%(w)d</width><height>%(h)d</height>
-				<visible>%(style)s + Player.Seeking + !String.IsEmpty(%(sheet)s)</visible>%(places)s
-				<control type="image">
-					<left>-%(rim)d</left><top>-%(rim)d</top><width>%(rim_w)d</width><height>%(rim_h)d</height>
-					<texture colordiffuse="E6FFFFFF">colors/white.png</texture>
-				</control>
-				<control type="grouplist">
-					<left>0</left><top>0</top><width>%(w)d</width><height>%(h)d</height>
-					<orientation>vertical</orientation>
-					<usecontrolcoords>true</usecontrolcoords>%(sheets)s
+				<visible>%(style)s + Player.Seeking + !String.IsEmpty(%(sheet)s)</visible>
+				<control type="group">%(places)s
+					<control type="image">
+						<left>-%(rim)d</left><top>-%(rim)d</top><width>%(rim_w)d</width><height>%(rim_h)d</height>
+						<texture colordiffuse="E6FFFFFF">colors/white.png</texture>
+					</control>
+					<control type="grouplist">
+						<left>0</left><top>0</top><width>%(w)d</width><height>%(h)d</height>
+						<orientation>vertical</orientation>
+						<usecontrolcoords>true</usecontrolcoords>%(sheets)s
+					</control>
 				</control>
 			</control>""" % {'name': 'Silo' if style.startswith('Skin') else 'Showcase', 'left': lowest,
                              'top': bar_top - PREVIEW_GAP - PREVIEW_H, 'w': PREVIEW_W, 'h': PREVIEW_H, 'style': style,
