@@ -977,7 +977,7 @@
             </control>
             <control type="button" id="9031">
                 <visible>!String.IsEmpty(Window(Home).Property(silo.youtube.custom.0))</visible>
-                <width max="122">auto</width><height>60</height>
+                <width max="88">auto</width><height>60</height>
                 <label>$INFO[Window(Home).Property(silo.youtube.custom.0)]</label>
                 <font>silo_tab</font>
                 <textoffsetx>24</textoffsetx>
@@ -993,7 +993,7 @@
             </control>
             <control type="button" id="9032">
                 <visible>!String.IsEmpty(Window(Home).Property(silo.youtube.custom.1))</visible>
-                <width max="122">auto</width><height>60</height>
+                <width max="88">auto</width><height>60</height>
                 <label>$INFO[Window(Home).Property(silo.youtube.custom.1)]</label>
                 <font>silo_tab</font>
                 <textoffsetx>24</textoffsetx>
