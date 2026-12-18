@@ -35,10 +35,12 @@ MOST = 4
 # The server's picture (multiview.py tiles()), halved to the skin's 1920x1080.
 SHAPES = (('side', 2), ('side', 3), ('side', 4), ('spotlight', 2), ('spotlight', 3), ('spotlight', 4))
 TILE_BASE = 6201                       # shape s's tile n: TILE_BASE + 4 * s + n
-BUTTONS, CHANNELS, SIDE, SPOT = 6240, 6241, 6242, 6243
+BUTTONS, CHANNELS, SIDE, SPOT, LIVE_NOW = 6240, 6241, 6242, 6243, 6244
 # KodiConnectForSilo's multiview.py focuses a tile by these numbers (tile_control,
 # CHANNELS_BUTTON): keep SHAPES' order, TILE_BASE and CHANNELS in step with it.
+# Live now: the matches on now ticked in the channel list (the add-on's live_now).
 PILLS = ((CHANNELS, 'Channels', 'pick', '', 200),
+         (LIVE_NOW, 'Live now', 'live', '', 196),
          (SIDE, 'Side by side', 'layout', 'side', 236),
          (SPOT, 'Spotlight', 'layout', 'spotlight', 212))
 EMPTY = 'FF1A1D22'                     # a tile before the picture comes
@@ -186,6 +188,28 @@ def tile(s, n):
                     <label>$INFO[%(name)s]</label>
                 </control>
             </control>
+            <!-- Its channel's stream dropped (the server's down, the add-on's mv.N.down):
+                 the logo and Reconnecting over the tile's dark stand-in, until it's back. -->
+            <control type="group">
+                <visible>%(live)s + !String.IsEmpty(%(down)s)</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <control type="image">
+                    <left>4</left><top>4</top><width>%(iw)d</width><height>%(ih)d</height>
+                    <texture colordiffuse="%(empty)s">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>%(logo_x)d</left><top>%(logo_y)d</top><width>%(logo_w)d</width><height>%(logo_h)d</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture>$INFO[%(logo)s]</texture>
+                </control>
+                <control type="label">
+                    <left>24</left><top>%(empty_name_y)d</top><width>%(name_w)d</width><height>44</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>%(name_font)s</font>
+                    <textcolor>%(dim)s</textcolor>
+                    <label>Reconnecting…</label>
+                </control>
+            </control>
             <!-- Focused: its channel's logo top left, as the TV page's cards, over a
                  shade from the top so a white logo reads on a bright picture; its
                  name where it has no logo. -->
@@ -242,7 +266,7 @@ def tile(s, n):
         'shape': shape_name(layout, count), 'number': number, 'x': x, 'y': y, 'w': w, 'h': h,
         'visible': is_shape(layout, count), 'live': LIVE, 'iw': w - 8, 'ih': h - 8, 'empty': EMPTY,
         'logo_x': w * 3 // 10, 'logo_y': h // 5, 'logo_w': w * 2 // 5, 'logo_h': h * 2 // 5,
-        'logo': prop('mv.%d.logo' % number), 'empty_name_y': h * 2 // 3, 'name_w': w - 48, 'name_font': name_font,
+        'logo': prop('mv.%d.logo' % number), 'down': prop('mv.%d.down' % number), 'empty_name_y': h * 2 // 3, 'name_w': w - 48, 'name_font': name_font,
         'dim': TEXT_DIM, 'name': prop('mv.%d.name' % number), 'id': control_id, 'text': TEXT,
         'pad': pad, 'badge_w': badge_w, 'badge_h': badge_h, 'shade_h': 3 * pad + badge_h + 24,
         'mark_x': w - mark - 16, 'sound': prop('mv.sound'), 'mark': mark,
