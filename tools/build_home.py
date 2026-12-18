@@ -2727,6 +2727,21 @@ HERO_DV = {'SiloBadge%d' % n: ('badge%d' % n, 'dv') for n in (1, 2, 3)}
 
 HERO_STATIC = {'SiloHeroType': 'home.type', 'SiloHeroDbid': 'home.dbid', 'SiloHeroArt': 'home.art.fanart', 'SiloLogoArt': 'home.art.clearlogo', 'SiloTitle': 'home.hero.title', 'SiloMetaLine': 'home.hero.meta', 'SiloHeroFacts': 'home.hero.facts', 'SiloHeroImdb': 'home.rating.imdb', 'SiloHeroTmdb': 'home.rating.tmdb', 'SiloHeroRtCritic': 'home.rating.rtcritic', 'SiloPlot': 'home.plot', 'SiloDetail': 'home.hero.detail', 'SiloMpaa': 'home.mpaa', 'SiloHeroTint': 'home.tint', 'SiloBadge1': 'home.badge1', 'SiloBadge2': 'home.badge2', 'SiloBadge3': 'home.badge3'}
 
+# Which rows each hero variable has entries for. The hero follows silo.row,
+# which only a row's own focus sets and every page switch clears, so a row's
+# entries only ever count on its own page. By default, every row's.
+# - Play's and More info's (4801, 4802: a label and what they open): those
+#   buttons get focus only by Up from a Home, Movies or Series row
+#   (HasSiloHeroTitle), so only those rows' entries, and none for a page's
+#   first card while no row has been chosen.
+HERO_BUTTON_VARIABLES = ('SiloHeroType', 'SiloHeroDbid', 'SiloHeroPlayLabel')
+# - The channel logo, shown only on the TV page: only the TV rows'.
+TV_PAGE_VARIABLES = ('SiloTvLogo',)
+# - The rest: all but the TV rows' when a TV card lacks the Home-card field
+#   the variable shows (drop_tv). The fields by variable; the status dot
+#   shows a request's status.
+HERO_FIELDS = dict({name: field[len('home.'):] for name, field in HERO_STATIC.items()}, SiloStatusDot='status.tint')
+
 HERO = [
     # The TV page's channel logo above its title: the focused card's channel
     # (KodiConnectForSilo's tv.logo), or the playing channel's (TV_HERO).
@@ -2928,11 +2943,30 @@ def hero_reason():
 RATING_ART = {'themoviedb': 'silotmdb', 'rottentomatoes': 'silortcritic'}
 
 
-def rt_marks(rows):
+def tv_rows():
+    """The TV page's rows. Their cards are all published: a label and the
+    home.* properties PAGE_FIELDS['tv'] names, nothing else."""
+    assert all(published('tv', slot) for slot in range(1, rows_of('tv') + 1))
+    return page_rows(PAGES.index('tv'), range(1, rows_of('tv') + 1))
+
+
+def drop_tv(field, rows, waiting):
+    """rows and waiting ([(condition, row id)], waiting_rows()) without the
+    TV rows if the TV page's cards lack Home-card field `field` (None: keep
+    them). A TV card has no silo.* properties, art, ratings or library
+    fields either, so without the field all its entries come out empty."""
+    if field is None or field in PAGE_FIELDS['tv']:
+        return rows, waiting
+    tv = set(tv_rows())
+    return [row_id for row_id in rows if row_id not in tv], [(c, row_id) for c, row_id in waiting if row_id not in tv]
+
+
+def rt_marks(rows, waiting):
     """The hero's Rotten Tomatoes picture: the critics' Fresh tomato or Rotten
     splat, by whether the remembered row's title scores 60% or more."""
     out = ''
     for name, score, art, fresh, rotten in RT_MARKS:
+        mark_rows, mark_waiting = drop_tv(score, rows, waiting)
         def values(condition, item):
             found = ''
             for source in ('Property(home.%s)' % score, 'Property(silo.%s)' % score, 'Art(%s)' % art):
@@ -2941,14 +2975,14 @@ def rt_marks(rows):
                 found += '        <value condition="%s + !String.IsEmpty(%s)">%s</value>\n' % (condition, value, rotten)
             return found
         out += '    <variable name="%s">\n' % name
-        for row_id in rows:
+        for row_id in mark_rows:
             out += values('String.IsEqual(%s,%d)' % (prop('silo.row'), row_id), 'Container(%d).ListItem' % row_id)
         for row in (1, 2):
             value = prop('silo.home.%d.1.%s' % (row, score))
             out += '        <value condition="%s + Integer.IsGreaterOrEqual(%s,60)">%s</value>\n' % (home_waiting(row), value, fresh)
             out += '        <value condition="%s + !String.IsEmpty(%s)">%s</value>\n' % (home_waiting(row), value, rotten)
-        for waiting, row_id in waiting_rows():
-            out += values(waiting, 'Container(%d).ListItem' % row_id)
+        for condition, row_id in mark_waiting:
+            out += values(condition, 'Container(%d).ListItem' % row_id)
         out += '    </variable>\n'
     return out
 
@@ -2958,6 +2992,9 @@ def variables():
             for slot in range(1, rows_of(page) + 1) for landscape in styles(page)]
     # The Collections rows: the hero shows the focused collection's name.
     hero_rows = rows + [collection_id(index) for index, page in enumerate(PAGES) if page in COLLECTION_PAGES]
+    # The rows whose Up reaches the hero's Play and More info.
+    button_rows = [row_id for page in HERO_PAGES for row_id in page_rows(PAGES.index(page), range(1, rows_of(page) + 1))]
+    waiting = waiting_rows()
     out = ('\n    <!-- Silo Skyline (tools/build_home.py) -->' + CARDS + custom_tab_variables() + DROP_ICON
            + request_pill_variables())
     for index, page in enumerate(PAGES):
@@ -2980,15 +3017,15 @@ def variables():
                     '!String.IsEmpty(Container(%(r)d).ListItem.Property(%(h)s)) | '
                     '!String.IsEmpty(Container(%(r)d).ListItem.%(n)s)]'
                     % {'r': row_id, 'p': item_property, 'h': home_property, 'n': native})
-        terms = ['[String.IsEqual(%s,%d) + %s]' % (prop('silo.row'), row_id, has(row_id)) for row_id in rows]
-        terms += ['[%s + %s]' % (waiting, has(row_id)) for waiting, row_id in waiting_rows()]
+        has_rows, has_waiting = drop_tv(home_property[5:], rows, waiting)
+        terms = ['[String.IsEqual(%s,%d) + %s]' % (prop('silo.row'), row_id, has(row_id)) for row_id in has_rows]
+        terms += ['[%s + %s]' % (condition, has(row_id)) for condition, row_id in has_waiting]
         terms += ['[%s + !String.IsEmpty(%s)]' % (home_waiting(row), prop('silo.home.%d.1.%s' % (row, home_property[5:])))
                   for row in (1, 2)]
         out += '    <expression name="Has%s">%s</expression>\n' % (name, ' | '.join(terms))
     # The hero shows a library title (its Play and More info apply), on Home, Movies or Series.
     hero_title = ' | '.join('[String.IsEqual(%s,%d) + [%s]]' % (prop('silo.row'), row_id, HERO_TITLE_TERM % {'r': row_id})
-                            for page in HERO_PAGES
-                            for row_id in page_rows(PAGES.index(page), range(1, rows_of(page) + 1)))
+                            for row_id in button_rows)
     out += '    <expression name="HasSiloHeroTitle">%s</expression>\n' % (hero_title or 'false')
     # The ratings' marks: Silo's score (a library item, or a Home card's), else
     # Kodi's own rating for an item it lists itself; never an episode's.
@@ -3002,15 +3039,24 @@ def variables():
                     '!String.IsEmpty(%(i)s.Property(%(h)s)) | !String.IsEmpty(%(i)s.Rating(%(k)s))%(x)s]]'
                     % {'i': item, 'p': item_property, 'h': home_property, 'k': kodi_rating,
                        'x': ' | !String.IsEmpty(%s.Art(%s))' % (item, art) if art else ''})
+        has_rows, has_waiting = drop_tv(home_property[5:], rows, waiting)
         terms = ['[String.IsEqual(%s,%d) + %s]' % (prop('silo.row'), row_id, has('Container(%d).ListItem' % row_id))
-                 for row_id in rows]
-        terms += ['[%s + %s]' % (waiting, has('Container(%d).ListItem' % row_id)) for waiting, row_id in waiting_rows()]
+                 for row_id in has_rows]
+        terms += ['[%s + %s]' % (condition, has('Container(%d).ListItem' % row_id)) for condition, row_id in has_waiting]
         terms += ['[%s + !String.IsEmpty(%s)]' % (home_waiting(row), prop('silo.home.%d.1.%s' % (row, home_property[5:])))
                   for row in (1, 2)]
         out += '    <expression name="Has%s">[%s] + %s</expression>\n' % (name, ' | '.join(terms), RATING_SHOWN[kodi_rating])
-    out += rt_marks(rows)
+    out += rt_marks(rows, waiting)
     out += EMPTY_HOME + hero_reason()
     for name, entries in HERO:
+        if name in HERO_BUTTON_VARIABLES:
+            name_rows, name_waiting = button_rows, []
+        elif name in TV_PAGE_VARIABLES:
+            tv = set(tv_rows())
+            name_rows = [row_id for row_id in hero_rows if row_id in tv]
+            name_waiting = [(condition, row_id) for condition, row_id in waiting if row_id in tv]
+        else:
+            name_rows, name_waiting = drop_tv(HERO_FIELDS.get(name), hero_rows, waiting)
         # A Home card (KodiConnectForSilo's published rows) carries its text ready.
         if name in HERO_DV:
             badge, dv = HERO_DV[name]
@@ -3021,14 +3067,15 @@ def variables():
         out += '    <variable name="%s">\n' % name
         if name in TV_HERO:  # the TV page: what's playing, till a card has focus
             out += '        <value condition="%s">%s</value>\n' % (TV_HERO_PLAYING, TV_HERO[name])
-        for row_id in hero_rows:
+        for row_id in name_rows:
             item = 'Container(%d).ListItem' % row_id
             mine = 'String.IsEqual(%s,%d)' % (prop('silo.row'), row_id)
             for condition, value in entries:
                 full = mine + (' + [%s]' % condition.replace('LI', item) if condition else '')
                 out += '        <value condition="%s">%s</value>\n' % (full, value.replace('LI', item))
         # Switching to Home clears the remembered row until the first row takes
-        # focus (a timer): show Home's first card meanwhile, not a black hero.
+        # focus (a timer): show Home's first card meanwhile, not a black hero
+        # (not for Play and More info, which can't have focus then).
         if name in HERO_DV:
             badge, dv = HERO_DV[name]
             for row in (1, 2):
@@ -3036,16 +3083,16 @@ def variables():
                                                   prop('silo.home.%d.1.%s' % (row, dv))):
                     out += '        <value condition="%s">%s</value>\n' % (
                         home_waiting(row) + (' + ' + condition if condition else ''), value)
-        elif name in HERO_STATIC:
+        elif name in HERO_STATIC and name not in HERO_BUTTON_VARIABLES:
             field = HERO_STATIC[name][len('home.'):]
             for row in (1, 2):
                 out += '        <value condition="%s">$INFO[%s]</value>\n' % (
                     home_waiting(row), prop('silo.home.%d.1.%s' % (row, field)))
         # Another page before a row has focus: its first loaded row's item.
-        for waiting, row_id in waiting_rows():
+        for shown_first, row_id in name_waiting:
             item = 'Container(%d).ListItem' % row_id
             for condition, value in entries:
-                full = waiting + (' + [%s]' % condition.replace('LI', item) if condition else '')
+                full = shown_first + (' + [%s]' % condition.replace('LI', item) if condition else '')
                 out += '        <value condition="%s">%s</value>\n' % (full, value.replace('LI', item))
         out += '    </variable>\n'
     return out + '    <!-- end Silo Skyline -->\n'
