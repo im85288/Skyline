@@ -21,7 +21,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import outlined_badge, HINT_DIM, art_badge_variables, rt_list_marks, RATING_SHOWN, focus_sheen, focus_zoom, watched_disc, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
+from skyline_common import outlined_badge, HINT_DIM, art_badge_variables, rating_marks, title_art, focus_sheen, focus_zoom, watched_disc, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
 
 # An add-on's videos (content videos) get the poster grid too, and its views.
 GRID = ('Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets) | Container.Content(seasons)'
@@ -609,53 +609,8 @@ def detail_row(focused):
         + parts('FF000000', '8C000000', '%s + !%s' % (lit, COLOURED)) + parts(TEXT, TEXT_DIM, '[!%s | %s]' % (lit, COLOURED))
 
 
-def rating_marks(indent):
-    """IMDb's and TMDB's marks with their scores, as the hero's."""
-    out = ''
-    for rating, mark, width, height, top in (('imdb', 'silo/imdb.png', 60, 28, 6),
-                                             ('themoviedb', 'silo/tmdb.png', 165, 30, 5)):
-        # TMDB's from KodiConnectForSilo's extras (Kodi's lists load only the default
-        # rating), else Kodi's own (an add-on's titles).
-        score = 'ListItem.Rating(%s)' % rating
-        if rating == 'themoviedb':
-            score = 'ListItem.Art(silotmdb)'
-        out += '''
-%(i)s<control type="image">
-%(i)s    <top>%(top)d</top><width>%(w)d</width><height>%(h)d</height>
-%(i)s    <texture>%(mark)s</texture>
-%(i)s    <visible>!String.IsEmpty(%(score)s) + %(on)s</visible>
-%(i)s</control>
-%(i)s<control type="label">
-%(i)s    <width>auto</width><height>40</height>
-%(i)s    <aligny>center</aligny>
-%(i)s    <font>silo_meta</font>
-%(i)s    <textcolor>%(dim)s</textcolor>
-%(i)s    <label> [B]$INFO[%(score)s][/B]   </label>
-%(i)s    <visible>!String.IsEmpty(%(score)s) + %(on)s</visible>
-%(i)s</control>''' % {'i': indent, 'top': top, 'w': width, 'h': height, 'mark': mark, 'score': score, 'on': RATING_SHOWN[rating], 'dim': TEXT_DIM}
-    return out + rt_list_marks('ListItem', indent, TEXT_DIM)
-
-
 def mpaa_badge(indent):
     return outlined_badge('$INFO[ListItem.Mpaa]', '!String.IsEmpty(ListItem.Mpaa)', indent=indent)
-
-
-def title_art(left, top, width, height):
-    """The focused title's clearlogo, or its name without one."""
-    return '''
-            <control type="image">
-                <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
-                <aspectratio align="left" aligny="bottom">keep</aspectratio>
-                <texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
-            </control>
-            <control type="label">
-                <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
-                <aligny>bottom</aligny>
-                <font>silo_osd_title</font>
-                <textcolor>%(text)s</textcolor>
-                <label>$INFO[ListItem.Label]</label>
-                <visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
-            </control>''' % {'x': left, 'y': top, 'w': width, 'h': height, 'text': TEXT}
 
 
 def facts_line(left, top, width, indent='                ', marks=True):
@@ -674,7 +629,7 @@ def facts_line(left, top, width, indent='                ', marks=True):
                     <label>$INFO[ListItem.Year]$INFO[ListItem.Duration(mins),  ·  , min]$VAR[SiloViewGenre]</label>
                 </control>%(marks)s
             </control>''' % {'x': left, 'y': top, 'w': width, 'dim': TEXT_DIM, 'mpaa': mpaa_badge(indent),
-                             'marks': rating_marks(indent) if marks else ''}
+                             'marks': rating_marks('ListItem', indent) if marks else ''}
 
 
 def title_views():
@@ -776,14 +731,14 @@ def title_views():
             <onleft>%(detail)d</onleft><onright>noop</onright>
         </control>
 ''' % {'hero': HERO_VIEW, 'detail': DETAIL_VIEW, 'menu': MENU_ID, 'x': SAFE_X, 'text': TEXT, 'dim': TEXT_DIM,
-       'hero_title': title_art(SAFE_X, 206, 820, 130), 'hero_facts': facts_line(SAFE_X, 344, 1200),
+       'hero_title': title_art('ListItem', SAFE_X, 206, 820, 130), 'hero_facts': facts_line(SAFE_X, 344, 1200),
        'plot_y': 394, 'gx': SAFE_X - 6, 'hero_top': HERO_TOP, 'hw': 8 * HERO_ITEM_W + 12, 'hh': 1080 - HERO_TOP,
        'hiw': HERO_ITEM_W, 'hih': HERO_ITEM_H, 'hero_card': hero_poster(False, HERO_VIEW),
        'hero_card_focused': hero_poster(True, HERO_VIEW), 'bar': JUMP_BAR, 'jump': JUMP_ID, 'click': INFO_CLICK,
        'no_poster': NO_POSTER, 'dx': DETAIL_X, 'top': VIEWS_TOP, 'ix': DETAIL_INFO_X, 'iw': DETAIL_INFO_W, 'dw': DETAIL_W,
-       'detail_title': title_art(DETAIL_INFO_X, VIEWS_TOP, DETAIL_INFO_W, 120),
+       'detail_title': title_art('ListItem', DETAIL_INFO_X, VIEWS_TOP, DETAIL_INFO_W, 120),
        'detail_facts': facts_line(DETAIL_INFO_X, VIEWS_TOP + 136, DETAIL_INFO_W, marks=False),
-       'detail_marks': rating_marks('                '), 'marks_y': VIEWS_TOP + 184,
+       'detail_marks': rating_marks('ListItem', '                '), 'marks_y': VIEWS_TOP + 184,
        'badges_y': VIEWS_TOP + 234, 'cast_y': VIEWS_TOP + 282, 'dplot_y': VIEWS_TOP + 480,
        'dplot_h': 1080 - VIEWS_TOP - 520, 'lw': DETAIL_LIST_W, 'lh': 1080 - VIEWS_TOP - 24, 'row': DETAIL_ROW,
        'row_normal': detail_row(False), 'row_focused': detail_row(True),

@@ -22,7 +22,7 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import HINT_DIM, art_badge_variables, rt_list_marks, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, empty_message, spinner, write_section  # noqa: E402
+from skyline_common import HINT_DIM, art_badge_variables, focus_sheen, focus_zoom, rating_marks, title_art, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, empty_message, spinner, write_section  # noqa: E402
 
 WINDOW_ID = 1191
 TYPE = 'Window(Home).Property(silo.browse.type)'
@@ -515,49 +515,6 @@ def sort_controls():
                      + pill_icon(TEXT, '!%s + !Control.HasFocus(%d)' % (IS_PERSONAL, SORT_ID))}
 
 
-def marks(item, indent):
-    """IMDb's and TMDB's marks with their scores (as the hero's), for item."""
-    out = ''
-    for rating, mark, width, height, top in (('imdb', 'silo/imdb.png', 60, 28, 6), ('themoviedb', 'silo/tmdb.png', 165, 30, 5)):
-        # TMDB's from KodiConnectForSilo's extras: Kodi's lists load only the default rating.
-        score = ('%s.Art(silotmdb)' % item) if rating == 'themoviedb' else '%s.Rating(%s)' % (item, rating)
-        out += """
-%(i)s<control type="image">
-%(i)s    <top>%(top)d</top><width>%(w)d</width><height>%(h)d</height>
-%(i)s    <texture>%(mark)s</texture>
-%(i)s    <visible>!String.IsEmpty(%(score)s) + %(on)s</visible>
-%(i)s</control>
-%(i)s<control type="label">
-%(i)s    <width>auto</width><height>40</height>
-%(i)s    <aligny>center</aligny>
-%(i)s    <font>silo_meta</font>
-%(i)s    <textcolor>%(dim)s</textcolor>
-%(i)s    <label> [B]$INFO[%(score)s][/B]   </label>
-%(i)s    <visible>!String.IsEmpty(%(score)s) + %(on)s</visible>
-%(i)s</control>""" % {'i': indent, 'top': top, 'w': width, 'h': height, 'mark': mark, 'score': score, 'on': RATING_SHOWN[rating], 'dim': TEXT_DIM}
-    return out + rt_list_marks(item, indent, TEXT_DIM)
-
-
-def title_art(item, left, top, width, height, hidden='false'):
-    """The title's clearlogo, or its name in Silo's title font without one;
-    neither while hidden (a box set has its own name)."""
-    return """
-        <control type="image">
-            <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
-            <aspectratio align="left" aligny="bottom">keep</aspectratio>
-            <texture background="true">$INFO[%(item)s.Art(clearlogo)]</texture>
-            <visible>!%(hidden)s</visible>
-        </control>
-        <control type="label">
-            <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
-            <aligny>bottom</aligny>
-            <font>silo_osd_title</font>
-            <textcolor>%(text)s</textcolor>
-            <label>$INFO[%(item)s.Label]</label>
-            <visible>String.IsEmpty(%(item)s.Art(clearlogo)) + !%(hidden)s</visible>
-        </control>""" % {'x': left, 'y': top, 'w': width, 'h': height, 'item': item, 'text': TEXT, 'hidden': hidden}
-
-
 # A title's facts as the hero's: year, runtime (a film), genre (KodiConnectForSilo's
 # first, kept in the library as silogenre), and its age rating.
 def facts(item):
@@ -837,13 +794,13 @@ def view_controls():
        'lw': VIEW_W - 32,
        'lh': SORT_ROW * len(VIEWS), 'row': SORT_ROW, 'normal': row(False), 'focused': row(True), 'items': pick,
        'is_hero': view_is('hero'), 'is_list': view_is('list'), 'hero': hero, 'lst': lst, 'backdrop': GRID_BACKDROP,
-       'hero_title': title_art(hero, SAFE_X, 236, 760, 130, hero_box).replace('\n        ', '\n            '),
+       'hero_title': title_art(hero, SAFE_X, 236, 760, 130, hero_box),
        'hero_box': hero_box,
-       'sx': SAFE_X, 'fy': 378, 'py': 424, 'hero_facts': facts(hero), 'hero_marks': marks(hero, '                '),
+       'sx': SAFE_X, 'fy': 378, 'py': 424, 'hero_facts': facts(hero), 'hero_marks': rating_marks(hero, '                '),
        'dx': SAFE_X + 812, 'dy': GRID_TOP, 'ix': SAFE_X + 812 + 330, 'iw': 1920 - SAFE_X - AZ_W - 24 - (SAFE_X + 812 + 330),
-       'list_title': title_art(lst, SAFE_X + 812 + 330, GRID_TOP, 1920 - SAFE_X - AZ_W - 24 - (SAFE_X + 812 + 330), 140).replace('\n        ', '\n            '),
+       'list_title': title_art(lst, SAFE_X + 812 + 330, GRID_TOP, 1920 - SAFE_X - AZ_W - 24 - (SAFE_X + 812 + 330), 140),
        'iy': GRID_TOP + 156, 'by': GRID_TOP + 204, 'ry': GRID_TOP + 252, 'cy': GRID_TOP + 306,
-       'list_facts': facts(lst), 'list_marks': marks(lst, '                '),
+       'list_facts': facts(lst), 'list_marks': rating_marks(lst, '                '),
        'ply': GRID_TOP + 480, 'plw': 1920 - SAFE_X - AZ_W - 24 - (SAFE_X + 812),
        'lv': LIST_VIEW_ID, 'lx': SAFE_X - 6, 'gy': GRID_TOP, 'lvw': 780, 'gh': 1080 - GRID_TOP - 24, 'az': AZ_ID,
        'box': BOX_SET, 'lrow': LIST_ROW, 'lrow_normal': list_row(False), 'lrow_focused': list_row(True),

@@ -386,3 +386,55 @@ def remove_section(path, start, end):
     """drop_section on a file."""
     if os.path.exists(path):
         edit_file(path, lambda text: drop_section(text, start, end))
+
+
+# ----- A title's rating marks and title art: Browse (build_library.py) and Kodi's
+# library lists (build_browse.py) draw them alike -----
+
+def rating_marks(item, indent):
+    """IMDb's and TMDB's marks with their scores, then Rotten Tomatoes', for item
+    (ListItem or a container's), as the hero's: each while it has a score and
+    isn't turned off. TMDB's comes from KodiConnectForSilo's extras (silotmdb):
+    Kodi's lists load only a title's default rating."""
+    out = ''
+    for rating, mark, width, height, top in (('imdb', 'silo/imdb.png', 60, 28, 6),
+                                             ('themoviedb', 'silo/tmdb.png', 165, 30, 5)):
+        score = ('%s.Art(silotmdb)' % item) if rating == 'themoviedb' else '%s.Rating(%s)' % (item, rating)
+        out += """
+%(i)s<control type="image">
+%(i)s    <top>%(top)d</top><width>%(w)d</width><height>%(h)d</height>
+%(i)s    <texture>%(mark)s</texture>
+%(i)s    <visible>!String.IsEmpty(%(score)s) + %(on)s</visible>
+%(i)s</control>
+%(i)s<control type="label">
+%(i)s    <width>auto</width><height>40</height>
+%(i)s    <aligny>center</aligny>
+%(i)s    <font>silo_meta</font>
+%(i)s    <textcolor>%(dim)s</textcolor>
+%(i)s    <label> [B]$INFO[%(score)s][/B]   </label>
+%(i)s    <visible>!String.IsEmpty(%(score)s) + %(on)s</visible>
+%(i)s</control>""" % {'i': indent, 'top': top, 'w': width, 'h': height, 'mark': mark, 'score': score,
+                       'on': RATING_SHOWN[rating], 'dim': TEXT_DIM}
+    return out + rt_list_marks(item, indent, TEXT_DIM)
+
+
+def title_art(item, left, top, width, height, hidden=None, indent=' ' * 12):
+    """item's clearlogo (ListItem or a container's), or its name in Silo's title
+    font without one; neither while hidden (a box set has its own name)."""
+    shown = '!%s' % hidden if hidden else ''
+    return """
+%(i)s<control type="image">
+%(i)s    <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
+%(i)s    <aspectratio align="left" aligny="bottom">keep</aspectratio>
+%(i)s    <texture background="true">$INFO[%(item)s.Art(clearlogo)]</texture>%(image_shown)s
+%(i)s</control>
+%(i)s<control type="label">
+%(i)s    <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
+%(i)s    <aligny>bottom</aligny>
+%(i)s    <font>silo_osd_title</font>
+%(i)s    <textcolor>%(text)s</textcolor>
+%(i)s    <label>$INFO[%(item)s.Label]</label>
+%(i)s    <visible>%(label_shown)s</visible>
+%(i)s</control>""" % {'i': indent, 'x': left, 'y': top, 'w': width, 'h': height, 'item': item, 'text': TEXT,
+                       'image_shown': '\n%s    <visible>%s</visible>' % (indent, shown) if shown else '',
+                       'label_shown': ' + '.join(c for c in ('String.IsEmpty(%s.Art(clearlogo))' % item, shown) if c)}

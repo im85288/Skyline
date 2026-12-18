@@ -1071,7 +1071,6 @@
                 <left>1230</left><top>252</top><width>482</width><height>140</height>
                 <aspectratio align="left" aligny="bottom">keep</aspectratio>
                 <texture background="true">$INFO[Container(58).ListItem.Art(clearlogo)]</texture>
-                <visible>!false</visible>
             </control>
             <control type="label">
                 <left>1230</left><top>252</top><width>482</width><height>140</height>
@@ -1079,7 +1078,7 @@
                 <font>silo_osd_title</font>
                 <textcolor>FFEDEDED</textcolor>
                 <label>$INFO[Container(58).ListItem.Label]</label>
-                <visible>String.IsEmpty(Container(58).ListItem.Art(clearlogo)) + !false</visible>
+                <visible>String.IsEmpty(Container(58).ListItem.Art(clearlogo))</visible>
             </control>
             <control type="label">
                 <left>1230</left><top>408</top><width>482</width><height>40</height>
