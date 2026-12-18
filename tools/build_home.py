@@ -73,19 +73,23 @@ HOME_CARD_FIELDS = ('type', 'dbid', 'card.title', 'card.sub', 'card.wide_sub', '
                     'hero.facts', 'rating.imdb', 'rating.tmdb', 'rating.rtcritic',
                     'hero.detail', 'plot', 'mpaa', 'badge1', 'badge2', 'badge3', 'dv', 'tint', 'percent', 'playcount',
                     'episodes_left', 'new', 'left', 'dismiss', 'rank', 'place', 'art.poster', 'art.landscape', 'art.still', 'art.fanart', 'art.clearlogo', 'request.type', 'request.tmdb',
-                    'status.tint', 'status.seg1', 'status.seg2', 'status.seg3', 'status.seg4',
+                    'status.tint',
                     'request.library', 'request.state', 'request.more', 'request.logo', 'request.from', 'request.to',
                     'tv.play', 'tv.logo')
 # The fields a page's cards can have, written into Home.xml for every slot:
 # only Requests' cards carry a request or its status, and Requests' rows are
 # all posters (no wide caption or art). Each unused field cost every Home card.
+# Only the TV page's cards carry a channel (tv.*, KodiConnectForSilo's tvrows.py
+# and iplayer.py), and only its channel logo reads hero.meta (SiloTvLogo).
+TV_ONLY = ('tv.', 'hero.meta')
 PAGE_FIELDS = {
-    'home': tuple(f for f in HOME_CARD_FIELDS if not f.startswith(('request.', 'status.'))),
+    'home': tuple(f for f in HOME_CARD_FIELDS if not f.startswith(('request.', 'status.') + TV_ONLY)),
     # A library's rows: no request, chart rank or TV channel.
-    'movies': tuple(f for f in HOME_CARD_FIELDS if not f.startswith(('request.', 'status.', 'tv.'))
+    'movies': tuple(f for f in HOME_CARD_FIELDS if not f.startswith(('request.', 'status.') + TV_ONLY)
                     and f not in ('rank', 'place')),
-    'requests': tuple(f for f in HOME_CARD_FIELDS if f not in ('card.wide_sub', 'art.landscape', 'art.still', 'episodes_left', 'new', 'left',
-                                                                      'dismiss', 'rank', 'place')),
+    'requests': tuple(f for f in HOME_CARD_FIELDS if not f.startswith(TV_ONLY)
+                      and f not in ('card.wide_sub', 'art.landscape', 'art.still', 'episodes_left', 'new', 'left',
+                                    'dismiss', 'rank', 'place')),
     # The TV page's cards (KodiConnectForSilo's tvrows.py): a match or a
     # channel, what OK does (tv.play), how far through it is, and its
     # picture's tint (the playlist server's), for the backdrop's wash.
