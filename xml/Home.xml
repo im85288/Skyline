@@ -4043,28 +4043,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5301]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.1.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.requests.1.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.requests.1.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.requests.1.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.1.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5301">
                     <visible>$EXP[SiloRow5301]</visible>
@@ -4143,28 +4127,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5302]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.2.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.requests.2.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.requests.2.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.requests.2.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.2.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5302">
                     <visible>$EXP[SiloRow5302]</visible>
@@ -4244,28 +4212,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5303]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.3.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.requests.3.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.requests.3.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.requests.3.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.3.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5303">
                     <visible>$EXP[SiloRow5303]</visible>
@@ -4346,28 +4298,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5304]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.4.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.requests.4.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.requests.4.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.requests.4.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.4.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5304">
                     <visible>$EXP[SiloRow5304]</visible>
@@ -4449,28 +4385,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5305]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.5.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.requests.5.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.requests.5.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.requests.5.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.5.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5305">
                     <visible>$EXP[SiloRow5305]</visible>
@@ -4552,28 +4472,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5306]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.6.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.requests.6.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.requests.6.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.requests.6.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.6.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5306">
                     <visible>$EXP[SiloRow5306]</visible>
@@ -4655,28 +4559,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5307]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.7.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.requests.7.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.requests.7.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.requests.7.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.7.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5307">
                     <visible>$EXP[SiloRow5307]</visible>
@@ -4758,28 +4646,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5308]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.8.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.requests.8.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.requests.8.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.requests.8.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.8.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5308">
                     <visible>$EXP[SiloRow5308]</visible>
@@ -4861,28 +4733,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5309]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.9.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.requests.9.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.requests.9.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.requests.9.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.9.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5309">
                     <visible>$EXP[SiloRow5309]</visible>
@@ -4963,28 +4819,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5310]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.10.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.requests.10.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.requests.10.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.requests.10.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.10.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5310">
                     <visible>$EXP[SiloRow5310]</visible>
@@ -5064,28 +4904,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5311]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.11.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.requests.11.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.requests.11.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.requests.11.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.11.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5311">
                     <visible>$EXP[SiloRow5311]</visible>
@@ -5164,28 +4988,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5312]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.12.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.requests.12.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.requests.12.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.requests.12.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.requests.12.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5312">
                     <visible>$EXP[SiloRow5312]</visible>
@@ -5263,28 +5071,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5401]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.1.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.tv.1.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.tv.1.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.tv.1.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.1.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5401">
                     <visible>$EXP[SiloRow5401]</visible>
@@ -5353,28 +5145,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5402]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.2.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.tv.2.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.tv.2.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.tv.2.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.2.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5402">
                     <visible>$EXP[SiloRow5402]</visible>
@@ -5444,28 +5220,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5403]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.3.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.tv.3.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.tv.3.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.tv.3.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.3.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5403">
                     <visible>$EXP[SiloRow5403]</visible>
@@ -5536,28 +5296,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5404]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.4.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.tv.4.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.tv.4.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.tv.4.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.4.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5404">
                     <visible>$EXP[SiloRow5404]</visible>
@@ -5629,28 +5373,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5405]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.5.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.tv.5.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.tv.5.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.tv.5.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.5.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5405">
                     <visible>$EXP[SiloRow5405]</visible>
@@ -5722,28 +5450,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5406]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.6.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.tv.6.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.tv.6.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.tv.6.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.6.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5406">
                     <visible>$EXP[SiloRow5406]</visible>
@@ -5815,28 +5527,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5407]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.7.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.tv.7.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.tv.7.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.tv.7.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.7.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5407">
                     <visible>$EXP[SiloRow5407]</visible>
@@ -5908,28 +5604,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5408]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.8.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.tv.8.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.tv.8.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.tv.8.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.8.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5408">
                     <visible>$EXP[SiloRow5408]</visible>
@@ -6001,28 +5681,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5409]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.9.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.tv.9.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.tv.9.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.tv.9.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.9.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5409">
                     <visible>$EXP[SiloRow5409]</visible>
@@ -6094,28 +5758,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5410]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.10.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.tv.10.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.tv.10.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.tv.10.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.10.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5410">
                     <visible>$EXP[SiloRow5410]</visible>
@@ -6187,28 +5835,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5411]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.11.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.tv.11.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.tv.11.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.tv.11.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.11.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5411">
                     <visible>$EXP[SiloRow5411]</visible>
@@ -6280,28 +5912,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5412]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.12.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.tv.12.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.tv.12.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.tv.12.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.12.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5412">
                     <visible>$EXP[SiloRow5412]</visible>
@@ -6372,28 +5988,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5413]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.13.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.tv.13.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.tv.13.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.tv.13.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.13.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5413">
                     <visible>$EXP[SiloRow5413]</visible>
@@ -6463,28 +6063,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5414]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.14.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.tv.14.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.tv.14.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.tv.14.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.14.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5414">
                     <visible>$EXP[SiloRow5414]</visible>
@@ -6553,28 +6137,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5415]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.15.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.tv.15.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.tv.15.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.tv.15.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.tv.15.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5415">
                     <visible>$EXP[SiloRow5415]</visible>
@@ -6642,28 +6210,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5501]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.1.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.custom.1.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.custom.1.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.custom.1.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.1.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5501">
                     <visible>$EXP[SiloRow5501]</visible>
@@ -6709,28 +6261,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5551]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.1.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.custom.1.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.custom.1.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.custom.1.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.1.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5551">
                     <visible>$EXP[SiloRow5551]</visible>
@@ -6776,28 +6312,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5502]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.2.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.custom.2.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.custom.2.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.custom.2.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.2.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5502">
                     <visible>$EXP[SiloRow5502]</visible>
@@ -6845,28 +6365,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5552]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.2.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.custom.2.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.custom.2.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.custom.2.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.2.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5552">
                     <visible>$EXP[SiloRow5552]</visible>
@@ -6914,28 +6418,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5503]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.3.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.custom.3.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.custom.3.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.custom.3.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.3.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5503">
                     <visible>$EXP[SiloRow5503]</visible>
@@ -6983,28 +6471,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5553]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.3.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.custom.3.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.custom.3.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.custom.3.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.3.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5553">
                     <visible>$EXP[SiloRow5553]</visible>
@@ -7052,28 +6524,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5504]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.4.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.custom.4.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.custom.4.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.custom.4.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.4.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5504">
                     <visible>$EXP[SiloRow5504]</visible>
@@ -7121,28 +6577,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5554]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.4.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.custom.4.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.custom.4.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.custom.4.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.4.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5554">
                     <visible>$EXP[SiloRow5554]</visible>
@@ -7190,28 +6630,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5505]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.5.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.custom.5.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.custom.5.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.custom.5.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.5.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5505">
                     <visible>$EXP[SiloRow5505]</visible>
@@ -7257,28 +6681,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5555]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.5.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.custom.5.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.custom.5.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.custom.5.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.5.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5555">
                     <visible>$EXP[SiloRow5555]</visible>
@@ -7324,28 +6732,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5506]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.6.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.custom.6.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.custom.6.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.custom.6.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.6.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5506">
                     <visible>$EXP[SiloRow5506]</visible>
@@ -7389,28 +6781,12 @@
             <control type="group">
                 <height>488</height>
                 <visible>$EXP[SiloRow5556]</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>88</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.6.type),continue_watching)</visible>
-                </control>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silo.custom.6.title)]</label>
-                    <visible>!String.IsEqual(Window(Home).Property(silo.custom.6.type),continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>130</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silo.custom.6.title)]</label>
-                    <visible>String.IsEqual(Window(Home).Property(silo.custom.6.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5556">
                     <visible>$EXP[SiloRow5556]</visible>

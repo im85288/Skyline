@@ -849,6 +849,11 @@ def rows_near(page_index, slot):
     return '[%s]' % ' | '.join(terms)
 
 
+# Pages whose rows have Silo's row type (KodiConnectForSilo's sync.py): only
+# their rows can be Continue Watching; Requests', TV's and custom rows have none.
+TYPED_PAGES = ('home', 'movies', 'series')
+
+
 def row(page, page_index, slot, landscape):
     card = LANDSCAPE if landscape else POSTER
     key = 'silo.%s.%d' % (page, slot)
@@ -934,33 +939,32 @@ def row(page, page_index, slot, landscape):
     else:
         item_layouts = layouts(card)
         item_h = card['height'] + 12 + CAPTION_H
-    return '''
-            <control type="group">
-                <height>%(group_h)d</height>
-                <visible>%(rules)s</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>%(x)d</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="%(text)s">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(%(type)s,continue_watching)</visible>
-                </control>
+    title = '''
                 <control type="label">
                     <left>%(x)d</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>%(text)s</textcolor>
-                    <label>$INFO[%(title)s]</label>
-                    <visible>!String.IsEqual(%(type)s,continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>%(icon_x)d</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>%(text)s</textcolor>
-                    <label>$INFO[%(title)s]</label>
-                    <visible>String.IsEqual(%(type)s,continue_watching)</visible>
-                </control>
+                    <label>$INFO[%(title)s]</label>%(visible)s
+                </control>'''
+    header = title % {'x': SAFE_X, 'text': TEXT, 'title': prop(key + '.title'), 'visible': ''}
+    if page in TYPED_PAGES:
+        continuing = 'String.IsEqual(%s,continue_watching)' % prop(key + '.type')
+        header = '''
+                <!-- Silo marks Continue Watching with a play icon before its title. -->
+                <control type="image">
+                    <left>%(x)d</left><top>9</top>
+                    <width>28</width><height>28</height>
+                    <texture colordiffuse="%(text)s">silo/play_circle.png</texture>
+                    <visible>%(continuing)s</visible>
+                </control>''' % {'x': SAFE_X, 'text': TEXT, 'continuing': continuing} + ''.join(
+            title % {'x': x, 'text': TEXT, 'title': prop(key + '.title'),
+                     'visible': '\n                    <visible>%s</visible>' % visible}
+            for x, visible in ((SAFE_X, '!' + continuing), (SAFE_X + 42, continuing)))
+    return '''
+            <control type="group">
+                <height>%(group_h)d</height>
+                <visible>%(rules)s</visible>%(header)s
                 <control type="list" id="%(id)d">
                     <visible>%(rules)s</visible>
                     <left>%(lx)d</left><top>%(cards_top)d</top>
@@ -973,7 +977,7 @@ def row(page, page_index, slot, landscape):
                     %(content)s%(layouts)s
                 </control>
             </control>''' % {
-        'group_h': BAND_H, 'rules': rules, 'x': SAFE_X, 'text': TEXT, 'title': prop(key + '.title'), 'type': prop(key + '.type'), 'icon_x': SAFE_X + 42,
+        'group_h': BAND_H, 'rules': rules, 'header': header,
         'cards_top': CARDS_TOP, 'id': list_id(page_index, slot, landscape), 'lx': SAFE_X - 6, 'lw': 1920 - SAFE_X + 6, 'item_h': item_h,
         'moves': moves(page_index, slot), 'content': content, 'layouts': item_layouts,
         # A custom item's widgets are any Kodi list: OK does what Kodi does
