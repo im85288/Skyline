@@ -210,6 +210,7 @@
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.1.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.1.score)]</property>
                     <property name="clock">$INFO[Window(Home).Property(silokodi.hub.live.1.clock)]</property>
+                    <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.live.1.reminded)]</property>
                     <onclick condition="String.IsEqual(Window(Home).Property(silokodi.hub.live.1.tag),LIVE)">Dialog.Close(1184)</onclick>
                     <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.live.1.play)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.live.1.title))</visible>
@@ -224,6 +225,7 @@
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.2.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.2.score)]</property>
                     <property name="clock">$INFO[Window(Home).Property(silokodi.hub.live.2.clock)]</property>
+                    <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.live.2.reminded)]</property>
                     <onclick condition="String.IsEqual(Window(Home).Property(silokodi.hub.live.2.tag),LIVE)">Dialog.Close(1184)</onclick>
                     <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.live.2.play)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.live.2.title))</visible>
@@ -238,6 +240,7 @@
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.3.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.3.score)]</property>
                     <property name="clock">$INFO[Window(Home).Property(silokodi.hub.live.3.clock)]</property>
+                    <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.live.3.reminded)]</property>
                     <onclick condition="String.IsEqual(Window(Home).Property(silokodi.hub.live.3.tag),LIVE)">Dialog.Close(1184)</onclick>
                     <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.live.3.play)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.live.3.title))</visible>
@@ -252,6 +255,7 @@
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.4.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.4.score)]</property>
                     <property name="clock">$INFO[Window(Home).Property(silokodi.hub.live.4.clock)]</property>
+                    <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.live.4.reminded)]</property>
                     <onclick condition="String.IsEqual(Window(Home).Property(silokodi.hub.live.4.tag),LIVE)">Dialog.Close(1184)</onclick>
                     <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.live.4.play)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.live.4.title))</visible>
@@ -266,6 +270,7 @@
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.5.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.5.score)]</property>
                     <property name="clock">$INFO[Window(Home).Property(silokodi.hub.live.5.clock)]</property>
+                    <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.live.5.reminded)]</property>
                     <onclick condition="String.IsEqual(Window(Home).Property(silokodi.hub.live.5.tag),LIVE)">Dialog.Close(1184)</onclick>
                     <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.live.5.play)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.live.5.title))</visible>
@@ -280,6 +285,7 @@
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.6.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.6.score)]</property>
                     <property name="clock">$INFO[Window(Home).Property(silokodi.hub.live.6.clock)]</property>
+                    <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.live.6.reminded)]</property>
                     <onclick condition="String.IsEqual(Window(Home).Property(silokodi.hub.live.6.tag),LIVE)">Dialog.Close(1184)</onclick>
                     <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.live.6.play)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.live.6.title))</visible>
@@ -294,6 +300,7 @@
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.7.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.7.score)]</property>
                     <property name="clock">$INFO[Window(Home).Property(silokodi.hub.live.7.clock)]</property>
+                    <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.live.7.reminded)]</property>
                     <onclick condition="String.IsEqual(Window(Home).Property(silokodi.hub.live.7.tag),LIVE)">Dialog.Close(1184)</onclick>
                     <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.live.7.play)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.live.7.title))</visible>
@@ -308,6 +315,7 @@
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.8.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.8.score)]</property>
                     <property name="clock">$INFO[Window(Home).Property(silokodi.hub.live.8.clock)]</property>
+                    <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.live.8.reminded)]</property>
                     <onclick condition="String.IsEqual(Window(Home).Property(silokodi.hub.live.8.tag),LIVE)">Dialog.Close(1184)</onclick>
                     <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.live.8.play)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.live.8.title))</visible>
@@ -322,6 +330,7 @@
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.9.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.9.score)]</property>
                     <property name="clock">$INFO[Window(Home).Property(silokodi.hub.live.9.clock)]</property>
+                    <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.live.9.reminded)]</property>
                     <onclick condition="String.IsEqual(Window(Home).Property(silokodi.hub.live.9.tag),LIVE)">Dialog.Close(1184)</onclick>
                     <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.live.9.play)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.live.9.title))</visible>
@@ -336,6 +345,7 @@
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.10.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.10.score)]</property>
                     <property name="clock">$INFO[Window(Home).Property(silokodi.hub.live.10.clock)]</property>
+                    <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.live.10.reminded)]</property>
                     <onclick condition="String.IsEqual(Window(Home).Property(silokodi.hub.live.10.tag),LIVE)">Dialog.Close(1184)</onclick>
                     <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.live.10.play)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.live.10.title))</visible>
@@ -350,6 +360,7 @@
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.11.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.11.score)]</property>
                     <property name="clock">$INFO[Window(Home).Property(silokodi.hub.live.11.clock)]</property>
+                    <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.live.11.reminded)]</property>
                     <onclick condition="String.IsEqual(Window(Home).Property(silokodi.hub.live.11.tag),LIVE)">Dialog.Close(1184)</onclick>
                     <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.live.11.play)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.live.11.title))</visible>
@@ -364,6 +375,7 @@
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.12.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.12.score)]</property>
                     <property name="clock">$INFO[Window(Home).Property(silokodi.hub.live.12.clock)]</property>
+                    <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.live.12.reminded)]</property>
                     <onclick condition="String.IsEqual(Window(Home).Property(silokodi.hub.live.12.tag),LIVE)">Dialog.Close(1184)</onclick>
                     <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.live.12.play)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.live.12.title))</visible>
@@ -378,6 +390,7 @@
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.13.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.13.score)]</property>
                     <property name="clock">$INFO[Window(Home).Property(silokodi.hub.live.13.clock)]</property>
+                    <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.live.13.reminded)]</property>
                     <onclick condition="String.IsEqual(Window(Home).Property(silokodi.hub.live.13.tag),LIVE)">Dialog.Close(1184)</onclick>
                     <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.live.13.play)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.live.13.title))</visible>
@@ -392,6 +405,7 @@
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.14.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.14.score)]</property>
                     <property name="clock">$INFO[Window(Home).Property(silokodi.hub.live.14.clock)]</property>
+                    <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.live.14.reminded)]</property>
                     <onclick condition="String.IsEqual(Window(Home).Property(silokodi.hub.live.14.tag),LIVE)">Dialog.Close(1184)</onclick>
                     <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.live.14.play)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.live.14.title))</visible>
@@ -406,6 +420,7 @@
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.15.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.15.score)]</property>
                     <property name="clock">$INFO[Window(Home).Property(silokodi.hub.live.15.clock)]</property>
+                    <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.live.15.reminded)]</property>
                     <onclick condition="String.IsEqual(Window(Home).Property(silokodi.hub.live.15.tag),LIVE)">Dialog.Close(1184)</onclick>
                     <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.live.15.play)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.live.15.title))</visible>
@@ -420,6 +435,7 @@
                     <property name="progress">$INFO[Window(Home).Property(silokodi.hub.live.16.progress)]</property>
                     <property name="score">$INFO[Window(Home).Property(silokodi.hub.live.16.score)]</property>
                     <property name="clock">$INFO[Window(Home).Property(silokodi.hub.live.16.clock)]</property>
+                    <property name="reminded">$INFO[Window(Home).Property(silokodi.hub.live.16.reminded)]</property>
                     <onclick condition="String.IsEqual(Window(Home).Property(silokodi.hub.live.16.tag),LIVE)">Dialog.Close(1184)</onclick>
                     <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.live.16.play)])</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.live.16.title))</visible>

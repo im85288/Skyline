@@ -25,7 +25,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_hub import DIM, FIXTURES, HIGHLIGHTS, HUB_ID, LIVE, OUTCOME, RESULTS, TABLE  # noqa: E402
+from build_hub import DIM, FIXTURES, HIGHLIGHTS, HUB_ID, LIVE, OUTCOME, RESULTS, TABLE, items  # noqa: E402
 from build_tv import LIVE_RED, UPCOMING_W, live_badge, sky_key, upcoming_badge  # noqa: E402
 from skyline_common import ROOT, SAFE_X, SUB_DIM, TEXT, TITLE_DIM, focus_sheen, focus_zoom, write_section  # noqa: E402
 
@@ -58,33 +58,6 @@ def mc(name):
 
 def tab_shown(n):
     return 'Integer.IsEqual(Container(%d).CurrentItem,%d)' % (TABS_LIST, n)
-
-
-def static_items(value, kind, count, fields, click=None, empty=None, visible=None):
-    """A list's static items from published places (value(kind.N.field)),
-    each while it has a value; with empty, a last one saying there are none
-    (an empty list can't take focus)."""
-    out = ''
-    for n in range(1, count + 1):
-        first = value('%s.%d.%s' % (kind, n, fields[0]))
-        props = ''.join('\n                    <property name="%s">$INFO[%s]</property>'
-                        % (field, value('%s.%d.%s' % (kind, n, field))) for field in fields)
-        action = ''.join('\n                    <onclick%s>%s</onclick>' % (
-            (' condition="%s"' % a[0], a[1]) if isinstance(a, tuple) else ('', a)) for a in (click(n) if click else ()))
-        shown = '!String.IsEmpty(%s)' % first + (' + %s' % visible(n) if visible else '')
-        out += """
-                <item>
-                    <label>$INFO[%(first)s]</label>%(props)s%(action)s
-                    <visible>%(shown)s</visible>
-                </item>""" % {'first': first, 'props': props, 'action': action, 'shown': shown}
-    if empty:
-        out += """
-                <item>
-                    <label>%(empty)s</label>
-                    <property name="empty">1</property>
-                    <visible>String.IsEmpty(%(first)s)</visible>
-                </item>""" % {'empty': empty, 'first': value('%s.1.%s' % (kind, fields[0]))}
-    return out
 
 
 def label(x, y, w, h, text, font, colour, align='left', extra=''):
@@ -415,23 +388,24 @@ def page():
     centre = lambda kind: lambda i: ('RunPlugin($INFO[%s])' % n('%s.%d.centre' % (kind, i)),)  # noqa: E731
     on_now = lambda i: 'String.IsEqual(%s,LIVE)' % n('live.%d.tag' % i)  # noqa: E731
     rows = (
-        row_list(ON_TV, 1, static_items(n, 'live', LIVE, ('title', 'sub', 'logo', 'picture', 'tag', 'progress'),
-                                        close_play('live', on_now), 'No live sport on TV in the next two days'),
+        # On TV's play and reminded: the key hints tell a reminder's OK from a channel's.
+        row_list(ON_TV, 1, items('live', LIVE, ('title', 'sub', 'logo', 'picture', 'tag', 'progress', 'play', 'reminded'),
+                                 'No live sport on TV in the next two days', close_play('live', on_now), value=n),
                  picture_card(True), row_moves)
-        + row_list(FIXTURE_ROW, 2, static_items(n, 'fx', FIXTURES, (
-            'home', 'away', 'line', 'time', 'home_badge', 'away_badge', 'reminded', 'live'), centre('fx'),
-            'No fixtures: add your teams in KodiConnectForSilo\'s Live TV settings'),
+        + row_list(FIXTURE_ROW, 2, items('fx', FIXTURES, (
+            'home', 'away', 'line', 'time', 'home_badge', 'away_badge', 'reminded', 'live'),
+            'No fixtures: add your teams in KodiConnectForSilo\'s Live TV settings', centre('fx'), value=n),
             match_card('time', fixture_corner), row_moves)
-        + row_list(RESULT_ROW, 3, static_items(n, 'result', RESULTS, (
-            'home', 'away', 'line', 'score', 'home_badge', 'away_badge', 'outcome'), centre('result'),
-            'No results: add your teams in KodiConnectForSilo\'s Live TV settings'),
+        + row_list(RESULT_ROW, 3, items('result', RESULTS, (
+            'home', 'away', 'line', 'score', 'home_badge', 'away_badge', 'outcome'),
+            'No results: add your teams in KodiConnectForSilo\'s Live TV settings', centre('result'), value=n),
             match_card('score', result_corner), row_moves)
-        + row_list(TABLE_ROW, 4, static_items(n, 'table', TABLE, ('name', 'rank', 'badge', 'played', 'gd', 'points', 'mine'),
-                                              None, 'No table for your team\'s league'),
+        + row_list(TABLE_ROW, 4, items('table', TABLE, ('name', 'rank', 'badge', 'played', 'gd', 'points', 'mine'),
+                                       'No table for your team\'s league', value=n),
                    table_row, '<onup>%s</onup><onleft>noop</onleft><onright>noop</onright>' % to_tabs, 'vertical',
                    TABLE_W, 1000 - ROW_Y, (TABLE_W, 64))
-        + row_list(HIGHLIGHT_ROW, 5, static_items(n, 'hl', HIGHLIGHTS, ('title', 'sub', 'picture', 'percent'),
-                                                  close_play('hl'), 'No highlights of your teams yet'),
+        + row_list(HIGHLIGHT_ROW, 5, items('hl', HIGHLIGHTS, ('title', 'sub', 'picture', 'percent'),
+                                           'No highlights of your teams yet', close_play('hl'), value=n),
                    picture_card(False), row_moves))
     headings = ''.join(label(SAFE_X + x, ROW_Y - 44, w, 36, h, 'silo_badge', DIM, 'right') for x, w, _, h in COLUMNS)
     has = lambda control: 'Control.HasFocus(%d)' % control  # noqa: E731
@@ -440,7 +414,7 @@ def page():
     keys = (sky_key('◀ ▶', 'Tabs', has(TABS_LIST))
             + sky_key('▼', 'Cards', has(TABS_LIST))
             # On TV's OK: watch the channel (on now, or its build-up), else set or remove the reminder.
-            + sky_key('OK', 'Watch', has(ON_TV) + ' + !' + reminds)
+            + sky_key('OK', 'Watch', has(ON_TV) + ' + !%s + !%s' % (item('empty'), reminds))
             + sky_key('OK', 'Remind me', has(ON_TV) + ' + %s + !%s' % (reminds, item('reminded')))
             + sky_key('OK', 'Remove reminder', has(ON_TV) + ' + %s + %s' % (reminds, item('reminded')))
             + sky_key('OK', 'Match centre', '[%s | %s] + !%s' % (has(FIXTURE_ROW), has(RESULT_ROW), item('empty')))
@@ -887,7 +861,7 @@ def centre():
                 <focusedlayout width="1920" height="46">%(row)s
                 </focusedlayout>
             </control>""" % {'id': STATS_LIST, 'shown': shown('Stats'), 'row': stat_row(False),
-                             'content': static_items(m, 'stat', STATS, ('label', 'home', 'away', 'home_rest', 'away_share'))}
+                             'content': items('stat', STATS, ('label', 'home', 'away', 'home_rest', 'away_share'), value=m)}
     timeline = """
             <control type="list" id="%(id)d">
                 <left>%(x)d</left><top>496</top><width>1744</width><height>460</height>
@@ -908,7 +882,7 @@ def centre():
                 </focusedlayout>
             </control>""" % {'id': TIMELINE, 'x': SAFE_X, 'shown': shown('Timeline'), 'sections': SECTIONS,
                              'plain': event_row(False), 'lit': event_row(True),
-                             'content': static_items(m, 'ev', EVENTS, ('minute', 'side', 'kind', 'text'))}
+                             'content': items('ev', EVENTS, ('minute', 'side', 'kind', 'text'), value=m)}
     keys = (sky_key('◀ ▶', 'More about the match', 'Control.HasFocus(%d)' % SECTIONS)
             + sky_key('OK', '$VAR[SiloCentreAction]', 'Control.HasFocus(%d)' % ACTION)
             + sky_key('Back', 'Sports', 'true'))
