@@ -86,12 +86,10 @@ def playing_mark(left, top, size=24, colour=ACCENT, also='true'):
 
 
 def channel(focused):
-    """A channel down the left, as Sky OS 2.0's: its logo (its name without
-    one) on a tile of its own, no number (the remote has no number keys);
-    the playing channel's
-    tile tinted blue, its name and TiviMate's ▶ white; the focused row's
-    tile lighter, as its programme's,
-    while the timeline has focus."""
+    """A channel down the left, as Sky Stream's guide: its logo (its name
+    without one), no number (the remote has no number keys) and a faint line
+    along the row's foot. The playing channel's name and TiviMate's ▶ are
+    white; another's name is brighter on the focused row."""
     colour = TEXT if focused else 'C7EDEDED'
     # Sky Stream's guide (2026-11-27): no tile, a faint line along the row's foot.
     tile = '''
@@ -100,27 +98,32 @@ def channel(focused):
                         <texture colordiffuse="%s">colors/white.png</texture>
                     </control>''' % (SAFE_X - 16, ROW_H - 1, CHANNEL_W - SAFE_X + 16, DIVIDER)
     # The channel's logo (Kodi's channel icon), as Sky OS 2.0's guide; a channel
-    # without one (Kodi's default icon) shows its name instead.
+    # without one (Kodi's default icon) shows its name instead, white while it plays.
+    # The names share one group, so each row tests the icon twice, not three times.
     no_logo = '[String.IsEmpty(ListItem.Icon) | String.Contains(ListItem.Icon,DefaultTV)]'
     mark_x = CHANNEL_W - 12 - 44
+    names = ''.join('''
+                        <control type="label">
+                            <left>%(x)d</left><top>0</top><width>%(w)d</width><height>%(h)d</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>%(c)s</textcolor>
+                            <selectedcolor>%(c)s</selectedcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>%(when)s</visible>
+                        </control>''' % {'x': SAFE_X, 'w': mark_x - 8 - SAFE_X, 'h': ROW_H, 'c': c, 'when': when}
+                    for c, when in (('FFFFFFFF', PLAYING), (colour, '!' + PLAYING)))
     return tile + '''
                     <control type="image">
                         <left>%(x)d</left><top>%(ly)d</top><width>%(lw)d</width><height>%(lh)d</height>
                         <aspectratio align="left">keep</aspectratio>
                         <texture background="true">$INFO[ListItem.Icon]</texture>
                         <visible>!%(no_logo)s</visible>
+                    </control>
+                    <control type="group">
+                        <visible>%(no_logo)s</visible>%(names)s
                     </control>''' % {'x': SAFE_X, 'ly': (ROW_H - GUIDE_LOGO_H) // 2, 'lw': GUIDE_LOGO_W, 'lh': GUIDE_LOGO_H,
-                        'no_logo': no_logo} + ''.join('''
-                    <control type="label">
-                        <left>%(x)d</left><top>0</top><width>%(w)d</width><height>%(h)d</height>
-                        <aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>%(c)s</textcolor>
-                        <selectedcolor>%(c)s</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible>%(no_logo)s + %(when)s</visible>
-                    </control>''' % {'x': SAFE_X, 'w': mark_x - 8 - SAFE_X, 'h': ROW_H, 'c': c, 'no_logo': no_logo, 'when': when}
-                    for c, when in (('FFFFFFFF', PLAYING), (colour, '!' + PLAYING))) + \
+                                     'no_logo': no_logo, 'names': names} + \
         playing_mark(mark_x, (ROW_H - 28) // 2, 28, 'FFFFFFFF')
 
 

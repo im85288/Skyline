@@ -780,23 +780,26 @@
                         <texture background="true">$INFO[ListItem.Icon]</texture>
                         <visible>![String.IsEmpty(ListItem.Icon) | String.Contains(ListItem.Icon,DefaultTV)]</visible>
                     </control>
-                    <control type="label">
-                        <left>88</left><top>0</top><width>248</width><height>69</height>
-                        <aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <selectedcolor>FFFFFFFF</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible>[String.IsEmpty(ListItem.Icon) | String.Contains(ListItem.Icon,DefaultTV)] + ListItem.IsPlaying</visible>
-                    </control>
-                    <control type="label">
-                        <left>88</left><top>0</top><width>248</width><height>69</height>
-                        <aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>C7EDEDED</textcolor>
-                        <selectedcolor>C7EDEDED</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible>[String.IsEmpty(ListItem.Icon) | String.Contains(ListItem.Icon,DefaultTV)] + !ListItem.IsPlaying</visible>
+                    <control type="group">
+                        <visible>[String.IsEmpty(ListItem.Icon) | String.Contains(ListItem.Icon,DefaultTV)]</visible>
+                        <control type="label">
+                            <left>88</left><top>0</top><width>248</width><height>69</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>FFFFFFFF</textcolor>
+                            <selectedcolor>FFFFFFFF</selectedcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>ListItem.IsPlaying</visible>
+                        </control>
+                        <control type="label">
+                            <left>88</left><top>0</top><width>248</width><height>69</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>C7EDEDED</textcolor>
+                            <selectedcolor>C7EDEDED</selectedcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>!ListItem.IsPlaying</visible>
+                        </control>
                     </control>
                         <control type="label">
                             <left>344</left><top>20</top><width>28</width><height>28</height>
@@ -820,23 +823,26 @@
                         <texture background="true">$INFO[ListItem.Icon]</texture>
                         <visible>![String.IsEmpty(ListItem.Icon) | String.Contains(ListItem.Icon,DefaultTV)]</visible>
                     </control>
-                    <control type="label">
-                        <left>88</left><top>0</top><width>248</width><height>69</height>
-                        <aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <selectedcolor>FFFFFFFF</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible>[String.IsEmpty(ListItem.Icon) | String.Contains(ListItem.Icon,DefaultTV)] + ListItem.IsPlaying</visible>
-                    </control>
-                    <control type="label">
-                        <left>88</left><top>0</top><width>248</width><height>69</height>
-                        <aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>FFEDEDED</textcolor>
-                        <selectedcolor>FFEDEDED</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible>[String.IsEmpty(ListItem.Icon) | String.Contains(ListItem.Icon,DefaultTV)] + !ListItem.IsPlaying</visible>
+                    <control type="group">
+                        <visible>[String.IsEmpty(ListItem.Icon) | String.Contains(ListItem.Icon,DefaultTV)]</visible>
+                        <control type="label">
+                            <left>88</left><top>0</top><width>248</width><height>69</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>FFFFFFFF</textcolor>
+                            <selectedcolor>FFFFFFFF</selectedcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>ListItem.IsPlaying</visible>
+                        </control>
+                        <control type="label">
+                            <left>88</left><top>0</top><width>248</width><height>69</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>FFEDEDED</textcolor>
+                            <selectedcolor>FFEDEDED</selectedcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>!ListItem.IsPlaying</visible>
+                        </control>
                     </control>
                         <control type="label">
                             <left>344</left><top>20</top><width>28</width><height>28</height>
