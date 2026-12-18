@@ -1065,7 +1065,7 @@ def custom_button_max():
     return (BAR_RIGHT - BAR_LEFT - built_in) // CUSTOM_SLOTS - BAR_GAP
 
 
-DROP_W, DROP_ROW = 460, 64  # Silo's dropdown under a tab
+DROP_W, DROP_ROW = 460, 64  # Silo's dropdown under a bar button (the avatar's card)
 # The hero's Play and More info, as Netflix's: Up from the top row of Home,
 # Movies or Series reaches them (in the badges' place); they act on the hero's
 # title (KodiConnectForSilo). Up again: the page's pills, else its tab.
@@ -1074,7 +1074,7 @@ TV_BUTTONS, TV_WATCH = 4820, 4810  # the TV page's Watch (what's playing, full s
 HERO_PAGES = ('home', 'movies', 'series')  # whose top row has them above it
 
 
-DROP_DWELL = 250  # ms a tab holds focus before its dropdown opens
+DROP_DWELL = 250  # ms a bar button holds focus before its dropdown opens
 DROPDOWNS = []    # (shown condition, list id) of every dropdown built, for the dim behind them
 
 
