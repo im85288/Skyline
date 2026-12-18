@@ -27,8 +27,8 @@ PAGES = TABBED + ('custom',)
 TAB_LABELS = {'home': 'Home', 'movies': 'Movies', 'series': 'Shows', 'requests': 'Requests', 'tv': 'TV'}
 MAX_ROWS = 12
 # Custom menu items (Skin Shortcuts): bar slots, and widgets per item.
-# Two fit beside the built-in buttons, sharing the room those leave with every
-# one of them showing (custom_button_max); a longer name ends in "...".
+# Two fit beside the built-in buttons (measured: 425 px spare between the
+# logo and the avatar); a longer name ends in "..." (custom_button_max).
 CUSTOM_SLOTS = 2
 WIDGETS = 6
 CUSTOM_IDS = list(range(9031, 9031 + CUSTOM_SLOTS))
@@ -1059,8 +1059,8 @@ BAR_LEFT, BAR_RIGHT = SAFE_X + 52 + 24, 1920 - SAFE_X - 64 - 20 - 100
 
 def custom_button_max():
     """A custom item's widest: the bar's spare room shared between the slots."""
-    # Search, the tabs (TV among them), YouTube, Cameras, Home, Settings and Power.
-    widths = [60] + [tab_width(page) for page in TABBED] + [YOUTUBE_WIDTH, 60, 60, 60, 60]
+    # Search, the tabs (TV among them), YouTube, Cameras, Settings and Power.
+    widths = [60] + [tab_width(page) for page in TABBED] + [YOUTUBE_WIDTH, 60, 60, 60]
     built_in = sum(widths) + BAR_GAP * len(widths)
     return (BAR_RIGHT - BAR_LEFT - built_in) // CUSTOM_SLOTS - BAR_GAP
 
