@@ -4,45 +4,33 @@
     python3 tools/build_house.py
 
 - xml/Custom_1178_SiloHouse.xml: the house at a glance, full screen, from the bar's
-  house button, laid out as the Cameras page under the same heading. Four tiles across
-  the top (the battery, what Predbat is doing now, what it does next, the day's bill),
-  Predbat's plan as a chart the camera server draws (dmb cameras/plan_chart.py) with its
-  times and coming steps, and four tiles below (power now, today's energy, heating and
-  hot water, the car). Anything needing attention shows in amber under the heading.
-  Read-only; Back closes it. The add-on publishes every value as text
-  (silokodi.house.*) and asks again every 30 s while it shows.
+  house button, under the same heading as the Cameras page, on the weather's sky. A drawn
+  house in the middle (tools/make_house.py) with moving dots for the power flowing now:
+  from the panels, the battery or the grid into the house, back to the battery or the
+  grid, to the heat pump and the car. Four tiles each side, each with a thin line to its
+  part of the house: solar, the home, heating and the car on the left; what Predbat does
+  now and next, the battery and the grid on the right. Anything needing attention shows
+  in amber under the heading. Read-only; Back closes it. The add-on publishes every value
+  as text (silokodi.house.*) and asks again every 30 s while it shows.
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from house_layout import (FRAME_MS, GAP, PIC_H, PIC_W, PIC_X, PIC_Y, ROUTES, TILE_H, TILE_W, TOP,  # noqa: E402
+                          WAYS, route_box)
 from skyline_common import HINT_DIM, ROOT, SAFE_X, TEXT, TEXT_DIM  # noqa: E402
 
 PAGE = 1178
 FOCUS = 1781
-LEFT, WIDTH, GAP = SAFE_X, 1920 - 2 * SAFE_X, 24
-TILE_W = (WIDTH - 3 * GAP) // 4
-TOP_Y, TOP_H = 196, 180                        # the plan's summary tiles
-PLAN_Y, PLAN_H = TOP_Y + TOP_H + GAP, 350      # the chart
-LOW_Y = PLAN_Y + PLAN_H + GAP                  # the tiles below
-LOW_H = 1016 - LOW_Y
 TILE_FILL = '14FFFFFF'  # 8% white, as the panel's tiles were
 SKY_VEIL = '8C000000'   # the weather background's veil (55% black): the sky shows, the tiles stay readable
 PAD = 24
-LINE_H = 32
-# The chart: the camera server draws it CHART_W x CHART_H, starting on a 3-hour mark and
-# spanning 27 hours (plan_chart.py); its 0-100% runs from CHART_INSET below its top to as
-# far above its bottom. Kodi writes the times under it and the percentages beside it.
-SCALE_W = 92
-CHART_X, CHART_Y = LEFT + SCALE_W, PLAN_Y + 64
-CHART_W, CHART_H, CHART_INSET = WIDTH - SCALE_W - PAD, 160, 8
-MARKS = 10
+LINE_H = 30
 AMBER, GREEN = 'FFE8A33D', 'FF34D399'
-# Predbat's kinds as colours: the chart's bands (plan_chart.py's BANDS), brighter.
+# Predbat's kinds as colours (dmb plan_chart.py's bands, brighter).
 KIND_COLOURS = (('charge', 'FF60A5FA'), ('hold', 'FFA1A1AA'), ('export', 'FFC084FC'), ('demand', TEXT))
-LEGEND = (('Charge', 'FF60A5FA'), ('Hold', 'FFA1A1AA'), ('Export', 'FFC084FC'))
 WEATHER_ICON = 'weather/small/%s.png'  # Kodi's weather codes (house.py's ICONS)
-MARK_ICON = 30
 BAR_SEGMENTS, BAR_GAP = 20, 3
 
 
@@ -92,7 +80,7 @@ def value(key, color=TEXT, extra=''):
     return label(PAD, 50, TILE_W - 2 * PAD, 56, '$INFO[%s]' % prop(key), 'silo_osd_title', color, extra)
 
 
-def lines(keys, top=106, step=LINE_H):
+def lines(keys, top=104, step=LINE_H):
     return ''.join(label(PAD, top + n * step, TILE_W - 2 * PAD, 30, '$INFO[%s]' % prop(key), 'silo_detail',
                          TEXT_DIM) for n, key in enumerate(keys))
 
@@ -122,88 +110,67 @@ def battery_bar(top):
     return out
 
 
-def top_tiles():
-    x = [LEFT + n * (TILE_W + GAP) for n in range(4)]
+def column(x, tiles):
+    return ''.join(tile(x, TOP + n * (TILE_H + GAP), TILE_H, heading, inner) for n, (heading, inner) in enumerate(tiles))
+
+
+def car_inner():
+    picture_w, picture_h = 160, 90  # Porsche's 640x360, transparent
+    return (value('car') + image(TILE_W - PAD - picture_w, 34, picture_w, picture_h, '$INFO[%s]' % prop('car.picture'),
+                                 'FFFFFFFF', '\n                    <aspectratio>keep</aspectratio>')
+            + lines(['car.sub']) + label(PAD, 104 + LINE_H, TILE_W - 2 * PAD, 30, '$INFO[%s]' % prop('car.age'),
+                                         'silo_detail', HINT_DIM))
+
+
+def now_inner():
+    """What Predbat does now, then a free session if there is one, else the plan's lowest point."""
     free = '!String.IsEmpty(%s) + !String.IsEqual(%s,None)' % (prop('free'), prop('free'))
-    return (tile(x[0], TOP_Y, TOP_H, 'Battery', value('battery') + lines(['battery.sub'], 106)
-                 + battery_bar(150))
-            + tile(x[1], TOP_Y, TOP_H, 'Now', kind_value('plan.now') + lines(['plan.now.sub', 'rates'], 106))
-            + tile(x[2], TOP_Y, TOP_H, 'Next', kind_value('plan.next')
-                   + lines(['plan.next.sub', 'plan.next.sub2'], 106))
-            + tile(x[3], TOP_Y, TOP_H, "Today's bill", value('bill') + lines(['bill.sub'], 106)
-                   + label(PAD, 106 + LINE_H, TILE_W - 2 * PAD, 30, '$INFO[%s]' % prop('bill.sub2'), 'silo_detail',
-                           TEXT_DIM, visible('![%s]' % free))
-                   + label(PAD, 106 + LINE_H, TILE_W - 2 * PAD, 30, '$INFO[%s,Free power ,]' % prop('free'),
-                           'silo_detail', GREEN, visible(free))))
+    return (kind_value('plan.now') + lines(['plan.now.sub'])
+            + label(PAD, 104 + LINE_H, TILE_W - 2 * PAD, 30, '$INFO[%s,Free power ,]' % prop('free'), 'silo_detail',
+                    GREEN, visible(free))
+            + label(PAD, 104 + LINE_H, TILE_W - 2 * PAD, 30, '$INFO[%s]' % prop('plan.lowest'), 'silo_detail',
+                    TEXT_DIM, visible('![%s]' % free)))
 
 
-def plan_panel():
-    legend, x = '', WIDTH - PAD
-    for name, color in reversed(LEGEND):
-        x -= 130
-        legend += image(x, 27, 18, 18, 'colors/white.png', color) + label(x + 28, 20, 100, 32, name, 'silo_detail',
-                                                                          TEXT_DIM)
-    usable = CHART_H - 2 * CHART_INSET
-    scale = ''.join(label(0, CHART_Y - PLAN_Y + CHART_INSET + int(usable * (100 - p) / 100.0) - 15, SCALE_W - 12, 30,
-                          '%d%%' % p, 'silo_detail', HINT_DIM, '\n                    <align>right</align>')
-                    for p in (100, 50, 0))
-    marks = ''
-    for n in range(MARKS):
-        x = SCALE_W + int(n * CHART_W / float(MARKS - 1))
-        top = CHART_Y - PLAN_Y + CHART_H + 2
-        # The time, and under it the hour's forecast: its icon and temperature.
-        marks += label(x - 60, top, 120, 30, '$INFO[%s]' % prop('t%d' % n), 'silo_detail', HINT_DIM,
-                       '\n                    <align>center</align>')
-        marks += image(x - MARK_ICON - 2, top + 32, MARK_ICON, MARK_ICON, WEATHER_ICON % '$INFO[%s]' % prop('w%d' % n),
-                       'CCFFFFFF', '\n                    <aspectratio>keep</aspectratio>' + visible(shown('w%d' % n)))
-        marks += label(x + 4, top + 32, 70, 30, '$INFO[%s]' % prop('wt%d' % n), 'silo_detail', TEXT_DIM)
+def tiles():
+    left = column(SAFE_X, (('Solar', value('solar', 'FFF5C451') + lines(['solar.sub', 'solar.sub2'])),
+                           ('Home', value('home') + lines(['home.sub', 'home.sub2'])),
+                           ('Heating', value('heating') + lines(['heating.sub', 'heating.sub2'])),
+                           ('Car', car_inner())))
+    right = column(1920 - SAFE_X - TILE_W, (('Now', now_inner()),
+                                            ('Next', kind_value('plan.next')
+                                             + lines(['plan.next.sub', 'plan.next.sub2'])),
+                                            ('Battery', value('battery') + lines(['battery.sub']) + battery_bar(150)),
+                                            ('Grid', value('grid') + lines(['grid.sub', 'grid.sub2']))))
+    return left + right
+
+
+def house():
+    """The drawn house, and over it each route's moving dots while power flows that way (house.flow.<route>
+    is 'in' or 'out'): a few frames played in a loop."""
+    flows = ''
+    for route, ways in WAYS.items():
+        left, top, w, h = route_box(ROUTES[route])
+        for way, (folder, _colour, _backwards) in ways.items():
+            flows += '''
+                <control type="multiimage">
+                    <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
+                    <imagepath>silo/house/%s/</imagepath>
+                    <timeperimage>%d</timeperimage>
+                    <fadetime>0</fadetime>
+                    <randomize>false</randomize>
+                    <loop>yes</loop>
+                    <aspectratio>stretch</aspectratio>
+                    <visible>String.IsEqual(%s,%s)</visible>
+                </control>''' % (left, top, w, h, folder, FRAME_MS, prop('flow.' + route), way)
     return '''
             <control type="group">
-                <left>%(x)d</left><top>%(y)d</top>
+                <left>%d</left><top>%d</top>
                 <control type="image">
-                    <width>%(w)d</width><height>%(h)d</height>
-                    <texture border="30" colordiffuse="%(fill)s">silo/pill.png</texture>
-                </control>%(heading)s%(lowest)s%(legend)s%(missing)s
-                <control type="group">%(group_visible)s
-                    <control type="image">
-                        <left>%(cx)d</left><top>%(cy)d</top><width>%(cw)d</width><height>%(ch)d</height>
-                        <texture>$INFO[%(picture)s]</texture>
-                    </control>%(scale)s%(marks)s%(steps)s
-                </control>
-            </control>''' % {
-        'x': LEFT, 'y': PLAN_Y, 'w': WIDTH, 'h': PLAN_H, 'fill': TILE_FILL,
-        'heading': label(PAD, 18, 200, 36, 'Plan', 'silo_detail', HINT_DIM),
-        'lowest': label(PAD + 90, 18, 700, 36, '$INFO[%s]' % prop('plan.lowest'), 'silo_detail', TEXT_DIM),
-        'legend': legend,
-        'missing': label(PAD, 140, WIDTH - 2 * PAD, 36, "Predbat's plan isn't available", 'silo_detail', HINT_DIM,
-                         '\n                    <align>center</align>' + visible('String.IsEmpty(%s)' % prop('plan.on'))),
-        'group_visible': '\n                    <visible>%s</visible>' % shown('plan.on'),
-        'cx': SCALE_W, 'cy': CHART_Y - PLAN_Y, 'cw': CHART_W, 'ch': CHART_H, 'picture': prop('plan.picture'),
-        'scale': scale, 'marks': marks,
-        'steps': label(PAD, PLAN_H - 42, WIDTH - 2 * PAD, 30, '$INFO[%s,Coming up     ,]' % prop('plan.steps'),
-                       'silo_detail', TEXT_DIM)}
-
-
-def car_tile(x):
-    picture_w, picture_h = 176, 99  # Porsche's 640x360, transparent
-    return tile(x, LOW_Y, LOW_H, 'Car',
-                value('car') + image(TILE_W - PAD - picture_w, 30, picture_w, picture_h, '$INFO[%s]' % prop('car.picture'),
-                                     'FFFFFFFF', '\n                    <aspectratio>keep</aspectratio>')
-                + label(PAD, 136, TILE_W - 2 * PAD, 60, '$INFO[%s]' % prop('car.sub'), 'silo_detail', TEXT_DIM,
-                        '\n                    <wrapmultiline>true</wrapmultiline>')
-                + label(PAD, LOW_H - 46, TILE_W - 2 * PAD, 30, '$INFO[%s]' % prop('car.age'), 'silo_detail', HINT_DIM))
-
-
-def low_tiles():
-    x = [LEFT + n * (TILE_W + GAP) for n in range(4)]
-    # Four lines under the value in LOW_H: a little closer than the top tiles' two.
-    return (tile(x[0], LOW_Y, LOW_H, 'Using now', value('power') + lines(['power.sub', 'power.sub2', 'power.sub3'],
-                                                                        step=30))
-            + tile(x[1], LOW_Y, LOW_H, 'Used today',
-                   value('energy') + lines(['energy.sub', 'energy.sub2', 'energy.sub3', 'energy.sub4'], step=30))
-            + tile(x[2], LOW_Y, LOW_H, 'Heating',
-                   value('heating') + lines(['heating.sub', 'heating.sub2', 'heating.sub3'], step=30))
-            + car_tile(x[3]))
+                    <width>%d</width><height>%d</height>
+                    <texture>silo/house/house.png</texture>
+                </control>%s
+            </control>''' % (PIC_X, PIC_Y, PIC_W, PIC_H, flows)
 
 
 def page():
@@ -252,7 +219,7 @@ def page():
             <left>1236</left><top>44</top>
             <visible>%(weather_shown)s</visible>%(weather)s
         </control>
-        <control type="group">%(notes)s%(top)s%(plan)s%(low)s
+        <control type="group">%(notes)s%(house)s%(tiles)s
         </control>
         <!-- Nothing to choose: Back closes it. -->
         <control type="button" id="%(focus)d">
@@ -276,7 +243,7 @@ def page():
                          '\n                    <aspectratio>keep</aspectratio>' + visible(shown('outside.icon')))
                    + label(96, 2, 260, 66, '$INFO[%s]' % prop('outside'), 'silo_osd_title', TEXT)
                    + label(96, 62, 300, 36, '$INFO[%s]' % prop('outside.sub'), 'silo_detail', TEXT_DIM)),
-       'top': top_tiles(), 'plan': plan_panel(), 'low': low_tiles()}
+       'house': house(), 'tiles': tiles()}
 
 
 if __name__ == '__main__':

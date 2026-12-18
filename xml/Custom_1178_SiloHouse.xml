@@ -77,988 +77,759 @@
                     <visible>String.IsEmpty(Window(Home).Property(silokodi.house.error))</visible>
                 </control>
             <control type="group">
-                <left>88</left><top>196</top>
-                <control type="image">
-                    <width>418</width><height>180</height>
-                    <texture border="30" colordiffuse="14FFFFFF">silo/pill.png</texture>
-                </control>
-                <control type="label">
-                    <left>24</left><top>18</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>Battery</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>50</top><width>370</width><height>56</height>
-                    <font>silo_osd_title</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.battery)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>106</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.battery.sub)]</label>
-                </control>
-                <control type="image">
-                    <left>24</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>24</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),0) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>24</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),0) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>24</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),0) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>43</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>43</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),5) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>43</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),5) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>43</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),5) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>61</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>61</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),10) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>61</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),10) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>61</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),10) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>80</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>80</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),15) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>80</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),15) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>80</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),15) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>99</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>99</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>99</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),20) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>99</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>117</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>117</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),25) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>117</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),25) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>117</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),25) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>136</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>136</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),30) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>136</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),30) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>136</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),30) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>155</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>155</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),35) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>155</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),35) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>155</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),35) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>173</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>173</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),40) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>173</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),40) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>173</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),40) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>192</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>192</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),45) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>192</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),45) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>192</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),45) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>210</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>210</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),50) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>210</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),50) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>210</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),50) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>229</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>229</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),55) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>229</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),55) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>229</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),55) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>248</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>248</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),60) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>248</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),60) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>248</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),60) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>266</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>266</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),65) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>266</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),65) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>266</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),65) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>285</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>285</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),70) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>285</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),70) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>285</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),70) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>304</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>304</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),75) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>304</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),75) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>304</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),75) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>322</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>322</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),80) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>322</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),80) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>322</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),80) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>341</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>341</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),85) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>341</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),85) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>341</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),85) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>360</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>360</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),90) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>360</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),90) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>360</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),90) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
-                </control>
-                <control type="image">
-                    <left>378</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>378</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFF87171">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),95) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
-                </control>
-                <control type="image">
-                    <left>378</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),95) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
-                </control>
-                <control type="image">
-                    <left>378</left><top>150</top><width>16</width><height>8</height>
-                    <texture colordiffuse="FF34D399">colors/white.png</texture>
-                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),95) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                <left>520</left><top>196</top>
+                <control type="image">
+                    <width>880</width><height>820</height>
+                    <texture>silo/house/house.png</texture>
+                </control>
+                <control type="multiimage">
+                    <left>429</left><top>267</top><width>22</width><height>255</height>
+                    <imagepath>silo/house/solar-in/</imagepath>
+                    <timeperimage>70</timeperimage>
+                    <fadetime>0</fadetime>
+                    <randomize>false</randomize>
+                    <loop>yes</loop>
+                    <aspectratio>stretch</aspectratio>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.house.flow.solar),in)</visible>
+                </control>
+                <control type="multiimage">
+                    <left>479</left><top>623</top><width>181</width><height>22</height>
+                    <imagepath>silo/house/battery-in/</imagepath>
+                    <timeperimage>70</timeperimage>
+                    <fadetime>0</fadetime>
+                    <randomize>false</randomize>
+                    <loop>yes</loop>
+                    <aspectratio>stretch</aspectratio>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.house.flow.battery),in)</visible>
+                </control>
+                <control type="multiimage">
+                    <left>479</left><top>623</top><width>181</width><height>22</height>
+                    <imagepath>silo/house/battery-out/</imagepath>
+                    <timeperimage>70</timeperimage>
+                    <fadetime>0</fadetime>
+                    <randomize>false</randomize>
+                    <loop>yes</loop>
+                    <aspectratio>stretch</aspectratio>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.house.flow.battery),out)</visible>
+                </control>
+                <control type="multiimage">
+                    <left>623</left><top>301</top><width>118</width><height>101</height>
+                    <imagepath>silo/house/grid-in/</imagepath>
+                    <timeperimage>70</timeperimage>
+                    <fadetime>0</fadetime>
+                    <randomize>false</randomize>
+                    <loop>yes</loop>
+                    <aspectratio>stretch</aspectratio>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.house.flow.grid),in)</visible>
+                </control>
+                <control type="multiimage">
+                    <left>623</left><top>301</top><width>118</width><height>101</height>
+                    <imagepath>silo/house/grid-out/</imagepath>
+                    <timeperimage>70</timeperimage>
+                    <fadetime>0</fadetime>
+                    <randomize>false</randomize>
+                    <loop>yes</loop>
+                    <aspectratio>stretch</aspectratio>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.house.flow.grid),out)</visible>
+                </control>
+                <control type="multiimage">
+                    <left>203</left><top>603</top><width>104</width><height>22</height>
+                    <imagepath>silo/house/heat-in/</imagepath>
+                    <timeperimage>70</timeperimage>
+                    <fadetime>0</fadetime>
+                    <randomize>false</randomize>
+                    <loop>yes</loop>
+                    <aspectratio>stretch</aspectratio>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.house.flow.heat),in)</visible>
+                </control>
+                <control type="multiimage">
+                    <left>225</left><top>618</top><width>68</width><height>111</height>
+                    <imagepath>silo/house/car-in/</imagepath>
+                    <timeperimage>70</timeperimage>
+                    <fadetime>0</fadetime>
+                    <randomize>false</randomize>
+                    <loop>yes</loop>
+                    <aspectratio>stretch</aspectratio>
+                    <visible>String.IsEqual(Window(Home).Property(silokodi.house.flow.car),in)</visible>
                 </control>
             </control>
             <control type="group">
-                <left>530</left><top>196</top>
+                <left>88</left><top>196</top>
                 <control type="image">
-                    <width>418</width><height>180</height>
+                    <width>400</width><height>187</height>
                     <texture border="30" colordiffuse="14FFFFFF">silo/pill.png</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>18</top><width>370</width><height>30</height>
+                    <left>24</left><top>18</top><width>352</width><height>30</height>
+                    <font>silo_detail</font>
+                    <textcolor>99EDEDED</textcolor>
+                    <label>Solar</label>
+                </control>
+                <control type="label">
+                    <left>24</left><top>50</top><width>352</width><height>56</height>
+                    <font>silo_osd_title</font>
+                    <textcolor>FFF5C451</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.house.solar)]</label>
+                </control>
+                <control type="label">
+                    <left>24</left><top>104</top><width>352</width><height>30</height>
+                    <font>silo_detail</font>
+                    <textcolor>BFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.house.solar.sub)]</label>
+                </control>
+                <control type="label">
+                    <left>24</left><top>134</top><width>352</width><height>30</height>
+                    <font>silo_detail</font>
+                    <textcolor>BFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.house.solar.sub2)]</label>
+                </control>
+            </control>
+            <control type="group">
+                <left>88</left><top>407</top>
+                <control type="image">
+                    <width>400</width><height>187</height>
+                    <texture border="30" colordiffuse="14FFFFFF">silo/pill.png</texture>
+                </control>
+                <control type="label">
+                    <left>24</left><top>18</top><width>352</width><height>30</height>
+                    <font>silo_detail</font>
+                    <textcolor>99EDEDED</textcolor>
+                    <label>Home</label>
+                </control>
+                <control type="label">
+                    <left>24</left><top>50</top><width>352</width><height>56</height>
+                    <font>silo_osd_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.house.home)]</label>
+                </control>
+                <control type="label">
+                    <left>24</left><top>104</top><width>352</width><height>30</height>
+                    <font>silo_detail</font>
+                    <textcolor>BFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.house.home.sub)]</label>
+                </control>
+                <control type="label">
+                    <left>24</left><top>134</top><width>352</width><height>30</height>
+                    <font>silo_detail</font>
+                    <textcolor>BFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.house.home.sub2)]</label>
+                </control>
+            </control>
+            <control type="group">
+                <left>88</left><top>618</top>
+                <control type="image">
+                    <width>400</width><height>187</height>
+                    <texture border="30" colordiffuse="14FFFFFF">silo/pill.png</texture>
+                </control>
+                <control type="label">
+                    <left>24</left><top>18</top><width>352</width><height>30</height>
+                    <font>silo_detail</font>
+                    <textcolor>99EDEDED</textcolor>
+                    <label>Heating</label>
+                </control>
+                <control type="label">
+                    <left>24</left><top>50</top><width>352</width><height>56</height>
+                    <font>silo_osd_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.house.heating)]</label>
+                </control>
+                <control type="label">
+                    <left>24</left><top>104</top><width>352</width><height>30</height>
+                    <font>silo_detail</font>
+                    <textcolor>BFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.house.heating.sub)]</label>
+                </control>
+                <control type="label">
+                    <left>24</left><top>134</top><width>352</width><height>30</height>
+                    <font>silo_detail</font>
+                    <textcolor>BFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.house.heating.sub2)]</label>
+                </control>
+            </control>
+            <control type="group">
+                <left>88</left><top>829</top>
+                <control type="image">
+                    <width>400</width><height>187</height>
+                    <texture border="30" colordiffuse="14FFFFFF">silo/pill.png</texture>
+                </control>
+                <control type="label">
+                    <left>24</left><top>18</top><width>352</width><height>30</height>
+                    <font>silo_detail</font>
+                    <textcolor>99EDEDED</textcolor>
+                    <label>Car</label>
+                </control>
+                <control type="label">
+                    <left>24</left><top>50</top><width>352</width><height>56</height>
+                    <font>silo_osd_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.house.car)]</label>
+                </control>
+                <control type="image">
+                    <left>216</left><top>34</top><width>160</width><height>90</height>
+                    <texture colordiffuse="FFFFFFFF">$INFO[Window(Home).Property(silokodi.house.car.picture)]</texture>
+                    <aspectratio>keep</aspectratio>
+                </control>
+                <control type="label">
+                    <left>24</left><top>104</top><width>352</width><height>30</height>
+                    <font>silo_detail</font>
+                    <textcolor>BFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.house.car.sub)]</label>
+                </control>
+                <control type="label">
+                    <left>24</left><top>134</top><width>352</width><height>30</height>
+                    <font>silo_detail</font>
+                    <textcolor>99EDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.house.car.age)]</label>
+                </control>
+            </control>
+            <control type="group">
+                <left>1432</left><top>196</top>
+                <control type="image">
+                    <width>400</width><height>187</height>
+                    <texture border="30" colordiffuse="14FFFFFF">silo/pill.png</texture>
+                </control>
+                <control type="label">
+                    <left>24</left><top>18</top><width>352</width><height>30</height>
                     <font>silo_detail</font>
                     <textcolor>99EDEDED</textcolor>
                     <label>Now</label>
                 </control>
                 <control type="label">
-                    <left>24</left><top>50</top><width>370</width><height>56</height>
+                    <left>24</left><top>50</top><width>352</width><height>56</height>
                     <font>silo_osd_title</font>
                     <textcolor>FF60A5FA</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.plan.now)]</label>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.house.plan.now.kind),charge)</visible>
                 </control>
                 <control type="label">
-                    <left>24</left><top>50</top><width>370</width><height>56</height>
+                    <left>24</left><top>50</top><width>352</width><height>56</height>
                     <font>silo_osd_title</font>
                     <textcolor>FFA1A1AA</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.plan.now)]</label>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.house.plan.now.kind),hold)</visible>
                 </control>
                 <control type="label">
-                    <left>24</left><top>50</top><width>370</width><height>56</height>
+                    <left>24</left><top>50</top><width>352</width><height>56</height>
                     <font>silo_osd_title</font>
                     <textcolor>FFC084FC</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.plan.now)]</label>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.house.plan.now.kind),export)</visible>
                 </control>
                 <control type="label">
-                    <left>24</left><top>50</top><width>370</width><height>56</height>
+                    <left>24</left><top>50</top><width>352</width><height>56</height>
                     <font>silo_osd_title</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.plan.now)]</label>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.house.plan.now.kind),demand)</visible>
                 </control>
                 <control type="label">
-                    <left>24</left><top>106</top><width>370</width><height>30</height>
+                    <left>24</left><top>104</top><width>352</width><height>30</height>
                     <font>silo_detail</font>
                     <textcolor>BFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.plan.now.sub)]</label>
                 </control>
                 <control type="label">
-                    <left>24</left><top>138</top><width>370</width><height>30</height>
+                    <left>24</left><top>134</top><width>352</width><height>30</height>
+                    <font>silo_detail</font>
+                    <textcolor>FF34D399</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.house.free),Free power ,]</label>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.free)) + !String.IsEqual(Window(Home).Property(silokodi.house.free),None)</visible>
+                </control>
+                <control type="label">
+                    <left>24</left><top>134</top><width>352</width><height>30</height>
                     <font>silo_detail</font>
                     <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.rates)]</label>
+                    <label>$INFO[Window(Home).Property(silokodi.house.plan.lowest)]</label>
+                    <visible>![!String.IsEmpty(Window(Home).Property(silokodi.house.free)) + !String.IsEqual(Window(Home).Property(silokodi.house.free),None)]</visible>
                 </control>
             </control>
             <control type="group">
-                <left>972</left><top>196</top>
+                <left>1432</left><top>407</top>
                 <control type="image">
-                    <width>418</width><height>180</height>
+                    <width>400</width><height>187</height>
                     <texture border="30" colordiffuse="14FFFFFF">silo/pill.png</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>18</top><width>370</width><height>30</height>
+                    <left>24</left><top>18</top><width>352</width><height>30</height>
                     <font>silo_detail</font>
                     <textcolor>99EDEDED</textcolor>
                     <label>Next</label>
                 </control>
                 <control type="label">
-                    <left>24</left><top>50</top><width>370</width><height>56</height>
+                    <left>24</left><top>50</top><width>352</width><height>56</height>
                     <font>silo_osd_title</font>
                     <textcolor>FF60A5FA</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.plan.next)]</label>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.house.plan.next.kind),charge)</visible>
                 </control>
                 <control type="label">
-                    <left>24</left><top>50</top><width>370</width><height>56</height>
+                    <left>24</left><top>50</top><width>352</width><height>56</height>
                     <font>silo_osd_title</font>
                     <textcolor>FFA1A1AA</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.plan.next)]</label>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.house.plan.next.kind),hold)</visible>
                 </control>
                 <control type="label">
-                    <left>24</left><top>50</top><width>370</width><height>56</height>
+                    <left>24</left><top>50</top><width>352</width><height>56</height>
                     <font>silo_osd_title</font>
                     <textcolor>FFC084FC</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.plan.next)]</label>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.house.plan.next.kind),export)</visible>
                 </control>
                 <control type="label">
-                    <left>24</left><top>50</top><width>370</width><height>56</height>
+                    <left>24</left><top>50</top><width>352</width><height>56</height>
                     <font>silo_osd_title</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.plan.next)]</label>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.house.plan.next.kind),demand)</visible>
                 </control>
                 <control type="label">
-                    <left>24</left><top>106</top><width>370</width><height>30</height>
+                    <left>24</left><top>104</top><width>352</width><height>30</height>
                     <font>silo_detail</font>
                     <textcolor>BFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.plan.next.sub)]</label>
                 </control>
                 <control type="label">
-                    <left>24</left><top>138</top><width>370</width><height>30</height>
+                    <left>24</left><top>134</top><width>352</width><height>30</height>
                     <font>silo_detail</font>
                     <textcolor>BFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.plan.next.sub2)]</label>
                 </control>
             </control>
             <control type="group">
-                <left>1414</left><top>196</top>
+                <left>1432</left><top>618</top>
                 <control type="image">
-                    <width>418</width><height>180</height>
+                    <width>400</width><height>187</height>
                     <texture border="30" colordiffuse="14FFFFFF">silo/pill.png</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>18</top><width>370</width><height>30</height>
+                    <left>24</left><top>18</top><width>352</width><height>30</height>
                     <font>silo_detail</font>
                     <textcolor>99EDEDED</textcolor>
-                    <label>Today's bill</label>
+                    <label>Battery</label>
                 </control>
                 <control type="label">
-                    <left>24</left><top>50</top><width>370</width><height>56</height>
+                    <left>24</left><top>50</top><width>352</width><height>56</height>
                     <font>silo_osd_title</font>
                     <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.bill)]</label>
+                    <label>$INFO[Window(Home).Property(silokodi.house.battery)]</label>
                 </control>
                 <control type="label">
-                    <left>24</left><top>106</top><width>370</width><height>30</height>
+                    <left>24</left><top>104</top><width>352</width><height>30</height>
                     <font>silo_detail</font>
                     <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.bill.sub)]</label>
+                    <label>$INFO[Window(Home).Property(silokodi.house.battery.sub)]</label>
                 </control>
-                <control type="label">
-                    <left>24</left><top>138</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.bill.sub2)]</label>
-                    <visible>![!String.IsEmpty(Window(Home).Property(silokodi.house.free)) + !String.IsEqual(Window(Home).Property(silokodi.house.free),None)]</visible>
+                <control type="image">
+                    <left>24</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
                 </control>
-                <control type="label">
-                    <left>24</left><top>138</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>FF34D399</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.free),Free power ,]</label>
-                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.free)) + !String.IsEqual(Window(Home).Property(silokodi.house.free),None)</visible>
+                <control type="image">
+                    <left>24</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),0) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>24</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),0) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>24</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),0) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>42</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>42</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),5) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>42</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),5) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>42</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),5) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>60</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>60</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),10) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>60</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),10) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>60</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),10) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>77</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>77</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),15) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>77</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),15) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>77</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),15) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>95</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>95</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>95</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),20) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>95</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>113</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>113</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),25) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>113</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),25) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>113</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),25) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>130</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>130</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),30) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>130</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),30) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>130</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),30) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>148</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>148</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),35) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>148</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),35) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>148</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),35) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>166</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>166</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),40) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>166</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),40) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>166</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),40) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>184</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>184</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),45) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>184</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),45) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>184</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),45) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>202</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>202</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),50) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>202</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),50) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>202</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),50) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>219</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>219</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),55) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>219</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),55) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>219</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),55) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>237</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>237</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),60) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>237</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),60) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>237</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),60) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>255</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>255</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),65) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>255</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),65) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>255</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),65) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>272</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>272</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),70) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>272</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),70) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>272</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),70) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>290</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>290</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),75) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>290</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),75) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>290</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),75) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>308</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>308</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),80) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>308</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),80) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>308</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),80) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>326</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>326</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),85) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>326</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),85) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>326</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),85) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>344</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>344</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),90) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>344</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),90) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>344</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),90) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
+                </control>
+                <control type="image">
+                    <left>361</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="26FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>361</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFF87171">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),95) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)</visible>
+                </control>
+                <control type="image">
+                    <left>361</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FFFBBF24">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),95) + [Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),20) + Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)]</visible>
+                </control>
+                <control type="image">
+                    <left>361</left><top>150</top><width>15</width><height>8</height>
+                    <texture colordiffuse="FF34D399">colors/white.png</texture>
+                    <visible>Integer.IsGreater(Window(Home).Property(silokodi.house.battery.level),95) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.house.battery.level),50)</visible>
                 </control>
             </control>
             <control type="group">
-                <left>88</left><top>400</top>
+                <left>1432</left><top>829</top>
                 <control type="image">
-                    <width>1744</width><height>350</height>
+                    <width>400</width><height>187</height>
                     <texture border="30" colordiffuse="14FFFFFF">silo/pill.png</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>18</top><width>200</width><height>36</height>
+                    <left>24</left><top>18</top><width>352</width><height>30</height>
                     <font>silo_detail</font>
                     <textcolor>99EDEDED</textcolor>
-                    <label>Plan</label>
+                    <label>Grid</label>
                 </control>
                 <control type="label">
-                    <left>114</left><top>18</top><width>700</width><height>36</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.plan.lowest)]</label>
-                </control>
-                <control type="image">
-                    <left>1590</left><top>27</top><width>18</width><height>18</height>
-                    <texture colordiffuse="FFC084FC">colors/white.png</texture>
-                </control>
-                <control type="label">
-                    <left>1618</left><top>20</top><width>100</width><height>32</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>Export</label>
-                </control>
-                <control type="image">
-                    <left>1460</left><top>27</top><width>18</width><height>18</height>
-                    <texture colordiffuse="FFA1A1AA">colors/white.png</texture>
-                </control>
-                <control type="label">
-                    <left>1488</left><top>20</top><width>100</width><height>32</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>Hold</label>
-                </control>
-                <control type="image">
-                    <left>1330</left><top>27</top><width>18</width><height>18</height>
-                    <texture colordiffuse="FF60A5FA">colors/white.png</texture>
-                </control>
-                <control type="label">
-                    <left>1358</left><top>20</top><width>100</width><height>32</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>Charge</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>140</top><width>1696</width><height>36</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>Predbat's plan isn't available</label>
-                    <align>center</align>
-                    <visible>String.IsEmpty(Window(Home).Property(silokodi.house.plan.on))</visible>
-                </control>
-                <control type="group">
-                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.plan.on))</visible>
-                    <control type="image">
-                        <left>92</left><top>64</top><width>1628</width><height>160</height>
-                        <texture>$INFO[Window(Home).Property(silokodi.house.plan.picture)]</texture>
-                    </control>
-                <control type="label">
-                    <left>0</left><top>57</top><width>80</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>100%</label>
-                    <align>right</align>
-                </control>
-                <control type="label">
-                    <left>0</left><top>129</top><width>80</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>50%</label>
-                    <align>right</align>
-                </control>
-                <control type="label">
-                    <left>0</left><top>201</top><width>80</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>0%</label>
-                    <align>right</align>
-                </control>
-                <control type="label">
-                    <left>32</left><top>226</top><width>120</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.t0)]</label>
-                    <align>center</align>
-                </control>
-                <control type="image">
-                    <left>60</left><top>258</top><width>30</width><height>30</height>
-                    <texture colordiffuse="CCFFFFFF">weather/small/$INFO[Window(Home).Property(silokodi.house.w0)].png</texture>
-                    <aspectratio>keep</aspectratio>
-                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.w0))</visible>
-                </control>
-                <control type="label">
-                    <left>96</left><top>258</top><width>70</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.wt0)]</label>
-                </control>
-                <control type="label">
-                    <left>212</left><top>226</top><width>120</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.t1)]</label>
-                    <align>center</align>
-                </control>
-                <control type="image">
-                    <left>240</left><top>258</top><width>30</width><height>30</height>
-                    <texture colordiffuse="CCFFFFFF">weather/small/$INFO[Window(Home).Property(silokodi.house.w1)].png</texture>
-                    <aspectratio>keep</aspectratio>
-                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.w1))</visible>
-                </control>
-                <control type="label">
-                    <left>276</left><top>258</top><width>70</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.wt1)]</label>
-                </control>
-                <control type="label">
-                    <left>393</left><top>226</top><width>120</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.t2)]</label>
-                    <align>center</align>
-                </control>
-                <control type="image">
-                    <left>421</left><top>258</top><width>30</width><height>30</height>
-                    <texture colordiffuse="CCFFFFFF">weather/small/$INFO[Window(Home).Property(silokodi.house.w2)].png</texture>
-                    <aspectratio>keep</aspectratio>
-                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.w2))</visible>
-                </control>
-                <control type="label">
-                    <left>457</left><top>258</top><width>70</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.wt2)]</label>
-                </control>
-                <control type="label">
-                    <left>574</left><top>226</top><width>120</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.t3)]</label>
-                    <align>center</align>
-                </control>
-                <control type="image">
-                    <left>602</left><top>258</top><width>30</width><height>30</height>
-                    <texture colordiffuse="CCFFFFFF">weather/small/$INFO[Window(Home).Property(silokodi.house.w3)].png</texture>
-                    <aspectratio>keep</aspectratio>
-                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.w3))</visible>
-                </control>
-                <control type="label">
-                    <left>638</left><top>258</top><width>70</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.wt3)]</label>
-                </control>
-                <control type="label">
-                    <left>755</left><top>226</top><width>120</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.t4)]</label>
-                    <align>center</align>
-                </control>
-                <control type="image">
-                    <left>783</left><top>258</top><width>30</width><height>30</height>
-                    <texture colordiffuse="CCFFFFFF">weather/small/$INFO[Window(Home).Property(silokodi.house.w4)].png</texture>
-                    <aspectratio>keep</aspectratio>
-                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.w4))</visible>
-                </control>
-                <control type="label">
-                    <left>819</left><top>258</top><width>70</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.wt4)]</label>
-                </control>
-                <control type="label">
-                    <left>936</left><top>226</top><width>120</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.t5)]</label>
-                    <align>center</align>
-                </control>
-                <control type="image">
-                    <left>964</left><top>258</top><width>30</width><height>30</height>
-                    <texture colordiffuse="CCFFFFFF">weather/small/$INFO[Window(Home).Property(silokodi.house.w5)].png</texture>
-                    <aspectratio>keep</aspectratio>
-                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.w5))</visible>
-                </control>
-                <control type="label">
-                    <left>1000</left><top>258</top><width>70</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.wt5)]</label>
-                </control>
-                <control type="label">
-                    <left>1117</left><top>226</top><width>120</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.t6)]</label>
-                    <align>center</align>
-                </control>
-                <control type="image">
-                    <left>1145</left><top>258</top><width>30</width><height>30</height>
-                    <texture colordiffuse="CCFFFFFF">weather/small/$INFO[Window(Home).Property(silokodi.house.w6)].png</texture>
-                    <aspectratio>keep</aspectratio>
-                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.w6))</visible>
-                </control>
-                <control type="label">
-                    <left>1181</left><top>258</top><width>70</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.wt6)]</label>
-                </control>
-                <control type="label">
-                    <left>1298</left><top>226</top><width>120</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.t7)]</label>
-                    <align>center</align>
-                </control>
-                <control type="image">
-                    <left>1326</left><top>258</top><width>30</width><height>30</height>
-                    <texture colordiffuse="CCFFFFFF">weather/small/$INFO[Window(Home).Property(silokodi.house.w7)].png</texture>
-                    <aspectratio>keep</aspectratio>
-                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.w7))</visible>
-                </control>
-                <control type="label">
-                    <left>1362</left><top>258</top><width>70</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.wt7)]</label>
-                </control>
-                <control type="label">
-                    <left>1479</left><top>226</top><width>120</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.t8)]</label>
-                    <align>center</align>
-                </control>
-                <control type="image">
-                    <left>1507</left><top>258</top><width>30</width><height>30</height>
-                    <texture colordiffuse="CCFFFFFF">weather/small/$INFO[Window(Home).Property(silokodi.house.w8)].png</texture>
-                    <aspectratio>keep</aspectratio>
-                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.w8))</visible>
-                </control>
-                <control type="label">
-                    <left>1543</left><top>258</top><width>70</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.wt8)]</label>
-                </control>
-                <control type="label">
-                    <left>1660</left><top>226</top><width>120</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.t9)]</label>
-                    <align>center</align>
-                </control>
-                <control type="image">
-                    <left>1688</left><top>258</top><width>30</width><height>30</height>
-                    <texture colordiffuse="CCFFFFFF">weather/small/$INFO[Window(Home).Property(silokodi.house.w9)].png</texture>
-                    <aspectratio>keep</aspectratio>
-                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.w9))</visible>
-                </control>
-                <control type="label">
-                    <left>1724</left><top>258</top><width>70</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.wt9)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>308</top><width>1696</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.plan.steps),Coming up     ,]</label>
-                </control>
-                </control>
-            </control>
-            <control type="group">
-                <left>88</left><top>774</top>
-                <control type="image">
-                    <width>418</width><height>242</height>
-                    <texture border="30" colordiffuse="14FFFFFF">silo/pill.png</texture>
-                </control>
-                <control type="label">
-                    <left>24</left><top>18</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>Using now</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>50</top><width>370</width><height>56</height>
+                    <left>24</left><top>50</top><width>352</width><height>56</height>
                     <font>silo_osd_title</font>
                     <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.power)]</label>
+                    <label>$INFO[Window(Home).Property(silokodi.house.grid)]</label>
                 </control>
                 <control type="label">
-                    <left>24</left><top>106</top><width>370</width><height>30</height>
+                    <left>24</left><top>104</top><width>352</width><height>30</height>
                     <font>silo_detail</font>
                     <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.power.sub)]</label>
+                    <label>$INFO[Window(Home).Property(silokodi.house.grid.sub)]</label>
                 </control>
                 <control type="label">
-                    <left>24</left><top>136</top><width>370</width><height>30</height>
+                    <left>24</left><top>134</top><width>352</width><height>30</height>
                     <font>silo_detail</font>
                     <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.power.sub2)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>166</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.power.sub3)]</label>
-                </control>
-            </control>
-            <control type="group">
-                <left>530</left><top>774</top>
-                <control type="image">
-                    <width>418</width><height>242</height>
-                    <texture border="30" colordiffuse="14FFFFFF">silo/pill.png</texture>
-                </control>
-                <control type="label">
-                    <left>24</left><top>18</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>Used today</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>50</top><width>370</width><height>56</height>
-                    <font>silo_osd_title</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.energy)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>106</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.energy.sub)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>136</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.energy.sub2)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>166</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.energy.sub3)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>196</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.energy.sub4)]</label>
-                </control>
-            </control>
-            <control type="group">
-                <left>972</left><top>774</top>
-                <control type="image">
-                    <width>418</width><height>242</height>
-                    <texture border="30" colordiffuse="14FFFFFF">silo/pill.png</texture>
-                </control>
-                <control type="label">
-                    <left>24</left><top>18</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>Heating</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>50</top><width>370</width><height>56</height>
-                    <font>silo_osd_title</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.heating)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>106</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.heating.sub)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>136</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.heating.sub2)]</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>166</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.heating.sub3)]</label>
-                </control>
-            </control>
-            <control type="group">
-                <left>1414</left><top>774</top>
-                <control type="image">
-                    <width>418</width><height>242</height>
-                    <texture border="30" colordiffuse="14FFFFFF">silo/pill.png</texture>
-                </control>
-                <control type="label">
-                    <left>24</left><top>18</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>Car</label>
-                </control>
-                <control type="label">
-                    <left>24</left><top>50</top><width>370</width><height>56</height>
-                    <font>silo_osd_title</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.car)]</label>
-                </control>
-                <control type="image">
-                    <left>218</left><top>30</top><width>176</width><height>99</height>
-                    <texture colordiffuse="FFFFFFFF">$INFO[Window(Home).Property(silokodi.house.car.picture)]</texture>
-                    <aspectratio>keep</aspectratio>
-                </control>
-                <control type="label">
-                    <left>24</left><top>136</top><width>370</width><height>60</height>
-                    <font>silo_detail</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.car.sub)]</label>
-                    <wrapmultiline>true</wrapmultiline>
-                </control>
-                <control type="label">
-                    <left>24</left><top>196</top><width>370</width><height>30</height>
-                    <font>silo_detail</font>
-                    <textcolor>99EDEDED</textcolor>
-                    <label>$INFO[Window(Home).Property(silokodi.house.car.age)]</label>
+                    <label>$INFO[Window(Home).Property(silokodi.house.grid.sub2)]</label>
                 </control>
             </control>
         </control>
