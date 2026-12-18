@@ -137,6 +137,13 @@ LANDSCAPE = {'name': 'Landscape', 'width': 360, 'height': 202, 'gap': 40, 'mask'
              'art': '$VAR[SiloLandscapeArt]', 'sub': '$VAR[SiloCardEpisode]', 'radius': 20,
              # As Silo's web app: a third line, and the show's name always bright.
              'status': '$VAR[SiloCardStatus]', 'bright': True}
+# The TV page's card (KodiConnectForSilo's tvrows.py): the landscape card with
+# a channel's parts (the playing channel's video, its logo, LIVE or UPCOMING).
+# Only the TV page's cards carry a channel (home.tv.*), so other rows' cards
+# leave those parts out: Kodi copies a row's layout for every card it draws.
+# A TV card is always a published card, so it has no New Episode tab or
+# Kodi resume bar either.
+LANDSCAPE_TV = dict(LANDSCAPE, name='LandscapeTv', tv=True)
 # A grid's poster (the request browse page): six to a row, as Browse's.
 GRID_POSTER = dict(POSTER, name='GridPoster', width=256, height=384)
 # A ranked row's card (Netflix's Top 10): a numeral, then the poster.
@@ -352,7 +359,7 @@ def write_card_includes():
         </definition>
     </include>''' % {'name': card['name'], 'normal': card_body(card, False, near='$PARAM[near]'),
                      'focused': card_body(card, True, near='$PARAM[near]')}
-                       for card in (POSTER, LANDSCAPE, GRID_POSTER)) + '''
+                       for card in (POSTER, LANDSCAPE, LANDSCAPE_TV, GRID_POSTER)) + '''
     <include name="SiloCardBrand">%s
     </include>
     <include name="SiloCardFocusedBrand">
@@ -510,7 +517,7 @@ def card_body(card, focused, control_id='$PARAM[id]', near=None):
                             <visible>Control.HasFocus(%(id)s)</visible>
                         </control>''' % {'t2': card['height'] + 54, 'w': card['width'], 'text': TEXT, 'sub': card['sub'],
                                          'id': control_id}
-        if card is LANDSCAPE:
+        if card.get('tv'):
             sub_focused = tv_tag_subs(sub_focused, card['width'])
     body = '''
                     <control type="group">%(zoom)s
@@ -524,15 +531,7 @@ def card_body(card, focused, control_id='$PARAM[id]', near=None):
                             <left>6</left><top>6</top>
                             <width>%(w)d</width><height>%(h)d</height>
                             <texture diffuse="%(mask)s">silo/card_scrim.png</texture>
-                        </control>%(no_art)s%(dim)s
-                        <control type="progress">
-                            <left>%(px)d</left><top>%(pt)d</top>
-                            <width>%(pw)d</width><height>6</height>
-                            <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
-                            <midtexture colordiffuse="%(text)s">colors/white.png</midtexture>
-                            <info>ListItem.PercentPlayed</info>
-                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
-                        </control>
+                        </control>%(no_art)s%(dim)s%(resume)s
                         <control type="progress">
                             <left>%(px)d</left><top>%(pt)d</top>
                             <width>%(pw)d</width><height>6</height>
@@ -568,10 +567,21 @@ def card_body(card, focused, control_id='$PARAM[id]', near=None):
                         </control>''' % (card['height'] + 86, card['width'], SUB_DIM, card['status']) if card.get('status') else '',
                                     # When the artwork shows (the includes' near, rows_near).
                                     'near': '\n                            <visible>%s</visible>' % ' + '.join(
-                                        c for c in (near, NO_TV_LOGO if card is LANDSCAPE else '') if c)
-                                    if near or card is LANDSCAPE else '',
-                                    # Only on the rows' own landscape card (others reuse card_body).
-                                    'logo': tv_logo(card, near) if card is LANDSCAPE else '',
+                                        c for c in (near, NO_TV_LOGO if card.get('tv') else '') if c)
+                                    if near or card.get('tv') else '',
+                                    # Only on the TV page's card (LANDSCAPE_TV).
+                                    'logo': tv_logo(card, near) if card.get('tv') else '',
+                                    # Kodi's own resume point: an item Kodi lists (a published card has home.percent).
+                                    'resume': '' if card.get('tv') else '''
+                        <control type="progress">
+                            <left>%(px)d</left><top>%(pt)d</top>
+                            <width>%(pw)d</width><height>6</height>
+                            <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                            <midtexture colordiffuse="%(text)s">colors/white.png</midtexture>
+                            <info>ListItem.PercentPlayed</info>
+                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                        </control>''' % {'px': 6 + card['radius'], 'pt': card['height'],
+                                         'pw': card['width'] - 2 * card['radius'], 'text': TEXT},
                                     'title_focused': title_focused, 'sub_focused': sub_focused,
                                     # On the card's bottom edge, short of the rounded corners
                                     # (Kodi can't clip a progress bar to the card's mask).
@@ -582,12 +592,13 @@ def card_body(card, focused, control_id='$PARAM[id]', near=None):
                                                          'Control.HasFocus(%s)' % control_id) if focused else '',
                                     # From the poster's left: <right> is the item's edge, gap included.
                                     'watched': watched_disc(6 + card['width'] - 10 - 40, 16, WATCHED)
-                                               + (episodes_left(6 + card['width'] - 10, 16) if card['name'] != 'Landscape' else '')
+                                               + (episodes_left(6 + card['width'] - 10, 16)
+                                                  if card['name'] not in ('Landscape', 'LandscapeTv') else '')
                                                + (new_tag(card) if card['name'] == 'Landscape' else '')
                                                + (rank_numeral(card) if card['name'] == 'Poster' else ''),
                                     'no_art': no_art_card(card) + request_tags(card),
                                     'dim': watched_dim(card, 'Control.HasFocus(%s)' % control_id if focused else '')}
-    if card is LANDSCAPE:
+    if card.get('tv'):
         # The caption's unfocused second line, as the focused one: after its tag.
         start = body.index('<label>%s</label>' % card['sub'])
         open_at = body.rindex('<control type="label">', 0, start)
@@ -905,6 +916,11 @@ def row(page, page_index, slot, landscape):
         brand = 'String.IsEqual(%s,brand)' % prop(key + '.style')
         item_layouts = layouts(BRAND, brand) + layouts(POSTER, '!' + brand)
         item_h = max(c['height'] for c in (POSTER, BRAND)) + 12 + CAPTION_H
+    elif page == 'tv':
+        # Every TV row is landscape (KodiConnectForSilo's sync.py), of the TV
+        # page's own cards; the list keeps the height it had with both styles.
+        item_layouts = layouts(LANDSCAPE_TV)
+        item_h = max(c['height'] for c in (POSTER, LANDSCAPE)) + 12 + CAPTION_H
     elif page in PUBLISHED_PAGES and page not in POSTER_ONLY:
         # One list for either style: Kodi picks the item layout by condition.
         # A ranked row's cards are posters with their numerals: a card's
