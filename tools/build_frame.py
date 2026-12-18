@@ -1153,9 +1153,6 @@ def numeric_message(text):
                              '\t\t\t\t<font>silo_detail</font>\n')
 
 
-CARD_TEXTURE = '<texture border="24" colordiffuse="%s">silo/card_landscape_mask.png</texture>' % CARD
-
-
 INFO_BUTTON_W = 230  # seven to a row with gaps between, as Silo's cards
 
 
@@ -1317,7 +1314,7 @@ def profiles_window():
         on, off = '\n						<visible>%s</visible>' % lit, '\n						<visible>!%s</visible>' % lit
         return (back % {'w': card_w - 12, 'h': card_h - 12, 'c': TEXT, 'v': on}
                 + back % {'w': card_w - 12, 'h': card_h - 12, 'c': '14FFFFFF', 'v': off}
-                + body('FF000000', '99000000', on).replace('<texture diffuse', '<texture diffuse', 1)
+                + body('FF000000', '99000000', on)
                 + body(TEXT, TEXT_DIM, off).split('</control>', 1)[1])
     left = '''
 				<itemlayout height="70" width="%(w)d">

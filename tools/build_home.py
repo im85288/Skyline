@@ -17,7 +17,7 @@ import re
 from skyline_common import (BACKGROUND, BADGE_OUTLINE, CAST, HERO_META, HINT_DIM, PLOT, RATING_SHOWN, ROOT, RT_MARKS,
                             SAFE_X, SUB_DIM, TAB_DIM, TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values,
                             empty_message, episodes_left, focus_sheen, focus_zoom, outlined_badge, spinner, watched_disc,
-                            write_section,
+                            watched_veil, write_section,
                             YOUTUBE_TV)
 
 # Pages with a tab in the bar, then 'custom': the rows of a custom menu item
@@ -27,8 +27,8 @@ PAGES = TABBED + ('custom',)
 TAB_LABELS = {'home': 'Home', 'movies': 'Movies', 'series': 'Shows', 'requests': 'Requests', 'tv': 'TV'}
 MAX_ROWS = 12
 # Custom menu items (Skin Shortcuts): bar slots, and widgets per item.
-# Two fit beside the built-in buttons (measured: 425 px spare between the
-# logo and the avatar); a longer name ends in "..." (custom_button_max).
+# Two fit beside the built-in buttons, sharing the room those leave with every
+# one of them showing (custom_button_max); a longer name ends in "...".
 CUSTOM_SLOTS = 2
 WIDGETS = 6
 CUSTOM_IDS = list(range(9031, 9031 + CUSTOM_SLOTS))
@@ -51,7 +51,6 @@ CAMERAS_SHOWN = '!String.IsEmpty(Window(Home).Property(silokodi.cam.count))'
 HOUSE_TAB = 9012
 HOUSE_SHOWN = '!String.IsEmpty(Window(Home).Property(silokodi.house.on))'
 SHORTCUTS = 9100  # hidden list holding Skin Shortcuts' main menu
-SUBMENU = 9240    # the dropdown of a custom item's submenu
 HOME_CARDS = 20   # cards in a published row (KodiConnectForSilo rows.CARDS): each adds ~9 ms to Home's load
 # Pages whose rows are KodiConnectForSilo's published cards.
 PUBLISHED_PAGES = ('home', 'movies', 'series', 'requests', 'tv')
@@ -73,19 +72,23 @@ HOME_CARD_FIELDS = ('type', 'dbid', 'card.title', 'card.sub', 'card.wide_sub', '
                     'hero.facts', 'rating.imdb', 'rating.tmdb', 'rating.rtcritic',
                     'hero.detail', 'plot', 'mpaa', 'badge1', 'badge2', 'badge3', 'dv', 'tint', 'percent', 'playcount',
                     'episodes_left', 'new', 'left', 'dismiss', 'rank', 'place', 'art.poster', 'art.landscape', 'art.still', 'art.fanart', 'art.clearlogo', 'request.type', 'request.tmdb',
-                    'status.tint', 'status.seg1', 'status.seg2', 'status.seg3', 'status.seg4',
+                    'status.tint',
                     'request.library', 'request.state', 'request.more', 'request.logo', 'request.from', 'request.to',
                     'tv.play', 'tv.logo')
 # The fields a page's cards can have, written into Home.xml for every slot:
 # only Requests' cards carry a request or its status, and Requests' rows are
 # all posters (no wide caption or art). Each unused field cost every Home card.
+# Only the TV page's cards carry a channel (tv.*, KodiConnectForSilo's tvrows.py
+# and iplayer.py), and only its channel logo reads hero.meta (SiloTvLogo).
+TV_ONLY = ('tv.', 'hero.meta')
 PAGE_FIELDS = {
-    'home': tuple(f for f in HOME_CARD_FIELDS if not f.startswith(('request.', 'status.'))),
+    'home': tuple(f for f in HOME_CARD_FIELDS if not f.startswith(('request.', 'status.') + TV_ONLY)),
     # A library's rows: no request, chart rank or TV channel.
-    'movies': tuple(f for f in HOME_CARD_FIELDS if not f.startswith(('request.', 'status.', 'tv.'))
+    'movies': tuple(f for f in HOME_CARD_FIELDS if not f.startswith(('request.', 'status.') + TV_ONLY)
                     and f not in ('rank', 'place')),
-    'requests': tuple(f for f in HOME_CARD_FIELDS if f not in ('card.wide_sub', 'art.landscape', 'art.still', 'episodes_left', 'new', 'left',
-                                                                      'dismiss', 'rank', 'place')),
+    'requests': tuple(f for f in HOME_CARD_FIELDS if not f.startswith(TV_ONLY)
+                      and f not in ('card.wide_sub', 'art.landscape', 'art.still', 'episodes_left', 'new', 'left',
+                                    'dismiss', 'rank', 'place')),
     # The TV page's cards (KodiConnectForSilo's tvrows.py): a match or a
     # channel, what OK does (tv.play), how far through it is, and its
     # picture's tint (the playlist server's), for the backdrop's wash.
@@ -137,6 +140,13 @@ LANDSCAPE = {'name': 'Landscape', 'width': 360, 'height': 202, 'gap': 40, 'mask'
              'art': '$VAR[SiloLandscapeArt]', 'sub': '$VAR[SiloCardEpisode]', 'radius': 20,
              # As Silo's web app: a third line, and the show's name always bright.
              'status': '$VAR[SiloCardStatus]', 'bright': True}
+# The TV page's card (KodiConnectForSilo's tvrows.py): the landscape card with
+# a channel's parts (the playing channel's video, its logo, LIVE or UPCOMING).
+# Only the TV page's cards carry a channel (home.tv.*), so other rows' cards
+# leave those parts out: Kodi copies a row's layout for every card it draws.
+# A TV card is always a published card, so it has no New Episode tab or
+# Kodi resume bar either.
+LANDSCAPE_TV = dict(LANDSCAPE, name='LandscapeTv', tv=True)
 # A grid's poster (the request browse page): six to a row, as Browse's.
 GRID_POSTER = dict(POSTER, name='GridPoster', width=256, height=384)
 # A ranked row's card (Netflix's Top 10): a numeral, then the poster.
@@ -199,21 +209,6 @@ def rank_numeral(card, indent=24):
 %(p)s    <label>%(rank)s</label>
 %(p)s    <visible>%(ranked)s</visible>
 %(p)s</control>''' % {'p': pad, 'y': 6 + card['height'] - 110 - 16, 'w': card['width'], 'rank': RANK, 'ranked': RANKED}
-
-
-def watched_dim(card, focus, indent=24):
-    """A watched title's card, dimmed so what's left to watch stands out; it
-    lifts while the card has focus. Drawn under the watched mark."""
-    pad = ' ' * indent
-    visible = '[%s]' % WATCHED + (' + !%s' % focus if focus else '')
-    return '''
-%(p)s<control type="image">
-%(p)s    <left>6</left><top>6</top>
-%(p)s    <width>%(w)d</width><height>%(h)d</height>
-%(p)s    <texture diffuse="%(mask)s" colordiffuse="99000000">colors/white.png</texture>
-%(p)s    <visible>%(v)s</visible>
-%(p)s    <animation effect="fade" time="160">VisibleChange</animation>
-%(p)s</control>''' % {'p': pad, 'w': card['width'], 'h': card['height'], 'mask': card['mask'], 'v': visible}
 
 
 # Fonts (Inter, as the Silo apps use); Font.xml gets these between markers.
@@ -352,7 +347,7 @@ def write_card_includes():
         </definition>
     </include>''' % {'name': card['name'], 'normal': card_body(card, False, near='$PARAM[near]'),
                      'focused': card_body(card, True, near='$PARAM[near]')}
-                       for card in (POSTER, LANDSCAPE, GRID_POSTER)) + '''
+                       for card in (POSTER, LANDSCAPE, LANDSCAPE_TV, GRID_POSTER)) + '''
     <include name="SiloCardBrand">%s
     </include>
     <include name="SiloCardFocusedBrand">
@@ -510,7 +505,7 @@ def card_body(card, focused, control_id='$PARAM[id]', near=None):
                             <visible>Control.HasFocus(%(id)s)</visible>
                         </control>''' % {'t2': card['height'] + 54, 'w': card['width'], 'text': TEXT, 'sub': card['sub'],
                                          'id': control_id}
-        if card is LANDSCAPE:
+        if card.get('tv'):
             sub_focused = tv_tag_subs(sub_focused, card['width'])
     body = '''
                     <control type="group">%(zoom)s
@@ -524,15 +519,7 @@ def card_body(card, focused, control_id='$PARAM[id]', near=None):
                             <left>6</left><top>6</top>
                             <width>%(w)d</width><height>%(h)d</height>
                             <texture diffuse="%(mask)s">silo/card_scrim.png</texture>
-                        </control>%(no_art)s%(dim)s
-                        <control type="progress">
-                            <left>%(px)d</left><top>%(pt)d</top>
-                            <width>%(pw)d</width><height>6</height>
-                            <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
-                            <midtexture colordiffuse="%(text)s">colors/white.png</midtexture>
-                            <info>ListItem.PercentPlayed</info>
-                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
-                        </control>
+                        </control>%(no_art)s%(dim)s%(resume)s
                         <control type="progress">
                             <left>%(px)d</left><top>%(pt)d</top>
                             <width>%(pw)d</width><height>6</height>
@@ -568,10 +555,21 @@ def card_body(card, focused, control_id='$PARAM[id]', near=None):
                         </control>''' % (card['height'] + 86, card['width'], SUB_DIM, card['status']) if card.get('status') else '',
                                     # When the artwork shows (the includes' near, rows_near).
                                     'near': '\n                            <visible>%s</visible>' % ' + '.join(
-                                        c for c in (near, NO_TV_LOGO if card is LANDSCAPE else '') if c)
-                                    if near or card is LANDSCAPE else '',
-                                    # Only on the rows' own landscape card (others reuse card_body).
-                                    'logo': tv_logo(card, near) if card is LANDSCAPE else '',
+                                        c for c in (near, NO_TV_LOGO if card.get('tv') else '') if c)
+                                    if near or card.get('tv') else '',
+                                    # Only on the TV page's card (LANDSCAPE_TV).
+                                    'logo': tv_logo(card, near) if card.get('tv') else '',
+                                    # Kodi's own resume point: an item Kodi lists (a published card has home.percent).
+                                    'resume': '' if card.get('tv') else '''
+                        <control type="progress">
+                            <left>%(px)d</left><top>%(pt)d</top>
+                            <width>%(pw)d</width><height>6</height>
+                            <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                            <midtexture colordiffuse="%(text)s">colors/white.png</midtexture>
+                            <info>ListItem.PercentPlayed</info>
+                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                        </control>''' % {'px': 6 + card['radius'], 'pt': card['height'],
+                                         'pw': card['width'] - 2 * card['radius'], 'text': TEXT},
                                     'title_focused': title_focused, 'sub_focused': sub_focused,
                                     # On the card's bottom edge, short of the rounded corners
                                     # (Kodi can't clip a progress bar to the card's mask).
@@ -582,12 +580,15 @@ def card_body(card, focused, control_id='$PARAM[id]', near=None):
                                                          'Control.HasFocus(%s)' % control_id) if focused else '',
                                     # From the poster's left: <right> is the item's edge, gap included.
                                     'watched': watched_disc(6 + card['width'] - 10 - 40, 16, WATCHED)
-                                               + (episodes_left(6 + card['width'] - 10, 16) if card['name'] != 'Landscape' else '')
+                                               + (episodes_left(6 + card['width'] - 10, 16)
+                                                  if card['name'] not in ('Landscape', 'LandscapeTv') else '')
                                                + (new_tag(card) if card['name'] == 'Landscape' else '')
                                                + (rank_numeral(card) if card['name'] == 'Poster' else ''),
                                     'no_art': no_art_card(card) + request_tags(card),
-                                    'dim': watched_dim(card, 'Control.HasFocus(%s)' % control_id if focused else '')}
-    if card is LANDSCAPE:
+                                    # Drawn under the card's other parts: not watched_mark whole.
+                                    'dim': watched_veil(card['width'], card['height'], card['mask'], WATCHED,
+                                                        'Control.HasFocus(%s)' % control_id if focused else '')}
+    if card.get('tv'):
         # The caption's unfocused second line, as the focused one: after its tag.
         start = body.index('<label>%s</label>' % card['sub'])
         open_at = body.rindex('<control type="label">', 0, start)
@@ -835,6 +836,11 @@ def rows_near(page_index, slot):
     return '[%s]' % ' | '.join(terms)
 
 
+# Pages whose rows have Silo's row type (KodiConnectForSilo's sync.py): only
+# their rows can be Continue Watching; Requests', TV's and custom rows have none.
+TYPED_PAGES = ('home', 'movies', 'series')
+
+
 def row(page, page_index, slot, landscape):
     card = LANDSCAPE if landscape else POSTER
     key = 'silo.%s.%d' % (page, slot)
@@ -905,6 +911,11 @@ def row(page, page_index, slot, landscape):
         brand = 'String.IsEqual(%s,brand)' % prop(key + '.style')
         item_layouts = layouts(BRAND, brand) + layouts(POSTER, '!' + brand)
         item_h = max(c['height'] for c in (POSTER, BRAND)) + 12 + CAPTION_H
+    elif page == 'tv':
+        # Every TV row is landscape (KodiConnectForSilo's sync.py), of the TV
+        # page's own cards; the list keeps the height it had with both styles.
+        item_layouts = layouts(LANDSCAPE_TV)
+        item_h = max(c['height'] for c in (POSTER, LANDSCAPE)) + 12 + CAPTION_H
     elif page in PUBLISHED_PAGES and page not in POSTER_ONLY:
         # One list for either style: Kodi picks the item layout by condition.
         # A ranked row's cards are posters with their numerals: a card's
@@ -915,33 +926,32 @@ def row(page, page_index, slot, landscape):
     else:
         item_layouts = layouts(card)
         item_h = card['height'] + 12 + CAPTION_H
-    return '''
-            <control type="group">
-                <height>%(group_h)d</height>
-                <visible>%(rules)s</visible>
-                <!-- Silo marks Continue Watching with a play icon before its title. -->
-                <control type="image">
-                    <left>%(x)d</left><top>9</top>
-                    <width>28</width><height>28</height>
-                    <texture colordiffuse="%(text)s">silo/play_circle.png</texture>
-                    <visible>String.IsEqual(%(type)s,continue_watching)</visible>
-                </control>
+    title = '''
                 <control type="label">
                     <left>%(x)d</left><top>0</top>
                     <width>1500</width><height>46</height>
                     <font>silo_row</font>
                     <textcolor>%(text)s</textcolor>
-                    <label>$INFO[%(title)s]</label>
-                    <visible>!String.IsEqual(%(type)s,continue_watching)</visible>
-                </control>
-                <control type="label">
-                    <left>%(icon_x)d</left><top>0</top>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>%(text)s</textcolor>
-                    <label>$INFO[%(title)s]</label>
-                    <visible>String.IsEqual(%(type)s,continue_watching)</visible>
-                </control>
+                    <label>$INFO[%(title)s]</label>%(visible)s
+                </control>'''
+    header = title % {'x': SAFE_X, 'text': TEXT, 'title': prop(key + '.title'), 'visible': ''}
+    if page in TYPED_PAGES:
+        continuing = 'String.IsEqual(%s,continue_watching)' % prop(key + '.type')
+        header = '''
+                <!-- Silo marks Continue Watching with a play icon before its title. -->
+                <control type="image">
+                    <left>%(x)d</left><top>9</top>
+                    <width>28</width><height>28</height>
+                    <texture colordiffuse="%(text)s">silo/play_circle.png</texture>
+                    <visible>%(continuing)s</visible>
+                </control>''' % {'x': SAFE_X, 'text': TEXT, 'continuing': continuing} + ''.join(
+            title % {'x': x, 'text': TEXT, 'title': prop(key + '.title'),
+                     'visible': '\n                    <visible>%s</visible>' % visible}
+            for x, visible in ((SAFE_X, '!' + continuing), (SAFE_X + 42, continuing)))
+    return '''
+            <control type="group">
+                <height>%(group_h)d</height>
+                <visible>%(rules)s</visible>%(header)s
                 <control type="list" id="%(id)d">
                     <visible>%(rules)s</visible>
                     <left>%(lx)d</left><top>%(cards_top)d</top>
@@ -954,7 +964,7 @@ def row(page, page_index, slot, landscape):
                     %(content)s%(layouts)s
                 </control>
             </control>''' % {
-        'group_h': BAND_H, 'rules': rules, 'x': SAFE_X, 'text': TEXT, 'title': prop(key + '.title'), 'type': prop(key + '.type'), 'icon_x': SAFE_X + 42,
+        'group_h': BAND_H, 'rules': rules, 'header': header,
         'cards_top': CARDS_TOP, 'id': list_id(page_index, slot, landscape), 'lx': SAFE_X - 6, 'lw': 1920 - SAFE_X + 6, 'item_h': item_h,
         'moves': moves(page_index, slot), 'content': content, 'layouts': item_layouts,
         # A custom item's widgets are any Kodi list: OK does what Kodi does
@@ -983,7 +993,8 @@ def bar_moves(control_id, down=None, menu=None):
         out += '\n                    <ondown condition="!%s">%s</ondown>' % (closed, down)
     else:
         out += ('\n                    <ondown>%s</ondown>' % down) if down else bar_down('                    ')
-    # Last, so the conditions before it still see a dropdown Back closed.
+    # Kodi checks every condition of a key's actions before it runs any of
+    # them, so this can go anywhere: the moves above still see Back's close.
     out += '\n                    <ondown>%s</ondown>' % clear
     index = BAR_ORDER.index(control_id)
     for action, neighbours in (('onright', BAR_ORDER[index + 1:]), ('onleft', BAR_ORDER[:index][::-1])):
@@ -1003,16 +1014,14 @@ def only_when(actions, condition):
                   actions)
 
 
-def close_on_back(menu, condition=None):
+def close_on_back(menu):
     shown = '!String.IsEqual(%s,%d)' % (prop('silo.drop.closed'), menu)
-    return '\n                    <onback condition="%s">SetProperty(silo.drop.closed,%d,home)</onback>' % (
-        ' + '.join(c for c in (condition, shown) if c), menu)
+    return '\n                    <onback condition="%s">SetProperty(silo.drop.closed,%d,home)</onback>' % (shown, menu)
 
 
-# Silo's library sections for a page's tab (TvLibraryPill.set): a dropdown
-# under the tab whenever it has focus, as Silo's; Down goes into it, OK on the
-# tab opens the page. Collections are
-# the page's libraries' collections, linked by KodiConnectForSilo.
+# Silo's library sections for a page (TvLibraryPill.set): the pills above its
+# rows (page_pills). Collections are the page's libraries' collections, linked
+# by KodiConnectForSilo.
 YOURS = 'Yours$INFO[Window(Home).Property(silokodi.requests_mine),   ,]'
 # The Requests page's view: Discover's rows, or Yours' (In progress, Available)
 # under the same hero, as Silo's two pills.
@@ -1042,11 +1051,6 @@ def tab_width(page):
 YOUTUBE_WIDTH = 60 + 17 * len(YOUTUBE_LABEL)
 
 
-def open_sections(page, control_id):
-    """A tab's sections open with Down (see bar_moves); nothing here now."""
-    return ''
-
-
 # The bar's span: from just after the mark to just before the clock (left of
 # the avatar; its time is ~90 px of its 160): centred over the whole width up
 # to the avatar, a full bar ran under the clock.
@@ -1055,26 +1059,13 @@ BAR_LEFT, BAR_RIGHT = SAFE_X + 52 + 24, 1920 - SAFE_X - 64 - 20 - 100
 
 def custom_button_max():
     """A custom item's widest: the bar's spare room shared between the slots."""
-    # Search, the tabs (TV among them), YouTube, Cameras, Settings and Power.
-    widths = [60] + [tab_width(page) for page in TABBED] + [YOUTUBE_WIDTH, 60, 60, 60]
+    # Search, the tabs (TV among them), YouTube, Cameras, Home, Settings and Power.
+    widths = [60] + [tab_width(page) for page in TABBED] + [YOUTUBE_WIDTH, 60, 60, 60, 60]
     built_in = sum(widths) + BAR_GAP * len(widths)
     return (BAR_RIGHT - BAR_LEFT - built_in) // CUSTOM_SLOTS - BAR_GAP
 
 
-def bar_positions():
-    """Each bar button's left edge: the bar is a centred grouplist."""
-    # TV's width too (it shows only when it can), so the bar keeps room for it.
-    widths = [60] + [tab_width(page) for page in TABBED] + [60, 60]
-    ids = [9001] + [9002 + index for index in range(len(TABBED))] + [9009, 9010]
-    total = sum(widths) + BAR_GAP * (len(widths) - 1)
-    x, out = (BAR_LEFT + BAR_RIGHT - total) // 2, {}  # centred in the bar's span
-    for control_id, width in zip(ids, widths):
-        out[control_id] = x
-        x += width + BAR_GAP
-    return out
-
-
-DROP_W, DROP_ROW = 460, 64  # Silo's dropdown under a tab
+DROP_W, DROP_ROW = 460, 64  # Silo's dropdown under a bar button (the avatar's card)
 # The hero's Play and More info, as Netflix's: Up from the top row of Home,
 # Movies or Series reaches them (in the badges' place); they act on the hero's
 # title (KodiConnectForSilo). Up again: the page's pills, else its tab.
@@ -1083,7 +1074,7 @@ TV_BUTTONS, TV_WATCH = 4820, 4810  # the TV page's Watch (what's playing, full s
 HERO_PAGES = ('home', 'movies', 'series')  # whose top row has them above it
 
 
-DROP_DWELL = 250  # ms a tab holds focus before its dropdown opens
+DROP_DWELL = 250  # ms a bar button holds focus before its dropdown opens
 DROPDOWNS = []    # (shown condition, list id) of every dropdown built, for the dim behind them
 
 
@@ -1102,13 +1093,13 @@ def dropdown_dim():
         </control>''' % (open_, DROP_DWELL)
 
 
-def dropdown(x, list_id, back, heading, content, shown, rows, fit=False, header=None, head_h=58):
-    """Silo's dropdown under a tab: a heading and the entries (icon and label,
-    the focused one a white pill), with no hint, as Silo's Apple TV app. It
-    shows while the tab or the dropdown has focus (Kodi can't focus a hidden
-    control, so it's there whenever its tab is); Up from the first entry and
-    Back return to the tab, Down past the last closes it and goes to the rows.
-    header: XML in place of the heading, head_h tall (the avatar card's profile)."""
+def dropdown(x, list_id, back, content, shown, rows, header, head_h):
+    """Silo's dropdown under a bar button (the avatar's card): header, head_h
+    tall (the profile), over the entries (icon and label, the focused one a
+    white pill), as Silo's Apple TV app. It shows while the button or the
+    dropdown has focus (Kodi can't focus a hidden control, so it's there
+    whenever its button is); Up from the first entry and Back return to the
+    button, Down past the last closes it and goes to the rows."""
     DROPDOWNS.append((shown, list_id))
     def entry(focused):
         lit = 'Control.HasFocus(%d)' % list_id
@@ -1134,18 +1125,13 @@ def dropdown(x, list_id, back, heading, content, shown, rows, fit=False, header=
                         <left>4</left><top>4</top><width>%d</width><height>%d</height>
                         <texture border="28" colordiffuse="%s">silo/pill_28.png</texture>%s
                     </control>''' % (DROP_W - 40, DROP_ROW - 8, TEXT, on) + body('FF000000', on) + body(TEXT, off))
-    def frame(n, visible):
-        return '''
-            <control type="group">%(v)s
+    frame = '''
+            <control type="group">
                 <control type="image">
                     <width>%(w)d</width><height>%(h)d</height>
                     <texture border="24" colordiffuse="F21C1F24">silo/card_landscape_mask.png</texture>
                 </control>
-            </control>''' % {'v': '\n                <visible>%s</visible>' % visible if visible else '', 'w': DROP_W,
-                             'h': head_h + n * DROP_ROW + 16}
-    # A submenu's length varies (fit): one frame per length, the right one shown.
-    frames = ''.join(frame(n, 'Integer.IsEqual(Container(%d).NumItems,%d)' % (list_id, n)) for n in range(1, rows + 1)) \
-        if fit else frame(rows, '')
+            </control>''' % {'w': DROP_W, 'h': head_h + rows * DROP_ROW + 16}
     return '''
         <control type="group">
             <left>%(x)d</left><top>%(top)d</top>
@@ -1157,7 +1143,7 @@ def dropdown(x, list_id, back, heading, content, shown, rows, fit=False, header=
             <!-- Back closes it, as in Silo: faded out rather than hidden, since
                  Kodi can't focus a hidden control (Down opens it again). -->
             <animation effect="fade" start="100" end="0" time="120" condition="String.IsEqual(%(closed)s,%(id)d)">Conditional</animation>
-%(frames)s%(header)s
+%(frame)s%(header)s
             <control type="list" id="%(id)d">
                 <left>16</left><top>%(head_h)d</top><width>%(liw)d</width><height>%(lh)d</height>
                 <orientation>vertical</orientation>
@@ -1176,30 +1162,9 @@ def dropdown(x, list_id, back, heading, content, shown, rows, fit=False, header=
             </control>
         </control>''' % {'x': x, 'top': BAR_TOP + 76, 'shown': shown, 
                          'closed': prop('silo.drop.closed'), 'id': list_id, 'liw': DROP_W - 32, 'lh': rows * DROP_ROW, 'back': back,
-                         'row': DROP_ROW, 'normal': entry(False), 'focused': entry(True), 'content': content, 'frames': frames,
+                         'row': DROP_ROW, 'normal': entry(False), 'focused': entry(True), 'content': content, 'frame': frame,
                          'to_rows': bar_down('                '), 'dwell': DROP_DWELL, 'cx': DROP_W // 2,
-                         'head_h': head_h, 'header': header if header is not None else '''
-            <control type="label">
-                <left>28</left><top>16</top><width>%d</width><height>40</height>
-                <aligny>center</aligny>
-                <font>silo_badge</font>
-                <textcolor>%s</textcolor>
-                <label>[UPPERCASE]%s[/UPPERCASE]</label>
-            </control>''' % (DROP_W - 56, HINT_DIM, heading)}
-
-
-def custom_submenu():
-    """A custom item's submenu (Skin Shortcuts' entries for the item selected
-    in the hidden menu list): the dropdown under the first custom item (their
-    places vary), shown while an item that has one has focus, entered with Down."""
-    x = bar_positions()[9005] + tab_width('requests') + BAR_GAP - 16
-    return dropdown(x, SUBMENU, 'SetFocus($INFO[%s])' % prop('silo.submenu.from'),
-                    '$INFO[Container(%d).ListItem.Label]' % SHORTCUTS, '<include>skinshortcuts-submenu</include>',
-                    # Shown while an item with a submenu has focus (Kodi can't focus a hidden
-                    # control), as the tabs' sections.
-                    ' | '.join(['Control.HasFocus(%d)' % SUBMENU] + [
-                        '[Control.HasFocus(%d) + String.IsEqual(%s,True)]' % (control_id, shortcut(slot, 'Property(hasSubmenu)'))
-                        for slot, control_id in enumerate(CUSTOM_IDS)]), 5, fit=True)
+                         'head_h': head_h, 'header': header}
 
 
 # A dropdown entry's icon: one chosen in the menu editor (siloIcon), the
@@ -1210,10 +1175,6 @@ DROP_ICON = '''    <variable name="SiloDropIcon">
         <value>silo/menu_default.png</value>
     </variable>
 '''
-SECTION_ICONS = {'Recommended': 'silo/menu_recommended.png', 'Browse': 'silo/menu_browse.png',
-                 'Collections': 'silo/menu_collections.png', 'Discover': 'silo/menu_recommended.png',
-                 'Recently Added': 'silo/menu_history.png',
-                 'Genres': 'silo/menu_default.png', 'Box Sets': 'silo/icon_versions.png'}
 
 
 COLLECTION_KEYS = ('collections', 'collection', 'genres')
@@ -1366,10 +1327,10 @@ REQUEST_SEARCH_W = 400
 
 
 def request_search_box(gid, tab, rows):
-    """Requests' search box, as the YouTube page's: the keyboard, then the
-    search page with Silo's titles to request alone (tools/build_search.py's
-    request-only mode); Back from there comes back here. In its own group
-    for the magnifier, so it has its own moves."""
+    """Requests' search box, as the YouTube page's: the search page with
+    Silo's titles to request alone (tools/build_search.py's request-only
+    mode), opening on its keyboard; Back from there comes back here. In its
+    own group for the magnifier, so it has its own moves."""
     box = gid * 10 + 9
     return '''
                 <control type="group" id="%(gbox)d">
@@ -1385,10 +1346,12 @@ def request_search_box(gid, tab, rows):
                         <texturefocus border="24" colordiffuse="%(text)s">silo/pill_24.png</texturefocus>
                         <texturenofocus border="24" colordiffuse="12FFFFFF">silo/pill_24.png</texturenofocus>
                         <onclick>SetProperty(silo.search.mode,requests,home)</onclick>
-                        <!-- A new search: the keyboard starts empty (the bar's Search reopens on the last). -->
+                        <!-- A new search: the search page opens on an empty keyboard (its onload
+                             asks while there are no words; the bar's Search reopens on the last).
+                             Not the keyboard here: Kodi checks all of a click's conditions before it
+                             runs any action, so a test after the keyboard saw the old words. -->
                         <onclick>Skin.Reset(silo.search)</onclick>
-                        <onclick>Skin.SetString(silo.search)</onclick>
-                        <onclick condition="!String.IsEmpty(Skin.String(silo.search))">ActivateWindow(1190)</onclick>
+                        <onclick>ActivateWindow(1190)</onclick>
                         <onleft>noop</onleft>
                         <onright>%(first)d</onright>
                         <onup>SetFocus(%(tab)d)</onup>
@@ -1473,7 +1436,6 @@ def collection_row(page, page_index):
     above = ' + '.join('!' + shown(k) for k in up)
     moves = first_visible('onup', up)
     moves += '\n                    <onup condition="%s">SetFocus(%d)</onup>' % (above, pills_id(page_index))
-    moves += '\n                    <onback>SetProperty(silo.drop.closed,%d,home)</onback>' % (9002 + page_index + 200)
     moves += '\n                    <onback>SetFocus(%d)</onback>' % (9002 + page_index)
     item_w, item_h = FAN_CARD_W + 40, FAN_CARD_H + 12 + 24
     return '''
@@ -1564,27 +1526,6 @@ def fan_row_card(focused, list_id_):
                                      'cy': FAN_CARD_H - 54, 'see_all': see_all}
 
 
-def sections_menus():
-    """The Movies and Series sections: Silo's dropdown under their tabs."""
-    out = ''
-    positions = bar_positions()
-    for index, page in enumerate(PAGES):
-        if page not in SECTIONS:
-            continue
-        tab_id = 9002 + index
-        items = ''
-        for label, path in SECTIONS[page]:
-            actions = section_actions(page, label, path)
-            items += '''
-                    <item>
-                        <label>%s</label>
-                        <icon>%s</icon>%s
-                    </item>''' % (label, SECTION_ICONS.get(label, ''),
-                                ''.join('\n                        <onclick>%s</onclick>' % a for a in actions))
-        out += dropdown(positions[tab_id] - 16, tab_id + 200, 'SetFocus(%d)' % tab_id, TAB_LABELS[page], items,
-                        'Control.HasFocus(%d) | Control.HasFocus(%d)' % (tab_id, tab_id + 200), len(SECTIONS[page]))
-    return out
-
 AVATAR_MENU = 9211
 PLUGIN_URL = 'plugin://plugin.video.kodiconnectforsilo/'
 # The avatar card's lists. Each has its own grid in Browse with its own path
@@ -1665,9 +1606,8 @@ def avatar_menu():
             </control>''' % {'hint': HINT_DIM, 'has_picture': has_picture, 'text': TEXT, 'initial': prop('silo.profile_initial'),
                              'picture': prop('silo.avatar'), 'name': prop('silo.profile_name'),
                              'server': prop('silo.server'), 'lw': DROP_W - 128, 'rule': DROP_W - 56}
-    return dropdown(1920 - SAFE_X - DROP_W, AVATAR_MENU, 'SetFocus(9011)', '', items,
-                    'Control.HasFocus(9011) | Control.HasFocus(%d)' % AVATAR_MENU, len(entries),
-                    header=header, head_h=110)
+    return dropdown(1920 - SAFE_X - DROP_W, AVATAR_MENU, 'SetFocus(9011)', items,
+                    'Control.HasFocus(9011) | Control.HasFocus(%d)' % AVATAR_MENU, len(entries), header, 110)
 
 
 def tab(control_id, page, page_index):
@@ -1684,7 +1624,7 @@ def tab(control_id, page, page_index):
                 <control type="image">
                     <width>%(width)d</width><height>60</height>
                     <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
-                    <visible>[%(selected)s | Control.HasFocus(%(menu)d)] + !Control.HasFocus(%(id)d)</visible>
+                    <visible>%(selected)s + !Control.HasFocus(%(id)d)</visible>
                 </control>
                 <control type="button" id="%(id)d">%(visible)s
                     <width>%(width)d</width><height>60</height>
@@ -1695,8 +1635,8 @@ def tab(control_id, page, page_index):
                     <focusedcolor>FF000000</focusedcolor>
                     <texturefocus border="30" colordiffuse="%(text)s">silo/pill.png</texturefocus>
                     <texturenofocus />
-%(open_sections)s%(preview_off)s                    <onclick%(unless_open)s>SetProperty(silo.page,%(page)s,home)</onclick>%(preview_on)s
-                    <onclick%(unless_open)s>ClearProperty(silo.row,home)</onclick>%(reset)s%(moves)s
+%(preview_off)s                    <onclick>SetProperty(silo.page,%(page)s,home)</onclick>%(preview_on)s
+                    <onclick>ClearProperty(silo.row,home)</onclick>%(reset)s%(moves)s
 %(focus_rows)s
                 </control>
             </control>''' % {'width': tab_width(page), 'visible': visible, 'group': control_id + 300,
@@ -1704,14 +1644,15 @@ def tab(control_id, page, page_index):
                             'reset': '\n                    <onclick>ClearProperty(silo.requests.view,home)</onclick>'
                             if page == 'requests' else '',
                             'selected': page_visible(page), 'id': control_id,
-                            # While focus is in its dropdown the tab keeps the
-                            # faint "selected" pill, as Silo's Apple TV app.
-                            'menu': control_id + 200 if page in SECTIONS else 0,
                             'label': TAB_LABELS[page],
                             'dim': TAB_DIM, 'text': TEXT, 'page': page,
                             'moves': bar_moves(control_id),
+                            # OK on the page already showing goes into its rows. On another page's
+                            # tab these don't apply (Kodi checks a click's conditions before
+                            # it sets the page, and the rows are hidden until drawn): the
+                            # first-row timer takes focus there, which ClearProperty(silo.row)
+                            # starts. The YouTube screen's bar presses a tab whose page is set.
                             'focus_rows': first_visible('onclick', page_rows(page_index, range(1, min(LOOKAHEAD, rows_of(PAGES[page_index])) + 1))),
-                            'unless_open': '',
                             # The TV page's preview: the TV tab starts the last channel
                             # watched (KodiConnectForSilo), any other tab stops it.
                             'preview_off': '' if page == 'tv' else
@@ -1719,8 +1660,7 @@ def tab(control_id, page, page_index):
                             # Unless Settings > Plays on opening says otherwise (TV_AUTOPLAY_LAST).
                             'preview_on': '\n                    <onclick condition="!Player.HasVideo + %s">'
                             'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_preview)</onclick>' % TV_AUTOPLAY_LAST
-                            if page == 'tv' else '',
-                            'open_sections': open_sections(page, control_id)}
+                            if page == 'tv' else ''}
 
 
 def youtube_tab():
@@ -1987,15 +1927,6 @@ TV_HERO = {'SiloTvLogo': '$INFO[Player.Icon]',
 # A TV card whose channel is the one playing (KodiConnectForSilo's tv.playing_id).
 TV_CARD_PLAYING = ('VideoPlayer.Content(LiveTV) + %s + !String.IsEmpty(ListItem.Property(home.tv.recent)) + '
                    'String.IsEqual(ListItem.Property(home.tv.recent),Window(Home).Property(silokodi.tv.playing_id))')
-
-
-def tv_backdrop():
-    """The TV page's backdrop, as Netflix's hero trailer: the channel playing
-    (the last watched starts as the page opens: the TV tab's tv_preview), in
-    the art's place, faded into the page as the art's mask fades it."""
-    # Since 2026-11-29 the channel plays in its Recent channels card, as Sky Stream's
-    # (tv_logo); the backdrop is the programme's picture (TV_HERO's SiloHeroArt).
-    return ''
 
 
 def hero_pill(control_id, label, icon, clicks, width, moves, visible=None):
@@ -2374,11 +2305,8 @@ def custom_tab_variables():
     for control_id in CUSTOM_IDS:
         out += ('    <variable name="SiloCustomTab%d">\n'
                 '        <value condition="String.IsEqual(%s,custom) + String.IsEqual(%s,%d)">26FFFFFF</value>\n'
-                # Its submenu has focus: the same faint pill.
-                '        <value condition="Control.HasFocus(%d) + String.IsEqual(%s,%d)">26FFFFFF</value>\n'
                 '        <value>00FFFFFF</value>\n    </variable>\n' % (control_id, prop('silo.page'),
-                                                                        prop('silo.custom.button'), control_id,
-                                                                        SUBMENU, prop('silo.submenu.from'), control_id))
+                                                                        prop('silo.custom.button'), control_id))
     return out
 
 
@@ -2450,7 +2378,7 @@ def build():
     tabs += icon_tab(9009, 'icons/settings.png', 'ActivateWindow(Settings)')
     # Estuary keeps the power menu on its home screen; this replaces it.
     tabs += icon_tab(9010, 'icons/power.png', 'ActivateWindow(ShutdownMenu)')
-    no_rows = ' + '.join('String.IsEmpty(%s)' % prop('silo.%s.count' % page) for page in ('home',))
+    no_rows = 'String.IsEmpty(%s)' % prop('silo.home.count')
     return '''<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated by tools/build_home.py: edit that, not this. -->
 <window>
@@ -2511,7 +2439,7 @@ def build():
                  (off with Look > Background drift: a still screen lets Kodi stop redrawing). -->
             <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
                        pulse="true" condition="!Skin.HasSetting(SkylineNoDrift)">Conditional</animation>
-        </control>%(tv_backdrop)s
+        </control>
 
         <!-- Marquee: never focusable; follows whichever card has focus (on
              Home, its first card until a row has focus). -->
@@ -2759,7 +2687,7 @@ def build():
        'splash': splash(), 'mpaa_badge': hero_badge('$VAR[SiloMpaa]', 34).replace(
            '<width>auto</width><height>34</height>', '<top>3</top><width>auto</width><height>34</height>', 1),
        'hero_buttons': HERO_BUTTONS, 'hero_buttons_xml': hero_buttons(), 'tv_hero': tv_hero(),
-       'tv_backdrop': tv_backdrop(), 'tv_playing': TV_PLAYING, 'tv_page': TV_PAGE,
+       'tv_playing': TV_PLAYING, 'tv_page': TV_PAGE,
        'quality_badges': ''.join(hero_badge('$VAR[SiloBadge%d]' % n, 36) for n in (1, 2, 3))}
 
 
@@ -2775,7 +2703,22 @@ HERO_TITLE_TERM = '[!String.IsEmpty(Container(%(r)d).ListItem.Property(home.dbid
 HERO_DV = {'SiloBadge%d' % n: ('badge%d' % n, 'dv') for n in (1, 2, 3)}
 
 
-HERO_STATIC = {'SiloHeroType': 'home.type', 'SiloHeroDbid': 'home.dbid', 'SiloHeroArt': 'home.art.fanart', 'SiloLogoArt': 'home.art.clearlogo', 'SiloTitle': 'home.hero.title', 'SiloMetaLine': 'home.hero.meta', 'SiloHeroFacts': 'home.hero.facts', 'SiloHeroImdb': 'home.rating.imdb', 'SiloHeroTmdb': 'home.rating.tmdb', 'SiloHeroRtCritic': 'home.rating.rtcritic', 'SiloPlot': 'home.plot', 'SiloDetail': 'home.hero.detail', 'SiloMpaa': 'home.mpaa', 'SiloHeroTint': 'home.tint', 'SiloBadge1': 'home.badge1', 'SiloBadge2': 'home.badge2', 'SiloBadge3': 'home.badge3'}
+HERO_STATIC = {'SiloHeroType': 'home.type', 'SiloHeroDbid': 'home.dbid', 'SiloHeroArt': 'home.art.fanart', 'SiloLogoArt': 'home.art.clearlogo', 'SiloTitle': 'home.hero.title', 'SiloHeroFacts': 'home.hero.facts', 'SiloHeroImdb': 'home.rating.imdb', 'SiloHeroTmdb': 'home.rating.tmdb', 'SiloHeroRtCritic': 'home.rating.rtcritic', 'SiloPlot': 'home.plot', 'SiloDetail': 'home.hero.detail', 'SiloMpaa': 'home.mpaa', 'SiloHeroTint': 'home.tint', 'SiloBadge1': 'home.badge1', 'SiloBadge2': 'home.badge2', 'SiloBadge3': 'home.badge3'}
+
+# Which rows each hero variable has entries for. The hero follows silo.row,
+# which only a row's own focus sets and every page switch clears, so a row's
+# entries only ever count on its own page. By default, every row's.
+# - Play's and More info's (4801, 4802: a label and what they open): those
+#   buttons get focus only by Up from a Home, Movies or Series row
+#   (HasSiloHeroTitle), so only those rows' entries, and none for a page's
+#   first card while no row has been chosen.
+HERO_BUTTON_VARIABLES = ('SiloHeroType', 'SiloHeroDbid', 'SiloHeroPlayLabel')
+# - The channel logo, shown only on the TV page: only the TV rows'.
+TV_PAGE_VARIABLES = ('SiloTvLogo',)
+# - The rest: all but the TV rows' when a TV card lacks the Home-card field
+#   the variable shows (drop_tv). The fields by variable; the status dot
+#   shows a request's status.
+HERO_FIELDS = dict({name: field[len('home.'):] for name, field in HERO_STATIC.items()}, SiloStatusDot='status.tint')
 
 HERO = [
     # The TV page's channel logo above its title: the focused card's channel
@@ -2978,11 +2921,30 @@ def hero_reason():
 RATING_ART = {'themoviedb': 'silotmdb', 'rottentomatoes': 'silortcritic'}
 
 
-def rt_marks(rows):
+def tv_rows():
+    """The TV page's rows. Their cards are all published: a label and the
+    home.* properties PAGE_FIELDS['tv'] names, nothing else."""
+    assert all(published('tv', slot) for slot in range(1, rows_of('tv') + 1))
+    return page_rows(PAGES.index('tv'), range(1, rows_of('tv') + 1))
+
+
+def drop_tv(field, rows, waiting):
+    """rows and waiting ([(condition, row id)], waiting_rows()) without the
+    TV rows if the TV page's cards lack Home-card field `field` (None: keep
+    them). A TV card has no silo.* properties, art, ratings or library
+    fields either, so without the field all its entries come out empty."""
+    if field is None or field in PAGE_FIELDS['tv']:
+        return rows, waiting
+    tv = set(tv_rows())
+    return [row_id for row_id in rows if row_id not in tv], [(c, row_id) for c, row_id in waiting if row_id not in tv]
+
+
+def rt_marks(rows, waiting):
     """The hero's Rotten Tomatoes picture: the critics' Fresh tomato or Rotten
     splat, by whether the remembered row's title scores 60% or more."""
     out = ''
     for name, score, art, fresh, rotten in RT_MARKS:
+        mark_rows, mark_waiting = drop_tv(score, rows, waiting)
         def values(condition, item):
             found = ''
             for source in ('Property(home.%s)' % score, 'Property(silo.%s)' % score, 'Art(%s)' % art):
@@ -2991,14 +2953,14 @@ def rt_marks(rows):
                 found += '        <value condition="%s + !String.IsEmpty(%s)">%s</value>\n' % (condition, value, rotten)
             return found
         out += '    <variable name="%s">\n' % name
-        for row_id in rows:
+        for row_id in mark_rows:
             out += values('String.IsEqual(%s,%d)' % (prop('silo.row'), row_id), 'Container(%d).ListItem' % row_id)
         for row in (1, 2):
             value = prop('silo.home.%d.1.%s' % (row, score))
             out += '        <value condition="%s + Integer.IsGreaterOrEqual(%s,60)">%s</value>\n' % (home_waiting(row), value, fresh)
             out += '        <value condition="%s + !String.IsEmpty(%s)">%s</value>\n' % (home_waiting(row), value, rotten)
-        for waiting, row_id in waiting_rows():
-            out += values(waiting, 'Container(%d).ListItem' % row_id)
+        for condition, row_id in mark_waiting:
+            out += values(condition, 'Container(%d).ListItem' % row_id)
         out += '    </variable>\n'
     return out
 
@@ -3008,6 +2970,9 @@ def variables():
             for slot in range(1, rows_of(page) + 1) for landscape in styles(page)]
     # The Collections rows: the hero shows the focused collection's name.
     hero_rows = rows + [collection_id(index) for index, page in enumerate(PAGES) if page in COLLECTION_PAGES]
+    # The rows whose Up reaches the hero's Play and More info.
+    button_rows = [row_id for page in HERO_PAGES for row_id in page_rows(PAGES.index(page), range(1, rows_of(page) + 1))]
+    waiting = waiting_rows()
     out = ('\n    <!-- Silo Skyline (tools/build_home.py) -->' + CARDS + custom_tab_variables() + DROP_ICON
            + request_pill_variables())
     for index, page in enumerate(PAGES):
@@ -3030,15 +2995,15 @@ def variables():
                     '!String.IsEmpty(Container(%(r)d).ListItem.Property(%(h)s)) | '
                     '!String.IsEmpty(Container(%(r)d).ListItem.%(n)s)]'
                     % {'r': row_id, 'p': item_property, 'h': home_property, 'n': native})
-        terms = ['[String.IsEqual(%s,%d) + %s]' % (prop('silo.row'), row_id, has(row_id)) for row_id in rows]
-        terms += ['[%s + %s]' % (waiting, has(row_id)) for waiting, row_id in waiting_rows()]
+        has_rows, has_waiting = drop_tv(home_property[5:], rows, waiting)
+        terms = ['[String.IsEqual(%s,%d) + %s]' % (prop('silo.row'), row_id, has(row_id)) for row_id in has_rows]
+        terms += ['[%s + %s]' % (condition, has(row_id)) for condition, row_id in has_waiting]
         terms += ['[%s + !String.IsEmpty(%s)]' % (home_waiting(row), prop('silo.home.%d.1.%s' % (row, home_property[5:])))
                   for row in (1, 2)]
         out += '    <expression name="Has%s">%s</expression>\n' % (name, ' | '.join(terms))
     # The hero shows a library title (its Play and More info apply), on Home, Movies or Series.
     hero_title = ' | '.join('[String.IsEqual(%s,%d) + [%s]]' % (prop('silo.row'), row_id, HERO_TITLE_TERM % {'r': row_id})
-                            for page in HERO_PAGES
-                            for row_id in page_rows(PAGES.index(page), range(1, rows_of(page) + 1)))
+                            for row_id in button_rows)
     out += '    <expression name="HasSiloHeroTitle">%s</expression>\n' % (hero_title or 'false')
     # The ratings' marks: Silo's score (a library item, or a Home card's), else
     # Kodi's own rating for an item it lists itself; never an episode's.
@@ -3052,15 +3017,24 @@ def variables():
                     '!String.IsEmpty(%(i)s.Property(%(h)s)) | !String.IsEmpty(%(i)s.Rating(%(k)s))%(x)s]]'
                     % {'i': item, 'p': item_property, 'h': home_property, 'k': kodi_rating,
                        'x': ' | !String.IsEmpty(%s.Art(%s))' % (item, art) if art else ''})
+        has_rows, has_waiting = drop_tv(home_property[5:], rows, waiting)
         terms = ['[String.IsEqual(%s,%d) + %s]' % (prop('silo.row'), row_id, has('Container(%d).ListItem' % row_id))
-                 for row_id in rows]
-        terms += ['[%s + %s]' % (waiting, has('Container(%d).ListItem' % row_id)) for waiting, row_id in waiting_rows()]
+                 for row_id in has_rows]
+        terms += ['[%s + %s]' % (condition, has('Container(%d).ListItem' % row_id)) for condition, row_id in has_waiting]
         terms += ['[%s + !String.IsEmpty(%s)]' % (home_waiting(row), prop('silo.home.%d.1.%s' % (row, home_property[5:])))
                   for row in (1, 2)]
         out += '    <expression name="Has%s">[%s] + %s</expression>\n' % (name, ' | '.join(terms), RATING_SHOWN[kodi_rating])
-    out += rt_marks(rows)
+    out += rt_marks(rows, waiting)
     out += EMPTY_HOME + hero_reason()
     for name, entries in HERO:
+        if name in HERO_BUTTON_VARIABLES:
+            name_rows, name_waiting = button_rows, []
+        elif name in TV_PAGE_VARIABLES:
+            tv = set(tv_rows())
+            name_rows = [row_id for row_id in hero_rows if row_id in tv]
+            name_waiting = [(condition, row_id) for condition, row_id in waiting if row_id in tv]
+        else:
+            name_rows, name_waiting = drop_tv(HERO_FIELDS.get(name), hero_rows, waiting)
         # A Home card (KodiConnectForSilo's published rows) carries its text ready.
         if name in HERO_DV:
             badge, dv = HERO_DV[name]
@@ -3071,14 +3045,15 @@ def variables():
         out += '    <variable name="%s">\n' % name
         if name in TV_HERO:  # the TV page: what's playing, till a card has focus
             out += '        <value condition="%s">%s</value>\n' % (TV_HERO_PLAYING, TV_HERO[name])
-        for row_id in hero_rows:
+        for row_id in name_rows:
             item = 'Container(%d).ListItem' % row_id
             mine = 'String.IsEqual(%s,%d)' % (prop('silo.row'), row_id)
             for condition, value in entries:
                 full = mine + (' + [%s]' % condition.replace('LI', item) if condition else '')
                 out += '        <value condition="%s">%s</value>\n' % (full, value.replace('LI', item))
         # Switching to Home clears the remembered row until the first row takes
-        # focus (a timer): show Home's first card meanwhile, not a black hero.
+        # focus (a timer): show Home's first card meanwhile, not a black hero
+        # (not for Play and More info, which can't have focus then).
         if name in HERO_DV:
             badge, dv = HERO_DV[name]
             for row in (1, 2):
@@ -3086,16 +3061,16 @@ def variables():
                                                   prop('silo.home.%d.1.%s' % (row, dv))):
                     out += '        <value condition="%s">%s</value>\n' % (
                         home_waiting(row) + (' + ' + condition if condition else ''), value)
-        elif name in HERO_STATIC:
+        elif name in HERO_STATIC and name not in HERO_BUTTON_VARIABLES:
             field = HERO_STATIC[name][len('home.'):]
             for row in (1, 2):
                 out += '        <value condition="%s">$INFO[%s]</value>\n' % (
                     home_waiting(row), prop('silo.home.%d.1.%s' % (row, field)))
         # Another page before a row has focus: its first loaded row's item.
-        for waiting, row_id in waiting_rows():
+        for shown_first, row_id in name_waiting:
             item = 'Container(%d).ListItem' % row_id
             for condition, value in entries:
-                full = waiting + (' + [%s]' % condition.replace('LI', item) if condition else '')
+                full = shown_first + (' + [%s]' % condition.replace('LI', item) if condition else '')
                 out += '        <value condition="%s">%s</value>\n' % (full, value.replace('LI', item))
         out += '    </variable>\n'
     return out + '    <!-- end Silo Skyline -->\n'

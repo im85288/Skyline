@@ -97,10 +97,13 @@ EPISODES_LEFT = (
 def episodes_left(right, y, indent=24):
     """Silo's watch-status corner on a started show: the episodes left in a
     dark disc where a watched title has its tick, a pill when the number is
-    wider. right: the disc's right edge."""
+    wider. right: the disc's right edge. One group per source, holding a
+    group per width: Kodi checks a hidden group's controls not at all, so a
+    card with no count costs two checks a frame, not eight."""
     pad = ' ' * indent
     groups = ''
     for count, shown in EPISODES_LEFT:
+        groups += '\n%(p)s<control type="group">\n%(p)s    <visible>%(shown)s</visible>' % {'p': pad, 'shown': shown}
         for width, digits in ((40, 'Integer.IsLess(%s,10)'),
                               (50, 'Integer.IsGreater(%s,9) + Integer.IsLess(%s,100)'),
                               (62, 'Integer.IsGreater(%s,99) + Integer.IsLess(%s,1000)'),
@@ -120,17 +123,17 @@ def episodes_left(right, y, indent=24):
 %(p)s        <textcolor>%(text)s</textcolor>
 %(p)s        <label>$INFO[%(count)s]</label>
 %(p)s    </control>
-%(p)s</control>''' % {'p': pad, 'x': right - width, 'y': y, 'w': width, 'text': TEXT, 'count': count,
-                       'visible': '%s + %s' % (shown, digits.replace('%s', count))}
+%(p)s</control>''' % {'p': pad + '    ', 'x': right - width, 'y': y, 'w': width, 'text': TEXT, 'count': count,
+                       'visible': digits.replace('%s', count)}
+        groups += '\n%s</control>' % pad
     return groups
 
 
-def watched_mark(width, height, mask, visible, focus='', indent=24, left=False):
-    """Every card's watched look, as Home's: the card dimmed (lifting while it
-    has focus) under Silo's tick disc in its top right corner. left: a show
-    card, which has its episodes left there while started."""
+def watched_veil(width, height, mask, visible, focus='', indent=24):
+    """A watched title's card, dimmed so what's left to watch stands out; it
+    lifts while the card has focus (focus: that condition)."""
     pad = ' ' * indent
-    veil = '''
+    return '''
 %(p)s<control type="image">
 %(p)s    <left>6</left><top>6</top>
 %(p)s    <width>%(w)d</width><height>%(h)d</height>
@@ -139,7 +142,14 @@ def watched_mark(width, height, mask, visible, focus='', indent=24, left=False):
 %(p)s    <animation effect="fade" time="160">VisibleChange</animation>
 %(p)s</control>''' % {'p': pad, 'w': width, 'h': height, 'mask': mask,
                        'v': '[%s]' % visible + (' + !%s' % focus if focus else '')}
-    return veil + watched_disc(width - 44, 16, visible, indent) + (episodes_left(width - 4, 16, indent) if left else '')
+
+
+def watched_mark(width, height, mask, visible, focus='', indent=24, left=False):
+    """Every card's watched look, as Home's: the card dimmed (watched_veil)
+    under Silo's tick disc in its top right corner. left: a show card, which
+    has its episodes left there while started."""
+    return (watched_veil(width, height, mask, visible, focus, indent) + watched_disc(width - 44, 16, visible, indent)
+            + (episodes_left(width - 4, 16, indent) if left else ''))
 
 
 def empty_message(x, y, width, heading, hint, visible, indent=8, align='left'):
