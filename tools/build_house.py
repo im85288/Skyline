@@ -27,6 +27,7 @@ PLAN_Y, PLAN_H = TOP_Y + TOP_H + GAP, 350      # the chart
 LOW_Y = PLAN_Y + PLAN_H + GAP                  # the tiles below
 LOW_H = 1016 - LOW_Y
 TILE_FILL = '14FFFFFF'  # 8% white, as the panel's tiles were
+SKY_VEIL = '8C000000'   # the weather background's veil (55% black): the sky shows, the tiles stay readable
 PAD = 24
 LINE_H = 32
 # The chart: the camera server draws it CHART_W x CHART_H, starting on a 3-hour mark and
@@ -218,6 +219,30 @@ def page():
             <left>0</left><top>0</top><width>1920</width><height>1080</height>
             <texture colordiffuse="SkylineBackground">colors/white.png</texture>
         </control>
+        <!-- The weather now as the page's sky (media/silo/sky, tools/make_sky.py; the add-on's
+             house.sky, by day or night), fading from one to the next, under a veil that keeps
+             the tiles readable: darker at the top (the heading) and towards the foot. -->
+        <control type="group">
+            <visible>%(sky_shown)s</visible>
+            <animation effect="fade" start="0" end="100" time="600">WindowOpen</animation>
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                <fadetime>900</fadetime>
+                <texture background="true">$INFO[%(sky)s,silo/sky/,.jpg]</texture>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                <texture colordiffuse="%(veil)s">colors/black.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>260</height>
+                <texture flipy="true" colordiffuse="99000000">silo/card_scrim.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left><top>640</top><width>1920</width><height>440</height>
+                <texture colordiffuse="80000000">silo/card_scrim.png</texture>
+            </control>
+        </control>
         <include content="SiloFrame">
             <param name="title">Home</param>
             <param name="sub">$INFO[%(updated)s,Updated ,]</param>
@@ -240,6 +265,7 @@ def page():
     </controls>
 </window>
 ''' % {'page': PAGE, 'focus': FOCUS, 'updated': prop('updated'),
+       'sky': prop('sky'), 'sky_shown': shown('sky'), 'veil': SKY_VEIL,
        # Under the heading: Home Assistant not answering, else anything needing attention, in amber.
        'notes': (label(170, 148, 1300, 36, "Home Assistant isn't answering: these may be old", 'silo_detail', AMBER,
                        visible(shown('error')))

@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Write media/silo/sky/<sky>.jpg: the Home page's weather backgrounds (KodiConnectForSilo's
+house.py names the one for the weather now, silokodi.house.sky; build_house.py shows it
+behind the page, under a veil, fading from one to the next).
+
+    uv run --with pillow --with numpy python3 tools/make_sky.py
+
+Drawn, not photographs: a sky's colours top to bottom, soft fractal clouds, and the
+sun's glow, the moon and stars, rain, snow, fog or a storm's light. Each sky is drawn
+by day and by night (the add-on chooses by the sunrise and sunset). Fixed seeds, so a
+rebuild draws the same pictures.
+"""
+import os
+
+import numpy as np
+from PIL import Image, ImageFilter
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'media', 'silo', 'sky')
+W, H = 1920, 1080
+
+# Each sky: (top colour, bottom colour) by day and by night, clouds (cover 0-1, brightness by
+# day and night), and what falls or shines.
+SKIES = {
+    'clear':  {'day': ((38, 94, 168), (132, 182, 222)), 'night': ((6, 10, 26), (22, 36, 70)),
+               'cover': 0.0, 'sun': True, 'stars': True},
+    'partly': {'day': ((46, 100, 168), (140, 184, 220)), 'night': ((8, 12, 28), (26, 38, 66)),
+               'cover': 0.42, 'cloud': (236, 88), 'sun': True, 'stars': True},
+    'cloudy': {'day': ((92, 104, 122), (150, 160, 172)), 'night': ((16, 19, 26), (38, 42, 52)),
+               'cover': 0.85, 'cloud': (196, 60)},
+    'rain':   {'day': ((66, 76, 92), (112, 122, 136)), 'night': ((12, 14, 20), (30, 34, 44)),
+               'cover': 0.9, 'cloud': (150, 48), 'rain': 1.0},
+    'pouring': {'day': ((50, 58, 72), (92, 100, 114)), 'night': ((8, 10, 16), (24, 28, 36)),
+                'cover': 0.95, 'cloud': (124, 40), 'rain': 2.0},
+    'storm':  {'day': ((36, 38, 56), (78, 76, 96)), 'night': ((8, 8, 18), (26, 24, 40)),
+               'cover': 0.95, 'cloud': (110, 36), 'rain': 1.4, 'flash': True},
+    'snow':   {'day': ((150, 162, 178), (206, 214, 224)), 'night': ((20, 24, 34), (52, 58, 72)),
+               'cover': 0.8, 'cloud': (226, 80), 'snow': True},
+    'fog':    {'day': ((150, 156, 162), (186, 190, 194)), 'night': ((30, 32, 36), (58, 60, 64)),
+               'cover': 0.5, 'cloud': (210, 74), 'fog': True},
+}
+
+
+def gradient(top, bottom):
+    t = np.linspace(0, 1, H)[:, None, None]
+    return np.array(top, float)[None, None] * (1 - t) + np.array(bottom, float)[None, None] * t * np.ones((1, W, 1))
+
+
+def noise(rng, scale_px, octaves=5):
+    """Soft fractal noise 0-1, feature size about scale_px."""
+    total, weight, amp = np.zeros((H, W)), 0.0, 1.0
+    size = scale_px
+    for _ in range(octaves):
+        gw, gh = max(2, int(W / size) + 2), max(2, int(H / size) + 2)
+        grid = Image.fromarray((rng.random((gh, gw)) * 255).astype(np.uint8))
+        layer = np.asarray(grid.resize((W, H), Image.BICUBIC), float) / 255
+        total += layer * amp
+        weight += amp
+        amp *= 0.5
+        size = max(4, size / 2)
+    return total / weight
+
+
+def blur(a, radius):
+    img = Image.fromarray(np.clip(a * 255, 0, 255).astype(np.uint8))
+    return np.asarray(img.filter(ImageFilter.GaussianBlur(radius)), float) / 255
+
+
+def draw(name, sky, night, seed):
+    rng = np.random.default_rng(seed)
+    img = gradient(*sky['night' if night else 'day'])
+    yy, xx = np.mgrid[0:H, 0:W]
+    if sky.get('sun') and not night:
+        # The sun's glow, top middle: the open space between the page's heading and the weather.
+        d = np.hypot(xx - W * 0.5, yy - H * 0.075) / W
+        glow = np.exp(-(d / 0.22) ** 2)
+        img += glow[..., None] * np.array([90, 70, 30])[None, None]
+        img += (np.exp(-(d / 0.035) ** 2))[..., None] * np.array([120, 110, 80])[None, None]
+    if sky.get('stars') and night:
+        stars = np.zeros((H, W))
+        n = 900
+        sx, sy = rng.integers(0, W, n), rng.integers(0, int(H * 0.75), n)
+        stars[sy, sx] = rng.random(n) ** 3
+        stars = np.maximum(stars, blur(stars, 1.2) * 3)
+        img += stars[..., None] * 200
+        # The moon, top middle (as the sun), with a halo.
+        d = np.hypot(xx - W * 0.5, yy - H * 0.075)
+        img += (np.exp(-(d / 170) ** 2) * 0.25)[..., None] * np.array([120, 130, 160])[None, None]
+        img += np.clip((38 - d) / 3, 0, 1)[..., None] * np.array([150, 150, 140])[None, None]
+    cover = sky.get('cover', 0)
+    if cover:
+        n = noise(rng, 520) * 0.75 + noise(rng, 180, 3) * 0.25
+        # More cloud higher up; thresholded softly by the cover.
+        n = n + (1 - yy / H) * 0.12
+        threshold = np.quantile(n, 1 - cover)
+        mass = np.clip((n - threshold) / 0.12, 0, 1) ** 1.2
+        shade = blur(np.clip(n - threshold, 0, 0.3) / 0.3, 18)  # thicker cloud a little darker underneath
+        bright = sky['cloud'][1 if night else 0]
+        colour = bright * (1 - 0.28 * shade)
+        img = img * (1 - mass[..., None] * 0.9) + (colour * mass)[..., None] * 0.9
+    if sky.get('fog'):
+        bands = blur(noise(rng, 900, 3), 30)
+        haze = (0.35 + 0.4 * (yy / H)) * (0.6 + 0.4 * bands)
+        base = 200 if not night else 70
+        img = img * (1 - haze[..., None]) + base * haze[..., None]
+    if sky.get('rain'):
+        layer = Image.new('L', (W, H), 0)
+        px = layer.load()
+        count = int(2600 * sky['rain'])
+        for _ in range(count):
+            x, y = int(rng.integers(0, W)), int(rng.integers(0, H))
+            length, b = int(rng.integers(18, 46)), int(rng.integers(60, 150))
+            for k in range(length):
+                xi, yi = x - k // 4, y + k
+                if 0 <= xi < W and 0 <= yi < H:
+                    px[xi, yi] = max(px[xi, yi], b)
+        streaks = np.asarray(layer.filter(ImageFilter.GaussianBlur(0.8)), float) / 255
+        img += streaks[..., None] * (110 if not night else 70)
+    if sky.get('snow'):
+        flakes = np.zeros((H, W))
+        n = 2200
+        fx, fy = rng.integers(0, W, n), rng.integers(0, H, n)
+        flakes[fy, fx] = 0.4 + rng.random(n) * 0.6
+        flakes = blur(flakes, 1.6) * 9 + blur(flakes, 4) * 6
+        img += np.clip(flakes, 0, 1)[..., None] * (230 if not night else 170)
+    if sky.get('flash'):
+        d = np.hypot(xx - W * 0.5, yy - H * 0.15) / W
+        img += (np.exp(-(d / 0.3) ** 2) * (0.35 if night else 0.25))[..., None] * np.array([150, 150, 210])[None, None]
+    # A little grain so the gradients don't band on the TV.
+    img += rng.normal(0, 1.6, img.shape)
+    out = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+    out.save(os.path.join(OUT, '%s-%s.jpg' % (name, 'night' if night else 'day')), quality=82, optimize=True)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for k, (name, sky) in enumerate(SKIES.items()):
+        for night in (False, True):
+            draw(name, sky, night, 1000 + 2 * k + night)
+            print('Wrote media/silo/sky/%s-%s.jpg' % (name, 'night' if night else 'day'))
+
+
+if __name__ == '__main__':
+    main()
