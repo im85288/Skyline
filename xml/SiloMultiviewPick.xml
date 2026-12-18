@@ -49,21 +49,21 @@
                 <scrolltime>200</scrolltime>
                 <itemlayout height="104" width="560">
                     <control type="image">
-                        <left>20</left><top>30</top><width>112</width><height>44</height>
-                        <aspectratio>keep</aspectratio>
+                        <left>24</left><top>30</top><width>150</width><height>44</height>
+                        <aspectratio align="left">keep</aspectratio>
                         <texture background="true">$INFO[ListItem.Icon]</texture>
                     </control>
                     <control type="label">
-                        <left>156</left><top>14</top><width>324</width><height>40</height>
+                        <left>194</left><top>14</top><width>290</width><height>40</height>
                         <aligny>center</aligny>
                         <font>silo_meta</font>
-                        <textcolor>FFEDEDED</textcolor>
+                        <textcolor>C8EDEDED</textcolor>
                         <selectedcolor>selected</selectedcolor>
                         <scroll>false</scroll>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>156</left><top>54</top><width>324</width><height>34</height>
+                        <left>194</left><top>54</top><width>290</width><height>34</height>
                         <aligny>center</aligny>
                         <font>silo_detail</font>
                         <textcolor>99EDEDED</textcolor>
@@ -83,42 +83,60 @@
                     </control>
                 </itemlayout>
                 <focusedlayout height="104" width="560">
-                    <control type="image">
-                        <top>4</top><width>560</width><height>96</height>
-                        <texture border="20" colordiffuse="SkylineFocus">silo/card_landscape_mask.png</texture>
+                    <!-- The mini guide's card (Live TV's raised glass, tools/glass.py). -->
+                    <control type="group">
                         <animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
+                        <control type="group">
+                            <left>0</left><top>4</top>
+                            <control type="image">
+                                <left>-2</left><top>-2</top><width>564</width><height>100</height>
+                                <texture border="8" colordiffuse="8C000000">silo/guide_rim.png</texture>
+                            </control>
+                            <control type="image">
+                                <width>560</width><height>96</height>
+                                <texture border="8" colordiffuse="SkylineLiveGlass">silo/guide_cell.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>3</left><top>3</top><width>554</width><height>40</height>
+                                <texture flipy="true" colordiffuse="1AFFFFFF">silo/scrim_bottom_white.png</texture>
+                            </control>
+                            <control type="image">
+                                <width>560</width><height>96</height>
+                                <texture border="8" colordiffuse="B3E6EEFF">silo/guide_rim.png</texture>
+                            </control>
+                        </control>
                     </control>
                     <control type="image">
-                        <left>20</left><top>30</top><width>112</width><height>44</height>
-                        <aspectratio>keep</aspectratio>
+                        <left>24</left><top>30</top><width>150</width><height>44</height>
+                        <aspectratio align="left">keep</aspectratio>
                         <texture background="true">$INFO[ListItem.Icon]</texture>
                     </control>
                     <control type="label">
-                        <left>156</left><top>14</top><width>324</width><height>40</height>
+                        <left>194</left><top>14</top><width>290</width><height>40</height>
                         <aligny>center</aligny>
                         <font>silo_meta</font>
-                        <textcolor>SkylineFocusText</textcolor>
-                        <selectedcolor>SkylineFocusText</selectedcolor>
+                        <textcolor>FFEDEDED</textcolor>
+                        <selectedcolor>selected</selectedcolor>
                         <scroll>true</scroll><scrollsuffix>     ·     </scrollsuffix>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>156</left><top>54</top><width>324</width><height>34</height>
+                        <left>194</left><top>54</top><width>290</width><height>34</height>
                         <aligny>center</aligny>
                         <font>silo_detail</font>
-                        <textcolor>SkylineFocusTextDim</textcolor>
-                        <selectedcolor>SkylineFocusTextDim</selectedcolor>
+                        <textcolor>B3EDEDED</textcolor>
+                        <selectedcolor>selected</selectedcolor>
                         <label>$INFO[ListItem.Label2]</label>
                     </control>
                     <control type="image">
                         <left>500</left><top>32</top><width>40</width><height>40</height>
                         <aspectratio>keep</aspectratio>
-                        <texture colordiffuse="SkylineFocusText">silo/check.png</texture>
+                        <texture colordiffuse="FFEDEDED">silo/check.png</texture>
                         <visible>ListItem.IsSelected</visible>
                     </control>
                     <control type="image">
                         <left>500</left><top>32</top><width>40</width><height>40</height>
-                        <texture colordiffuse="80000000">silo/pill_ring.png</texture>
+                        <texture colordiffuse="80FFFFFF">silo/pill_ring.png</texture>
                         <visible>!ListItem.IsSelected</visible>
                     </control>
                 </focusedlayout>

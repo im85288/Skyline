@@ -84,29 +84,82 @@
 				<pagecontrol>61</pagecontrol>
 				<scrolltime>200</scrolltime>
 				<itemlayout height="104" width="560">
-					<include content="SiloSelectDetailedRow">
-						<param name="title_color" value="FFEDEDED" />
-						<param name="sub_color" value="99EDEDED" />
-						<param name="scroll" value="false" />
-						<param name="selected_color" value="selected" />
-					</include>
+					<control type="group">
+						<visible>!Window.IsVisible(1179)</visible>
+						<include content="SiloSelectDetailedRow">
+							<param name="title_color" value="FFEDEDED" />
+							<param name="sub_color" value="99EDEDED" />
+							<param name="scroll" value="false" />
+							<param name="selected_color" value="selected" />
+						</include>
+					</control>
+					<control type="group">
+						<visible>Window.IsVisible(1179)</visible>
+						<include content="SiloSelectLiveRow">
+							<param name="title_color" value="C8EDEDED" />
+							<param name="sub_color" value="99EDEDED" />
+							<param name="scroll" value="false" />
+						</include>
+					</control>
 				</itemlayout>
 				<focusedlayout height="104" width="560">
-					<control type="image">
-						<left>0</left>
-						<top>4</top>
-						<width>560</width>
-						<height>96</height>
-						<texture border="20" colordiffuse="SkylineFocus">silo/card_landscape_mask.png</texture>
-						<animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
+					<control type="group">
+						<visible>!Window.IsVisible(1179)</visible>
+						<control type="image">
+							<left>0</left>
+							<top>4</top>
+							<width>560</width>
+							<height>96</height>
+							<texture border="20" colordiffuse="SkylineFocus">silo/card_landscape_mask.png</texture>
+							<animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
+						</control>
+						<include content="SiloSelectDetailedRow">
+							<param name="title_color" value="SkylineFocusText" />
+							<param name="sub_color" value="SkylineFocusTextDim" />
+							<param name="scroll" value="true" />
+							<!-- The current choice (Kodi's "selected", gold) on the white focus: the focus text. -->
+							<param name="selected_color" value="SkylineFocusText" />
+						</include>
 					</control>
-					<include content="SiloSelectDetailedRow">
-						<param name="title_color" value="SkylineFocusText" />
-						<param name="sub_color" value="SkylineFocusTextDim" />
-						<param name="scroll" value="true" />
-						<!-- The current choice (Kodi's "selected", gold) on the white focus: the focus text. -->
-						<param name="selected_color" value="SkylineFocusText" />
-					</include>
+					<!-- Over Multiview (a tile's menu): Live TV's mini guide card, its raised glass
+					     (tools/glass.py: a dark hairline, the frosted fill, a glow down from the top,
+					     a bright rim), the row's text white on it. -->
+					<control type="group">
+						<visible>Window.IsVisible(1179)</visible>
+						<control type="group">
+							<top>4</top>
+							<animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
+							<control type="image">
+								<left>-2</left>
+								<top>-2</top>
+								<width>564</width>
+								<height>100</height>
+								<texture border="8" colordiffuse="8C000000">silo/guide_rim.png</texture>
+							</control>
+							<control type="image">
+								<width>560</width>
+								<height>96</height>
+								<texture border="8" colordiffuse="SkylineLiveGlass">silo/guide_cell.png</texture>
+							</control>
+							<control type="image">
+								<left>3</left>
+								<top>3</top>
+								<width>554</width>
+								<height>40</height>
+								<texture flipy="true" colordiffuse="1AFFFFFF">silo/scrim_bottom_white.png</texture>
+							</control>
+							<control type="image">
+								<width>560</width>
+								<height>96</height>
+								<texture border="8" colordiffuse="B3E6EEFF">silo/guide_rim.png</texture>
+							</control>
+						</control>
+						<include content="SiloSelectLiveRow">
+							<param name="title_color" value="FFEDEDED" />
+							<param name="sub_color" value="B3EDEDED" />
+							<param name="scroll" value="true" />
+						</include>
+					</control>
 				</focusedlayout>
 			</control>
 			<control type="scrollbar" id="61">
@@ -200,34 +253,72 @@
 			</include>
 		</control>
 	</include>
+	<!-- A row as Live TV's mini guide's (a Multiview tile's menu): a channel's logo
+	     150 wide, its name and what's on after it; a row without a logo, its text alone. -->
+	<include name="SiloSelectLiveRow">
+		<control type="image">
+			<left>24</left>
+			<top>30</top>
+			<width>150</width>
+			<height>44</height>
+			<aspectratio align="left">keep</aspectratio>
+			<texture background="true">$INFO[ListItem.Icon]</texture>
+			<visible>!String.IsEmpty(ListItem.Icon)</visible>
+		</control>
+		<control type="group">
+			<left>24</left>
+			<visible>String.IsEmpty(ListItem.Icon)</visible>
+			<include content="SiloSelectDetailedText">
+				<param name="title_color" value="$PARAM[title_color]" />
+				<param name="sub_color" value="$PARAM[sub_color]" />
+				<param name="scroll" value="$PARAM[scroll]" />
+				<param name="selected_color" value="selected" />
+				<param name="width" value="512" />
+			</include>
+		</control>
+		<control type="group">
+			<left>194</left>
+			<visible>!String.IsEmpty(ListItem.Icon)</visible>
+			<include content="SiloSelectDetailedText">
+				<param name="title_color" value="$PARAM[title_color]" />
+				<param name="sub_color" value="$PARAM[sub_color]" />
+				<param name="scroll" value="$PARAM[scroll]" />
+				<param name="selected_color" value="selected" />
+				<param name="width" value="342" />
+			</include>
+		</control>
+	</include>
 	<include name="SiloSelectDetailedText">
-		<control type="label">
-			<left>0</left>
-			<top>14</top>
-			<width>420</width>
-			<height>40</height>
-			<font>silo_meta</font>
-			<aligny>center</aligny>
-			<scroll>$PARAM[scroll]</scroll>
-			<scrollsuffix>     ·     </scrollsuffix>
-			<textcolor>$PARAM[title_color]</textcolor>
-			<selectedcolor>$PARAM[selected_color]</selectedcolor>
-			<label>$INFO[ListItem.Label]</label>
-		</control>
-		<control type="label">
-			<left>0</left>
-			<top>54</top>
-			<width>420</width>
-			<height>36</height>
-			<font>silo_detail</font>
-			<aligny>center</aligny>
-			<scroll>$PARAM[scroll]</scroll>
-			<textcolor>$PARAM[sub_color]</textcolor>
-			<!-- Its own colour on the current choice's row (Kodi marks it selected), not Defaults.xml's amber. -->
-			<selectedcolor>$PARAM[sub_color]</selectedcolor>
-			<label>$INFO[ListItem.Label2]</label>
-			<visible>!String.IsEqual(ListItem.Label2,folder)</visible>
-		</control>
+		<param name="width" default="420" />
+		<definition>
+			<control type="label">
+				<left>0</left>
+				<top>14</top>
+				<width>$PARAM[width]</width>
+				<height>40</height>
+				<font>silo_meta</font>
+				<aligny>center</aligny>
+				<scroll>$PARAM[scroll]</scroll>
+				<scrollsuffix>     ·     </scrollsuffix>
+				<textcolor>$PARAM[title_color]</textcolor>
+				<selectedcolor>$PARAM[selected_color]</selectedcolor>
+				<label>$INFO[ListItem.Label]</label>
+			</control>
+			<control type="label">
+				<left>0</left>
+				<top>54</top>
+				<width>$PARAM[width]</width>
+				<height>36</height>
+				<font>silo_detail</font>
+				<aligny>center</aligny>
+				<scroll>$PARAM[scroll]</scroll>
+				<textcolor>$PARAM[sub_color]</textcolor>
+				<!-- Its own colour on the current choice's row (Kodi marks it selected), not Defaults.xml's amber. -->
+				<selectedcolor>$PARAM[sub_color]</selectedcolor>
+				<label>$INFO[ListItem.Label2]</label>
+				<visible>!String.IsEqual(ListItem.Label2,folder)</visible>
+			</control>
+		</definition>
 	</include>
 	<include name="GameDialogSelectSaveLayout">
 		<control type="group">

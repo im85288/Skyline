@@ -27,7 +27,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from glass import GLASS_TEXT  # noqa: E402
+from glass import GLASS_TEXT, raised_glass  # noqa: E402
 from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM  # noqa: E402
 
 PAGE = 1179
@@ -398,19 +398,21 @@ def page():
 
 
 def picker_row(focused):
-    """A channel in the list: its logo, name and what's on, and a tick (or an empty ring)."""
+    """A channel in the list, as a row of Live TV's mini guide: its logo, name and
+    what's on, and a tick (or an empty ring); focused, raised into the mini guide's
+    glass card (its text white, the rest softer)."""
     if focused:
-        title, sub, mark, ring = 'SkylineFocusText', 'SkylineFocusTextDim', 'SkylineFocusText', '80000000'
+        title, sub, mark, ring = TEXT, 'B3EDEDED', TEXT, '80FFFFFF'
     else:
-        title, sub, mark, ring = TEXT, '99EDEDED', TEXT, '66FFFFFF'
+        title, sub, mark, ring = 'C8EDEDED', '99EDEDED', TEXT, '66FFFFFF'
     return '''
                     <control type="image">
-                        <left>20</left><top>30</top><width>112</width><height>44</height>
-                        <aspectratio>keep</aspectratio>
+                        <left>24</left><top>30</top><width>150</width><height>44</height>
+                        <aspectratio align="left">keep</aspectratio>
                         <texture background="true">$INFO[ListItem.Icon]</texture>
                     </control>
                     <control type="label">
-                        <left>156</left><top>14</top><width>324</width><height>40</height>
+                        <left>194</left><top>14</top><width>290</width><height>40</height>
                         <aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>%(title)s</textcolor>
@@ -419,7 +421,7 @@ def picker_row(focused):
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>156</left><top>54</top><width>324</width><height>34</height>
+                        <left>194</left><top>54</top><width>290</width><height>34</height>
                         <aligny>center</aligny>
                         <font>silo_detail</font>
                         <textcolor>%(sub)s</textcolor>
@@ -438,9 +440,8 @@ def picker_row(focused):
                         <visible>!ListItem.IsSelected</visible>
                     </control>''' % {'title': title, 'sub': sub, 'mark': mark, 'ring': ring,
                                      'scroll': 'true' if focused else 'false',
-                                     # Ticked: Kodi's gold, as its own list; on the white focus, the focus text.
-                                     'title_ticked': title if focused else 'selected',
-                                     'sub_ticked': sub if focused else 'selected'}
+                                     # Ticked: Kodi's gold, as its own list (it reads on the glass card too).
+                                     'title_ticked': 'selected', 'sub_ticked': 'selected'}
 
 
 def picker():
@@ -496,10 +497,9 @@ def picker():
                 <itemlayout height="104" width="560">%(row)s
                 </itemlayout>
                 <focusedlayout height="104" width="560">
-                    <control type="image">
-                        <top>4</top><width>560</width><height>96</height>
-                        <texture border="20" colordiffuse="SkylineFocus">silo/card_landscape_mask.png</texture>
-                        <animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
+                    <!-- The mini guide's card (Live TV's raised glass, tools/glass.py). -->
+                    <control type="group">
+                        <animation effect="fade" start="100" end="50" time="0">UnFocus</animation>%(card)s
                     </control>%(focused_row)s
                 </focusedlayout>
             </control>
@@ -526,7 +526,8 @@ def picker():
     </controls>
 </window>
 ''' % {'list': PICK_LIST, 'done': PICK_DONE, 'bar': PICK_BAR, 'buttons': PICK_BUTTONS, 'text': TEXT,
-       'dim': TEXT_DIM, 'amber': AMBER, 'glass': GLASS_TEXT, 'row': picker_row(False), 'focused_row': picker_row(True)}
+       'dim': TEXT_DIM, 'amber': AMBER, 'glass': GLASS_TEXT,
+       'card': raised_glass(0, 4, 560, 96, indent='                        '), 'row': picker_row(False), 'focused_row': picker_row(True)}
 
 
 if __name__ == '__main__':
