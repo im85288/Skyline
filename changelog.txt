@@ -1,3 +1,10 @@
+[B]0.63.0[/B]
+• Home page: the weather now as its background, a drawn sky by day or night (clear, cloud, rain, storm, snow, fog)
+• Home page: a drawn house in the middle with moving lines for the power flowing now, from the panels, the battery or the grid, to the heat pump and the car; tiles each side for solar, the home, heating, the car, what Predbat does now and next, the battery and the grid (Predbat's plan chart is gone)
+• Cameras page: the same sky behind the cameras, their tiles rounded over it (with the camera server's update)
+• Cameras page: a strip under the cameras: the weather, the front door's lock (amber unless locked), the doorbell's last ring, the last person seen and the last motion
+• Needs KodiConnectForSilo 0.67.0
+
 [B]0.62.0[/B]
 • Multiview: Menu or a long OK on a tile opens its own list: Full screen, Remove this channel, or another channel for that tile only (the others keep playing)
 • Multiview: a Live now button next to Channels ticks the live matches on now, your team's first; Spotlight with your team big when they're playing
