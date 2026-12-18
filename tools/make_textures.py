@@ -14,19 +14,24 @@ SUB = 4  # supersampling per axis for smooth edges
 
 
 def write_png(name, width, height, alpha_at, rgb=(255, 255, 255)):
-    """alpha_at(x, y) gives a pixel's alpha, or (alpha, (r, g, b)) to colour it too."""
-    rows = []
+    """alpha_at(x, y) gives a pixel's alpha, or (alpha, (r, g, b)) to colour it too.
+    A texture white all over (most are: the skin colours them) is written as grey and
+    alpha (PNG colour type 4), half the data; Kodi decodes it to the same pixels."""
+    pixels = []
     for y in range(height):
-        row = bytearray([0])
         for x in range(width):
             value = alpha_at(x + 0.5, y + 0.5)
             alpha, colour = value if isinstance(value, tuple) else (value, rgb)
-            row += bytes(colour) + bytes([max(0, min(255, int(alpha * 255 + 0.5)))])
-        rows.append(bytes(row))
+            pixels.append((bytes(colour), max(0, min(255, int(alpha * 255 + 0.5)))))
+    white = all(colour == b'\xff\xff\xff' for colour, _ in pixels)
+
+    def pixel(colour, alpha):
+        return bytes([255, alpha]) if white else colour + bytes([alpha])
+    rows = [b'\x00' + b''.join(pixel(*p) for p in pixels[y * width:(y + 1) * width]) for y in range(height)]
 
     def chunk(tag, data):
         return struct.pack('>I', len(data)) + tag + data + struct.pack('>I', zlib.crc32(tag + data) & 0xffffffff)
-    data = (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 6, 0, 0, 0))
+    data = (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 4 if white else 6, 0, 0, 0))
             + chunk(b'IDAT', zlib.compress(b''.join(rows), 9)) + chunk(b'IEND', b''))
     with open(os.path.join(OUT, name), 'wb') as handle:
         handle.write(data)
