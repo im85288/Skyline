@@ -983,7 +983,8 @@ def bar_moves(control_id, down=None, menu=None):
         out += '\n                    <ondown condition="!%s">%s</ondown>' % (closed, down)
     else:
         out += ('\n                    <ondown>%s</ondown>' % down) if down else bar_down('                    ')
-    # Last, so the conditions before it still see a dropdown Back closed.
+    # Kodi checks every condition of a key's actions before it runs any of
+    # them, so this can go anywhere: the moves above still see Back's close.
     out += '\n                    <ondown>%s</ondown>' % clear
     index = BAR_ORDER.index(control_id)
     for action, neighbours in (('onright', BAR_ORDER[index + 1:]), ('onleft', BAR_ORDER[:index][::-1])):
@@ -1366,10 +1367,10 @@ REQUEST_SEARCH_W = 400
 
 
 def request_search_box(gid, tab, rows):
-    """Requests' search box, as the YouTube page's: the keyboard, then the
-    search page with Silo's titles to request alone (tools/build_search.py's
-    request-only mode); Back from there comes back here. In its own group
-    for the magnifier, so it has its own moves."""
+    """Requests' search box, as the YouTube page's: the search page with
+    Silo's titles to request alone (tools/build_search.py's request-only
+    mode), opening on its keyboard; Back from there comes back here. In its
+    own group for the magnifier, so it has its own moves."""
     box = gid * 10 + 9
     return '''
                 <control type="group" id="%(gbox)d">
@@ -1385,10 +1386,12 @@ def request_search_box(gid, tab, rows):
                         <texturefocus border="24" colordiffuse="%(text)s">silo/pill_24.png</texturefocus>
                         <texturenofocus border="24" colordiffuse="12FFFFFF">silo/pill_24.png</texturenofocus>
                         <onclick>SetProperty(silo.search.mode,requests,home)</onclick>
-                        <!-- A new search: the keyboard starts empty (the bar's Search reopens on the last). -->
+                        <!-- A new search: the search page opens on an empty keyboard (its onload
+                             asks while there are no words; the bar's Search reopens on the last).
+                             Not the keyboard here: Kodi checks all of a click's conditions before it
+                             runs any action, so a test after the keyboard saw the old words. -->
                         <onclick>Skin.Reset(silo.search)</onclick>
-                        <onclick>Skin.SetString(silo.search)</onclick>
-                        <onclick condition="!String.IsEmpty(Skin.String(silo.search))">ActivateWindow(1190)</onclick>
+                        <onclick>ActivateWindow(1190)</onclick>
                         <onleft>noop</onleft>
                         <onright>%(first)d</onright>
                         <onup>SetFocus(%(tab)d)</onup>

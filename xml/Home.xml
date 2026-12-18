@@ -8313,10 +8313,12 @@
                         <texturefocus border="24" colordiffuse="SkylineFocus">silo/pill_24.png</texturefocus>
                         <texturenofocus border="24" colordiffuse="12FFFFFF">silo/pill_24.png</texturenofocus>
                         <onclick>SetProperty(silo.search.mode,requests,home)</onclick>
-                        <!-- A new search: the keyboard starts empty (the bar's Search reopens on the last). -->
+                        <!-- A new search: the search page opens on an empty keyboard (its onload
+                             asks while there are no words; the bar's Search reopens on the last).
+                             Not the keyboard here: Kodi checks all of a click's conditions before it
+                             runs any action, so a test after the keyboard saw the old words. -->
                         <onclick>Skin.Reset(silo.search)</onclick>
-                        <onclick>Skin.SetString(silo.search)</onclick>
-                        <onclick condition="!String.IsEmpty(Skin.String(silo.search))">ActivateWindow(1190)</onclick>
+                        <onclick>ActivateWindow(1190)</onclick>
                         <onleft>noop</onleft>
                         <onright>46030</onright>
                         <onup>SetFocus(9005)</onup>
