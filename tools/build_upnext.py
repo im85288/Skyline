@@ -297,7 +297,7 @@ def popup(still_watching):
             <control type="image">
                 <left>%(x)d</left><top>%(pane_top)d</top>
                 <width>%(pane_w)d</width><height>%(pane_h)d</height>
-                <texture border="14" colordiffuse="29FFFFFF">silo/card_landscape_focus.png</texture>
+                <texture border="24" colordiffuse="29FFFFFF">silo/card_landscape_focus.png</texture>
             </control>
             </control>
             <control type="progress" id="3014">%(bar_move)s

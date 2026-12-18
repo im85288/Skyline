@@ -453,8 +453,11 @@ if __name__ == '__main__':
     card_mask('card_poster_mask.png', 176, 264, 18)
     card_mask('card_landscape_mask.png', 360, 202, 20)
     card_corners()
-    # Rings sit 6 px outside the card on each side.
-    focus_ring('card_landscape_focus.png', 372, 214, 20, 4)
+    # Up Next's hairline round the next episode's still (build_upnext.py), only
+    # ever stretched with border="24": the 20 px corners and a little straight
+    # edge, so the one-pixel middle stretches clean (49x49: 9.6 KB loaded, not
+    # the 318 KB of the 372x214 it was).
+    focus_ring('card_landscape_focus.png', 49, 49, 20, 4)
     # Silo's Apple TV focus: a thin rim just inside the card, at the card's size.
     focus_ring('card_poster_rim.png', 176, 264, 18, 1)
     focus_ring('card_landscape_rim.png', 360, 202, 20, 1)
