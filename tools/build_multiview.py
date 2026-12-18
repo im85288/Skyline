@@ -247,7 +247,9 @@ def tile(s, n):
         'pad': pad, 'badge_w': badge_w, 'badge_h': badge_h, 'shade_h': 3 * pad + badge_h + 24,
         'mark_x': w - mark - 16, 'sound': prop('mv.sound'), 'mark': mark,
         'icon_x': mark // 5, 'icon': mark - 2 * (mark // 5),
-        'edges': ring(w, h, 0, RING, 'SkylineFocus') + ring(w, h, RING, INNER, '66000000'),
+        # Spotlight's big tile fills the screen: its sound mark shows the focus, no frame.
+        'edges': '' if layout == 'spotlight' and not n else
+                 ring(w, h, 0, RING, 'SkylineFocus') + ring(w, h, RING, INNER, '66000000'),
         'plugin': PLUGIN, 'moves': moves,
         # Spotlight's small tiles lie over the big picture: a dark edge sets them apart.
         'outline': ('\n            <!-- Over the big picture: a dark edge. -->' + ring(w, h, 0, 2, '99000000')

@@ -1124,38 +1124,6 @@
             <control type="group">
                 <visible>Control.HasFocus(6213)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
-                <control type="image">
-                    <left>0</left><top>0</top><width>1920</width><height>8</height>
-                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>0</left><top>1072</top><width>1920</width><height>8</height>
-                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>0</left><top>8</top><width>8</width><height>1064</height>
-                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>1912</left><top>8</top><width>8</width><height>1064</height>
-                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>8</left><top>8</top><width>1904</width><height>2</height>
-                    <texture colordiffuse="66000000">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>8</left><top>1070</top><width>1904</width><height>2</height>
-                    <texture colordiffuse="66000000">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>8</left><top>10</top><width>2</width><height>1060</height>
-                    <texture colordiffuse="66000000">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>1910</left><top>10</top><width>2</width><height>1060</height>
-                    <texture colordiffuse="66000000">colors/white.png</texture>
-                </control>
             </control>
             <control type="button" id="6213">
                 <width>1920</width><height>1080</height>
@@ -1367,38 +1335,6 @@
             <control type="group">
                 <visible>Control.HasFocus(6217)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
-                <control type="image">
-                    <left>0</left><top>0</top><width>1920</width><height>8</height>
-                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>0</left><top>1072</top><width>1920</width><height>8</height>
-                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>0</left><top>8</top><width>8</width><height>1064</height>
-                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>1912</left><top>8</top><width>8</width><height>1064</height>
-                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>8</left><top>8</top><width>1904</width><height>2</height>
-                    <texture colordiffuse="66000000">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>8</left><top>1070</top><width>1904</width><height>2</height>
-                    <texture colordiffuse="66000000">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>8</left><top>10</top><width>2</width><height>1060</height>
-                    <texture colordiffuse="66000000">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>1910</left><top>10</top><width>2</width><height>1060</height>
-                    <texture colordiffuse="66000000">colors/white.png</texture>
-                </control>
             </control>
             <control type="button" id="6217">
                 <width>1920</width><height>1080</height>
@@ -1740,38 +1676,6 @@
             <control type="group">
                 <visible>Control.HasFocus(6221)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
-                <control type="image">
-                    <left>0</left><top>0</top><width>1920</width><height>8</height>
-                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>0</left><top>1072</top><width>1920</width><height>8</height>
-                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>0</left><top>8</top><width>8</width><height>1064</height>
-                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>1912</left><top>8</top><width>8</width><height>1064</height>
-                    <texture colordiffuse="SkylineFocus">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>8</left><top>8</top><width>1904</width><height>2</height>
-                    <texture colordiffuse="66000000">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>8</left><top>1070</top><width>1904</width><height>2</height>
-                    <texture colordiffuse="66000000">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>8</left><top>10</top><width>2</width><height>1060</height>
-                    <texture colordiffuse="66000000">colors/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>1910</left><top>10</top><width>2</width><height>1060</height>
-                    <texture colordiffuse="66000000">colors/white.png</texture>
-                </control>
             </control>
             <control type="button" id="6221">
                 <width>1920</width><height>1080</height>
