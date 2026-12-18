@@ -8652,6 +8652,20 @@
         <value condition="[Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + !String.IsEmpty(Container(57).ListItem.Art(set.fanart))">$INFO[Container(57).ListItem.Art(set.fanart)]</value>
         <value>$INFO[Container(57).ListItem.Art(fanart)]</value>
     </variable>
+    <!-- The list view's: a box set's row has its film count where a film has its
+         year, and its details the set's poster and backdrop, as the hero's. -->
+    <variable name="SiloBrowseListYear">
+        <value condition="[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">$INFO[ListItem.Art(set.silocount)]</value>
+        <value>$INFO[ListItem.Year]</value>
+    </variable>
+    <variable name="SiloBrowseListFanart">
+        <value condition="[Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + !String.IsEmpty(Container(58).ListItem.Art(set.fanart))">$INFO[Container(58).ListItem.Art(set.fanart)]</value>
+        <value>$INFO[Container(58).ListItem.Art(fanart)]</value>
+    </variable>
+    <variable name="SiloBrowseListPoster">
+        <value condition="[Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + !String.IsEmpty(Container(58).ListItem.Art(set.poster))">$INFO[Container(58).ListItem.Art(set.poster)]</value>
+        <value>$INFO[Container(58).ListItem.Art(poster)]</value>
+    </variable>
     <!-- Browse with no titles to show (browse_empty): why, and what to do. -->
     <variable name="SiloBrowseEmpty">
         <value condition="Skin.HasSetting(silo.unwatched)">Nothing unwatched here</value>

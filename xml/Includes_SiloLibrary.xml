@@ -1053,24 +1053,26 @@
                 <visible>![Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
             </control>
         </control>
-        <!-- The list view's details: the focused title's poster and facts. -->
+        <!-- The list view's details: the focused title's poster and facts (a
+             box set's, as the hero's, where the list has one). -->
         <control type="group">
             <visible>String.IsEmpty(Window(Home).Property(silo.browse.list)) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]</visible>
             <control type="image">
                 <left>576</left><top>0</top><width>1344</width><height>756</height>
                 <aspectratio>stretch</aspectratio>
                 <fadetime>240</fadetime>
-                <texture background="true" colordiffuse="40FFFFFF" diffuse="silo/hero_mask.png">$INFO[Container(58).ListItem.Art(fanart)]</texture>
+                <texture background="true" colordiffuse="40FFFFFF" diffuse="silo/hero_mask.png">$VAR[SiloBrowseListFanart]</texture>
             </control>
             <control type="image">
                 <left>900</left><top>252</top><width>300</width><height>450</height>
                 <aspectratio>scale</aspectratio>
-                <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$INFO[Container(58).ListItem.Art(poster)]</texture>
+                <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$VAR[SiloBrowseListPoster]</texture>
             </control>
             <control type="image">
                 <left>1230</left><top>252</top><width>482</width><height>140</height>
                 <aspectratio align="left" aligny="bottom">keep</aspectratio>
                 <texture background="true">$INFO[Container(58).ListItem.Art(clearlogo)]</texture>
+                <visible>![Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
             </control>
             <control type="label">
                 <left>1230</left><top>252</top><width>482</width><height>140</height>
@@ -1078,80 +1080,107 @@
                 <font>silo_osd_title</font>
                 <textcolor>FFEDEDED</textcolor>
                 <label>$INFO[Container(58).ListItem.Label]</label>
-                <visible>String.IsEmpty(Container(58).ListItem.Art(clearlogo))</visible>
+                <visible>String.IsEmpty(Container(58).ListItem.Art(clearlogo)) + ![Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
+            </control>
+            <!-- A box set: its name, "Box set · 8 films · 2001 – 2011" and overview
+                 (KodiConnectForSilo's set art), as Silo's box set page. -->
+            <control type="label">
+                <left>1230</left><top>252</top><width>482</width><height>140</height>
+                <aligny>bottom</aligny>
+                <font>silo_osd_title</font>
+                <textcolor>FFEDEDED</textcolor>
+                <label>$INFO[Container(58).ListItem.Set]</label>
+                <visible>[Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
             </control>
             <control type="label">
                 <left>1230</left><top>408</top><width>482</width><height>40</height>
                 <font>silo_meta</font>
                 <textcolor>BFEDEDED</textcolor>
-                <label>$INFO[Container(58).ListItem.Mpaa,,  ·  ]$INFO[Container(58).ListItem.Year]$INFO[Container(58).ListItem.Duration(mins),  ·  , min]$INFO[Container(58).ListItem.Art(silogenre),  ·  ,]</label>
-            </control>
-            <control type="label">
-                <left>1230</left><top>456</top><width>482</width><height>40</height>
-                <font>silo_meta</font>
-                <textcolor>BFEDEDED</textcolor>
-                <label>$VAR[SiloLibraryBadge1]$VAR[SiloLibraryBadge2,  ·  ,]$VAR[SiloLibraryBadge3,  ·  ,]</label>
-            </control>
-            <control type="grouplist">
-                <left>1230</left><top>504</top><width>482</width><height>40</height>
-                <orientation>horizontal</orientation>
-                <usecontrolcoords>true</usecontrolcoords>
-                <control type="image">
-                    <top>6</top><width>60</width><height>28</height>
-                    <texture>silo/imdb.png</texture>
-                    <visible>!String.IsEmpty(Container(58).ListItem.Rating(imdb)) + !Skin.HasSetting(SkylineHideImdb)</visible>
-                </control>
-                <control type="label">
-                    <width>auto</width><height>40</height>
-                    <aligny>center</aligny>
-                    <font>silo_meta</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label> [B]$INFO[Container(58).ListItem.Rating(imdb)][/B]   </label>
-                    <visible>!String.IsEmpty(Container(58).ListItem.Rating(imdb)) + !Skin.HasSetting(SkylineHideImdb)</visible>
-                </control>
-                <control type="image">
-                    <top>5</top><width>165</width><height>30</height>
-                    <texture>silo/tmdb.png</texture>
-                    <visible>!String.IsEmpty(Container(58).ListItem.Art(silotmdb)) + !Skin.HasSetting(SkylineHideTmdb)</visible>
-                </control>
-                <control type="label">
-                    <width>auto</width><height>40</height>
-                    <aligny>center</aligny>
-                    <font>silo_meta</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label> [B]$INFO[Container(58).ListItem.Art(silotmdb)][/B]   </label>
-                    <visible>!String.IsEmpty(Container(58).ListItem.Art(silotmdb)) + !Skin.HasSetting(SkylineHideTmdb)</visible>
-                </control>
-                <control type="image">
-                    <top>4</top><width>32</width><height>32</height>
-                    <texture>silo/rt_fresh.png</texture>
-                    <visible>!String.IsEmpty(Container(58).ListItem.Art(silortcritic)) + Integer.IsGreaterOrEqual(Container(58).ListItem.Art(silortcritic),60) + !Skin.HasSetting(SkylineHideRt)</visible>
-                </control>
-                <control type="image">
-                    <top>4</top><width>32</width><height>32</height>
-                    <texture>silo/rt_rotten.png</texture>
-                    <visible>!String.IsEmpty(Container(58).ListItem.Art(silortcritic)) + !Integer.IsGreaterOrEqual(Container(58).ListItem.Art(silortcritic),60) + !Skin.HasSetting(SkylineHideRt)</visible>
-                </control>
-                <control type="label">
-                    <width>auto</width><height>40</height>
-                    <aligny>center</aligny>
-                    <font>silo_meta</font>
-                    <textcolor>BFEDEDED</textcolor>
-                    <label> [B]$INFO[Container(58).ListItem.Art(silortcritic)]%[/B]   </label>
-                    <visible>!String.IsEmpty(Container(58).ListItem.Art(silortcritic)) + !Skin.HasSetting(SkylineHideRt)</visible>
-                </control>
-            </control>
-            <control type="textbox">
-                <left>1230</left><top>558</top><width>482</width><height>90</height>
-                <font>silo_detail</font>
-                <textcolor>BFEDEDED</textcolor>
-                <label>$INFO[Container(58).ListItem.Art(silocast)]</label>
+                <label>Box set$INFO[Container(58).ListItem.Art(set.silocount),  ·  ,]$INFO[Container(58).ListItem.Art(set.siloyears),  ·  ,]</label>
+                <visible>[Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
             </control>
             <control type="textbox">
                 <left>900</left><top>732</top><width>812</width><height>260</height>
                 <font>silo_detail</font>
                 <textcolor>BFEDEDED</textcolor>
-                <label>$INFO[Container(58).ListItem.Plot]</label>
+                <label>$INFO[Container(58).ListItem.Art(set.silooverview)]</label>
+                <visible>[Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
+            </control>
+            <control type="group">
+                <visible>![Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
+                <control type="label">
+                    <left>1230</left><top>408</top><width>482</width><height>40</height>
+                    <font>silo_meta</font>
+                    <textcolor>BFEDEDED</textcolor>
+                    <label>$INFO[Container(58).ListItem.Mpaa,,  ·  ]$INFO[Container(58).ListItem.Year]$INFO[Container(58).ListItem.Duration(mins),  ·  , min]$INFO[Container(58).ListItem.Art(silogenre),  ·  ,]</label>
+                </control>
+                <control type="label">
+                    <left>1230</left><top>456</top><width>482</width><height>40</height>
+                    <font>silo_meta</font>
+                    <textcolor>BFEDEDED</textcolor>
+                    <label>$VAR[SiloLibraryBadge1]$VAR[SiloLibraryBadge2,  ·  ,]$VAR[SiloLibraryBadge3,  ·  ,]</label>
+                </control>
+                <control type="grouplist">
+                    <left>1230</left><top>504</top><width>482</width><height>40</height>
+                    <orientation>horizontal</orientation>
+                    <usecontrolcoords>true</usecontrolcoords>
+                    <control type="image">
+                        <top>6</top><width>60</width><height>28</height>
+                        <texture>silo/imdb.png</texture>
+                        <visible>!String.IsEmpty(Container(58).ListItem.Rating(imdb)) + !Skin.HasSetting(SkylineHideImdb)</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width><height>40</height>
+                        <aligny>center</aligny>
+                        <font>silo_meta</font>
+                        <textcolor>BFEDEDED</textcolor>
+                        <label> [B]$INFO[Container(58).ListItem.Rating(imdb)][/B]   </label>
+                        <visible>!String.IsEmpty(Container(58).ListItem.Rating(imdb)) + !Skin.HasSetting(SkylineHideImdb)</visible>
+                    </control>
+                    <control type="image">
+                        <top>5</top><width>165</width><height>30</height>
+                        <texture>silo/tmdb.png</texture>
+                        <visible>!String.IsEmpty(Container(58).ListItem.Art(silotmdb)) + !Skin.HasSetting(SkylineHideTmdb)</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width><height>40</height>
+                        <aligny>center</aligny>
+                        <font>silo_meta</font>
+                        <textcolor>BFEDEDED</textcolor>
+                        <label> [B]$INFO[Container(58).ListItem.Art(silotmdb)][/B]   </label>
+                        <visible>!String.IsEmpty(Container(58).ListItem.Art(silotmdb)) + !Skin.HasSetting(SkylineHideTmdb)</visible>
+                    </control>
+                    <control type="image">
+                        <top>4</top><width>32</width><height>32</height>
+                        <texture>silo/rt_fresh.png</texture>
+                        <visible>!String.IsEmpty(Container(58).ListItem.Art(silortcritic)) + Integer.IsGreaterOrEqual(Container(58).ListItem.Art(silortcritic),60) + !Skin.HasSetting(SkylineHideRt)</visible>
+                    </control>
+                    <control type="image">
+                        <top>4</top><width>32</width><height>32</height>
+                        <texture>silo/rt_rotten.png</texture>
+                        <visible>!String.IsEmpty(Container(58).ListItem.Art(silortcritic)) + !Integer.IsGreaterOrEqual(Container(58).ListItem.Art(silortcritic),60) + !Skin.HasSetting(SkylineHideRt)</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width><height>40</height>
+                        <aligny>center</aligny>
+                        <font>silo_meta</font>
+                        <textcolor>BFEDEDED</textcolor>
+                        <label> [B]$INFO[Container(58).ListItem.Art(silortcritic)]%[/B]   </label>
+                        <visible>!String.IsEmpty(Container(58).ListItem.Art(silortcritic)) + !Skin.HasSetting(SkylineHideRt)</visible>
+                    </control>
+                </control>
+                <control type="textbox">
+                    <left>1230</left><top>558</top><width>482</width><height>90</height>
+                    <font>silo_detail</font>
+                    <textcolor>BFEDEDED</textcolor>
+                    <label>$INFO[Container(58).ListItem.Art(silocast)]</label>
+                </control>
+                <control type="textbox">
+                    <left>900</left><top>732</top><width>812</width><height>260</height>
+                    <font>silo_detail</font>
+                    <textcolor>BFEDEDED</textcolor>
+                    <label>$INFO[Container(58).ListItem.Plot]</label>
+                </control>
             </control>
         </control>
         <control type="list" id="58">
@@ -1170,14 +1199,14 @@
                     <aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>66EDEDED</textcolor>
-                    <label>$INFO[ListItem.Label]</label>
+                    <label>$VAR[SiloBrowseCardTitle]</label>
                 </control>
                 <control type="label">
                     <right>28</right><width>140</width><height>66</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>4AEDEDED</textcolor>
-                    <label>$INFO[ListItem.Year]</label>
+                    <label>$VAR[SiloBrowseListYear]</label>
                 </control>
             </itemlayout>
             <focusedlayout width="780" height="66">
@@ -1191,7 +1220,7 @@
                     <aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>SkylineFocusText</textcolor>
-                    <label>$INFO[ListItem.Label]</label>
+                    <label>$VAR[SiloBrowseCardTitle]</label>
                     <visible>Control.HasFocus(58)</visible>
                 </control>
                 <control type="label">
@@ -1199,7 +1228,7 @@
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>SkylineFocusTextDim</textcolor>
-                    <label>$INFO[ListItem.Year]</label>
+                    <label>$VAR[SiloBrowseListYear]</label>
                     <visible>Control.HasFocus(58)</visible>
                 </control>
                 <control type="label">
@@ -1207,7 +1236,7 @@
                     <aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[ListItem.Label]</label>
+                    <label>$VAR[SiloBrowseCardTitle]</label>
                     <visible>!Control.HasFocus(58)</visible>
                 </control>
                 <control type="label">
@@ -1215,7 +1244,7 @@
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[ListItem.Year]</label>
+                    <label>$VAR[SiloBrowseListYear]</label>
                     <visible>!Control.HasFocus(58)</visible>
                 </control>
             </focusedlayout>
