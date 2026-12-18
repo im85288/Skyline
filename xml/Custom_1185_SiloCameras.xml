@@ -10,6 +10,27 @@
             <texture colordiffuse="SkylineBackground">colors/white.png</texture>
             <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
         </control>
+        <control type="group">
+            <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live)) + !String.IsEmpty(Window(Home).Property(silokodi.house.sky))</visible>
+            <animation effect="fade" start="0" end="100" time="600">WindowOpen</animation>
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                <fadetime>900</fadetime>
+                <texture background="true">$INFO[Window(Home).Property(silokodi.house.sky),silo/sky/,.jpg]</texture>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                <texture colordiffuse="8C000000">colors/black.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>260</height>
+                <texture flipy="true" colordiffuse="99000000">silo/card_scrim.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left><top>640</top><width>1920</width><height>440</height>
+                <texture colordiffuse="80000000">silo/card_scrim.png</texture>
+            </control>
+        </control>
         <!-- The camera server's grid, played here by KodiConnectForSilo: the whole
              screen, its tiles where the tiles below are drawn. -->
         <control type="videowindow">
@@ -20,29 +41,26 @@
             <param name="title">Cameras</param>
             <param name="sub">$VAR[SiloCamerasSub]</param>
         </include>
-        <!-- Tile 1: the camera's last still until the grid's picture comes,
-             its corners rounded in the page's colour, its name, and the focus. -->
+        <!-- Tile 1: the camera's last still until the grid's picture comes (rounded:
+             the sky shows round its corners; the grid's are rounded by the server), its name
+             over a shade, and the focus. -->
         <control type="group">
             <left>72</left><top>216</top>
             <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.1.name))</visible>
             <control type="image">
                 <width>576</width><height>324</height>
-                <texture colordiffuse="FF1A1D22">colors/white.png</texture>
+                <texture colordiffuse="FF1A1D22" diffuse="silo/camera_tile_mask.png">colors/white.png</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
             <control type="image">
                 <width>576</width><height>324</height>
                 <aspectratio>scale</aspectratio>
-                <texture>$INFO[Window(Home).Property(silokodi.cam.1.image)]</texture>
+                <texture diffuse="silo/camera_tile_mask.png">$INFO[Window(Home).Property(silokodi.cam.1.image)]</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
             <control type="image">
                 <width>576</width><height>324</height>
-                <texture border="24" colordiffuse="SkylineBackground">silo/card_corners.png</texture>
-            </control>
-            <control type="image">
-                <top>228</top><width>576</width><height>96</height>
-                <texture colordiffuse="B3000000">silo/card_scrim.png</texture>
+                <texture colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
             </control>
             <control type="label">
                 <left>20</left><top>268</top><width>416</width><height>40</height>
@@ -80,29 +98,26 @@
                 <ondown condition="!String.IsEmpty(Window(Home).Property(silokodi.cam.4.name))">SetFocus(1854)</ondown>
             </control>
         </control>
-        <!-- Tile 2: the camera's last still until the grid's picture comes,
-             its corners rounded in the page's colour, its name, and the focus. -->
+        <!-- Tile 2: the camera's last still until the grid's picture comes (rounded:
+             the sky shows round its corners; the grid's are rounded by the server), its name
+             over a shade, and the focus. -->
         <control type="group">
             <left>672</left><top>216</top>
             <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.2.name))</visible>
             <control type="image">
                 <width>576</width><height>324</height>
-                <texture colordiffuse="FF1A1D22">colors/white.png</texture>
+                <texture colordiffuse="FF1A1D22" diffuse="silo/camera_tile_mask.png">colors/white.png</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
             <control type="image">
                 <width>576</width><height>324</height>
                 <aspectratio>scale</aspectratio>
-                <texture>$INFO[Window(Home).Property(silokodi.cam.2.image)]</texture>
+                <texture diffuse="silo/camera_tile_mask.png">$INFO[Window(Home).Property(silokodi.cam.2.image)]</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
             <control type="image">
                 <width>576</width><height>324</height>
-                <texture border="24" colordiffuse="SkylineBackground">silo/card_corners.png</texture>
-            </control>
-            <control type="image">
-                <top>228</top><width>576</width><height>96</height>
-                <texture colordiffuse="B3000000">silo/card_scrim.png</texture>
+                <texture colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
             </control>
             <control type="label">
                 <left>20</left><top>268</top><width>416</width><height>40</height>
@@ -141,29 +156,26 @@
                 <ondown condition="!String.IsEmpty(Window(Home).Property(silokodi.cam.4.name)) + String.IsEmpty(Window(Home).Property(silokodi.cam.5.name))">SetFocus(1854)</ondown>
             </control>
         </control>
-        <!-- Tile 3: the camera's last still until the grid's picture comes,
-             its corners rounded in the page's colour, its name, and the focus. -->
+        <!-- Tile 3: the camera's last still until the grid's picture comes (rounded:
+             the sky shows round its corners; the grid's are rounded by the server), its name
+             over a shade, and the focus. -->
         <control type="group">
             <left>1272</left><top>216</top>
             <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.3.name))</visible>
             <control type="image">
                 <width>576</width><height>324</height>
-                <texture colordiffuse="FF1A1D22">colors/white.png</texture>
+                <texture colordiffuse="FF1A1D22" diffuse="silo/camera_tile_mask.png">colors/white.png</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
             <control type="image">
                 <width>576</width><height>324</height>
                 <aspectratio>scale</aspectratio>
-                <texture>$INFO[Window(Home).Property(silokodi.cam.3.image)]</texture>
+                <texture diffuse="silo/camera_tile_mask.png">$INFO[Window(Home).Property(silokodi.cam.3.image)]</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
             <control type="image">
                 <width>576</width><height>324</height>
-                <texture border="24" colordiffuse="SkylineBackground">silo/card_corners.png</texture>
-            </control>
-            <control type="image">
-                <top>228</top><width>576</width><height>96</height>
-                <texture colordiffuse="B3000000">silo/card_scrim.png</texture>
+                <texture colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
             </control>
             <control type="label">
                 <left>20</left><top>268</top><width>416</width><height>40</height>
@@ -203,29 +215,26 @@
                 <ondown condition="!String.IsEmpty(Window(Home).Property(silokodi.cam.4.name)) + String.IsEmpty(Window(Home).Property(silokodi.cam.6.name)) + String.IsEmpty(Window(Home).Property(silokodi.cam.5.name))">SetFocus(1854)</ondown>
             </control>
         </control>
-        <!-- Tile 4: the camera's last still until the grid's picture comes,
-             its corners rounded in the page's colour, its name, and the focus. -->
+        <!-- Tile 4: the camera's last still until the grid's picture comes (rounded:
+             the sky shows round its corners; the grid's are rounded by the server), its name
+             over a shade, and the focus. -->
         <control type="group">
             <left>72</left><top>564</top>
             <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.4.name))</visible>
             <control type="image">
                 <width>576</width><height>324</height>
-                <texture colordiffuse="FF1A1D22">colors/white.png</texture>
+                <texture colordiffuse="FF1A1D22" diffuse="silo/camera_tile_mask.png">colors/white.png</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
             <control type="image">
                 <width>576</width><height>324</height>
                 <aspectratio>scale</aspectratio>
-                <texture>$INFO[Window(Home).Property(silokodi.cam.4.image)]</texture>
+                <texture diffuse="silo/camera_tile_mask.png">$INFO[Window(Home).Property(silokodi.cam.4.image)]</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
             <control type="image">
                 <width>576</width><height>324</height>
-                <texture border="24" colordiffuse="SkylineBackground">silo/card_corners.png</texture>
-            </control>
-            <control type="image">
-                <top>228</top><width>576</width><height>96</height>
-                <texture colordiffuse="B3000000">silo/card_scrim.png</texture>
+                <texture colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
             </control>
             <control type="label">
                 <left>20</left><top>268</top><width>416</width><height>40</height>
@@ -263,29 +272,26 @@
                 <onup>noop</onup>
             </control>
         </control>
-        <!-- Tile 5: the camera's last still until the grid's picture comes,
-             its corners rounded in the page's colour, its name, and the focus. -->
+        <!-- Tile 5: the camera's last still until the grid's picture comes (rounded:
+             the sky shows round its corners; the grid's are rounded by the server), its name
+             over a shade, and the focus. -->
         <control type="group">
             <left>672</left><top>564</top>
             <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.5.name))</visible>
             <control type="image">
                 <width>576</width><height>324</height>
-                <texture colordiffuse="FF1A1D22">colors/white.png</texture>
+                <texture colordiffuse="FF1A1D22" diffuse="silo/camera_tile_mask.png">colors/white.png</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
             <control type="image">
                 <width>576</width><height>324</height>
                 <aspectratio>scale</aspectratio>
-                <texture>$INFO[Window(Home).Property(silokodi.cam.5.image)]</texture>
+                <texture diffuse="silo/camera_tile_mask.png">$INFO[Window(Home).Property(silokodi.cam.5.image)]</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
             <control type="image">
                 <width>576</width><height>324</height>
-                <texture border="24" colordiffuse="SkylineBackground">silo/card_corners.png</texture>
-            </control>
-            <control type="image">
-                <top>228</top><width>576</width><height>96</height>
-                <texture colordiffuse="B3000000">silo/card_scrim.png</texture>
+                <texture colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
             </control>
             <control type="label">
                 <left>20</left><top>268</top><width>416</width><height>40</height>
@@ -323,29 +329,26 @@
                 <onup>noop</onup>
             </control>
         </control>
-        <!-- Tile 6: the camera's last still until the grid's picture comes,
-             its corners rounded in the page's colour, its name, and the focus. -->
+        <!-- Tile 6: the camera's last still until the grid's picture comes (rounded:
+             the sky shows round its corners; the grid's are rounded by the server), its name
+             over a shade, and the focus. -->
         <control type="group">
             <left>1272</left><top>564</top>
             <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.6.name))</visible>
             <control type="image">
                 <width>576</width><height>324</height>
-                <texture colordiffuse="FF1A1D22">colors/white.png</texture>
+                <texture colordiffuse="FF1A1D22" diffuse="silo/camera_tile_mask.png">colors/white.png</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
             <control type="image">
                 <width>576</width><height>324</height>
                 <aspectratio>scale</aspectratio>
-                <texture>$INFO[Window(Home).Property(silokodi.cam.6.image)]</texture>
+                <texture diffuse="silo/camera_tile_mask.png">$INFO[Window(Home).Property(silokodi.cam.6.image)]</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
             <control type="image">
                 <width>576</width><height>324</height>
-                <texture border="24" colordiffuse="SkylineBackground">silo/card_corners.png</texture>
-            </control>
-            <control type="image">
-                <top>228</top><width>576</width><height>96</height>
-                <texture colordiffuse="B3000000">silo/card_scrim.png</texture>
+                <texture colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
             </control>
             <control type="label">
                 <left>20</left><top>268</top><width>416</width><height>40</height>
@@ -383,8 +386,70 @@
                 <onup>noop</onup>
             </control>
         </control>
+        <!-- What happened lately (KodiConnectForSilo's cam.recent.*) and the weather. -->
+        <control type="grouplist">
+            <left>72</left><top>916</top><width>1192</width><height>52</height>
+            <orientation>horizontal</orientation>
+            <itemgap>16</itemgap>
+            <usecontrolcoords>false</usecontrolcoords>
+            <control type="button">
+                <width>auto</width><height>52</height>
+                <label>&#160;&#160;&#160;&#160;&#160;&#160;&#160;$INFO[Window(Home).Property(silokodi.house.outside.line)]</label>
+                <font>silo_detail</font>
+                <textcolor>FFEDEDED</textcolor>
+                <focusedcolor>FFEDEDED</focusedcolor>
+                <textoffsetx>24</textoffsetx>
+                <aligny>center</aligny>
+                <texturenofocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+                <texturefocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturefocus>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.outside.line))</visible>
+            </control>
+            <control type="button">
+                <width>auto</width><height>52</height>
+                <label>$INFO[Window(Home).Property(silokodi.cam.recent.ring)]</label>
+                <font>silo_detail</font>
+                <textcolor>FFEDEDED</textcolor>
+                <focusedcolor>FFEDEDED</focusedcolor>
+                <textoffsetx>24</textoffsetx>
+                <aligny>center</aligny>
+                <texturenofocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+                <texturefocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturefocus>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.recent.ring))</visible>
+            </control>
+            <control type="button">
+                <width>auto</width><height>52</height>
+                <label>$INFO[Window(Home).Property(silokodi.cam.recent.sighting)]</label>
+                <font>silo_detail</font>
+                <textcolor>FFEDEDED</textcolor>
+                <focusedcolor>FFEDEDED</focusedcolor>
+                <textoffsetx>24</textoffsetx>
+                <aligny>center</aligny>
+                <texturenofocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+                <texturefocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturefocus>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.recent.sighting))</visible>
+            </control>
+            <control type="button">
+                <width>auto</width><height>52</height>
+                <label>$INFO[Window(Home).Property(silokodi.cam.recent.motion)]</label>
+                <font>silo_detail</font>
+                <textcolor>FFEDEDED</textcolor>
+                <focusedcolor>FFEDEDED</focusedcolor>
+                <textoffsetx>24</textoffsetx>
+                <aligny>center</aligny>
+                <texturenofocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+                <texturefocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturefocus>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.recent.motion))</visible>
+            </control>
+        </control>
+        <control type="image">
+            <left>92</left><top>922</top><width>40</width><height>40</height>
+            <aspectratio>keep</aspectratio>
+            <texture>weather/small/$INFO[Window(Home).Property(silokodi.house.outside.icon)].png</texture>
+            <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.outside.line)) + !String.IsEmpty(Window(Home).Property(silokodi.house.outside.icon))</visible>
+        </control>
         <control type="label">
-            <left>72</left><top>928</top><width>1200</width><height>40</height>
+            <left>1288</left><top>916</top><width>560</width><height>52</height>
+            <align>right</align><aligny>center</aligny>
             <font>silo_detail</font>
             <textcolor>99EDEDED</textcolor>
             <label>OK to watch a camera full screen</label>

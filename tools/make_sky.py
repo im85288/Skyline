@@ -4,6 +4,7 @@ house.py names the one for the weather now, silokodi.house.sky; build_house.py s
 behind the page, under a veil, fading from one to the next).
 
     uv run --with pillow --with numpy python3 tools/make_sky.py
+    uv run --with pillow --with numpy python3 tools/make_sky.py --veiled ../dmb/cameras/sky
 
 Drawn, not photographs: a sky's colours top to bottom, soft fractal clouds, and the
 sun's glow, the moon and stars, rain, snow, fog or a storm's light. Each sky is drawn
@@ -11,6 +12,7 @@ by day and by night (the add-on chooses by the sunrise and sunset). Fixed seeds,
 rebuild draws the same pictures.
 """
 import os
+import sys
 
 import numpy as np
 from PIL import Image, ImageFilter
@@ -132,7 +134,34 @@ def draw(name, sky, night, seed):
     out.save(os.path.join(OUT, '%s-%s.jpg' % (name, 'night' if night else 'day')), quality=82, optimize=True)
 
 
+def veiled(folder):
+    """Each sky as the Home and Cameras pages show it, under build_house.py's veil and scrims (55% black,
+    the card scrim at 60% over the top 260 px, flipped, and at 50% over the foot): for the camera server,
+    whose grid video is the Cameras page's background (dmb cameras/sky/)."""
+    os.makedirs(folder, exist_ok=True)
+    scrim = Image.open(os.path.join(ROOT, 'media', 'silo', 'card_scrim.png')).convert('RGBA')
+
+    def shade(height, strength, flip):
+        alpha = scrim.getchannel('A').resize((W, height), Image.BILINEAR)
+        if flip:
+            alpha = alpha.transpose(Image.FLIP_TOP_BOTTOM)
+        layer = Image.new('RGBA', (W, height), (0, 0, 0, 0))
+        layer.putalpha(alpha.point(lambda a: a * strength // 255))
+        return layer
+    for name in sorted(os.listdir(OUT)):
+        if not name.endswith('.jpg'):
+            continue
+        sky = Image.open(os.path.join(OUT, name)).convert('RGBA').resize((W, H))
+        sky.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, 0x8C)))
+        sky.alpha_composite(shade(260, 0x99, True), (0, 0))
+        sky.alpha_composite(shade(440, 0x80, False), (0, 640))
+        sky.convert('RGB').save(os.path.join(folder, name), quality=85, optimize=True)
+        print('Wrote %s' % os.path.join(folder, name))
+
+
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == '--veiled':
+        return veiled(sys.argv[2])
     os.makedirs(OUT, exist_ok=True)
     for k, (name, sky) in enumerate(SKIES.items()):
         for night in (False, True):

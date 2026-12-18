@@ -10,7 +10,11 @@
   the add-on plays in this page's video window. The page draws over each tile
   its name, rounded corners and the focus; OK plays that camera full screen
   (Back comes back here, and the grid starts again). Until the grid's picture
-  comes, each tile shows the camera's last still.
+  comes, each tile shows the camera's last still. Behind them, the weather's
+  sky (the Home page's): the page's own until the grid comes, then the grid's,
+  which the server draws the same, with the tiles rounded (make_tile_mask.py).
+  Under the grid, a strip of glass pills: the weather, the doorbell's last
+  ring, the last person (or vehicle...) seen and the last motion.
 - xml/Custom_1196_SiloDoorbell.xml, the doorbell panel: when the doorbell
   rings, a card top right over whatever is on (a dialog: the video carries on
   under it), with the doorbell's picture twice a second. OK watches it live;
@@ -20,6 +24,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_house import WEATHER_ICON, sky_group  # noqa: E402
+from build_house import prop as house_prop  # noqa: E402
 from skyline_common import BACKGROUND, HINT_DIM, ROOT, TEXT, TEXT_DIM  # noqa: E402
 
 PAGE, PANEL = 1185, 1196
@@ -74,29 +80,26 @@ def tile(n):
     x, y = tile_place(n)
     cam = 'cam.%d' % (n + 1)
     return '''
-        <!-- Tile %(number)d: the camera's last still until the grid's picture comes,
-             its corners rounded in the page's colour, its name, and the focus. -->
+        <!-- Tile %(number)d: the camera's last still until the grid's picture comes (rounded:
+             the sky shows round its corners; the grid's are rounded by the server), its name
+             over a shade, and the focus. -->
         <control type="group">
             <left>%(x)d</left><top>%(y)d</top>
             <visible>%(shown)s</visible>
             <control type="image">
                 <width>%(w)d</width><height>%(h)d</height>
-                <texture colordiffuse="%(tile)s">colors/white.png</texture>
+                <texture colordiffuse="%(tile)s" diffuse="silo/camera_tile_mask.png">colors/white.png</texture>
                 <visible>!%(live)s</visible>
             </control>
             <control type="image">
                 <width>%(w)d</width><height>%(h)d</height>
                 <aspectratio>scale</aspectratio>
-                <texture>$INFO[%(image)s]</texture>
+                <texture diffuse="silo/camera_tile_mask.png">$INFO[%(image)s]</texture>
                 <visible>!%(live)s</visible>
             </control>
             <control type="image">
                 <width>%(w)d</width><height>%(h)d</height>
-                <texture border="24" colordiffuse="%(background)s">silo/card_corners.png</texture>
-            </control>
-            <control type="image">
-                <top>%(scrim_y)d</top><width>%(w)d</width><height>96</height>
-                <texture colordiffuse="B3000000">silo/card_scrim.png</texture>
+                <texture colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
             </control>
             <control type="label">
                 <left>20</left><top>%(name_y)d</top><width>%(name_w)d</width><height>40</height>
@@ -131,14 +134,60 @@ def tile(n):
             </control>
         </control>''' % {
         'number': n + 1, 'x': x, 'y': y, 'w': TILE_W, 'h': TILE_H, 'shown': shown(n), 'tile': TILE, 'live': LIVE,
-        'image': prop(cam + '.image'), 'background': BACKGROUND, 'scrim_y': TILE_H - 96, 'name_y': TILE_H - 56,
+        'image': prop(cam + '.image'), 'name_y': TILE_H - 56,
         'name_w': TILE_W - 160, 'text': TEXT, 'name': prop(cam + '.name'), 'age_x': TILE_W - 140, 'dim': TEXT_DIM,
         'age': prop(cam + '.age'), 'ring_w': TILE_W + 20, 'ring_h': TILE_H + 20, 'id': TILE_IDS[n], 'plugin': PLUGIN,
         'camera_id': prop(cam + '.id'), 'moves': moves(n)}
 
 
+STRIP_Y, STRIP_H, STRIP_GAP = GRID_TOP + 2 * TILE_H + TILE_GAP + 28, 52, 16
+HINT_W = 560
+# The strip's pills, after the weather: (the add-on's property, as text).
+STRIP = ('cam.recent.ring', 'cam.recent.sighting', 'cam.recent.motion')
+
+
+def strip_pill(label, condition):
+    """A glass pill as wide as its text (a button: a grouplist sizes it), never focused."""
+    return '''
+            <control type="button">
+                <width>auto</width><height>%(h)d</height>
+                <label>%(label)s</label>
+                <font>silo_detail</font>
+                <textcolor>%(text)s</textcolor>
+                <focusedcolor>%(text)s</focusedcolor>
+                <textoffsetx>24</textoffsetx>
+                <aligny>center</aligny>
+                <texturenofocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+                <texturefocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturefocus>
+                <visible>%(visible)s</visible>
+            </control>''' % {'h': STRIP_H, 'label': label, 'text': TEXT, 'visible': condition}
+
+
+def strip():
+    """Under the grid: the weather (its icon over the first pill's start, where its label leaves room with
+    non-breaking spaces: Kodi draws even a clear [COLOR]), then the last ring, sighting and motion, each only when known."""
+    weather = house_prop('outside.line')
+    pills = strip_pill('%s$INFO[%s]' % ('&#160;' * 7, weather), '!String.IsEmpty(%s)' % weather)
+    pills += ''.join(strip_pill('$INFO[%s]' % prop(key), '!String.IsEmpty(%s)' % prop(key)) for key in STRIP)
+    return '''        <!-- What happened lately (KodiConnectForSilo's cam.recent.*) and the weather. -->
+        <control type="grouplist">
+            <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
+            <orientation>horizontal</orientation>
+            <itemgap>%(gap)d</itemgap>
+            <usecontrolcoords>false</usecontrolcoords>%(pills)s
+        </control>
+        <control type="image">
+            <left>%(icon_x)d</left><top>%(icon_y)d</top><width>40</width><height>40</height>
+            <aspectratio>keep</aspectratio>
+            <texture>%(icon)s</texture>
+            <visible>!String.IsEmpty(%(weather)s) + !String.IsEmpty(%(icon_prop)s)</visible>
+        </control>''' % {'x': GRID_LEFT, 'y': STRIP_Y, 'w': 1920 - 2 * GRID_LEFT - HINT_W - 24, 'h': STRIP_H,
+                         'gap': STRIP_GAP, 'pills': pills, 'icon_x': GRID_LEFT + 20, 'icon_y': STRIP_Y + 6,
+                         'icon': WEATHER_ICON % '$INFO[%s]' % house_prop('outside.icon'), 'weather': weather,
+                         'icon_prop': house_prop('outside.icon')}
+
+
 def page():
-    hint_y = GRID_TOP + 2 * TILE_H + TILE_GAP + 40
     return '''<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated by tools/build_cameras.py: edit that, not this. -->
 <window id="%(page)d">
@@ -151,6 +200,7 @@ def page():
             <texture colordiffuse="%(background)s">colors/white.png</texture>
             <visible>!%(live)s</visible>
         </control>
+%(sky)s
         <!-- The camera server's grid, played here by KodiConnectForSilo: the whole
              screen, its tiles where the tiles below are drawn. -->
         <control type="videowindow">
@@ -161,8 +211,10 @@ def page():
             <param name="title">Cameras</param>
             <param name="sub">$VAR[SiloCamerasSub]</param>
         </include>%(tiles)s
+%(strip)s
         <control type="label">
-            <left>%(left)d</left><top>%(hint_y)d</top><width>1200</width><height>40</height>
+            <left>%(hint_x)d</left><top>%(strip_y)d</top><width>%(hint_w)d</width><height>%(strip_h)d</height>
+            <align>right</align><aligny>center</aligny>
             <font>silo_detail</font>
             <textcolor>%(hint)s</textcolor>
             <label>OK to watch a camera full screen</label>
@@ -185,7 +237,9 @@ def page():
     </controls>
 </window>
 ''' % {'page': PAGE, 'first': TILE_IDS[0], 'background': BACKGROUND, 'live': LIVE, 'tiles': ''.join(tile(n) for n in range(MOST)),
-       'left': GRID_LEFT, 'hint_y': hint_y, 'hint': HINT_DIM, 'text': TEXT, 'count': prop('cam.count'),
+       'left': GRID_LEFT, 'hint': HINT_DIM, 'strip': strip(), 'strip_y': STRIP_Y, 'strip_h': STRIP_H,
+       'hint_x': 1920 - GRID_LEFT - HINT_W, 'hint_w': HINT_W,
+       'sky': sky_group('!%s + !String.IsEmpty(%s)' % (LIVE, house_prop('sky'))), 'text': TEXT, 'count': prop('cam.count'),
        'empty_y': GRID_TOP, 'empty_hint_y': GRID_TOP + 54}
 
 
