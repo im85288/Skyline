@@ -2316,14 +2316,19 @@ def build_ok():
 
 def scrub_marks():
     """The scrub target's marker on the overlay's bar: one per percent (Kodi
-    can't place a control from a property), shown for silo.scrub.pct."""
+    can't place a control from a property), shown for silo.scrub.pct. In a
+    group shown only while scrubbing (KodiConnectForSilo clears the property
+    after), so the rest of the time Kodi checks one condition a frame, not 101."""
     width = 1920 - 2 * SAFE_X
-    return ''.join('''
-            <control type="image">
-                <left>%d</left><top>%d</top><width>6</width><height>28</height>
-                <texture colordiffuse="%s">colors/white.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),%d)</visible>
-            </control>''' % (SAFE_X + width * n // 100 - 3, BAR_Y - 11, ACCENT, n) for n in range(101))
+    return '''
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silo.scrub.pct))</visible>%s
+            </control>''' % ''.join('''
+                <control type="image">
+                    <left>%d</left><top>%d</top><width>6</width><height>28</height>
+                    <texture colordiffuse="%s">colors/white.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(silo.scrub.pct),%d)</visible>
+                </control>''' % (SAFE_X + width * n // 100 - 3, BAR_Y - 11, ACCENT, n) for n in range(101))
 
 
 # Right in Live TV (2026-11-27), as Sky OS 2's Mini TV Guide: a panel on the right
