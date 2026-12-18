@@ -47,8 +47,9 @@ def button(control_id, label, width, onleft=None, onright=None):
         moves += '\n                    <onright>%d</onright>' % onright
     # The row keeps focus only when asked (silo.deck): Kodi hands it focus as
     # the window opens, and OK would then play that title, not the next episode.
-    moves += ('\n                    <ondown>SetProperty(silo.deck,1)</ondown>'
-              '\n                    <ondown>SetFocus(%d)</ondown>' % ON_DECK)
+    # Only Silo's style has the row: Kodi would focus a list in a hidden group.
+    moves += ('\n                    <ondown condition="%s">SetProperty(silo.deck,1)</ondown>'
+              '\n                    <ondown condition="%s">SetFocus(%d)</ondown>' % (SILO, SILO, ON_DECK))
     return '''
                 <control type="button" id="%(id)d">
                     <width>%(w)d</width><height>80</height>
@@ -71,6 +72,10 @@ ON_DECK_PATH = ('plugin://plugin.video.kodiconnectforsilo/?mode=widget&amp;secti
                 '&amp;refresh=$INFO[Window(Home).Property(silokodi.library_updated)]'
                 # Not the show Up Next is offering; last, as the title isn't URL-encoded.
                 '&amp;exclude_show=$INFO[Window.Property(tvshowtitle)]')
+# The row's path (SiloUpNextDeckPath) is empty unless it can show: Kodi loads a
+# list as its window opens, even in a hidden group (Showcase's), and Up Next
+# names the show only after that (onInit), so it would load twice in Silo's.
+ON_DECK_SHOWN = '%s + !String.IsEmpty(Window.Property(tvshowtitle))' % SILO
 
 # Silo TV's grid (1920 wide): 160 px margins, five cards of 288 with 40 px
 # gaps. The video pane spans two cards; the panel takes the rest.
@@ -335,7 +340,9 @@ def popup(still_watching):
                 <scrolltime tween="cubic" easing="out">280</scrolltime>
                 <onup>ClearProperty(silo.deck)</onup>
                 <onup>SetFocus(3012)</onup>
-                <visible>Integer.IsGreater(Container(%(deck)d).NumItems,0) | Container(%(deck)d).IsUpdating</visible>
+                <!-- allowhiddenfocus: hidden while its path is empty, it still sees the
+                     path come (Kodi never loads a hidden list whose path changed). -->
+                <visible allowhiddenfocus="true">Integer.IsGreater(Container(%(deck)d).NumItems,0) | Container(%(deck)d).IsUpdating</visible>
                 <onfocus condition="!String.IsEqual(Window.Property(silo.deck),1)">SetFocus(3012)</onfocus>
                 <!-- Not PlayMedia here: started under Up Next's open dialog, Kodi's two busy
                      spinners met and Kodi quit ("two concurrent busydialogs"). Note the title,
@@ -363,7 +370,7 @@ def popup(still_watching):
        'deck': ON_DECK, 'deck_top': PANE_TOP + PANE_H + 56, 'deck_list_top': PANE_TOP + PANE_H + 112,
        # Cards start at the margin (their focus ring sits 6 px outside).
        'deck_x': MARGIN - 6, 'deck_w': 1920 - MARGIN + 6, 'deck_h': ON_DECK_CARD['height'] + 12 + 76,
-       'deck_item_w': ON_DECK_CARD['width'] + GAP, 'deck_path': ON_DECK_PATH,
+       'deck_item_w': ON_DECK_CARD['width'] + GAP, 'deck_path': '$VAR[SiloUpNextDeckPath]',
        'deck_card': card_body(ON_DECK_CARD, False), 'deck_card_focused': card_body(ON_DECK_CARD, True, ON_DECK),
        'show': label(top + 44, 60, 'silo_wordmark', TEXT, '$INFO[Window.Property(tvshowtitle)]'),
        'episode': label(top + 110, 40, 'silo_meta', '9EEDEDED',
@@ -453,7 +460,10 @@ VARIABLES = '''    <variable name="SiloUpNextBackdrop">
         <value condition="!String.IsEmpty(Window.Property(preview_finishing_title))">$INFO[Window.Property(preview_finishing_remaining),,  left]</value>
         <value>$INFO[Player.TimeRemaining(mm:ss),,  left]</value>
     </variable>
-'''
+    <variable name="SiloUpNextDeckPath">
+        <value condition="%s">%s</value>
+    </variable>
+''' % (ON_DECK_SHOWN, ON_DECK_PATH)
 START, END = '    <!-- Silo Up Next variables (tools/build_upnext.py) -->\n', '    <!-- end Silo Up Next variables -->\n'
 
 

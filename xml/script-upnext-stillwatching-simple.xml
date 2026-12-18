@@ -218,8 +218,8 @@
                     <texturenofocus border="46" colordiffuse="26FFFFFF">silo/dialog_button.png</texturenofocus>
                     <pulseonselect>false</pulseonselect>
                     <onright>3013</onright>
-                    <ondown>SetProperty(silo.deck,1)</ondown>
-                    <ondown>SetFocus(3100)</ondown>
+                    <ondown condition="Skin.HasSetting(SkylineSiloOSD)">SetProperty(silo.deck,1)</ondown>
+                    <ondown condition="Skin.HasSetting(SkylineSiloOSD)">SetFocus(3100)</ondown>
                 </control>
                 <control type="button" id="3013">
                     <width>220</width><height>80</height>
@@ -232,8 +232,8 @@
                     <texturenofocus border="46" colordiffuse="26FFFFFF">silo/dialog_button.png</texturenofocus>
                     <pulseonselect>false</pulseonselect>
                     <onleft>3012</onleft>
-                    <ondown>SetProperty(silo.deck,1)</ondown>
-                    <ondown>SetFocus(3100)</ondown>
+                    <ondown condition="Skin.HasSetting(SkylineSiloOSD)">SetProperty(silo.deck,1)</ondown>
+                    <ondown condition="Skin.HasSetting(SkylineSiloOSD)">SetFocus(3100)</ondown>
                 </control>
             </control>
             <!-- On Deck: the rest of Continue Watching (Silo's style). -->
@@ -254,7 +254,9 @@
                 <scrolltime tween="cubic" easing="out">280</scrolltime>
                 <onup>ClearProperty(silo.deck)</onup>
                 <onup>SetFocus(3012)</onup>
-                <visible>Integer.IsGreater(Container(3100).NumItems,0) | Container(3100).IsUpdating</visible>
+                <!-- allowhiddenfocus: hidden while its path is empty, it still sees the
+                     path come (Kodi never loads a hidden list whose path changed). -->
+                <visible allowhiddenfocus="true">Integer.IsGreater(Container(3100).NumItems,0) | Container(3100).IsUpdating</visible>
                 <onfocus condition="!String.IsEqual(Window.Property(silo.deck),1)">SetFocus(3012)</onfocus>
                 <!-- Not PlayMedia here: started under Up Next's open dialog, Kodi's two busy
                      spinners met and Kodi quit ("two concurrent busydialogs"). Note the title,
@@ -264,7 +266,7 @@
                 <onclick condition="Integer.IsGreater(ListItem.PercentPlayed,0)">SetProperty(silo.deck_resume,resume,home)</onclick>
                 <onclick condition="!Integer.IsGreater(ListItem.PercentPlayed,0)">SetProperty(silo.deck_resume,noresume,home)</onclick>
                 <onclick>Action(Back)</onclick>
-                <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=widget&amp;section=continue_watching&amp;refresh=$INFO[Window(Home).Property(silokodi.library_updated)]&amp;exclude_show=$INFO[Window.Property(tvshowtitle)]</content>
+                <content target="videos">$VAR[SiloUpNextDeckPath]</content>
                 <itemlayout width="328" height="250">
                     <control type="group">
                         <control type="image">
