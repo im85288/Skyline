@@ -54,9 +54,6 @@ def main():
         if check.returncode:
             sys.stderr.write('%s:\n%s' % (heading, check.stderr))
             return 1
-        # Notes that don't fail the build (check_refs.py: an allowance no longer needed).
-        sys.stdout.write(''.join(line + '\n' for line in check.stdout.splitlines()
-                                 if line.startswith(script + ':')))
     print('Rebuilt the skin (%d builders); every xml/*.xml parses; every move names a control; '
           'every name points at something.' % len(BUILDERS))
     return 0

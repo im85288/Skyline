@@ -34,15 +34,6 @@ ITEM_PROPERTY = re.compile(r'(?<![\w.])ListItem\.Property\(([^)$]+)\)', re.IGNOR
 LIST_PROPERTY = re.compile(r'Container\((\d+)\)\.ListItem(?:\(-?\d+\)|Absolute\(\d+\)|NoWrap\(-?\d+\))?'
                            r'\.Property\(([^)$]+)\)', re.IGNORECASE)
 
-# TEMPORARY: findings fixed on other review branches. Each one still found is
-# allowed until those branches are merged; one no longer found is reported,
-# so its line can go (then this whole set).
-ALLOWED = {
-    # review/home: Home.xml's tab pills test focus on ids it doesn't have.
-    ('Home.xml', 'id 0'), ('Home.xml', 'id 9203'), ('Home.xml', 'id 9204'), ('Home.xml', 'id 9205'),
-}
-
-
 def xml_files():
     return sorted(glob.glob(os.path.join(ROOT, 'xml', '*.xml')))
 
@@ -144,7 +135,7 @@ def main():
     defs = includes()
     defined_fonts = fonts()
     variables, expressions, named = definitions()
-    problems, seen = [], set()
+    problems = []
     for path in xml_files():
         name = os.path.basename(path)
         raw = open(path, encoding='utf-8').read()
@@ -152,13 +143,7 @@ def main():
         found = names(root, defined_fonts, variables, expressions, named) + item_properties(root)
         if '<window' in raw:
             found += list(control_ids(path, raw, defs))
-        for key, message in found:
-            if (name, key) in ALLOWED:
-                seen.add((name, key))
-                continue
-            problems.append('%s: %s' % (name, message))
-    for name, key in sorted(ALLOWED - seen):
-        print('check_refs.py: allowance %s %r is no longer needed' % (name, key))
+        problems += ['%s: %s' % (name, message) for _, message in found]
     if problems:
         sys.stderr.write('\n'.join(problems) + '\n')
         return 1
