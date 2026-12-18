@@ -1401,7 +1401,7 @@ TIMERS = '''    <!-- Left and Right in Live TV (KodiConnectForSilo's keymap sets
     <!-- Kodi keeps a reloaded list on the item it had, so the row would open on
          the tile chosen last time: once loaded, the first tile (the channel
          watched before), then play/pause unless Left/Right opened it. The row stays
-         unseen until then (card_row). -->
+         unseen until then (recent_row). -->
     <timer>
         <name>silo_recent_first</name>
         <start reset="true">Window.IsActive(%(window)d) + Integer.IsGreater(Container(%(list)d).NumItems,0) + String.IsEmpty(Window(Home).Property(silo.recent.placed))</start>
@@ -1487,13 +1487,6 @@ PANEL = '272A30'             # the panels' grey: the programme card's (silo/menu
 OK_ID = 1198                 # OK in Live TV: what's on and the playback buttons
 RECENT_LIST = 5600
 CONTROLS = 5610               # the OK screen's playback bar (Up from the tiles)
-# The OK screen's row of channels, as TiviMate's: compact tiles at the bottom.
-TILE_W, TILE_GAP = 290, 20
-TILE_PIC_H = TILE_W * 9 // 16  # the tile's picture, 16:9, with what's on under it
-TILE_H = TILE_PIC_H + 49
-# The row's top: what's on under the pictures ends where the banner's and the
-# OK screen's card does (SKY_Y + SKY_H, 36 from the bottom).
-ROW_Y = SKY_Y + SKY_H - (TILE_PIC_H + 40)
 
 
 SCHEDULE_ID, DAYS_ID = 14, 13
@@ -1587,16 +1580,16 @@ def round_button(control_id, icons, action, left, right, caption='', x=None, liv
                                      'pos': '\n                        <left>%d</left>' % x if x is not None else ''}
 
 
-def recent_card(focused, list_id=None, w=None):
-    """A recently watched channel: the programme's picture (Sky's) with the
-    channel's logo at the top left, LIVE at the top right, and what's on over
-    a dark foot shade above how far through; with no picture, the logo on
-    the panel."""
+def recent_card(focused):
+    """A recently watched channel on the overlay's row: the programme's picture
+    (Sky's) with the channel's logo at the top left, LIVE at the top right, and
+    what's on over a dark foot shade above how far through; with no picture,
+    the logo on the panel."""
     from skyline_common import focus_sheen, focus_zoom
-    w = w or TILE_W  # the card's width; its picture is 16:9
-    LOGO_H = 52 if w >= 500 else 40  # the channel's logo, larger on the overlay's big cards
+    w = PEEK_W  # the card's width; its picture is 16:9
+    LOGO_H = 52  # the channel's logo
     ph = w * 9 // 16
-    lit = 'Control.HasFocus(%d)' % (list_id or RECENT_LIST)
+    lit = 'Control.HasFocus(%d)' % RECENT_LIST
     has = '!String.IsEmpty(ListItem.Property(silo.picture))'
     return '''
                 <control type="group">%(zoom)s
@@ -1762,8 +1755,8 @@ def add_live_notes():
 
 # OK, Left or Right in Live TV, as YouTube's player (option C, 2026-11-26): what's
 # on at the top, the progress bar, the buttons (Restart and Live, previous /
-# play-pause / next channel, Guide and Options), then chips that switch the
-# row of cards below between Recent, On now and Coming up on this channel.
+# play-pause / next channel, Guide and Options), then the recent channels'
+# row, its cards' tops peeking at the foot under controls that sit low.
 # OK opens it on play/pause, Left/Right on the recent channels (the one
 # watched before first). It closes after OVERLAY_IDLE s without a key unless
 # paused. Browsing channels (Up/Down) OK watches the one shown; on a programme
@@ -1775,40 +1768,16 @@ RESTART_PILL, LIVE_PILL, GUIDE_PILL, OPTIONS_PILL = 5615, 5616, 5617, 5619
 SPORTS_PILL = 5623
 SPORT_PLAYING = '!String.IsEmpty(Window(Home).Property(silokodi.tv.playing_sport))'
 SEEK_BAR = 5630
-CHIPS = ((5620, 'Recent', 'recent', 5600, 'recent_channels'),
-         (5621, 'On Now', 'now', 5601, 'on_now_channels'),
-         (5622, 'Coming Up', 'next', 5602, 'next_on'))
 OK_FIRST = PLAY_PAUSE
-ROW_PROP = 'Window(Home).Property(silo.ok.row)'
-# chips: the row below switched by chips (Recent / On now / Coming up);
-# peek (YouTube's): Recent only, its cards' tops peeking at the foot under
-# controls that sit low; Down into them slides the controls off the top and
-# the cards up into view, larger (about three and a half across).
-OVERLAY_STYLE = os.environ.get('SILO_OVERLAY', 'peek')  # peek since 2026-11-26 (0.30.0)
-PEEK = OVERLAY_STYLE == 'peek'
-if PEEK:
-    # As YouTube's player at 1080p: the bar at 713, the buttons round 790,
-    # three cards across the margins (552 wide, 36 apart) peeking from 897.
-    TITLE_Y, BAR_Y, BUTTONS_Y, CHIPS_Y = 100, 713, 748, 0
-    PEEK_W, PEEK_GAP = 552, 36
-    CARDS_Y = 897
-    # The rows stack below (Recent, On now, Coming up), PEEK_STEP apart; Down
-    # moves the stack up so the row with focus has its cards' top at PEEK_TOP,
-    # the next row's name peeking at the foot.
-    PEEK_CARD_H = PEEK_W * 9 // 16 + 49
-    # The row's pictures end where the banner's card does (36 from the bottom).
-    PEEK_STEP, PEEK_TOP = PEEK_CARD_H + 90, SKY_Y + SKY_H - PEEK_W * 9 // 16
-else:
-    TITLE_Y, BAR_Y, BUTTONS_Y, CHIPS_Y = 70, 580, 620, 764
-    CARDS_Y = CHIPS_Y + 64
+# As YouTube's player at 1080p: the bar at 713, the buttons round 790,
+# three cards across the margins (552 wide, 36 apart) peeking from 897.
+TITLE_Y, BAR_Y, BUTTONS_Y = 100, 713, 748
+PEEK_W, PEEK_GAP = 552, 36
+CARDS_Y = 897
+# Down raises the row so its cards' top is at PEEK_TOP: their pictures end
+# where the banner's card does (36 from the bottom).
+PEEK_TOP = SKY_Y + SKY_H - PEEK_W * 9 // 16
 PILL = 64
-
-
-def row_shown(key):
-    """The chips' row: Recent unless another chip chose it."""
-    if key == 'recent':
-        return '[String.IsEmpty(%s) | String.IsEqual(%s,recent)]' % (ROW_PROP, ROW_PROP)
-    return 'String.IsEqual(%s,%s)' % (ROW_PROP, key)
 
 
 def opened_by(label):
@@ -1872,89 +1841,10 @@ def pill_button(control_id, icon, label, onclick, x, left, right, up, down, afte
 
 
 def down_to_row():
-    """Down from the buttons: the chip of the row shown (peek: the recent row)."""
-    if PEEK:  # always the first card: the row reloads as the overlay opens, and Kodi
-        # keeps the card it had selected, wherever the new order put it
-        return '\n                    <ondown>SetFocus(%d,0,absolute)</ondown>' % CHIPS[0][3]
-    return ''.join('\n                    <ondown condition="%s">%d</ondown>' % (row_shown(key), chip_id)
-                   for chip_id, _, key, _, _ in CHIPS)
-
-
-CHIP_XML = """
-            <control type="group">
-                <width>%(w)d</width><height>48</height>
-                <control type="image">
-                    <width>%(w)d</width><height>48</height>
-                    <texture border="24" colordiffuse="%(text)s">silo/pill_24.png</texture>
-                    <visible>Control.HasFocus(%(id)d)</visible>
-                </control>
-                <control type="image">
-                    <width>%(w)d</width><height>48</height>
-                    <texture border="24" colordiffuse="66FFFFFF">silo/pill_24.png</texture>
-                    <visible>!Control.HasFocus(%(id)d) + %(shown)s</visible>
-                </control>
-                <control type="button" id="%(id)d">
-                    <width>%(w)d</width><height>48</height>
-                    <label>%(label)s</label>
-                    <font>silo_detail</font>
-                    <align>center</align><aligny>center</aligny>
-                    <textcolor>%(text)s</textcolor><focusedcolor>FF000000</focusedcolor>
-                    <texturefocus /><texturenofocus border="24" colordiffuse="26FFFFFF">silo/pill_24.png</texturenofocus>
-                    <onfocus>SetProperty(silo.ok.row,%(key)s,home)</onfocus>
-                    <onleft>%(left)s</onleft><onright>%(right)s</onright>
-                    <onup>%(play)d</onup><ondown>%(list)d</ondown>
-                </control>
-            </control>"""
-
-
-def chip(control_id, label, key, list_id, left, right):
-    """A chip, as YouTube's: white when focused, a lighter wash when its row
-    is shown, else glass; focusing it shows its row. 48 high on pill_24.png:
-    pill.png's 30 px ends, cut to a 22 px border, came out pointed."""
-    return CHIP_XML % {'id': control_id, 'label': label, 'key': key, 'list': list_id, 'w': 180, 'text': TEXT,
-                       'shown': row_shown(key), 'left': left, 'right': right, 'play': PLAY_PAUSE}
-
-
-ROW_XML = """
-            <control type="list" id="%(list)d">%(placed)s
-                <left>%(lx)d</left><top>%(y)d</top><width>%(lw)d</width><height>%(ih)d</height>
-                <visible>%(shown)s</visible>
-                <orientation>horizontal</orientation>
-                <onup>%(chip)s</onup><ondown>noop</ondown>
-                <scrolltime tween="cubic" easing="out">200</scrolltime>
-                <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=%(mode)s&amp;v=$INFO[Window(Home).Property(silokodi.recent_changed)]</content>%(closes)s
-                <onclick>%(click)s</onclick>
-                <itemlayout width="%(iw)d" height="%(ih)d">%(card)s
-                </itemlayout>
-                <focusedlayout width="%(iw)d" height="%(ih)d">%(card_focused)s
-                </focusedlayout>
-            </control>"""
-
-
-def card_row(chip_id, key, list_id, mode, y=None, up=None, down='noop'):
-    """A chip's row of cards (the recent row's), from KodiConnectForSilo; a
-    new silokodi.recent_changed reloads it as the overlay opens. OK on a
-    channel watches it; on a later programme (Coming up), sets its reminder."""
-    if mode == 'next_on':
-        click, closes = 'RunPlugin($INFO[ListItem.FileNameAndPath])', ''
-    else:
-        click = ('RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;'
-                 'id=$INFO[ListItem.Property(silo.channelid)])')
-        closes = ('\n                <onclick>Dialog.Close(%d)</onclick>'
-                  '\n                <onclick>SetProperty(silo.live.hide,1,home)</onclick>' % OK_ID)
-    # The recent row stays unseen until its first card is selected (timer silo_recent_first).
-    placed = ('\n                <animation effect="fade" start="100" end="0" time="0" condition="String.IsEmpty('
-              'Window(Home).Property(silo.recent.placed))">Conditional</animation>') if key == 'recent' else ''
-    w = PEEK_W if PEEK else TILE_W
-    xml = ROW_XML.replace('<ondown>noop</ondown>', '<ondown>%s</ondown>' % down) if down else \
-        ROW_XML.replace('<ondown>noop</ondown>', '').replace('<onup>%(chip)d</onup>', '')
-    return xml % {'list': list_id, 'placed': placed, 'lx': SAFE_X - 8, 'y': CARDS_Y if y is None else y,
-                      'lw': 1920 - SAFE_X + 8,
-                      'ih': w * 9 // 16 + 49, 'iw': w + (PEEK_GAP if PEEK else TILE_GAP),
-                      'shown': 'true' if PEEK else row_shown(key),
-                      'chip': up if up is not None else chip_id,
-                      'mode': mode, 'closes': closes, 'click': click,
-                      'card': recent_card(False, list_id, w), 'card_focused': recent_card(True, list_id, w)}
+    """Down from the buttons: the recent row, always on its first card (the row
+    reloads as the overlay opens, and Kodi keeps the card it had selected,
+    wherever the new order put it)."""
+    return '\n                    <ondown>SetFocus(%d,0,absolute)</ondown>' % RECENT_LIST
 
 
 OK_XML = """<?xml version="1.0" encoding="UTF-8"?>
@@ -1970,9 +1860,8 @@ OK_XML = """<?xml version="1.0" encoding="UTF-8"?>
          catch-up or a reminder, not this screen. -->
     <onload condition="!Player.ChannelPreviewActive + !String.IsEmpty(Window(Home).Property(silokodi.banner.title))">Dialog.Close(%(window)d,true)</onload>
     <onload condition="!String.IsEmpty(Window(Home).Property(silokodi.banner.title))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=banner_play)</onload>
-    <!-- The rows reload as it opens (timer silo_recent_first selects the first card). -->
+    <!-- The row reloads as it opens (timer silo_recent_first selects the first card). -->
     <onload>ClearProperty(silo.recent.placed,home)</onload>
-    <onload>SetProperty(silo.ok.row,recent,home)</onload>
     <onload>SetProperty(silokodi.recent_changed,$INFO[System.Time(hh:mm:ss)],home)</onload>
     <onunload>ClearProperty(silo.ok.from,home)</onunload>
     <controls>
@@ -2085,11 +1974,10 @@ OK_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_scrub&amp;go=1)</onclick>
                 <onup>noop</onup><ondown>%(play)d</ondown>
             </control>%(scrub_marks)s%(pills)s%(transport)s
-%(chips)s
         </control>
         <control type="group">
             <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
-            <animation effect="fade" start="100" end="0" time="140">WindowClose</animation>%(rows)s
+            <animation effect="fade" start="100" end="0" time="140">WindowClose</animation>%(row)s
         </control>
     </controls>
 </window>
@@ -2175,51 +2063,49 @@ def peek_osd_anim():
             'condition="%s">Conditional</animation>' % in_rows())
 
 
-def peek_rows():
-    """The row under the controls (YouTube's shelf): Recent channels only, its
-    title shown once risen. At rest its cards peek at the foot; Down brings it up to PEEK_TOP
-    (the controls fade); Up goes back to them."""
-    rows = CHIPS[:1]  # Recent only (2026-11-27): On now and Coming up live in the mini guide and TV page
-    lists = [list_id for _, _, _, list_id, _ in rows]
-    out = ''
-    for n, (chip_id, _, key, list_id, mode) in enumerate(rows):
-        lit = 'Control.HasFocus(%d)' % list_id
-        if n == 0:
-            # At rest it peeks at the foot; selected, it rises; another selected, it fades.
-            y = CARDS_Y
-            anims = ('\n                    <animation effect="slide" end="0,-%d" time="300" tween="cubic" easing="out" '
-                     'condition="%s">Conditional</animation>'
-                     '\n                    <animation effect="fade" start="100" end="0" time="150" '
-                     'condition="%s + !%s">Conditional</animation>' % (CARDS_Y - PEEK_TOP, in_rows(), in_rows(), lit))
-        else:
-            y = PEEK_TOP
-            anims = ('\n                    <animation effect="fade" start="100" end="0" time="150" '
-                     'condition="!%s">Conditional</animation>'
-                     '\n                    <animation effect="slide" start="0,40" end="0,0" time="250" tween="cubic" easing="out" '
-                     'condition="%s">Conditional</animation>' % (lit, lit))
-        # The row's title, halfway between the glass's edge (BAR_Y - 60) and the
-        # selected card's top once risen; it rises with the cards, shown only then.
-        title = """
+def recent_row():
+    """The row under the controls (YouTube's shelf): the recent channels, from
+    KodiConnectForSilo. A new silokodi.recent_changed reloads it as the overlay
+    opens, and it stays unseen until its first card is selected (timer
+    silo_recent_first). At rest its cards peek at the foot; Down brings it up to
+    PEEK_TOP with its title (the controls fade); Up goes back to them. OK on a
+    card watches that channel."""
+    return """
+            <control type="group" id="%(rows)d">
+                <control type="group">
+                    <animation effect="slide" end="0,-%(rise)d" time="300" tween="cubic" easing="out" condition="%(in_rows)s">Conditional</animation>
                     <control type="label">
-                        <left>%d</left><top>%d</top><width>1000</width><height>46</height>
+                        <left>%(x)d</left><top>%(title_y)d</top><width>1000</width><height>46</height>
                         <aligny>center</aligny>
                         <font>silo_row</font>
-                        <textcolor>%s</textcolor><shadowcolor>CC000000</shadowcolor>
+                        <textcolor>%(text)s</textcolor><shadowcolor>CC000000</shadowcolor>
                         <label>Recent Channels</label>
                         <animation effect="fade" time="150">VisibleChange</animation>
-                        <visible>%s</visible>
-                    </control>""" % (SAFE_X, y - (PEEK_TOP - (BAR_Y - 60 + 9)), TEXT, in_rows()) if n == 0 else ''
-        out += """
-                <control type="group">%(anims)s%(title)s%(row)s
-                </control>""" % {'anims': anims, 'title': title,
-                                 # Into the next row on its first card, as from the buttons.
-                                 'row': card_row(chip_id, key, list_id, mode, y=y,
-                                                 up='SetFocus(%d,0,absolute)' % lists[n - 1] if n else PLAY_PAUSE,
-                                                 down='SetFocus(%d,0,absolute)' % lists[n + 1]
-                                                 if n + 1 < len(lists) else 'noop')}
-    return """
-            <control type="group" id="%d">%s
-            </control>""" % (PEEK_ROWS, out)
+                        <visible>%(in_rows)s</visible>
+                    </control>
+            <control type="list" id="%(list)d">
+                <animation effect="fade" start="100" end="0" time="0" condition="String.IsEmpty(Window(Home).Property(silo.recent.placed))">Conditional</animation>
+                <left>%(lx)d</left><top>%(y)d</top><width>%(lw)d</width><height>%(ih)d</height>
+                <orientation>horizontal</orientation>
+                <onup>%(play)d</onup><ondown>noop</ondown>
+                <scrolltime tween="cubic" easing="out">200</scrolltime>
+                <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=recent_channels&amp;v=$INFO[Window(Home).Property(silokodi.recent_changed)]</content>
+                <onclick>Dialog.Close(%(window)d)</onclick>
+                <onclick>SetProperty(silo.live.hide,1,home)</onclick>
+                <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[ListItem.Property(silo.channelid)])</onclick>
+                <itemlayout width="%(iw)d" height="%(ih)d">%(card)s
+                </itemlayout>
+                <focusedlayout width="%(iw)d" height="%(ih)d">%(card_focused)s
+                </focusedlayout>
+            </control>
+                </control>
+            </control>""" % {'rows': PEEK_ROWS, 'rise': CARDS_Y - PEEK_TOP, 'in_rows': in_rows(), 'x': SAFE_X, 'text': TEXT,
+                             # The title, halfway between the glass's edge (BAR_Y - 60) and the
+                             # selected card's top once risen; it rises with the cards.
+                             'title_y': CARDS_Y - (PEEK_TOP - (BAR_Y - 60 + 9)),
+                             'list': RECENT_LIST, 'lx': SAFE_X - 8, 'y': CARDS_Y, 'lw': 1920 - SAFE_X + 8,
+                             'ih': PEEK_W * 9 // 16 + 49, 'iw': PEEK_W + PEEK_GAP, 'play': PLAY_PAUSE, 'window': OK_ID,
+                             'card': recent_card(False), 'card_focused': recent_card(True)}
 
 
 def overlay_badges():
@@ -2285,32 +2171,19 @@ def build_ok():
                               x=centre + n * (BUTTON + 24), down='noop')
         if cid == PREV_CHANNEL:  # Left: the Sports Hub's button while it shows
             button = button.replace('<onleft>%d</onleft>' % LIVE_PILL, sport_or(LIVE_PILL, 'left'), 1)
-        # round_button names no Up or Down: the bar above, the row's chip below.
+        # round_button names no Up or Down: the bar above, the recent row below.
         button = button.replace('<onup>noop</onup>', '<onup>%d</onup>' % SEEK_BAR, 1)
         button = button.replace('<ondown>noop</ondown>', down.strip(), 1)
         transport += button.replace('<control type="group">', '<control type="group">\n                        <top>%d</top>' % BUTTONS_Y, 1)
     # The channel each step button plays, above it while it's selected.
     transport += (neighbour_card(PREV_CHANNEL, 'chprev', centre + BUTTON // 2)
                   + neighbour_card(NEXT_CHANNEL, 'chnext', centre + 2 * (BUTTON + 24) + BUTTON // 2))
-    chips = '''
-            <!-- The chips and their rows of cards. -->
-            <control type="grouplist">
-                <left>%d</left><top>%d</top><width>800</width><height>48</height>
-                <orientation>horizontal</orientation>
-                <itemgap>16</itemgap>%s
-            </control>''' % (SAFE_X, CHIPS_Y, ''.join(chip(cid, label, key, list_id, CHIPS[n - 1][0] if n else 'noop',
-                                                         CHIPS[n + 1][0] if n + 1 < len(CHIPS) else 'noop')
-                                                    for n, (cid, label, key, list_id, _) in enumerate(CHIPS)))
-    rows = ''.join(card_row(cid, key, list_id, mode) for cid, _, key, list_id, mode in CHIPS)
-    osd_anim = ''
-    if PEEK:
-        chips, rows, osd_anim = '', peek_rows(), peek_osd_anim()
     return OK_XML % {'dim': HINT_DIM, 'window': OK_ID, 'first': OK_FIRST, 'hidden': LIVE_HIDDEN, 'text': TEXT, 'x': SAFE_X,
                      'ty': TITLE_Y, 'my': TITLE_Y + 76, 'tly': BAR_Y - 42, 'livey': BAR_Y - 42 + 3, 'lx': 1920 - SAFE_X - 60,
                      'rx': 1920 - SAFE_X - 600, 'live': live_badge('true', indent='                '),
                      'by': BAR_Y, 'by2': BAR_Y - 3, 'bfy': BAR_Y - 12, 'bw': 1920 - 2 * SAFE_X, 'bar': SEEK_BAR,
-                     'play': PLAY_PAUSE, 'pills': pills, 'transport': transport, 'osd_anim': osd_anim, 'chips': chips,
-                     'rows': rows, 'badges': overlay_badges(), 'top_h': TITLE_Y + 76 + 40 + 140, 'hair_y': BAR_Y - 62, 'solid_y': BAR_Y - 60,
+                     'play': PLAY_PAUSE, 'pills': pills, 'transport': transport, 'osd_anim': peek_osd_anim(),
+                     'row': recent_row(), 'badges': overlay_badges(), 'top_h': TITLE_Y + 76 + 40 + 140, 'hair_y': BAR_Y - 62, 'solid_y': BAR_Y - 60,
                      'solid_h': 1080 - (BAR_Y - 60), 'accent': ACCENT, 'scrub_marks': scrub_marks()}
 
 

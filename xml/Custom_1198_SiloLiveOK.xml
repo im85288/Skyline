@@ -11,9 +11,8 @@
          catch-up or a reminder, not this screen. -->
     <onload condition="!Player.ChannelPreviewActive + !String.IsEmpty(Window(Home).Property(silokodi.banner.title))">Dialog.Close(1198,true)</onload>
     <onload condition="!String.IsEmpty(Window(Home).Property(silokodi.banner.title))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=banner_play)</onload>
-    <!-- The rows reload as it opens (timer silo_recent_first selects the first card). -->
+    <!-- The row reloads as it opens (timer silo_recent_first selects the first card). -->
     <onload>ClearProperty(silo.recent.placed,home)</onload>
-    <onload>SetProperty(silo.ok.row,recent,home)</onload>
     <onload>SetProperty(silokodi.recent_changed,$INFO[System.Time(hh:mm:ss)],home)</onload>
     <onunload>ClearProperty(silo.ok.from,home)</onunload>
     <controls>
@@ -1109,7 +1108,6 @@
                     <label>$INFO[Window(Home).Property(silokodi.tv.chnext.title)]$INFO[Window(Home).Property(silokodi.tv.chnext.left),  ·  ]</label>
                 </control>
             </control>
-
         </control>
         <control type="group">
             <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
@@ -1117,7 +1115,6 @@
             <control type="group" id="5640">
                 <control type="group">
                     <animation effect="slide" end="0,-163" time="300" tween="cubic" easing="out" condition="ControlGroup(5640).HasFocus()">Conditional</animation>
-                    <animation effect="fade" start="100" end="0" time="150" condition="ControlGroup(5640).HasFocus() + !Control.HasFocus(5600)">Conditional</animation>
                     <control type="label">
                         <left>88</left><top>825</top><width>1000</width><height>46</height>
                         <aligny>center</aligny>
@@ -1130,7 +1127,6 @@
             <control type="list" id="5600">
                 <animation effect="fade" start="100" end="0" time="0" condition="String.IsEmpty(Window(Home).Property(silo.recent.placed))">Conditional</animation>
                 <left>80</left><top>897</top><width>1840</width><height>359</height>
-                <visible>true</visible>
                 <orientation>horizontal</orientation>
                 <onup>5613</onup><ondown>noop</ondown>
                 <scrolltime tween="cubic" easing="out">200</scrolltime>
