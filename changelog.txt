@@ -1,3 +1,8 @@
+[B]0.61.0[/B]
+• Multiview's Spotlight is picture-in-picture: the big channel fills the screen and the others sit small over its right edge, with a dark edge each (before, black bands above and below). Needs the IPTV playlist server's update
+• OK on a small Spotlight tile makes it the big one (KodiConnectForSilo 0.63.0); OK on the big tile plays it full screen
+• No focus frame on Spotlight's big tile: its sound mark shows it's the one you're on
+
 [B]0.60.0[/B]
 • TV page: a Multiview button after Sports opens a page with 2 to 4 TV channels at once: side by side (a grid of 4) or Spotlight (one big, the rest down the side); the focused tile shows its channel's logo top left and the sound follows it
 • Multiview's Channels: every TV channel with what's on now and a tick on each chosen one; it stops at the IPTV account's connections and says so
