@@ -40,9 +40,6 @@ LIST_PROPERTY = re.compile(r'Container\((\d+)\)\.ListItem(?:\(-?\d+\)|Absolute\(
 ALLOWED = {
     # review/home: Home.xml's tab pills test focus on ids it doesn't have.
     ('Home.xml', 'id 0'), ('Home.xml', 'id 9203'), ('Home.xml', 'id 9204'), ('Home.xml', 'id 9205'),
-    # review/library: the Sports pages' On TV items lack the properties their key hints read.
-    ('Custom_1184_SiloSportsHub.xml', 'list 5701 reminded'),
-    ('Custom_1186_SiloSports.xml', 'list 5721 play'), ('Custom_1186_SiloSports.xml', 'list 5721 reminded'),
 }
 
 
