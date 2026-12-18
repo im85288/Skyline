@@ -5,7 +5,6 @@
     <!-- Browsing channels in the banner (Up/Down, Kodi's Confirm channel switch):
          OK watches the one shown, as Sky's mini guide, not this screen. -->
     <onload condition="Player.ChannelPreviewActive + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))]">Dialog.Close(1198,true)</onload>
-    <onload condition="Player.ChannelPreviewActive + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))] + String.IsEmpty(Window(Home).Property(silokodi.banner.title))">SetProperty(silo.live.hide,1,home)</onload>
     <onload condition="Player.ChannelPreviewActive + ![String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))] + String.IsEmpty(Window(Home).Property(silokodi.banner.title))">Action(Select)</onload>
     <!-- On an earlier or later programme the banner stepped to (Left/Right):
          catch-up or a reminder, not this screen. -->
@@ -1132,7 +1131,6 @@
                 <scrolltime tween="cubic" easing="out">200</scrolltime>
                 <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=recent_channels&amp;v=$INFO[Window(Home).Property(silokodi.recent_changed)]</content>
                 <onclick>Dialog.Close(1198)</onclick>
-                <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[ListItem.Property(silo.channelid)])</onclick>
                 <itemlayout width="588" height="359">
                 <control type="group">

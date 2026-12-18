@@ -225,13 +225,12 @@ def rail_items():
                     <property name="silo.logo">$INFO[%(logo)s]</property>
                     <property name="silo.started">$INFO[%(started)s]</property>
                     <property name="silo.plot">$INFO[%(plot)s]</property>
-                    <property name="silo.minutes">$INFO[%(minutes)s]</property>
                     <property name="silo.length">$INFO[%(length)s]</property>
                     <property name="silo.quality">$INFO[%(quality)s]</property>
                     <property name="silo.live">$INFO[%(live)s]</property>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_catchup&amp;channel=$INFO[%(channelid)s]&amp;start=$INFO[%(start)s])</onclick>
                     <visible>!String.IsEmpty(%(title)s)</visible>
-                </item>''' % {k: p % k for k in ('title', 'thumb', 'logo', 'started', 'plot', 'minutes', 'length',
+                </item>''' % {k: p % k for k in ('title', 'thumb', 'logo', 'started', 'plot', 'length',
                                                   'quality', 'live', 'channelid', 'start')}
     return out
 
@@ -1854,7 +1853,6 @@ OK_XML = """<?xml version="1.0" encoding="UTF-8"?>
     <!-- Browsing channels in the banner (Up/Down, Kodi's Confirm channel switch):
          OK watches the one shown, as Sky's mini guide, not this screen. -->
     <onload condition="Player.ChannelPreviewActive + !%(hidden)s">Dialog.Close(%(window)d,true)</onload>
-    <onload condition="Player.ChannelPreviewActive + !%(hidden)s + String.IsEmpty(Window(Home).Property(silokodi.banner.title))">SetProperty(silo.live.hide,1,home)</onload>
     <onload condition="Player.ChannelPreviewActive + !%(hidden)s + String.IsEmpty(Window(Home).Property(silokodi.banner.title))">Action(Select)</onload>
     <!-- On an earlier or later programme the banner stepped to (Left/Right):
          catch-up or a reminder, not this screen. -->
@@ -2091,7 +2089,6 @@ def recent_row():
                 <scrolltime tween="cubic" easing="out">200</scrolltime>
                 <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=recent_channels&amp;v=$INFO[Window(Home).Property(silokodi.recent_changed)]</content>
                 <onclick>Dialog.Close(%(window)d)</onclick>
-                <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[ListItem.Property(silo.channelid)])</onclick>
                 <itemlayout width="%(iw)d" height="%(ih)d">%(card)s
                 </itemlayout>
@@ -2397,7 +2394,6 @@ def mini_items():
                     <icon>$INFO[%(logo)s]</icon>
                     <property name="silo.channel">$INFO[%(name)s]</property>%(props)s
                     <onclick>Dialog.Close(%(id)d)</onclick>
-                    <onclick>SetProperty(silo.live.hide,1,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=play_channel&amp;id=$INFO[%(cid)s])</onclick>
                     <visible>!String.IsEmpty(%(name)s)</visible>
                 </item>""" % {'name': p % 'name', 'logo': p % 'logo', 'props': props, 'id': MINI_ID, 'cid': p % 'channelid'}
