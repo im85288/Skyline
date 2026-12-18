@@ -9,7 +9,8 @@ import ImageIO
 import UniformTypeIdentifiers
 
 let args = CommandLine.arguments
-let scale: CGFloat = 4
+// Twice the size the skin draws them (TMDB 165x30, IMDb 60x28): enough for a 4K screen.
+let scale: CGFloat = 2
 let space = CGColorSpaceCreateDeviceRGB()
 let descriptors = CTFontManagerCreateFontDescriptorsFromURL(URL(fileURLWithPath: args[1]) as CFURL) as! [CTFontDescriptor]
 

@@ -23,7 +23,7 @@ fan = bg.copy().convert('RGBA')
 m = mark.resize((300, 300), Image.LANCZOS); fan.alpha_composite(m, (810, 250))
 d = ImageDraw.Draw(fan); wordmark(d, 960, 600, 110)
 d.text((960, 770), 'A Kodi skin for Silo', font=medium(40), fill=(0x9A, 0x9A, 0x9A), anchor='mm')
-fan.convert('RGB').save(out + '/fanart.jpg', quality=90)
+fan.convert('RGB').save(out + '/fanart.jpg', quality=85, optimize=True)
 # Icon (512x512): the mark on the splash colours, with the name.
 ic = bg.crop((420, 0, 1500, 1080)).resize((512, 512), Image.BICUBIC).convert('RGBA')
 m = mark.resize((300, 300), Image.LANCZOS); ic.alpha_composite(m, (106, 46))
