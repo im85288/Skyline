@@ -55,7 +55,13 @@ def rounded_rect_coverage(x, y, width, height, radius, inset=0.0):
     return hits / float(SUB * SUB)
 
 
-def hero_mask(width=640, height=400):
+# Masks made of straight ramps are drawn small: Kodi stretches a diffuse to the
+# control, and a ramp stretches without loss (within 4/255 of a 640 px mask on
+# screen), while every pixel of a texture costs 4 bytes once loaded (160x100:
+# 64 KB; 640x400 was 1 MB).
+
+
+def hero_mask(width=160, height=100):
     """Skyline's corner mask, with Silo's stops (TvRootHeroBackdrop): clear at
     the left edge to solid at 68% of the width, and solid down to 58% of the
     height, then clear at the bottom, each a straight ramp."""
@@ -66,17 +72,16 @@ def hero_mask(width=640, height=400):
     write_png('hero_mask.png', width, height, alpha)
 
 
-def guide_mask(width=640, height=360):
-    """The TV guide's picture, full screen (build_tv.py): in the top half it
-    is clear over the left third (the title and plot) and comes in to solid
-    at 70% of the width; from the rows down (the guide's glass, 50% of the
-    height) it is solid edge to edge, so it shows through the channels' glass
-    as through the programmes'. A straight blend between the two over 6% of
-    the height."""
+def guide_mask(width=160, height=90):
+    """The TV guide's picture, full screen (build_tv.py): in the top part a
+    third of it shows behind the programme's details on the left, coming in
+    to solid from 45% of the width to 70% (the details' fade); below the
+    details (380 px) that fades out evenly to the rows' top (528 px: GRID_Y
+    and the ruler), so the day and times sit on the page itself."""
     def alpha(x, y):
-        from_left = min(1.0, max(0.0, (x / float(width) - 0.32) / 0.38))
-        blend = min(1.0, max(0.0, (y / float(height) - 0.44) / 0.06))
-        return from_left + (1.0 - from_left) * blend
+        from_left = max(1 / 3.0, min(1.0, max(0.0, (x / float(width) - 0.32) / 0.38)))
+        down = 1.0 - min(1.0, max(0.0, (y / float(height) - 380 / 1080.0) / (148 / 1080.0)))
+        return from_left * down
     write_png('guide_mask.png', width, height, alpha)
 
 
