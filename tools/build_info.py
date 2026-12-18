@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import xml.etree.ElementTree as ElementTree
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -1850,12 +1851,21 @@ def add_timers():
 
 # The action row's buttons in order, with the control whose visibility counts
 # (round buttons and Play sit in groups, which Kodi's grouplist can't move
-# between, so each button names its neighbours).
-ACTIONS = [(300, 1300), (301, 301), (308, 1008), (318, 1018), (304, 1304), (302, 1302), (305, 1305), (11, 1011), (351, 1351), (352, 1352),
-           (353, 1353), (14, 1014), (303, 1303)]
+# between, so each button names its neighbours): a show's Play, Request, Play,
+# a box set's Play, then every round button (round_button's group: id + 1000).
+ACTIONS = [(300, 1300), (301, 301), (308, 1008), (318, 1018)] + [(button, button + 1000) for button, _ in ROUND_BUTTONS]
+
+
+def row_buttons(xml):
+    """The action row's buttons (grouplist 5000), in order."""
+    row = next(control for control in ElementTree.fromstring(xml.encode('utf-8')).iter('control')
+               if control.get('id') == '5000')
+    return [int(control.get('id')) for control in row.iter('control') if control.get('type') == 'button']
 
 
 def with_action_moves(xml):
+    # A button left out of ACTIONS gets no Left or Right, and the remote can't reach it.
+    assert row_buttons(xml) == [button for button, _ in ACTIONS], 'ACTIONS must list the action row\'s buttons in order'
     # Down (and Up) as the action row's own: Kodi moves from the focused
     # button, and a button inside a group has none of its own.
     row = re.search(r'<control type="grouplist" id="5000">(.*?)<control type="button"', xml, re.S).group(1)
