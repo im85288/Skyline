@@ -42,15 +42,17 @@ def prop(name):
     return P % name
 
 
-def items(kind, count, fields, empty, click=None):
-    """A list's static items from the published places (silokodi.hub.<kind>.N.*),
-    each while it has a value, and a last one saying there are none: an
-    empty list can't take focus (Left/Right would leave nothing selected)."""
+def items(kind, count, fields, empty=None, click=None, value=prop):
+    """A list's static items from the published places, value('<kind>.N.<field>')
+    (the hub's silokodi.hub.* unless told; the Sports page's and the match
+    centre's too, build_sports.py), each while it has a value; with empty, a
+    last one saying there are none: an empty list can't take focus (Left/Right
+    would leave nothing selected)."""
     out = ''
     for n in range(1, count + 1):
-        first = prop('%s.%d.%s' % (kind, n, fields[0]))
+        first = value('%s.%d.%s' % (kind, n, fields[0]))
         props = ''.join('\n                    <property name="%s">$INFO[%s]</property>'
-                        % (field, prop('%s.%d.%s' % (kind, n, field))) for field in fields)
+                        % (field, value('%s.%d.%s' % (kind, n, field))) for field in fields)
         # click(n): actions, each an action or (condition, action).
         action = ''.join('\n                    <onclick%s>%s</onclick>' % (
             (' condition="%s"' % a[0], a[1]) if isinstance(a, tuple) else ('', a)) for a in (click(n) if click else ()))
@@ -59,12 +61,14 @@ def items(kind, count, fields, empty, click=None):
                     <label>$INFO[%(first)s]</label>%(props)s%(action)s
                     <visible>!String.IsEmpty(%(first)s)</visible>
                 </item>""" % {'first': first, 'props': props, 'action': action}
-    return out + """
+    if empty:
+        out += """
                 <item>
                     <label>%(empty)s</label>
                     <property name="empty">1</property>
                     <visible>String.IsEmpty(%(first)s)</visible>
-                </item>""" % {'empty': empty, 'first': prop('%s.1.%s' % (kind, fields[0]))}
+                </item>""" % {'empty': empty, 'first': value('%s.1.%s' % (kind, fields[0]))}
+    return out
 
 
 def empty_line(focused):
@@ -550,7 +554,7 @@ def build_hub():
     live_on = lambda n: 'String.IsEqual(%s,LIVE)' % prop('live.%d.tag' % n)  # noqa: E731
     centre = lambda kind: lambda n: ('RunPlugin($INFO[%s])' % prop('%s.%d.centre' % (kind, n)),)  # noqa: E731
     lists = (
-        list_xml(LIVE_LIST, 132, 120, items('live', LIVE, ('title', 'sub', 'logo', 'picture', 'tag', 'progress', 'score', 'clock'),
+        list_xml(LIVE_LIST, 132, 120, items('live', LIVE, ('title', 'sub', 'logo', 'picture', 'tag', 'progress', 'score', 'clock', 'reminded'),
                                        'No live sport on TV in the next two days', play_or_remind('live', live_on)),
                  live_layout, 'noop', FIXTURES_LIST)
         + list_xml(FIXTURES_LIST, 116, 104, items(

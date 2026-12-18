@@ -22,7 +22,7 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import HINT_DIM, art_badge_variables, rt_list_marks, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, empty_message, spinner, write_section  # noqa: E402
+from skyline_common import HINT_DIM, art_badge_variables, focus_sheen, focus_zoom, rating_marks, title_art, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, empty_message, spinner, write_section  # noqa: E402
 
 WINDOW_ID = 1191
 TYPE = 'Window(Home).Property(silo.browse.type)'
@@ -82,18 +82,23 @@ SHUFFLE_ID = 75
 SHUFFLE_SHOWN = ('[String.IsEqual(%s,movies) | String.IsEqual(%s,tvshows)] + String.IsEmpty(%s) + '
                  'System.AddonIsEnabled(plugin.video.kodiconnectforsilo)')
 UNWATCHED = 'Skin.HasSetting(silo.unwatched)'
-# Silo's box sets in a films grid: KodiConnectForSilo tags each box set's films but
-# its first by title, which the grid hides (BOX_SET_MEMBER, kodidb.py); the
-# first stands for the box set there, with the set's art, as Silo's grouped
-# browse. Not in a set's own folder, which lists them all.
-GROUPED = ('[String.StartsWith(%s,videodb://movies/) + !String.StartsWith(%s,videodb://movies/sets/)]' % (PATH, PATH))
+# Silo's box sets in the films browse: KodiConnectForSilo tags each box set's
+# films but its first by title, which the list leaves out (BOX_SET_MEMBER,
+# kodidb.py); the first stands for the box set there, with the set's art, as
+# Silo's grouped browse. Only in the plain films browse (videodb://movies/titles/,
+# a letter's too), Unwatched off and not sorted by date added: the tag is the
+# whole library's, so a list without a set's first film (a genre it isn't in,
+# watched, added before the others) would lose the set's other films with it.
+# A genre, a set's own folder, Unwatched and Date Added list every film.
+GROUPED = ('[String.StartsWith(%s,videodb://movies/titles/) + !%s + !String.IsEqual(%s,dateadded)]'
+           % (PATH, UNWATCHED, SORT_BY))
 BOX_SET = '[Integer.IsGreater(ListItem.SetId,0) + %s]' % GROUPED
 BOX_SET_MEMBER = 'Silo box set member'
 
 
 def library_filter(kind, unwatched, grouped):
     """Kodi's library filter: titles not watched (a show: not every episode),
-    and in a films grid without its box sets' other films (BOX_SET)."""
+    or the films browse without its box sets' other films (GROUPED)."""
     rules = ([{'field': 'playcount', 'operator': 'is', 'value': ['0']}] if unwatched else []) + \
         ([{'field': 'tag', 'operator': 'isnot', 'value': [BOX_SET_MEMBER]}] if grouped else [])
     rule = {'type': kind, 'rules': {'and': rules}}
@@ -358,8 +363,9 @@ def sort_controls():
             this = 'String.IsEqual(%s,%s)' % (TYPE, kind)
             same, other = '%s + %s' % (this, sort_current(kind, value)), '%s + !%s' % (this, sort_current(kind, value))
             desc_now = 'Skin.HasSetting(silo.sort.%s.desc)' % kind
-            # The same sort again flips it. The skin string is set last, so
-            # the conditions before it still see the old sort.
+            # The same sort again flips it. Kodi checks every condition of a
+            # click before it runs any of its actions, so all of them see the
+            # old sort, whatever their order.
             clicks += [(same + ' + ' + desc_now, 'SetProperty(silo.browse.order,ascending,home)'),
                        (same + ' + !' + desc_now, 'SetProperty(silo.browse.order,descending,home)'),
                        (same, 'Skin.ToggleSetting(silo.sort.%s.desc)' % kind),
@@ -509,47 +515,41 @@ def sort_controls():
                      + pill_icon(TEXT, '!%s + !Control.HasFocus(%d)' % (IS_PERSONAL, SORT_ID))}
 
 
-def marks(item, indent):
-    """IMDb's and TMDB's marks with their scores (as the hero's), for item."""
-    out = ''
-    for rating, mark, width, height, top in (('imdb', 'silo/imdb.png', 60, 28, 6), ('themoviedb', 'silo/tmdb.png', 165, 30, 5)):
-        # TMDB's from KodiConnectForSilo's extras: Kodi's lists load only the default rating.
-        score = ('%s.Art(silotmdb)' % item) if rating == 'themoviedb' else '%s.Rating(%s)' % (item, rating)
-        out += """
-%(i)s<control type="image">
-%(i)s    <top>%(top)d</top><width>%(w)d</width><height>%(h)d</height>
-%(i)s    <texture>%(mark)s</texture>
-%(i)s    <visible>!String.IsEmpty(%(score)s) + %(on)s</visible>
-%(i)s</control>
-%(i)s<control type="label">
-%(i)s    <width>auto</width><height>40</height>
-%(i)s    <aligny>center</aligny>
-%(i)s    <font>silo_meta</font>
-%(i)s    <textcolor>%(dim)s</textcolor>
-%(i)s    <label> [B]$INFO[%(score)s][/B]   </label>
-%(i)s    <visible>!String.IsEmpty(%(score)s) + %(on)s</visible>
-%(i)s</control>""" % {'i': indent, 'top': top, 'w': width, 'h': height, 'mark': mark, 'score': score, 'on': RATING_SHOWN[rating], 'dim': TEXT_DIM}
-    return out + rt_list_marks(item, indent, TEXT_DIM)
-
-
-def title_art(item, left, top, width, height, hidden='false'):
-    """The title's clearlogo, or its name in Silo's title font without one;
-    neither while hidden (a box set has its own name)."""
-    return """
-        <control type="image">
-            <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
-            <aspectratio align="left" aligny="bottom">keep</aspectratio>
-            <texture background="true">$INFO[%(item)s.Art(clearlogo)]</texture>
-            <visible>!%(hidden)s</visible>
-        </control>
-        <control type="label">
-            <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
-            <aligny>bottom</aligny>
-            <font>silo_osd_title</font>
-            <textcolor>%(text)s</textcolor>
-            <label>$INFO[%(item)s.Label]</label>
-            <visible>String.IsEmpty(%(item)s.Art(clearlogo)) + !%(hidden)s</visible>
-        </control>""" % {'x': left, 'y': top, 'w': width, 'h': height, 'item': item, 'text': TEXT, 'hidden': hidden}
+def box_set_text(item, box, name, line, overview, overview_colour, centred=False):
+    """A box set's name, "Box set · 8 films · 2001 – 2011" and overview
+    (KodiConnectForSilo's set art), as Silo's box set page, at a view's
+    places ((left, top, width, height) each) for a film's title, facts and
+    plot, while box (the view hides the film's meanwhile). centred: the line
+    centred in its height, as the view's facts."""
+    def at(place):
+        return '<left>%d</left><top>%d</top><width>%d</width><height>%d</height>' % place
+    return '''
+            <!-- A box set: its name, "Box set · 8 films · 2001 – 2011" and overview
+                 (KodiConnectForSilo's set art), as Silo's box set page. -->
+            <control type="label">
+                %(name)s
+                <aligny>bottom</aligny>
+                <font>silo_osd_title</font>
+                <textcolor>%(text)s</textcolor>
+                <label>$INFO[%(item)s.Set]</label>
+                <visible>%(box)s</visible>
+            </control>
+            <control type="label">
+                %(line)s%(centred)s
+                <font>silo_meta</font>
+                <textcolor>%(dim)s</textcolor>
+                <label>Box set$INFO[%(item)s.Art(set.silocount),  ·  ,]$INFO[%(item)s.Art(set.siloyears),  ·  ,]</label>
+                <visible>%(box)s</visible>
+            </control>
+            <control type="textbox">
+                %(overview)s
+                <font>silo_detail</font>
+                <textcolor>%(colour)s</textcolor>
+                <label>$INFO[%(item)s.Art(set.silooverview)]</label>
+                <visible>%(box)s</visible>
+            </control>''' % {'item': item, 'box': box, 'name': at(name), 'line': at(line), 'overview': at(overview),
+                             'centred': '\n                <aligny>center</aligny>' if centred else '',
+                             'text': TEXT, 'dim': TEXT_DIM, 'colour': overview_colour}
 
 
 # A title's facts as the hero's: year, runtime (a film), genre (KodiConnectForSilo's
@@ -563,7 +563,12 @@ def view_controls():
     """The View pill (right of Sort, at the right edge), its list, and the
     hero and list views with their details."""
     hero, lst = 'Container(%d).ListItem' % HERO_ID, 'Container(%d).ListItem' % LIST_VIEW_ID
-    hero_box = BOX_SET.replace('ListItem.', hero + '.')
+    hero_box, list_box = (BOX_SET.replace('ListItem.', item + '.') for item in (hero, lst))
+    # The hero's facts and plot; the list view's poster (dx), and its details (ix) right of it.
+    facts_y, plot_y = 378, 424
+    dx = SAFE_X + 812
+    ix = dx + 330
+    iw, plw = 1920 - SAFE_X - AZ_W - 24 - ix, 1920 - SAFE_X - AZ_W - 24 - dx
     pick = ''
     for label, view, control in VIEWS:
         clicks = [(c, a) for c, a in [(None, 'ClearProperty(silo.browse.vpath.%s,home)' % v) for _, v, _ in VIEWS if v != view]]
@@ -713,32 +718,7 @@ def view_controls():
         <!-- END HERO BACKDROP -->
         <!-- The hero view: the focused title over two rows of posters. -->
         <control type="group">
-            <visible>!%(personal)s + %(is_hero)s</visible>%(hero_title)s
-            <!-- A box set: its name, "Box set · 8 films · 2001 – 2011" and overview
-                 (KodiConnectForSilo's set art), as Silo's box set page. -->
-            <control type="label">
-                <left>%(sx)d</left><top>236</top><width>1200</width><height>130</height>
-                <aligny>bottom</aligny>
-                <font>silo_osd_title</font>
-                <textcolor>%(text)s</textcolor>
-                <label>$INFO[%(hero)s.Set]</label>
-                <visible>%(hero_box)s</visible>
-            </control>
-            <control type="label">
-                <left>%(sx)d</left><top>%(fy)d</top><width>1100</width><height>40</height>
-                <aligny>center</aligny>
-                <font>silo_meta</font>
-                <textcolor>%(dim)s</textcolor>
-                <label>Box set$INFO[%(hero)s.Art(set.silocount),  ·  ,]$INFO[%(hero)s.Art(set.siloyears),  ·  ,]</label>
-                <visible>%(hero_box)s</visible>
-            </control>
-            <control type="textbox">
-                <left>%(sx)d</left><top>%(py)d</top><width>960</width><height>62</height>
-                <font>silo_detail</font>
-                <textcolor>%(text)s</textcolor>
-                <label>$INFO[%(hero)s.Art(set.silooverview)]</label>
-                <visible>%(hero_box)s</visible>
-            </control>
+            <visible>!%(personal)s + %(is_hero)s</visible>%(hero_title)s%(hero_box_text)s
             <control type="grouplist">
                 <visible>!%(hero_box)s</visible>
                 <left>%(sx)d</left><top>%(fy)d</top><width>1100</width><height>40</height>
@@ -760,48 +740,52 @@ def view_controls():
                 <visible>!%(hero_box)s</visible>
             </control>
         </control>
-        <!-- The list view's details: the focused title's poster and facts. -->
+        <!-- The list view's details: the focused title's poster and facts (a
+             box set's, as the hero's, where the list has one). -->
         <control type="group">
             <visible>!%(personal)s + %(is_list)s</visible>
             <control type="image">
                 <left>576</left><top>0</top><width>1344</width><height>756</height>
                 <aspectratio>stretch</aspectratio>
                 <fadetime>240</fadetime>
-                <texture background="true" colordiffuse="%(backdrop)s" diffuse="silo/hero_mask.png">$INFO[%(lst)s.Art(fanart)]</texture>
+                <texture background="true" colordiffuse="%(backdrop)s" diffuse="silo/hero_mask.png">$VAR[SiloBrowseListFanart]</texture>
             </control>
             <control type="image">
                 <left>%(dx)d</left><top>%(dy)d</top><width>300</width><height>450</height>
                 <aspectratio>scale</aspectratio>
-                <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$INFO[%(lst)s.Art(poster)]</texture>
-            </control>%(list_title)s
-            <control type="label">
-                <left>%(ix)d</left><top>%(iy)d</top><width>%(iw)d</width><height>40</height>
-                <font>silo_meta</font>
-                <textcolor>%(dim)s</textcolor>
-                <label>%(list_facts)s</label>
-            </control>
-            <control type="label">
-                <left>%(ix)d</left><top>%(by)d</top><width>%(iw)d</width><height>40</height>
-                <font>silo_meta</font>
-                <textcolor>%(dim)s</textcolor>
-                <label>$VAR[SiloLibraryBadge1]$VAR[SiloLibraryBadge2,  ·  ,]$VAR[SiloLibraryBadge3,  ·  ,]</label>
-            </control>
-            <control type="grouplist">
-                <left>%(ix)d</left><top>%(ry)d</top><width>%(iw)d</width><height>40</height>
-                <orientation>horizontal</orientation>
-                <usecontrolcoords>true</usecontrolcoords>%(list_marks)s
-            </control>
-            <control type="textbox">
-                <left>%(ix)d</left><top>%(cy)d</top><width>%(iw)d</width><height>90</height>
-                <font>silo_detail</font>
-                <textcolor>%(dim)s</textcolor>
-                <label>$INFO[%(lst)s.Art(silocast)]</label>
-            </control>
-            <control type="textbox">
-                <left>%(dx)d</left><top>%(ply)d</top><width>%(plw)d</width><height>260</height>
-                <font>silo_detail</font>
-                <textcolor>%(dim)s</textcolor>
-                <label>$INFO[%(lst)s.Plot]</label>
+                <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$VAR[SiloBrowseListPoster]</texture>
+            </control>%(list_title)s%(list_box_text)s
+            <control type="group">
+                <visible>!%(list_box)s</visible>
+                <control type="label">
+                    <left>%(ix)d</left><top>%(iy)d</top><width>%(iw)d</width><height>40</height>
+                    <font>silo_meta</font>
+                    <textcolor>%(dim)s</textcolor>
+                    <label>%(list_facts)s</label>
+                </control>
+                <control type="label">
+                    <left>%(ix)d</left><top>%(by)d</top><width>%(iw)d</width><height>40</height>
+                    <font>silo_meta</font>
+                    <textcolor>%(dim)s</textcolor>
+                    <label>$VAR[SiloLibraryBadge1]$VAR[SiloLibraryBadge2,  ·  ,]$VAR[SiloLibraryBadge3,  ·  ,]</label>
+                </control>
+                <control type="grouplist">
+                    <left>%(ix)d</left><top>%(ry)d</top><width>%(iw)d</width><height>40</height>
+                    <orientation>horizontal</orientation>
+                    <usecontrolcoords>true</usecontrolcoords>%(list_marks)s
+                </control>
+                <control type="textbox">
+                    <left>%(ix)d</left><top>%(cy)d</top><width>%(iw)d</width><height>90</height>
+                    <font>silo_detail</font>
+                    <textcolor>%(dim)s</textcolor>
+                    <label>$INFO[%(lst)s.Art(silocast)]</label>
+                </control>
+                <control type="textbox">
+                    <left>%(dx)d</left><top>%(ply)d</top><width>%(plw)d</width><height>260</height>
+                    <font>silo_detail</font>
+                    <textcolor>%(dim)s</textcolor>
+                    <label>$INFO[%(lst)s.Plot]</label>
+                </control>
             </control>
         </control>
         <control type="list" id="%(lv)d">
@@ -831,14 +815,19 @@ def view_controls():
        'lw': VIEW_W - 32,
        'lh': SORT_ROW * len(VIEWS), 'row': SORT_ROW, 'normal': row(False), 'focused': row(True), 'items': pick,
        'is_hero': view_is('hero'), 'is_list': view_is('list'), 'hero': hero, 'lst': lst, 'backdrop': GRID_BACKDROP,
-       'hero_title': title_art(hero, SAFE_X, 236, 760, 130, hero_box).replace('\n        ', '\n            '),
+       'hero_title': title_art(hero, SAFE_X, 236, 760, 130, hero_box),
        'hero_box': hero_box,
-       'sx': SAFE_X, 'fy': 378, 'py': 424, 'hero_facts': facts(hero), 'hero_marks': marks(hero, '                '),
-       'dx': SAFE_X + 812, 'dy': GRID_TOP, 'ix': SAFE_X + 812 + 330, 'iw': 1920 - SAFE_X - AZ_W - 24 - (SAFE_X + 812 + 330),
-       'list_title': title_art(lst, SAFE_X + 812 + 330, GRID_TOP, 1920 - SAFE_X - AZ_W - 24 - (SAFE_X + 812 + 330), 140).replace('\n        ', '\n            '),
+       'hero_box_text': box_set_text(hero, hero_box, (SAFE_X, 236, 1200, 130), (SAFE_X, facts_y, 1100, 40),
+                                     (SAFE_X, plot_y, 960, 62), TEXT, centred=True),
+       'sx': SAFE_X, 'fy': facts_y, 'py': plot_y, 'hero_facts': facts(hero), 'hero_marks': rating_marks(hero, '                '),
+       'dx': dx, 'dy': GRID_TOP, 'ix': ix, 'iw': iw,
+       'list_title': title_art(lst, ix, GRID_TOP, iw, 140, list_box),
+       'list_box': list_box,
+       'list_box_text': box_set_text(lst, list_box, (ix, GRID_TOP, iw, 140), (ix, GRID_TOP + 156, iw, 40),
+                                     (dx, GRID_TOP + 480, plw, 260), TEXT_DIM),
        'iy': GRID_TOP + 156, 'by': GRID_TOP + 204, 'ry': GRID_TOP + 252, 'cy': GRID_TOP + 306,
-       'list_facts': facts(lst), 'list_marks': marks(lst, '                '),
-       'ply': GRID_TOP + 480, 'plw': 1920 - SAFE_X - AZ_W - 24 - (SAFE_X + 812),
+       'list_facts': facts(lst), 'list_marks': rating_marks(lst, ' ' * 20),
+       'ply': GRID_TOP + 480, 'plw': plw,
        'lv': LIST_VIEW_ID, 'lx': SAFE_X - 6, 'gy': GRID_TOP, 'lvw': 780, 'gh': 1080 - GRID_TOP - 24, 'az': AZ_ID,
        'box': BOX_SET, 'lrow': LIST_ROW, 'lrow_normal': list_row(False), 'lrow_focused': list_row(True),
        'sort_by': SORT_BY, 'sort_order': SORT_ORDER, 'vpath_list': VPATH % 'list'}
@@ -848,8 +837,9 @@ VIEW_W = 300  # the View list's card
 
 
 def list_row(focused):
-    """A row of the list view: the title, its year on the right, and Silo's
-    watched tick; the focused row black on the white pill while it has focus."""
+    """A row of the list view: the title, its year on the right (a box set:
+    its name and film count, as its card); the focused row black on the white
+    pill while it has focus."""
     lit = 'Control.HasFocus(%d)' % LIST_VIEW_ID
     def parts(colour, dim, visible):
         v = '\n                    <visible>%s</visible>' % visible if visible else ''
@@ -859,14 +849,14 @@ def list_row(focused):
                     <aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>%(c)s</textcolor>
-                    <label>$INFO[ListItem.Label]</label>%(v)s
+                    <label>$VAR[SiloBrowseCardTitle]</label>%(v)s
                 </control>
                 <control type="label">
                     <right>28</right><width>140</width><height>%(row)d</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>%(d)s</textcolor>
-                    <label>$INFO[ListItem.Year]</label>%(v)s
+                    <label>$VAR[SiloBrowseListYear]</label>%(v)s
                 </control>""" % {'row': LIST_ROW, 'c': colour, 'd': dim, 'v': v}
     if not focused:
         return parts(TITLE_DIM, SUB_DIM, '')
@@ -1265,8 +1255,8 @@ VARIABLES = '''
 
 def filter_variables():
     """The Show pill's label, and each view's filter for its list path while
-    Unwatched is on, and for a films grid always (its box sets' other films
-    hidden): Kodi's filter option, '&' when the path has a query."""
+    Unwatched is on, and for the films browse (GROUPED: its box sets' other
+    films left out): Kodi's filter option, '&' when the path has a query."""
     out = '''    <!-- A grid card's line under its title: its own (Coming Soon's date and
          episode, KodiConnectForSilo's silo.caption), else its year. -->
     <variable name="SiloBrowseCardSub">
@@ -1287,6 +1277,20 @@ def filter_variables():
         <value condition="%(hero_box)s + !String.IsEmpty(Container(%(hero_id)d).ListItem.Art(set.fanart))">$INFO[Container(%(hero_id)d).ListItem.Art(set.fanart)]</value>
         <value>$INFO[Container(%(hero_id)d).ListItem.Art(fanart)]</value>
     </variable>
+    <!-- The list view's: a box set's row has its film count where a film has its
+         year, and its details the set's poster and backdrop, as the hero's. -->
+    <variable name="SiloBrowseListYear">
+        <value condition="%(box)s">$INFO[ListItem.Art(set.silocount)]</value>
+        <value>$INFO[ListItem.Year]</value>
+    </variable>
+    <variable name="SiloBrowseListFanart">
+        <value condition="%(list_box)s + !String.IsEmpty(Container(%(list_id)d).ListItem.Art(set.fanart))">$INFO[Container(%(list_id)d).ListItem.Art(set.fanart)]</value>
+        <value>$INFO[Container(%(list_id)d).ListItem.Art(fanart)]</value>
+    </variable>
+    <variable name="SiloBrowseListPoster">
+        <value condition="%(list_box)s + !String.IsEmpty(Container(%(list_id)d).ListItem.Art(set.poster))">$INFO[Container(%(list_id)d).ListItem.Art(set.poster)]</value>
+        <value>$INFO[Container(%(list_id)d).ListItem.Art(poster)]</value>
+    </variable>
     <!-- Browse with no titles to show (browse_empty): why, and what to do. -->
     <variable name="SiloBrowseEmpty">
         <value condition="%(unwatched)s">Nothing unwatched here</value>
@@ -1302,14 +1306,15 @@ def filter_variables():
         <value condition="%(unwatched)s">Unwatched</value>
         <value>All</value>
     </variable>
-''' % {'unwatched': UNWATCHED, 'box': BOX_SET, 'hero_id': HERO_ID, 'letter': LETTER,
-       'hero_box': BOX_SET.replace('ListItem.', 'Container(%d).ListItem.' % HERO_ID)}
+''' % {'unwatched': UNWATCHED, 'box': BOX_SET, 'hero_id': HERO_ID, 'letter': LETTER, 'list_id': LIST_VIEW_ID,
+       'hero_box': BOX_SET.replace('ListItem.', 'Container(%d).ListItem.' % HERO_ID),
+       'list_box': BOX_SET.replace('ListItem.', 'Container(%d).ListItem.' % LIST_VIEW_ID)}
     for _, view, _ in VIEWS:
         path = VPATH % view
         out += '    <variable name="SiloBrowseFilter_%s">\n' % view
-        # A films grid hides its box sets' other films (BOX_SET) whether or not Unwatched is on.
+        # The films browse leaves out its box sets' other films (GROUPED, never
+        # with Unwatched on); Unwatched lists every title not watched.
         cases = [('tvshows', ['String.IsEqual(%s,tvshows)' % TYPE, UNWATCHED], True, False),
-                 ('movies', [UNWATCHED, GROUPED], True, True),
                  ('movies', [GROUPED], False, True),
                  ('movies', [UNWATCHED], True, False)]
         for kind, conditions, unwatched, grouped in cases:

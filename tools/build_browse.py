@@ -21,7 +21,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import outlined_badge, HINT_DIM, art_badge_variables, rt_list_marks, RATING_SHOWN, focus_sheen, focus_zoom, watched_disc, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
+from skyline_common import outlined_badge, HINT_DIM, art_badge_variables, rating_marks, title_art, focus_sheen, focus_zoom, watched_disc, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
 
 # An add-on's videos (content videos) get the poster grid too, and its views.
 GRID = ('Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets) | Container.Content(seasons)'
@@ -609,53 +609,8 @@ def detail_row(focused):
         + parts('FF000000', '8C000000', '%s + !%s' % (lit, COLOURED)) + parts(TEXT, TEXT_DIM, '[!%s | %s]' % (lit, COLOURED))
 
 
-def rating_marks(indent):
-    """IMDb's and TMDB's marks with their scores, as the hero's."""
-    out = ''
-    for rating, mark, width, height, top in (('imdb', 'silo/imdb.png', 60, 28, 6),
-                                             ('themoviedb', 'silo/tmdb.png', 165, 30, 5)):
-        # TMDB's from KodiConnectForSilo's extras (Kodi's lists load only the default
-        # rating), else Kodi's own (an add-on's titles).
-        score = 'ListItem.Rating(%s)' % rating
-        if rating == 'themoviedb':
-            score = 'ListItem.Art(silotmdb)'
-        out += '''
-%(i)s<control type="image">
-%(i)s    <top>%(top)d</top><width>%(w)d</width><height>%(h)d</height>
-%(i)s    <texture>%(mark)s</texture>
-%(i)s    <visible>!String.IsEmpty(%(score)s) + %(on)s</visible>
-%(i)s</control>
-%(i)s<control type="label">
-%(i)s    <width>auto</width><height>40</height>
-%(i)s    <aligny>center</aligny>
-%(i)s    <font>silo_meta</font>
-%(i)s    <textcolor>%(dim)s</textcolor>
-%(i)s    <label> [B]$INFO[%(score)s][/B]   </label>
-%(i)s    <visible>!String.IsEmpty(%(score)s) + %(on)s</visible>
-%(i)s</control>''' % {'i': indent, 'top': top, 'w': width, 'h': height, 'mark': mark, 'score': score, 'on': RATING_SHOWN[rating], 'dim': TEXT_DIM}
-    return out + rt_list_marks('ListItem', indent, TEXT_DIM)
-
-
 def mpaa_badge(indent):
     return outlined_badge('$INFO[ListItem.Mpaa]', '!String.IsEmpty(ListItem.Mpaa)', indent=indent)
-
-
-def title_art(left, top, width, height):
-    """The focused title's clearlogo, or its name without one."""
-    return '''
-            <control type="image">
-                <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
-                <aspectratio align="left" aligny="bottom">keep</aspectratio>
-                <texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
-            </control>
-            <control type="label">
-                <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
-                <aligny>bottom</aligny>
-                <font>silo_osd_title</font>
-                <textcolor>%(text)s</textcolor>
-                <label>$INFO[ListItem.Label]</label>
-                <visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
-            </control>''' % {'x': left, 'y': top, 'w': width, 'h': height, 'text': TEXT}
 
 
 def facts_line(left, top, width, indent='                ', marks=True):
@@ -674,7 +629,7 @@ def facts_line(left, top, width, indent='                ', marks=True):
                     <label>$INFO[ListItem.Year]$INFO[ListItem.Duration(mins),  ·  , min]$VAR[SiloViewGenre]</label>
                 </control>%(marks)s
             </control>''' % {'x': left, 'y': top, 'w': width, 'dim': TEXT_DIM, 'mpaa': mpaa_badge(indent),
-                             'marks': rating_marks(indent) if marks else ''}
+                             'marks': rating_marks('ListItem', indent) if marks else ''}
 
 
 def title_views():
@@ -776,14 +731,14 @@ def title_views():
             <onleft>%(detail)d</onleft><onright>noop</onright>
         </control>
 ''' % {'hero': HERO_VIEW, 'detail': DETAIL_VIEW, 'menu': MENU_ID, 'x': SAFE_X, 'text': TEXT, 'dim': TEXT_DIM,
-       'hero_title': title_art(SAFE_X, 206, 820, 130), 'hero_facts': facts_line(SAFE_X, 344, 1200),
+       'hero_title': title_art('ListItem', SAFE_X, 206, 820, 130), 'hero_facts': facts_line(SAFE_X, 344, 1200),
        'plot_y': 394, 'gx': SAFE_X - 6, 'hero_top': HERO_TOP, 'hw': 8 * HERO_ITEM_W + 12, 'hh': 1080 - HERO_TOP,
        'hiw': HERO_ITEM_W, 'hih': HERO_ITEM_H, 'hero_card': hero_poster(False, HERO_VIEW),
        'hero_card_focused': hero_poster(True, HERO_VIEW), 'bar': JUMP_BAR, 'jump': JUMP_ID, 'click': INFO_CLICK,
        'no_poster': NO_POSTER, 'dx': DETAIL_X, 'top': VIEWS_TOP, 'ix': DETAIL_INFO_X, 'iw': DETAIL_INFO_W, 'dw': DETAIL_W,
-       'detail_title': title_art(DETAIL_INFO_X, VIEWS_TOP, DETAIL_INFO_W, 120),
+       'detail_title': title_art('ListItem', DETAIL_INFO_X, VIEWS_TOP, DETAIL_INFO_W, 120),
        'detail_facts': facts_line(DETAIL_INFO_X, VIEWS_TOP + 136, DETAIL_INFO_W, marks=False),
-       'detail_marks': rating_marks('                '), 'marks_y': VIEWS_TOP + 184,
+       'detail_marks': rating_marks('ListItem', '                '), 'marks_y': VIEWS_TOP + 184,
        'badges_y': VIEWS_TOP + 234, 'cast_y': VIEWS_TOP + 282, 'dplot_y': VIEWS_TOP + 480,
        'dplot_h': 1080 - VIEWS_TOP - 520, 'lw': DETAIL_LIST_W, 'lh': 1080 - VIEWS_TOP - 24, 'row': DETAIL_ROW,
        'row_normal': detail_row(False), 'row_focused': detail_row(True),
@@ -851,12 +806,17 @@ ICON_SIZES = {44: ('sync', 'remove'), 50: ('rewrite',), 56: ('play',), 80: ('row
 
 def pill_row(focused, view_id):
     """One row of the list view (add-on menus, folders): a rounded card with
-    an icon tile, the label and a one-line description; white when focused.
-    KodiConnectForSilo's profile row shows the avatar instead of an icon."""
-    lit = 'Control.HasFocus(%d)' % view_id if focused else 'false'
+    an icon tile, the label and a one-line description; white when focused
+    while the list has focus (a grey pill for a label with its own colours).
+    KodiConnectForSilo's profile row shows the avatar instead of an icon. The
+    resting rows (focused False) draw only the dark card and white text."""
+    lit = 'Control.HasFocus(%d)' % view_id
     has_focus = '[%s + !%s]' % (lit, COLOURED)
     fg = 'FF000000'
-    def text(colour, condition):
+    def shown(*conditions):
+        condition = ' + '.join(c for c in conditions if c)
+        return '\n                        <visible>%s</visible>' % condition if condition else ''
+    def text(colour, condition=''):
         return '''
                     <control type="label">
                         <left>%(lx)d</left><top>%(t1)d</top>
@@ -864,8 +824,7 @@ def pill_row(focused, view_id):
                         <aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>%(colour)s</textcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible>%(cond)s + %(has_text)s</visible>
+                        <label>$INFO[ListItem.Label]</label>%(with_text)s
                     </control>
                     <control type="label">
                         <left>%(lx)d</left><top>%(t2)d</top>
@@ -873,8 +832,7 @@ def pill_row(focused, view_id):
                         <aligny>center</aligny>
                         <font>silo_detail</font>
                         <textcolor>%(dim)s</textcolor>
-                        <label>$VAR[SiloRowDescription]</label>
-                        <visible>%(cond)s + %(has_text)s</visible>
+                        <label>$VAR[SiloRowDescription]</label>%(with_text)s
                     </control>
                     <control type="label">
                         <left>%(lx)d</left><top>0</top>
@@ -882,8 +840,7 @@ def pill_row(focused, view_id):
                         <aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>%(colour)s</textcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible>%(cond)s + !%(has_text)s</visible>
+                        <label>$INFO[ListItem.Label]</label>%(without_text)s
                     </control>
                     <control type="label">
                         <left>%(l2x)d</left><top>0</top>
@@ -891,10 +848,10 @@ def pill_row(focused, view_id):
                         <align>right</align><aligny>center</aligny>
                         <font>silo_detail</font>
                         <textcolor>%(colour)s</textcolor>
-                        <label>$INFO[ListItem.Label2]</label>
-                        <visible>%(cond)s</visible>
+                        <label>$INFO[ListItem.Label2]</label>%(cond)s
                     </control>''' % {'lx': 112, 't1': 12, 't2': 50, 'w': ROW_W - 112 - 260, 'colour': colour,
-                                 'dim': '99000000' if colour == fg else TEXT_DIM, 'cond': condition, 'has_text': HAS_TEXT,
+                                 'dim': '99000000' if colour == fg else TEXT_DIM, 'cond': shown(condition),
+                                 'with_text': shown(condition, HAS_TEXT), 'without_text': shown(condition, '!' + HAS_TEXT),
                                  'ch': CARD_H, 'l2x': ROW_W - 250}
     def icon():
         # On a dark tile and never tinted: an add-on's icons often have their own
@@ -913,22 +870,19 @@ def pill_row(focused, view_id):
                         <visible>%(which)s</visible>
                     </control>''' % {'x': 54 - size // 2, 'y': (CARD_H - size) // 2, 's': size, 'which': which}
             for size, which in boxes)
-    return '''
+    def card(colour, condition=''):
+        return '''
                     <control type="image">
                         <width>%(rw)d</width><height>%(ch)d</height>
-                        <texture border="24" colordiffuse="F21C1F24">silo/card_landscape_mask.png</texture>
-                        <visible>!%(focus)s</visible>
-                    </control>
-                    <control type="image">
-                        <width>%(rw)d</width><height>%(ch)d</height>
-                        <texture border="24" colordiffuse="%(text)s">silo/card_landscape_mask.png</texture>
-                        <visible>%(focus)s</visible>
-                    </control>
-                    <control type="image">
-                        <width>%(rw)d</width><height>%(ch)d</height>
-                        <texture border="24" colordiffuse="%(pill)s">silo/card_landscape_mask.png</texture>
-                        <visible>%(lit)s + %(coloured)s</visible>
-                    </control>
+                        <texture border="24" colordiffuse="%(colour)s">silo/card_landscape_mask.png</texture>%(shown)s
+                    </control>''' % {'rw': ROW_W, 'ch': CARD_H, 'colour': colour, 'shown': shown(condition)}
+    if focused:
+        cards = (card('F21C1F24', '!' + has_focus) + card(TEXT, has_focus)
+                 + card(COLOURED_PILL, '%s + %s' % (lit, COLOURED)))
+        texts = text(fg, has_focus) + text(TEXT, '!' + has_focus)
+    else:
+        cards, texts = card('F21C1F24'), text(TEXT)
+    return cards + '''
                     <!-- KodiConnectForSilo's profile row: the profile's avatar. -->
                     <control type="image">
                         <left>24</left><top>%(at)d</top><width>60</width><height>60</height>
@@ -939,10 +893,10 @@ def pill_row(focused, view_id):
                         <left>20</left><top>%(ty)d</top><width>68</width><height>68</height>
                         <texture border="16" colordiffuse="FF2A2E36">silo/card_landscape_mask.png</texture>
                         <visible>!%(profile)s + %(has_icon)s</visible>
-                    </control>%(icon)s%(text_fg)s%(text_bg)s''' % {
-        'rw': ROW_W, 'ch': CARD_H, 'text': TEXT, 'focus': has_focus, 'lit': lit, 'coloured': COLOURED, 'pill': COLOURED_PILL, 'at': (CARD_H - 60) // 2, 'profile': PROFILE,
-        'ty': (CARD_H - 68) // 2, 'has_icon': HAS_ICON, 'icon': icon(),
-        'text_fg': text(fg, has_focus), 'text_bg': text(TEXT, '!' + has_focus)}
+                    </control>%(icon)s''' % {
+        'at': (CARD_H - 60) // 2, 'profile': PROFILE, 'ty': (CARD_H - 68) // 2, 'has_icon': HAS_ICON,
+        'icon': icon()} + texts
+
 
 def build():
     poster_item_w = POSTER_W + POSTER_GAP
