@@ -3,3 +3,16 @@
 tools/ export-ignore
 .gitattributes export-ignore
 .github export-ignore
+# In git, but never read by Kodi: Estuary's theme sources and backgrounds, a home
+# image and fonts nothing draws (NotoSans-Regular is add_live_glyphs.py's source),
+# the licences of fonts not shipped, the readme and IDE settings.
+themes/ export-ignore
+extras/backgrounds/ export-ignore
+extras/home-images/movie.jpg export-ignore
+fonts/Roboto-Thin.ttf export-ignore
+fonts/NotoSans-Regular.ttf export-ignore
+fonts/heebo_licence.txt export-ignore
+fonts/mardoto_license.txt export-ignore
+fonts/roboto_license.txt export-ignore
+README.md export-ignore
+.idea/ export-ignore
