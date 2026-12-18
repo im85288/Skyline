@@ -6,11 +6,11 @@ in Silo's look:
     python3 tools/build_tv.py
 
 The focused programme at the top (channel, title, Sky's line, plot) over its
-picture, which fills the top right; the channel groups as Silo's pills; then
+picture, which fills the top right; then
 the timeline on the skin's glass: channel names down the left,
 programme titles across (finished ones dimmed), the focused one a lighter
 band, a white line at the current time. Kodi fills the
-groups (control 11) and the grid; the bar's TV tab opens it (Live TV only).
+groups (control 11, hidden) and the grid; the bar's TV tab opens it (Live TV only).
 """
 import os
 import sys
@@ -59,7 +59,6 @@ PLAYING = 'ListItem.IsPlaying'
 # own has gone). Kodi's banner can't be closed early, only timed.
 LIVE_HIDDEN = '[String.IsEqual(Window(Home).Property(silo.live.hidden),VideoPlayer.ChannelName) | !String.IsEmpty(Window(Home).Property(silokodi.live.switched))]'
 
-PILL_BG = 'E6262A33'          # the group pills' dark fill
 ENDED = 'Integer.IsEqual(ListItem.Progress,100)'  # a programme that has finished
 # A BBC channel's programme can be played from BBC iPlayer instead (KodiConnectForSilo's iplayer.py,
 # played by iPlayer WWW): finished, no catch-up, on one of the BBC's channels.
@@ -208,88 +207,6 @@ def variables():
 def add_variables():
     write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), '<!-- Silo Skyline TV guide (tools/build_tv.py) -->',
                   '<!-- end Silo Skyline TV guide -->', variables(), '</includes>')
-
-
-def group_pill(focused, width=290):
-    """A channel group: Silo's pill, the chosen group outlined, the focused
-    one white. Dark, not see-through: they sit on the programme's picture.
-    The pills share the full width between them (pill_layouts): width is a
-    pill's slot, 12 px of it the gap."""
-    chosen = 'ListItem.IsSelected'
-    if focused:
-        return '''
-                    <control type="image">
-                        <width>%(pw)d</width><height>52</height>
-                        <texture border="26" colordiffuse="%(text)s">silo/pill_26.png</texture>
-                        <visible>Control.HasFocus(%(id)d)</visible>
-                    </control>
-                    <control type="label">
-                        <left>16</left><width>%(lw)d</width><height>52</height>
-                        <align>center</align><aligny>center</aligny>
-                        <font>silo_detail</font>
-                        <textcolor>FF000000</textcolor>
-                        <selectedcolor>FF000000</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible>Control.HasFocus(%(id)d)</visible>
-                    </control>
-                    <control type="image">
-                        <width>%(pw)d</width><height>52</height>
-                        <texture border="26" colordiffuse="%(pill_bg)s">silo/pill_26.png</texture>
-                        <visible>!Control.HasFocus(%(id)d)</visible>
-                    </control>                    <control type="image">
-                        <width>%(pw)d</width><height>52</height>
-                        <texture border="28" colordiffuse="D9FFFFFF">silo/season_ring.png</texture>
-                        <visible>!Control.HasFocus(%(id)d)</visible>
-                    </control>
-                    <control type="label">
-                        <left>16</left><width>%(lw)d</width><height>52</height>
-                        <align>center</align><aligny>center</aligny>
-                        <font>silo_detail</font>
-                        <textcolor>%(text)s</textcolor>
-                        <selectedcolor>%(text)s</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible>!Control.HasFocus(%(id)d)</visible>
-                    </control>''' % {'text': TEXT, 'id': GROUPS_ID, 'pill_bg': PILL_BG, 'pw': width - 12, 'lw': width - 44}
-    return '''
-                    <control type="image">
-                        <width>%(pw)d</width><height>52</height>
-                        <texture border="26" colordiffuse="%(pill_bg)s">silo/pill_26.png</texture>
-                    </control>
-                    <control type="image">
-                        <width>%(pw)d</width><height>52</height>
-                        <texture border="28" colordiffuse="D9FFFFFF">silo/season_ring.png</texture>
-                        <visible>%(chosen)s</visible>
-                    </control>
-                    <control type="label">
-                        <left>16</left><width>%(lw)d</width><height>52</height>
-                        <align>center</align><aligny>center</aligny>
-                        <font>silo_detail</font>
-                        <textcolor>%(dim)s</textcolor>
-                        <selectedcolor>%(dim)s</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                    </control>''' % {'chosen': chosen, 'dim': HINT_DIM, 'pill_bg': PILL_BG, 'pw': width - 12, 'lw': width - 44}
-
-
-def pill_layouts():
-    """The groups' layouts: as many pills as there are groups share the
-    guide's width (Kodi picks a list's layout by its condition), up to
-    eight; more scroll at 290 px."""
-    full = 1920 - 2 * SAFE_X + 12  # the last pill's gap runs past the edge
-    out = ''
-    for count in range(2, 9):
-        condition = 'Integer.IsEqual(Container(%d).NumItems,%d)' % (GROUPS_ID, count)
-        width = full // count
-        out += ('''
-            <itemlayout width="%(w)d" height="52" condition="%(c)s">%(pill)s
-            </itemlayout>
-            <focusedlayout width="%(w)d" height="52" condition="%(c)s">%(focused)s
-            </focusedlayout>''' % {'w': width, 'c': condition, 'pill': group_pill(False, width),
-                                     'focused': group_pill(True, width)})
-    return out + '''
-            <itemlayout width="290" height="52">%s
-            </itemlayout>
-            <focusedlayout width="290" height="52">%s
-            </focusedlayout>''' % (group_pill(False), group_pill(True))
 
 
 RAIL_CARDS = 24  # KodiConnectForSilo's plugin.RESTART_CARDS
@@ -593,19 +510,13 @@ def build():
             </focusedlayout>
         </control>
 
-        <!-- Channel groups (Kodi fills list 11): Silo's pills. Down to the
-             timeline goes to now (Kodi's 0 on the grid): a new group keeps the
-             time of the programme selected before, which can be hours ago.
-             Back: window 1189 (GUIDE_BACK). -->
+        <!-- Channel groups: Kodi fills list 11. Hidden, as Sky Stream's guide
+             has none, so it never draws or takes focus: empty layouts. -->
         <control type="list" id="%(groups)d">
-            <!-- Hidden, as Sky Stream's guide has none (Kodi still fills it). -->
             <visible>false</visible>
-            <left>%(x)d</left><top>%(pills_y)d</top><width>%(gw)d</width><height>52</height>
-            <orientation>horizontal</orientation>
-            <ondown>SetFocus(%(grid)d)</ondown>
-            <ondown>Action(Number0)</ondown>
-            <scrolltime tween="cubic" easing="out">200</scrolltime>
-%(pill_layouts)s
+            <width>10</width><height>10</height>
+            <itemlayout width="10" height="10" />
+            <focusedlayout width="10" height="10" />
         </control>
 
         <!-- The timeline: channels down the left, programmes across. -->
@@ -713,7 +624,7 @@ def build():
        # Only a channel with no logo shows its name: until the logo is known, neither.
        'name_shown': '[String.IsEmpty(Window(Home).Property(silokodi.guide.logo)) + '
                      'String.IsEqual(Window(Home).Property(silokodi.guide.logo_for),ListItem.ChannelName)]',
-       'pills_y': PILLS_Y, 'dw': 1000, 'plot_h': 112,
+       'dw': 1000, 'plot_h': 112,
        'vx': 1920 - SAFE_X - GUIDE_VIDEO_W, 'vy': 1080 - 40 - GUIDE_VIDEO_H, 'vw': GUIDE_VIDEO_W, 'vh': GUIDE_VIDEO_H,
        'vbw': GUIDE_VIDEO_W + 8, 'vbh': GUIDE_VIDEO_H + 8,
        'rail': RAIL_ID, 'on_rail': ON_RAIL, 'off_grid': OFF_GRID, 'shift': RAIL_SHIFT, 'rail_head_y': RAIL_HEAD_Y, 'rail_y': RAIL_Y,
@@ -760,7 +671,6 @@ def build():
        'rail_quality': quality_badge('String.IsEqual(Container(%d).ListItem.Property(silo.quality),UHD)' % RAIL_ID,
                                      '!String.IsEmpty(Container(%d).ListItem.Property(silo.quality))' % RAIL_ID),
        'soft': 'D9EDEDED',
-       'gw': 1920 - 2 * SAFE_X, 'pill_layouts': pill_layouts(),
        'grid_y': GRID_Y, 'grid_h': grid_h, 'ruler_h': RULER_H, 'row_h': ROW_H, 'cw': CHANNEL_W,
        'date_x': SAFE_X + 4, 'date_w': CHANNEL_W - SAFE_X - 4,
        'channel': channel(False), 'channel_focused': channel(True),
@@ -2866,7 +2776,7 @@ if __name__ == '__main__':
     with open(os.path.join(ROOT, 'xml', 'MyPVRGuide.xml'), 'w', encoding='utf-8') as handle:
         handle.write(build())
     with open(os.path.join(ROOT, 'xml', 'Custom_%d_SiloGuideBack.xml' % GUIDE_BACK), 'w', encoding='utf-8') as handle:
-        handle.write(GUIDE_BACK_WINDOW % {'id': GUIDE_BACK, 'groups': GROUPS_ID})
+        handle.write(GUIDE_BACK_WINDOW % {'id': GUIDE_BACK})
     with open(os.path.join(ROOT, 'xml', 'Custom_%d_SiloLiveBanner.xml' % BANNER_WINDOW), 'w', encoding='utf-8') as handle:
         handle.write(LIVE_BANNER_WINDOW % {'id': BANNER_WINDOW, 'info': sky_banner()})
     with open(os.path.join(ROOT, 'xml', 'DialogPVRInfo.xml'), 'w', encoding='utf-8') as handle:
