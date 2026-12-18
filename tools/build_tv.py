@@ -16,7 +16,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, focus_zoom, remove_section, write_section  # noqa: E402
+from skyline_common import HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, focus_zoom, write_section  # noqa: E402
 
 GROUPS_ID, GRID_ID = 11, 51
 RAIL_ID = 52                # the guide's "Restart what's on now" row (KodiConnectForSilo's restart_now)
@@ -39,7 +39,6 @@ GRID_ROWS = 8
 BAND = '1A485A78'           # the glass: Live TV's frost, as the mini guide's panel (70 per cent), on the page's own
                             # dark (GUIDE_BASE), so the rows keep one colour (was the theme's veil over the picture until 2026-11-27)
 CHANNEL_BAND = BAND         # the channels' glass: the programmes' own
-TILE = '1AFFFFFF'           # Sky's: each channel and programme a faint tile of its own, apart from the next
 GUIDE_PAGE = 'FF2A3445'     # the guide's one colour (deep navy: Live TV's frost over the dark), the picture fading into it
 DIVIDER = '26FFFFFF'        # Sky Stream's guide (2026-11-27): no tiles, a faint line between programmes and rows
 PANEL_X = SAFE_X - 16       # the glass starts just left of the channel names (the focus outline's edge)
@@ -837,7 +836,6 @@ SKY_NEXT_H = SKY_NEXT_W * 9 // 16
 SKY_NEXT_X = 1920 - SAFE_X - SKY_NEXT_W + 2   # the strip's first; the second peeks past the screen's edge
 SKY_CARD_X = SKY_COL_X + SKY_COL_W + 24
 SKY_CARD_W = SKY_NEXT_X - SKY_NEXT_GAP - SKY_CARD_X
-SKY_HEAD_H = 0                                # (no channel row in the card now)
 SKY_PIC_W, SKY_PIC_H = 380, 214
 
 
@@ -1265,25 +1263,6 @@ def stream_variables():
             '    </variable>\n')
 
 
-def corners():
-    """The playing channel's group at the top left and the time at the right, as TiviMate's."""
-    return '''
-            <control type="label">
-                <left>88</left><top>40</top><width>900</width><height>56</height>
-                <font>silo_meta</font>
-                <textcolor>%(text)s</textcolor>
-                <label>$INFO[VideoPlayer.ChannelGroup]</label>
-            </control>
-            <control type="label">
-                <right>88</right><top>40</top><width>600</width><height>56</height>
-                <align>right</align>
-                <font>silo_meta</font>
-                <textcolor>%(text)s</textcolor><shadowcolor>99000000</shadowcolor>
-                <label>$INFO[System.Date(ddd d mmm)]$INFO[System.Time,  ·  ,]</label>
-                <visible>!Skin.HasSetting(SkylineNoClock)</visible>
-            </control>''' % {'text': TEXT}
-
-
 def banner():
     """Live TV's banner (a channel change, Info) in Kodi's seek bar window,
     as TiviMate's in Silo's look; Estuary's stays for its own OSD."""
@@ -1470,7 +1449,7 @@ TIMERS = '''    <!-- Left and Right in Live TV (KodiConnectForSilo's keymap sets
 
 def add_timers():
     write_section(os.path.join(ROOT, 'xml', 'Timers.xml'), TIMER_START, TIMER_END,
-                  TIMER_START + TIMERS % {'grid': GRID_ID, 'banner_up': BANNER_UP, 'stepped': BANNER_STEPPED, 'rail': RAIL_ID, 'banner_window': BANNER_WINDOW, 'window': OK_ID, 'list': RECENT_LIST, 'idle': OVERLAY_IDLE, 'play': PLAY_PAUSE, 'mini': MINI_ID, 'mini_list': MINI_LIST, 'mini_idle': MINI_IDLE, 'sched': SCHEDULE_ID, 'days': DAYS_ID, 'controls': CONTROLS, 'behind': BEHIND_LIVE,
+                  TIMER_START + TIMERS % {'grid': GRID_ID, 'banner_up': BANNER_UP, 'stepped': BANNER_STEPPED, 'rail': RAIL_ID, 'banner_window': BANNER_WINDOW, 'window': OK_ID, 'list': RECENT_LIST, 'idle': OVERLAY_IDLE, 'play': PLAY_PAUSE, 'mini': MINI_ID, 'mini_idle': MINI_IDLE, 'behind': BEHIND_LIVE,
                   # The selected programme is ListItem: in the guide's grid Container(51).ListItem is the
                   # channel's programme on now, not the one selected.
                   'grid_iplayer': '[Control.HasFocus(%d) + %s]' % (GRID_ID, IPLAYER_ONLY)}
@@ -1485,10 +1464,6 @@ def add_banner():
 PANEL = '272A30'             # the panels' grey: the programme card's (silo/menu_panel.png), as TiviMate's match
 OK_ID = 1198                 # OK in Live TV: what's on and the playback buttons
 RECENT_LIST = 5600
-CONTROLS = 5610               # the OK screen's playback bar (Up from the tiles)
-
-
-SCHEDULE_ID, DAYS_ID = 14, 13
 
 
 def build_quick_guide():
@@ -1507,25 +1482,15 @@ def build_quick_guide():
 '''
 
 
-# TiviMate's playback bar (Up from the OK screen's tiles), over the shade:
-# the time at the left, the transport buttons in the middle, restart and
-# LIVE at the right; the information block moves down to it and the tiles
-# peek out below. Positions from TiviMate's screen at 1080p.
-BAND_Y, BAND_H = 885, 108
-BUTTON = 84
-RESTART, LIVE_BUTTON = 5617, 5618
-# Back to live also plays again if paused (TiviMate's).
-UNPAUSE = '<onclick condition="Player.Paused">PlayerControl(Play)</onclick>'
+BUTTON = 84  # the overlay's round buttons (previous / play-pause / next channel)
 
 
-def round_button(control_id, icons, action, left, right, caption='', x=None, live=False, down=None):
+def round_button(control_id, icons, action, left, right, caption='', x=None):
     """A round button: a white disc with a dark icon when focused, else the
     icon in white, and its caption, if any, under it while focused (TiviMate's). Its
     neighbours are named (Kodi doesn't step between buttons nested in a
-    grouplist's groups). live: TiviMate's outlined LIVE tag for its icon."""
+    grouplist's groups); Up and Down are noop, for the caller to fill."""
     lit = 'Control.HasFocus(%d)' % control_id
-    if live:
-        icons = ()
     images = ''.join('''
                         <control type="image">
                             <left>22</left><top>22</top><width>40</width><height>40</height>
@@ -1534,22 +1499,6 @@ def round_button(control_id, icons, action, left, right, caption='', x=None, liv
                         </control>''' % {'icon': icon, 'colour': colour,
                                         'visible': ' + '.join(part for part in (when, shown) if part)}
                      for icon, shown in icons for colour, when in (('FF000000', lit), (TEXT, '!' + lit)))
-    if live:
-        images = ''.join('''
-                        <control type="image">
-                            <left>13</left><top>27</top><width>58</width><height>30</height>
-                            <texture border="8" colordiffuse="%(colour)s">silo/badge_outline.png</texture>
-                            <visible>%(when)s</visible>
-                        </control>
-                        <control type="label">
-                            <left>13</left><top>27</top><width>58</width><height>30</height>
-                            <align>center</align><aligny>center</aligny>
-                            <font>silo_badge</font>
-                            <textcolor>%(colour)s</textcolor>
-                            <label>LIVE</label>
-                            <visible>%(when)s</visible>
-                        </control>''' % {'colour': colour, 'when': when}
-                         for colour, when in (('FF000000', lit), (TEXT, '!' + lit)))
     if caption:
         images += '''
                         <control type="label">
@@ -1560,7 +1509,6 @@ def round_button(control_id, icons, action, left, right, caption='', x=None, liv
                             <label>%(caption)s</label>
                             <visible>%(lit)s</visible>
                         </control>''' % {'y': BUTTON + 6, 'w': BUTTON + 120, 'text': TEXT, 'caption': caption, 'lit': lit}
-    extra = UNPAUSE if action == 'PVR.SeekPercentage(100)' else ''
     return '''
                     <control type="group">%(pos)s
                         <width>%(b)d</width><height>%(b)d</height>
@@ -1571,11 +1519,11 @@ def round_button(control_id, icons, action, left, right, caption='', x=None, liv
                             <onleft>%(left)s</onleft>
                             <onright>%(right)s</onright>
                             <onup>noop</onup>
-                            <ondown>%(list)s</ondown>
-                            <onclick>%(action)s</onclick>%(extra)s
+                            <ondown>noop</ondown>
+                            <onclick>%(action)s</onclick>
                         </control>%(images)s
                     </control>''' % {'id': control_id, 'action': action, 'text': TEXT, 'images': images, 'b': BUTTON,
-                                     'left': left, 'right': right, 'list': RECENT_LIST if down is None else down, 'extra': extra,
+                                     'left': left, 'right': right,
                                      'pos': '\n                        <left>%d</left>' % x if x is not None else ''}
 
 
@@ -1676,7 +1624,6 @@ LIVE_GLASS = BANNER_GLASS  # the banner's frosted blue-grey everywhere (80 per c
 NEXT_UP = '!String.IsEmpty(Window(Home).Property(silokodi.next.title))'
 NOTES_ID = 1182  # the notes' dialog
 NOTE_W, NOTE_X, NOTE_Y = 640, 88, 120  # under the banner's clock, top right
-NOTES_START, NOTES_END = '\t\t<!-- Silo Skyline Live TV notes (tools/build_tv.py) -->\n', '\t\t<!-- end Silo Skyline Live TV notes -->\n'
 
 
 def live_notes():
@@ -1746,8 +1693,7 @@ def live_notes():
 
 
 def add_live_notes():
-    # Once drawn in VideoFullScreen.xml: Kodi's player window drew none of it.
-    remove_section(os.path.join(ROOT, 'xml', 'VideoFullScreen.xml'), NOTES_START, NOTES_END)
+    # A dialog of its own: drawn in VideoFullScreen.xml, Kodi's player window showed none of it.
     with open(os.path.join(ROOT, 'xml', 'Custom_%d_SiloLiveNotes.xml' % NOTES_ID), 'w', encoding='utf-8') as handle:
         handle.write(live_notes())
 
@@ -2165,7 +2111,7 @@ def build_ok():
     neighbours = ((LIVE_PILL, PLAY_PAUSE), (PREV_CHANNEL, NEXT_CHANNEL), (PLAY_PAUSE, GUIDE_PILL))
     for n, (cid, icons, action, caption) in enumerate(steps):
         button = round_button(cid, icons, action, neighbours[n][0], neighbours[n][1], caption=caption,
-                              x=centre + n * (BUTTON + 24), down='noop')
+                              x=centre + n * (BUTTON + 24))
         if cid == PREV_CHANNEL:  # Left: the Sports Hub's button while it shows
             button = button.replace('<onleft>%d</onleft>' % LIVE_PILL, sport_or(LIVE_PILL, 'left'), 1)
         # round_button names no Up or Down: the bar above, the recent row below.

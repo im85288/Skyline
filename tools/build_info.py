@@ -1596,19 +1596,15 @@ VARIABLES = '''
         <value condition="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsEqual(Container(60).NumItems,1)"> · 1 Season</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(Container(60).NumItems,1)">$INFO[Container(60).NumItems, · , Seasons]</value>
     </variable>
-    <!-- Silo's first two genres ("Drama, Crime"), from KodiConnectForSilo. -->
     <!-- The Watched button: its icon and name (a show's marks every episode). -->
     <variable name="SiloWatchedIcon">
         <value condition="''' + WATCHED + '''">silo/watched_on.png</value>
         <value>silo/watched.png</value>
     </variable>
+    <!-- Silo's first two genres ("Drama, Crime"), from KodiConnectForSilo. -->
     <variable name="SiloDetailGenres">
         <value condition="!String.IsEmpty(ListItem.Property(silo.genres))">$INFO[ListItem.Property(silo.genres), · ,]</value>
         <value>$INFO[ListItem.Property(silo.genre), · ,]</value>
-    </variable>
-    <!-- An episode card's code, as every Skyline page writes it: S1 E5. -->
-    <variable name="SiloEpisodeCode">
-        <value>S$INFO[ListItem.Season] E$INFO[ListItem.Episode]</value>
     </variable>
     <!-- An info page's episode card: a folded run of missing ones has its own (S1 E5–E12). -->
     <variable name="SiloEpisodeCardCode">
