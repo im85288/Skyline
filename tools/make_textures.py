@@ -237,10 +237,13 @@ def scrim(height=256):
 
 
 
-def sports_stripes(name='sports_stripes.png', width=480, height=270, stripe=20, strength=0.11):
+def sports_stripes(name='sports_stripes.png', width=480, height=270, stripe=20, strength=0.11, keep=(170, 461)):
     """The Sports page's and match centre's backdrop over the near-black:
     Newcastle's black-and-white shirt stripes, faint, rising from the left
-    and the bottom into the top right (stretched 4x to the screen)."""
+    and the bottom into the top right (stretched 4x to the screen). Only
+    the columns in keep are written: left of them the stripes have faded
+    to nothing and right of them is a black stripe, so the rest was clear
+    (build_sports.py draws the 291 columns at 4x: left 680, width 1164)."""
     def alpha_at(x, y):
         phase = (x / stripe) % 2.0
         # a white stripe with soft edges (half a pixel each side)
@@ -248,7 +251,11 @@ def sports_stripes(name='sports_stripes.png', width=480, height=270, stripe=20, 
         across = smoothstep((x / width - 0.30) / 0.70)
         down = 1.0 - 0.75 * smoothstep((y / height - 0.15) / 0.75)
         return white * across * down * strength
-    write_png(name, width, height, alpha_at)
+    left, right = keep
+    # One clear column is kept each side, so Kodi's filtering at the edges is as before.
+    assert all(int(alpha_at(x + 0.5, y + 0.5) * 255 + 0.5) == 0
+               for x in list(range(left + 1)) + list(range(right - 1, width)) for y in range(height)), 'stripes cut'
+    write_png(name, right - left, height, lambda x, y: alpha_at(x + left, y))
 
 
 def card_scrim(height=256):

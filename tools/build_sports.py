@@ -486,7 +486,7 @@ PAGE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.backdrop))</visible>
             </control>
             <control type="image">
-                <width>1920</width><height>1080</height>
+                <left>680</left><width>1164</width><height>1080</height><!-- the stripes' columns, at 4x -->
                 <texture>silo/sports_stripes.png</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.hub.backdrop))</visible>
             </control>
@@ -957,7 +957,7 @@ CENTRE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.backdrop))</visible>
             </control>
             <control type="image">
-                <width>1920</width><height>1080</height>
+                <left>680</left><width>1164</width><height>1080</height><!-- the stripes' columns, at 4x -->
                 <texture>silo/sports_stripes.png</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.hub.backdrop))</visible>
             </control>

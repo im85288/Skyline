@@ -58,9 +58,11 @@
                 <texture diffuse="silo/camera_tile_mask.png">$INFO[Window(Home).Property(silokodi.cam.1.image)]</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
+            <!-- The shade behind the name: over the tile's foot only, stretched
+                 sideways between its rounded ends (tools/make_tile_mask.py). -->
             <control type="image">
-                <width>576</width><height>324</height>
-                <texture colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
+                <top>276</top><width>576</width><height>48</height>
+                <texture border="24,0,24,0" colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
             </control>
             <control type="label">
                 <left>20</left><top>268</top><width>416</width><height>40</height>
@@ -115,9 +117,11 @@
                 <texture diffuse="silo/camera_tile_mask.png">$INFO[Window(Home).Property(silokodi.cam.2.image)]</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
+            <!-- The shade behind the name: over the tile's foot only, stretched
+                 sideways between its rounded ends (tools/make_tile_mask.py). -->
             <control type="image">
-                <width>576</width><height>324</height>
-                <texture colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
+                <top>276</top><width>576</width><height>48</height>
+                <texture border="24,0,24,0" colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
             </control>
             <control type="label">
                 <left>20</left><top>268</top><width>416</width><height>40</height>
@@ -173,9 +177,11 @@
                 <texture diffuse="silo/camera_tile_mask.png">$INFO[Window(Home).Property(silokodi.cam.3.image)]</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
+            <!-- The shade behind the name: over the tile's foot only, stretched
+                 sideways between its rounded ends (tools/make_tile_mask.py). -->
             <control type="image">
-                <width>576</width><height>324</height>
-                <texture colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
+                <top>276</top><width>576</width><height>48</height>
+                <texture border="24,0,24,0" colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
             </control>
             <control type="label">
                 <left>20</left><top>268</top><width>416</width><height>40</height>
@@ -232,9 +238,11 @@
                 <texture diffuse="silo/camera_tile_mask.png">$INFO[Window(Home).Property(silokodi.cam.4.image)]</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
+            <!-- The shade behind the name: over the tile's foot only, stretched
+                 sideways between its rounded ends (tools/make_tile_mask.py). -->
             <control type="image">
-                <width>576</width><height>324</height>
-                <texture colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
+                <top>276</top><width>576</width><height>48</height>
+                <texture border="24,0,24,0" colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
             </control>
             <control type="label">
                 <left>20</left><top>268</top><width>416</width><height>40</height>
@@ -289,9 +297,11 @@
                 <texture diffuse="silo/camera_tile_mask.png">$INFO[Window(Home).Property(silokodi.cam.5.image)]</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
+            <!-- The shade behind the name: over the tile's foot only, stretched
+                 sideways between its rounded ends (tools/make_tile_mask.py). -->
             <control type="image">
-                <width>576</width><height>324</height>
-                <texture colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
+                <top>276</top><width>576</width><height>48</height>
+                <texture border="24,0,24,0" colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
             </control>
             <control type="label">
                 <left>20</left><top>268</top><width>416</width><height>40</height>
@@ -346,9 +356,11 @@
                 <texture diffuse="silo/camera_tile_mask.png">$INFO[Window(Home).Property(silokodi.cam.6.image)]</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
             </control>
+            <!-- The shade behind the name: over the tile's foot only, stretched
+                 sideways between its rounded ends (tools/make_tile_mask.py). -->
             <control type="image">
-                <width>576</width><height>324</height>
-                <texture colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
+                <top>276</top><width>576</width><height>48</height>
+                <texture border="24,0,24,0" colordiffuse="B3000000">silo/camera_tile_scrim.png</texture>
             </control>
             <control type="label">
                 <left>20</left><top>268</top><width>416</width><height>40</height>

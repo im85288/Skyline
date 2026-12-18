@@ -76,7 +76,8 @@
             <control type="group">
                 <left>520</left><top>196</top>
                 <control type="image">
-                    <width>880</width><height>820</height>
+                    <!-- Only the picture's rows (make_house.py's HOUSE_TOP, HOUSE_H): clear above and below. -->
+                    <top>89</top><width>880</width><height>704</height>
                     <texture>silo/house/house.png</texture>
                 </control>
                 <control type="multiimage">
