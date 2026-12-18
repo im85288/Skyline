@@ -17,7 +17,7 @@ import re
 from skyline_common import (BACKGROUND, BADGE_OUTLINE, CAST, HERO_META, HINT_DIM, PLOT, RATING_SHOWN, ROOT, RT_MARKS,
                             SAFE_X, SUB_DIM, TAB_DIM, TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values,
                             empty_message, episodes_left, focus_sheen, focus_zoom, outlined_badge, spinner, watched_disc,
-                            write_section,
+                            watched_veil, write_section,
                             YOUTUBE_TV)
 
 # Pages with a tab in the bar, then 'custom': the rows of a custom menu item
@@ -209,21 +209,6 @@ def rank_numeral(card, indent=24):
 %(p)s    <label>%(rank)s</label>
 %(p)s    <visible>%(ranked)s</visible>
 %(p)s</control>''' % {'p': pad, 'y': 6 + card['height'] - 110 - 16, 'w': card['width'], 'rank': RANK, 'ranked': RANKED}
-
-
-def watched_dim(card, focus, indent=24):
-    """A watched title's card, dimmed so what's left to watch stands out; it
-    lifts while the card has focus. Drawn under the watched mark."""
-    pad = ' ' * indent
-    visible = '[%s]' % WATCHED + (' + !%s' % focus if focus else '')
-    return '''
-%(p)s<control type="image">
-%(p)s    <left>6</left><top>6</top>
-%(p)s    <width>%(w)d</width><height>%(h)d</height>
-%(p)s    <texture diffuse="%(mask)s" colordiffuse="99000000">colors/white.png</texture>
-%(p)s    <visible>%(v)s</visible>
-%(p)s    <animation effect="fade" time="160">VisibleChange</animation>
-%(p)s</control>''' % {'p': pad, 'w': card['width'], 'h': card['height'], 'mask': card['mask'], 'v': visible}
 
 
 # Fonts (Inter, as the Silo apps use); Font.xml gets these between markers.
@@ -600,7 +585,9 @@ def card_body(card, focused, control_id='$PARAM[id]', near=None):
                                                + (new_tag(card) if card['name'] == 'Landscape' else '')
                                                + (rank_numeral(card) if card['name'] == 'Poster' else ''),
                                     'no_art': no_art_card(card) + request_tags(card),
-                                    'dim': watched_dim(card, 'Control.HasFocus(%s)' % control_id if focused else '')}
+                                    # Drawn under the card's other parts: not watched_mark whole.
+                                    'dim': watched_veil(card['width'], card['height'], card['mask'], WATCHED,
+                                                        'Control.HasFocus(%s)' % control_id if focused else '')}
     if card.get('tv'):
         # The caption's unfocused second line, as the focused one: after its tag.
         start = body.index('<label>%s</label>' % card['sub'])

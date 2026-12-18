@@ -129,12 +129,11 @@ def episodes_left(right, y, indent=24):
     return groups
 
 
-def watched_mark(width, height, mask, visible, focus='', indent=24, left=False):
-    """Every card's watched look, as Home's: the card dimmed (lifting while it
-    has focus) under Silo's tick disc in its top right corner. left: a show
-    card, which has its episodes left there while started."""
+def watched_veil(width, height, mask, visible, focus='', indent=24):
+    """A watched title's card, dimmed so what's left to watch stands out; it
+    lifts while the card has focus (focus: that condition)."""
     pad = ' ' * indent
-    veil = '''
+    return '''
 %(p)s<control type="image">
 %(p)s    <left>6</left><top>6</top>
 %(p)s    <width>%(w)d</width><height>%(h)d</height>
@@ -143,7 +142,14 @@ def watched_mark(width, height, mask, visible, focus='', indent=24, left=False):
 %(p)s    <animation effect="fade" time="160">VisibleChange</animation>
 %(p)s</control>''' % {'p': pad, 'w': width, 'h': height, 'mask': mask,
                        'v': '[%s]' % visible + (' + !%s' % focus if focus else '')}
-    return veil + watched_disc(width - 44, 16, visible, indent) + (episodes_left(width - 4, 16, indent) if left else '')
+
+
+def watched_mark(width, height, mask, visible, focus='', indent=24, left=False):
+    """Every card's watched look, as Home's: the card dimmed (watched_veil)
+    under Silo's tick disc in its top right corner. left: a show card, which
+    has its episodes left there while started."""
+    return (watched_veil(width, height, mask, visible, focus, indent) + watched_disc(width - 44, 16, visible, indent)
+            + (episodes_left(width - 4, 16, indent) if left else ''))
 
 
 def empty_message(x, y, width, heading, hint, visible, indent=8, align='left'):
