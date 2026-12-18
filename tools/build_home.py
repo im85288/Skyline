@@ -51,7 +51,6 @@ CAMERAS_SHOWN = '!String.IsEmpty(Window(Home).Property(silokodi.cam.count))'
 HOUSE_TAB = 9012
 HOUSE_SHOWN = '!String.IsEmpty(Window(Home).Property(silokodi.house.on))'
 SHORTCUTS = 9100  # hidden list holding Skin Shortcuts' main menu
-SUBMENU = 9240    # the dropdown of a custom item's submenu
 HOME_CARDS = 20   # cards in a published row (KodiConnectForSilo rows.CARDS): each adds ~9 ms to Home's load
 # Pages whose rows are KodiConnectForSilo's published cards.
 PUBLISHED_PAGES = ('home', 'movies', 'series', 'requests', 'tv')
@@ -1024,16 +1023,14 @@ def only_when(actions, condition):
                   actions)
 
 
-def close_on_back(menu, condition=None):
+def close_on_back(menu):
     shown = '!String.IsEqual(%s,%d)' % (prop('silo.drop.closed'), menu)
-    return '\n                    <onback condition="%s">SetProperty(silo.drop.closed,%d,home)</onback>' % (
-        ' + '.join(c for c in (condition, shown) if c), menu)
+    return '\n                    <onback condition="%s">SetProperty(silo.drop.closed,%d,home)</onback>' % (shown, menu)
 
 
-# Silo's library sections for a page's tab (TvLibraryPill.set): a dropdown
-# under the tab whenever it has focus, as Silo's; Down goes into it, OK on the
-# tab opens the page. Collections are
-# the page's libraries' collections, linked by KodiConnectForSilo.
+# Silo's library sections for a page (TvLibraryPill.set): the pills above its
+# rows (page_pills). Collections are the page's libraries' collections, linked
+# by KodiConnectForSilo.
 YOURS = 'Yours$INFO[Window(Home).Property(silokodi.requests_mine),   ,]'
 # The Requests page's view: Discover's rows, or Yours' (In progress, Available)
 # under the same hero, as Silo's two pills.
@@ -1063,11 +1060,6 @@ def tab_width(page):
 YOUTUBE_WIDTH = 60 + 17 * len(YOUTUBE_LABEL)
 
 
-def open_sections(page, control_id):
-    """A tab's sections open with Down (see bar_moves); nothing here now."""
-    return ''
-
-
 # The bar's span: from just after the mark to just before the clock (left of
 # the avatar; its time is ~90 px of its 160): centred over the whole width up
 # to the avatar, a full bar ran under the clock.
@@ -1080,19 +1072,6 @@ def custom_button_max():
     widths = [60] + [tab_width(page) for page in TABBED] + [YOUTUBE_WIDTH, 60, 60, 60, 60]
     built_in = sum(widths) + BAR_GAP * len(widths)
     return (BAR_RIGHT - BAR_LEFT - built_in) // CUSTOM_SLOTS - BAR_GAP
-
-
-def bar_positions():
-    """Each bar button's left edge: the bar is a centred grouplist."""
-    # TV's width too (it shows only when it can), so the bar keeps room for it.
-    widths = [60] + [tab_width(page) for page in TABBED] + [60, 60]
-    ids = [9001] + [9002 + index for index in range(len(TABBED))] + [9009, 9010]
-    total = sum(widths) + BAR_GAP * (len(widths) - 1)
-    x, out = (BAR_LEFT + BAR_RIGHT - total) // 2, {}  # centred in the bar's span
-    for control_id, width in zip(ids, widths):
-        out[control_id] = x
-        x += width + BAR_GAP
-    return out
 
 
 DROP_W, DROP_ROW = 460, 64  # Silo's dropdown under a tab
@@ -1123,13 +1102,13 @@ def dropdown_dim():
         </control>''' % (open_, DROP_DWELL)
 
 
-def dropdown(x, list_id, back, heading, content, shown, rows, fit=False, header=None, head_h=58):
-    """Silo's dropdown under a tab: a heading and the entries (icon and label,
-    the focused one a white pill), with no hint, as Silo's Apple TV app. It
-    shows while the tab or the dropdown has focus (Kodi can't focus a hidden
-    control, so it's there whenever its tab is); Up from the first entry and
-    Back return to the tab, Down past the last closes it and goes to the rows.
-    header: XML in place of the heading, head_h tall (the avatar card's profile)."""
+def dropdown(x, list_id, back, content, shown, rows, header, head_h):
+    """Silo's dropdown under a bar button (the avatar's card): header, head_h
+    tall (the profile), over the entries (icon and label, the focused one a
+    white pill), as Silo's Apple TV app. It shows while the button or the
+    dropdown has focus (Kodi can't focus a hidden control, so it's there
+    whenever its button is); Up from the first entry and Back return to the
+    button, Down past the last closes it and goes to the rows."""
     DROPDOWNS.append((shown, list_id))
     def entry(focused):
         lit = 'Control.HasFocus(%d)' % list_id
@@ -1155,18 +1134,13 @@ def dropdown(x, list_id, back, heading, content, shown, rows, fit=False, header=
                         <left>4</left><top>4</top><width>%d</width><height>%d</height>
                         <texture border="28" colordiffuse="%s">silo/pill_28.png</texture>%s
                     </control>''' % (DROP_W - 40, DROP_ROW - 8, TEXT, on) + body('FF000000', on) + body(TEXT, off))
-    def frame(n, visible):
-        return '''
-            <control type="group">%(v)s
+    frame = '''
+            <control type="group">
                 <control type="image">
                     <width>%(w)d</width><height>%(h)d</height>
                     <texture border="24" colordiffuse="F21C1F24">silo/card_landscape_mask.png</texture>
                 </control>
-            </control>''' % {'v': '\n                <visible>%s</visible>' % visible if visible else '', 'w': DROP_W,
-                             'h': head_h + n * DROP_ROW + 16}
-    # A submenu's length varies (fit): one frame per length, the right one shown.
-    frames = ''.join(frame(n, 'Integer.IsEqual(Container(%d).NumItems,%d)' % (list_id, n)) for n in range(1, rows + 1)) \
-        if fit else frame(rows, '')
+            </control>''' % {'w': DROP_W, 'h': head_h + rows * DROP_ROW + 16}
     return '''
         <control type="group">
             <left>%(x)d</left><top>%(top)d</top>
@@ -1178,7 +1152,7 @@ def dropdown(x, list_id, back, heading, content, shown, rows, fit=False, header=
             <!-- Back closes it, as in Silo: faded out rather than hidden, since
                  Kodi can't focus a hidden control (Down opens it again). -->
             <animation effect="fade" start="100" end="0" time="120" condition="String.IsEqual(%(closed)s,%(id)d)">Conditional</animation>
-%(frames)s%(header)s
+%(frame)s%(header)s
             <control type="list" id="%(id)d">
                 <left>16</left><top>%(head_h)d</top><width>%(liw)d</width><height>%(lh)d</height>
                 <orientation>vertical</orientation>
@@ -1197,30 +1171,9 @@ def dropdown(x, list_id, back, heading, content, shown, rows, fit=False, header=
             </control>
         </control>''' % {'x': x, 'top': BAR_TOP + 76, 'shown': shown, 
                          'closed': prop('silo.drop.closed'), 'id': list_id, 'liw': DROP_W - 32, 'lh': rows * DROP_ROW, 'back': back,
-                         'row': DROP_ROW, 'normal': entry(False), 'focused': entry(True), 'content': content, 'frames': frames,
+                         'row': DROP_ROW, 'normal': entry(False), 'focused': entry(True), 'content': content, 'frame': frame,
                          'to_rows': bar_down('                '), 'dwell': DROP_DWELL, 'cx': DROP_W // 2,
-                         'head_h': head_h, 'header': header if header is not None else '''
-            <control type="label">
-                <left>28</left><top>16</top><width>%d</width><height>40</height>
-                <aligny>center</aligny>
-                <font>silo_badge</font>
-                <textcolor>%s</textcolor>
-                <label>[UPPERCASE]%s[/UPPERCASE]</label>
-            </control>''' % (DROP_W - 56, HINT_DIM, heading)}
-
-
-def custom_submenu():
-    """A custom item's submenu (Skin Shortcuts' entries for the item selected
-    in the hidden menu list): the dropdown under the first custom item (their
-    places vary), shown while an item that has one has focus, entered with Down."""
-    x = bar_positions()[9005] + tab_width('requests') + BAR_GAP - 16
-    return dropdown(x, SUBMENU, 'SetFocus($INFO[%s])' % prop('silo.submenu.from'),
-                    '$INFO[Container(%d).ListItem.Label]' % SHORTCUTS, '<include>skinshortcuts-submenu</include>',
-                    # Shown while an item with a submenu has focus (Kodi can't focus a hidden
-                    # control), as the tabs' sections.
-                    ' | '.join(['Control.HasFocus(%d)' % SUBMENU] + [
-                        '[Control.HasFocus(%d) + String.IsEqual(%s,True)]' % (control_id, shortcut(slot, 'Property(hasSubmenu)'))
-                        for slot, control_id in enumerate(CUSTOM_IDS)]), 5, fit=True)
+                         'head_h': head_h, 'header': header}
 
 
 # A dropdown entry's icon: one chosen in the menu editor (siloIcon), the
@@ -1231,10 +1184,6 @@ DROP_ICON = '''    <variable name="SiloDropIcon">
         <value>silo/menu_default.png</value>
     </variable>
 '''
-SECTION_ICONS = {'Recommended': 'silo/menu_recommended.png', 'Browse': 'silo/menu_browse.png',
-                 'Collections': 'silo/menu_collections.png', 'Discover': 'silo/menu_recommended.png',
-                 'Recently Added': 'silo/menu_history.png',
-                 'Genres': 'silo/menu_default.png', 'Box Sets': 'silo/icon_versions.png'}
 
 
 COLLECTION_KEYS = ('collections', 'collection', 'genres')
@@ -1496,7 +1445,6 @@ def collection_row(page, page_index):
     above = ' + '.join('!' + shown(k) for k in up)
     moves = first_visible('onup', up)
     moves += '\n                    <onup condition="%s">SetFocus(%d)</onup>' % (above, pills_id(page_index))
-    moves += '\n                    <onback>SetProperty(silo.drop.closed,%d,home)</onback>' % (9002 + page_index + 200)
     moves += '\n                    <onback>SetFocus(%d)</onback>' % (9002 + page_index)
     item_w, item_h = FAN_CARD_W + 40, FAN_CARD_H + 12 + 24
     return '''
@@ -1587,27 +1535,6 @@ def fan_row_card(focused, list_id_):
                                      'cy': FAN_CARD_H - 54, 'see_all': see_all}
 
 
-def sections_menus():
-    """The Movies and Series sections: Silo's dropdown under their tabs."""
-    out = ''
-    positions = bar_positions()
-    for index, page in enumerate(PAGES):
-        if page not in SECTIONS:
-            continue
-        tab_id = 9002 + index
-        items = ''
-        for label, path in SECTIONS[page]:
-            actions = section_actions(page, label, path)
-            items += '''
-                    <item>
-                        <label>%s</label>
-                        <icon>%s</icon>%s
-                    </item>''' % (label, SECTION_ICONS.get(label, ''),
-                                ''.join('\n                        <onclick>%s</onclick>' % a for a in actions))
-        out += dropdown(positions[tab_id] - 16, tab_id + 200, 'SetFocus(%d)' % tab_id, TAB_LABELS[page], items,
-                        'Control.HasFocus(%d) | Control.HasFocus(%d)' % (tab_id, tab_id + 200), len(SECTIONS[page]))
-    return out
-
 AVATAR_MENU = 9211
 PLUGIN_URL = 'plugin://plugin.video.kodiconnectforsilo/'
 # The avatar card's lists. Each has its own grid in Browse with its own path
@@ -1688,9 +1615,8 @@ def avatar_menu():
             </control>''' % {'hint': HINT_DIM, 'has_picture': has_picture, 'text': TEXT, 'initial': prop('silo.profile_initial'),
                              'picture': prop('silo.avatar'), 'name': prop('silo.profile_name'),
                              'server': prop('silo.server'), 'lw': DROP_W - 128, 'rule': DROP_W - 56}
-    return dropdown(1920 - SAFE_X - DROP_W, AVATAR_MENU, 'SetFocus(9011)', '', items,
-                    'Control.HasFocus(9011) | Control.HasFocus(%d)' % AVATAR_MENU, len(entries),
-                    header=header, head_h=110)
+    return dropdown(1920 - SAFE_X - DROP_W, AVATAR_MENU, 'SetFocus(9011)', items,
+                    'Control.HasFocus(9011) | Control.HasFocus(%d)' % AVATAR_MENU, len(entries), header, 110)
 
 
 def tab(control_id, page, page_index):
@@ -1707,7 +1633,7 @@ def tab(control_id, page, page_index):
                 <control type="image">
                     <width>%(width)d</width><height>60</height>
                     <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
-                    <visible>[%(selected)s | Control.HasFocus(%(menu)d)] + !Control.HasFocus(%(id)d)</visible>
+                    <visible>%(selected)s + !Control.HasFocus(%(id)d)</visible>
                 </control>
                 <control type="button" id="%(id)d">%(visible)s
                     <width>%(width)d</width><height>60</height>
@@ -1718,8 +1644,8 @@ def tab(control_id, page, page_index):
                     <focusedcolor>FF000000</focusedcolor>
                     <texturefocus border="30" colordiffuse="%(text)s">silo/pill.png</texturefocus>
                     <texturenofocus />
-%(open_sections)s%(preview_off)s                    <onclick%(unless_open)s>SetProperty(silo.page,%(page)s,home)</onclick>%(preview_on)s
-                    <onclick%(unless_open)s>ClearProperty(silo.row,home)</onclick>%(reset)s%(moves)s
+%(preview_off)s                    <onclick>SetProperty(silo.page,%(page)s,home)</onclick>%(preview_on)s
+                    <onclick>ClearProperty(silo.row,home)</onclick>%(reset)s%(moves)s
 %(focus_rows)s
                 </control>
             </control>''' % {'width': tab_width(page), 'visible': visible, 'group': control_id + 300,
@@ -1727,14 +1653,15 @@ def tab(control_id, page, page_index):
                             'reset': '\n                    <onclick>ClearProperty(silo.requests.view,home)</onclick>'
                             if page == 'requests' else '',
                             'selected': page_visible(page), 'id': control_id,
-                            # While focus is in its dropdown the tab keeps the
-                            # faint "selected" pill, as Silo's Apple TV app.
-                            'menu': control_id + 200 if page in SECTIONS else 0,
                             'label': TAB_LABELS[page],
                             'dim': TAB_DIM, 'text': TEXT, 'page': page,
                             'moves': bar_moves(control_id),
+                            # OK on the page already showing goes into its rows. On another page's
+                            # tab these don't apply (Kodi checks a click's conditions before
+                            # it sets the page, and the rows are hidden until drawn): the
+                            # first-row timer takes focus there, which ClearProperty(silo.row)
+                            # starts. The YouTube screen's bar presses a tab whose page is set.
                             'focus_rows': first_visible('onclick', page_rows(page_index, range(1, min(LOOKAHEAD, rows_of(PAGES[page_index])) + 1))),
-                            'unless_open': '',
                             # The TV page's preview: the TV tab starts the last channel
                             # watched (KodiConnectForSilo), any other tab stops it.
                             'preview_off': '' if page == 'tv' else
@@ -1742,8 +1669,7 @@ def tab(control_id, page, page_index):
                             # Unless Settings > Plays on opening says otherwise (TV_AUTOPLAY_LAST).
                             'preview_on': '\n                    <onclick condition="!Player.HasVideo + %s">'
                             'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_preview)</onclick>' % TV_AUTOPLAY_LAST
-                            if page == 'tv' else '',
-                            'open_sections': open_sections(page, control_id)}
+                            if page == 'tv' else ''}
 
 
 def youtube_tab():
@@ -2397,11 +2323,8 @@ def custom_tab_variables():
     for control_id in CUSTOM_IDS:
         out += ('    <variable name="SiloCustomTab%d">\n'
                 '        <value condition="String.IsEqual(%s,custom) + String.IsEqual(%s,%d)">26FFFFFF</value>\n'
-                # Its submenu has focus: the same faint pill.
-                '        <value condition="Control.HasFocus(%d) + String.IsEqual(%s,%d)">26FFFFFF</value>\n'
                 '        <value>00FFFFFF</value>\n    </variable>\n' % (control_id, prop('silo.page'),
-                                                                        prop('silo.custom.button'), control_id,
-                                                                        SUBMENU, prop('silo.submenu.from'), control_id))
+                                                                        prop('silo.custom.button'), control_id))
     return out
 
 

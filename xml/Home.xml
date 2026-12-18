@@ -7507,7 +7507,6 @@
                     <onup condition="$EXP[SiloRow5102] + !$EXP[SiloRow5108] + !$EXP[SiloRow5107] + !$EXP[SiloRow5106] + !$EXP[SiloRow5105] + !$EXP[SiloRow5104] + !$EXP[SiloRow5103]">SetFocus(5102)</onup>
                     <onup condition="$EXP[SiloRow5101] + !$EXP[SiloRow5108] + !$EXP[SiloRow5107] + !$EXP[SiloRow5106] + !$EXP[SiloRow5105] + !$EXP[SiloRow5104] + !$EXP[SiloRow5103] + !$EXP[SiloRow5102]">SetFocus(5101)</onup>
                     <onup condition="!$EXP[SiloRow5108] + !$EXP[SiloRow5107] + !$EXP[SiloRow5106] + !$EXP[SiloRow5105] + !$EXP[SiloRow5104] + !$EXP[SiloRow5103] + !$EXP[SiloRow5102] + !$EXP[SiloRow5101]">SetFocus(4601)</onup>
-                    <onback>SetProperty(silo.drop.closed,9203,home)</onback>
                     <onback>SetFocus(9003)</onback>
                     <content target="videos">$INFO[Window(Home).Property(silo.movies.collections),,&amp;top=8]</content>
                     <itemlayout width="470" height="270">
@@ -7673,7 +7672,6 @@
                     <onup condition="$EXP[SiloRow5202] + !$EXP[SiloRow5208] + !$EXP[SiloRow5207] + !$EXP[SiloRow5206] + !$EXP[SiloRow5205] + !$EXP[SiloRow5204] + !$EXP[SiloRow5203]">SetFocus(5202)</onup>
                     <onup condition="$EXP[SiloRow5201] + !$EXP[SiloRow5208] + !$EXP[SiloRow5207] + !$EXP[SiloRow5206] + !$EXP[SiloRow5205] + !$EXP[SiloRow5204] + !$EXP[SiloRow5203] + !$EXP[SiloRow5202]">SetFocus(5201)</onup>
                     <onup condition="!$EXP[SiloRow5208] + !$EXP[SiloRow5207] + !$EXP[SiloRow5206] + !$EXP[SiloRow5205] + !$EXP[SiloRow5204] + !$EXP[SiloRow5203] + !$EXP[SiloRow5202] + !$EXP[SiloRow5201]">SetFocus(4602)</onup>
-                    <onback>SetProperty(silo.drop.closed,9204,home)</onback>
                     <onback>SetFocus(9004)</onback>
                     <content target="videos">$INFO[Window(Home).Property(silo.series.collections),,&amp;top=8]</content>
                     <itemlayout width="470" height="270">
@@ -8420,7 +8418,7 @@
                 <control type="image">
                     <width>128</width><height>60</height>
                     <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
-                    <visible>[[String.IsEmpty(Window(Home).Property(silo.page)) | String.IsEqual(Window(Home).Property(silo.page),home)] | Control.HasFocus(0)] + !Control.HasFocus(9002)</visible>
+                    <visible>[String.IsEmpty(Window(Home).Property(silo.page)) | String.IsEqual(Window(Home).Property(silo.page),home)] + !Control.HasFocus(9002)</visible>
                 </control>
                 <control type="button" id="9002">
                     <width>128</width><height>60</height>
@@ -8495,7 +8493,7 @@
                 <control type="image">
                     <width>162</width><height>60</height>
                     <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
-                    <visible>[String.IsEqual(Window(Home).Property(silo.page),movies) | Control.HasFocus(9203)] + !Control.HasFocus(9003)</visible>
+                    <visible>String.IsEqual(Window(Home).Property(silo.page),movies) + !Control.HasFocus(9003)</visible>
                 </control>
                 <control type="button" id="9003">
                 <visible>String.Contains(Window(Home).Property(silo.pages),movies)</visible>
@@ -8571,7 +8569,7 @@
                 <control type="image">
                     <width>145</width><height>60</height>
                     <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
-                    <visible>[String.IsEqual(Window(Home).Property(silo.page),series) | Control.HasFocus(9204)] + !Control.HasFocus(9004)</visible>
+                    <visible>String.IsEqual(Window(Home).Property(silo.page),series) + !Control.HasFocus(9004)</visible>
                 </control>
                 <control type="button" id="9004">
                 <visible>String.Contains(Window(Home).Property(silo.pages),series)</visible>
@@ -8647,7 +8645,7 @@
                 <control type="image">
                     <width>196</width><height>60</height>
                     <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
-                    <visible>[String.IsEqual(Window(Home).Property(silo.page),requests) | Control.HasFocus(9205)] + !Control.HasFocus(9005)</visible>
+                    <visible>String.IsEqual(Window(Home).Property(silo.page),requests) + !Control.HasFocus(9005)</visible>
                 </control>
                 <control type="button" id="9005">
                 <visible>String.Contains(Window(Home).Property(silo.pages),requests) + !Skin.HasSetting(SkylineHideRequestsTab)</visible>
@@ -8724,7 +8722,7 @@
                 <control type="image">
                     <width>94</width><height>60</height>
                     <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
-                    <visible>[String.IsEqual(Window(Home).Property(silo.page),tv) | Control.HasFocus(0)] + !Control.HasFocus(9006)</visible>
+                    <visible>String.IsEqual(Window(Home).Property(silo.page),tv) + !Control.HasFocus(9006)</visible>
                 </control>
                 <control type="button" id="9006">
                 <visible>PVR.HasTVChannels + !Skin.HasSetting(SkylineHideTvTab)</visible>
