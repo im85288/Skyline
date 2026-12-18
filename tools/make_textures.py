@@ -766,9 +766,10 @@ if __name__ == '__main__':
             return hits / float(SUB * SUB)
         return alpha
     # Only the ones the skin draws: icon_ (the info page's buttons, Home's) and
-    # osd_ (the player's play, pause and subtitles).
+    # osd_ (the player's play, pause and subtitles). icon_ is drawn 26-32 px,
+    # so 64 px is twice that (sharp on a 4K GUI); osd_ is drawn 56-74 px.
     for shape in ('info', 'shuffle', 'play', 'previous', 'trailer', 'versions', 'subtitles'):
-        write_png('icon_%s.png' % shape, 96, 96, glyph(shape, 96, 1.0, 7.0))
+        write_png('icon_%s.png' % shape, 64, 64, glyph(shape, 64, 1.0, 7.0 * 64 / 96))
     for shape in ('play', 'pause', 'subtitles'):
         write_png('osd_%s.png' % shape, 96, 96, glyph(shape, 96, 0.36, 5.0))
 
