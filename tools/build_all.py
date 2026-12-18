@@ -6,11 +6,14 @@
 Each builder writes its own XML and its own section of the shared files
 (xml/Variables.xml, Timers.xml, Font.xml), between its marker comments
 (tools/skyline_common.py): a section is replaced where it is, so a builder
-run alone touches only its own lines. build_colours goes next to last, as it
-rewrites colour values across everything the others wrote; scroll_gaps last,
-giving every scrolling label a gap. Then every file must parse, and every
-move must name a control in its window (check_moves.py). Textures (make_textures.py,
-make_rating_logos.swift) and art (make_art.py) are separate and rarely change.
+run alone touches only its own lines. Three passes over everything the
+builders wrote go last, in this order: build_colours rewrites colour values,
+scroll_gaps gives every scrolling label a gap, and tidy_conditions turns
+"!!x" into "x". Then every file must parse, every move must name a control
+in its window (check_moves.py), and every control id in a condition, font,
+variable, include and list item property read must exist (check_refs.py).
+Textures (make_textures.py, make_rating_logos.swift) and art (make_art.py)
+are separate and rarely change.
 """
 import glob
 import os
@@ -42,13 +45,20 @@ def main():
     if broken:
         sys.stderr.write('Not well-formed:\n  %s\n' % '\n  '.join(broken))
         return 1
-    # Every move must name a control in its window (a wrong id is a dead key press).
-    moves = subprocess.run([sys.executable, os.path.join(TOOLS, 'check_moves.py')], cwd=ROOT,
-                           capture_output=True, text=True)
-    if moves.returncode:
-        sys.stderr.write('Moves to missing controls:\n%s' % moves.stderr)
-        return 1
-    print('Rebuilt the skin (%d builders); every xml/*.xml parses; every move names a control.' % len(BUILDERS))
+    # Every move must name a control in its window (a wrong id is a dead key press),
+    # and every condition, font, variable and item property something that exists.
+    for script, heading in (('check_moves.py', 'Moves to missing controls'),
+                            ('check_refs.py', 'Names of things that don\'t exist')):
+        check = subprocess.run([sys.executable, os.path.join(TOOLS, script)], cwd=ROOT,
+                               capture_output=True, text=True)
+        if check.returncode:
+            sys.stderr.write('%s:\n%s' % (heading, check.stderr))
+            return 1
+        # Notes that don't fail the build (check_refs.py: an allowance no longer needed).
+        sys.stdout.write(''.join(line + '\n' for line in check.stdout.splitlines()
+                                 if line.startswith(script + ':')))
+    print('Rebuilt the skin (%d builders); every xml/*.xml parses; every move names a control; '
+          'every name points at something.' % len(BUILDERS))
     return 0
 
 

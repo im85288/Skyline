@@ -15,7 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import CUSTOM_SLOTS, WIDGETS  # noqa: E402
-from skyline_common import HINT_DIM, ROOT, TEXT, TEXT_DIM, empty_message, put_section  # noqa: E402
+from skyline_common import HINT_DIM, ROOT, TEXT, TEXT_DIM, empty_message, write_section  # noqa: E402
 
 ITEM = 'Container(211).ListItem'
 WIDGET_BUTTON = 9450   # + n: choose widget n
@@ -44,7 +44,9 @@ def has_widget(n):
 
 def row(control_id, label, value='', onclicks=(), visible='', indent=False, title=''):
     """A row of the right-hand list. A row that starts a section is taller
-    and carries the section's title in its top 50 px."""
+    and carries the section's title in its top 50 px: a title of its own
+    between rows would stop up/down there (Kodi's grouplist stops at any
+    control between buttons, even a disabled one)."""
     clicks = ''.join('\n                    <onclick>%s</onclick>' % action for action in onclicks)
     height, top = (120, 50) if title else (70, 0)
     return '''
@@ -71,12 +73,6 @@ def row(control_id, label, value='', onclicks=(), visible='', indent=False, titl
                                  # The grouplist moves only between children with ids.
                                  'group': control_id + 20000,
                                  'visible': '\n                    <visible>%s</visible>' % visible if visible else ''}
-
-
-def heading(text):
-    """A section title, drawn by the next row above itself: Kodi's grouplist
-    stops up/down at any control between buttons, even a disabled one."""
-    return text
 
 
 def widget_rows():
@@ -314,16 +310,7 @@ START, END = '    <!-- Silo Skyline menu editor (tools/build_shortcuts.py) -->\n
 
 
 def add_variables():
-    path = os.path.join(ROOT, 'xml', 'Variables.xml')
-    text = open(path, encoding='utf-8').read()
-    # The editor's variables were hand-written before this script.
-    old = text.find('\t<!-- Silo Skyline menu manager (script-skinshortcuts.xml, hand-written) -->')
-    if old >= 0:
-        end = text.index('\t</variable>\n', text.index('name="SiloShortcutWidget4"', old)) + len('\t</variable>\n')
-        text = text[:old] + text[end:]
-    text = put_section(text, START, END, START + variables() + END, '</includes>')
-    with open(path, 'w', encoding='utf-8') as handle:
-        handle.write(text)
+    write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), START, END, START + variables() + END, '</includes>')
 
 
 def with_moves(xml):

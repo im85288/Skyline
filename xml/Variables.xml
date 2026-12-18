@@ -8525,6 +8525,9 @@
         <value condition="!String.IsEmpty(Window.Property(preview_finishing_title))">$INFO[Window.Property(preview_finishing_remaining),,  left]</value>
         <value>$INFO[Player.TimeRemaining(mm:ss),,  left]</value>
     </variable>
+    <variable name="SiloUpNextDeckPath">
+        <value condition="Skin.HasSetting(SkylineSiloOSD) + !String.IsEmpty(Window.Property(tvshowtitle))">plugin://plugin.video.kodiconnectforsilo/?mode=widget&amp;section=continue_watching&amp;refresh=$INFO[Window(Home).Property(silokodi.library_updated)]&amp;exclude_show=$INFO[Window.Property(tvshowtitle)]</value>
+    </variable>
     <!-- end Silo Up Next variables -->
     <!-- Silo Skyline menu editor (tools/build_shortcuts.py) -->
     <variable name="SiloShortcutDetail">
@@ -9368,4 +9371,12 @@
         <value condition="!String.IsEmpty(Window(Home).Property(silokodi.cam.count))">Starting the live view…</value>
     </variable>
     <!-- end Silo Skyline cameras -->
+    <!-- Silo Skyline Home page (tools/build_house.py) -->
+    <!-- The battery bar: red under 20%, amber under 50%, else green. -->
+    <variable name="SiloHouseBatteryColour">
+        <value condition="Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),20)">FFF87171</value>
+        <value condition="Integer.IsLess(Window(Home).Property(silokodi.house.battery.level),50)">FFFBBF24</value>
+        <value>FF34D399</value>
+    </variable>
+    <!-- end Silo Skyline Home page -->
 </includes>
