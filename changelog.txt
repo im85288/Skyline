@@ -1,3 +1,14 @@
+[B]0.64.0[/B]
+• Multiview: the focused tile's logo shows for 3 s after a key press, then fades, so it no longer covers the channel's score and clock
+• Multiview's Spotlight: moving to a small tile only brings its sound; OK makes it the big one, OK on the big one plays it full screen (KodiConnectForSilo 0.68.0)
+• A review of the whole skin: with the add-on's review Kodi uses about 50 MB less memory (soft weather skies at half size, fewer and smaller textures, the match centre built from 803 controls, was 1373); 74 images nothing used are gone and the release zip is 8.4 MB, was 11.5 MB
+• Info page: the remote reaches Audio and Subtitles, and Up from a lower row no longer skips the row above
+• Browse: box sets are grouped only in the plain films browse (a genre page or Unwatched no longer loses a set's films), and the list view shows a box set as the set, with its film count
+• Requests: Search to request opens the search page, which asks for the words
+• Sports: On TV's key hints say Remind me or Remove reminder on an upcoming card
+• Up Next: On Deck loads only in Silo's style, once
+• Needs KodiConnectForSilo 0.68.0
+
 [B]0.63.0[/B]
 • Home page: the weather now as its background, a drawn sky by day or night (clear, cloud, rain, storm, snow, fog)
 • Home page: a drawn house in the middle with moving lines for the power flowing now, from the panels, the battery or the grid, to the heat pump and the car; tiles each side for solar, the home, heating, the car, what Predbat does now and next, the battery and the grid (Predbat's plan chart is gone)
