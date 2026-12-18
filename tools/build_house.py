@@ -12,6 +12,7 @@
   now and next, the battery and the grid on the right. Anything needing attention shows
   in amber under the heading. Read-only; Back closes it. The add-on publishes every value
   as text (silokodi.house.*) and asks again every 30 s while it shows.
+- xml/Variables.xml: the battery bar's colour (SiloHouseBatteryColour).
 """
 import os
 import sys
@@ -19,7 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from house_layout import (FRAME_MS, GAP, PIC_H, PIC_W, PIC_X, PIC_Y, ROUTES, TILE_H, TILE_W, TOP,  # noqa: E402
                           WAYS, route_box)
-from skyline_common import HINT_DIM, ROOT, SAFE_X, TEXT, TEXT_DIM  # noqa: E402
+from skyline_common import HINT_DIM, ROOT, SAFE_X, TEXT, TEXT_DIM, write_section  # noqa: E402
 
 PAGE = 1178
 FOCUS = 1781
@@ -92,22 +93,34 @@ def kind_value(key):
 
 
 def battery_bar(top):
-    """The battery as 20 segments, lit up to its level, red under 20%, amber under 50%, else green."""
+    """The battery as 20 segments, lit up to its level in SiloHouseBatteryColour."""
     width = TILE_W - 2 * PAD
     seg = (width - (BAR_SEGMENTS - 1) * BAR_GAP) / float(BAR_SEGMENTS)
     level = prop('battery.level')
-    colour = (('Integer.IsLess(%s,20)' % level, 'FFF87171'),
-              ('[Integer.IsGreaterOrEqual(%s,20) + Integer.IsLess(%s,50)]' % (level, level), 'FFFBBF24'),
-              ('Integer.IsGreaterOrEqual(%s,50)' % level, GREEN))
     out = ''
     for n in range(BAR_SEGMENTS):
         x = PAD + int(round(n * (seg + BAR_GAP)))
         w = int(round(seg))
         out += image(x, top, w, 8, 'colors/white.png', '26FFFFFF')
-        lit = 'Integer.IsGreater(%s,%d)' % (level, n * 100 // BAR_SEGMENTS)
-        for condition, color in colour:
-            out += image(x, top, w, 8, 'colors/white.png', color, visible('%s + %s' % (lit, condition)))
+        out += image(x, top, w, 8, 'colors/white.png', '$VAR[SiloHouseBatteryColour]',
+                     visible('Integer.IsGreater(%s,%d)' % (level, n * 100 // BAR_SEGMENTS)))
     return out
+
+
+VARIABLES_START = '    <!-- Silo Skyline Home page (tools/build_house.py) -->\n'
+VARIABLES_END = '    <!-- end Silo Skyline Home page -->\n'
+
+
+def variables():
+    """The battery bar's colour, one for all its lit segments (one image each, not one per colour)."""
+    level = prop('battery.level')
+    return '''    <!-- The battery bar: red under 20%%, amber under 50%%, else green. -->
+    <variable name="SiloHouseBatteryColour">
+        <value condition="Integer.IsLess(%s,20)">FFF87171</value>
+        <value condition="Integer.IsLess(%s,50)">FFFBBF24</value>
+        <value>%s</value>
+    </variable>
+''' % (level, level, GREEN)
 
 
 def column(x, tiles):
@@ -254,4 +267,6 @@ if __name__ == '__main__':
     name = 'Custom_%d_SiloHouse.xml' % PAGE
     with open(os.path.join(ROOT, 'xml', name), 'w', encoding='utf-8') as handle:
         handle.write(page())
-    print('Wrote xml/%s' % name)
+    write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), VARIABLES_START, VARIABLES_END,
+                  VARIABLES_START + variables() + VARIABLES_END, '</includes>')
+    print('Wrote xml/%s and its battery colour in xml/Variables.xml' % name)
