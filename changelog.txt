@@ -1,3 +1,10 @@
+[B]0.62.0[/B]
+• Multiview: Menu or a long OK on a tile opens its own list: Full screen, Remove this channel, or another channel for that tile only (the others keep playing)
+• Multiview: a Live now button next to Channels ticks the live matches on now, your team's first; Spotlight with your team big when they're playing
+• Multiview: a tile whose stream drops shows its logo and Reconnecting… and comes back by itself (with the IPTV playlist server's update)
+• Multiview's channel list and tile menu on Live TV's glass, the focused row raised as in the mini guide
+• Needs KodiConnectForSilo 0.65.0
+
 [B]0.61.0[/B]
 • Multiview's Spotlight is picture-in-picture: the big channel fills the screen and the others sit small over its right edge, with a dark edge each (before, black bands above and below). Needs the IPTV playlist server's update
 • OK on a small Spotlight tile makes it the big one; OK on the big tile plays it full screen
