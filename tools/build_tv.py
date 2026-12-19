@@ -1422,10 +1422,14 @@ TIMERS = '''    <!-- Left and Right in Live TV (KodiConnectForSilo's keymap sets
         <stop>true</stop>
     </timer>
     <!-- The guide opens on its restart row (the window's default); with no cards
-         once it has loaded, nothing can have focus there: the grid. -->
+         once it has loaded, nothing can have focus there: the grid. Not under a
+         dialog (Menu's panel, Kodi's menu): Control.HasFocus and Container() then
+         read the dialog, which has neither, so this held true all the while and
+         its SetFocus, sent to the dialog, kept taking the dialog's focus: it
+         answered no key (Down, OK). -->
     <timer>
         <name>silo_guide_rail</name>
-        <start reset="true">Window.IsActive(tvguide) + !Control.HasFocus(%(rail)d) + !Control.HasFocus(%(grid)d) + Integer.IsEqual(Container(%(rail)d).NumItems,0)</start>
+        <start reset="true">Window.IsActive(tvguide) + !System.HasModalDialog + !Control.HasFocus(%(rail)d) + !Control.HasFocus(%(grid)d) + Integer.IsEqual(Container(%(rail)d).NumItems,0)</start>
         <onstart>SetFocus(%(grid)d)</onstart>
         <stop>true</stop>
     </timer>
