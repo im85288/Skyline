@@ -8098,11 +8098,13 @@
         <value>Remind me</value>
     </variable>
     <variable name="SiloCentreAction">
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.highlights))">Watch highlights</value>
         <value condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.live))">Watch</value>
         <value condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))">Remove reminder</value>
         <value>Remind me</value>
     </variable>
     <variable name="SiloCentreIcon">
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.highlights))">silo/icon_play.png</value>
         <value condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.live))">silo/icon_play.png</value>
         <value>silo/bell.png</value>
     </variable>

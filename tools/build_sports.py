@@ -16,7 +16,8 @@ it), how it stands and where; Lineups on a pitch in each side's formation
 with the substitutes who came on, Stats as bars, Timeline (goals, cards and
 substitutions: OK on one plays the match's catch-up from just before it,
 KodiConnectForSilo's moments.py). A fixture's centre has its Remind me (or
-Watch) button.
+Watch) button; a finished match's, Watch highlights when the IPTV playlist
+server kept them (KodiConnectForSilo's highlights.py).
 
 The page reads the hub's values (silokodi.hub.*, sportshub.py), so the
 panel (build_hub.py) and the page never disagree.
@@ -864,15 +865,17 @@ def centre():
     sections = '<onup condition="%s">SetFocus(%d)</onup><onup condition="!%s">noop</onup>' \
         '<ondown condition="%s">SetFocus(%d)</ondown><ondown condition="!%s">noop</ondown>' % (
             fixture, ACTION, fixture, shown('Timeline'), TIMELINE, shown('Timeline'))
-    centre_remove = 'String.IsEmpty(%s) + !String.IsEmpty(%s)' % (m('live'), m('reminded'))
+    # "Remove reminder" and "Watch highlights" need a longer pill.
+    centre_wide = '[String.IsEmpty(%s) + !String.IsEmpty(%s)] | !String.IsEmpty(%s)' % (
+        m('live'), m('reminded'), m('highlights'))
     action = pill_button(ACTION, '$VAR[SiloCentreAction]', '$VAR[SiloCentreIcon]', [
         ('!String.IsEmpty(%s)' % m('live'), 'Dialog.Close(%d)' % CENTRE_ID),
         ('!String.IsEmpty(%s)' % m('live'), 'Dialog.Close(%d)' % PAGE_ID),
         ('!String.IsEmpty(%s)' % m('live'), 'Dialog.Close(%d)' % HUB_ID),  # opened from the Sports Hub
         'RunPlugin($INFO[%s])' % m('play')], fixture,
         '<onup>noop</onup><ondown>SetFocus(%d)</ondown><onleft>noop</onleft><onright>noop</onright>' % SECTIONS, 260,
-        # "Remove reminder" needs a longer pill: it grows from the centre, as the row is centred.
-        wider=(centre_remove, 330), slide=(centre_remove, -35))
+        # The longer pill grows from the centre, as the row is centred.
+        wider=(centre_wide, 330), slide=(centre_wide, -35))
     stats = """
             <control type="list" id="%(id)d">
                 <left>0</left><top>496</top><width>1920</width><height>470</height>
@@ -1057,7 +1060,8 @@ CENTRE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <textcolor>%(dim)s</textcolor>
                 <label>$INFO[%(venue)s]</label>
             </control>
-            <!-- A fixture's: Remind me (Remove reminder once set), or Watch while it's on. -->
+            <!-- A fixture's: Remind me (Remove reminder once set), or Watch while it's on;
+                 a finished match's: Watch highlights, when the playlist server kept them. -->
             <control type="grouplist" id="%(actions)d">
                 <left>660</left><top>344</top><width>600</width><height>56</height>
                 <orientation>horizontal</orientation>
@@ -1115,15 +1119,18 @@ def variables():
         <value>Remind me</value>
     </variable>
     <variable name="SiloCentreAction">
+        <value condition="!String.IsEmpty(%(highlights)s)">Watch highlights</value>
         <value condition="!String.IsEmpty(%(live)s)">Watch</value>
         <value condition="!String.IsEmpty(%(mc_reminded)s)">Remove reminder</value>
         <value>Remind me</value>
     </variable>
     <variable name="SiloCentreIcon">
+        <value condition="!String.IsEmpty(%(highlights)s)">silo/icon_play.png</value>
         <value condition="!String.IsEmpty(%(live)s)">silo/icon_play.png</value>
         <value>silo/bell.png</value>
     </variable>
-""" % {'reminded': hub('next.reminded'), 'live': mc('live'), 'mc_reminded': mc('reminded')}
+""" % {'reminded': hub('next.reminded'), 'live': mc('live'), 'mc_reminded': mc('reminded'),
+       'highlights': mc('highlights')}
     return out + '    %s\n' % VAR_END
 
 

@@ -135,7 +135,8 @@
                 <textcolor>B3EDEDED</textcolor>
                 <label>$INFO[Window(Home).Property(silokodi.mc.venue)]</label>
             </control>
-            <!-- A fixture's: Remind me (Remove reminder once set), or Watch while it's on. -->
+            <!-- A fixture's: Remind me (Remove reminder once set), or Watch while it's on;
+                 a finished match's: Watch highlights, when the playlist server kept them. -->
             <control type="grouplist" id="5800">
                 <left>660</left><top>344</top><width>600</width><height>56</height>
                 <orientation>horizontal</orientation>
@@ -143,26 +144,26 @@
                 <control type="group">
                     <width>260</width><height>56</height>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.play))</visible>
-                    <animation effect="slide" end="-35,0" time="0" condition="String.IsEmpty(Window(Home).Property(silokodi.mc.live)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))">Conditional</animation>
+                    <animation effect="slide" end="-35,0" time="0" condition="[String.IsEmpty(Window(Home).Property(silokodi.mc.live)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))] | !String.IsEmpty(Window(Home).Property(silokodi.mc.highlights))">Conditional</animation>
                     <control type="image">
                         <width>260</width><height>56</height>
                         <texture border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texture>
-                        <visible>Control.HasFocus(5802) + ![String.IsEmpty(Window(Home).Property(silokodi.mc.live)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))]</visible>
+                        <visible>Control.HasFocus(5802) + ![[String.IsEmpty(Window(Home).Property(silokodi.mc.live)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))] | !String.IsEmpty(Window(Home).Property(silokodi.mc.highlights))]</visible>
                     </control>
                     <control type="image">
                         <width>260</width><height>56</height>
                         <texture border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texture>
-                        <visible>!Control.HasFocus(5802) + ![String.IsEmpty(Window(Home).Property(silokodi.mc.live)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))]</visible>
+                        <visible>!Control.HasFocus(5802) + ![[String.IsEmpty(Window(Home).Property(silokodi.mc.live)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))] | !String.IsEmpty(Window(Home).Property(silokodi.mc.highlights))]</visible>
                     </control>
                     <control type="image">
                         <width>330</width><height>56</height>
                         <texture border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texture>
-                        <visible>Control.HasFocus(5802) + [String.IsEmpty(Window(Home).Property(silokodi.mc.live)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))]</visible>
+                        <visible>Control.HasFocus(5802) + [[String.IsEmpty(Window(Home).Property(silokodi.mc.live)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))] | !String.IsEmpty(Window(Home).Property(silokodi.mc.highlights))]</visible>
                     </control>
                     <control type="image">
                         <width>330</width><height>56</height>
                         <texture border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texture>
-                        <visible>!Control.HasFocus(5802) + [String.IsEmpty(Window(Home).Property(silokodi.mc.live)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))]</visible>
+                        <visible>!Control.HasFocus(5802) + [[String.IsEmpty(Window(Home).Property(silokodi.mc.live)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))] | !String.IsEmpty(Window(Home).Property(silokodi.mc.highlights))]</visible>
                     </control>
                     <control type="button" id="5802">
                         <width>330</width><height>56</height>
