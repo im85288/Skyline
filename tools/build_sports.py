@@ -14,7 +14,9 @@ The match centre is one match (KodiConnectForSilo's matchcentre.py, its
 values silokodi.mc.*): the teams, the score (shown: the viewer always knows
 it), how it stands and where; Lineups on a pitch in each side's formation
 with the substitutes who came on, Stats as bars, Timeline (goals, cards and
-substitutions). A fixture's centre has its Remind me (or Watch) button.
+substitutions: OK on one plays the match's catch-up from just before it,
+KodiConnectForSilo's moments.py). A fixture's centre has its Remind me (or
+Watch) button.
 
 The page reads the hub's values (silokodi.hub.*, sportshub.py), so the
 panel (build_hub.py) and the page never disagree.
@@ -847,6 +849,13 @@ def table_section(visible):
         visible, out)
 
 
+def moment_click(n):
+    """OK on a timeline row: the match's catch-up from just before it
+    (KodiConnectForSilo's moment), for a row with ESPN's time of it."""
+    return [('!String.IsEmpty(%s)' % mc('ev.%d.at' % n),
+             'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=%d)' % n)]
+
+
 def centre():
     m = mc
     pre = 'String.IsEqual(%s,pre)' % m('state')
@@ -897,9 +906,12 @@ def centre():
                 </focusedlayout>
             </control>""" % {'id': TIMELINE, 'x': SAFE_X, 'shown': shown('Timeline'), 'sections': SECTIONS,
                              'plain': event_row(False), 'lit': event_row(True),
-                             'content': items('ev', EVENTS, ('minute', 'side', 'kind', 'text'), value=m)}
+                             'content': items('ev', EVENTS, ('minute', 'side', 'kind', 'text', 'at'), value=m,
+                                              click=moment_click)}
     keys = (sky_key('◀ ▶', 'More about the match', 'Control.HasFocus(%d)' % SECTIONS)
             + sky_key('OK', '$VAR[SiloCentreAction]', 'Control.HasFocus(%d)' % ACTION)
+            + sky_key('OK', 'Watch from here', 'Control.HasFocus(%d) + !String.IsEmpty(Container(%d).ListItem.Property(at))'
+                      % (TIMELINE, TIMELINE))
             + sky_key('Back', 'Sports', 'true'))
     return CENTRE_XML % {
         'id': CENTRE_ID, 'sections_id': SECTIONS, 'bg': BACKGROUND, 'x': SAFE_X, 'dim': DIM, 'text': TEXT,

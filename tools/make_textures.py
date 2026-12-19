@@ -900,8 +900,16 @@ if __name__ == '__main__':
         return small(x, y) or small(48 - x, 48 - y)
     def check(x, y):
         return seg_dist(x, y, 10, 25, 20, 35) <= 3 or seg_dist(x, y, 20, 35, 39, 14) <= 3
+    # Live TV's options panel: a match's Goals (a goal's frame and net, KodiConnectForSilo's
+    # moments) and Back out of their list (the up arrow turned to the left).
+    def goal_net(x, y):
+        frame = (6 <= x <= 42 and 9 <= y <= 13.5) or ((6 <= x <= 10.5 or 37.5 <= x <= 42) and 9 <= y <= 40)
+        # The net: a lattice of diagonals, 11 px apart, inside the frame.
+        net = 10.5 < x < 37.5 and 13.5 < y <= 40 and (abs((x + y) % 11 - 5.5) >= 4.6 or abs((x - y) % 11 - 5.5) >= 4.6)
+        return frame or net
     for name, inside in (('sort', swap_vert), ('check', check), ('arrow_up', lambda x, y: arrow(x, y, True)),
-                         ('arrow_down', lambda x, y: arrow(x, y, False))):
+                         ('arrow_down', lambda x, y: arrow(x, y, False)), ('arrow_left', lambda x, y: arrow(y, x, True)),
+                         ('goal_net', goal_net)):
         write_png('%s.png' % name, 48, 48, shape(inside))
     # A sub-menu entry's default icon (none chosen in Customise home menu):
     # a list, three rows each with a dot.

@@ -2461,6 +2461,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.1.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.1.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.1.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.1.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.1.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=1)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.1.minute))</visible>
                 </item>
                 <item>
@@ -2469,6 +2471,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.2.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.2.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.2.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.2.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.2.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=2)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.2.minute))</visible>
                 </item>
                 <item>
@@ -2477,6 +2481,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.3.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.3.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.3.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.3.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.3.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=3)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.3.minute))</visible>
                 </item>
                 <item>
@@ -2485,6 +2491,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.4.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.4.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.4.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.4.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.4.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=4)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.4.minute))</visible>
                 </item>
                 <item>
@@ -2493,6 +2501,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.5.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.5.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.5.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.5.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.5.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=5)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.5.minute))</visible>
                 </item>
                 <item>
@@ -2501,6 +2511,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.6.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.6.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.6.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.6.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.6.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=6)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.6.minute))</visible>
                 </item>
                 <item>
@@ -2509,6 +2521,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.7.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.7.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.7.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.7.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.7.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=7)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.7.minute))</visible>
                 </item>
                 <item>
@@ -2517,6 +2531,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.8.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.8.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.8.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.8.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.8.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=8)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.8.minute))</visible>
                 </item>
                 <item>
@@ -2525,6 +2541,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.9.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.9.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.9.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.9.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.9.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=9)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.9.minute))</visible>
                 </item>
                 <item>
@@ -2533,6 +2551,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.10.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.10.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.10.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.10.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.10.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=10)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.10.minute))</visible>
                 </item>
                 <item>
@@ -2541,6 +2561,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.11.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.11.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.11.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.11.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.11.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=11)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.11.minute))</visible>
                 </item>
                 <item>
@@ -2549,6 +2571,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.12.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.12.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.12.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.12.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.12.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=12)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.12.minute))</visible>
                 </item>
                 <item>
@@ -2557,6 +2581,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.13.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.13.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.13.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.13.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.13.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=13)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.13.minute))</visible>
                 </item>
                 <item>
@@ -2565,6 +2591,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.14.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.14.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.14.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.14.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.14.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=14)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.14.minute))</visible>
                 </item>
                 <item>
@@ -2573,6 +2601,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.15.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.15.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.15.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.15.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.15.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=15)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.15.minute))</visible>
                 </item>
                 <item>
@@ -2581,6 +2611,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.16.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.16.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.16.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.16.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.16.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=16)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.16.minute))</visible>
                 </item>
                 <item>
@@ -2589,6 +2621,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.17.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.17.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.17.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.17.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.17.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=17)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.17.minute))</visible>
                 </item>
                 <item>
@@ -2597,6 +2631,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.18.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.18.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.18.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.18.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.18.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=18)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.18.minute))</visible>
                 </item>
                 <item>
@@ -2605,6 +2641,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.19.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.19.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.19.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.19.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.19.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=19)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.19.minute))</visible>
                 </item>
                 <item>
@@ -2613,6 +2651,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.20.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.20.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.20.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.20.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.20.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=20)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.20.minute))</visible>
                 </item>
                 <item>
@@ -2621,6 +2661,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.21.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.21.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.21.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.21.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.21.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=21)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.21.minute))</visible>
                 </item>
                 <item>
@@ -2629,6 +2671,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.22.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.22.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.22.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.22.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.22.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=22)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.22.minute))</visible>
                 </item>
                 <item>
@@ -2637,6 +2681,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.23.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.23.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.23.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.23.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.23.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=23)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.23.minute))</visible>
                 </item>
                 <item>
@@ -2645,6 +2691,8 @@
                     <property name="side">$INFO[Window(Home).Property(silokodi.mc.ev.24.side)]</property>
                     <property name="kind">$INFO[Window(Home).Property(silokodi.mc.ev.24.kind)]</property>
                     <property name="text">$INFO[Window(Home).Property(silokodi.mc.ev.24.text)]</property>
+                    <property name="at">$INFO[Window(Home).Property(silokodi.mc.ev.24.at)]</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.24.at))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=moment&amp;n=24)</onclick>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.ev.24.minute))</visible>
                 </item>
                 </content>
@@ -4937,6 +4985,26 @@
                     <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
                     <label>$VAR[SiloCentreAction]</label>
                     <visible>Control.HasFocus(5802)</visible>
+                </control>
+                    <control type="button">
+                        <top>4</top><width>auto</width><height>30</height>
+                        <label>OK</label>
+                        <font>silo_badge</font>
+                        <textoffsetx>8</textoffsetx>
+                        <aligny>center</aligny>
+                        <enable>false</enable>
+                        <disabledcolor>FFEDEDED</disabledcolor>
+                        <texturenofocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturenofocus>
+                        <texturefocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturefocus>
+                        <visible>Control.HasFocus(5830) + !String.IsEmpty(Container(5830).ListItem.Property(at))</visible>
+                    </control>
+                <control type="label">
+                    <width>auto</width><height>38</height>
+                    <aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
+                    <label>Watch from here</label>
+                    <visible>Control.HasFocus(5830) + !String.IsEmpty(Container(5830).ListItem.Property(at))</visible>
                 </control>
                     <control type="button">
                         <top>4</top><width>auto</width><height>30</height>
