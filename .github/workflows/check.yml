@@ -22,6 +22,7 @@ jobs:
   addon-checker:
     name: Add-on checker (omega)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
     # The checker wants the folder named after the add-on id.
     - uses: actions/checkout@v4
@@ -36,4 +37,12 @@ jobs:
       run: awk '/export-ignore/ { print $1 }' .gitattributes | xargs rm -rf --
       working-directory: skin.silo.skyline
     - name: Run kodi-addon-checker
-      run: kodi-addon-checker --branch=omega skin.silo.skyline/
+      # It once hung 10+ minutes (normally under 1.5): each try stops after 5, a hang gets one more try.
+      run: |
+        for try in 1 2; do
+          timeout 300 kodi-addon-checker --branch=omega skin.silo.skyline/ && exit 0
+          status=$?
+          [ $status -eq 124 ] || exit $status
+          echo "::warning::kodi-addon-checker took over 5 minutes (try $try)"
+        done
+        exit 1
