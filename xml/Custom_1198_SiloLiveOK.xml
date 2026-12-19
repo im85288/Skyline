@@ -815,13 +815,14 @@
                 </control>
             </control>
             <control type="group">
-                <left>1546</left><top>758</top><width>64</width><height>64</height>
+                <left>1434</left><top>758</top><width>64</width><height>64</height>
+                <animation effect="slide" end="80,0" time="0" condition="![!String.IsEmpty(Window(Home).Property(silokodi.mv.on)) + String.IsEmpty(Window(Home).Property(silokodi.mv.full))]">Conditional</animation>
                 <control type="button" id="5617">
                     <width>64</width><height>64</height>
                     <label />
                     <texturefocus />
                     <texturenofocus border="32" colordiffuse="33FFFFFF">silo/pill_32.png</texturenofocus>
-                    <onleft>5614</onleft><onright>5619</onright>
+                    <onleft>5614</onleft><onright condition="[!String.IsEmpty(Window(Home).Property(silokodi.mv.on)) + String.IsEmpty(Window(Home).Property(silokodi.mv.full))]">5624</onright><onright condition="![!String.IsEmpty(Window(Home).Property(silokodi.mv.on)) + String.IsEmpty(Window(Home).Property(silokodi.mv.full))]">5619</onright>
                     <onup>5630</onup>
                     <ondown>SetFocus(5600,0,absolute)</ondown>
                     <onclick>Dialog.Close(1198,true)</onclick>
@@ -854,14 +855,56 @@
                 </control>
             </control>
             <control type="group">
-                <left>1626</left><top>758</top><width>64</width><height>64</height>
+                <left>1514</left><top>758</top><width>64</width><height>64</height>
+                <visible>[!String.IsEmpty(Window(Home).Property(silokodi.mv.on)) + String.IsEmpty(Window(Home).Property(silokodi.mv.full))]</visible>
                 <animation effect="slide" end="110,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(5617)">Conditional</animation>
+                <control type="button" id="5624">
+                    <width>64</width><height>64</height>
+                    <label />
+                    <texturefocus />
+                    <texturenofocus border="32" colordiffuse="33FFFFFF">silo/pill_32.png</texturenofocus>
+                    <onleft>5617</onleft><onright>5619</onright>
+                    <onup>5630</onup>
+                    <ondown>SetFocus(5600,0,absolute)</ondown>
+                    <onclick>Dialog.Close(1198,true)</onclick>
+                    <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=multiview&amp;action=start)</onclick>
+                </control>
+                <control type="group">
+                    <visible>Control.HasFocus(5624)</visible>
+                    <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                    <control type="image">
+                        <width>238</width><height>64</height>
+                        <texture border="32" colordiffuse="SkylineFocus">silo/pill_32.png</texture>
+                    </control>
+                    <control type="label">
+                        <left>62</left><width>170</width><height>64</height>
+                        <aligny>center</aligny>
+                        <font>silo_tab</font>
+                        <textcolor>SkylineFocusText</textcolor>
+                        <label>Multiview</label>
+                    </control>
+                </control>
+                <control type="image">
+                    <left>16</left><top>16</top><width>32</width><height>32</height>
+                    <texture colordiffuse="SkylineFocusText">silo/multiview.png</texture>
+                    <visible>Control.HasFocus(5624)</visible>
+                </control>
+                <control type="image">
+                    <left>16</left><top>16</top><width>32</width><height>32</height>
+                    <texture colordiffuse="FFEDEDED">silo/multiview.png</texture>
+                    <visible>!Control.HasFocus(5624)</visible>
+                </control>
+            </control>
+            <control type="group">
+                <left>1594</left><top>758</top><width>64</width><height>64</height>
+                <animation effect="slide" end="110,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(5617)">Conditional</animation>
+                <animation effect="slide" end="174,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(5624)">Conditional</animation>
                 <control type="button" id="5619">
                     <width>64</width><height>64</height>
                     <label />
                     <texturefocus />
                     <texturenofocus border="32" colordiffuse="33FFFFFF">silo/pill_32.png</texturenofocus>
-                    <onleft>5617</onleft><onright>noop</onright>
+                    <onleft condition="[!String.IsEmpty(Window(Home).Property(silokodi.mv.on)) + String.IsEmpty(Window(Home).Property(silokodi.mv.full))]">5624</onleft><onleft condition="![!String.IsEmpty(Window(Home).Property(silokodi.mv.on)) + String.IsEmpty(Window(Home).Property(silokodi.mv.full))]">5617</onleft><onright>noop</onright>
                     <onup>5630</onup>
                     <ondown>SetFocus(5600,0,absolute)</ondown>
                     <onclick>ActivateWindow(1180)</onclick>

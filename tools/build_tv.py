@@ -1685,7 +1685,7 @@ def add_live_notes():
 
 # OK, Left or Right in Live TV, as YouTube's player (option C, 2026-11-26): what's
 # on at the top, the progress bar, the buttons (Restart and Live, previous /
-# play-pause / next channel, Guide and Options), then the recent channels'
+# play-pause / next channel, Guide, Multiview and Options), then the recent channels'
 # row, its cards' tops peeking at the foot under controls that sit low.
 # OK opens it on play/pause, Left/Right on the recent channels (the one
 # watched before first). It closes after OVERLAY_IDLE s without a key unless
@@ -1697,6 +1697,14 @@ RESTART_PILL, LIVE_PILL, GUIDE_PILL, OPTIONS_PILL = 5615, 5616, 5617, 5619
 # The Sports Hub's (build_hub.py), after Live while sport plays (KodiConnectForSilo's tv.playing_sport).
 SPORTS_PILL = 5623
 SPORT_PLAYING = '!String.IsEmpty(Window(Home).Property(silokodi.tv.playing_sport))'
+# Multiview from the channel playing (KodiConnectForSilo's multiview.py, start_from: the
+# channel list with it ticked, then the Multiview page with it big), between Guide and
+# Options while the playlist server has Multiview (mv.on), but not while one of its tiles
+# plays full screen (mv.full: Back returns to the page). Started from the player, as
+# YouTube TV's, Apple's and DAZN's (2026-12-19).
+MULTIVIEW_PILL = 5624
+MULTIVIEW_SHOWN = ('[!String.IsEmpty(Window(Home).Property(silokodi.mv.on)) + '
+                   'String.IsEmpty(Window(Home).Property(silokodi.mv.full))]')
 SEEK_BAR = 5630
 OK_FIRST = PLAY_PAUSE
 # As YouTube's player at 1080p: the bar at 713, the buttons round 790,
@@ -1712,7 +1720,7 @@ PILL = 64
 
 PILL_XML = """
             <control type="group">
-                <left>%(x)d</left><top>%(y)d</top><width>%(p)d</width><height>%(p)d</height>%(slides)s
+                <left>%(x)d</left><top>%(y)d</top><width>%(p)d</width><height>%(p)d</height>%(visible)s%(slides)s
                 <control type="button" id="%(id)d">
                     <width>%(p)d</width><height>%(p)d</height>
                     <label />
@@ -1749,17 +1757,21 @@ PILL_XML = """
             </control>"""
 
 
-def pill_button(control_id, icon, label, onclick, x, left, right, up, down, after=()):
+def pill_button(control_id, icon, label, onclick, x, left, right, up, down, after=(), visible='', moved=()):
     """The info page's round icon: with focus, a white pill with its name.
     onclick: [(action, condition or '')]. after: the buttons before it in
-    its group, whose pills push it along."""
+    its group, whose pills push it along. visible: when it shows. moved:
+    [(pixels right, condition)], at once (a button beside it hidden)."""
     lit = 'Control.HasFocus(%d)' % control_id
     slides = ''.join('\n                <animation effect="slide" end="%d,0" time="180" tween="sine" easing="out" '
                      'condition="Control.HasFocus(%d)">Conditional</animation>' % (opened_by(name), other)
                      for other, name in after)
+    slides += ''.join('\n                <animation effect="slide" end="%d,0" time="0" condition="%s">Conditional</animation>'
+                      % (pixels, when) for pixels, when in moved)
     clicks = ''.join('\n                    <onclick%s>%s</onclick>' % (' condition="%s"' % when if when else '', action)
                      for action, when in onclick)
     return PILL_XML % {'id': control_id, 'x': x, 'y': BUTTONS_Y + (BUTTON - PILL) // 2, 'p': PILL, 'slides': slides,
+                       'visible': '\n                <visible>%s</visible>' % visible if visible else '',
                        'left': left, 'right': right, 'up': up, 'down': down, 'clicks': clicks, 'lit': lit,
                        'icon': icon, 'text': TEXT, 'name': label,
                        'open_w': PILL + opened_by(label), 'label_w': opened_by(label) - 4}
@@ -2052,19 +2064,25 @@ def sport_or(other, side):
 def sports_pill(x, down):
     """The Sports Hub's button, after Live while sport plays: closes the
     overlay and opens the hub (KodiConnectForSilo publishes it first)."""
-    pill = pill_button(SPORTS_PILL, 'silo/sports_hub.png', 'Sports Hub',
+    return pill_button(SPORTS_PILL, 'silo/sports_hub.png', 'Sports Hub',
                        [('Dialog.Close(%d,true)' % OK_ID, ''),
                         ('RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=sports_hub)', '')],
                        x, LIVE_PILL, PREV_CHANNEL, SEEK_BAR, down,
-                       after=((RESTART_PILL, 'Start over'), (LIVE_PILL, 'Live')))
-    return pill.replace('<width>%d</width><height>%d</height>' % (PILL, PILL),
-                        '<width>%d</width><height>%d</height>\n                <visible>%s</visible>'
-                        % (PILL, PILL, SPORT_PLAYING), 1)
+                       after=((RESTART_PILL, 'Start over'), (LIVE_PILL, 'Live')), visible=SPORT_PLAYING)
+
+
+def multiview_or(other, side):
+    """A move to the Multiview button while it shows, else to other."""
+    return ('<on%(s)s condition="%(c)s">%(pill)d</on%(s)s><on%(s)s condition="!%(c)s">%(other)d</on%(s)s>'
+            % {'s': side, 'c': MULTIVIEW_SHOWN, 'pill': MULTIVIEW_PILL, 'other': other})
 
 
 def build_ok():
     centre = (1920 - 3 * BUTTON - 2 * 24) // 2
-    left_x, right_x = SAFE_X, 1920 - SAFE_X - 2 * PILL - 16 - opened_by('Options')
+    # Right: Guide, Multiview, Options, room after them for the widest a focus opens
+    # (Multiview's, pushing Options); Guide steps next to Options while Multiview's hidden.
+    left_x = SAFE_X
+    right_x = 1920 - SAFE_X - 3 * PILL - 2 * 16 - max(opened_by(name) for name in ('Guide', 'Multiview', 'Options'))
     down = down_to_row()
     pills = (pill_button(RESTART_PILL, 'silo/skip_back.png', 'Start over',
                          [('PVR.SeekPercentage(0)', '')], left_x, 'noop', LIVE_PILL, SEEK_BAR, down)
@@ -2076,10 +2094,18 @@ def build_ok():
              + sports_pill(left_x + 2 * (PILL + 16), down)
              + pill_button(GUIDE_PILL, 'osd/fullscreen/buttons/guide.png', 'Guide',
                            [('Dialog.Close(%d,true)' % OK_ID, ''), ('ActivateWindow(TVGuide)', '')],
-                           right_x, NEXT_CHANNEL, OPTIONS_PILL, SEEK_BAR, down)
+                           right_x, NEXT_CHANNEL, OPTIONS_PILL, SEEK_BAR, down,
+                           moved=((PILL + 16, '!' + MULTIVIEW_SHOWN),)).replace(
+                               '<onright>%d</onright>' % OPTIONS_PILL, multiview_or(OPTIONS_PILL, 'right'), 1)
+             + pill_button(MULTIVIEW_PILL, 'silo/multiview.png', 'Multiview',
+                           [('Dialog.Close(%d,true)' % OK_ID, ''),
+                            ('RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=multiview&amp;action=start)', '')],
+                           right_x + PILL + 16, GUIDE_PILL, OPTIONS_PILL, SEEK_BAR, down,
+                           after=((GUIDE_PILL, 'Guide'),), visible=MULTIVIEW_SHOWN)
              + pill_button(OPTIONS_PILL, 'osd/fullscreen/buttons/settings.png', 'Options',
-                           [('ActivateWindow(1180)', '')], right_x + PILL + 16, GUIDE_PILL, 'noop', SEEK_BAR, down,
-                           after=((GUIDE_PILL, 'Guide'),)))
+                           [('ActivateWindow(1180)', '')], right_x + 2 * (PILL + 16), GUIDE_PILL, 'noop', SEEK_BAR,
+                           down, after=((GUIDE_PILL, 'Guide'), (MULTIVIEW_PILL, 'Multiview'))).replace(
+                               '<onleft>%d</onleft>' % GUIDE_PILL, multiview_or(GUIDE_PILL, 'left'), 1))
     transport = ''
     steps = (
         (PREV_CHANNEL, (('osd/fullscreen/buttons/previous.png', ''),),
