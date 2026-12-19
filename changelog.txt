@@ -1,3 +1,8 @@
+[B]0.67.0[/B]
+• Match centre: a finished match's button reads Watch highlights when the IPTV playlist server kept the match's highlights, and plays them (KodiConnectForSilo 0.71.0)
+• Sports page and Sports Hub: Results hold your team's whole season, newest first, without friendlies (were the last 6 of every followed team) (KodiConnectForSilo 0.71.0)
+• Needs KodiConnectForSilo 0.71.0
+
 [B]0.66.0[/B]
 • Live TV's overlay: a Multiview button between Guide and Options starts Multiview from the channel playing: the channel list opens with it ticked, and Done puts it big with its sound (KodiConnectForSilo 0.70.0). Hidden while a Multiview tile plays full screen
 • Live TV's Menu on a programme on now offers Watch in Multiview, which does the same (KodiConnectForSilo 0.70.0)
