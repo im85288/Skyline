@@ -1426,10 +1426,11 @@ TIMERS = '''    <!-- Left and Right in Live TV (KodiConnectForSilo's keymap sets
          dialog (Menu's panel, Kodi's menu): Control.HasFocus and Container() then
          read the dialog, which has neither, so this held true all the while and
          its SetFocus, sent to the dialog, kept taking the dialog's focus: it
-         answered no key (Down, OK). -->
+         answered no key (Down, OK). System.HasActiveModalDialog is true under
+         the panel (checked on the TV). -->
     <timer>
         <name>silo_guide_rail</name>
-        <start reset="true">Window.IsActive(tvguide) + !System.HasModalDialog + !Control.HasFocus(%(rail)d) + !Control.HasFocus(%(grid)d) + Integer.IsEqual(Container(%(rail)d).NumItems,0)</start>
+        <start reset="true">Window.IsActive(tvguide) + !System.HasActiveModalDialog + !Control.HasFocus(%(rail)d) + !Control.HasFocus(%(grid)d) + Integer.IsEqual(Container(%(rail)d).NumItems,0)</start>
         <onstart>SetFocus(%(grid)d)</onstart>
         <stop>true</stop>
     </timer>

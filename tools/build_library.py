@@ -1369,9 +1369,9 @@ FOCUS_WHEN_LOADED = ([('collections', 56), ('collection', 55), ('genres', GENRES
                      + [(key, list_id) for key, (_, list_id) in PERSONAL.items()])
 TIMERS += ''.join('''    <timer>
         <name>silo_focus_%(key)s</name>
-        <start reset="true">[Window.IsActive(%(window)d) | Window.IsActive(%(other)d)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),%(key)s) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(%(id)d).NumItems,0) + !Control.HasFocus(%(id)d) + !Control.HasFocus(61)%(also)s</start>
+        <start reset="true">[Window.IsActive(%(window)d) | Window.IsActive(%(other)d)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),%(key)s) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(%(id)d).NumItems,0) + !Control.HasFocus(%(id)d) + !Control.HasFocus(61)%(also)s</start>
         <stop>true</stop>
-        <onstop condition="[Window.IsActive(%(window)d) | Window.IsActive(%(other)d)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(%(id)d)%(also)s">SetFocus(%(id)d)</onstop>
+        <onstop condition="[Window.IsActive(%(window)d) | Window.IsActive(%(other)d)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(%(id)d)%(also)s">SetFocus(%(id)d)</onstop>
     </timer>
 ''' % {'key': key, 'id': list_id, 'window': WINDOW_ID, 'other': COLLECTION_WINDOW,
        # A collection's hero has its Shuffle, which keeps the focus it's given.

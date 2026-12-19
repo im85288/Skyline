@@ -359,51 +359,51 @@
     </timer>
     <timer>
         <name>silo_focus_collections</name>
-        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),collections) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(56).NumItems,0) + !Control.HasFocus(56) + !Control.HasFocus(61)</start>
+        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),collections) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(56).NumItems,0) + !Control.HasFocus(56) + !Control.HasFocus(61)</start>
         <stop>true</stop>
-        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(56)">SetFocus(56)</onstop>
+        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(56)">SetFocus(56)</onstop>
     </timer>
     <timer>
         <name>silo_focus_collection</name>
-        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),collection) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(55).NumItems,0) + !Control.HasFocus(55) + !Control.HasFocus(61) + !Control.HasFocus(77)</start>
+        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),collection) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(55).NumItems,0) + !Control.HasFocus(55) + !Control.HasFocus(61) + !Control.HasFocus(77)</start>
         <stop>true</stop>
-        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(55) + !Control.HasFocus(77)">SetFocus(55)</onstop>
+        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(55) + !Control.HasFocus(77)">SetFocus(55)</onstop>
     </timer>
     <timer>
         <name>silo_focus_genres</name>
-        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),genres) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(59).NumItems,0) + !Control.HasFocus(59) + !Control.HasFocus(61)</start>
+        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),genres) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(59).NumItems,0) + !Control.HasFocus(59) + !Control.HasFocus(61)</start>
         <stop>true</stop>
-        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(59)">SetFocus(59)</onstop>
+        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(59)">SetFocus(59)</onstop>
     </timer>
     <timer>
         <name>silo_focus_watchlist</name>
-        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),watchlist) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(51).NumItems,0) + !Control.HasFocus(51) + !Control.HasFocus(61)</start>
+        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),watchlist) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(51).NumItems,0) + !Control.HasFocus(51) + !Control.HasFocus(61)</start>
         <stop>true</stop>
-        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(51)">SetFocus(51)</onstop>
+        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(51)">SetFocus(51)</onstop>
     </timer>
     <timer>
         <name>silo_focus_favorites</name>
-        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),favorites) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(52).NumItems,0) + !Control.HasFocus(52) + !Control.HasFocus(61)</start>
+        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),favorites) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(52).NumItems,0) + !Control.HasFocus(52) + !Control.HasFocus(61)</start>
         <stop>true</stop>
-        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(52)">SetFocus(52)</onstop>
+        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(52)">SetFocus(52)</onstop>
     </timer>
     <timer>
         <name>silo_focus_history</name>
-        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),history) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(53).NumItems,0) + !Control.HasFocus(53) + !Control.HasFocus(61)</start>
+        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),history) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(53).NumItems,0) + !Control.HasFocus(53) + !Control.HasFocus(61)</start>
         <stop>true</stop>
-        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(53)">SetFocus(53)</onstop>
+        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(53)">SetFocus(53)</onstop>
     </timer>
     <timer>
         <name>silo_focus_comingsoon</name>
-        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),comingsoon) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(54).NumItems,0) + !Control.HasFocus(54) + !Control.HasFocus(61)</start>
+        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),comingsoon) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(54).NumItems,0) + !Control.HasFocus(54) + !Control.HasFocus(61)</start>
         <stop>true</stop>
-        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(54)">SetFocus(54)</onstop>
+        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(54)">SetFocus(54)</onstop>
     </timer>
     <timer>
         <name>silo_focus_boxsets</name>
-        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(62).NumItems,0) + !Control.HasFocus(62) + !Control.HasFocus(61)</start>
+        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(62).NumItems,0) + !Control.HasFocus(62) + !Control.HasFocus(61)</start>
         <stop>true</stop>
-        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(62)">SetFocus(62)</onstop>
+        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(62)">SetFocus(62)</onstop>
     </timer>
     <!-- end Silo Skyline library -->
     <!-- Silo Skyline TV (tools/build_tv.py) -->
@@ -564,10 +564,11 @@
          dialog (Menu's panel, Kodi's menu): Control.HasFocus and Container() then
          read the dialog, which has neither, so this held true all the while and
          its SetFocus, sent to the dialog, kept taking the dialog's focus: it
-         answered no key (Down, OK). -->
+         answered no key (Down, OK). System.HasActiveModalDialog is true under
+         the panel (checked on the TV). -->
     <timer>
         <name>silo_guide_rail</name>
-        <start reset="true">Window.IsActive(tvguide) + !System.HasModalDialog + !Control.HasFocus(52) + !Control.HasFocus(51) + Integer.IsEqual(Container(52).NumItems,0)</start>
+        <start reset="true">Window.IsActive(tvguide) + !System.HasActiveModalDialog + !Control.HasFocus(52) + !Control.HasFocus(51) + Integer.IsEqual(Container(52).NumItems,0)</start>
         <onstart>SetFocus(51)</onstart>
         <stop>true</stop>
     </timer>

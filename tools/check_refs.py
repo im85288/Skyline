@@ -12,7 +12,10 @@ check_moves.py does for moves. Each of these fails silently on the TV:
   Container(n).ListItem.Property(x) anywhere, and ListItem.Property(x) in the
   list's own layouts' conditions or in a condition that holds only while the
   list has focus (a key hint). A property no item sets is always empty, so
-  a hint keyed on it never changes.
+  a hint keyed on it never changes;
+- no condition names something Kodi doesn't have (NOT_KODIS): it reads
+  false, with nothing in the log. System.HasModalDialog did, so a guard
+  "not under a dialog" never held back the guide's focus timer.
 
     python3 tools/check_refs.py
 """
@@ -33,6 +36,15 @@ EXP_USE = re.compile(r'\$EXP\[([^\]$]+)\]')
 ITEM_PROPERTY = re.compile(r'(?<![\w.])ListItem\.Property\(([^)$]+)\)', re.IGNORECASE)
 LIST_PROPERTY = re.compile(r'Container\((\d+)\)\.ListItem(?:\(-?\d+\)|Absolute\(\d+\)|NoWrap\(-?\d+\))?'
                            r'\.Property\(([^)$]+)\)', re.IGNORECASE)
+# Names Kodi doesn't have (each reads false, unlogged), with what to use instead.
+NOT_KODIS = {'System.HasModalDialog': 'System.HasActiveModalDialog (or System.HasVisibleModalDialog)'}
+
+
+def not_kodis(raw):
+    return [(None, '%s isn\'t Kodi\'s, so it always reads false: use %s' % (wrong, right))
+            for wrong, right in NOT_KODIS.items()
+            if re.search(r'(?<![\w.])%s(?!\w)' % re.escape(wrong), raw, re.IGNORECASE)]
+
 
 def xml_files():
     return sorted(glob.glob(os.path.join(ROOT, 'xml', '*.xml')))
@@ -140,7 +152,7 @@ def main():
         name = os.path.basename(path)
         raw = open(path, encoding='utf-8').read()
         root = ElementTree.parse(path).getroot()
-        found = names(root, defined_fonts, variables, expressions, named) + item_properties(root)
+        found = names(root, defined_fonts, variables, expressions, named) + item_properties(root) + not_kodis(raw)
         if '<window' in raw:
             found += list(control_ids(path, raw, defs))
         problems += ['%s: %s' % (name, message) for _, message in found]
