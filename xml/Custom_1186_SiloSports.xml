@@ -1349,6 +1349,654 @@
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.6.home))</visible>
                 </item>
                 <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.7.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.7.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.7.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.7.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.7.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.7.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.7.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.7.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.7.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.7.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.8.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.8.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.8.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.8.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.8.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.8.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.8.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.8.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.8.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.8.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.9.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.9.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.9.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.9.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.9.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.9.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.9.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.9.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.9.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.9.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.10.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.10.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.10.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.10.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.10.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.10.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.10.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.10.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.10.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.10.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.11.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.11.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.11.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.11.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.11.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.11.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.11.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.11.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.11.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.11.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.12.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.12.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.12.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.12.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.12.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.12.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.12.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.12.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.12.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.12.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.13.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.13.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.13.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.13.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.13.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.13.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.13.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.13.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.13.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.13.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.14.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.14.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.14.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.14.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.14.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.14.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.14.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.14.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.14.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.14.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.15.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.15.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.15.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.15.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.15.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.15.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.15.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.15.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.15.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.15.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.16.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.16.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.16.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.16.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.16.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.16.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.16.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.16.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.16.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.16.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.17.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.17.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.17.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.17.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.17.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.17.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.17.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.17.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.17.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.17.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.18.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.18.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.18.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.18.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.18.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.18.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.18.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.18.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.18.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.18.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.19.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.19.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.19.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.19.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.19.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.19.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.19.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.19.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.19.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.19.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.20.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.20.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.20.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.20.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.20.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.20.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.20.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.20.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.20.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.20.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.21.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.21.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.21.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.21.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.21.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.21.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.21.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.21.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.21.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.21.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.22.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.22.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.22.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.22.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.22.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.22.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.22.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.22.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.22.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.22.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.23.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.23.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.23.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.23.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.23.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.23.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.23.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.23.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.23.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.23.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.24.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.24.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.24.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.24.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.24.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.24.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.24.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.24.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.24.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.24.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.25.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.25.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.25.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.25.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.25.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.25.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.25.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.25.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.25.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.25.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.26.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.26.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.26.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.26.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.26.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.26.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.26.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.26.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.26.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.26.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.27.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.27.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.27.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.27.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.27.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.27.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.27.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.27.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.27.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.27.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.28.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.28.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.28.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.28.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.28.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.28.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.28.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.28.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.28.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.28.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.29.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.29.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.29.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.29.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.29.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.29.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.29.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.29.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.29.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.29.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.30.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.30.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.30.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.30.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.30.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.30.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.30.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.30.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.30.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.30.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.31.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.31.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.31.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.31.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.31.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.31.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.31.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.31.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.31.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.31.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.32.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.32.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.32.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.32.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.32.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.32.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.32.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.32.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.32.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.32.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.33.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.33.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.33.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.33.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.33.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.33.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.33.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.33.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.33.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.33.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.34.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.34.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.34.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.34.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.34.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.34.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.34.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.34.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.34.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.34.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.35.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.35.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.35.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.35.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.35.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.35.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.35.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.35.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.35.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.35.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.36.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.36.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.36.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.36.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.36.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.36.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.36.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.36.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.36.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.36.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.37.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.37.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.37.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.37.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.37.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.37.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.37.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.37.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.37.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.37.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.38.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.38.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.38.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.38.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.38.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.38.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.38.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.38.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.38.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.38.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.39.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.39.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.39.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.39.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.39.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.39.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.39.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.39.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.39.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.39.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.40.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.40.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.40.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.40.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.40.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.40.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.40.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.40.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.40.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.40.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.41.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.41.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.41.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.41.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.41.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.41.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.41.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.41.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.41.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.41.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.42.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.42.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.42.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.42.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.42.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.42.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.42.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.42.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.42.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.42.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.43.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.43.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.43.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.43.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.43.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.43.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.43.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.43.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.43.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.43.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.44.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.44.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.44.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.44.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.44.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.44.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.44.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.44.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.44.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.44.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.45.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.45.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.45.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.45.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.45.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.45.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.45.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.45.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.45.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.45.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.46.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.46.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.46.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.46.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.46.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.46.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.46.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.46.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.46.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.46.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.47.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.47.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.47.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.47.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.47.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.47.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.47.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.47.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.47.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.47.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.48.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.48.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.48.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.48.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.48.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.48.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.48.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.48.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.48.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.48.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.49.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.49.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.49.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.49.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.49.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.49.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.49.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.49.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.49.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.49.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.50.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.50.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.50.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.50.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.50.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.50.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.50.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.50.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.50.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.50.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.51.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.51.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.51.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.51.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.51.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.51.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.51.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.51.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.51.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.51.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.52.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.52.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.52.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.52.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.52.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.52.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.52.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.52.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.52.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.52.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.53.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.53.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.53.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.53.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.53.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.53.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.53.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.53.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.53.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.53.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.54.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.54.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.54.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.54.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.54.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.54.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.54.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.54.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.54.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.54.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.55.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.55.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.55.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.55.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.55.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.55.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.55.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.55.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.55.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.55.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.56.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.56.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.56.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.56.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.56.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.56.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.56.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.56.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.56.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.56.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.57.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.57.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.57.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.57.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.57.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.57.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.57.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.57.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.57.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.57.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.58.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.58.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.58.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.58.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.58.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.58.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.58.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.58.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.58.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.58.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.59.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.59.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.59.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.59.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.59.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.59.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.59.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.59.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.59.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.59.home))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.result.60.home)]</label>
+                    <property name="home">$INFO[Window(Home).Property(silokodi.hub.result.60.home)]</property>
+                    <property name="away">$INFO[Window(Home).Property(silokodi.hub.result.60.away)]</property>
+                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.result.60.line)]</property>
+                    <property name="score">$INFO[Window(Home).Property(silokodi.hub.result.60.score)]</property>
+                    <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.result.60.home_badge)]</property>
+                    <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.result.60.away_badge)]</property>
+                    <property name="outcome">$INFO[Window(Home).Property(silokodi.hub.result.60.outcome)]</property>
+                    <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.hub.result.60.centre)])</onclick>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.60.home))</visible>
+                </item>
+                <item>
                     <label>No results: add your teams in KodiConnectForSilo's Live TV settings</label>
                     <property name="empty">1</property>
                     <visible>String.IsEmpty(Window(Home).Property(silokodi.hub.result.1.home))</visible>

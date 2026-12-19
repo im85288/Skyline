@@ -24,7 +24,9 @@ HUB_ID = 1184
 LIVE_LIST, RESULTS_LIST, TABLE_LIST, HIGHLIGHTS_LIST, FIXTURES_LIST = 5701, 5702, 5703, 5704, 5705
 TABS = ((LIVE_LIST, 'On TV'), (FIXTURES_LIST, 'Fixtures'), (RESULTS_LIST, 'Results'), (TABLE_LIST, 'Table'),
         (HIGHLIGHTS_LIST, 'Highlights'))
-LIVE, FIXTURES, RESULTS, TABLE, HIGHLIGHTS = 16, 8, 6, 24, 8  # sportshub.py's places
+# sportshub.py's places. Results: the whole season, so a kept match's highlights
+# open from its match centre (Watch highlights).
+LIVE, FIXTURES, RESULTS, TABLE, HIGHLIGHTS = 16, 8, 60, 24, 8
 HUB_X = 1080                 # the panel's left edge: the match keeps the rest
 HUB_W = 1920 - HUB_X
 PAD = 48
