@@ -1,3 +1,10 @@
+[B]0.66.0[/B]
+• Live TV's overlay: a Multiview button between Guide and Options starts Multiview from the channel playing: the channel list opens with it ticked, and Done puts it big with its sound (KodiConnectForSilo 0.70.0). Hidden while a Multiview tile plays full screen
+• Live TV's Menu on a programme on now offers Watch in Multiview, which does the same (KodiConnectForSilo 0.70.0)
+• TV guide: Menu's panel and Kodi's own menu answer the remote again; since 0.63.0 the guide's restart-row timer kept taking their focus, so Down and OK did nothing
+• The browse pages' focus timers and the list view's text autoscroll now wait while a dialog is open, as they were meant to
+• Needs KodiConnectForSilo 0.70.0
+
 [B]0.65.0[/B]
 • Live TV's Menu on a football match that has kicked off: From kick-off, Second half and Goals come first, with their times (and how many goals) on the right; Goals lists each goal with the score after it, and Back or Left returns to the actions (KodiConnectForSilo 0.69.0)
 • Match centre: OK on a timeline row plays the match from just before that moment; the key hint reads "OK Watch from here"
