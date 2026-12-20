@@ -167,6 +167,68 @@
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.1.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>534</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>954</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>16</left><top>464</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.1.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>928</width><height>60</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>117</left><width>544</width><height>60</height>
+                    <aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.1.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>671</left><width>240</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.1.goalscore)]</label>
+                </control>
+            </control>
             <control type="button" id="6201">
                 <width>960</width><height>540</height>
                 <label />
@@ -305,6 +367,68 @@
                 <control type="image">
                     <left>950</left><top>10</top><width>2</width><height>520</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+            </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.2.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>534</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>954</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>16</left><top>464</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.2.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>928</width><height>60</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>117</left><width>544</width><height>60</height>
+                    <aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.2.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>671</left><width>240</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.2.goalscore)]</label>
                 </control>
             </control>
             <control type="button" id="6202">
@@ -447,6 +571,68 @@
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.1.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>534</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>954</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>16</left><top>464</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.1.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>928</width><height>60</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>117</left><width>544</width><height>60</height>
+                    <aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.1.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>671</left><width>240</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.1.goalscore)]</label>
+                </control>
+            </control>
             <control type="button" id="6205">
                 <width>960</width><height>540</height>
                 <label />
@@ -585,6 +771,68 @@
                 <control type="image">
                     <left>950</left><top>10</top><width>2</width><height>520</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+            </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.2.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>534</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>954</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>16</left><top>464</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.2.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>928</width><height>60</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>117</left><width>544</width><height>60</height>
+                    <aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.2.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>671</left><width>240</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.2.goalscore)]</label>
                 </control>
             </control>
             <control type="button" id="6206">
@@ -727,6 +975,68 @@
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.3.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>534</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>954</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>16</left><top>464</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.3.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>928</width><height>60</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>117</left><width>544</width><height>60</height>
+                    <aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.3.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>671</left><width>240</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.3.goalscore)]</label>
+                </control>
+            </control>
             <control type="button" id="6207">
                 <width>960</width><height>540</height>
                 <label />
@@ -865,6 +1175,68 @@
                 <control type="image">
                     <left>950</left><top>10</top><width>2</width><height>520</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+            </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.1.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>534</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>954</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>16</left><top>464</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.1.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>928</width><height>60</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>117</left><width>544</width><height>60</height>
+                    <aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.1.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>671</left><width>240</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.1.goalscore)]</label>
                 </control>
             </control>
             <control type="button" id="6209">
@@ -1007,6 +1379,68 @@
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.2.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>534</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>954</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>16</left><top>464</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.2.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>928</width><height>60</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>117</left><width>544</width><height>60</height>
+                    <aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.2.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>671</left><width>240</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.2.goalscore)]</label>
+                </control>
+            </control>
             <control type="button" id="6210">
                 <width>960</width><height>540</height>
                 <label />
@@ -1145,6 +1579,68 @@
                 <control type="image">
                     <left>950</left><top>10</top><width>2</width><height>520</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+            </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.3.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>534</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>954</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>16</left><top>464</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.3.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>928</width><height>60</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>117</left><width>544</width><height>60</height>
+                    <aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.3.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>671</left><width>240</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.3.goalscore)]</label>
                 </control>
             </control>
             <control type="button" id="6211">
@@ -1287,6 +1783,68 @@
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.4.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>534</top><width>960</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>954</left><top>6</top><width>6</width><height>528</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>16</left><top>464</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.4.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>928</width><height>60</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>117</left><width>544</width><height>60</height>
+                    <aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.4.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>671</left><width>240</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.4.goalscore)]</label>
+                </control>
+            </control>
             <control type="button" id="6212">
                 <width>960</width><height>540</height>
                 <label />
@@ -1386,6 +1944,68 @@
                 <control type="image">
                     <left>8</left><top>8</top><width>28</width><height>28</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
+                </control>
+            </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.1.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>1920</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>1074</top><width>1920</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>1068</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>1914</left><top>6</top><width>6</width><height>1068</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>16</left><top>1004</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.1.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>928</width><height>60</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>117</left><width>544</width><height>60</height>
+                    <aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.1.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>671</left><width>240</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.1.goalscore)]</label>
                 </control>
             </control>
             <control type="button" id="6213">
@@ -1545,6 +2165,68 @@
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.2.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>480</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>264</top><width>480</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>258</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>474</left><top>6</top><width>6</width><height>258</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>10</left><top>216</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.2.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>460</width><height>44</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>64</width><height>28</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>8</left><top>8</top><width>64</width><height>28</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>86</left><width>200</width><height>44</height>
+                    <aligny>center</aligny>
+                    <font>silo_detail</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.2.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>296</left><width>150</width><height>44</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_detail</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.2.goalscore)]</label>
+                </control>
+            </control>
             <control type="button" id="6214">
                 <width>480</width><height>270</height>
                 <label />
@@ -1644,6 +2326,68 @@
                 <control type="image">
                     <left>8</left><top>8</top><width>28</width><height>28</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
+                </control>
+            </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.1.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>1920</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>1074</top><width>1920</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>1068</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>1914</left><top>6</top><width>6</width><height>1068</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>16</left><top>1004</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.1.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>928</width><height>60</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>117</left><width>544</width><height>60</height>
+                    <aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.1.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>671</left><width>240</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.1.goalscore)]</label>
                 </control>
             </control>
             <control type="button" id="6217">
@@ -1803,6 +2547,68 @@
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.2.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>480</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>264</top><width>480</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>258</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>474</left><top>6</top><width>6</width><height>258</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>10</left><top>216</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.2.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>460</width><height>44</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>64</width><height>28</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>8</left><top>8</top><width>64</width><height>28</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>86</left><width>200</width><height>44</height>
+                    <aligny>center</aligny>
+                    <font>silo_detail</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.2.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>296</left><width>150</width><height>44</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_detail</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.2.goalscore)]</label>
+                </control>
+            </control>
             <control type="button" id="6218">
                 <width>480</width><height>270</height>
                 <label />
@@ -1960,6 +2766,68 @@
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.3.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>480</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>264</top><width>480</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>258</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>474</left><top>6</top><width>6</width><height>258</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>10</left><top>216</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.3.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>460</width><height>44</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>64</width><height>28</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>8</left><top>8</top><width>64</width><height>28</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>86</left><width>200</width><height>44</height>
+                    <aligny>center</aligny>
+                    <font>silo_detail</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.3.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>296</left><width>150</width><height>44</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_detail</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.3.goalscore)]</label>
+                </control>
+            </control>
             <control type="button" id="6219">
                 <width>480</width><height>270</height>
                 <label />
@@ -2059,6 +2927,68 @@
                 <control type="image">
                     <left>8</left><top>8</top><width>28</width><height>28</height>
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
+                </control>
+            </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.1.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>1920</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>1074</top><width>1920</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>1068</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>1914</left><top>6</top><width>6</width><height>1068</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>16</left><top>1004</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.1.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>928</width><height>60</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>11</left><top>11</top><width>92</width><height>38</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>117</left><width>544</width><height>60</height>
+                    <aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.1.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>671</left><width>240</width><height>60</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_card_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.1.goalscore)]</label>
                 </control>
             </control>
             <control type="button" id="6221">
@@ -2218,6 +3148,68 @@
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.2.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>480</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>264</top><width>480</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>258</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>474</left><top>6</top><width>6</width><height>258</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>10</left><top>216</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.2.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>460</width><height>44</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>64</width><height>28</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>8</left><top>8</top><width>64</width><height>28</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>86</left><width>200</width><height>44</height>
+                    <aligny>center</aligny>
+                    <font>silo_detail</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.2.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>296</left><width>150</width><height>44</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_detail</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.2.goalscore)]</label>
+                </control>
+            </control>
             <control type="button" id="6222">
                 <width>480</width><height>270</height>
                 <label />
@@ -2375,6 +3367,68 @@
                     <texture colordiffuse="66000000">colors/white.png</texture>
                 </control>
             </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.3.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>480</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>264</top><width>480</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>258</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>474</left><top>6</top><width>6</width><height>258</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>10</left><top>216</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.3.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>460</width><height>44</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>64</width><height>28</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>8</left><top>8</top><width>64</width><height>28</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>86</left><width>200</width><height>44</height>
+                    <aligny>center</aligny>
+                    <font>silo_detail</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.3.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>296</left><width>150</width><height>44</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_detail</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.3.goalscore)]</label>
+                </control>
+            </control>
             <control type="button" id="6223">
                 <width>480</width><height>270</height>
                 <label />
@@ -2530,6 +3584,68 @@
                 <control type="image">
                     <left>470</left><top>10</top><width>2</width><height>250</height>
                     <texture colordiffuse="66000000">colors/white.png</texture>
+                </control>
+            </control>
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.4.goalnew)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>480</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>264</top><width>480</width><height>6</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>6</top><width>6</width><height>258</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>474</left><top>6</top><width>6</width><height>258</height>
+                    <texture colordiffuse="FF2FD27A">colors/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>10</left><top>216</top>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.mv.4.goal)) + !String.IsEmpty(Window(Home).Property(silokodi.mv.live))</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>460</width><height>44</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>8</left><top>8</top><width>64</width><height>28</height>
+                    <texture border="8" colordiffuse="FF1F9D57">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>8</left><top>8</top><width>64</width><height>28</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>86</left><width>200</width><height>44</height>
+                    <aligny>center</aligny>
+                    <font>silo_detail</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.4.goal)]</label>
+                </control>
+                <control type="label">
+                    <left>296</left><width>150</width><height>44</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>silo_detail</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[Window(Home).Property(silokodi.mv.4.goalscore)]</label>
                 </control>
             </control>
             <control type="button" id="6224">

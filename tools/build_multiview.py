@@ -24,6 +24,10 @@ No hints at the foot: the picture is the page.
   and the picture starts again;
 - Up from the tiles: Channels (choose them), Side by side and Spotlight (the
   focused channel big). The buttons keep the sound where it is.
+- A goal in the match on a tile you aren't listening to (KodiConnectForSilo's
+  tilegoals.py, once it's in the picture): that tile's edge pulses green for
+  its first seconds, and a strip at its foot names the scorer, the minute and
+  the score for 20 s (gone once you move to the tile).
 
 Until the picture comes, each tile shows its channel's logo and name.
 """
@@ -61,6 +65,11 @@ RING = 8                               # the focus's width, inside the tile (the
 LOGO_FOR = 3                           # seconds a focused tile's logo stays after the last key press
 RING_FOR = 15                          # and its focus, before it fades (back at once on a key)
 INNER = 2                              # a dark line inside it, so it shows on a bright picture
+# A goal in a tile's match while another is heard (KodiConnectForSilo's tilegoals.py).
+GOAL_EDGE = 'FF2FD27A'                 # the tile's edge, pulsing its first seconds
+GOAL_FILL = 'FF1F9D57'                 # the GOAL tag: build_home's HIGHLIGHTS green, solid
+GOAL_RING = 6                          # that edge's width
+STRIP_MOST = 928                       # the strip's widest (a Side by side tile's, less its margins)
 
 
 def prop(name):
@@ -172,6 +181,11 @@ def tile(s, n):
     badge_w = min(w // 4, 300)
     badge_h = badge_w * 2 // 11
     mark = 36 if small else 44
+    # The goal strip: Spotlight's small tiles get a smaller one.
+    strip_pad, strip_h, tag_h, tag_w, score_w = (10, 44, 28, 64, 150) if small else (16, 60, 38, 92, 240)
+    strip_w = min(w - 2 * strip_pad, STRIP_MOST)
+    tag_x = (strip_h - tag_h) // 2
+    who_x, score_x = tag_x + tag_w + 14, strip_w - tag_x - 6 - score_w
     return '''
         <!-- %(shape)s, tile %(number)d -->
         <control type="group">
@@ -260,6 +274,52 @@ def tile(s, n):
                     <texture colordiffuse="%(text)s">silo/icon_audio.png</texture>
                 </control>
             </control>%(focus)s
+            <!-- A goal in this tile's match while another is heard (KodiConnectForSilo's
+                 tilegoals.py, once it's in the picture): its edge pulses for the first
+                 seconds (mv.N.goalnew), and a strip at its foot says who scored, when, and
+                 the score (mv.N.goal, .goalscore) for 20 s. -->
+            <control type="group">
+                <visible>!String.IsEmpty(%(goalnew)s) + %(live)s</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+                <animation effect="fade" start="100" end="35" time="450" pulse="true" condition="true">Conditional</animation>%(goal_ring)s
+            </control>
+            <control type="group">
+                <left>%(strip_x)d</left><top>%(strip_y)d</top>
+                <visible>!String.IsEmpty(%(goal)s) + %(live)s</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <animation effect="slide" start="0,24" end="0,0" time="250" tween="cubic" easing="out">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
+                <control type="image">
+                    <width>%(strip_w)d</width><height>%(strip_h)d</height>
+                    <texture border="8" colordiffuse="D90D0F12">silo/badge_solid.png</texture>
+                </control>
+                <control type="image">
+                    <left>%(tag_x)d</left><top>%(tag_x)d</top><width>%(tag_w)d</width><height>%(tag_h)d</height>
+                    <texture border="8" colordiffuse="%(goal_fill)s">silo/badge_solid.png</texture>
+                </control>
+                <control type="label">
+                    <left>%(tag_x)d</left><top>%(tag_x)d</top><width>%(tag_w)d</width><height>%(tag_h)d</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>%(tag_font)s</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>GOAL</label>
+                </control>
+                <control type="label">
+                    <left>%(who_x)d</left><width>%(who_w)d</width><height>%(strip_h)d</height>
+                    <aligny>center</aligny>
+                    <font>%(goal_font)s</font>
+                    <textcolor>%(text)s</textcolor>
+                    <label>$INFO[%(goal)s]</label>
+                </control>
+                <control type="label">
+                    <left>%(score_x)d</left><width>%(score_w)d</width><height>%(strip_h)d</height>
+                    <align>right</align><aligny>center</aligny>
+                    <font>%(goal_font)s</font>
+                    <textcolor>%(text)s</textcolor>
+                    <label>$INFO[%(goalscore)s]</label>
+                </control>
+            </control>
             <control type="button" id="%(id)d">
                 <width>%(w)d</width><height>%(h)d</height>
                 <label />
@@ -277,6 +337,12 @@ def tile(s, n):
         'dim': TEXT_DIM, 'name': prop('mv.%d.name' % number), 'id': control_id, 'text': TEXT,
         'pad': pad, 'badge_w': badge_w, 'badge_h': badge_h, 'shade_h': 3 * pad + badge_h + 24,
         'logo_for': LOGO_FOR,
+        'goal': prop('mv.%d.goal' % number), 'goalscore': prop('mv.%d.goalscore' % number),
+        'goalnew': prop('mv.%d.goalnew' % number), 'goal_ring': ring(w, h, 0, GOAL_RING, GOAL_EDGE),
+        'goal_fill': GOAL_FILL, 'strip_x': strip_pad, 'strip_y': h - strip_h - strip_pad, 'strip_w': strip_w,
+        'strip_h': strip_h, 'tag_x': tag_x, 'tag_w': tag_w, 'tag_h': tag_h,
+        'tag_font': 'silo_badge' if small else 'silo_card_title', 'goal_font': 'silo_detail' if small else 'silo_card_title',
+        'who_x': who_x, 'who_w': score_x - who_x - 10, 'score_x': score_x, 'score_w': score_w,
         'mark_x': w - mark - 16, 'sound': prop('mv.sound'), 'mark': mark,
         'icon_x': mark // 5, 'icon': mark - 2 * (mark // 5),
         # Spotlight's big tile fills the screen: its sound mark shows the focus, no frame.
