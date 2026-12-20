@@ -1,3 +1,8 @@
+[B]0.69.0[/B]
+• Recents: each place's card is its icon on a tile of the place's own colour, which also tints the page; a match centre's card shows both sides' badges and the score, and a place's picture sits behind the page while its card has focus (KodiConnectForSilo 0.75.0)
+• Cards: no dark square corners round a card that draws its own picture
+• Needs KodiConnectForSilo 0.75.0
+
 [B]0.68.0[/B]
 • Recents: a new page, the clock left of Home, as on Sky: Pick Up Where You Left Off (catch-up, iPlayer's Continue watching and Silo titles you stopped part-way, each tagged where it comes from), your recent channels and the places you opened. Up from the top row brings Resume (Watch, Open), From the beginning and Remove; a Silo title's hero is Home's, with its colour, logo, age rating, cast and quality badges (KodiConnectForSilo 0.72.0). Settings > Home can hide the tab
 • YouTube screen: choosing a page on its bar no longer leaves that page's first row blank
