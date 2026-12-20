@@ -768,7 +768,7 @@
                             <width>360</width><height>202</height>
                             <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="silo/card_empty.png">$VAR[SiloLandscapeArt]</texture>
                             <aspectratio>scale</aspectratio>
-                            <visible>$PARAM[near] + [String.IsEmpty(ListItem.Property(home.tv.logo)) | !String.IsEmpty(ListItem.Property(home.art.landscape))]</visible>
+                            <visible>$PARAM[near] + [!String.IsEmpty(ListItem.Property(home.art.landscape)) | [String.IsEmpty(ListItem.Property(home.tv.logo)) + String.IsEmpty(ListItem.Property(home.place.kind))]]</visible>
                         </control>
                         <control type="videowindow">
                             <left>6</left><top>6</top>
@@ -1177,7 +1177,7 @@
                             <width>360</width><height>202</height>
                             <texture background="true" diffuse="silo/card_landscape_mask.png" fallback="silo/card_empty.png">$VAR[SiloLandscapeArt]</texture>
                             <aspectratio>scale</aspectratio>
-                            <visible>$PARAM[near] + [String.IsEmpty(ListItem.Property(home.tv.logo)) | !String.IsEmpty(ListItem.Property(home.art.landscape))]</visible>
+                            <visible>$PARAM[near] + [!String.IsEmpty(ListItem.Property(home.art.landscape)) | [String.IsEmpty(ListItem.Property(home.tv.logo)) + String.IsEmpty(ListItem.Property(home.place.kind))]]</visible>
                         </control>
                         <control type="videowindow">
                             <left>6</left><top>6</top>

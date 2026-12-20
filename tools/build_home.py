@@ -399,7 +399,9 @@ def write_card_includes():
 
 # A TV card showing its channel's logo hides the picture slot: the slot's
 # grey placeholder isn't masked, and showed as white corners round the tile.
-NO_TV_LOGO = '[String.IsEmpty(ListItem.Property(home.tv.logo)) | !String.IsEmpty(ListItem.Property(home.art.landscape))]'
+# A Recents place drawing its own preview (place.kind: no picture, no logo) hides it too.
+NO_TV_LOGO = ('[!String.IsEmpty(ListItem.Property(home.art.landscape)) | [String.IsEmpty(ListItem.Property(home.tv.logo))'
+              ' + String.IsEmpty(ListItem.Property(home.place.kind))]]')
 
 
 def tv_logo(card, near=None):
