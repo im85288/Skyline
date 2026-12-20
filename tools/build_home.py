@@ -1888,7 +1888,11 @@ def youtube_bar():
         # A tab sets its page before the window closes: Home, shown again, focuses its rows
         # (<defaultcontrol always="true">) before it has drawn a page the tab's press changes, so
         # it would focus the old page's first row, and the hero would show that row's title.
-        early = ('SetProperty(silo.page,%s,home)' % page, 'ClearProperty(silo.row,home)') if page else ()
+        # Not silo.row, which the tab's press on Home clears (youtube_return): as Home shows again,
+        # Kodi picks each list's card layout anew (rows_near) but keeps the cards it laid out, and
+        # redraws them only when a layout's condition changes while Home is up. Cleared here, a row
+        # away when Home closed kept its blank cards: Recents' first row, after its YouTube card.
+        early = ('SetProperty(silo.page,%s,home)' % page,) if page else ()
         return ''.join('\n                    <onclick>%s</onclick>' % action for action in early + (
             'SetProperty(%s,%d,home)' % (YOUTUBE_LEAVE, control_id), 'SetFocus(%d)' % YOUTUBE_RAIL))
 

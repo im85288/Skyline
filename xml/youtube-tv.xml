@@ -744,7 +744,6 @@
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus />
                     <onclick>SetProperty(silo.page,recents,home)</onclick>
-                    <onclick>ClearProperty(silo.row,home)</onclick>
                     <onclick>SetProperty(silo.youtube.leave,9007,home)</onclick>
                     <onclick>SetFocus(100)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
@@ -796,7 +795,6 @@
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus />
                     <onclick>SetProperty(silo.page,home,home)</onclick>
-                    <onclick>ClearProperty(silo.row,home)</onclick>
                     <onclick>SetProperty(silo.youtube.leave,9002,home)</onclick>
                     <onclick>SetFocus(100)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
@@ -838,7 +836,6 @@
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus />
                     <onclick>SetProperty(silo.page,movies,home)</onclick>
-                    <onclick>ClearProperty(silo.row,home)</onclick>
                     <onclick>SetProperty(silo.youtube.leave,9003,home)</onclick>
                     <onclick>SetFocus(100)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
@@ -880,7 +877,6 @@
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus />
                     <onclick>SetProperty(silo.page,series,home)</onclick>
-                    <onclick>ClearProperty(silo.row,home)</onclick>
                     <onclick>SetProperty(silo.youtube.leave,9004,home)</onclick>
                     <onclick>SetFocus(100)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
@@ -922,7 +918,6 @@
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus />
                     <onclick>SetProperty(silo.page,requests,home)</onclick>
-                    <onclick>ClearProperty(silo.row,home)</onclick>
                     <onclick>SetProperty(silo.youtube.leave,9005,home)</onclick>
                     <onclick>SetFocus(100)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
@@ -964,7 +959,6 @@
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus />
                     <onclick>SetProperty(silo.page,tv,home)</onclick>
-                    <onclick>ClearProperty(silo.row,home)</onclick>
                     <onclick>SetProperty(silo.youtube.leave,9006,home)</onclick>
                     <onclick>SetFocus(100)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
