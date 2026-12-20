@@ -126,6 +126,13 @@
 					<onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=top10)</onclick>
 					<visible>System.HasAddon(plugin.video.kodiconnectforsilo)</visible>
 				</control>
+				<control type="radiobutton" id="772">
+					<label>Recents tab</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(SkylineHideRecentsTab)</selected>
+					<onclick>Skin.ToggleSetting(SkylineHideRecentsTab)</onclick>
+					<visible>!String.IsEmpty(Window(Home).Property(silo.recents.1.path))</visible>
+				</control>
 				<control type="radiobutton" id="780">
 					<label>Requests tab</label>
 					<include>DefaultSettingButton</include>

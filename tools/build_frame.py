@@ -700,6 +700,10 @@ HOME_SETTINGS = (
             label2='Menu items, rows and sub-menus', visible='System.HasAddon(script.skinshortcuts)')
     + setting('button', 794, 'Top 10 rows', 'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=top10)',
               label2='Numbered Home rows', visible=SILO)
+    # Recents shows once KodiConnectForSilo has the page (build_home.py RECENTS_SHOWN).
+    + setting('radiobutton', 772, 'Recents tab', 'Skin.ToggleSetting(SkylineHideRecentsTab)',
+              selected='!Skin.HasSetting(SkylineHideRecentsTab)',
+              visible='!String.IsEmpty(Window(Home).Property(silo.recents.1.path))')
     + setting('radiobutton', 780, 'Requests tab', 'Skin.ToggleSetting(SkylineHideRequestsTab)',
               selected='!Skin.HasSetting(SkylineHideRequestsTab)', visible=SILO)
     + setting('radiobutton', 781, 'TV tab', 'Skin.ToggleSetting(SkylineHideTvTab)',

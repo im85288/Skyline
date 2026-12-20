@@ -36,6 +36,9 @@ Community project: not made or endorsed by the Silo team.
 - **Live TV** in Silo's look, after Sky Stream's: the TV guide (the playing channel marked ▶, Restart what's on now), the banner (Left/Right step through a channel's programmes), the OK screen (what's on, with the playback buttons), catch-up, and Left/Right with no banner for the recent channels, the one watched before selected.
 - **TV page** (with Live TV channels): On now, Live sport now and My teams as rows, with the channel you last
   watched playing behind the page and following the card you rest on; Watch and Guide where Play sits.
+- **Recents** (the clock left of Home, as Sky's): Pick Up Where You Left Off (catch-up, kept highlights and Silo
+  titles you stopped part-way, newest first), your recent channels and the places you opened (Match centre,
+  Sports, Multiview, Cameras, YouTube), with Resume, From the beginning and Remove on the hero.
 - Silo-style menus, dialogs, keyboard, notifications and settings; **Inter** throughout, as the Silo apps use.
 
 | Movies | Series | Film |
@@ -66,7 +69,7 @@ Each setting explains itself in the line under the tab's name when it has focus.
   Clock on Home; Silo screensaver (KodiConnectForSilo's backdrops as Kodi's screensaver, in one press), its
   Clear logo and the delay before it starts; Sharp pictures for 4K menus; Reset Skyline's options.
 - **Home:** Customise menu (Skin Shortcuts: menu items, their rows and sub-menus); **Top 10 rows**, which
-  opens KodiConnectForSilo's choice of Home rows to number; the Requests and TV tabs (with Live TV's sport
+  opens KodiConnectForSilo's choice of Home rows to number; the Recents, Requests and TV tabs (with Live TV's sport
   groups and My teams); Episode pictures on Home
   (an episode's own picture instead of its show's artwork).
 - **Titles:** IMDb, TMDB and Rotten Tomatoes ratings, each shown or hidden everywhere (all on by default);

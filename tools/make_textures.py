@@ -454,10 +454,29 @@ def multiview_icon(name='multiview.png', size=64):
     write_png(name, size, size, alpha)
 
 
+def youtube_mark(name='youtube_mark.png', width=128, height=90):
+    """Recents' card for the YouTube screen (KodiConnectForSilo's recents.py):
+    a rounded screen with a play triangle cut out, white as the other icons."""
+    def in_triangle(px, py):
+        x0, y0, x1, y1, x2, y2 = width * 0.40, height * 0.29, width * 0.40, height * 0.71, width * 0.66, height * 0.50
+        def side(ax, ay, bx, by):
+            return (px - bx) * (ay - by) - (ax - bx) * (py - by)
+        d1, d2, d3 = side(x0, y0, x1, y1), side(x1, y1, x2, y2), side(x2, y2, x0, y0)
+        return not ((d1 < 0 or d2 < 0 or d3 < 0) and (d1 > 0 or d2 > 0 or d3 > 0))
+
+    def alpha(x, y):
+        screen = rounded_rect_coverage(x, y, width, height, height * 0.28)
+        hits = sum(in_triangle(x - 0.5 + (sx + 0.5) / SUB, y - 0.5 + (sy + 0.5) / SUB)
+                   for sy in range(SUB) for sx in range(SUB))
+        return max(0.0, screen - hits / float(SUB * SUB))
+    write_png(name, width, height, alpha)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     camera_icon()
     multiview_icon()
+    youtube_mark()
     # The Cameras page's focus: 6 px outside the tile's rounded corners, stretched with border="32".
     focus_ring('camera_ring.png', 96, 96, 30, 5)
     hero_mask()

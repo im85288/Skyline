@@ -22,23 +22,35 @@ from skyline_common import (BACKGROUND, BADGE_OUTLINE, CAST, HERO_META, HINT_DIM
 
 # Pages with a tab in the bar, then 'custom': the rows of a custom menu item
 # (Skin Shortcuts) the user opened.
-TABBED = ('home', 'movies', 'series', 'requests', 'tv')
+TABBED = ('home', 'movies', 'series', 'requests', 'tv', 'recents')
 PAGES = TABBED + ('custom',)
-TAB_LABELS = {'home': 'Home', 'movies': 'Movies', 'series': 'Shows', 'requests': 'Requests', 'tv': 'TV'}
+TAB_LABELS = {'home': 'Home', 'movies': 'Movies', 'series': 'Shows', 'requests': 'Requests', 'tv': 'TV',
+              'recents': 'Recents'}
 MAX_ROWS = 12
-# Custom menu items (Skin Shortcuts): bar slots, and widgets per item.
-# Two fit beside the built-in buttons (measured: 425 px spare between the
-# logo and the avatar); a longer name ends in "..." (custom_button_max).
+# Custom menu items (Skin Shortcuts): bar slots, and widgets per item. The
+# bar's room beside the built-in buttons fits one (custom_button_max: 124 px
+# with every built-in button showing); a second fits with a tab hidden
+# (Settings > Home), else the bar scrolls to it.
 CUSTOM_SLOTS = 2
 WIDGETS = 6
 CUSTOM_IDS = list(range(9031, 9031 + CUSTOM_SLOTS))
 TV_TAB = 9006  # Live TV's page (the fifth tab), when Kodi has TV channels
 assert TV_TAB == 9002 + TABBED.index('tv')  # the bar's order (BAR_ORDER) names it
+# Recents (Sky OS 2.0's): what you were watching (catch-up, kept highlights,
+# Silo titles), your channels and the places you opened (KodiConnectForSilo's
+# recents.py), when the add-on has it. An icon left of Home, as Sky's tab:
+# with its label the bar no longer fits a custom item beside the other buttons.
+RECENTS_TAB = 9002 + TABBED.index('recents')
+HIDE_RECENTS = 'SkylineHideRecentsTab'
+RECENTS_SHOWN = '!String.IsEmpty(Window(Home).Property(silo.recents.1.path)) + !Skin.HasSetting(%s)' % HIDE_RECENTS
+TAB_ICONS = {'recents': 'silo/menu_history.png'}  # tabs drawn as an icon, not their label
+# The bar's tabs from left to right: Recents before Home, as Sky's.
+BAR_TABS = ('recents', 'home', 'movies', 'series', 'requests', 'tv')
 # Tabs the viewer can hide in Skyline's settings, giving their room to the custom items.
 HIDE_TV, HIDE_REQUESTS = 'SkylineHideTvTab', 'SkylineHideRequestsTab'
 # YouTube: a bar button, not a page. It opens the YouTube add-on's own TV
 # interface (version 8+, laid out like the YouTube TV app), when the add-on is on.
-YOUTUBE_TAB = 9007
+YOUTUBE_TAB = 9013  # after the tabs' ids (9002 + TABBED's index)
 HIDE_YOUTUBE = 'SkylineHideYouTubeTab'
 YOUTUBE_LABEL = 'YouTube'
 YOUTUBE_SHOWN = YOUTUBE_TV + ' + !Skin.HasSetting(%s)' % HIDE_YOUTUBE
@@ -53,7 +65,7 @@ HOUSE_SHOWN = '!String.IsEmpty(Window(Home).Property(silokodi.house.on))'
 SHORTCUTS = 9100  # hidden list holding Skin Shortcuts' main menu
 HOME_CARDS = 20   # cards in a published row (KodiConnectForSilo rows.CARDS): each adds ~9 ms to Home's load
 # Pages whose rows are KodiConnectForSilo's published cards.
-PUBLISHED_PAGES = ('home', 'movies', 'series', 'requests', 'tv')
+PUBLISHED_PAGES = ('home', 'movies', 'series', 'requests', 'tv', 'recents')
 # Home's, Movies' and Series' first rows are published cards written into
 # Home.xml (at hand the moment the page opens); the rest are playlist files
 # KodiConnectForSilo writes (row()), which Kodi lists in a few ms. Published
@@ -101,12 +113,23 @@ PAGE_FIELDS = {
            'playcount'),
 }
 PAGE_FIELDS['series'] = PAGE_FIELDS['movies']
+# Recents' cards (KodiConnectForSilo's recents.py): the TV page's, a Silo
+# title's type, dbid and dismiss (for its card menu), and the hero's buttons:
+# the first's label (Resume, Watch, Open; tv.play is what it does), From the
+# beginning's action and Remove's.
+PAGE_FIELDS['recents'] = ('type', 'dbid', 'dismiss', 'card.title', 'card.sub', 'card.wide_sub', 'hero.title',
+                          'hero.facts', 'plot', 'percent', 'left', 'tint', 'art.landscape', 'art.fanart', 'tv.play',
+                          'tv.logo', 'tv.recent', 'tv.tag', 'recents.verb', 'recents.start', 'recents.remove')
+# Pages drawn as the TV page: its cards (LANDSCAPE_TV), the channel's logo
+# above a smaller title, and their own buttons under the hero.
+TV_LOOK_PAGES = ('tv', 'recents')
 # Rows a page can show; Requests has Silo's Discover rows (six title rows,
 # then Studios, Networks and Genres), and every slot costs Home.xml size.
 # Silo's libraries have 6 rows each: fewer slots keep Home.xml quick to load.
 # TV: KodiConnectForSilo's Recent channels, up to six guide groups (Freeview and Match day
-# both fit on a match day), Coming up live, Catch up and My teams.
-PAGE_ROWS = {'home': HOME_ROWS, 'movies': 8, 'series': 8, 'requests': 12, 'tv': 15, 'custom': WIDGETS}
+# both fit on a match day), Coming up live, Catch up and My teams. Recents: Pick Up Where
+# You Left Off, Channels and Places.
+PAGE_ROWS = {'home': HOME_ROWS, 'movies': 8, 'series': 8, 'requests': 12, 'tv': 15, 'recents': 3, 'custom': WIDGETS}
 
 
 def published(page, slot):
@@ -438,12 +461,14 @@ def tv_logo(card, near=None):
 
 
 # Sky OS 2.0's tags in a TV page card's caption (KodiConnectForSilo's tv.tag):
-# LIVE in Sky's red while it's on, UPCOMING in grey before.
-TV_TAGS = (('LIVE', 'FFE0262F', 60), ('UPCOMING', 'E65F636B', 118))
+# LIVE in Sky's red while it's on, UPCOMING in grey before; on Recents, where
+# a programme comes from: CATCH UP in blue, HIGHLIGHTS (kept ones) in green.
+TV_TAGS = (('LIVE', 'FFE0262F', 60), ('UPCOMING', 'E65F636B', 118), ('CATCH UP', 'E62C6BD3', 118),
+           ('HIGHLIGHTS', 'E6208F57', 136))
 
 
 def tv_tags(card, near=None):
-    """The card's LIVE or UPCOMING tag at the start of its caption's second
+    """The card's tag (TV_TAGS: LIVE, UPCOMING...) at the start of its caption's second
     line, before the time, as Sky OS 2.0's ("LIVE Started at 10.30am");
     the line slides over by the tag (TV_TAG_SHIFT)."""
     return ''.join('''
@@ -779,6 +804,9 @@ def moves(page_index, slot):
     elif PAGES[page_index] == 'tv':
         # Watch and Guide (tv_hero), then the TV tab above them.
         ups = [(above, '%d' % TV_WATCH)]
+    elif PAGES[page_index] == 'recents':
+        # Resume, From the beginning and Remove (recents_hero), then the tab.
+        ups = [(above, '%d' % RECENTS_PLAY)]
     elif PAGES[page_index] in PILL_PAGES:
         ups = [(above, '%d' % pills_id(page_index))]
     elif PAGES[page_index] == 'custom':
@@ -911,9 +939,9 @@ def row(page, page_index, slot, landscape):
         brand = 'String.IsEqual(%s,brand)' % prop(key + '.style')
         item_layouts = layouts(BRAND, brand) + layouts(POSTER, '!' + brand)
         item_h = max(c['height'] for c in (POSTER, BRAND)) + 12 + CAPTION_H
-    elif page == 'tv':
+    elif page in TV_LOOK_PAGES:
         # Every TV row is landscape (KodiConnectForSilo's sync.py), of the TV
-        # page's own cards; the list keeps the height it had with both styles.
+        # page's own cards (Recents' too); the list keeps the height it had with both styles.
         item_layouts = layouts(LANDSCAPE_TV)
         item_h = max(c['height'] for c in (POSTER, LANDSCAPE)) + 12 + CAPTION_H
     elif page in PUBLISHED_PAGES and page not in POSTER_ONLY:
@@ -974,7 +1002,9 @@ def row(page, page_index, slot, landscape):
 
 # Silo dims the whole bar to 70% while focus is down in the rows.
 BAR_DIM = '!ControlGroup(9000).HasFocus() + !Control.HasFocus(9011)'
-BAR_ORDER = [9001, 9002, 9003, 9004, 9005, TV_TAB, YOUTUBE_TAB] + CUSTOM_IDS + [CAMERAS_TAB, HOUSE_TAB, 9009, 9010, 9011]  # Search, tabs, TV, YouTube, custom items, Cameras, Home, Settings, Power, profile
+# Search, the tabs (Recents, Home... TV), YouTube, custom items, Cameras, Home, Settings, Power, profile.
+BAR_ORDER = ([9001] + [9002 + TABBED.index(page) for page in BAR_TABS] + [YOUTUBE_TAB] + CUSTOM_IDS
+             + [CAMERAS_TAB, HOUSE_TAB, 9009, 9010, 9011])
 
 
 def bar_moves(control_id, down=None, menu=None):
@@ -1045,7 +1075,7 @@ BAR_GAP = 8
 
 
 def tab_width(page):
-    return 60 + 17 * len(TAB_LABELS[page])
+    return 60 if page in TAB_ICONS else 60 + 17 * len(TAB_LABELS[page])
 
 
 YOUTUBE_WIDTH = 60 + 17 * len(YOUTUBE_LABEL)
@@ -1058,11 +1088,13 @@ BAR_LEFT, BAR_RIGHT = SAFE_X + 52 + 24, 1920 - SAFE_X - 64 - 20 - 100
 
 
 def custom_button_max():
-    """A custom item's widest: the bar's spare room shared between the slots."""
-    # Search, the tabs (TV among them), YouTube, Cameras, Settings and Power.
-    widths = [60] + [tab_width(page) for page in TABBED] + [YOUTUBE_WIDTH, 60, 60, 60]
-    built_in = sum(widths) + BAR_GAP * len(widths)
-    return (BAR_RIGHT - BAR_LEFT - built_in) // CUSTOM_SLOTS - BAR_GAP
+    """A custom item's widest: the bar's room left beside every built-in
+    button, all of it for the first item (CUSTOM_SLOTS): shared between two,
+    no name fitted once Recents and Home were in the bar. A longer name ends
+    in "...". Each button's gap is counted with it, the item's own too."""
+    # Search, the tabs (Recents and TV among them), YouTube, Cameras, Home, Settings and Power.
+    widths = [60] + [tab_width(page) for page in TABBED] + [YOUTUBE_WIDTH, 60, 60, 60, 60]
+    return BAR_RIGHT - BAR_LEFT - sum(widths) - BAR_GAP * len(widths)
 
 
 DROP_W, DROP_ROW = 460, 64  # Silo's dropdown under a bar button (the avatar's card)
@@ -1071,6 +1103,8 @@ DROP_W, DROP_ROW = 460, 64  # Silo's dropdown under a bar button (the avatar's c
 # title (KodiConnectForSilo). Up again: the page's pills, else its tab.
 HERO_BUTTONS, HERO_PLAY, HERO_INFO = 4800, 4801, 4802
 TV_BUTTONS, TV_WATCH = 4820, 4810  # the TV page's Watch (what's playing, full screen) and Guide
+# Recents' Resume (or the card's Watch, Open), From the beginning and Remove (recents_hero).
+RECENTS_BUTTONS, RECENTS_PLAY, RECENTS_START, RECENTS_REMOVE = 4830, 4831, 4832, 4833
 HERO_PAGES = ('home', 'movies', 'series')  # whose top row has them above it
 
 
@@ -1616,6 +1650,17 @@ def tab(control_id, page, page_index):
             prop('silo.pages'), page, ' + !Skin.HasSetting(%s)' % HIDE_REQUESTS if page == 'requests' else '')
     if page == 'tv':  # Live TV's page: when Kodi has TV channels, not one of Silo's pages
         visible = '\n                <visible>PVR.HasTVChannels + !Skin.HasSetting(%s)</visible>' % HIDE_TV
+    if page == 'recents':  # KodiConnectForSilo's page, not one of Silo's
+        visible = '\n                <visible>%s</visible>' % RECENTS_SHOWN
+    # An icon tab (TAB_ICONS): its icon in the pill, black when focused, as icon_tab's.
+    icon = ''.join('''
+                <control type="image">
+                    <left>14</left><top>14</top>
+                    <width>32</width><height>32</height>
+                    <texture colordiffuse="%s">%s</texture>
+                    <visible>%sControl.HasFocus(%d)</visible>
+                </control>''' % (colour, TAB_ICONS[page], focus, control_id)
+                   for colour, focus in (('FF000000', ''), (TAB_DIM, '!'))) if page in TAB_ICONS else ''
     # The group has an id (the button's + 300) so the grouplist can point the
     # custom buttons beside it here.
     return '''
@@ -1638,13 +1683,13 @@ def tab(control_id, page, page_index):
 %(preview_off)s                    <onclick>SetProperty(silo.page,%(page)s,home)</onclick>%(preview_on)s
                     <onclick>ClearProperty(silo.row,home)</onclick>%(reset)s%(moves)s
 %(focus_rows)s
-                </control>
-            </control>''' % {'width': tab_width(page), 'visible': visible, 'group': control_id + 300,
+                </control>%(icon)s
+            </control>''' % {'width': tab_width(page), 'visible': visible, 'group': control_id + 300, 'icon': icon,
                             # Requests opens on Discover.
                             'reset': '\n                    <onclick>ClearProperty(silo.requests.view,home)</onclick>'
                             if page == 'requests' else '',
                             'selected': page_visible(page), 'id': control_id,
-                            'label': TAB_LABELS[page],
+                            'label': '' if page in TAB_ICONS else TAB_LABELS[page],
                             'dim': TAB_DIM, 'text': TEXT, 'page': page,
                             'moves': bar_moves(control_id),
                             # OK on the page already showing goes into its rows. On another page's
@@ -1849,17 +1894,22 @@ def youtube_bar():
                               'clicks': '\n                    <onclick>SetFocus(%d)</onclick>' % YOUTUBE_ROW if lit
                               else leave(control_id, page), 'moves': moves(control_id)}
 
-    def icon(control_id, texture):
+    def icon(control_id, texture, page=None):
         return re.sub(r'\n\s*<onclick>.*?</onclick>(\n\s*<on(left|right|down|back)[^\n]*)*', '',
                       icon_tab(control_id, texture, 'noop'), flags=re.S).replace(
-            '<texturenofocus />', '<texturenofocus />%s%s' % (leave(control_id), moves(control_id)))
+            '<texturenofocus />', '<texturenofocus />%s%s' % (leave(control_id, page), moves(control_id)))
 
     buttons = icon(9001, 'icons/search.png')
-    for index, page in enumerate(TABBED):
+    for page in BAR_TABS:
+        index = TABBED.index(page)
         tab_xml = tab(9002 + index, page, index)
         visible = re.search(r'<visible>(.*?)</visible>', tab_xml.split('<control type="image">')[0])
-        buttons += text_tab(9002 + index, TAB_LABELS[page], tab_width(page), visible.group(1) if visible else '', False,
-                            page)
+        visible = visible.group(1) if visible else ''
+        if page in TAB_ICONS:
+            button = icon(9002 + index, TAB_ICONS[page], page)
+            buttons += only_shown(button, visible) if visible else button
+        else:
+            buttons += text_tab(9002 + index, TAB_LABELS[page], tab_width(page), visible, False, page)
     buttons += text_tab(YOUTUBE_TAB, YOUTUBE_LABEL, YOUTUBE_WIDTH, YOUTUBE_SHOWN, True)
     for slot, control_id in enumerate(CUSTOM_IDS):
         name = prop(custom_name_property(slot))
@@ -2036,6 +2086,85 @@ def tv_hero():
             <visible>%(tv)s</visible>%(watch)s%(again)s%(guide)s%(sports)s%(multiview)s
         </control>''' % {'id': TV_BUTTONS, 'x': SAFE_X, 'tv': TV_PAGE, 'watch': watch, 'again': again, 'guide': guide,
                          'sports': sports, 'multiview': multiview}
+
+
+RECENTS_PAGE = 'String.IsEqual(Window(Home).Property(silo.page),recents)'
+# The TV page and Recents: the marquee's channel logo, its smaller title, no cast line (their buttons sit there).
+TV_LOOK = '[%s | %s]' % (TV_PAGE, RECENTS_PAGE)
+
+
+def recents_rows():
+    """Recents' rows' lists (all published, as the TV page's)."""
+    return page_rows(PAGES.index('recents'), range(1, rows_of('recents') + 1))
+
+
+def recents_card(field):
+    """[(condition, info)]: the home.<field> of the card the hero shows (the
+    focused card of the row last focused), where that card has one."""
+    return [('String.IsEqual(%s,%d) + !String.IsEmpty(Container(%d).ListItem.Property(home.%s))'
+             % (prop('silo.row'), row_id, row_id, field), 'Container(%d).ListItem.Property(home.%s)' % (row_id, field))
+            for row_id in recents_rows()]
+
+
+def recents_hero():
+    """Recents' hero buttons, where the TV page's sit: the card's own first
+    (Resume a programme, kept highlights or a Silo title where it stopped,
+    Watch a channel, Open a place: KodiConnectForSilo's recents.verb, doing
+    its tv.play), From the beginning where the card has it, and Remove (gone
+    from Recents; a Silo title leaves Silo's Continue Watching too)."""
+    start = '$EXP[HasSiloRecentsStart]'
+    counts = [prop('silo.recents.%d.cards' % slot) for slot in range(1, rows_of('recents') + 1)]
+    # Remove on the only card left goes up to the tab: the buttons hide with it.
+    last = ' | '.join('[String.IsEqual(%s,%d) + String.IsEqual(%s,1)%s]' % (
+        prop('silo.row'), row_id, counts[slot], ''.join(' + !Integer.IsGreater(%s,0)' % other
+                                                       for other in counts if other != counts[slot]))
+        for slot, row_id in enumerate(recents_rows()))
+    clicks = lambda field: [(c, 'RunPlugin($INFO[%s])' % info) for c, info in recents_card(field)]
+    play = hero_pill(RECENTS_PLAY, '$VAR[SiloRecentsVerb]', 'silo/icon_play.png', clicks('tv.play'), 190,
+                     hero_pill_moves(RECENTS_TAB, 'recents', 'noop', 'noop', RECENTS_TAB) + (
+                         '\n                        <onright condition="%s">SetFocus(%d)</onright>'
+                         '\n                        <onright condition="!%s">SetFocus(%d)</onright>'
+                         % (start, RECENTS_START, start, RECENTS_REMOVE)))
+    again = hero_pill(RECENTS_START, 'From the beginning', 'silo/start_over.png', clicks('recents.start'), 350,
+                      hero_pill_moves(RECENTS_TAB, 'recents', 'SetFocus(%d)' % RECENTS_PLAY,
+                                      'SetFocus(%d)' % RECENTS_REMOVE, RECENTS_TAB), visible=start)
+    remove = hero_pill(RECENTS_REMOVE, 'Remove', 'silo/close.png',
+                       clicks('recents.remove') + [('[%s]' % last, 'SetFocus(%d)' % RECENTS_TAB)], 200,
+                       hero_pill_moves(RECENTS_TAB, 'recents', 'noop', 'noop', RECENTS_TAB) + (
+                           '\n                        <onleft condition="%s">SetFocus(%d)</onleft>'
+                           '\n                        <onleft condition="!%s">SetFocus(%d)</onleft>'
+                           % (start, RECENTS_START, start, RECENTS_PLAY)))
+    return """
+        <!-- Recents' Resume, From the beginning and Remove (Up from its top row), where the TV page's
+             buttons sit, while it has a card. -->
+        <control type="grouplist" id="%(id)d">
+            <left>%(x)d</left><top>516</top>
+            <width>1300</width><height>56</height>
+            <orientation>horizontal</orientation>
+            <itemgap>14</itemgap>
+            <visible>%(page)s + [%(any)s]</visible>%(play)s%(again)s%(remove)s
+        </control>""" % {'id': RECENTS_BUTTONS, 'x': SAFE_X, 'page': RECENTS_PAGE, 'play': play, 'again': again,
+                         'remove': remove, 'any': ' | '.join('Integer.IsGreater(%s,0)' % c for c in counts)}
+
+
+def recents_empty():
+    """Recents with nothing in it yet, or a spinner before KodiConnectForSilo
+    has first built it (a row's count is empty until then)."""
+    counts = [prop('silo.recents.%d.cards' % slot) for slot in range(1, rows_of('recents') + 1)]
+    return (empty_message(SAFE_X, 300, 1300, 'Nothing here yet',
+                          'What you watch, the channels you tune to and the places you open show up here.',
+                          '%s + %s' % (RECENTS_PAGE, ' + '.join('String.IsEqual(%s,0)' % c for c in counts)))
+            + spinner('%s + String.IsEmpty(%s)' % (RECENTS_PAGE, counts[0]), cy=ROWS_TOP + 160))
+
+
+def recents_variables():
+    """Recents' first hero button's label (the card's Resume, Watch or
+    Open), and whether its From the beginning shows."""
+    return ('    <variable name="SiloRecentsVerb">\n%s    </variable>\n'
+            '    <expression name="HasSiloRecentsStart">%s</expression>\n' % (
+                ''.join('        <value condition="%s">$INFO[%s]</value>\n' % (c, info)
+                        for c, info in recents_card('recents.verb')),
+                ' | '.join('[%s]' % c for c, _ in recents_card('recents.start'))))
 
 
 def hero_buttons():
@@ -2369,7 +2498,7 @@ def build():
         ''.join(collection_row(page, index) for index, page in enumerate(PAGES) if page in COLLECTION_PAGES)
     tabs = icon_tab(9001, 'icons/search.png', 'ClearProperty(silo.search.mode,home)</onclick>\n'
                     '                    <onclick>ActivateWindow(1190)')
-    tabs += ''.join(tab(9002 + index, page, index) for index, page in enumerate(TABBED))
+    tabs += ''.join(tab(9002 + TABBED.index(page), page, TABBED.index(page)) for page in BAR_TABS)
     tabs += youtube_tab()
     shortcuts_list, custom_tabs = custom_items()
     tabs += custom_tabs
@@ -2675,7 +2804,7 @@ def build():
 ''' % {'outline': BADGE_OUTLINE, 'x': SAFE_X, 'text': TEXT, 'meta': HERO_META, 'plot': PLOT, 'cast': CAST, 'rows_top': ROWS_TOP, 'rows_h': BAND_H, 'hero_room': HERO_ROOM,
        'row_overlap': ROW_PITCH - BAND_H,
        'empty_home': empty_message(SAFE_X, ROWS_TOP, 1600, '$VAR[SiloEmptyHome]', '$VAR[SiloEmptyHomeHint]',
-                                   '%s + [%s | %s]' % (no_rows, NO_ADDON, SIGNED_OUT)),
+                                   '%s + [%s | %s]' % (no_rows, NO_ADDON, SIGNED_OUT)) + recents_empty(),
        'loading_home': spinner('%s + !%s + !%s' % (no_rows, NO_ADDON, SIGNED_OUT), cy=ROWS_TOP + 160,
                                caption='Loading Silo…'),
        'rows': rows, 'tabs_top': BAR_TOP + 2, 'tabs': tabs,
@@ -2686,8 +2815,8 @@ def build():
        # The age rating as Silo draws it: the quality badges' size, centred on the info line.
        'splash': splash(), 'mpaa_badge': hero_badge('$VAR[SiloMpaa]', 34).replace(
            '<width>auto</width><height>34</height>', '<top>3</top><width>auto</width><height>34</height>', 1),
-       'hero_buttons': HERO_BUTTONS, 'hero_buttons_xml': hero_buttons(), 'tv_hero': tv_hero(),
-       'tv_playing': TV_PLAYING, 'tv_page': TV_PAGE,
+       'hero_buttons': HERO_BUTTONS, 'hero_buttons_xml': hero_buttons(), 'tv_hero': tv_hero() + recents_hero(),
+       'tv_playing': TV_PLAYING, 'tv_page': TV_LOOK,
        'quality_badges': ''.join(hero_badge('$VAR[SiloBadge%d]' % n, 36) for n in (1, 2, 3))}
 
 
@@ -2713,7 +2842,7 @@ HERO_STATIC = {'SiloHeroType': 'home.type', 'SiloHeroDbid': 'home.dbid', 'SiloHe
 #   (HasSiloHeroTitle), so only those rows' entries, and none for a page's
 #   first card while no row has been chosen.
 HERO_BUTTON_VARIABLES = ('SiloHeroType', 'SiloHeroDbid', 'SiloHeroPlayLabel')
-# - The channel logo, shown only on the TV page: only the TV rows'.
+# - The channel logo, shown only on the TV page and Recents: only their rows'.
 TV_PAGE_VARIABLES = ('SiloTvLogo',)
 # - The rest: all but the TV rows' when a TV card lacks the Home-card field
 #   the variable shows (drop_tv). The fields by variable; the status dot
@@ -2930,13 +3059,16 @@ def tv_rows():
 
 def drop_tv(field, rows, waiting):
     """rows and waiting ([(condition, row id)], waiting_rows()) without the
-    TV rows if the TV page's cards lack Home-card field `field` (None: keep
-    them). A TV card has no silo.* properties, art, ratings or library
-    fields either, so without the field all its entries come out empty."""
-    if field is None or field in PAGE_FIELDS['tv']:
-        return rows, waiting
-    tv = set(tv_rows())
-    return [row_id for row_id in rows if row_id not in tv], [(c, row_id) for c, row_id in waiting if row_id not in tv]
+    TV rows, and Recents', where that page's cards lack Home-card field
+    `field` (None: keep them). Their cards have no silo.* properties, art,
+    ratings or library fields either, so without the field all their
+    entries come out empty."""
+    dropped = set()
+    for page in TV_LOOK_PAGES:
+        if field is not None and field not in PAGE_FIELDS[page]:
+            dropped.update(page_rows(PAGES.index(page), range(1, rows_of(page) + 1)))
+    return ([row_id for row_id in rows if row_id not in dropped],
+            [(c, row_id) for c, row_id in waiting if row_id not in dropped])
 
 
 def rt_marks(rows, waiting):
@@ -3029,8 +3161,8 @@ def variables():
     for name, entries in HERO:
         if name in HERO_BUTTON_VARIABLES:
             name_rows, name_waiting = button_rows, []
-        elif name in TV_PAGE_VARIABLES:
-            tv = set(tv_rows())
+        elif name in TV_PAGE_VARIABLES:  # Recents' cards show their channel's logo there too
+            tv = set(tv_rows() + recents_rows())
             name_rows = [row_id for row_id in hero_rows if row_id in tv]
             name_waiting = [(condition, row_id) for condition, row_id in waiting if row_id in tv]
         else:
@@ -3073,7 +3205,7 @@ def variables():
                 full = shown_first + (' + [%s]' % condition.replace('LI', item) if condition else '')
                 out += '        <value condition="%s">%s</value>\n' % (full, value.replace('LI', item))
         out += '    </variable>\n'
-    return out + '    <!-- end Silo Skyline -->\n'
+    return out + recents_variables() + '    <!-- end Silo Skyline -->\n'
 
 
 def add_fonts():
