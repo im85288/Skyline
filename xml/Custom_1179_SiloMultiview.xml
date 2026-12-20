@@ -128,10 +128,12 @@
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. Settled
+                 (no key for 15 s), it fades; a key brings it back at once. -->
             <control type="group">
                 <visible>Control.HasFocus(6201)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="800" reversible="false" condition="System.IdleTime(15)">Conditional</animation>
                 <control type="image">
                     <left>0</left><top>0</top><width>960</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
@@ -266,10 +268,12 @@
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. Settled
+                 (no key for 15 s), it fades; a key brings it back at once. -->
             <control type="group">
                 <visible>Control.HasFocus(6202)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="800" reversible="false" condition="System.IdleTime(15)">Conditional</animation>
                 <control type="image">
                     <left>0</left><top>0</top><width>960</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
@@ -404,10 +408,12 @@
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. Settled
+                 (no key for 15 s), it fades; a key brings it back at once. -->
             <control type="group">
                 <visible>Control.HasFocus(6205)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="800" reversible="false" condition="System.IdleTime(15)">Conditional</animation>
                 <control type="image">
                     <left>0</left><top>0</top><width>960</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
@@ -542,10 +548,12 @@
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. Settled
+                 (no key for 15 s), it fades; a key brings it back at once. -->
             <control type="group">
                 <visible>Control.HasFocus(6206)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="800" reversible="false" condition="System.IdleTime(15)">Conditional</animation>
                 <control type="image">
                     <left>0</left><top>0</top><width>960</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
@@ -680,10 +688,12 @@
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. Settled
+                 (no key for 15 s), it fades; a key brings it back at once. -->
             <control type="group">
                 <visible>Control.HasFocus(6207)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="800" reversible="false" condition="System.IdleTime(15)">Conditional</animation>
                 <control type="image">
                     <left>0</left><top>0</top><width>960</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
@@ -818,10 +828,12 @@
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. Settled
+                 (no key for 15 s), it fades; a key brings it back at once. -->
             <control type="group">
                 <visible>Control.HasFocus(6209)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="800" reversible="false" condition="System.IdleTime(15)">Conditional</animation>
                 <control type="image">
                     <left>0</left><top>0</top><width>960</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
@@ -956,10 +968,12 @@
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. Settled
+                 (no key for 15 s), it fades; a key brings it back at once. -->
             <control type="group">
                 <visible>Control.HasFocus(6210)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="800" reversible="false" condition="System.IdleTime(15)">Conditional</animation>
                 <control type="image">
                     <left>0</left><top>0</top><width>960</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
@@ -1094,10 +1108,12 @@
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. Settled
+                 (no key for 15 s), it fades; a key brings it back at once. -->
             <control type="group">
                 <visible>Control.HasFocus(6211)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="800" reversible="false" condition="System.IdleTime(15)">Conditional</animation>
                 <control type="image">
                     <left>0</left><top>0</top><width>960</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
@@ -1232,10 +1248,12 @@
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. Settled
+                 (no key for 15 s), it fades; a key brings it back at once. -->
             <control type="group">
                 <visible>Control.HasFocus(6212)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="800" reversible="false" condition="System.IdleTime(15)">Conditional</animation>
                 <control type="image">
                     <left>0</left><top>0</top><width>960</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
@@ -1488,10 +1506,12 @@
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. Settled
+                 (no key for 15 s), it fades; a key brings it back at once. -->
             <control type="group">
                 <visible>Control.HasFocus(6214)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="800" reversible="false" condition="System.IdleTime(15)">Conditional</animation>
                 <control type="image">
                     <left>0</left><top>0</top><width>480</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
@@ -1744,10 +1764,12 @@
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. Settled
+                 (no key for 15 s), it fades; a key brings it back at once. -->
             <control type="group">
                 <visible>Control.HasFocus(6218)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="800" reversible="false" condition="System.IdleTime(15)">Conditional</animation>
                 <control type="image">
                     <left>0</left><top>0</top><width>480</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
@@ -1899,10 +1921,12 @@
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. Settled
+                 (no key for 15 s), it fades; a key brings it back at once. -->
             <control type="group">
                 <visible>Control.HasFocus(6219)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="800" reversible="false" condition="System.IdleTime(15)">Conditional</animation>
                 <control type="image">
                     <left>0</left><top>0</top><width>480</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
@@ -2155,10 +2179,12 @@
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. Settled
+                 (no key for 15 s), it fades; a key brings it back at once. -->
             <control type="group">
                 <visible>Control.HasFocus(6222)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="800" reversible="false" condition="System.IdleTime(15)">Conditional</animation>
                 <control type="image">
                     <left>0</left><top>0</top><width>480</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
@@ -2310,10 +2336,12 @@
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. Settled
+                 (no key for 15 s), it fades; a key brings it back at once. -->
             <control type="group">
                 <visible>Control.HasFocus(6223)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="800" reversible="false" condition="System.IdleTime(15)">Conditional</animation>
                 <control type="image">
                     <left>0</left><top>0</top><width>480</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>
@@ -2465,10 +2493,12 @@
                     <texture colordiffuse="FFEDEDED">silo/icon_audio.png</texture>
                 </control>
             </control>
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. Settled
+                 (no key for 15 s), it fades; a key brings it back at once. -->
             <control type="group">
                 <visible>Control.HasFocus(6224)</visible>
                 <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="800" reversible="false" condition="System.IdleTime(15)">Conditional</animation>
                 <control type="image">
                     <left>0</left><top>0</top><width>480</width><height>8</height>
                     <texture colordiffuse="SkylineFocus">colors/white.png</texture>

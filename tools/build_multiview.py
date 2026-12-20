@@ -12,7 +12,8 @@ edge in the theme's focus colour), the mark of the one heard and, focused, its
 channel's logo top left as the TV page's cards (its name where it has none),
 over a shade so a white logo reads on a bright picture, until no key has been
 pressed for LOGO_FOR seconds: then it fades, as the broadcaster's own score and
-clock sit top left:
+clock sit top left. The focus fades too once you've settled (RING_FOR seconds
+without a key; the mark of the one heard stays), and any key brings it back:
 
 No hints at the foot: the picture is the page.
 
@@ -58,6 +59,7 @@ AMBER = 'FFE8A33D'                     # a refused tick's note (build_house's am
 MENU_GLASS = 'E6485A78'
 RING = 8                               # the focus's width, inside the tile (the tiles touch)
 LOGO_FOR = 3                           # seconds a focused tile's logo stays after the last key press
+RING_FOR = 15                          # and its focus, before it fades (back at once on a key)
 INNER = 2                              # a dark line inside it, so it shows on a bright picture
 
 
@@ -279,11 +281,14 @@ def tile(s, n):
         'icon_x': mark // 5, 'icon': mark - 2 * (mark // 5),
         # Spotlight's big tile fills the screen: its sound mark shows the focus, no frame.
         'focus': '' if layout == 'spotlight' and not n else '''
-            <!-- The focus: an edge inside the tile, a dark line inside that. -->
+            <!-- The focus: an edge inside the tile, a dark line inside that. Settled
+                 (no key for %d s), it fades; a key brings it back at once. -->
             <control type="group">
                 <visible>Control.HasFocus(%d)</visible>
-                <animation effect="fade" start="0" end="100" time="120">Visible</animation>%s
-            </control>''' % (control_id, ring(w, h, 0, RING, 'SkylineFocus') + ring(w, h, RING, INNER, '66000000')),
+                <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="800" reversible="false" condition="System.IdleTime(%d)">Conditional</animation>%s
+            </control>''' % (RING_FOR, control_id, RING_FOR,
+                             ring(w, h, 0, RING, 'SkylineFocus') + ring(w, h, RING, INNER, '66000000')),
         'plugin': PLUGIN, 'moves': moves,
         # Spotlight's small tiles lie over the big picture: a dark edge sets them apart.
         'outline': ('\n            <!-- Over the big picture: a dark edge. -->' + ring(w, h, 0, 2, '99000000')
