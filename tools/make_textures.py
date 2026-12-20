@@ -472,21 +472,6 @@ def youtube_mark(name='youtube_mark.png', width=128, height=90):
     write_png(name, width, height, alpha)
 
 
-def card_pieces(width=360, height=202, radius=20, gap=4):
-    """A landscape card cut into halves and quarters with a gap between (Recents'
-    places: a 2x2 grid of the cameras' stills or Multiview's channels): each
-    piece's mask is its part of the card's, so only the card's own outer corners
-    are rounded, whatever is behind the card."""
-    half_w, half_h = (width - gap) // 2, (height - gap) // 2
-    for name, w, h, dx, dy in (('card_half_left.png', half_w, height, 0, 0),
-                               ('card_half_right.png', half_w, height, width - half_w, 0),
-                               ('card_quarter_tl.png', half_w, half_h, 0, 0),
-                               ('card_quarter_tr.png', half_w, half_h, width - half_w, 0),
-                               ('card_quarter_bl.png', half_w, half_h, 0, height - half_h),
-                               ('card_quarter_br.png', half_w, half_h, width - half_w, height - half_h)):
-        write_png(name, w, h, lambda x, y, dx=dx, dy=dy: rounded_rect_coverage(x + dx, y + dy, width, height, radius))
-
-
 def place_tile(name='place_tile.png', width=180, height=101):
     """Recents' place card with nothing of its own to show: a grey light from the
     top left, coloured with the place's colour (KodiConnectForSilo's tint) and
@@ -512,7 +497,6 @@ if __name__ == '__main__':
     card_mask('card_poster_mask.png', 176, 264, 18)
     card_mask('card_landscape_mask.png', 360, 202, 20)
     card_corners()
-    card_pieces()
     place_tile()
     # Up Next's hairline round the next episode's still (build_upnext.py), only
     # ever stretched with border="24": the 20 px corners and a little straight

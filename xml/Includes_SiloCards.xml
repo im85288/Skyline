@@ -925,55 +925,7 @@
                                 <label>iPLAYER</label>
                             </control>
                         </control>
-                        <!-- A Recents place's preview: its pictures 2x2, the house, or a match. -->
-                        <control type="image">
-                            <left>6</left><top>6</top><width>360</width><height>202</height>
-                            <texture background="true" diffuse="silo/card_landscape_mask.png" colordiffuse="FF15181D">colors/white.png</texture>
-                            <aspectratio>scale</aspectratio>
-                            <visible>String.IsEqual(ListItem.Property(home.place.kind),grid) + $PARAM[near]</visible>
-                        </control>
-                        <control type="image">
-                            <left>6</left><top>6</top><width>360</width><height>202</height>
-                            <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[ListItem.Property(home.place.grid1)]</texture>
-                            <aspectratio>scale</aspectratio>
-                            <visible>String.IsEqual(ListItem.Property(home.place.kind),grid) + String.IsEmpty(ListItem.Property(home.place.grid2)) + $PARAM[near]</visible>
-                        </control>
-                        <control type="image">
-                            <left>6</left><top>6</top><width>178</width><height>202</height>
-                            <texture background="true" diffuse="silo/card_half_left.png">$INFO[ListItem.Property(home.place.grid1)]</texture>
-                            <aspectratio>scale</aspectratio>
-                            <visible>String.IsEqual(ListItem.Property(home.place.kind),grid) + !String.IsEmpty(ListItem.Property(home.place.grid2)) + String.IsEmpty(ListItem.Property(home.place.grid3)) + $PARAM[near]</visible>
-                        </control>
-                        <control type="image">
-                            <left>188</left><top>6</top><width>178</width><height>202</height>
-                            <texture background="true" diffuse="silo/card_half_right.png">$INFO[ListItem.Property(home.place.grid2)]</texture>
-                            <aspectratio>scale</aspectratio>
-                            <visible>String.IsEqual(ListItem.Property(home.place.kind),grid) + !String.IsEmpty(ListItem.Property(home.place.grid2)) + String.IsEmpty(ListItem.Property(home.place.grid3)) + $PARAM[near]</visible>
-                        </control>
-                        <control type="image">
-                            <left>6</left><top>6</top><width>178</width><height>99</height>
-                            <texture background="true" diffuse="silo/card_quarter_tl.png">$INFO[ListItem.Property(home.place.grid1)]</texture>
-                            <aspectratio>scale</aspectratio>
-                            <visible>String.IsEqual(ListItem.Property(home.place.kind),grid) + !String.IsEmpty(ListItem.Property(home.place.grid3)) + $PARAM[near]</visible>
-                        </control>
-                        <control type="image">
-                            <left>188</left><top>6</top><width>178</width><height>99</height>
-                            <texture background="true" diffuse="silo/card_quarter_tr.png">$INFO[ListItem.Property(home.place.grid2)]</texture>
-                            <aspectratio>scale</aspectratio>
-                            <visible>String.IsEqual(ListItem.Property(home.place.kind),grid) + !String.IsEmpty(ListItem.Property(home.place.grid3)) + $PARAM[near]</visible>
-                        </control>
-                        <control type="image">
-                            <left>6</left><top>109</top><width>178</width><height>99</height>
-                            <texture background="true" diffuse="silo/card_quarter_bl.png">$INFO[ListItem.Property(home.place.grid3)]</texture>
-                            <aspectratio>scale</aspectratio>
-                            <visible>String.IsEqual(ListItem.Property(home.place.kind),grid) + !String.IsEmpty(ListItem.Property(home.place.grid3)) + $PARAM[near]</visible>
-                        </control>
-                        <control type="image">
-                            <left>188</left><top>109</top><width>178</width><height>99</height>
-                            <texture background="true" diffuse="silo/card_quarter_br.png">$INFO[ListItem.Property(home.place.grid4)]</texture>
-                            <aspectratio>scale</aspectratio>
-                            <visible>String.IsEqual(ListItem.Property(home.place.kind),grid) + !String.IsEmpty(ListItem.Property(home.place.grid3)) + $PARAM[near]</visible>
-                        </control>
+                        <!-- A Recents place's preview: the house, or a match. -->
                         <control type="image">
                             <left>6</left><top>6</top><width>360</width><height>202</height>
                             <texture background="true" diffuse="silo/card_landscape_mask.png" colordiffuse="$INFO[ListItem.Property(home.tint)]">silo/place_tile.png</texture>
@@ -1334,55 +1286,7 @@
                                 <label>iPLAYER</label>
                             </control>
                         </control>
-                        <!-- A Recents place's preview: its pictures 2x2, the house, or a match. -->
-                        <control type="image">
-                            <left>6</left><top>6</top><width>360</width><height>202</height>
-                            <texture background="true" diffuse="silo/card_landscape_mask.png" colordiffuse="FF15181D">colors/white.png</texture>
-                            <aspectratio>scale</aspectratio>
-                            <visible>String.IsEqual(ListItem.Property(home.place.kind),grid) + $PARAM[near]</visible>
-                        </control>
-                        <control type="image">
-                            <left>6</left><top>6</top><width>360</width><height>202</height>
-                            <texture background="true" diffuse="silo/card_landscape_mask.png">$INFO[ListItem.Property(home.place.grid1)]</texture>
-                            <aspectratio>scale</aspectratio>
-                            <visible>String.IsEqual(ListItem.Property(home.place.kind),grid) + String.IsEmpty(ListItem.Property(home.place.grid2)) + $PARAM[near]</visible>
-                        </control>
-                        <control type="image">
-                            <left>6</left><top>6</top><width>178</width><height>202</height>
-                            <texture background="true" diffuse="silo/card_half_left.png">$INFO[ListItem.Property(home.place.grid1)]</texture>
-                            <aspectratio>scale</aspectratio>
-                            <visible>String.IsEqual(ListItem.Property(home.place.kind),grid) + !String.IsEmpty(ListItem.Property(home.place.grid2)) + String.IsEmpty(ListItem.Property(home.place.grid3)) + $PARAM[near]</visible>
-                        </control>
-                        <control type="image">
-                            <left>188</left><top>6</top><width>178</width><height>202</height>
-                            <texture background="true" diffuse="silo/card_half_right.png">$INFO[ListItem.Property(home.place.grid2)]</texture>
-                            <aspectratio>scale</aspectratio>
-                            <visible>String.IsEqual(ListItem.Property(home.place.kind),grid) + !String.IsEmpty(ListItem.Property(home.place.grid2)) + String.IsEmpty(ListItem.Property(home.place.grid3)) + $PARAM[near]</visible>
-                        </control>
-                        <control type="image">
-                            <left>6</left><top>6</top><width>178</width><height>99</height>
-                            <texture background="true" diffuse="silo/card_quarter_tl.png">$INFO[ListItem.Property(home.place.grid1)]</texture>
-                            <aspectratio>scale</aspectratio>
-                            <visible>String.IsEqual(ListItem.Property(home.place.kind),grid) + !String.IsEmpty(ListItem.Property(home.place.grid3)) + $PARAM[near]</visible>
-                        </control>
-                        <control type="image">
-                            <left>188</left><top>6</top><width>178</width><height>99</height>
-                            <texture background="true" diffuse="silo/card_quarter_tr.png">$INFO[ListItem.Property(home.place.grid2)]</texture>
-                            <aspectratio>scale</aspectratio>
-                            <visible>String.IsEqual(ListItem.Property(home.place.kind),grid) + !String.IsEmpty(ListItem.Property(home.place.grid3)) + $PARAM[near]</visible>
-                        </control>
-                        <control type="image">
-                            <left>6</left><top>109</top><width>178</width><height>99</height>
-                            <texture background="true" diffuse="silo/card_quarter_bl.png">$INFO[ListItem.Property(home.place.grid3)]</texture>
-                            <aspectratio>scale</aspectratio>
-                            <visible>String.IsEqual(ListItem.Property(home.place.kind),grid) + !String.IsEmpty(ListItem.Property(home.place.grid3)) + $PARAM[near]</visible>
-                        </control>
-                        <control type="image">
-                            <left>188</left><top>109</top><width>178</width><height>99</height>
-                            <texture background="true" diffuse="silo/card_quarter_br.png">$INFO[ListItem.Property(home.place.grid4)]</texture>
-                            <aspectratio>scale</aspectratio>
-                            <visible>String.IsEqual(ListItem.Property(home.place.kind),grid) + !String.IsEmpty(ListItem.Property(home.place.grid3)) + $PARAM[near]</visible>
-                        </control>
+                        <!-- A Recents place's preview: the house, or a match. -->
                         <control type="image">
                             <left>6</left><top>6</top><width>360</width><height>202</height>
                             <texture background="true" diffuse="silo/card_landscape_mask.png" colordiffuse="$INFO[ListItem.Property(home.tint)]">silo/place_tile.png</texture>
