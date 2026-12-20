@@ -1,3 +1,11 @@
+[B]0.68.0[/B]
+• Recents: a new page, the clock left of Home, as on Sky: Pick Up Where You Left Off (catch-up, kept highlights, iPlayer's Continue watching and Silo titles you stopped part-way, each tagged where it comes from), your recent channels and the places you opened, on the weather's sky. Up from the top row brings Resume (Watch, Open), From the beginning and Remove; a Silo title's hero is Home's, with its colour, logo, age rating, cast and quality badges (KodiConnectForSilo 0.72.0). Settings > Home can hide the tab
+• Match centre: Goals in a row, a button after Watch or Watch highlights once the IPTV playlist server keeps the match's goals; they play one after another (KodiConnectForSilo 0.72.0)
+• Multiview: a goal on a tile you aren't listening to shows on it for 20 s: the tile's edge pulses green, and a strip along its foot has GOAL, the scorer and minute, and the score (KodiConnectForSilo 0.72.0)
+• Multiview: the focused tile's frame fades after 15 s without a key press; any key brings it back, and the tile you hear keeps its mark
+• YouTube screen: choosing a page on its bar no longer leaves that page's first row blank
+• Needs KodiConnectForSilo 0.72.0
+
 [B]0.67.0[/B]
 • Match centre: a finished match's button reads Watch highlights when the IPTV playlist server kept the match's highlights, and plays them (KodiConnectForSilo 0.71.0)
 • Sports page and Sports Hub: Results hold your team's whole season, newest first, without friendlies (were the last 6 of every followed team) (KodiConnectForSilo 0.71.0)
