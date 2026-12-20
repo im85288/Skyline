@@ -8093,6 +8093,10 @@
         <value condition="Control.HasFocus(5802)">SkylineFocusText</value>
         <value>FFEDEDED</value>
     </variable>
+    <variable name="SiloSportsButton5803">
+        <value condition="Control.HasFocus(5803)">SkylineFocusText</value>
+        <value>FFEDEDED</value>
+    </variable>
     <variable name="SiloSportsRemind">
         <value condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.next.reminded))">Remove reminder</value>
         <value>Remind me</value>

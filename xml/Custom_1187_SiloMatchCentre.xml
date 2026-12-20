@@ -136,10 +136,12 @@
                 <label>$INFO[Window(Home).Property(silokodi.mc.venue)]</label>
             </control>
             <!-- A fixture's: Remind me (Remove reminder once set), or Watch while it's on;
-                 a finished match's: Watch highlights, when the playlist server kept them. -->
+                 a finished match's: Watch highlights, when the playlist server kept them;
+                 then Goals in a row, once it keeps any of the match's goals. -->
             <control type="grouplist" id="5800">
-                <left>660</left><top>344</top><width>600</width><height>56</height>
+                <left>460</left><top>344</top><width>1000</width><height>56</height>
                 <orientation>horizontal</orientation>
+                <itemgap>24</itemgap>
                 <align>center</align>
                 <control type="group">
                     <width>260</width><height>56</height>
@@ -174,7 +176,7 @@
                         <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.live))">Dialog.Close(1186)</onclick>
                         <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.live))">Dialog.Close(1184)</onclick>
                         <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.mc.play)])</onclick>
-                        <onup>noop</onup><ondown>SetFocus(5810)</ondown><onleft>noop</onleft><onright>noop</onright>
+                        <onup>noop</onup><ondown>SetFocus(5810)</ondown><onleft>noop</onleft><onright condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.goals))">SetFocus(5803)</onright><onright condition="String.IsEmpty(Window(Home).Property(silokodi.mc.goals))">noop</onright>
                     </control>
 
                     <control type="image">
@@ -189,11 +191,36 @@
                         <label>$VAR[SiloCentreAction]</label>
                     </control>
                 </control>
+                <control type="group">
+                    <width>290</width><height>56</height>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.goals))</visible>
+                    <animation effect="slide" end="35,0" time="0" condition="[String.IsEmpty(Window(Home).Property(silokodi.mc.live)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))] | !String.IsEmpty(Window(Home).Property(silokodi.mc.highlights))">Conditional</animation>
+                    <control type="button" id="5803">
+                        <width>290</width><height>56</height>
+                        <label />
+                        <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
+                        <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>
+                        <onclick>RunPlugin($INFO[Window(Home).Property(silokodi.mc.goals_play)])</onclick>
+                        <onup>noop</onup><ondown>SetFocus(5810)</ondown><onright>noop</onright><onleft condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.play))">SetFocus(5802)</onleft><onleft condition="String.IsEmpty(Window(Home).Property(silokodi.mc.play))">noop</onleft>
+                    </control>
+
+                    <control type="image">
+                        <left>26</left><top>15</top><width>26</width><height>26</height>
+                        <texture colordiffuse="$VAR[SiloSportsButton5803]">silo/goal_net.png</texture>
+                    </control>
+                    <control type="label">
+                        <left>66</left><width>210</width><height>56</height>
+                        <aligny>center</aligny>
+                        <font>silo_meta</font>
+                        <textcolor>$VAR[SiloSportsButton5803]</textcolor>
+                        <label>Goals in a row</label>
+                    </control>
+                </control>
             </control>
             <control type="list" id="5810">
                 <left>88</left><top>420</top><width>1680</width><height>52</height>
                 <orientation>horizontal</orientation>
-                <onup condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.play))">SetFocus(5802)</onup><onup condition="String.IsEmpty(Window(Home).Property(silokodi.mc.play))">noop</onup><ondown condition="String.IsEqual(Container(5810).ListItem.Label,Timeline)">SetFocus(5830)</ondown><ondown condition="!String.IsEqual(Container(5810).ListItem.Label,Timeline)">noop</ondown>
+                <onup condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.play))">SetFocus(5802)</onup><onup condition="String.IsEmpty(Window(Home).Property(silokodi.mc.play)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.goals))">SetFocus(5803)</onup><onup condition="String.IsEmpty(Window(Home).Property(silokodi.mc.play)) + String.IsEmpty(Window(Home).Property(silokodi.mc.goals))">noop</onup><ondown condition="String.IsEqual(Container(5810).ListItem.Label,Timeline)">SetFocus(5830)</ondown><ondown condition="!String.IsEqual(Container(5810).ListItem.Label,Timeline)">noop</ondown>
                 <content>
                 <item><label>Team news</label><onclick>noop</onclick><visible>String.IsEqual(Window(Home).Property(silokodi.mc.state),pre)</visible></item>
                 <item><label>Lineups</label><onclick>noop</onclick><visible>!String.IsEqual(Window(Home).Property(silokodi.mc.state),pre)</visible></item>
@@ -4986,6 +5013,26 @@
                     <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
                     <label>$VAR[SiloCentreAction]</label>
                     <visible>Control.HasFocus(5802)</visible>
+                </control>
+                    <control type="button">
+                        <top>4</top><width>auto</width><height>30</height>
+                        <label>OK</label>
+                        <font>silo_badge</font>
+                        <textoffsetx>8</textoffsetx>
+                        <aligny>center</aligny>
+                        <enable>false</enable>
+                        <disabledcolor>FFEDEDED</disabledcolor>
+                        <texturenofocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturenofocus>
+                        <texturefocus border="8" colordiffuse="FFEDEDED">silo/badge_outline.png</texturefocus>
+                        <visible>Control.HasFocus(5803)</visible>
+                    </control>
+                <control type="label">
+                    <width>auto</width><height>38</height>
+                    <aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
+                    <label>Goals in a row</label>
+                    <visible>Control.HasFocus(5803)</visible>
                 </control>
                     <control type="button">
                         <top>4</top><width>auto</width><height>30</height>

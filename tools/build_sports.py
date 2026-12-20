@@ -38,7 +38,7 @@ TABS_LIST = 5720
 ON_TV, FIXTURE_ROW, RESULT_ROW, TABLE_ROW, HIGHLIGHT_ROW = 5721, 5722, 5723, 5724, 5725
 ROWS = ((ON_TV, 'On TV'), (FIXTURE_ROW, 'Fixtures'), (RESULT_ROW, 'Results'), (TABLE_ROW, 'Table'),
         (HIGHLIGHT_ROW, 'Highlights'))
-ACTIONS, ACTION, SECTIONS, STATS_LIST, TIMELINE = 5800, 5802, 5810, 5820, 5830
+ACTIONS, ACTION, GOALS, SECTIONS, STATS_LIST, TIMELINE = 5800, 5802, 5803, 5810, 5820, 5830
 BACKGROUND = 'FF0B0E14'
 TILE = 'FF1C2433'
 AWAY = 'FF4A72E8'  # the away side's bars
@@ -861,10 +861,12 @@ def centre():
     m = mc
     pre = 'String.IsEqual(%s,pre)' % m('state')
     fixture = '!String.IsEmpty(%s)' % m('play')
+    goals = '!String.IsEmpty(%s)' % m('goals')  # Goals in a row: the playlist server keeps some of its goals
     shown = lambda name: 'String.IsEqual(Container(%d).ListItem.Label,%s)' % (SECTIONS, name)  # noqa: E731
-    sections = '<onup condition="%s">SetFocus(%d)</onup><onup condition="!%s">noop</onup>' \
+    sections = '<onup condition="%s">SetFocus(%d)</onup><onup condition="!%s + %s">SetFocus(%d)</onup>' \
+        '<onup condition="!%s + !%s">noop</onup>' \
         '<ondown condition="%s">SetFocus(%d)</ondown><ondown condition="!%s">noop</ondown>' % (
-            fixture, ACTION, fixture, shown('Timeline'), TIMELINE, shown('Timeline'))
+            fixture, ACTION, fixture, goals, GOALS, fixture, goals, shown('Timeline'), TIMELINE, shown('Timeline'))
     # "Remove reminder" and "Watch highlights" need a longer pill.
     centre_wide = '[String.IsEmpty(%s) + !String.IsEmpty(%s)] | !String.IsEmpty(%s)' % (
         m('live'), m('reminded'), m('highlights'))
@@ -873,9 +875,17 @@ def centre():
         ('!String.IsEmpty(%s)' % m('live'), 'Dialog.Close(%d)' % PAGE_ID),
         ('!String.IsEmpty(%s)' % m('live'), 'Dialog.Close(%d)' % HUB_ID),  # opened from the Sports Hub
         'RunPlugin($INFO[%s])' % m('play')], fixture,
-        '<onup>noop</onup><ondown>SetFocus(%d)</ondown><onleft>noop</onleft><onright>noop</onright>' % SECTIONS, 260,
+        '<onup>noop</onup><ondown>SetFocus(%d)</ondown><onleft>noop</onleft>'
+        '<onright condition="%s">SetFocus(%d)</onright><onright condition="!%s">noop</onright>' % (
+            SECTIONS, goals, GOALS, goals), 260,
         # The longer pill grows from the centre, as the row is centred.
         wider=(centre_wide, 330), slide=(centre_wide, -35))
+    # Goals in a row (KodiConnectForSilo's play_goals closes the Sports windows); after the
+    # longer pill it slides over by as much as that one grew to its right.
+    action += pill_button(GOALS, 'Goals in a row', 'silo/goal_net.png', ['RunPlugin($INFO[%s])' % m('goals_play')], goals,
+                          '<onup>noop</onup><ondown>SetFocus(%d)</ondown><onright>noop</onright>'
+                          '<onleft condition="%s">SetFocus(%d)</onleft><onleft condition="!%s">noop</onleft>' % (
+                              SECTIONS, fixture, ACTION, fixture), 290, slide=(centre_wide, 35))
     stats = """
             <control type="list" id="%(id)d">
                 <left>0</left><top>496</top><width>1920</width><height>470</height>
@@ -913,6 +923,7 @@ def centre():
                                               click=moment_click)}
     keys = (sky_key('◀ ▶', 'More about the match', 'Control.HasFocus(%d)' % SECTIONS)
             + sky_key('OK', '$VAR[SiloCentreAction]', 'Control.HasFocus(%d)' % ACTION)
+            + sky_key('OK', 'Goals in a row', 'Control.HasFocus(%d)' % GOALS)
             + sky_key('OK', 'Watch from here', 'Control.HasFocus(%d) + !String.IsEmpty(Container(%d).ListItem.Property(at))'
                       % (TIMELINE, TIMELINE))
             + sky_key('Back', 'Sports', 'true'))
@@ -1061,10 +1072,12 @@ CENTRE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <label>$INFO[%(venue)s]</label>
             </control>
             <!-- A fixture's: Remind me (Remove reminder once set), or Watch while it's on;
-                 a finished match's: Watch highlights, when the playlist server kept them. -->
+                 a finished match's: Watch highlights, when the playlist server kept them;
+                 then Goals in a row, once it keeps any of the match's goals. -->
             <control type="grouplist" id="%(actions)d">
-                <left>660</left><top>344</top><width>600</width><height>56</height>
+                <left>460</left><top>344</top><width>1000</width><height>56</height>
                 <orientation>horizontal</orientation>
+                <itemgap>24</itemgap>
                 <align>center</align>%(action)s
             </control>%(sections)s
             <!-- Lineups -->
@@ -1108,7 +1121,7 @@ CENTRE_XML = """<?xml version="1.0" encoding="UTF-8"?>
 
 def variables():
     out = '    %s\n' % VAR_START
-    for control_id in (REMIND, WATCH, PREVIEW, TEAM, ACTION):
+    for control_id in (REMIND, WATCH, PREVIEW, TEAM, ACTION, GOALS):
         out += """    <variable name="SiloSportsButton%(id)d">
         <value condition="Control.HasFocus(%(id)d)">SkylineFocusText</value>
         <value>%(text)s</value>
