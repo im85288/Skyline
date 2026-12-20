@@ -487,6 +487,19 @@ def card_pieces(width=360, height=202, radius=20, gap=4):
         write_png(name, w, h, lambda x, y, dx=dx, dy=dy: rounded_rect_coverage(x + dx, y + dy, width, height, radius))
 
 
+def place_tile(name='place_tile.png', width=180, height=101):
+    """Recents' place card with nothing of its own to show: a grey light from the
+    top left, coloured with the place's colour (KodiConnectForSilo's tint) and
+    masked as the card; drawn at half size, stretched (a gradient keeps)."""
+    def at(x, y):
+        u, v = x / width, y / height
+        fall = smoothstep(min(1.0, u * 0.62 + v * 0.38))
+        glow = max(0.0, 1.0 - ((u - 0.22) ** 2 + (v - 0.18) ** 2) ** 0.5 / 0.55)
+        grey = int(round(255 * min(1.0, 0.9 - 0.48 * fall + 0.1 * glow ** 2)))
+        return 1.0, (grey, grey, grey)
+    write_png(name, width, height, at)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     camera_icon()
@@ -500,6 +513,7 @@ if __name__ == '__main__':
     card_mask('card_landscape_mask.png', 360, 202, 20)
     card_corners()
     card_pieces()
+    place_tile()
     # Up Next's hairline round the next episode's still (build_upnext.py), only
     # ever stretched with border="24": the 20 px corners and a little straight
     # edge, so the one-pixel middle stretches clean (49x49: 9.6 KB loaded, not
