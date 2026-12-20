@@ -119,7 +119,8 @@ PAGE_FIELDS['series'] = PAGE_FIELDS['movies']
 # beginning's action and Remove's.
 PAGE_FIELDS['recents'] = ('type', 'dbid', 'dismiss', 'card.title', 'card.sub', 'card.wide_sub', 'hero.title',
                           'hero.facts', 'plot', 'percent', 'left', 'tint', 'art.landscape', 'art.fanart', 'tv.play',
-                          'tv.logo', 'tv.recent', 'tv.tag', 'recents.verb', 'recents.start', 'recents.remove')
+                          'tv.logo', 'tv.recent', 'tv.tag', 'tv.icon', 'recents.verb', 'recents.start',
+                          'recents.remove')
 # Pages drawn as the TV page: its cards (LANDSCAPE_TV), the channel's logo
 # above a smaller title, and their own buttons under the hero.
 TV_LOOK_PAGES = ('tv', 'recents')
@@ -400,10 +401,15 @@ def tv_logo(card, near=None):
     channel's logo, centred on a dark tile at the logo's own shape; cropped
     to fill a landscape card, a logo is a mess."""
     shown = '!String.IsEmpty(ListItem.Property(home.tv.logo)) + String.IsEmpty(ListItem.Property(home.art.landscape))'
-    badge = '!String.IsEmpty(ListItem.Property(home.tv.logo)) + !String.IsEmpty(ListItem.Property(home.art.landscape))'
+    # A Recents place (KodiConnectForSilo's tv.icon): its icon big in the middle
+    # of its picture (the weather's sky), not the corner badge.
+    badge = ('!String.IsEmpty(ListItem.Property(home.tv.logo)) + !String.IsEmpty(ListItem.Property(home.art.landscape))'
+             ' + String.IsEmpty(ListItem.Property(home.tv.icon))')
+    place = '!String.IsEmpty(ListItem.Property(home.tv.icon)) + !String.IsEmpty(ListItem.Property(home.art.landscape))'
     if near:
         shown += ' + ' + near
         badge += ' + ' + near
+        place += ' + ' + near
     # The playing channel's card plays it (Sky Stream's Recent channels), the logo over it.
     playing = TV_CARD_PLAYING % TV_PAGE
     video = '''
@@ -452,7 +458,23 @@ def tv_logo(card, near=None):
                             <texture background="true">$INFO[ListItem.Property(home.tv.logo)]</texture>
                             <aspectratio>keep</aspectratio>
                             <visible>%(badge)s</visible>
+                        </control>
+                        <!-- A Recents place: a veil over its sky, so its white icon reads on a bright day. -->
+                        <control type="image">
+                            <left>6</left><top>6</top>
+                            <width>%(w)d</width><height>%(h)d</height>
+                            <texture diffuse="%(mask)s" colordiffuse="59000000">colors/white.png</texture>
+                            <visible>%(place)s</visible>
+                        </control>
+                        <control type="image">
+                            <left>%(px)d</left><top>%(py)d</top>
+                            <width>%(pw)d</width><height>%(ph)d</height>
+                            <texture background="true">$INFO[ListItem.Property(home.tv.icon)]</texture>
+                            <aspectratio>keep</aspectratio>
+                            <visible>%(place)s</visible>
                         </control>''' % {'w': card['width'], 'h': card['height'], 'mask': card['mask'], 'shown': shown,
+                                        'place': place, 'px': 6 + card['width'] * 3 // 10, 'py': 6 + card['height'] // 4,
+                                        'pw': card['width'] * 2 // 5, 'ph': card['height'] // 2,
                                         'lx': 6 + card['width'] // 4, 'ly': 6 + card['height'] // 5,
                                         'lw': card['width'] // 2, 'lh': card['height'] * 3 // 5,
 
@@ -462,9 +484,10 @@ def tv_logo(card, near=None):
 
 # Sky OS 2.0's tags in a TV page card's caption (KodiConnectForSilo's tv.tag):
 # LIVE in Sky's red while it's on, UPCOMING in grey before; on Recents, where
-# a programme comes from: CATCH UP in blue, HIGHLIGHTS (kept ones) in green.
+# a programme comes from: CATCH UP in blue, HIGHLIGHTS (kept ones) in green,
+# iPLAYER (the BBC account's Continue watching) in iPlayer's pink.
 TV_TAGS = (('LIVE', 'FFE0262F', 60), ('UPCOMING', 'E65F636B', 118), ('CATCH UP', 'E62C6BD3', 118),
-           ('HIGHLIGHTS', 'E6208F57', 136))
+           ('HIGHLIGHTS', 'E6208F57', 136), ('iPLAYER', 'E6F54997', 104))
 
 
 def tv_tags(card, near=None):
@@ -2100,10 +2123,15 @@ def recents_rows():
 
 def recents_card(field):
     """[(condition, info)]: the home.<field> of the card the hero shows (the
-    focused card of the row last focused), where that card has one."""
-    return [('String.IsEqual(%s,%d) + !String.IsEmpty(Container(%d).ListItem.Property(home.%s))'
-             % (prop('silo.row'), row_id, row_id, field), 'Container(%d).ListItem.Property(home.%s)' % (row_id, field))
-            for row_id in recents_rows()]
+    focused card of the row last focused; before a row has had focus, the
+    first loaded row's, as the hero's own waiting_rows), where that card has one."""
+    rows = recents_rows()
+    has = '!String.IsEmpty(Container(%d).ListItem.Property(home.%s))'
+    info = 'Container(%d).ListItem.Property(home.%s)'
+    return ([('String.IsEqual(%s,%d) + %s' % (prop('silo.row'), row_id, has % (row_id, field)), info % (row_id, field))
+             for row_id in rows]
+            + [('%s + %s' % (waiting, has % (row_id, field)), info % (row_id, field))
+               for waiting, row_id in waiting_rows() if row_id in rows])
 
 
 def recents_hero():
@@ -2159,12 +2187,29 @@ def recents_empty():
 
 def recents_variables():
     """Recents' first hero button's label (the card's Resume, Watch or
-    Open), and whether its From the beginning shows."""
+    Open), whether its From the beginning shows, and whether the hero's card
+    is a place (recents_sky)."""
     return ('    <variable name="SiloRecentsVerb">\n%s    </variable>\n'
-            '    <expression name="HasSiloRecentsStart">%s</expression>\n' % (
+            '    <expression name="HasSiloRecentsStart">%s</expression>\n'
+            '    <expression name="IsSiloRecentsPlace">%s + [%s]</expression>\n' % (
                 ''.join('        <value condition="%s">$INFO[%s]</value>\n' % (c, info)
                         for c, info in recents_card('recents.verb')),
-                ' | '.join('[%s]' % c for c, _ in recents_card('recents.start'))))
+                ' | '.join('[%s]' % c for c, _ in recents_card('recents.start')),
+                RECENTS_PAGE, ' | '.join('[%s]' % c for c, _ in recents_card('tv.icon'))))
+
+
+def recents_sky():
+    """Behind a place's card on Recents (one with tv.icon: KodiConnectForSilo
+    puts places on the weather's sky), the sky itself, as the Home and Cameras
+    pages: a place has no picture of its own, and the page was black."""
+    from build_house import sky_group
+    return '''        <control type="group">
+            <visible>$EXP[IsSiloRecentsPlace]</visible>
+            <animation effect="fade" start="0" end="100" time="320">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
+%s
+        </control>
+''' % sky_group('true')
 
 
 def hero_buttons():
@@ -2549,7 +2594,7 @@ def build():
                  longer counts it as one, but still reads the row from it. -->
             <visible>Window.IsVisible(1181) + !String.IsEmpty(Window(Home).Property(silokodi.opt.tint))</visible>
         </control>
-        <!-- The focused title's artwork, crisp at the top right, fading left and down. -->
+%(recents_sky)s        <!-- The focused title's artwork, crisp at the top right, fading left and down. -->
         <control type="image">
             <!-- 16:9 like the artwork, so Kodi draws it whole: cropped to fit,
                  the fade mask no longer lines up and the left edge shows. -->
@@ -2808,7 +2853,7 @@ def build():
        'loading_home': spinner('%s + !%s + !%s' % (no_rows, NO_ADDON, SIGNED_OUT), cy=ROWS_TOP + 160,
                                caption='Loading Silo…'),
        'rows': rows, 'tabs_top': BAR_TOP + 2, 'tabs': tabs,
-       'youtube_return': youtube_return(),
+       'youtube_return': youtube_return(), 'recents_sky': recents_sky(),
        'bar_down': bar_down(), 'avatar': avatar(), 'custom': shortcuts_list, 'preload': preload(),
        'bar_left': BAR_LEFT, 'bar_w': BAR_RIGHT - BAR_LEFT, 'shortcuts': SHORTCUTS, 'sections': sections, 'drop_dim': dropdown_dim(), 'pills': page_pills() + custom_pills(),
        'bar_dim': BAR_DIM, 'row_prop': prop('silo.row'), 'wordmark': wordmark(SAFE_X, BAR_TOP, '\n            <animation effect="fade" start="100" end="70" time="200" condition="%s">Conditional</animation>' % BAR_DIM), 'waiting': ' | '.join('[%s]' % c for c, _ in waiting_rows()), 'background': BACKGROUND, 'splash_max': SPLASH_MAX,

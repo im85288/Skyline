@@ -834,7 +834,21 @@
                             <left>20</left><top>18</top><width>96</width><height>32</height>
                             <texture background="true">$INFO[ListItem.Property(home.tv.logo)]</texture>
                             <aspectratio>keep</aspectratio>
-                            <visible>!String.IsEmpty(ListItem.Property(home.tv.logo)) + !String.IsEmpty(ListItem.Property(home.art.landscape)) + $PARAM[near]</visible>
+                            <visible>!String.IsEmpty(ListItem.Property(home.tv.logo)) + !String.IsEmpty(ListItem.Property(home.art.landscape)) + String.IsEmpty(ListItem.Property(home.tv.icon)) + $PARAM[near]</visible>
+                        </control>
+                        <!-- A Recents place: a veil over its sky, so its white icon reads on a bright day. -->
+                        <control type="image">
+                            <left>6</left><top>6</top>
+                            <width>360</width><height>202</height>
+                            <texture diffuse="silo/card_landscape_mask.png" colordiffuse="59000000">colors/white.png</texture>
+                            <visible>!String.IsEmpty(ListItem.Property(home.tv.icon)) + !String.IsEmpty(ListItem.Property(home.art.landscape)) + $PARAM[near]</visible>
+                        </control>
+                        <control type="image">
+                            <left>114</left><top>56</top>
+                            <width>144</width><height>101</height>
+                            <texture background="true">$INFO[ListItem.Property(home.tv.icon)]</texture>
+                            <aspectratio>keep</aspectratio>
+                            <visible>!String.IsEmpty(ListItem.Property(home.tv.icon)) + !String.IsEmpty(ListItem.Property(home.art.landscape)) + $PARAM[near]</visible>
                         </control>
                         <control type="group">
                             <left>6</left><top>257</top>
@@ -894,6 +908,21 @@
                                 <font>silo_badge</font>
                                 <textcolor>FFFFFFFF</textcolor>
                                 <label>HIGHLIGHTS</label>
+                            </control>
+                        </control>
+                        <control type="group">
+                            <left>6</left><top>257</top>
+                            <visible>String.IsEqual(ListItem.Property(home.tv.tag),iPLAYER) + $PARAM[near]</visible>
+                            <control type="image">
+                                <width>104</width><height>30</height>
+                                <texture border="8" colordiffuse="E6F54997">silo/badge_solid.png</texture>
+                            </control>
+                            <control type="label">
+                                <width>104</width><height>30</height>
+                                <align>center</align><aligny>center</aligny>
+                                <font>silo_badge</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>iPLAYER</label>
                             </control>
                         </control>
                         <control type="image">
@@ -969,6 +998,13 @@
                             <font>silo_card_sub</font>
                             <textcolor>4AEDEDED</textcolor>
                             <visible>String.IsEqual(ListItem.Property(home.tv.tag),HIGHLIGHTS)</visible>
+                            <label>$VAR[SiloCardEpisode]</label>
+                        </control><control type="label">
+                            <left>120</left><top>256</top>
+                            <width>246</width><height>32</height>
+                            <font>silo_card_sub</font>
+                            <textcolor>4AEDEDED</textcolor>
+                            <visible>String.IsEqual(ListItem.Property(home.tv.tag),iPLAYER)</visible>
                             <label>$VAR[SiloCardEpisode]</label>
                         </control>
                         <control type="label">
@@ -1058,7 +1094,21 @@
                             <left>20</left><top>18</top><width>96</width><height>32</height>
                             <texture background="true">$INFO[ListItem.Property(home.tv.logo)]</texture>
                             <aspectratio>keep</aspectratio>
-                            <visible>!String.IsEmpty(ListItem.Property(home.tv.logo)) + !String.IsEmpty(ListItem.Property(home.art.landscape)) + $PARAM[near]</visible>
+                            <visible>!String.IsEmpty(ListItem.Property(home.tv.logo)) + !String.IsEmpty(ListItem.Property(home.art.landscape)) + String.IsEmpty(ListItem.Property(home.tv.icon)) + $PARAM[near]</visible>
+                        </control>
+                        <!-- A Recents place: a veil over its sky, so its white icon reads on a bright day. -->
+                        <control type="image">
+                            <left>6</left><top>6</top>
+                            <width>360</width><height>202</height>
+                            <texture diffuse="silo/card_landscape_mask.png" colordiffuse="59000000">colors/white.png</texture>
+                            <visible>!String.IsEmpty(ListItem.Property(home.tv.icon)) + !String.IsEmpty(ListItem.Property(home.art.landscape)) + $PARAM[near]</visible>
+                        </control>
+                        <control type="image">
+                            <left>114</left><top>56</top>
+                            <width>144</width><height>101</height>
+                            <texture background="true">$INFO[ListItem.Property(home.tv.icon)]</texture>
+                            <aspectratio>keep</aspectratio>
+                            <visible>!String.IsEmpty(ListItem.Property(home.tv.icon)) + !String.IsEmpty(ListItem.Property(home.art.landscape)) + $PARAM[near]</visible>
                         </control>
                         <control type="group">
                             <left>6</left><top>257</top>
@@ -1118,6 +1168,21 @@
                                 <font>silo_badge</font>
                                 <textcolor>FFFFFFFF</textcolor>
                                 <label>HIGHLIGHTS</label>
+                            </control>
+                        </control>
+                        <control type="group">
+                            <left>6</left><top>257</top>
+                            <visible>String.IsEqual(ListItem.Property(home.tv.tag),iPLAYER) + $PARAM[near]</visible>
+                            <control type="image">
+                                <width>104</width><height>30</height>
+                                <texture border="8" colordiffuse="E6F54997">silo/badge_solid.png</texture>
+                            </control>
+                            <control type="label">
+                                <width>104</width><height>30</height>
+                                <align>center</align><aligny>center</aligny>
+                                <font>silo_badge</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>iPLAYER</label>
                             </control>
                         </control>
                         <control type="image">
@@ -1221,6 +1286,14 @@
                             <visible>String.IsEqual(ListItem.Property(home.tv.tag),HIGHLIGHTS)</visible>
                             <label>$VAR[SiloCardEpisode]</label>
                             <visible>!Control.HasFocus($PARAM[id])</visible>
+                        </control><control type="label">
+                            <left>120</left><top>256</top>
+                            <width>246</width><height>32</height>
+                            <font>silo_card_sub</font>
+                            <textcolor>4AEDEDED</textcolor>
+                            <visible>String.IsEqual(ListItem.Property(home.tv.tag),iPLAYER)</visible>
+                            <label>$VAR[SiloCardEpisode]</label>
+                            <visible>!Control.HasFocus($PARAM[id])</visible>
                         </control>
                         <control type="label">
                             <left>6</left><top>256</top>
@@ -1264,6 +1337,15 @@
                             <font>silo_card_sub</font>
                             <textcolor>FFEDEDED</textcolor>
                             <visible>String.IsEqual(ListItem.Property(home.tv.tag),HIGHLIGHTS)</visible>
+                            <label>$VAR[SiloCardEpisode]</label>
+                            <visible>Control.HasFocus($PARAM[id])</visible>
+                        </control>
+                        <control type="label">
+                            <left>120</left><top>256</top>
+                            <width>246</width><height>32</height>
+                            <font>silo_card_sub</font>
+                            <textcolor>FFEDEDED</textcolor>
+                            <visible>String.IsEqual(ListItem.Property(home.tv.tag),iPLAYER)</visible>
                             <label>$VAR[SiloCardEpisode]</label>
                             <visible>Control.HasFocus($PARAM[id])</visible>
                         </control>
