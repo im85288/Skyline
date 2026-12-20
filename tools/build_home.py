@@ -116,11 +116,14 @@ PAGE_FIELDS['series'] = PAGE_FIELDS['movies']
 # Recents' cards (KodiConnectForSilo's recents.py): the TV page's, a Silo
 # title's type, dbid and dismiss (for its card menu), and the hero's buttons:
 # the first's label (Resume, Watch, Open; tv.play is what it does), From the
-# beginning's action and Remove's.
+# beginning's action and Remove's. A Silo title's hero is Home's: its logo,
+# age rating, detail line (when it aired, who's in it), quality badges and
+# ratings; the others' detail line says when they were last watched or opened.
 PAGE_FIELDS['recents'] = ('type', 'dbid', 'dismiss', 'card.title', 'card.sub', 'card.wide_sub', 'hero.title',
-                          'hero.facts', 'plot', 'percent', 'left', 'tint', 'art.landscape', 'art.fanart', 'tv.play',
-                          'tv.logo', 'tv.recent', 'tv.tag', 'tv.icon', 'recents.verb', 'recents.start',
-                          'recents.remove')
+                          'hero.facts', 'hero.detail', 'plot', 'percent', 'left', 'tint', 'art.landscape', 'art.fanart',
+                          'art.clearlogo', 'mpaa', 'badge1', 'badge2', 'badge3', 'dv', 'rating.imdb', 'rating.tmdb',
+                          'rating.rtcritic', 'tv.play', 'tv.logo', 'tv.recent', 'tv.tag', 'tv.icon', 'recents.verb',
+                          'recents.start', 'recents.remove')
 # Pages drawn as the TV page: its cards (LANDSCAPE_TV), the channel's logo
 # above a smaller title, and their own buttons under the hero.
 TV_LOOK_PAGES = ('tv', 'recents')
@@ -2116,7 +2119,8 @@ def tv_hero():
 
 
 RECENTS_PAGE = 'String.IsEqual(Window(Home).Property(silo.page),recents)'
-# The TV page and Recents: the marquee's channel logo, its smaller title, no cast line (their buttons sit there).
+# The TV page and Recents: the marquee's channel logo and its smaller title. Recents' Silo titles have
+# Home's (IsSiloRecentsTitle), and only the TV page leaves out the cast line (its buttons sit there).
 TV_LOOK = '[%s | %s]' % (TV_PAGE, RECENTS_PAGE)
 
 
@@ -2139,7 +2143,9 @@ def recents_card(field):
 
 
 def recents_hero():
-    """Recents' hero buttons, where the TV page's sit: the card's own first
+    """Recents' hero buttons, as Home's Play and More info: Up from the top
+    row shows them in the badges' place (the rows slide down HERO_ROOM), so
+    the hero keeps a Silo title's details as Home's. The card's own first
     (Resume a programme, kept highlights or a Silo title where it stopped,
     Watch a channel, Open a place: KodiConnectForSilo's recents.verb, doing
     its tv.play), From the beginning where the card has it, and Remove (gone
@@ -2167,16 +2173,15 @@ def recents_hero():
                            '\n                        <onleft condition="!%s">SetFocus(%d)</onleft>'
                            % (start, RECENTS_START, start, RECENTS_PLAY)))
     return """
-        <!-- Recents' Resume, From the beginning and Remove (Up from its top row), where the TV page's
-             buttons sit, while it has a card. -->
+        <!-- Recents' Resume, From the beginning and Remove (Up from its top row), as Home's Play and
+             More info: in the badges' place while they have focus, 16 px under the cast line. -->
         <control type="grouplist" id="%(id)d">
-            <left>%(x)d</left><top>516</top>
+            <left>%(x)d</left><top>554</top>
             <width>1300</width><height>56</height>
             <orientation>horizontal</orientation>
             <itemgap>14</itemgap>
-            <visible>%(page)s + [%(any)s]</visible>%(play)s%(again)s%(remove)s
-        </control>""" % {'id': RECENTS_BUTTONS, 'x': SAFE_X, 'page': RECENTS_PAGE, 'play': play, 'again': again,
-                         'remove': remove, 'any': ' | '.join('Integer.IsGreater(%s,0)' % c for c in counts)}
+            <visible allowhiddenfocus="true">ControlGroup(%(id)d).HasFocus()</visible>%(play)s%(again)s%(remove)s
+        </control>""" % {'id': RECENTS_BUTTONS, 'x': SAFE_X, 'play': play, 'again': again, 'remove': remove}
 
 
 def recents_empty():
@@ -2195,11 +2200,13 @@ def recents_variables():
     is a place (recents_sky)."""
     return ('    <variable name="SiloRecentsVerb">\n%s    </variable>\n'
             '    <expression name="HasSiloRecentsStart">%s</expression>\n'
-            '    <expression name="IsSiloRecentsPlace">%s + [%s]</expression>\n' % (
+            '    <expression name="IsSiloRecentsPlace">%s + [%s]</expression>\n'
+            '    <expression name="IsSiloRecentsTitle">%s + [%s]</expression>\n' % (
                 ''.join('        <value condition="%s">$INFO[%s]</value>\n' % (c, info)
                         for c, info in recents_card('recents.verb')),
                 ' | '.join('[%s]' % c for c, _ in recents_card('recents.start')),
-                RECENTS_PAGE, ' | '.join('[%s]' % c for c, _ in recents_card('tv.icon'))))
+                RECENTS_PAGE, ' | '.join('[%s]' % c for c, _ in recents_card('tv.icon')),
+                RECENTS_PAGE, ' | '.join('[%s]' % c for c, _ in recents_card('dbid'))))
 
 
 def recents_sky():
@@ -2673,7 +2680,7 @@ def build():
                 <font>silo_title</font>
                 <textcolor>%(text)s</textcolor>
                 <label>$VAR[SiloTitle]</label>
-                <visible>!%(tv_page)s</visible>
+                <visible>!%(tv_page)s | $EXP[IsSiloRecentsTitle]</visible>
             </control>
             <!-- The TV page's channel logo, above its title (as a Sky Stream tile's). -->
             <control type="image">
@@ -2696,7 +2703,7 @@ def build():
                 <font>silo_tv_title</font>
                 <textcolor>%(text)s</textcolor>
                 <label>$VAR[SiloTitle]</label>
-                <visible>%(tv_page)s</visible>
+                <visible>%(tv_page)s + !$EXP[IsSiloRecentsTitle]</visible>
             </control>
             <!-- Age rating badge, then the info line. -->
             <control type="grouplist">
@@ -2788,13 +2795,14 @@ def build():
             </control>
             <!-- Cast, or a programme's channels: not on the TV page, whose Watch,
                  Guide and Sports buttons sit here (516); its info line names
-                 the first channel. -->
+                 the first channel. Recents' cards have it (its buttons come up
+                 in the badges' place, as Home's): when one was last watched. -->
             <control type="grouplist">
                 <top>504</top>
                 <width>1000</width><height>34</height>
                 <orientation>horizontal</orientation>
                 <itemgap>8</itemgap>
-                <visible>!%(tv_page)s</visible>
+                <visible>!%(tv_only)s</visible>
                 <control type="label">
                     <width>auto</width><height>34</height>
                     <font>silo_detail</font>
@@ -2808,7 +2816,7 @@ def build():
                 <width>1000</width><height>36</height>
                 <orientation>horizontal</orientation>
                 <itemgap>12</itemgap>%(quality_badges)s
-                <visible>!ControlGroup(%(hero_buttons)d).HasFocus()</visible>
+                <visible>!ControlGroup(%(hero_buttons)d).HasFocus() + !ControlGroup(%(recents_buttons)d).HasFocus()</visible>
             </control>%(hero_buttons_xml)s
         </control>%(tv_hero)s
 
@@ -2819,8 +2827,8 @@ def build():
             <orientation>vertical</orientation>
             <itemgap>%(row_overlap)d</itemgap>
             <scrolltime tween="cubic" easing="out">300</scrolltime>
-            <!-- Room for the hero's Play and More info while they have focus. -->
-            <animation effect="slide" end="0,%(hero_room)d" time="300" tween="cubic" easing="out" condition="ControlGroup(%(hero_buttons)d).HasFocus()">Conditional</animation>
+            <!-- Room for the hero's Play and More info (Recents' buttons too) while they have focus. -->
+            <animation effect="slide" end="0,%(hero_room)d" time="300" tween="cubic" easing="out" condition="ControlGroup(%(hero_buttons)d).HasFocus() | ControlGroup(%(recents_buttons)d).HasFocus()">Conditional</animation>
             <onup>9000</onup>%(rows)s
         </control>
 
@@ -2865,7 +2873,7 @@ def build():
        'splash': splash(), 'mpaa_badge': hero_badge('$VAR[SiloMpaa]', 34).replace(
            '<width>auto</width><height>34</height>', '<top>3</top><width>auto</width><height>34</height>', 1),
        'hero_buttons': HERO_BUTTONS, 'hero_buttons_xml': hero_buttons(), 'tv_hero': tv_hero() + recents_hero(),
-       'tv_playing': TV_PLAYING, 'tv_page': TV_LOOK,
+       'tv_playing': TV_PLAYING, 'tv_page': TV_LOOK, 'tv_only': TV_PAGE, 'recents_buttons': RECENTS_BUTTONS,
        'quality_badges': ''.join(hero_badge('$VAR[SiloBadge%d]' % n, 36) for n in (1, 2, 3))}
 
 

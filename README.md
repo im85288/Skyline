@@ -39,7 +39,9 @@ Community project: not made or endorsed by the Silo team.
 - **Recents** (the clock left of Home, as Sky's): Pick Up Where You Left Off (catch-up, kept highlights, iPlayer's
   Continue watching and Silo titles you stopped part-way, newest first, each tagged where it comes from), your
   recent channels and the places you opened (Match centre, Sports, Multiview, Cameras, Home, YouTube: on the
-  weather's sky, as the Home and Cameras pages), with Resume, From the beginning and Remove on the hero.
+  weather's sky, as the Home and Cameras pages). A Silo title's hero is Home's (its colour, logo, age rating,
+  cast and quality badges); the others' say when they were last watched or opened. Up from the top row brings
+  Resume, From the beginning and Remove, as Home's Play and More info.
 - Silo-style menus, dialogs, keyboard, notifications and settings; **Inter** throughout, as the Silo apps use.
 
 | Movies | Series | Film |
