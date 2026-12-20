@@ -123,7 +123,10 @@ PAGE_FIELDS['recents'] = ('type', 'dbid', 'dismiss', 'card.title', 'card.sub', '
                           'hero.facts', 'hero.detail', 'plot', 'percent', 'left', 'tint', 'art.landscape', 'art.fanart',
                           'art.clearlogo', 'mpaa', 'badge1', 'badge2', 'badge3', 'dv', 'rating.imdb', 'rating.tmdb',
                           'rating.rtcritic', 'tv.play', 'tv.logo', 'tv.recent', 'tv.tag', 'tv.icon', 'recents.verb',
-                          'recents.start', 'recents.remove')
+                          'recents.start', 'recents.remove',
+                          # A place's own preview (recents.py place_preview, place_previews here).
+                          'place.kind', 'place.grid1', 'place.grid2', 'place.grid3', 'place.grid4', 'place.badge1',
+                          'place.badge2', 'place.score')
 # Pages drawn as the TV page: its cards (LANDSCAPE_TV), the channel's logo
 # above a smaller title, and their own buttons under the hero.
 TV_LOOK_PAGES = ('tv', 'recents')
@@ -482,7 +485,91 @@ def tv_logo(card, near=None):
                                         'lw': card['width'] // 2, 'lh': card['height'] * 3 // 5,
 
                                         'blw': card['width'] * 3 // 10 - 12, 'blh': card['height'] // 5 - 8,
-                                        'badge': badge} + tv_tags(card, near)
+                                        'badge': badge} + tv_tags(card, near) + place_previews(card, near)
+
+
+def place_previews(card, near=None):
+    """A Recents place's own preview (KodiConnectForSilo's place.kind): 'grid',
+    up to four pictures (the cameras' stills, Multiview's channels: one fills
+    the card, two side by side, three or four 2x2, each piece masked with its
+    part of the card, make_textures.py card_pieces); 'house', the Home page's
+    house and its power flows as they run now (build_house.py's, scaled into
+    the card, over the weather's sky); 'match', the two sides' badges and the
+    score on a dark tile."""
+    from house_layout import FRAME_MS, PIC_W, ROUTES, WAYS, route_box
+    w, h = card['width'], card['height']
+    kind = 'String.IsEqual(ListItem.Property(home.place.kind),%s)'
+    pic = 'ListItem.Property(home.place.grid%d)'
+    has = lambda n: '!String.IsEmpty(%s)' % (pic % n)  # noqa: E731
+    lacks = lambda n: 'String.IsEmpty(%s)' % (pic % n)  # noqa: E731
+
+    def visible(*conditions):
+        return ' + '.join(c for c in conditions + ((near,) if near else ()) if c)
+
+    def image(left, top, width, height, texture, mask, condition, colour=''):
+        return '''
+                        <control type="image">
+                            <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
+                            <texture background="true" diffuse="silo/%s"%s>%s</texture>
+                            <aspectratio>scale</aspectratio>
+                            <visible>%s</visible>
+                        </control>''' % (left, top, width, height, mask, colour, texture, condition)
+    grid = kind % 'grid'
+    half_w, half_h = (w - 4) // 2, (h - 4) // 2
+    right, lower = 6 + w - half_w, 6 + h - half_h
+    out = '''
+                        <!-- A Recents place's preview: its pictures 2x2, the house, or a match. -->'''
+    out += image(6, 6, w, h, 'colors/white.png', 'card_landscape_mask.png', visible(grid), ' colordiffuse="FF15181D"')
+    out += image(6, 6, w, h, '$INFO[%s]' % (pic % 1), 'card_landscape_mask.png', visible(grid, lacks(2)))
+    for left, mask, n in ((6, 'card_half_left.png', 1), (right, 'card_half_right.png', 2)):
+        out += image(left, 6, half_w, h, '$INFO[%s]' % (pic % n), mask, visible(grid, has(2), lacks(3)))
+    for left, top, mask, n in ((6, 6, 'card_quarter_tl.png', 1), (right, 6, 'card_quarter_tr.png', 2),
+                               (6, lower, 'card_quarter_bl.png', 3), (right, lower, 'card_quarter_br.png', 4)):
+        out += image(left, top, half_w, half_h, '$INFO[%s]' % (pic % n), mask, visible(grid, has(3)))
+    # The house: its picture rows (89..793 of build_house.py's frame) fitted to the card's height, centred.
+    scale = (h - 16) / 704.0
+    ox, oy = 6 + (w - PIC_W * scale) / 2, 6 + 8 - 89 * scale
+    house = visible(kind % 'house')
+    out += '''
+                        <control type="image">
+                            <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
+                            <texture>silo/house/house.png</texture>
+                            <visible>%s</visible>
+                        </control>''' % (round(ox), round(oy + 89 * scale), round(PIC_W * scale), h - 16, house)
+    for route, ways in WAYS.items():
+        left, top, rw, rh = route_box(ROUTES[route])
+        for way, (folder, _colour, _backwards) in ways.items():
+            out += '''
+                        <control type="multiimage">
+                            <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
+                            <imagepath>silo/house/%s/</imagepath>
+                            <timeperimage>%d</timeperimage>
+                            <fadetime>0</fadetime>
+                            <loop>yes</loop>
+                            <aspectratio>stretch</aspectratio>
+                            <visible>%s + String.IsEqual(Window(Home).Property(silokodi.house.flow.%s),%s)</visible>
+                        </control>''' % (round(ox + left * scale), round(oy + top * scale), max(1, round(rw * scale)),
+                                         max(1, round(rh * scale)), folder, FRAME_MS, house, route, way)
+    match = visible(kind % 'match')
+    size = h * 9 // 20
+    out += image(6, 6, w, h, 'colors/white.png', 'card_landscape_mask.png', match, ' colordiffuse="FF1C2027"')
+    for left, n in ((6 + w // 4 - size // 2, 1), (6 + w * 3 // 4 - size // 2, 2)):
+        out += '''
+                        <control type="image">
+                            <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
+                            <texture background="true">$INFO[ListItem.Property(home.place.badge%d)]</texture>
+                            <aspectratio>keep</aspectratio>
+                            <visible>%s</visible>
+                        </control>''' % (left, 6 + (h - size) // 2, size, size, n, match)
+    return out + '''
+                        <control type="label">
+                            <left>%d</left><top>6</top><width>%d</width><height>%d</height>
+                            <font>silo_tv_title</font>
+                            <textcolor>%s</textcolor>
+                            <align>center</align><aligny>center</aligny>
+                            <label>$INFO[ListItem.Property(home.place.score)]</label>
+                            <visible>%s</visible>
+                        </control>''' % (6 + w // 3, w // 3, h, TEXT, match)
 
 
 # Sky OS 2.0's tags in a TV page card's caption (KodiConnectForSilo's tv.tag):
