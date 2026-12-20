@@ -1,19 +1,13 @@
 [B]0.68.0[/B]
-• Recents: a new page, the clock left of Home, as on Sky: Pick Up Where You Left Off (catch-up, kept highlights, iPlayer's Continue watching and Silo titles you stopped part-way, each tagged where it comes from), your recent channels and the places you opened, on the weather's sky. Up from the top row brings Resume (Watch, Open), From the beginning and Remove; a Silo title's hero is Home's, with its colour, logo, age rating, cast and quality badges (KodiConnectForSilo 0.72.0). Settings > Home can hide the tab
-• Match centre: Goals in a row, a button after Watch or Watch highlights once the IPTV playlist server keeps the match's goals; they play one after another (KodiConnectForSilo 0.72.0)
-• Multiview: a goal on a tile you aren't listening to shows on it for 20 s: the tile's edge pulses green, and a strip along its foot has GOAL, the scorer and minute, and the score (KodiConnectForSilo 0.72.0)
-• Multiview: the focused tile's frame fades after 15 s without a key press; any key brings it back, and the tile you hear keeps its mark
+• Recents: a new page, the clock left of Home, as on Sky: Pick Up Where You Left Off (catch-up, iPlayer's Continue watching and Silo titles you stopped part-way, each tagged where it comes from), your recent channels and the places you opened. Up from the top row brings Resume (Watch, Open), From the beginning and Remove; a Silo title's hero is Home's, with its colour, logo, age rating, cast and quality badges (KodiConnectForSilo 0.72.0). Settings > Home can hide the tab
 • YouTube screen: choosing a page on its bar no longer leaves that page's first row blank
 • Needs KodiConnectForSilo 0.72.0
 
 [B]0.67.0[/B]
-• Match centre: a finished match's button reads Watch highlights when the IPTV playlist server kept the match's highlights, and plays them (KodiConnectForSilo 0.71.0)
 • Sports page and Sports Hub: Results hold your team's whole season, newest first, without friendlies (were the last 6 of every followed team) (KodiConnectForSilo 0.71.0)
 • Needs KodiConnectForSilo 0.71.0
 
 [B]0.66.0[/B]
-• Live TV's overlay: a Multiview button between Guide and Options starts Multiview from the channel playing: the channel list opens with it ticked, and Done puts it big with its sound (KodiConnectForSilo 0.70.0). Hidden while a Multiview tile plays full screen
-• Live TV's Menu on a programme on now offers Watch in Multiview, which does the same (KodiConnectForSilo 0.70.0)
 • TV guide: Menu's panel and Kodi's own menu answer the remote again; since 0.63.0 the guide's restart-row timer kept taking their focus, so Down and OK did nothing
 • The browse pages' focus timers and the list view's text autoscroll now wait while a dialog is open, as they were meant to
 • Needs KodiConnectForSilo 0.70.0
@@ -24,9 +18,7 @@
 • Needs KodiConnectForSilo 0.69.0
 
 [B]0.64.0[/B]
-• Multiview: the focused tile's logo shows for 3 s after a key press, then fades, so it no longer covers the channel's score and clock
-• Multiview's Spotlight: moving to a small tile only brings its sound; OK makes it the big one, OK on the big one plays it full screen (KodiConnectForSilo 0.68.0)
-• A review of the whole skin: with the add-on's review Kodi uses about 50 MB less memory (soft weather skies at half size, fewer and smaller textures, the match centre built from 803 controls, was 1373); 74 images nothing used are gone and the release zip is 8.4 MB, was 11.5 MB
+• A review of the whole skin: with the add-on's review Kodi uses about 50 MB less memory (fewer and smaller textures, the match centre built from 803 controls, was 1373); 74 images nothing used are gone and the release zip is 8.4 MB, was 11.5 MB
 • Info page: the remote reaches Audio and Subtitles, and Up from a lower row no longer skips the row above
 • Browse: box sets are grouped only in the plain films browse (a genre page or Unwatched no longer loses a set's films), and the list view shows a box set as the set, with its film count
 • Requests: Search to request opens the search page, which asks for the words
@@ -35,34 +27,23 @@
 • Needs KodiConnectForSilo 0.68.0
 
 [B]0.63.0[/B]
-• Home page: the weather now as its background, a drawn sky by day or night (clear, cloud, rain, storm, snow, fog)
-• Home page: a drawn house in the middle with moving lines for the power flowing now, from the panels, the battery or the grid, to the heat pump and the car; tiles each side for solar, the home, heating, the car, what Predbat does now and next, the battery and the grid (Predbat's plan chart is gone)
-• Cameras page: the same sky behind the cameras, their tiles rounded over it (with the camera server's update)
-• Cameras page: a strip under the cameras: the weather, the front door's lock (amber unless locked), the doorbell's last ring, the last person seen and the last motion
+• Fixes and internal changes
 • Needs KodiConnectForSilo 0.67.0
 
 [B]0.62.0[/B]
-• Multiview: Menu or a long OK on a tile opens its own list: Full screen, Remove this channel, or another channel for that tile only (the others keep playing)
-• Multiview: a Live now button next to Channels ticks the live matches on now, your team's first; Spotlight with your team big when they're playing
-• Multiview: a tile whose stream drops shows its logo and Reconnecting… and comes back by itself (with the IPTV playlist server's update)
-• Multiview's channel list and tile menu on Live TV's glass, the focused row raised as in the mini guide
+• Fixes and internal changes
 • Needs KodiConnectForSilo 0.65.0
 
 [B]0.61.0[/B]
-• Multiview's Spotlight is picture-in-picture: the big channel fills the screen and the others sit small over its right edge, with a dark edge each (before, black bands above and below). Needs the IPTV playlist server's update
-• OK on a small Spotlight tile makes it the big one; OK on the big tile plays it full screen
-• No focus frame on Spotlight's big tile: its sound mark shows it's the one you're on
-• The TV page's Multiview button shows only when Live TV comes from the IPTV playlist server with Multiview (KodiConnectForSilo 0.64.0)
+• Fixes and internal changes
 
 [B]0.60.0[/B]
-• TV page: a Multiview button after Sports opens a page with 2 to 4 TV channels at once: side by side (a grid of 4) or Spotlight (one big, the rest down the side); the focused tile shows its channel's logo top left and the sound follows it
-• Multiview's Channels: every TV channel with what's on now and a tick on each chosen one; it stops at the IPTV account's connections and says so
-• OK on a tile plays that channel full screen; Back returns to Multiview
-• Needs KodiConnectForSilo 0.62.0 and the IPTV playlist server's Multiview
+• Fixes and internal changes
+• Needs KodiConnectForSilo 0.62.0
 
 [B]0.59.0[/B]
-• Home: the bar's house button opens a full-screen page in place of the side panel: battery, Predbat's action now and next, today's bill, Predbat's plan as a chart (Charge blue, Hold grey, Export purple) with each time's forecast, power now, used today, heating and hot water, and the car; the weather beside the clock; alerts in amber
-• Needs KodiConnectForSilo 0.61.0 and its camera server's plan chart
+• Fixes and internal changes
+• Needs KodiConnectForSilo 0.61.0
 
 [B]0.58.1[/B]
 • Home: Continue Watching's YouTube badge is gone (KodiConnectForSilo 0.60.1 takes YouTube out of the row)
@@ -71,7 +52,6 @@
 
 [B]0.58.0[/B]
 • Home: Continue Watching cards from BBC iPlayer and YouTube carry their service's badge (KodiConnectForSilo 0.60.0 merges them into the row)
-• Home panel: a house button on the bar, beside Cameras, opens a panel with the battery, power use and price, today's cost, hot water, outside, free electricity and the car (shown when KodiConnectForSilo's camera server has the house's values)
 • Bar: centred in the room left of the clock, so a full bar no longer runs under the time
 • Home: a row scrolled along before opening YouTube showed no cards when you came back with the bar; it's drawn again
 • Needs KodiConnectForSilo 0.60.0
@@ -115,8 +95,7 @@
 • Search says Series for its TV row; the person page lines up 88 px from the left like every other page
 
 [B]0.53.0[/B]
-• Cameras: a camera button in the bar, before Settings, opens every camera live at once, as the Home app on Apple TV does; OK watches one full screen and Back returns to its tile. Needs KodiConnectForSilo 0.55.0 with a camera server set
-• Doorbell: when the doorbell rings, a panel top right shows who's at the door over whatever is on; Watch live plays it, and what you were watching carries on afterwards
+• Fixes and internal changes
 
 [B]0.52.0[/B]
 • Info page: Back returns to the page you came from, with the card you picked focused again (More Like This, a box set's films, an episode's Show, a person's titles), instead of going Home. Needs KodiConnectForSilo 0.54.0
@@ -313,8 +292,7 @@
 • Needs KodiConnectForSilo 0.37.0
 
 [B]0.28.0[/B]
-• TV guide: the Restart row has room for 24 programmes, so every channel's fits (Premier Sports and Freeview too)
-• TV page: room for six channel groups, so the Match day row still shows next to Premier Sports and Freeview
+• TV guide: the Restart row has room for 24 programmes, so every channel's fits
 • Needs KodiConnectForSilo 0.36.0
 
 [B]0.27.0[/B]
@@ -385,7 +363,7 @@
 • TV page: Recent channels, then a row for each of the guide's groups
 
 [B]0.17.0[/B]
-• TV: the channel's logo above the hero's title; with the playlist's programme pictures (Sky's), the hero and cards show the programme
+• TV: the channel's logo above the hero's title; with programme pictures in the guide, the hero and cards show the programme
 • TV guide: the focused programme's picture in the box beside it, rather than the channel's logo
 • Mini guide: a dark band behind its details and hint, so they read over any picture
 • Every pill (buttons, OK to watch, chips) is a clean capsule at its own height; the smaller ones had lumpy ends

@@ -36,10 +36,9 @@ Community project: not made or endorsed by the Silo team.
 - **Live TV** in Silo's look, after Sky Stream's: the TV guide (the playing channel marked ▶, Restart what's on now), the banner (Left/Right step through a channel's programmes), the OK screen (what's on, with the playback buttons), catch-up, and Left/Right with no banner for the recent channels, the one watched before selected.
 - **TV page** (with Live TV channels): On now, Live sport now and My teams as rows, with the channel you last
   watched playing behind the page and following the card you rest on; Watch and Guide where Play sits.
-- **Recents** (the clock left of Home, as Sky's): Pick Up Where You Left Off (catch-up, kept highlights, iPlayer's
-  Continue watching and Silo titles you stopped part-way, newest first, each tagged where it comes from), your
-  recent channels and the places you opened (Match centre, Sports, Multiview, Cameras, Home, YouTube: on the
-  weather's sky, as the Home and Cameras pages). A Silo title's hero is Home's (its colour, logo, age rating,
+- **Recents** (the clock left of Home, as Sky's): Pick Up Where You Left Off (catch-up, iPlayer's Continue watching
+  and Silo titles you stopped part-way, newest first, each tagged where it comes from), your recent channels and
+  the places you opened (Match centre, Sports, YouTube). A Silo title's hero is Home's (its colour, logo, age rating,
   cast and quality badges); the others' say when they were last watched or opened. Up from the top row brings
   Resume, From the beginning and Remove, as Home's Play and More info.
 - Silo-style menus, dialogs, keyboard, notifications and settings; **Inter** throughout, as the Silo apps use.
