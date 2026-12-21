@@ -124,8 +124,9 @@ PAGE_FIELDS['recents'] = ('type', 'dbid', 'dismiss', 'card.title', 'card.sub', '
                           'art.clearlogo', 'mpaa', 'badge1', 'badge2', 'badge3', 'dv', 'rating.imdb', 'rating.tmdb',
                           'rating.rtcritic', 'tv.play', 'tv.logo', 'tv.recent', 'tv.tag', 'tv.icon', 'recents.verb',
                           'recents.start', 'recents.remove',
-                          # A place's own preview (recents.py place_preview, place_previews here).
-                          'place.kind', 'place.badge1', 'place.badge2', 'place.score')
+                          # A place's own preview (recents.py place_preview, place_previews here), and
+                          # hero.kind 'house': the Home page's house as the hero's picture (house_hero).
+                          'place.kind', 'place.badge1', 'place.badge2', 'place.score', 'hero.kind')
 # Pages drawn as the TV page: its cards (LANDSCAPE_TV), the channel's logo
 # above a smaller title, and their own buttons under the hero.
 TV_LOOK_PAGES = ('tv', 'recents')
@@ -491,11 +492,9 @@ def tv_logo(card, near=None):
 
 
 def place_previews(card, near=None):
-    """A Recents place's own preview (KodiConnectForSilo's place.kind):
-    'house', the Home page's house and its power flows as they run now
-    (build_house.py's, scaled into the card, on the place's tile); 'match',
-    the two sides' badges and the score on the place's tile."""
-    from house_layout import CABLE_BOX, CAR_BOX, CAR_PICTURE_BOX, FRAME_MS, PIC_W, ROUTES, WAYS, route_box
+    """A Recents place's own preview (KodiConnectForSilo's place.kind): 'match',
+    the two sides' badges and the score on the place's tile. (The Home place's
+    house is the hero's picture: house_hero.)"""
     w, h = card['width'], card['height']
     kind = 'String.IsEqual(ListItem.Property(home.place.kind),%s)'
 
@@ -511,48 +510,7 @@ def place_previews(card, near=None):
                             <visible>%s</visible>
                         </control>''' % (left, top, width, height, mask, colour, texture, condition)
     out = '''
-                        <!-- A Recents place's preview: the house, or a match. -->'''
-    # The house: its picture rows (89..793 of build_house.py's frame) fitted to the card's height, centred.
-    scale = (h - 16) / 704.0
-    ox, oy = 6 + (w - PIC_W * scale) / 2, 6 + 8 - 89 * scale
-    house = visible(kind % 'house')
-    out += image(6, 6, w, h, 'silo/place_tile.png', 'card_landscape_mask.png', house,
-                 ' colordiffuse="$INFO[ListItem.Property(home.tint)]"')
-    out += '''
-                        <control type="image">
-                            <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
-                            <texture>silo/house/house.png</texture>
-                            <visible>%s</visible>
-                        </control>''' % (round(ox), round(oy + 89 * scale), round(PIC_W * scale), h - 16, house)
-    # The car on its drive and the charger's cable, as on the Home page (build_house.py's car()).
-    picture = 'Window(Home).Property(silokodi.house.car.picture)'
-    for (left, top, rw, rh), texture, condition in (
-            (CAR_PICTURE_BOX, '<texture flipx="true" background="true">$INFO[%s]</texture>' % picture,
-             '!String.IsEmpty(%s)' % picture),
-            (CAR_BOX, '<texture>silo/house/car.png</texture>', 'String.IsEmpty(%s)' % picture),
-            (CABLE_BOX, '<texture>silo/house/cable.png</texture>', '')):
-        out += '''
-                        <control type="image">
-                            <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
-                            <aspectratio>stretch</aspectratio>
-                            %s
-                            <visible>%s</visible>
-                        </control>''' % (round(ox + left * scale), round(oy + top * scale), max(1, round(rw * scale)),
-                                         max(1, round(rh * scale)), texture, visible(kind % 'house', condition))
-    for route, ways in WAYS.items():
-        left, top, rw, rh = route_box(ROUTES[route])
-        for way, (folder, _colour, _backwards) in ways.items():
-            out += '''
-                        <control type="multiimage">
-                            <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
-                            <imagepath>silo/house/%s/</imagepath>
-                            <timeperimage>%d</timeperimage>
-                            <fadetime>0</fadetime>
-                            <loop>yes</loop>
-                            <aspectratio>stretch</aspectratio>
-                            <visible>%s + String.IsEqual(Window(Home).Property(silokodi.house.flow.%s),%s)</visible>
-                        </control>''' % (round(ox + left * scale), round(oy + top * scale), max(1, round(rw * scale)),
-                                         max(1, round(rh * scale)), folder, FRAME_MS, house, route, way)
+                        <!-- A Recents place's preview: a match. -->'''
     match = visible(kind % 'match')
     # The badges near the sides, the score whole between them ('2 – 1' in silo_osd_title: about 100 px).
     size, centre = h * 2 // 5, w * 19 // 100
@@ -2291,11 +2249,76 @@ def recents_variables():
     Open), and whether its From the beginning shows."""
     return ('    <variable name="SiloRecentsVerb">\n%s    </variable>\n'
             '    <expression name="HasSiloRecentsStart">%s</expression>\n'
-            '    <expression name="IsSiloRecentsTitle">%s + [%s]</expression>\n' % (
+            '    <expression name="IsSiloRecentsTitle">%s + [%s]</expression>\n'
+            '    <expression name="IsSiloHouseHero">%s + [%s]</expression>\n' % (
                 ''.join('        <value condition="%s">$INFO[%s]</value>\n' % (c, info)
                         for c, info in recents_card('recents.verb')),
                 ' | '.join('[%s]' % c for c, _ in recents_card('recents.start')),
-                RECENTS_PAGE, ' | '.join('[%s]' % c for c, _ in recents_card('dbid'))))
+                RECENTS_PAGE, ' | '.join('[%s]' % c for c, _ in recents_card('dbid')),
+                RECENTS_PAGE, ' | '.join('[%s + String.IsEqual(%s,house)]' % (c, info)
+                                         for c, info in recents_card('hero.kind'))))
+
+
+# The Home place's hero (house_hero): the Home page's picture at this scale, its right edge at the safe
+# margin and its rows (89..793 of build_house.py's frame) from HOUSE_HERO_TOP, clear of the bar and the rows.
+HOUSE_HERO_SCALE, HOUSE_HERO_TOP = 0.637, 120
+
+
+def house_picture(ox, oy, scale, condition, indent):
+    """The Home page's picture (build_house.py's, without the lines to its tiles: house_alone.png), the car
+    on its drive (the add-on's picture of it, else the drawn one), the charger's cable and the power's moving
+    dots as they run now, scaled by scale with the picture's top left at ox, oy."""
+    from house_layout import CABLE_BOX, CAR_BOX, CAR_PICTURE_BOX, FRAME_MS, PIC_W, ROUTES, WAYS, route_box
+
+    def at(left, top, width, height):
+        return (round(ox + left * scale), round(oy + top * scale), max(1, round(width * scale)),
+                max(1, round(height * scale)))
+
+    def image(box, texture, shown):
+        return '''
+%(i)s<control type="image">
+%(i)s    <left>%(l)d</left><top>%(t)d</top><width>%(w)d</width><height>%(h)d</height>
+%(i)s    <aspectratio>stretch</aspectratio>
+%(i)s    %(texture)s
+%(i)s    <visible>%(shown)s</visible>
+%(i)s</control>''' % dict(zip('ltwh', at(*box)), i=indent, texture=texture, shown=shown)
+
+    picture = 'Window(Home).Property(silokodi.house.car.picture)'
+    out = image((0, 89, PIC_W, 704), '<texture>silo/house/house_alone.png</texture>', condition)
+    out += image(CAR_PICTURE_BOX, '<texture flipx="true" background="true">$INFO[%s]</texture>' % picture,
+                 '%s + !String.IsEmpty(%s)' % (condition, picture))
+    out += image(CAR_BOX, '<texture>silo/house/car.png</texture>', '%s + String.IsEmpty(%s)' % (condition, picture))
+    out += image(CABLE_BOX, '<texture>silo/house/cable.png</texture>', condition)
+    for route, ways in WAYS.items():
+        left, top, width, height = at(*route_box(ROUTES[route]))
+        for way, (folder, _colour, _backwards) in ways.items():
+            out += '''
+%(i)s<control type="multiimage">
+%(i)s    <left>%(l)d</left><top>%(t)d</top><width>%(w)d</width><height>%(h)d</height>
+%(i)s    <imagepath>silo/house/%(folder)s/</imagepath>
+%(i)s    <timeperimage>%(ms)d</timeperimage>
+%(i)s    <fadetime>0</fadetime>
+%(i)s    <loop>yes</loop>
+%(i)s    <aspectratio>stretch</aspectratio>
+%(i)s    <visible>%(c)s + String.IsEqual(Window(Home).Property(silokodi.house.flow.%(route)s),%(way)s)</visible>
+%(i)s</control>''' % {'i': indent, 'l': left, 't': top, 'w': width, 'h': height, 'folder': folder, 'ms': FRAME_MS,
+                      'c': condition, 'route': route, 'way': way}
+    return out
+
+
+def house_hero():
+    """The Home place's hero on Recents (its card's hero.kind 'house'): the Home page's house, with its car
+    and its power flowing, where a title's backdrop would be."""
+    from house_layout import PIC_W
+    scale = HOUSE_HERO_SCALE
+    ox, oy = 1920 - SAFE_X - PIC_W * scale, HOUSE_HERO_TOP - 89 * scale
+    return '''
+        <!-- The Home place's hero: the Home page's house (house_hero). -->
+        <control type="group">
+            <visible>$EXP[IsSiloHouseHero] + !Container.Scrolling + !Container.OnNext + !Container.OnPrevious</visible>
+            <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
+            <animation effect="fade" start="0" end="100" time="320">Visible</animation>%s
+        </control>''' % house_picture(ox, oy, scale, 'true', '            ')
 
 
 def hero_buttons():
@@ -2700,6 +2723,7 @@ def build():
             <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
                        pulse="true" condition="!Skin.HasSetting(SkylineNoDrift)">Conditional</animation>
         </control>
+%(house_hero)s
 
         <!-- Marquee: never focusable; follows whichever card has focus (on
              Home, its first card until a row has focus). -->
@@ -2949,7 +2973,8 @@ def build():
            '<width>auto</width><height>34</height>', '<top>3</top><width>auto</width><height>34</height>', 1),
        'hero_buttons': HERO_BUTTONS, 'hero_buttons_xml': hero_buttons(), 'tv_hero': tv_hero() + recents_hero(),
        'tv_playing': TV_PLAYING, 'tv_page': TV_LOOK, 'tv_only': TV_PAGE, 'recents_buttons': RECENTS_BUTTONS,
-       'quality_badges': ''.join(hero_badge('$VAR[SiloBadge%d]' % n, 36) for n in (1, 2, 3))}
+       'quality_badges': ''.join(hero_badge('$VAR[SiloBadge%d]' % n, 36) for n in (1, 2, 3)),
+       'house_hero': house_hero()}
 
 
 # The hero and marquee read from the row that last had focus (silo.row), so
