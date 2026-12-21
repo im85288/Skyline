@@ -1,3 +1,8 @@
+[B]0.70.0[/B]
+• Recents: YouTube's card has the first video in your Recommended shelf behind the page while it has focus (KodiConnectForSilo 0.76.0)
+• Fixes and internal changes
+• Needs KodiConnectForSilo 0.76.0
+
 [B]0.69.0[/B]
 • Recents: each place's card is its icon on a tile of the place's own colour, which also tints the page; a match centre's card shows both sides' badges and the score, and a place's picture sits behind the page while its card has focus (KodiConnectForSilo 0.75.0)
 • Cards: no dark square corners round a card that draws its own picture
