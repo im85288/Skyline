@@ -90,11 +90,22 @@
                        pulse="true" condition="!Skin.HasSetting(SkylineNoDrift)">Conditional</animation>
         </control>
 
-        <!-- The Home place's hero: the Home page's house (house_hero). -->
+        <!-- The Home place's hero: the Home page's picture (house_hero). -->
         <control type="group">
             <visible>$EXP[IsSiloHouseHero] + !Container.Scrolling + !Container.OnNext + !Container.OnPrevious</visible>
             <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
             <animation effect="fade" start="0" end="100" time="320">Visible</animation>
+            <!-- Where the backdrop is, as it is: 16:9, fading left and down, drifting. -->
+            <control type="image">
+                <left>576</left><top>0</top>
+                <width>1344</width><height>756</height>
+                <aspectratio>stretch</aspectratio>
+                <fadetime>600</fadetime>
+                <texture background="true" colordiffuse="FF737373" diffuse="silo/hero_mask.png">$INFO[Window(Home).Property(silokodi.house.sky),silo/sky/,.jpg]</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.sky))</visible>
+                <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
+                           pulse="true" condition="!Skin.HasSetting(SkylineNoDrift)">Conditional</animation>
+            </control>
             <control type="image">
                 <left>1271</left><top>120</top><width>561</width><height>448</height>
                 <aspectratio>stretch</aspectratio>

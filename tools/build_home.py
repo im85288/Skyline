@@ -2262,6 +2262,7 @@ def recents_variables():
 # The Home place's hero (house_hero): the Home page's picture at this scale, its right edge at the safe
 # margin and its rows (89..793 of build_house.py's frame) from HOUSE_HERO_TOP, clear of the bar and the rows.
 HOUSE_HERO_SCALE, HOUSE_HERO_TOP = 0.637, 120
+HOUSE_HERO_DIM = 'FF737373'  # the sky at 45%: build_house.py's veil (55% black), the house in front stands out
 
 
 def house_picture(ox, oy, scale, condition, indent):
@@ -2307,18 +2308,31 @@ def house_picture(ox, oy, scale, condition, indent):
 
 
 def house_hero():
-    """The Home place's hero on Recents (its card's hero.kind 'house'): the Home page's house, with its car
-    and its power flowing, where a title's backdrop would be."""
+    """The Home place's hero on Recents (its card's hero.kind 'house'): the Home page's picture as the backdrop
+    a title's would be, its sky (the weather now, build_house.py's, dimmed as its veil does) fading left and
+    down as a backdrop does and drifting with it, the house in front with its car and its power flowing."""
     from house_layout import PIC_W
     scale = HOUSE_HERO_SCALE
     ox, oy = 1920 - SAFE_X - PIC_W * scale, HOUSE_HERO_TOP - 89 * scale
+    sky = 'Window(Home).Property(silokodi.house.sky)'
     return '''
-        <!-- The Home place's hero: the Home page's house (house_hero). -->
+        <!-- The Home place's hero: the Home page's picture (house_hero). -->
         <control type="group">
             <visible>$EXP[IsSiloHouseHero] + !Container.Scrolling + !Container.OnNext + !Container.OnPrevious</visible>
             <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
-            <animation effect="fade" start="0" end="100" time="320">Visible</animation>%s
-        </control>''' % house_picture(ox, oy, scale, 'true', '            ')
+            <animation effect="fade" start="0" end="100" time="320">Visible</animation>
+            <!-- Where the backdrop is, as it is: 16:9, fading left and down, drifting. -->
+            <control type="image">
+                <left>576</left><top>0</top>
+                <width>1344</width><height>756</height>
+                <aspectratio>stretch</aspectratio>
+                <fadetime>600</fadetime>
+                <texture background="true" colordiffuse="%(dim)s" diffuse="silo/hero_mask.png">$INFO[%(sky)s,silo/sky/,.jpg]</texture>
+                <visible>!String.IsEmpty(%(sky)s)</visible>
+                <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
+                           pulse="true" condition="!Skin.HasSetting(SkylineNoDrift)">Conditional</animation>
+            </control>%(house)s
+        </control>''' % {'sky': sky, 'dim': HOUSE_HERO_DIM, 'house': house_picture(ox, oy, scale, 'true', '            ')}
 
 
 def hero_buttons():
