@@ -36,9 +36,9 @@ def place(point):
 CONNECTORS = {
     'solar': ('left', 0, 250, (372, 330)),
     'home': ('left', 1, 220, (318, 500)),
-    'heating': ('left', 2, 110, (205, 612)),
-    'car': ('left', 3, 40, (150, 716)),
-    'battery': ('right', 2, 760, (668, 572)),
+    'heating': ('left', 2, 110, (212, 642)),
+    'car': ('left', 3, 40, (170, 729)),
+    'battery': ('right', 2, 760, (647, 636)),
     'grid': ('right', 3, 850, (760, 640)),
 }
 
@@ -54,12 +54,36 @@ def connector(name):
 # listed in scene coordinates from the source into the house; 'out' plays them the other way.
 SCENE_ROUTES = {
     'solar': [(450, 372), (450, 566)],
-    'battery': [(624, 668), (492, 668)],
+    'battery': [(630, 668), (492, 668)],
     'grid': [(692, 400), (650, 446), (612, 466)],
-    'heat': [(330, 652), (262, 652)],               # the house to the heat pump
-    'car': [(318, 664), (306, 700), (280, 738)],    # the house's charger to the car
+    'heat': [(330, 664), (254, 664)],               # the house to the heat pump
+    'car': [(318, 664), (302, 710), (240, 754)],    # the house's charger, along its cable, to the car's flap
 }
 ROUTES = {name: [tuple(int(round(v)) for v in place(p)) for p in points] for name, points in SCENE_ROUTES.items()}
+
+# The car on the drive is the add-on's picture of it (house.car.picture) when there is one: side on, 640x360,
+# facing left, its wheels on row 267 and the car from x 69 to 565. car_point() puts a point of that picture in
+# the scene, mirrored so the car faces the charger. With no picture, a drawing traced from one stands in
+# (media/silo/house/car.png, CAR_BOX). The charger's cable (cable.png, CABLE_BOX) lies over either.
+CAR_K = 212 / 496.0
+
+
+def car_point(x, y):
+    """A point of the car's picture, in scene coordinates."""
+    return 86 + (565 - x) * CAR_K, 792 - (267 - y) * CAR_K
+
+
+def picture_box(top_left, bottom_right):
+    """(left, top, width, height) in the picture of two scene corners, whichever way round."""
+    (a, b), (c, d) = place(top_left), place(bottom_right)
+    left, top = min(a, c), min(b, d)
+    return int(round(left)), int(round(top)), int(round(abs(c - a))), int(round(abs(d - b)))
+
+
+CAR_PICTURE_BOX = picture_box(car_point(640, 0), car_point(0, 360))
+CAR_BOX = (0, 698, 262, 96)
+CABLE = [(318, 660), (304, 708), (240, 754)]
+CABLE_BOX = (182, 618, 106, 124)
 ROUTE_COLOURS = {'solar': (245, 196, 81), 'battery': (52, 211, 153), 'grid-in': (161, 161, 170),
                  'grid-out': (192, 132, 252), 'heat': (251, 146, 60), 'car': (94, 234, 212)}
 DOT_R, DOT_STEP, FRAMES, FRAME_MS = 5, 26, 8, 70

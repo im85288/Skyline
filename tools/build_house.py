@@ -18,8 +18,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from house_layout import (FRAME_MS, GAP, PIC_W, PIC_X, PIC_Y, ROUTES, TILE_H, TILE_W, TOP,  # noqa: E402
-                          WAYS, route_box)
+from house_layout import (CABLE_BOX, CAR_BOX, CAR_PICTURE_BOX, FRAME_MS, GAP, PIC_W, PIC_X, PIC_Y,  # noqa: E402
+                          ROUTES, TILE_H, TILE_W, TOP, WAYS, route_box)
 from skyline_common import HINT_DIM, ROOT, SAFE_X, TEXT, TEXT_DIM, write_section  # noqa: E402
 
 PAGE = 1178
@@ -158,9 +158,32 @@ def tiles():
     return left + right
 
 
+def car():
+    """The car on the drive: the add-on's picture of it (house.car.picture, side on and facing left), turned
+    to face the charger; with none, a drawn one stands in. The charger's cable lies over either."""
+    picture = prop('car.picture')
+    left, top, w, h = CAR_PICTURE_BOX
+    out = '''
+                <control type="image">
+                    <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
+                    <aspectratio>stretch</aspectratio>
+                    <texture flipx="true" background="true">$INFO[%s]</texture>
+                    <visible>!String.IsEmpty(%s)</visible>
+                </control>''' % (left, top, w, h, picture, picture)
+    for name, (left, top, w, h), condition in (('car', CAR_BOX, 'String.IsEmpty(%s)' % picture),
+                                               ('cable', CABLE_BOX, '')):
+        out += '''
+                <control type="image">
+                    <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
+                    <texture>silo/house/%s.png</texture>%s
+                </control>''' % (left, top, w, h, name,
+                                 '\n                    <visible>%s</visible>' % condition if condition else '')
+    return out
+
+
 def house():
-    """The drawn house, and over it each route's moving dots while power flows that way (house.flow.<route>
-    is 'in' or 'out'): a few frames played in a loop."""
+    """The drawn house with the car on its drive, and over them each route's moving dots while power flows
+    that way (house.flow.<route> is 'in' or 'out'): a few frames played in a loop."""
     flows = ''
     for route, ways in WAYS.items():
         left, top, w, h = route_box(ROUTES[route])
@@ -183,8 +206,8 @@ def house():
                     <!-- Only the picture's rows (make_house.py's HOUSE_TOP, HOUSE_H): clear above and below. -->
                     <top>89</top><width>%d</width><height>704</height>
                     <texture>silo/house/house.png</texture>
-                </control>%s
-            </control>''' % (PIC_X, PIC_Y, PIC_W, flows)
+                </control>%s%s
+            </control>''' % (PIC_X, PIC_Y, PIC_W, car(), flows)
 
 
 def sky_group(condition):

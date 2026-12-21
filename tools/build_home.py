@@ -495,7 +495,7 @@ def place_previews(card, near=None):
     'house', the Home page's house and its power flows as they run now
     (build_house.py's, scaled into the card, on the place's tile); 'match',
     the two sides' badges and the score on the place's tile."""
-    from house_layout import FRAME_MS, PIC_W, ROUTES, WAYS, route_box
+    from house_layout import CABLE_BOX, CAR_BOX, CAR_PICTURE_BOX, FRAME_MS, PIC_W, ROUTES, WAYS, route_box
     w, h = card['width'], card['height']
     kind = 'String.IsEqual(ListItem.Property(home.place.kind),%s)'
 
@@ -524,6 +524,21 @@ def place_previews(card, near=None):
                             <texture>silo/house/house.png</texture>
                             <visible>%s</visible>
                         </control>''' % (round(ox), round(oy + 89 * scale), round(PIC_W * scale), h - 16, house)
+    # The car on its drive and the charger's cable, as on the Home page (build_house.py's car()).
+    picture = 'Window(Home).Property(silokodi.house.car.picture)'
+    for (left, top, rw, rh), texture, condition in (
+            (CAR_PICTURE_BOX, '<texture flipx="true" background="true">$INFO[%s]</texture>' % picture,
+             '!String.IsEmpty(%s)' % picture),
+            (CAR_BOX, '<texture>silo/house/car.png</texture>', 'String.IsEmpty(%s)' % picture),
+            (CABLE_BOX, '<texture>silo/house/cable.png</texture>', '')):
+        out += '''
+                        <control type="image">
+                            <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
+                            <aspectratio>stretch</aspectratio>
+                            %s
+                            <visible>%s</visible>
+                        </control>''' % (round(ox + left * scale), round(oy + top * scale), max(1, round(rw * scale)),
+                                         max(1, round(rh * scale)), texture, visible(kind % 'house', condition))
     for route, ways in WAYS.items():
         left, top, rw, rh = route_box(ROUTES[route])
         for way, (folder, _colour, _backwards) in ways.items():

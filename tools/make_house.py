@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Draw the Home page's house (media/silo/house/house.png) and its moving power flows
-(media/silo/house/<route>-<way>/0..7.png), from tools/house_layout.py's coordinates:
+"""Draw the Home page's house (media/silo/house/house.png), its moving power flows
+(media/silo/house/<route>-<way>/0..7.png), the car that stands in when the add-on has no picture of
+the car (car.png) and the charger's cable (cable.png), from tools/house_layout.py's coordinates:
 
     uv run --with pillow python3 tools/make_house.py
 
-A flat picture in the skin's style: a house with solar panels on its roof, the battery on its
-right wall, the heat pump and the car on its left, the grid's pylon on the right, on a glass
-disc. The thin lines run from each tile beside it to its part of the picture. Drawn at twice the
-size and scaled down, so the edges are smooth.
+A flat picture in the skin's style: a house with solar panels on its roof, the battery standing at
+its right, the heat pump and the charger on its left, the grid's pylon on the right, on a glass
+disc; the car on the drive is drawn over it by the page. The battery and the heat pump keep their
+real proportions against the house. The thin lines run from each tile beside it to its part of the
+picture. Drawn at twice the size and scaled down, so the edges are smooth.
 """
 import math
 import os
@@ -17,8 +19,8 @@ import sys
 from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from house_layout import (CONNECTORS, DOT_R, DOT_STEP, FRAMES, PIC_H, PIC_W, ROUTE_COLOURS, ROUTES,  # noqa: E402
-                          SCENE_K, WAYS, connector, place, route_box)
+from house_layout import (CABLE, CABLE_BOX, CAR_BOX, CONNECTORS, DOT_R, DOT_STEP, FRAMES, PIC_H, PIC_W,  # noqa: E402
+                          ROUTE_COLOURS, ROUTES, SCENE_K, WAYS, car_point, connector, place, route_box)
 from skyline_common import ROOT  # noqa: E402
 
 OUT = os.path.join(ROOT, 'media', 'silo', 'house')
@@ -36,6 +38,91 @@ def sc(points):
 def box(d, x0, y0, x1, y1, fill, r=0, outline=None, width=1):
     (a, b), (c, e) = sc([(x0, y0), (x1, y1)])
     d.rounded_rectangle((a, b, c, e), radius=r * S * SCENE_K, fill=fill, outline=outline, width=width * S)
+
+
+def circle(d, cx, cy, r, fill=None, outline=None, width=1):
+    (a, b), (c, e) = sc([(cx - r, cy - r), (cx + r, cy + r)])
+    d.ellipse((a, b, c, e), fill=fill, outline=outline, width=max(1, int(width * S)))
+
+
+def battery(d):
+    """The home battery standing right of the house: white and upright with rounded, softly shaded edges,
+    the dark edge at its right carrying its status light."""
+    x0, y0, x1, y1 = 630, 636, 664, 690
+    box(d, x1 - 6, y0 + 1.5, x1 + 1, y1 - 1, (58, 62, 70, 255), r=4)
+    box(d, x0, y0, x1 - 2, y1, (241, 242, 245, 255), r=5, outline=(192, 197, 204, 255), width=1)
+    d.line(sc([(x0 + 4, y0 + 2.6), (x1 - 7, y0 + 2.6)]), fill=(252, 252, 253, 255), width=1 * S)
+    d.line(sc([(x0 + 4, y1 - 3.5), (x1 - 7, y1 - 3.5)]), fill=(224, 226, 231, 255), width=2 * S)
+    d.line(sc([(x1 - 0.6, y0 + 14), (x1 - 0.6, y0 + 30)]), fill=(52, 211, 153, 255), width=2 * S)
+
+
+def heat_pump(d):
+    """The heat pump on its feet left of the house, wider than tall: a white case, a dark slatted front,
+    one round fan behind a ringed grille and a small badge."""
+    x0, y0, x1, y1 = 188, 642, 252, 686
+    for fx in (x0 + 7, x1 - 15):
+        box(d, fx, y1 - 1, fx + 8, 690, (60, 64, 72, 255), r=1)
+    box(d, x0, y0, x1, y1, (232, 234, 238, 255), r=3, outline=(165, 171, 180, 255), width=1)
+    box(d, x0 + 2.5, y0 + 3, x1 - 2.5, y1 - 5, (50, 54, 60, 255), r=1.5)
+    y = y0 + 6
+    while y < y1 - 7:
+        d.line(sc([(x0 + 4, y), (x1 - 4, y)]), fill=(70, 75, 83, 255), width=1 * S)
+        y += 3.2
+    cx, cy, r = 212, 663, 16
+    circle(d, cx, cy, r + 1.2, fill=(34, 37, 42, 255))
+    circle(d, cx, cy, r, fill=(18, 20, 24, 255))
+    for k in range(3):  # the blades behind the grille
+        a = 0.3 + k * 2 * math.pi / 3
+        blade = [(cx + 3 * math.cos(a + 1.2), cy + 3 * math.sin(a + 1.2)),
+                 (cx + (r - 2) * math.cos(a - 0.15), cy + (r - 2) * math.sin(a - 0.15)),
+                 (cx + (r - 2) * math.cos(a + 0.45), cy + (r - 2) * math.sin(a + 0.45)),
+                 (cx + 3 * math.cos(a - 0.6), cy + 3 * math.sin(a - 0.6))]
+        d.polygon(sc(blade), fill=(84, 90, 100, 255))
+    for ring in (4.5, 8, 11.5, 15):
+        circle(d, cx, cy, ring, outline=(46, 50, 56, 255), width=1)
+    circle(d, cx, cy, 2.6, fill=(120, 126, 136, 255))
+    box(d, x1 - 12, y0 + 5, x1 - 5, y0 + 7, (236, 238, 240, 255), r=0.8)
+
+
+# The stand-in car: an estate's side traced from a picture like the add-on's (house_layout.car_point),
+# in picture pixels: the roofline from the nose to the tail, the side windows, the wheels' centres.
+CAR_TOP = [(69, 250), (72, 214), (79, 203), (99, 190), (129, 176), (169, 167), (209, 163), (219, 161), (249, 145),
+           (289, 127), (329, 121), (369, 120), (409, 121), (449, 125), (489, 130), (509, 133), (519, 146), (539, 158),
+           (552, 166), (560, 200), (565, 232), (562, 250)]
+CAR_WINDOWS = [(252, 166), (292, 131), (330, 125), (420, 124), (470, 128), (500, 134), (503, 150), (494, 166)]
+CAR_WHEELS = (165, 470)
+CAR_GREEN, CAR_GREEN_DARK = (61, 123, 60, 255), (44, 94, 44, 255)
+
+
+def car():
+    img = Image.new('RGBA', (PIC_W * S, PIC_H * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    P = car_point
+    d.polygon(sc([P(x, y) for x, y in CAR_TOP]), fill=CAR_GREEN)
+    d.polygon(sc([P(70, 236), P(565, 236), P(562, 250), P(69, 250)]), fill=CAR_GREEN_DARK)
+    d.polygon(sc([P(x, y) for x, y in CAR_WINDOWS]), fill=(26, 40, 52, 255))
+    for x in (352, 458):  # the pillars between the windows
+        d.line(sc([P(x, 124), P(x - 2, 166)]), fill=CAR_GREEN, width=3 * S)
+    d.line(sc([P(548, 168), P(556, 176)]), fill=(225, 50, 60, 255), width=3 * S)   # the tail light
+    d.line(sc([P(84, 198), P(100, 192)]), fill=(235, 240, 245, 255), width=3 * S)  # the headlight
+    box(d, *P(214, 178), *P(200, 186), fill=CAR_GREEN_DARK, r=1)                 # the charging flap
+    for wheel in CAR_WHEELS:
+        x, y = P(wheel, 222)
+        circle(d, x, y, 18, fill=(24, 26, 30, 255))
+        circle(d, x, y, 12.5, fill=(196, 200, 206, 255))
+        for k in range(10):
+            a = k * math.pi / 5
+            d.line(sc([(x + 4 * math.cos(a), y + 4 * math.sin(a)), (x + 11.5 * math.cos(a), y + 11.5 * math.sin(a))]),
+                   fill=(110, 114, 122, 255), width=1 * S)
+        box(d, x - 9, y - 9, x - 3, y - 4, (200, 40, 48, 255), r=1)
+        circle(d, x, y, 3.5, fill=(70, 74, 80, 255))
+    return img.resize((PIC_W, PIC_H), Image.LANCZOS)
+
+
+def cable():
+    img = Image.new('RGBA', (PIC_W * S, PIC_H * S), (0, 0, 0, 0))
+    ImageDraw.Draw(img).line(sc(CABLE), fill=(30, 34, 40, 255), width=3 * S, joint='curve')
+    return img.resize((PIC_W, PIC_H), Image.LANCZOS)
 
 
 def house():
@@ -109,36 +196,17 @@ def house():
     d.ellipse(sc([(468, 638), (474, 644)]), fill=(214, 180, 110, 255))
     box(d, 300, 686, 612, 694, (150, 144, 136, 255))
 
-    # The battery on the right wall, with its light.
-    box(d, 626, 556, 668, 690, (238, 240, 243, 255), r=8, outline=(170, 176, 184, 255), width=2)
-    box(d, 644, 574, 650, 620, (52, 211, 153, 255), r=3)
+    # A bush at the house's corner, the battery beside it, the heat pump on the left.
+    circle(d, 608, 685, 12, fill=(58, 110, 72, 255))
+    battery(d)
+    heat_pump(d)
 
-    # The heat pump, left, with its fan.
-    box(d, 186, 606, 262, 690, (229, 231, 235, 255), r=6, outline=(160, 166, 174, 255), width=2)
-    d.ellipse(sc([(196, 618), (244, 666)]), fill=(70, 76, 86, 255))
-    for k in range(3):
-        a = k * 2 * math.pi / 3
-        d.line(sc([(220, 642), (220 + 18 * math.cos(a), 642 + 18 * math.sin(a))]), fill=(150, 156, 166, 255),
-               width=4 * S)
-    d.ellipse(sc([(214, 636), (226, 648)]), fill=(200, 204, 210, 255))
-
-    # The charger on the left wall, and the car on the drive.
+    # The charger on the left wall (its cable and the car are drawn over the picture by the page).
     box(d, 308, 694 - 70, 326, 694 - 36, (40, 46, 56, 255), r=3)
     box(d, 314, 694 - 62, 320, 694 - 56, (94, 234, 212, 255), r=1)
-    body = [(x + 40, y) for x, y in ((56, 772), (60, 748), (92, 736), (132, 714), (196, 710), (232, 724), (252, 744),
-                                      (254, 772))]
-    d.polygon(sc(body), fill=(46, 125, 79, 255))
-    d.polygon(sc([(x + 40, y) for x, y in ((104, 736), (138, 718), (192, 716), (220, 730), (220, 738), (104, 740))]),
-              fill=(26, 40, 52, 255))
-    d.line(sc([(200, 716), (200, 740)]), fill=(46, 125, 79, 255), width=3 * S)
-    for cx in (140, 254):
-        d.ellipse(sc([(cx - 20, 752), (cx + 20, 792)]), fill=(24, 26, 30, 255))
-        d.ellipse(sc([(cx - 10, 762), (cx + 10, 782)]), fill=(150, 156, 166, 255))
-    d.line(sc([(318, 660), (306, 700), (282, 740)]), fill=(30, 34, 40, 255), width=3 * S, joint='curve')
 
-    # Two bushes.
-    for cx, cy, r in ((290, 676, 22), (620, 680, 18)):
-        d.ellipse(sc([(cx - r, cy - r), (cx + r, cy + r)]), fill=(58, 110, 72, 255))
+    # A bush between the heat pump and the house.
+    circle(d, 290, 676, 22, fill=(58, 110, 72, 255))
     return img.resize((PIC_W, PIC_H), Image.LANCZOS)
 
 
@@ -188,6 +256,11 @@ def main():
     box = picture.getchannel('A').getbbox()
     assert HOUSE_TOP < box[1] and box[3] < HOUSE_TOP + HOUSE_H, 'the house now reaches rows %d-%d' % (box[1], box[3])
     picture.crop((0, HOUSE_TOP, picture.width, HOUSE_TOP + HOUSE_H)).save(os.path.join(OUT, 'house.png'), optimize=True)
+    for name, layer, (left, top, w, h) in (('car', car(), CAR_BOX), ('cable', cable(), CABLE_BOX)):
+        box = layer.getchannel('A').getbbox()
+        assert left <= box[0] and top <= box[1] and box[2] <= left + w and box[3] <= top + h, \
+            '%s.png now reaches %s' % (name, box)
+        layer.crop((left, top, left + w, top + h)).save(os.path.join(OUT, name + '.png'), optimize=True)
     for route, ways in WAYS.items():
         for folder, colour, backwards in ways.values():
             flow_frames(route, folder, ROUTE_COLOURS[colour], backwards)
