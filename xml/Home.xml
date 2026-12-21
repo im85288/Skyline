@@ -133,7 +133,7 @@
             <control type="multiimage">
                 <left>1545</left><top>233</top><width>14</width><height>162</height>
                 <imagepath>silo/house/solar-in/</imagepath>
-                <timeperimage>70</timeperimage>
+                <timeperimage>110</timeperimage>
                 <fadetime>0</fadetime>
                 <loop>yes</loop>
                 <aspectratio>stretch</aspectratio>
@@ -142,7 +142,7 @@
             <control type="multiimage">
                 <left>1577</left><top>460</top><width>120</width><height>14</height>
                 <imagepath>silo/house/battery-in/</imagepath>
-                <timeperimage>70</timeperimage>
+                <timeperimage>110</timeperimage>
                 <fadetime>0</fadetime>
                 <loop>yes</loop>
                 <aspectratio>stretch</aspectratio>
@@ -151,7 +151,7 @@
             <control type="multiimage">
                 <left>1577</left><top>460</top><width>120</width><height>14</height>
                 <imagepath>silo/house/battery-out/</imagepath>
-                <timeperimage>70</timeperimage>
+                <timeperimage>110</timeperimage>
                 <fadetime>0</fadetime>
                 <loop>yes</loop>
                 <aspectratio>stretch</aspectratio>
@@ -160,7 +160,7 @@
             <control type="multiimage">
                 <left>1668</left><top>255</top><width>75</width><height>64</height>
                 <imagepath>silo/house/grid-in/</imagepath>
-                <timeperimage>70</timeperimage>
+                <timeperimage>110</timeperimage>
                 <fadetime>0</fadetime>
                 <loop>yes</loop>
                 <aspectratio>stretch</aspectratio>
@@ -169,7 +169,7 @@
             <control type="multiimage">
                 <left>1668</left><top>255</top><width>75</width><height>64</height>
                 <imagepath>silo/house/grid-out/</imagepath>
-                <timeperimage>70</timeperimage>
+                <timeperimage>110</timeperimage>
                 <fadetime>0</fadetime>
                 <loop>yes</loop>
                 <aspectratio>stretch</aspectratio>
@@ -178,7 +178,7 @@
             <control type="multiimage">
                 <left>1395</left><top>457</top><width>72</width><height>14</height>
                 <imagepath>silo/house/heat-in/</imagepath>
-                <timeperimage>70</timeperimage>
+                <timeperimage>110</timeperimage>
                 <fadetime>0</fadetime>
                 <loop>yes</loop>
                 <aspectratio>stretch</aspectratio>
@@ -187,7 +187,7 @@
             <control type="multiimage">
                 <left>1384</left><top>457</top><width>74</width><height>83</height>
                 <imagepath>silo/house/car-in/</imagepath>
-                <timeperimage>70</timeperimage>
+                <timeperimage>110</timeperimage>
                 <fadetime>0</fadetime>
                 <loop>yes</loop>
                 <aspectratio>stretch</aspectratio>

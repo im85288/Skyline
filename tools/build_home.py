@@ -2268,7 +2268,9 @@ HOUSE_HERO_DIM = 'FF737373'  # the sky at 45%: build_house.py's veil (55% black)
 def house_picture(ox, oy, scale, condition, indent):
     """The Home page's picture (build_house.py's, without the lines to its tiles: house_alone.png), the car
     on its drive (the add-on's picture of it, else the drawn one), the charger's cable and the power's moving
-    dots as they run now, scaled by scale with the picture's top left at ox, oy."""
+    dots as they run now, scaled by scale with the picture's top left at ox, oy. Smaller, each frame of the
+    dots is held 1/scale as long: at the House page's pace they cross the smaller house as quickly and
+    read as racing."""
     from house_layout import CABLE_BOX, CAR_BOX, CAR_PICTURE_BOX, FRAME_MS, PIC_W, ROUTES, WAYS, route_box
 
     def at(left, top, width, height):
@@ -2285,6 +2287,7 @@ def house_picture(ox, oy, scale, condition, indent):
 %(i)s</control>''' % dict(zip('ltwh', at(*box)), i=indent, texture=texture, shown=shown)
 
     picture = 'Window(Home).Property(silokodi.house.car.picture)'
+    frame_ms = round(FRAME_MS / min(scale, 1.0))
     out = image((0, 89, PIC_W, 704), '<texture>silo/house/house_alone.png</texture>', condition)
     out += image(CAR_PICTURE_BOX, '<texture flipx="true" background="true">$INFO[%s]</texture>' % picture,
                  '%s + !String.IsEmpty(%s)' % (condition, picture))
@@ -2302,7 +2305,7 @@ def house_picture(ox, oy, scale, condition, indent):
 %(i)s    <loop>yes</loop>
 %(i)s    <aspectratio>stretch</aspectratio>
 %(i)s    <visible>%(c)s + String.IsEqual(Window(Home).Property(silokodi.house.flow.%(route)s),%(way)s)</visible>
-%(i)s</control>''' % {'i': indent, 'l': left, 't': top, 'w': width, 'h': height, 'folder': folder, 'ms': FRAME_MS,
+%(i)s</control>''' % {'i': indent, 'l': left, 't': top, 'w': width, 'h': height, 'folder': folder, 'ms': frame_ms,
                       'c': condition, 'route': route, 'way': way}
     return out
 
