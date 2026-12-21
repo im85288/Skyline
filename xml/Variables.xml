@@ -1588,6 +1588,7 @@
     </variable>
     <variable name="SiloHeroArt">
         <value condition="String.IsEqual(Window(Home).Property(silo.page),tv) + Player.HasVideo + [ControlGroup(4820).HasFocus() | String.IsEmpty(Window(Home).Property(silo.row))]">$INFO[Window(Home).Property(silokodi.tv.banner_picture)]</value>
+        <value condition="$EXP[IsSiloHouseHero] + !String.IsEmpty(Window(Home).Property(silokodi.house.sky))">$INFO[Window(Home).Property(silokodi.house.sky),silo/sky/,.jpg]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.row),5001) + [!String.IsEmpty(Container(5001).ListItem.Property(home.type))]">$INFO[Container(5001).ListItem.Property(home.art.fanart)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.row),5001) + [!String.IsEmpty(Container(5001).ListItem.Art(fanart)) + !String.Contains(Container(5001).ListItem.Art(fanart),addons/)]">$INFO[Container(5001).ListItem.Art(fanart)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.row),5001) + [!String.IsEmpty(Container(5001).ListItem.Art(tvshow.fanart))]">$INFO[Container(5001).ListItem.Art(tvshow.fanart)]</value>

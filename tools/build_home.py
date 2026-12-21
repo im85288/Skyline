@@ -125,7 +125,7 @@ PAGE_FIELDS['recents'] = ('type', 'dbid', 'dismiss', 'card.title', 'card.sub', '
                           'rating.rtcritic', 'tv.play', 'tv.logo', 'tv.recent', 'tv.tag', 'tv.icon', 'recents.verb',
                           'recents.start', 'recents.remove',
                           # A place's own preview (recents.py place_preview, place_previews here), and
-                          # hero.kind 'house': the Home page's house as the hero's picture (house_hero).
+                          # hero.kind 'house': the Home page's sky as the hero's picture (HOUSE_HERO).
                           'place.kind', 'place.badge1', 'place.badge2', 'place.score', 'hero.kind')
 # Pages drawn as the TV page: its cards (LANDSCAPE_TV), the channel's logo
 # above a smaller title, and their own buttons under the hero.
@@ -494,7 +494,7 @@ def tv_logo(card, near=None):
 def place_previews(card, near=None):
     """A Recents place's own preview (KodiConnectForSilo's place.kind): 'match',
     the two sides' badges and the score on the place's tile. (The Home place's
-    house is the hero's picture: house_hero.)"""
+    hero is the Home page's sky: HOUSE_HERO.)"""
     w, h = card['width'], card['height']
     kind = 'String.IsEqual(ListItem.Property(home.place.kind),%s)'
 
@@ -2259,83 +2259,11 @@ def recents_variables():
                                          for c, info in recents_card('hero.kind'))))
 
 
-# The Home place's hero (house_hero): the Home page's picture at this scale, its right edge at the safe
-# margin and its rows (89..793 of build_house.py's frame) from HOUSE_HERO_TOP, clear of the bar and the rows.
-HOUSE_HERO_SCALE, HOUSE_HERO_TOP = 0.637, 120
-HOUSE_HERO_DIM = 'FF737373'  # the sky at 45%: build_house.py's veil (55% black), the house in front stands out
-
-
-def house_picture(ox, oy, scale, condition, indent):
-    """The Home page's picture (build_house.py's, without the lines to its tiles: house_alone.png), the car
-    on its drive (the add-on's picture of it, else the drawn one), the charger's cable and the power's moving
-    dots as they run now, scaled by scale with the picture's top left at ox, oy. Smaller, each frame of the
-    dots is held 1/scale as long: at the House page's pace they cross the smaller house as quickly and
-    read as racing."""
-    from house_layout import CABLE_BOX, CAR_BOX, CAR_PICTURE_BOX, FRAME_MS, PIC_W, ROUTES, WAYS, route_box
-
-    def at(left, top, width, height):
-        return (round(ox + left * scale), round(oy + top * scale), max(1, round(width * scale)),
-                max(1, round(height * scale)))
-
-    def image(box, texture, shown):
-        return '''
-%(i)s<control type="image">
-%(i)s    <left>%(l)d</left><top>%(t)d</top><width>%(w)d</width><height>%(h)d</height>
-%(i)s    <aspectratio>stretch</aspectratio>
-%(i)s    %(texture)s
-%(i)s    <visible>%(shown)s</visible>
-%(i)s</control>''' % dict(zip('ltwh', at(*box)), i=indent, texture=texture, shown=shown)
-
-    picture = 'Window(Home).Property(silokodi.house.car.picture)'
-    frame_ms = round(FRAME_MS / min(scale, 1.0))
-    out = image((0, 89, PIC_W, 704), '<texture>silo/house/house_alone.png</texture>', condition)
-    out += image(CAR_PICTURE_BOX, '<texture flipx="true" background="true">$INFO[%s]</texture>' % picture,
-                 '%s + !String.IsEmpty(%s)' % (condition, picture))
-    out += image(CAR_BOX, '<texture>silo/house/car.png</texture>', '%s + String.IsEmpty(%s)' % (condition, picture))
-    out += image(CABLE_BOX, '<texture>silo/house/cable.png</texture>', condition)
-    for route, ways in WAYS.items():
-        left, top, width, height = at(*route_box(ROUTES[route]))
-        for way, (folder, _colour, _backwards) in ways.items():
-            out += '''
-%(i)s<control type="multiimage">
-%(i)s    <left>%(l)d</left><top>%(t)d</top><width>%(w)d</width><height>%(h)d</height>
-%(i)s    <imagepath>silo/house/%(folder)s/</imagepath>
-%(i)s    <timeperimage>%(ms)d</timeperimage>
-%(i)s    <fadetime>0</fadetime>
-%(i)s    <loop>yes</loop>
-%(i)s    <aspectratio>stretch</aspectratio>
-%(i)s    <visible>%(c)s + String.IsEqual(Window(Home).Property(silokodi.house.flow.%(route)s),%(way)s)</visible>
-%(i)s</control>''' % {'i': indent, 'l': left, 't': top, 'w': width, 'h': height, 'folder': folder, 'ms': frame_ms,
-                      'c': condition, 'route': route, 'way': way}
-    return out
-
-
-def house_hero():
-    """The Home place's hero on Recents (its card's hero.kind 'house'): the Home page's picture as the backdrop
-    a title's would be, its sky (the weather now, build_house.py's, dimmed as its veil does) fading left and
-    down as a backdrop does and drifting with it, the house in front with its car and its power flowing."""
-    from house_layout import PIC_W
-    scale = HOUSE_HERO_SCALE
-    ox, oy = 1920 - SAFE_X - PIC_W * scale, HOUSE_HERO_TOP - 89 * scale
-    sky = 'Window(Home).Property(silokodi.house.sky)'
-    return '''
-        <!-- The Home place's hero: the Home page's picture (house_hero). -->
-        <control type="group">
-            <visible>$EXP[IsSiloHouseHero] + !Container.Scrolling + !Container.OnNext + !Container.OnPrevious</visible>
-            <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
-            <animation effect="fade" start="0" end="100" time="320">Visible</animation>
-            <!-- Where the backdrop is, as it is: 16:9, fading left and down, drifting. -->
-            <control type="image">
-                <left>576</left><top>0</top>
-                <width>1344</width><height>756</height>
-                <aspectratio>stretch</aspectratio>
-                <fadetime>600</fadetime>
-                <texture background="true" colordiffuse="%(dim)s" diffuse="silo/hero_mask.png">$INFO[%(sky)s,silo/sky/,.jpg]</texture>
-                <visible>!String.IsEmpty(%(sky)s)</visible>
-                <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
-                           pulse="true" condition="!Skin.HasSetting(SkylineNoDrift)">Conditional</animation>
-            </control>%(house)s
-        </control>''' % {'sky': sky, 'dim': HOUSE_HERO_DIM, 'house': house_picture(ox, oy, scale, 'true', '            ')}
+# The Home place's hero on Recents (its card's hero.kind 'house', IsSiloHouseHero): the Home page's sky, the
+# weather now (build_house.py's media/silo/sky), as the backdrop a title's picture would be (SiloHeroArt's
+# first choice there).
+HOUSE_SKY = 'Window(Home).Property(silokodi.house.sky)'
+HOUSE_HERO = ('$EXP[IsSiloHouseHero] + !String.IsEmpty(%s)' % HOUSE_SKY, '$INFO[%s,silo/sky/,.jpg]' % HOUSE_SKY)
 
 
 def hero_buttons():
@@ -2740,7 +2668,6 @@ def build():
             <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
                        pulse="true" condition="!Skin.HasSetting(SkylineNoDrift)">Conditional</animation>
         </control>
-%(house_hero)s
 
         <!-- Marquee: never focusable; follows whichever card has focus (on
              Home, its first card until a row has focus). -->
@@ -2990,8 +2917,7 @@ def build():
            '<width>auto</width><height>34</height>', '<top>3</top><width>auto</width><height>34</height>', 1),
        'hero_buttons': HERO_BUTTONS, 'hero_buttons_xml': hero_buttons(), 'tv_hero': tv_hero() + recents_hero(),
        'tv_playing': TV_PLAYING, 'tv_page': TV_LOOK, 'tv_only': TV_PAGE, 'recents_buttons': RECENTS_BUTTONS,
-       'quality_badges': ''.join(hero_badge('$VAR[SiloBadge%d]' % n, 36) for n in (1, 2, 3)),
-       'house_hero': house_hero()}
+       'quality_badges': ''.join(hero_badge('$VAR[SiloBadge%d]' % n, 36) for n in (1, 2, 3))}
 
 
 # The hero and marquee read from the row that last had focus (silo.row), so
@@ -3351,6 +3277,8 @@ def variables():
         out += '    <variable name="%s">\n' % name
         if name in TV_HERO:  # the TV page: what's playing, till a card has focus
             out += '        <value condition="%s">%s</value>\n' % (TV_HERO_PLAYING, TV_HERO[name])
+        if name == 'SiloHeroArt':  # Recents' Home place: the Home page's sky
+            out += '        <value condition="%s">%s</value>\n' % HOUSE_HERO
         for row_id in name_rows:
             item = 'Container(%d).ListItem' % row_id
             mine = 'String.IsEqual(%s,%d)' % (prop('silo.row'), row_id)

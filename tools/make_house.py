@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Draw the Home page's house (media/silo/house/house.png), its moving power flows
 (media/silo/house/<route>-<way>/0..7.png), the car that stands in when the add-on has no picture of
-the car (car.png) and the charger's cable (cable.png), from tools/house_layout.py's coordinates; and
-the house without the lines to the tiles (house_alone.png), for the Recents page's hero:
+the car (car.png) and the charger's cable (cable.png), from tools/house_layout.py's coordinates:
 
     uv run --with pillow python3 tools/make_house.py
 
@@ -126,7 +125,7 @@ def cable():
     return img.resize((PIC_W, PIC_H), Image.LANCZOS)
 
 
-def house(lines=True):
+def house():
     img = Image.new('RGBA', (PIC_W * S, PIC_H * S), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     # The glass disc it stands on, with a soft shadow under the house.
@@ -136,7 +135,7 @@ def house(lines=True):
     d.ellipse(sc([(92, 612), (808, 798)]), fill=(255, 255, 255, 22), outline=(255, 255, 255, 60), width=2 * S)
 
     # The connectors from the tiles (behind everything else).
-    for name in CONNECTORS if lines else ():
+    for name in CONNECTORS:
         line = connector(name)
         d.line([(x * S, y * S) for x, y in line], fill=(255, 255, 255, 70), width=2 * S, joint='curve')
         x, y = line[-1]
@@ -257,8 +256,6 @@ def main():
     box = picture.getchannel('A').getbbox()
     assert HOUSE_TOP < box[1] and box[3] < HOUSE_TOP + HOUSE_H, 'the house now reaches rows %d-%d' % (box[1], box[3])
     picture.crop((0, HOUSE_TOP, picture.width, HOUSE_TOP + HOUSE_H)).save(os.path.join(OUT, 'house.png'), optimize=True)
-    alone = house(lines=False)
-    alone.crop((0, HOUSE_TOP, alone.width, HOUSE_TOP + HOUSE_H)).save(os.path.join(OUT, 'house_alone.png'), optimize=True)
     for name, layer, (left, top, w, h) in (('car', car(), CAR_BOX), ('cable', cable(), CABLE_BOX)):
         box = layer.getchannel('A').getbbox()
         assert left <= box[0] and top <= box[1] and box[2] <= left + w and box[3] <= top + h, \
