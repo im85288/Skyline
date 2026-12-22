@@ -1,3 +1,7 @@
+[B]0.71.0[/B]
+• Fixes and internal changes
+• Needs KodiConnectForSilo 0.77.0
+
 [B]0.70.0[/B]
 • Recents: YouTube's card has the first video in your Recommended shelf behind the page while it has focus (KodiConnectForSilo 0.76.0)
 • Fixes and internal changes
