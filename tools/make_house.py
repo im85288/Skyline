@@ -202,6 +202,17 @@ def along(points):
     return out + [points[-1] + (gone,)]
 
 
+def plain(picture, colour):
+    """The picture with the glow's faint pixels in exactly its colour: blending leaves them a step or two off, which
+    can't be seen but makes the file half as large again."""
+    pixels = []
+    for r, g, b, alpha in picture.getdata():
+        off = max(abs(r - colour[0]), abs(g - colour[1]), abs(b - colour[2]))
+        pixels.append((0, 0, 0, 0) if not alpha else colour + (alpha,) if off * alpha <= 255 else (r, g, b, alpha))
+    picture.putdata(pixels)
+    return picture
+
+
 def flow_frames(folder, route, colour, backwards):
     """A route lit: brighter pulses, each with a tail fading behind it, one PULSE on in FRAMES pictures."""
     points = along(ROUTES[route][::-1] if backwards else ROUTES[route])
@@ -223,7 +234,8 @@ def flow_frames(folder, route, colour, backwards):
                 lambda v, strength=strength: min(255, int(v * strength))))
             out.alpha_composite(glow)
         out.alpha_composite(line.image)
-        out.resize((line.w, line.h), Image.LANCZOS).save(os.path.join(OUT, folder, '%d.png' % frame), optimize=True)
+        out = plain(out.resize((line.w, line.h), Image.LANCZOS), colour)
+        out.save(os.path.join(OUT, folder, '%d.png' % frame), optimize=True)
 
 
 # The stand-in car: an estate's side traced from a picture like the add-on's (house_layout.car_point),
