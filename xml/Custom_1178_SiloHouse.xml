@@ -272,6 +272,7 @@
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.solar)]</label>
                     <align>center</align>
+                    <aligny>center</aligny>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.house.flow.solar),in)</visible>
                 </control>
                 <control type="label">
@@ -280,6 +281,7 @@
                     <textcolor>99EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.solar)]</label>
                     <align>center</align>
+                    <aligny>center</aligny>
                     <visible>!String.IsEqual(Window(Home).Property(silokodi.house.flow.solar),in)</visible>
                 </control>
             </control>
@@ -302,6 +304,7 @@
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.home)]</label>
                     <align>center</align>
+                    <aligny>center</aligny>
                 </control>
             </control>
             <control type="group">
@@ -323,6 +326,7 @@
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.heat_pump)]</label>
                     <align>center</align>
+                    <aligny>center</aligny>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.house.flow.heat),in)</visible>
                 </control>
                 <control type="label">
@@ -331,6 +335,7 @@
                     <textcolor>99EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.heat_pump)]</label>
                     <align>center</align>
+                    <aligny>center</aligny>
                     <visible>!String.IsEqual(Window(Home).Property(silokodi.house.flow.heat),in)</visible>
                 </control>
             </control>
@@ -353,6 +358,7 @@
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.car)]</label>
                     <align>center</align>
+                    <aligny>center</aligny>
                 </control>
             </control>
             <control type="group">
@@ -419,6 +425,7 @@
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.grid)]</label>
                     <align>center</align>
+                    <aligny>center</aligny>
                     <visible>[String.IsEqual(Window(Home).Property(silokodi.house.flow.grid),in) | String.IsEqual(Window(Home).Property(silokodi.house.flow.grid),out)]</visible>
                 </control>
                 <control type="label">
@@ -427,6 +434,7 @@
                     <textcolor>99EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.house.grid)]</label>
                     <align>center</align>
+                    <aligny>center</aligny>
                     <visible>![String.IsEqual(Window(Home).Property(silokodi.house.flow.grid),in) | String.IsEqual(Window(Home).Property(silokodi.house.flow.grid),out)]</visible>
                 </control>
             </control>

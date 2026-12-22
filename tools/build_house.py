@@ -154,7 +154,8 @@ CENTRED = '\n                    <align>center</align>'
 def number(x, top, text, lit=''):
     """A pinned value, dim unless lit (a condition)."""
     def one(color, extra=''):
-        return label(x - 150, top + 30, 300, 56, text, 'silo_osd_title', color, CENTRED + extra)
+        return label(x - 150, top + 30, 300, 56, text, 'silo_osd_title', color,
+                     CENTRED + '\n                    <aligny>center</aligny>' + extra)  # level with the battery's row
     return one(TEXT, visible(lit)) + one(HINT_DIM, visible('!' + lit)) if lit else one(TEXT)
 
 
