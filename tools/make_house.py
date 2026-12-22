@@ -1,87 +1,229 @@
 #!/usr/bin/env python3
-"""Draw the Home page's house (media/silo/house/house.png), its moving power flows
-(media/silo/house/<route>-<way>/0..7.png), the car that stands in when the add-on has no picture of
-the car (car.png) and the charger's cable (cable.png), from tools/house_layout.py's coordinates:
+"""Draw the Home page's house, from tools/house_layout.py's coordinates:
 
     uv run --with pillow python3 tools/make_house.py
 
-A flat picture in the skin's style: a house with solar panels on its roof, the battery standing at
-its right, the heat pump and the charger on its left, the grid's pylon on the right, on a glass
-disc; the car on the drive is drawn over it by the page. The battery and the heat pump keep their
-real proportions against the house. The thin lines run from each tile beside it to its part of the
-picture. Drawn at twice the size and scaled down, so the edges are smooth.
+- media/silo/house/{night,day}.png: the house seen at an angle, dark with its window lit, or light by day, with
+  panels on both roofs, the battery, the inverter and the charger on its walls, the heat pump beside it, the
+  drive, and each route power can take as a dim line; its shadow and a faint reflection under it
+- media/silo/house/<flow>/0..9.png: power running along a route (FLOWS), a glowing line with pulses moving on it
+- car.png (the car that stands in when the add-on has no picture of it), cable.png (the charger's, to the car),
+  level.png (a step of the battery's level, white: the page colours it), up.png and down.png (its arrows)
+
+Drawn at twice the size and scaled down, so the edges are smooth.
 """
 import math
 import os
 import shutil
 import sys
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from house_layout import (CABLE, CABLE_BOX, CAR_BOX, CONNECTORS, DOT_R, DOT_STEP, FRAMES, PIC_H, PIC_W,  # noqa: E402
-                          ROUTE_COLOURS, ROUTES, SCENE_K, WAYS, car_point, connector, place, route_box)
+from house_layout import (BATTERY, CAR_BOX, CAR_K, CHARGER, DRIVE, FLOWS, FRAMES, FRONT, HEAT_PUMP, INVERTER,  # noqa: E402
+                          LEVEL_SIZE, LEVEL_STEP, MAIN, PICTURE, PULSE, ROUTES, SCALE, WALL, WINDOW, X_ACROSS, X_UP,
+                          Y_ACROSS, Y_DOWN, at, car_point, level_place, route_box)
 from skyline_common import ROOT  # noqa: E402
 
 OUT = os.path.join(ROOT, 'media', 'silo', 'house')
 S = 2  # drawn at twice the size
-# house.png keeps only the picture's rows, with a clear one each side: it was clear above row 90 and from
-# 792 down, which cost 415 KB once loaded. build_house.py draws it at this top and height in the frame.
-HOUSE_TOP, HOUSE_H = 89, 704
+NIGHT = {'gable': (58, 58, 63), 'near': (66, 66, 71), 'wall': (38, 38, 43), 'roof': (52, 57, 62),
+         'edge': (30, 32, 36), 'panel': (17, 20, 28), 'seam': (47, 53, 66), 'door': (50, 50, 55), 'line': (27, 27, 31),
+         'pane': (255, 222, 170), 'frame': (24, 24, 28), 'battery': (214, 217, 221), 'cable': (74, 76, 82),
+         'lit': True, 'mirror': .20}
+DAY = {'gable': (206, 202, 196), 'near': (216, 212, 206), 'wall': (178, 175, 170), 'roof': (84, 90, 98),
+       'edge': (62, 66, 72), 'panel': (27, 40, 68), 'seam': (70, 88, 124), 'door': (188, 185, 180),
+       'line': (140, 137, 132), 'pane': (150, 176, 198), 'frame': (92, 94, 98), 'battery': (246, 247, 248),
+       'cable': (120, 122, 128), 'lit': False, 'mirror': .10}
 
 
-def sc(points):
-    """Scene points at the drawing's size."""
-    return [tuple(v * S for v in place(p)) for p in points]
+def mix(one, other, part):
+    return tuple(int(a + (b - a) * part) for a, b in zip(one, other))
 
 
-def box(d, x0, y0, x1, y1, fill, r=0, outline=None, width=1):
-    (a, b), (c, e) = sc([(x0, y0), (x1, y1)])
-    d.rounded_rectangle((a, b, c, e), radius=r * S * SCENE_K, fill=fill, outline=outline, width=width * S)
+class Sheet(object):
+    """A clear picture of a part of the page, drawn on in the scene's or the page's coordinates."""
+
+    def __init__(self, box, mirrored=False):
+        self.left, self.top, self.w, self.h = box
+        self.mirrored = mirrored  # drawn as its reflection in the ground
+        self.image = Image.new('RGBA', (self.w * S, self.h * S))
+        self.draw = ImageDraw.Draw(self.image)
+
+    def page(self, points):
+        return [((x - self.left) * S, (y - self.top) * S) for x, y in points]
+
+    def scene(self, points):
+        return self.page([at(x, y, -z if self.mirrored else z) for x, y, z in points])
+
+    def area(self, points, colour, outline=None):
+        self.draw.polygon(self.scene(points), fill=colour)
+        if outline:
+            self.draw.line(self.scene(points + points[:1]), fill=outline, width=S)
+
+    def soft(self, points, colour, blur):
+        """An area with a blurred edge."""
+        layer = Image.new('RGBA', self.image.size, colour[:3] + (0,))
+        ImageDraw.Draw(layer).polygon(points, fill=colour)
+        self.image.alpha_composite(layer.filter(ImageFilter.GaussianBlur(blur * S)))
+
+    def box(self, x0, x1, y0, y1, z0, z1, colour):
+        """A box, its three sides in view each in its own light."""
+        for side, light in (([(x0, y0, z0), (x0, y1, z0), (x0, y1, z1), (x0, y0, z1)], .82),
+                            ([(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)], .95),
+                            ([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], 1.1)):
+            self.area(side, tuple(min(255, int(v * light)) for v in colour))
+
+    def small(self):
+        return self.image.resize((self.w, self.h), Image.LANCZOS)
 
 
-def circle(d, cx, cy, r, fill=None, outline=None, width=1):
-    (a, b), (c, e) = sc([(cx - r, cy - r), (cx + r, cy + r)])
-    d.ellipse((a, b, c, e), fill=fill, outline=outline, width=max(1, int(width * S)))
+def part(sheet, look, sizes, gable):
+    """One part of the house: its end and front walls, and its roof with the panels on the slope in view."""
+    x0, x1, y0, y1, eaves, ridge = sizes
+    middle, over = (y0 + y1) / 2.0, 16                    # the roof reaches this far over the walls
+    low = eaves - over * (ridge - eaves) / (middle - y0)  # its edge's height
+    sheet.area([(x0, y0, 0), (x0, y0, eaves), (x0, middle, ridge), (x0, y1, eaves), (x0, y1, 0)], gable)
+    sheet.area([(x0, y1, 0), (x1, y1, 0), (x1, y1, eaves), (x0, y1, eaves)], look['wall'])
+    for side in (y0 - over, y1 + over):
+        sheet.area([(x0 - over, side, low), (x0 - over, middle, ridge), (x0 - over, middle, ridge + 12),
+                    (x0 - over, side, low + 12)], look['edge'])
+
+    def slope(x, down):
+        """A point on the slope in view: down 0 its ridge, 1 its edge."""
+        return x, middle + (y1 + over - middle) * down, ridge + 12 + (low - ridge) * down
+
+    def on_slope(a, b, top, foot):
+        return [slope(a, top), slope(b, top), slope(b, foot), slope(a, foot)]
+    sheet.area(on_slope(x0 - over, x1 + over, 0, 1), look['roof'])
+    sheet.area([(x0 - over, y1 + over, low), (x1 + over, y1 + over, low), (x1 + over, y1 + over, low + 12),
+                (x0 - over, y1 + over, low + 12)], look['edge'])
+    a, b, top, foot, across, rows = x0 + 26, x1 - 22, .1, .88, 6, 4
+    sheet.area(on_slope(a, b, top, foot), look['seam'])
+    wide, tall = (b - a) / float(across), (foot - top) / float(rows)
+    for i in range(across):
+        for j in range(rows):
+            sheet.area(on_slope(a + wide * i + 1.6, a + wide * (i + 1) - 1.6,
+                                top + tall * j + .006, top + tall * (j + 1) - .006),
+                       mix(look['panel'], look['seam'], .1 * (i + j) / (across + rows)))
 
 
-def battery(d):
-    """The home battery standing right of the house: white and upright with rounded, softly shaded edges,
-    the dark edge at its right carrying its status light."""
-    x0, y0, x1, y1 = 630, 636, 664, 690
-    box(d, x1 - 6, y0 + 1.5, x1 + 1, y1 - 1, (58, 62, 70, 255), r=4)
-    box(d, x0, y0, x1 - 2, y1, (241, 242, 245, 255), r=5, outline=(192, 197, 204, 255), width=1)
-    d.line(sc([(x0 + 4, y0 + 2.6), (x1 - 7, y0 + 2.6)]), fill=(252, 252, 253, 255), width=1 * S)
-    d.line(sc([(x0 + 4, y1 - 3.5), (x1 - 7, y1 - 3.5)]), fill=(224, 226, 231, 255), width=2 * S)
-    d.line(sc([(x1 - 0.6, y0 + 14), (x1 - 0.6, y0 + 30)]), fill=(52, 211, 153, 255), width=2 * S)
+def house(look, mirrored=False):
+    """The house and what's on and beside it, or its reflection."""
+    sheet = Sheet(PICTURE, mirrored)
+    part(sheet, look, MAIN, look['gable'])
+    sheet.area([(MAIN[0], 195, 0), (MAIN[0], 195, 140), (MAIN[0], 268, 140), (MAIN[0], 268, 0)],
+               look['door'], look['line'])
+    part(sheet, look, FRONT, look['near'])
+    x, y0, y1 = FRONT[0], FRONT[2] + 45, FRONT[3] - 52  # the garage door
+    sheet.area([(x, y0, 0), (x, y0, 142), (x, y1, 142), (x, y1, 0)], look['door'], look['line'])
+    for z in (36, 71, 106):
+        sheet.draw.line(sheet.scene([(x, y0, z), (x, y1, z)]), fill=look['line'], width=S)
+    x0, x1, z0, z1 = WINDOW
+    sheet.area([(x0, WALL, z0), (x1, WALL, z0), (x1, WALL, z1), (x0, WALL, z1)], look['frame'])
+    wide, tall = (x1 - x0 - 16) / 2.0, (z1 - z0 - 12) / 2.0
+    for px in (x0 + 5, x0 + 11 + wide):
+        for pz in (z0 + 4, z0 + 8 + tall):
+            sheet.area([(px, WALL, pz), (px + wide, WALL, pz), (px + wide, WALL, pz + tall), (px, WALL, pz + tall)],
+                       look['pane'])
+    if not mirrored:
+        for name, route in ROUTES.items():
+            if name != 'car':  # its cable is there only while it's plugged in
+                sheet.draw.line(sheet.page(route), fill=look['cable'], width=int(4.5 * SCALE * S), joint='curve')
+    y0, y1, z0, z1 = CHARGER
+    sheet.box(x - 8, x, y0, y1, z0, z1, (46, 50, 58))
+    x0, x1, z0, z1 = INVERTER
+    sheet.box(x0, x1, WALL, WALL + 8, z0, z1, (92, 95, 101))
+    x0, x1, out, z0, z1 = BATTERY
+    sheet.box(x0, x1, WALL, WALL + out, z0, z1, look['battery'])
+    x0, x1, y0, y1, z1 = HEAT_PUMP
+    sheet.box(x0, x1, y0, y1, 0, z1, (44, 47, 53))
+    x, z = x0 + 58, z1 / 2.0  # its fan
+    ring = [(x + 34 * math.cos(n * math.pi / 24), y1, z + 34 * math.sin(n * math.pi / 24)) for n in range(48)]
+    sheet.area(ring, (24, 26, 30), (98, 102, 110))
+    for n in range(5):
+        a = n * 2 * math.pi / 5
+        sheet.draw.line(sheet.scene([(x, y1, z), (x + 30 * math.cos(a), y1, z + 30 * math.sin(a))]),
+                        fill=(84, 88, 96), width=3 * S)
+    return sheet
 
 
-def heat_pump(d):
-    """The heat pump on its feet left of the house, wider than tall: a white case, a dark slatted front,
-    one round fan behind a ringed grille and a small badge."""
-    x0, y0, x1, y1 = 188, 642, 252, 686
-    for fx in (x0 + 7, x1 - 15):
-        box(d, fx, y1 - 1, fx + 8, 690, (60, 64, 72, 255), r=1)
-    box(d, x0, y0, x1, y1, (232, 234, 238, 255), r=3, outline=(165, 171, 180, 255), width=1)
-    box(d, x0 + 2.5, y0 + 3, x1 - 2.5, y1 - 5, (50, 54, 60, 255), r=1.5)
-    y = y0 + 6
-    while y < y1 - 7:
-        d.line(sc([(x0 + 4, y), (x1 - 4, y)]), fill=(70, 75, 83, 255), width=1 * S)
-        y += 3.2
-    cx, cy, r = 212, 663, 16
-    circle(d, cx, cy, r + 1.2, fill=(34, 37, 42, 255))
-    circle(d, cx, cy, r, fill=(18, 20, 24, 255))
-    for k in range(3):  # the blades behind the grille
-        a = 0.3 + k * 2 * math.pi / 3
-        blade = [(cx + 3 * math.cos(a + 1.2), cy + 3 * math.sin(a + 1.2)),
-                 (cx + (r - 2) * math.cos(a - 0.15), cy + (r - 2) * math.sin(a - 0.15)),
-                 (cx + (r - 2) * math.cos(a + 0.45), cy + (r - 2) * math.sin(a + 0.45)),
-                 (cx + 3 * math.cos(a - 0.6), cy + 3 * math.sin(a - 0.6))]
-        d.polygon(sc(blade), fill=(84, 90, 100, 255))
-    for ring in (4.5, 8, 11.5, 15):
-        circle(d, cx, cy, ring, outline=(46, 50, 56, 255), width=1)
-    circle(d, cx, cy, 2.6, fill=(120, 126, 136, 255))
-    box(d, x1 - 12, y0 + 5, x1 - 5, y0 + 7, (236, 238, 240, 255), r=0.8)
+def reflection(look):
+    """The house upside down under itself, fading with the distance below the walls' foot."""
+    picture = house(look, mirrored=True).image
+    left, foot = at(FRONT[0], WALL, 0)  # the corner nearest the viewer
+    fade = Image.new('L', PICTURE[2:])
+    dots, reach = fade.load(), 150 * SCALE
+    for px in range(fade.width):
+        x = px + PICTURE[0]
+        edge = foot + (x - left) * Y_DOWN / Y_ACROSS if x < left else foot - (x - left) * X_UP / X_ACROSS
+        for y in range(max(PICTURE[1], int(edge)), min(PICTURE[1] + PICTURE[3], int(edge + reach))):
+            dots[px, y - PICTURE[1]] = int(255 * look['mirror'] * min(1, 1 - (y - edge) / reach))
+    picture.putalpha(ImageChops.multiply(picture.getchannel('A'), fade.resize(picture.size)))
+    return picture.filter(ImageFilter.GaussianBlur(1.5 * S))
+
+
+def scene(look):
+    """The picture behind the page's numbers: the ground's shadow and drive, the reflection, the house."""
+    sheet = Sheet(PICTURE)
+    sheet.soft(sheet.scene([(-60, -20, 0), (540, -20, 0), (600, 730, 0), (-60, 730, 0)]), (0, 0, 0, 150), 30)
+    far, y0, y1 = DRIVE
+    drive = Image.new('RGBA', sheet.image.size)
+    lines = ImageDraw.Draw(drive)
+    lines.polygon(sheet.scene([(FRONT[0], y0, 0), (FRONT[0], y1, 0), (far, y1, 0), (far, y0, 0)]), fill=(255, 255, 255, 20))
+    lines.line(sheet.scene([(FRONT[0], y0, 0), (far, y0, 0), (far, y1, 0), (FRONT[0], y1, 0)]),
+               fill=(255, 255, 255, 34), width=S)
+    sheet.image.alpha_composite(drive)
+    left, foot = car_point(577, 267)[0], car_point(0, 267)[1]  # the car's shadow
+    width = car_point(61, 0)[0] - left
+    turns = [n * math.pi / 24 for n in range(48)]
+    sheet.soft(sheet.page([(left + width * (.5 + .5 * math.cos(a)), foot - 1 + 12 * math.sin(a)) for a in turns]),
+               (0, 0, 0, 150), 7)
+    sheet.image.alpha_composite(reflection(look))
+    x0, x1, z0, z1 = WINDOW
+    light = (255, 214, 150)
+    if look['lit']:  # the window's light on the ground
+        sheet.soft(sheet.scene([(x0 - 6, WALL + 10, 0), (x1 + 6, WALL + 10, 0), (x1 + 40, WALL + 140, 0),
+                                (x0 + 24, WALL + 140, 0)]), light + (60,), 16)
+    sheet.image.alpha_composite(house(look).image)
+    if look['lit']:
+        sheet.soft(sheet.scene([(x0, WALL, z0), (x1, WALL, z0), (x1, WALL, z1), (x0, WALL, z1)]), light + (90,), 14)
+    return sheet.small()
+
+
+def along(points):
+    """Points a pixel apart along a route, each with its distance from the start."""
+    out, gone = [], 0.0
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        length = math.hypot(x1 - x0, y1 - y0)
+        steps = max(1, int(length))
+        out += [(x0 + (x1 - x0) * n / steps, y0 + (y1 - y0) * n / steps, gone + length * n / steps) for n in range(steps)]
+        gone += length
+    return out + [points[-1] + (gone,)]
+
+
+def flow_frames(folder, route, colour, backwards):
+    """A route lit: brighter pulses, each with a tail fading behind it, one PULSE on in FRAMES pictures."""
+    points = along(ROUTES[route][::-1] if backwards else ROUTES[route])
+    os.makedirs(os.path.join(OUT, folder))
+    for frame in range(FRAMES):
+        line, bright = Sheet(route_box(route)), Sheet(route_box(route))
+        for (x0, y0, gone), (x1, y1, _) in zip(points, points[1:]):
+            power = (1 - ((PULSE * frame / float(FRAMES) - gone) % PULSE) / PULSE) ** 2  # 1 at a pulse's head
+            for sheet, fill, width in ((line, mix(colour, (255, 255, 255), .1 + .6 * power), 5.5),
+                                       (bright, colour + (int(120 + 135 * power),), 9)):
+                r = width * SCALE / 2 * (.8 + .2 * power)
+                for x, y in ((x0, y0), (x1, y1)):
+                    (cx, cy), = sheet.page([(x, y)])
+                    sheet.draw.ellipse((cx - r * S, cy - r * S, cx + r * S, cy + r * S), fill=fill)
+        out = Image.new('RGBA', line.image.size, colour + (0,))
+        for blur, strength in ((12, 1.5), (5, 1.1)):
+            glow = Image.new('RGBA', out.size, colour + (0,))
+            glow.putalpha(bright.image.getchannel('A').filter(ImageFilter.GaussianBlur(blur * S)).point(
+                lambda v, strength=strength: min(255, int(v * strength))))
+            out.alpha_composite(glow)
+        out.alpha_composite(line.image)
+        out.resize((line.w, line.h), Image.LANCZOS).save(os.path.join(OUT, folder, '%d.png' % frame), optimize=True)
 
 
 # The stand-in car: an estate's side traced from a picture like the add-on's (house_layout.car_point),
@@ -95,175 +237,70 @@ CAR_GREEN, CAR_GREEN_DARK = (61, 123, 60, 255), (44, 94, 44, 255)
 
 
 def car():
-    img = Image.new('RGBA', (PIC_W * S, PIC_H * S), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    P = car_point
-    d.polygon(sc([P(x, y) for x, y in CAR_TOP]), fill=CAR_GREEN)
-    d.polygon(sc([P(70, 236), P(565, 236), P(562, 250), P(69, 250)]), fill=CAR_GREEN_DARK)
-    d.polygon(sc([P(x, y) for x, y in CAR_WINDOWS]), fill=(26, 40, 52, 255))
+    sheet = Sheet(CAR_BOX)
+    d = sheet.draw
+
+    def spots(points):
+        return sheet.page([car_point(x, y) for x, y in points])
+
+    def circle(x, y, r, fill):
+        (cx, cy), = spots([(x, y)])
+        d.ellipse((cx - r * CAR_K * S, cy - r * CAR_K * S, cx + r * CAR_K * S, cy + r * CAR_K * S), fill=fill)
+    d.polygon(spots(CAR_TOP), fill=CAR_GREEN)
+    d.polygon(spots([(70, 236), (565, 236), (562, 250), (69, 250)]), fill=CAR_GREEN_DARK)
+    d.polygon(spots(CAR_WINDOWS), fill=(26, 40, 52, 255))
     for x in (352, 458):  # the pillars between the windows
-        d.line(sc([P(x, 124), P(x - 2, 166)]), fill=CAR_GREEN, width=3 * S)
-    d.line(sc([P(548, 168), P(556, 176)]), fill=(225, 50, 60, 255), width=3 * S)   # the tail light
-    d.line(sc([P(84, 198), P(100, 192)]), fill=(235, 240, 245, 255), width=3 * S)  # the headlight
-    box(d, *P(214, 178), *P(200, 186), fill=CAR_GREEN_DARK, r=1)                 # the charging flap
-    for wheel in CAR_WHEELS:
-        x, y = P(wheel, 222)
-        circle(d, x, y, 18, fill=(24, 26, 30, 255))
-        circle(d, x, y, 12.5, fill=(196, 200, 206, 255))
-        for k in range(10):
-            a = k * math.pi / 5
-            d.line(sc([(x + 4 * math.cos(a), y + 4 * math.sin(a)), (x + 11.5 * math.cos(a), y + 11.5 * math.sin(a))]),
-                   fill=(110, 114, 122, 255), width=1 * S)
-        box(d, x - 9, y - 9, x - 3, y - 4, (200, 40, 48, 255), r=1)
-        circle(d, x, y, 3.5, fill=(70, 74, 80, 255))
-    return img.resize((PIC_W, PIC_H), Image.LANCZOS)
+        d.line(spots([(x, 124), (x - 2, 166)]), fill=CAR_GREEN, width=4 * S)
+    d.line(spots([(548, 168), (556, 176)]), fill=(225, 50, 60, 255), width=4 * S)   # the tail light
+    d.line(spots([(84, 198), (100, 192)]), fill=(235, 240, 245, 255), width=4 * S)  # the headlight
+    d.polygon(spots([(200, 178), (214, 178), (214, 186), (200, 186)]), fill=CAR_GREEN_DARK)  # the charging flap
+    for x in CAR_WHEELS:
+        circle(x, 224, 43, (24, 26, 30, 255))
+        circle(x, 224, 30, (196, 200, 206, 255))
+        for n in range(10):
+            a = n * math.pi / 5
+            d.line(spots([(x + 9 * math.cos(a), 224 + 9 * math.sin(a)), (x + 27 * math.cos(a), 224 + 27 * math.sin(a))]),
+                   fill=(110, 114, 122, 255), width=S)
+        circle(x, 224, 8, (70, 74, 80, 255))
+    return sheet.small()
 
 
 def cable():
-    img = Image.new('RGBA', (PIC_W * S, PIC_H * S), (0, 0, 0, 0))
-    ImageDraw.Draw(img).line(sc(CABLE), fill=(30, 34, 40, 255), width=3 * S, joint='curve')
-    return img.resize((PIC_W, PIC_H), Image.LANCZOS)
+    sheet = Sheet(route_box('car'))
+    sheet.draw.line(sheet.page(ROUTES['car']), fill=(92, 96, 104, 255), width=4 * S, joint='curve')
+    return sheet.small()
 
 
-def house():
-    img = Image.new('RGBA', (PIC_W * S, PIC_H * S), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    # The glass disc it stands on, with a soft shadow under the house.
-    shadow = Image.new('RGBA', img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).ellipse(sc([(150, 650), (760, 760)]), fill=(0, 0, 0, 110))
-    img.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(14 * S)))
-    d.ellipse(sc([(92, 612), (808, 798)]), fill=(255, 255, 255, 22), outline=(255, 255, 255, 60), width=2 * S)
-
-    # The connectors from the tiles (behind everything else).
-    for name in CONNECTORS:
-        line = connector(name)
-        d.line([(x * S, y * S) for x, y in line], fill=(255, 255, 255, 70), width=2 * S, joint='curve')
-        x, y = line[-1]
-        d.ellipse(((x - 5) * S, (y - 5) * S, (x + 5) * S, (y + 5) * S), fill=(255, 255, 255, 150))
-
-    # The grid's pylon, right, with its wire to the house.
-    px, top, base = 750, 300, 690
-    leg = [(px - 46, base), (px - 12, top + 40), (px + 12, top + 40), (px + 46, base)]
-    grey = (154, 164, 176, 255)
-    d.line(sc([leg[0], leg[1]]), fill=grey, width=4 * S)
-    d.line(sc([leg[3], leg[2]]), fill=grey, width=4 * S)
-    d.line(sc([(px, top), (px - 12, top + 40)]), fill=grey, width=3 * S)
-    d.line(sc([(px, top), (px + 12, top + 40)]), fill=grey, width=3 * S)
-    for y in range(top + 70, base - 60, 70):
-        w = 12 + (y - top - 40) * 34 / float(base - top - 40)
-        d.line(sc([(px - w, y), (px + w, y)]), fill=grey, width=2 * S)
-        d.line(sc([(px - w, y), (px + w + 8, y + 70)]), fill=(154, 164, 176, 160), width=2 * S)
-        d.line(sc([(px + w, y), (px - w - 8, y + 70)]), fill=(154, 164, 176, 160), width=2 * S)
-    for y, half in ((top + 40, 46), (top + 100, 58)):
-        d.line(sc([(px - half, y), (px + half, y)]), fill=grey, width=4 * S)
-    d.line(sc([(px - 58, top + 100), (650, 446), (612, 466)]), fill=(120, 128, 140, 255), width=2 * S,
-           joint='curve')
-
-    # The house: walls, roof, solar panels, windows lit warm, the door.
-    wall, wall_dark = (226, 221, 212, 255), (196, 190, 180, 255)
-    box(d, 300, 430, 612, 690, wall)
-    box(d, 300, 430, 612, 446, wall_dark)
-    roof = sc([(262, 436), (352, 286), (560, 286), (650, 436)])
-    d.polygon(roof, fill=(58, 66, 80, 255))
-    d.line(sc([(262, 436), (650, 436)]), fill=(40, 46, 56, 255), width=6 * S)
-    # Panels: two rows on the roof's face, narrowing with it.
-    for row, (y0, y1) in enumerate(((302, 360), (368, 424))):
-        inset0 = 352 - 262 - (y0 - 286) * 90 / 150.0
-        inset1 = 352 - 262 - (y1 - 286) * 90 / 150.0
-        left0, right0 = 262 + inset0 + 18, 650 - inset0 - 18
-        left1, right1 = 262 + inset1 + 18, 650 - inset1 - 18
-        n = 5
-        for k in range(n):
-            a0 = left0 + (right0 - left0) * k / n + 3
-            b0 = left0 + (right0 - left0) * (k + 1) / n - 3
-            a1 = left1 + (right1 - left1) * k / n + 3
-            b1 = left1 + (right1 - left1) * (k + 1) / n - 3
-            d.polygon(sc([(a0, y0), (b0, y0), (b1, y1), (a1, y1)]), fill=(30, 58, 102, 255),
-                      outline=(90, 127, 181, 255))
-            d.line(sc([((a0 + a1) / 2, (y0 + y1) / 2), ((b0 + b1) / 2, (y0 + y1) / 2)]),
-                   fill=(70, 104, 156, 255), width=1 * S)
-    glow = Image.new('RGBA', img.size, (0, 0, 0, 0))
-    g = ImageDraw.Draw(glow)
-    windows = [(334, 470, 400, 530), (512, 470, 578, 530), (334, 580, 400, 640), (512, 580, 578, 640)]
-    for x0, y0, x1, y1 in windows:
-        g.rectangle(sc([(x0 - 10, y0 - 10), (x1 + 10, y1 + 10)]), fill=(255, 196, 110, 90))
-    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(12 * S)))
-    for x0, y0, x1, y1 in windows:
-        box(d, x0, y0, x1, y1, (255, 214, 140, 255), r=3, outline=(90, 84, 76, 255), width=3)
-        d.line(sc([((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1)]), fill=(90, 84, 76, 255), width=2 * S)
-        d.line(sc([(x0, (y0 + y1) / 2), (x1, (y0 + y1) / 2)]), fill=(90, 84, 76, 255), width=2 * S)
-    box(d, 432, 590, 480, 690, (74, 56, 46, 255), r=3)
-    d.ellipse(sc([(468, 638), (474, 644)]), fill=(214, 180, 110, 255))
-    box(d, 300, 686, 612, 694, (150, 144, 136, 255))
-
-    # A bush at the house's corner, the battery beside it, the heat pump on the left.
-    circle(d, 608, 685, 12, fill=(58, 110, 72, 255))
-    battery(d)
-    heat_pump(d)
-
-    # The charger on the left wall (its cable and the car are drawn over the picture by the page).
-    box(d, 308, 694 - 70, 326, 694 - 36, (40, 46, 56, 255), r=3)
-    box(d, 314, 694 - 62, 320, 694 - 56, (94, 234, 212, 255), r=1)
-
-    # A bush between the heat pump and the house.
-    circle(d, 290, 676, 22, fill=(58, 110, 72, 255))
-    return img.resize((PIC_W, PIC_H), Image.LANCZOS)
+def level():
+    """A step of the battery's level: white, leaning as the battery's side does."""
+    left, top = level_place(0)
+    sheet = Sheet((left, top) + LEVEL_SIZE)
+    x, _x1, out, z0, _z1 = BATTERY
+    foot = z0 + 3 + .6  # LEVEL_FROM, and a hair between the steps
+    sheet.area([(x, WALL + 1, foot), (x, WALL + out - 1, foot), (x, WALL + out - 1, foot + LEVEL_STEP - 1.2),
+                (x, WALL + 1, foot + LEVEL_STEP - 1.2)], (255, 255, 255))
+    return sheet.small()
 
 
-def along(points, distance):
-    """The point that distance along the route."""
-    for (x0, y0), (x1, y1) in zip(points, points[1:]):
-        length = math.hypot(x1 - x0, y1 - y0)
-        if distance <= length:
-            t = distance / length
-            return x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
-        distance -= length
-    return None
-
-
-def flow_frames(route, folder, colour, backwards):
-    points = ROUTES[route]
-    left, top, w, h = route_box(points)
-    total = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(points, points[1:]))
-    path = os.path.join(OUT, folder)
-    os.makedirs(path)
-    for frame in range(FRAMES):
-        img = Image.new('RGBA', (w * S, h * S), (0, 0, 0, 0))
-        d = ImageDraw.Draw(img)
-        d.line([((x - left) * S, (y - top) * S) for x, y in points], fill=colour + (60,), width=3 * S,
-               joint='curve')
-        shift = DOT_STEP * frame / float(FRAMES)
-        distance = (-shift if backwards else shift) % DOT_STEP
-        while distance <= total:
-            # Dots fade in at the start and out at the end, so the loop doesn't jump.
-            edge = min(distance, total - distance)
-            alpha = int(255 * min(1.0, edge / 14.0))
-            x, y = along(points, distance)
-            r = DOT_R
-            d.ellipse((((x - left) - r) * S, ((y - top) - r) * S, ((x - left) + r) * S, ((y - top) + r) * S),
-                      fill=colour + (alpha,))
-            distance += DOT_STEP
-        glow = img.filter(ImageFilter.GaussianBlur(4 * S))
-        out = Image.alpha_composite(glow, img).resize((w, h), Image.LANCZOS)
-        out.save(os.path.join(path, '%d.png' % frame), optimize=True)
+def arrow(points):
+    image = Image.new('RGBA', (22 * S, 56 * S))
+    ImageDraw.Draw(image).polygon([(x * S, y * S) for x, y in points], fill=(255, 255, 255, 255))
+    return image.resize((22, 56), Image.LANCZOS)
 
 
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
-    picture = house()
-    box = picture.getchannel('A').getbbox()
-    assert HOUSE_TOP < box[1] and box[3] < HOUSE_TOP + HOUSE_H, 'the house now reaches rows %d-%d' % (box[1], box[3])
-    picture.crop((0, HOUSE_TOP, picture.width, HOUSE_TOP + HOUSE_H)).save(os.path.join(OUT, 'house.png'), optimize=True)
-    for name, layer, (left, top, w, h) in (('car', car(), CAR_BOX), ('cable', cable(), CABLE_BOX)):
-        box = layer.getchannel('A').getbbox()
-        assert left <= box[0] and top <= box[1] and box[2] <= left + w and box[3] <= top + h, \
-            '%s.png now reaches %s' % (name, box)
-        layer.crop((left, top, left + w, top + h)).save(os.path.join(OUT, name + '.png'), optimize=True)
-    for route, ways in WAYS.items():
-        for folder, colour, backwards in ways.values():
-            flow_frames(route, folder, ROUTE_COLOURS[colour], backwards)
+    pictures = {'night': scene(NIGHT), 'day': scene(DAY), 'car': car(), 'cable': cable(), 'level': level(),
+                'down': arrow([(4, 23), (18, 23), (11, 34)]), 'up': arrow([(4, 34), (18, 34), (11, 23)])}
+    for name, picture in pictures.items():
+        left, top, right, foot = picture.getchannel('A').point(lambda v: 255 * (v > 2)).getbbox()
+        assert min(left, top) > 0 and right < picture.width and foot < picture.height, \
+            '%s.png reaches its edge: %s of %s' % (name, (left, top, right, foot), picture.size)
+        picture.save(os.path.join(OUT, name + '.png'), optimize=True)
+    for folder, (route, colour, backwards) in FLOWS.items():
+        flow_frames(folder, route, colour, backwards)
     size = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(OUT) for f in fs)
     print('Wrote media/silo/house (%d KB)' % (size // 1024))
 

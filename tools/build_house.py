@@ -3,36 +3,34 @@
 
     python3 tools/build_house.py
 
-- xml/Custom_1178_SiloHouse.xml: the house at a glance, full screen, from the bar's
-  house button, under the same heading as the Cameras page, on the weather's sky. A drawn
-  house in the middle (tools/make_house.py) with moving dots for the power flowing now:
-  from the panels, the battery or the grid into the house, back to the battery or the
-  grid, to the heat pump and the car. Four tiles each side, each with a thin line to its
-  part of the house: solar, the home, heating and the car on the left; what Predbat does
-  now and next, the battery and the grid on the right. Anything needing attention shows
-  in amber under the heading. Read-only; Back closes it. The add-on publishes every value
-  as text (silokodi.house.*) and asks again every 30 s while it shows.
-- xml/Variables.xml: the battery bar's colour (SiloHouseBatteryColour).
+- xml/Custom_1178_SiloHouse.xml: the house at a glance, full screen, from the bar's house button, under the same
+  heading as the Cameras page, on the weather's sky. The house (tools/make_house.py) is seen at an angle, dark with
+  its window lit, or light by day, with each number pinned to its part: solar, the home, the heat pump, the car, the
+  battery and the grid, dim while there's none. Power flowing now is a glowing line that runs the way it goes, in the
+  colour of where it comes from. Along the foot, a line of words: what's planned now and next, and today so far.
+  Anything needing attention shows in amber under the heading. Read-only; Back closes it. The add-on publishes every
+  value as text (silokodi.house.*) and asks again every 30 s while it shows.
+- xml/Variables.xml: the battery's level's colour (SiloHouseBatteryColour) and the picture for the time of day
+  (SiloHousePicture).
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from house_layout import (CABLE_BOX, CAR_BOX, CAR_PICTURE_BOX, FRAME_MS, GAP, PIC_W, PIC_X, PIC_Y,  # noqa: E402
-                          ROUTES, TILE_H, TILE_W, TOP, WAYS, route_box)
+from house_layout import (CAR_AT, CAR_BOX, CAR_PICTURE_BOX, FLOWS, FRAME_MS, FRONT, HEAT_PUMP, LEVEL_SIZE,  # noqa: E402
+                          LEVELS, ORIGIN, PICTURE, POLE, SCALE, WALL, WINDOW, at, level_place, route_box)
 from skyline_common import HINT_DIM, ROOT, SAFE_X, TEXT, TEXT_DIM, write_section  # noqa: E402
 
 PAGE = 1178
 FOCUS = 1781
-TILE_FILL = '14FFFFFF'  # 8% white, as the panel's tiles were
-SKY_VEIL = '8C000000'   # the weather background's veil (55% black): the sky shows, the tiles stay readable
-PAD = 24
-LINE_H = 30
+SKY_VEIL = '8C000000'   # the weather background's veil (55% black): the sky shows, the words stay readable
+PIN = '99D4D4D8'        # the thin line from a number to its part of the house
+PIN_TOP = 872           # where the numbers under the house start
+FOOT_TOP, FOOT_H = 984, 40
 AMBER, GREEN = 'FFE8A33D', 'FF34D399'
 # Predbat's kinds as colours (dmb plan_chart.py's bands, brighter).
 KIND_COLOURS = (('charge', 'FF60A5FA'), ('hold', 'FFA1A1AA'), ('export', 'FFC084FC'), ('demand', TEXT))
 WEATHER_ICON = 'weather/small/%s.png'  # Kodi's weather codes (house.py's ICONS)
-BAR_SEGMENTS, BAR_GAP = 20, 3
 
 
 def prop(name):
@@ -65,46 +63,9 @@ def image(x, y, w, h, texture, color, extra=''):
                 </control>''' % (x, y, w, h, color, texture, extra)
 
 
-def tile(x, y, h, heading, inner):
-    return '''
-            <control type="group">
-                <left>%d</left><top>%d</top>
-                <control type="image">
-                    <width>%d</width><height>%d</height>
-                    <texture border="30" colordiffuse="%s">silo/pill.png</texture>
-                </control>%s%s
-            </control>''' % (x, y, TILE_W, h, TILE_FILL,
-                             label(PAD, 18, TILE_W - 2 * PAD, 30, heading, 'silo_detail', HINT_DIM), inner)
-
-
-def value(key, color=TEXT, extra=''):
-    return label(PAD, 50, TILE_W - 2 * PAD, 56, '$INFO[%s]' % prop(key), 'silo_osd_title', color, extra)
-
-
-def lines(keys, top=104, step=LINE_H):
-    return ''.join(label(PAD, top + n * step, TILE_W - 2 * PAD, 30, '$INFO[%s]' % prop(key), 'silo_detail',
-                         TEXT_DIM) for n, key in enumerate(keys))
-
-
-def kind_value(key):
-    """The plan's action in its kind's colour: one label a kind."""
-    return ''.join(value(key, color, visible('String.IsEqual(%s,%s)' % (prop(key + '.kind'), kind)))
-                   for kind, color in KIND_COLOURS)
-
-
-def battery_bar(top):
-    """The battery as 20 segments, lit up to its level in SiloHouseBatteryColour."""
-    width = TILE_W - 2 * PAD
-    seg = (width - (BAR_SEGMENTS - 1) * BAR_GAP) / float(BAR_SEGMENTS)
-    level = prop('battery.level')
-    out = ''
-    for n in range(BAR_SEGMENTS):
-        x = PAD + int(round(n * (seg + BAR_GAP)))
-        w = int(round(seg))
-        out += image(x, top, w, 8, 'colors/white.png', '26FFFFFF')
-        out += image(x, top, w, 8, 'colors/white.png', '$VAR[SiloHouseBatteryColour]',
-                     visible('Integer.IsGreater(%s,%d)' % (level, n * 100 // BAR_SEGMENTS)))
-    return out
+def flowing(route, way='in'):
+    """Power runs along a route now, into the house ('in': the heat pump's and the car's only way too) or out of it."""
+    return 'String.IsEqual(%s,%s)' % (prop('flow.' + route), way)
 
 
 VARIABLES_START = '    <!-- Silo Skyline Home page (tools/build_house.py) -->\n'
@@ -112,83 +73,68 @@ VARIABLES_END = '    <!-- end Silo Skyline Home page -->\n'
 
 
 def variables():
-    """The battery bar's colour, one for all its lit segments (one image each, not one per colour)."""
+    """The battery's level's colour, one for all its steps, and the house by day or by night."""
     level = prop('battery.level')
-    return '''    <!-- The battery bar: red under 20%%, amber under 50%%, else green. -->
+    return '''    <!-- The battery's level: red under 20%%, amber under 50%%, else green. -->
     <variable name="SiloHouseBatteryColour">
         <value condition="Integer.IsLess(%s,20)">FFF87171</value>
         <value condition="Integer.IsLess(%s,50)">FFFBBF24</value>
         <value>%s</value>
     </variable>
-''' % (level, level, GREEN)
+    <variable name="SiloHousePicture">
+        <value condition="String.EndsWith(%s,-day)">silo/house/day.png</value>
+        <value>silo/house/night.png</value>
+    </variable>
+''' % (level, level, GREEN, prop('sky'))
 
 
-def column(x, tiles):
-    return ''.join(tile(x, TOP + n * (TILE_H + GAP), TILE_H, heading, inner) for n, (heading, inner) in enumerate(tiles))
-
-
-def car_inner():
-    picture_w, picture_h = 160, 90  # Porsche's 640x360, transparent
-    return (value('car') + image(TILE_W - PAD - picture_w, 34, picture_w, picture_h, '$INFO[%s]' % prop('car.picture'),
-                                 'FFFFFFFF', '\n                    <aspectratio>keep</aspectratio>')
-            + lines(['car.sub']) + label(PAD, 104 + LINE_H, TILE_W - 2 * PAD, 30, '$INFO[%s]' % prop('car.age'),
-                                         'silo_detail', HINT_DIM))
-
-
-def now_inner():
-    """What Predbat does now, then a free session if there is one, else the plan's lowest point."""
-    free = '!String.IsEmpty(%s) + !String.IsEqual(%s,None)' % (prop('free'), prop('free'))
-    return (kind_value('plan.now') + lines(['plan.now.sub'])
-            + label(PAD, 104 + LINE_H, TILE_W - 2 * PAD, 30, '$INFO[%s,Free power ,]' % prop('free'), 'silo_detail',
-                    GREEN, visible(free))
-            + label(PAD, 104 + LINE_H, TILE_W - 2 * PAD, 30, '$INFO[%s]' % prop('plan.lowest'), 'silo_detail',
-                    TEXT_DIM, visible('![%s]' % free)))
-
-
-def tiles():
-    left = column(SAFE_X, (('Solar', value('solar', 'FFF5C451') + lines(['solar.sub', 'solar.sub2'])),
-                           ('Home', value('home') + lines(['home.sub', 'home.sub2'])),
-                           ('Heating', value('heating') + lines(['heating.sub', 'heating.sub2'])),
-                           ('Car', car_inner())))
-    right = column(1920 - SAFE_X - TILE_W, (('Now', now_inner()),
-                                            ('Next', kind_value('plan.next')
-                                             + lines(['plan.next.sub', 'plan.next.sub2'])),
-                                            ('Battery', value('battery') + lines(['battery.sub']) + battery_bar(150)),
-                                            ('Grid', value('grid') + lines(['grid.sub', 'grid.sub2']))))
-    return left + right
+def picture(name, box, extra=''):
+    left, top, w, h = box
+    return image(left, top, w, h, name if name.startswith('$') else 'silo/house/%s.png' % name, 'FFFFFFFF', extra)
 
 
 def car():
-    """The car on the drive: the add-on's picture of it (house.car.picture, side on and facing left), turned
-    to face the charger; with none, a drawn one stands in. The charger's cable lies over either."""
-    picture = prop('car.picture')
+    """The car on the drive: the add-on's picture of it (house.car.picture, side on and facing left), turned to face
+    the garage; with none, a drawn one stands in. The charger's cable runs to it while it's plugged in."""
     left, top, w, h = CAR_PICTURE_BOX
-    out = '''
+    address = prop('car.picture')
+    return '''
                 <control type="image">
                     <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
                     <aspectratio>stretch</aspectratio>
                     <texture flipx="true" background="true">$INFO[%s]</texture>
                     <visible>!String.IsEmpty(%s)</visible>
-                </control>''' % (left, top, w, h, picture, picture)
-    for name, (left, top, w, h), condition in (('car', CAR_BOX, 'String.IsEmpty(%s)' % picture),
-                                               ('cable', CABLE_BOX, '')):
-        out += '''
-                <control type="image">
-                    <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
-                    <texture>silo/house/%s.png</texture>%s
-                </control>''' % (left, top, w, h, name,
-                                 '\n                    <visible>%s</visible>' % condition if condition else '')
-    return out
+                </control>''' % (left, top, w, h, address, address) + (
+        picture('car', CAR_BOX, visible('String.IsEmpty(%s)' % address))
+        + picture('cable', route_box('car'), visible(shown('car.plugged'))))
+
+
+def flow_conditions():
+    """{folder of house_layout.FLOWS: when it shows}. What the home uses, and what charges the battery, is in the
+    colour of where it comes from: the battery first, then the sun, then the grid."""
+    sun, stored, mains = flowing('solar'), flowing('battery'), flowing('grid')
+    charging = flowing('battery', 'out')
+    return {'solar': sun, 'battery-out': stored, 'grid-in': mains, 'grid-out': flowing('grid', 'out'),
+            'battery-sun': '%s + %s + !%s' % (charging, sun, mains),
+            'battery-mains': '%s + [!%s | %s]' % (charging, sun, mains),
+            'home-battery': stored,
+            'home-sun': '%s + !%s' % (sun, stored),
+            'home-mains': '%s + !%s + !%s' % (mains, stored, sun),
+            'heat': flowing('heat'), 'car': flowing('car')}
 
 
 def house():
-    """The drawn house with the car on its drive, and over them each route's moving dots while power flows
-    that way (house.flow.<route> is 'in' or 'out'): a few frames played in a loop."""
-    flows = ''
-    for route, ways in WAYS.items():
-        left, top, w, h = route_box(ROUTES[route])
-        for way, (folder, _colour, _backwards) in ways.items():
-            flows += '''
+    """The house with the battery's level and the car, and over them the power flowing now (FLOWS): each way's
+    pictures played in a loop."""
+    out = picture('$VAR[SiloHousePicture]', PICTURE)
+    for step in range(LEVELS):
+        out += image(*(level_place(step) + LEVEL_SIZE + ('silo/house/level.png', '$VAR[SiloHouseBatteryColour]', visible(
+            'Integer.IsGreater(%s,%d)' % (prop('battery.level'), step * 100 // LEVELS)))))
+    out += car()
+    conditions = flow_conditions()
+    for folder, (route, _colour, _backwards) in FLOWS.items():
+        left, top, w, h = route_box(route)
+        out += '''
                 <control type="multiimage">
                     <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
                     <imagepath>silo/house/%s/</imagepath>
@@ -197,22 +143,116 @@ def house():
                     <randomize>false</randomize>
                     <loop>yes</loop>
                     <aspectratio>stretch</aspectratio>
-                    <visible>String.IsEqual(%s,%s)</visible>
-                </control>''' % (left, top, w, h, folder, FRAME_MS, prop('flow.' + route), way)
+                    <visible>%s</visible>
+                </control>''' % (left, top, w, h, folder, FRAME_MS, conditions[folder])
+    return out
+
+
+CENTRED = '\n                    <align>center</align>'
+
+
+def number(x, top, text, lit=''):
+    """A pinned value, dim unless lit (a condition)."""
+    def one(color, extra=''):
+        return label(x - 150, top + 30, 300, 56, text, 'silo_osd_title', color, CENTRED + extra)
+    return one(TEXT, visible(lit)) + one(HINT_DIM, visible('!' + lit)) if lit else one(TEXT)
+
+
+def pin(part, top, heading, key, inner=None, lit=''):
+    """A number pinned to its part of the house (a point on the page): its heading and value (or inner), centred over
+    it from top, or under it, and a thin line between them. Nothing while the value isn't known."""
+    x, y = int(round(part[0])), int(round(part[1]))
+    start, end = (y + 10, top - 8) if top > y else (top + 90, y)
     return '''
             <control type="group">
-                <left>%d</left><top>%d</top>
+                <visible>%s</visible>%s
+            </control>''' % (shown(key), image(x - 1, start, 2, end - start, 'colors/white.png', PIN)
+                              + label(x - 150, top, 300, 30, heading, 'silo_detail', TEXT_DIM, CENTRED)
+                              + (inner or number(x, top, '$INFO[%s]' % prop(key), lit)))
+
+
+def words(text, font, color, h, extra=''):
+    """A label as wide as its text, for a line of them (row())."""
+    return '''
+                <control type="label">
+                    <width>auto</width><height>%d</height>
+                    <aligny>center</aligny>
+                    <font>%s</font>
+                    <textcolor>%s</textcolor>
+                    <label>%s</label>%s
+                </control>''' % (h, font, color, text, extra)
+
+
+def row(x, y, w, h, gap, inner, extra=''):
+    return '''
+            <control type="grouplist">
+                <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
+                <orientation>horizontal</orientation>
+                <itemgap>%d</itemgap>%s%s
+            </control>''' % (x, y, w, h, gap, extra, inner)
+
+
+def battery_number(x, top):
+    """The battery's level and, while power runs, an arrow (down as it empties, up as it fills) and how much."""
+    arrows = ''.join('''
                 <control type="image">
-                    <!-- Only the picture's rows (make_house.py's HOUSE_TOP, HOUSE_H): clear above and below. -->
-                    <top>89</top><width>%d</width><height>704</height>
-                    <texture>silo/house/house.png</texture>
-                </control>%s%s
-            </control>''' % (PIC_X, PIC_Y, PIC_W, car(), flows)
+                    <width>22</width><height>56</height>
+                    <texture colordiffuse="%s">silo/house/%s.png</texture>
+                    <visible>%s</visible>
+                </control>''' % (GREEN, name, flowing('battery', way)) for name, way in (('down', 'in'), ('up', 'out')))
+    return row(x - 200, top + 30, 400, 56, 10,
+               words('$INFO[%s]' % prop('battery'), 'silo_osd_title', TEXT, 56) + arrows
+               + words('$INFO[%s]' % prop('battery.power'), 'silo_osd_title', TEXT, 56, visible(shown('battery.power'))),
+               CENTRED)
+
+
+def pins():
+    """The numbers over the house and under it."""
+    roof = at(110, (FRONT[2] + FRONT[3]) / 2 + 100, 252)
+    window = at((WINDOW[0] + WINDOW[1]) / 2 + 32, WALL, WINDOW[3] - 4)
+    x0, x1, y0, y1, height = HEAT_PUMP
+    pump = at((x0 + x1) / 2 + 24, (y0 + y1) / 2, height)
+    ridge = at(FRONT[1], (FRONT[2] + FRONT[3]) / 2, FRONT[5])[1]  # the near roof's far corner
+    battery = at(25, WALL + 13, 0)
+    return (pin(roof, int(ORIGIN[1] - 352 * SCALE), 'Solar', 'solar', lit=flowing('solar'))
+            + pin(window, int(ridge) - 128, 'Home', 'home')
+            + pin(pump, int(ridge) - 20, 'Heat pump', 'heat_pump', lit=flowing('heat'))
+            + pin(CAR_AT, PIN_TOP, 'Car', 'car')
+            + pin(battery, PIN_TOP, 'Battery', 'battery', battery_number(int(round(battery[0])), PIN_TOP))
+            + pin(at(POLE[0], POLE[1], 0), PIN_TOP, 'Grid', 'grid',
+                  lit='[%s | %s]' % (flowing('grid'), flowing('grid', 'out'))))
+
+
+def foot():
+    """Along the foot: what's planned now and next, and today so far; a free session, over it."""
+    def heading(text, key):
+        return words(text, 'silo_detail', HINT_DIM, FOOT_H, visible(shown(key)))
+
+    def plan(key, subs):
+        return (''.join(words('$INFO[%s]' % prop(key), 'silo_card_title', color, FOOT_H,
+                              visible('String.IsEqual(%s,%s)' % (prop(key + '.kind'), kind)))
+                        for kind, color in KIND_COLOURS)
+                + words(subs, 'silo_detail', TEXT_DIM, FOOT_H, visible(shown(key))) + space(key))
+
+    def space(key):
+        return '''
+                <control type="group">
+                    <width>18</width><height>%d</height>
+                    <visible>%s</visible>
+                </control>''' % (FOOT_H, shown(key))
+    free = prop('free')
+    return (row(SAFE_X, FOOT_TOP, 1920 - 2 * SAFE_X, FOOT_H, 10,  # its longest words just fit the page
+                heading('Now', 'plan.now') + plan('plan.now', '$INFO[%s]' % prop('plan.now.sub'))
+                + heading('Next', 'plan.next')
+                + plan('plan.next', '$INFO[%s]$INFO[%s, · ]' % (prop('plan.next.sub'), prop('plan.next.sub2')))
+                + heading('Today', 'today.line') + words('$INFO[%s]' % prop('today.line'), 'silo_detail', TEXT, FOOT_H))
+            + label(SAFE_X, FOOT_TOP - 44, 460, 36, '$INFO[%s,Free power ,]' % free, 'silo_card_title', GREEN,
+                    visible('!String.IsEmpty(%s) + !String.IsEqual(%s,None)' % (free, free))))
 
 
 def sky_group(condition):
     """The weather now as a page's sky (media/silo/sky, tools/make_sky.py; the add-on's house.sky, by day or
-    night), fading from one to the next, under a veil that keeps the tiles readable: darker at the top (the
+    night), fading from one to the next, under a veil that keeps the words readable: darker at the top (the
     heading) and towards the foot. The camera server draws the same into its grid (make_sky.py --veiled)."""
     return '''        <control type="group">
             <visible>%(visible)s</visible>
@@ -260,7 +300,7 @@ def page():
             <left>1236</left><top>44</top>
             <visible>%(weather_shown)s</visible>%(weather)s
         </control>
-        <control type="group">%(notes)s%(house)s%(tiles)s
+        <control type="group">%(notes)s%(house)s%(pins)s%(foot)s
         </control>
         <!-- Nothing to choose: Back closes it. -->
         <control type="button" id="%(focus)d">
@@ -284,7 +324,7 @@ def page():
                          '\n                    <aspectratio>keep</aspectratio>' + visible(shown('outside.icon')))
                    + label(96, 2, 260, 66, '$INFO[%s]' % prop('outside'), 'silo_osd_title', TEXT)
                    + label(96, 62, 300, 36, '$INFO[%s]' % prop('outside.sub'), 'silo_detail', TEXT_DIM)),
-       'house': house(), 'tiles': tiles()}
+       'house': house(), 'pins': pins(), 'foot': foot()}
 
 
 if __name__ == '__main__':
@@ -293,4 +333,4 @@ if __name__ == '__main__':
         handle.write(page())
     write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), VARIABLES_START, VARIABLES_END,
                   VARIABLES_START + variables() + VARIABLES_END, '</includes>')
-    print('Wrote xml/%s and its battery colour in xml/Variables.xml' % name)
+    print('Wrote xml/%s and its two variables in xml/Variables.xml' % name)
