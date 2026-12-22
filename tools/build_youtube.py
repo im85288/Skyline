@@ -29,7 +29,7 @@ ADDON_CONTRACT = '8.0.0~beta18'
 # between every condition that reads it. The fallback timer (build_home.py youtube_leave_timers) reads
 # String.IsEmpty(...) of the same property, and now and then it did so in the frame of the click, before the
 # click set the property: the menu's <onfocus> then had the stale "empty", sent no Back, and the timer closed
-# the window a second later (1 trip in 7-10, measured on the Ugoos).
+# the window a second later (1 trip in 7-10, measured on a TV box).
 LEAVING_NOW = 'Integer.IsGreater(Window(Home).Property(%s),0)' % YOUTUBE_LEAVE
 
 # The add-on's own pictures (its rail icons come with the items; these are its masks and app icon).

@@ -244,7 +244,7 @@ def scrim(height=256):
 
 def sports_stripes(name='sports_stripes.png', width=480, height=270, stripe=20, strength=0.11, keep=(170, 461)):
     """The Sports page's and match centre's backdrop over the near-black:
-    Newcastle's black-and-white shirt stripes, faint, rising from the left
+    Black-and-white shirt stripes, faint, rising from the left
     and the bottom into the top right (stretched 4x to the screen). Only
     the columns in keep are written: left of them the stripes have faded
     to nothing and right of them is a black stripe, so the rest was clear

@@ -70,7 +70,7 @@ PUBLISHED_PAGES = ('home', 'movies', 'series', 'requests', 'tv', 'recents')
 # Home.xml (at hand the moment the page opens); the rest are playlist files
 # KodiConnectForSilo writes (row()), which Kodi lists in a few ms. Published
 # cards cost Home's load at Kodi's start (Home stays loaded), and more than
-# in proportion: Kodi took 6 s with four rows a page on the Ugoos, 16 s with
+# in proportion: Kodi took 6 s with four rows a page on a TV box, 16 s with
 # all 34. Through the plugin instead, each row was a Python run: Movies' and
 # Series' pages took 2-3 s to fill, Home's lower rows 8 s.
 PUBLISHED_ROWS = {'home': 4, 'movies': 4, 'series': 4}
@@ -961,7 +961,7 @@ def row(page, page_index, slot, landscape):
         # to a playlist file (#KODIPROP lines give its items the published
         # cards' home.* properties), which Kodi lists itself. Through the
         # plugin, a row was a Python run: Home's lower rows filled one at a
-        # time, 8 s on the Ugoos, and Movies' and Series' took 1-2 s.
+        # time, 8 s on a TV box, and Movies' and Series' took 1-2 s.
         path = '$INFO[%s]' % prop(key + '.file')
     if page == 'custom':
         # A Skin Shortcuts widget: Kodi's library rows as they are; add-on lists and
@@ -997,7 +997,7 @@ def row(page, page_index, slot, landscape):
         # size: Kodi processes every row of the grouplist each frame, off
         # screen too, and the full cards of Home's lower rows kept a 4K GUI
         # redrawing ~18 times a second with nothing changing (a third of a
-        # core on the Ugoos). The list still loads and takes focus, so moves
+        # core on a TV box). The list still loads and takes focus, so moves
         # and empty-row skipping are unchanged; focus makes the row near, and
         # Kodi swaps a list's layouts when the one in use stops matching.
         width, height = card['width'] + card['gap'], card['height'] + 12 + CAPTION_H

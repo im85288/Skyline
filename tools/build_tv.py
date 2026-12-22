@@ -32,7 +32,7 @@ GRID_Y = PILLS_Y + 74      # 482: the ruler and 8 rows of 69 end at the screen's
 CHANNEL_W = 400             # Sky OS 2.0's: the channel's logo (its name without one); no number (no number keys)
 GUIDE_LOGO_W, GUIDE_LOGO_H = 160, 44
 # What's playing, bottom right (Sky OS 2.0's). A 4K channel shows stretched here on
-# the Ugoos: its scaler can only shrink 4K to a quarter of its height (960x540 is right).
+# an Amlogic box: its scaler can only shrink 4K to a quarter of its height (960x540 is right).
 GUIDE_VIDEO_W, GUIDE_VIDEO_H = 352, 198
 ROW_H = 69                  # 8 channels on screen
 GRID_ROWS = 8

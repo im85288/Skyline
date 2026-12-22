@@ -1375,7 +1375,7 @@ VARIABLES = '''
     <!-- Silo Skyline detail (tools/build_info.py) -->
     <!-- The Cast & Crew and Trailers & More rows: playlists KodiConnectForSilo
          writes as it opens the page, so they show with it (its plugin lists
-         each waited for a Python start, 0.3 s on the Ugoos, after the page
+         each waited for a Python start, 0.3 s on a TV box, after the page
          opened); the plugin's lists for a page opened without them. Their
          cards read silo.thumb and silo.role, which both have. -->
     <variable name="SiloInfoCastPath">
