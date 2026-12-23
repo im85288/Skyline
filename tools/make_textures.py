@@ -202,7 +202,7 @@ def pill(size=60):
 # Pills drawn at other heights: a pill 2N high takes border="N" and pill_N.png,
 # whose curve has that radius (pill.png's is 30: a smaller border cut its
 # curve and stretched the cut, a lumpy end, as Live TV's "OK to watch").
-PILL_SIZES = [18, 20, 24, 26, 28, 29, 32, 34, 36]
+PILL_SIZES = [18, 20, 24, 26, 28, 29, 32, 34, 36, 48]
 
 
 def pills():
