@@ -1,3 +1,7 @@
+[B]0.71.1[/B]
+• Skip intro and Skip recap: the button's dark background now fills its outline
+• Needs KodiConnectForSilo 0.77.0
+
 [B]0.71.0[/B]
 • Fixes and internal changes
 • Needs KodiConnectForSilo 0.77.0
