@@ -45,6 +45,9 @@
 	<!-- The Showcase player style (the default; Skin settings > Player style): its OSD
 	     names its buttons in pills, as Netflix's, with no Close (Back stops). -->
 	<expression name="ShowcaseOSD">$EXP[SiloVideoPlayer] + !Skin.HasSetting(SkylineSiloOSD)</expression>
+	<!-- The video plays from Kodi's queue, with more to come in it. Its length alone doesn't say so: Kodi
+	     keeps an old queue while something plays outside it (Playlist.Position is empty then). -->
+	<expression name="QueueHasNext">Integer.IsGreater(Playlist.Position(video),0) + Integer.IsLess(Playlist.Position(video),Playlist.Length(video))</expression>
 	<expression name="sidebar_visible">ControlGroup(9000).HasFocus | Control.HasFocus(6130) | Control.HasFocus(6131)</expression>
 	<include name="CommonScrollbars">
 		<param name="bottom_offset">list_bottom_offset</param>

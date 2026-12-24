@@ -357,9 +357,9 @@
 						<include content="OSDButton">
 							<param name="texture" value="silo/next_episode.png"/>
 						</include>
-						<onclick condition="Integer.IsGreater(Playlist.Length(video),1)">PlayerControl(Next)</onclick>
-						<onclick condition="!Integer.IsGreater(Playlist.Length(video),1)">PlayMedia($INFO[Window(Home).Property(silokodi.playing.next)])</onclick>
-						<visible>$EXP[SiloVideoPlayer] + [Integer.IsGreater(Playlist.Length(video),1) | !String.IsEmpty(Window(Home).Property(silokodi.playing.next))]</visible>
+						<onclick condition="$EXP[QueueHasNext]">PlayerControl(Next)</onclick>
+						<onclick condition="!$EXP[QueueHasNext]">PlayMedia($INFO[Window(Home).Property(silokodi.playing.next)])</onclick>
+						<visible>$EXP[SiloVideoPlayer] + [$EXP[QueueHasNext] | !String.IsEmpty(Window(Home).Property(silokodi.playing.next))]</visible>
 					</control>
 					<control type="radiobutton" id="70046">
 						<visible>!$EXP[ShowcaseOSD]</visible>
@@ -496,9 +496,9 @@
 						<radioposx>14</radioposx><radioposy>2</radioposy>
 						<radiowidth>56</radiowidth><radioheight>56</radioheight>
 						<pulseonselect>false</pulseonselect>
-						<onclick condition="Integer.IsGreater(Playlist.Length(video),1)">PlayerControl(Next)</onclick>
-						<onclick condition="!Integer.IsGreater(Playlist.Length(video),1)">PlayMedia($INFO[Window(Home).Property(silokodi.playing.next)])</onclick>
-						<visible>$EXP[ShowcaseOSD] + [Integer.IsGreater(Playlist.Length(video),1) | !String.IsEmpty(Window(Home).Property(silokodi.playing.next))]</visible>
+						<onclick condition="$EXP[QueueHasNext]">PlayerControl(Next)</onclick>
+						<onclick condition="!$EXP[QueueHasNext]">PlayMedia($INFO[Window(Home).Property(silokodi.playing.next)])</onclick>
+						<visible>$EXP[ShowcaseOSD] + [$EXP[QueueHasNext] | !String.IsEmpty(Window(Home).Property(silokodi.playing.next))]</visible>
 					</control>
 					<control type="radiobutton" id="70063">
 						<width>230</width><height>60</height>
