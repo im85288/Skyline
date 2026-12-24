@@ -282,6 +282,7 @@
 					<onright condition="!$EXP[SiloVideoPlayer]">600</onright>
 					<onright condition="$EXP[SiloVideoPlayer]">609</onright>
 					<control type="radiobutton" id="804">
+						<visible>!$EXP[ShowcaseOSD]</visible>
 						<include content="OSDButton">
 							<param name="texture" value="osd/fullscreen/buttons/home.png"/>
 						</include>
@@ -305,6 +306,7 @@
 						<visible>VideoPlayer.Content(livetv) + VideoPlayer.HasEPG</visible>
 					</control>
 					<control type="radiobutton" id="70042">
+						<visible>!$EXP[ShowcaseOSD]</visible>
 						<include content="OSDButton">
 							<param name="texture" value="osd/fullscreen/buttons/playlist.png"/>
 						</include>
@@ -328,6 +330,7 @@
 						<visible>!$EXP[SiloVideoPlayer]</visible>
 						</control>
 					<control type="radiobutton" id="70045">
+						<visible>!$EXP[ShowcaseOSD]</visible>
 						<include content="OSDButton">
 							<param name="texture" value="osd/fullscreen/buttons/teletext.png"/>
 						</include>
@@ -408,6 +411,7 @@
 						<visible>!String.IsEmpty(Window(Home).Property(plugin.video.youtube.like_status))</visible>
 					</control>
 					<control type="radiobutton" id="70047">
+						<visible>!$EXP[ShowcaseOSD]</visible>
 						<include content="OSDButton">
 							<param name="texture" value="osd/fullscreen/buttons/stereoscopic.png"/>
 						</include>
@@ -585,6 +589,74 @@
 						<selected>String.IsEqual(Window(Home).Property(plugin.video.youtube.like_status),DISLIKE)</selected>
 						<onclick>RunPlugin(plugin://plugin.video.youtube/rate/?v=$INFO[Window(Home).Property(plugin.video.youtube.video_id)]&amp;status=DISLIKE)</onclick>
 						<visible>$EXP[ShowcaseOSD] + !String.IsEmpty(Window(Home).Property(plugin.video.youtube.like_status))</visible>
+					</control>
+					<!-- The round row's disc menu, teletext and 3D (804, 70045, 70047), which would
+					     sit over the end time. Its playlist isn't here: Episodes and Next episode are. -->
+					<control type="radiobutton" id="70071">
+						<width>243</width><height>60</height>
+						<label>Disc menu</label>
+						<font>silo_card_title</font>
+						<textcolor>FFEDEDED</textcolor>
+						<focusedcolor>SkylineFocusText</focusedcolor>
+						<textoffsetx>72</textoffsetx>
+						<textwidth>155</textwidth>
+						<aligny>center</aligny>
+						<texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+						<texturenofocus border="30" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+						<textureradioonfocus colordiffuse="SkylineFocusText">osd/fullscreen/buttons/home.png</textureradioonfocus>
+						<textureradioofffocus colordiffuse="SkylineFocusText">osd/fullscreen/buttons/home.png</textureradioofffocus>
+						<textureradioonnofocus>osd/fullscreen/buttons/home.png</textureradioonnofocus>
+						<textureradiooffnofocus>osd/fullscreen/buttons/home.png</textureradiooffnofocus>
+						<radioposx>23</radioposx><radioposy>11</radioposy>
+						<radiowidth>38</radiowidth><radioheight>38</radioheight>
+						<pulseonselect>false</pulseonselect>
+						<onclick>PlayerControl(ShowVideoMenu)</onclick>
+						<visible>$EXP[ShowcaseOSD] + VideoPlayer.HasMenu</visible>
+					</control>
+					<control type="radiobutton" id="70072">
+						<width>220</width><height>60</height>
+						<label>Teletext</label>
+						<font>silo_card_title</font>
+						<textcolor>FFEDEDED</textcolor>
+						<focusedcolor>SkylineFocusText</focusedcolor>
+						<textoffsetx>72</textoffsetx>
+						<textwidth>132</textwidth>
+						<aligny>center</aligny>
+						<texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+						<texturenofocus border="30" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+						<textureradioonfocus colordiffuse="SkylineFocusText">osd/fullscreen/buttons/teletext.png</textureradioonfocus>
+						<textureradioofffocus colordiffuse="SkylineFocusText">osd/fullscreen/buttons/teletext.png</textureradioofffocus>
+						<textureradioonnofocus>osd/fullscreen/buttons/teletext.png</textureradioonnofocus>
+						<textureradiooffnofocus>osd/fullscreen/buttons/teletext.png</textureradiooffnofocus>
+						<radioposx>23</radioposx><radioposy>11</radioposy>
+						<radiowidth>38</radiowidth><radioheight>38</radioheight>
+						<pulseonselect>false</pulseonselect>
+						<onclick>Dialog.Close(VideoOSD)</onclick>
+						<onclick>ActivateWindow(Teletext)</onclick>
+						<visible>$EXP[ShowcaseOSD] + VideoPlayer.HasTeletext</visible>
+					</control>
+					<control type="radiobutton" id="70073">
+						<width>138</width><height>60</height>
+						<label>3D</label>
+						<font>silo_card_title</font>
+						<textcolor>FFEDEDED</textcolor>
+						<focusedcolor>SkylineFocusText</focusedcolor>
+						<textoffsetx>72</textoffsetx>
+						<textwidth>50</textwidth>
+						<aligny>center</aligny>
+						<texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+						<texturenofocus border="30" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+						<textureradioonfocus colordiffuse="SkylineFocusText">osd/fullscreen/buttons/stereoscopic.png</textureradioonfocus>
+						<textureradioofffocus colordiffuse="SkylineFocusText">osd/fullscreen/buttons/stereoscopic.png</textureradioofffocus>
+						<textureradioonnofocus>osd/fullscreen/buttons/stereoscopic.png</textureradioonnofocus>
+						<textureradiooffnofocus>osd/fullscreen/buttons/stereoscopic.png</textureradiooffnofocus>
+						<radioposx>23</radioposx><radioposy>11</radioposy>
+						<radiowidth>38</radiowidth><radioheight>38</radioheight>
+						<pulseonselect>false</pulseonselect>
+						<onclick>SetProperty(settingslist_content,3d,home)</onclick>
+						<onclick>SetProperty(settingslist_header,$LOCALIZE[36501],home)</onclick>
+						<onclick>ActivateWindow(1101)</onclick>
+						<visible>$EXP[ShowcaseOSD] + VideoPlayer.IsStereoscopic</visible>
 					</control>
 					<control type="radiobutton" id="70064">
 						<width>210</width><height>60</height>
