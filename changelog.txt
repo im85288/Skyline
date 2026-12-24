@@ -1,3 +1,8 @@
+[B]0.71.2[/B]
+• Player: nothing sits on the end time any more; the playlist button is gone from the row, and Disc menu, Teletext and 3D are named buttons beside Options when a video has them
+• Player: Next episode plays the show's next episode even when Kodi still holds an old queue
+• Needs KodiConnectForSilo 0.77.2
+
 [B]0.71.1[/B]
 • Skip intro and Skip recap: the button's dark background now fills its outline
 • Needs KodiConnectForSilo 0.77.0
