@@ -400,7 +400,7 @@
         </control>
         <!-- The weather and the door; under them what happened lately (KodiConnectForSilo's cam.recent.*). -->
         <control type="grouplist">
-            <left>72</left><top>908</top><width>1332</width><height>52</height>
+            <left>72</left><top>908</top><width>1776</width><height>52</height>
             <orientation>horizontal</orientation>
             <itemgap>16</itemgap>
             <usecontrolcoords>false</usecontrolcoords>
@@ -489,15 +489,6 @@
             <aspectratio>keep</aspectratio>
             <texture>weather/small/$INFO[Window(Home).Property(silokodi.house.outside.icon)].png</texture>
             <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.outside.line)) + !String.IsEmpty(Window(Home).Property(silokodi.house.outside.icon))</visible>
-        </control>
-        <control type="label">
-            <left>1428</left><top>908</top><width>420</width><height>52</height>
-            <align>right</align><aligny>center</aligny>
-            <font>silo_detail</font>
-            <textcolor>99EDEDED</textcolor>
-            <label>OK to watch a camera full screen</label>
-            <animation effect="slide" end="0,64" time="0" condition="String.IsEmpty(Window(Home).Property(silokodi.house.outside.line)) + String.IsEmpty(Window(Home).Property(silokodi.house.door))">Conditional</animation>
-            <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
         </control>
         <control type="label">
             <left>72</left><top>216</top><width>1400</width><height>60</height>

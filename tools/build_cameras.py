@@ -145,7 +145,6 @@ def tile(n):
 # Two rows of pills under the grid: one can't hold them all when their times say 'yesterday' (1,900 px and more).
 STRIP_Y, STRIP_H, STRIP_GAP = GRID_TOP + 2 * TILE_H + TILE_GAP + 20, 52, 16
 ROW_STEP = STRIP_H + 12
-HINT_W = 420
 # The second row's pills: (the add-on's property, as text).
 STRIP = ('cam.recent.ring', 'cam.recent.sighting', 'cam.recent.motion')
 
@@ -167,23 +166,15 @@ def strip_pill(label, condition, colour=TEXT):
             </control>''' % {'h': STRIP_H, 'label': label, 'text': colour, 'visible': condition}
 
 
-def strip_row(y, width, pills, animation=''):
+def strip_row(y, pills, animation=''):
     return '''
         <control type="grouplist">
             <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
             <orientation>horizontal</orientation>
             <itemgap>%(gap)d</itemgap>
             <usecontrolcoords>false</usecontrolcoords>%(animation)s%(pills)s
-        </control>''' % {'x': GRID_LEFT, 'y': y, 'w': width, 'h': STRIP_H, 'gap': STRIP_GAP, 'pills': pills,
-                          'animation': animation}
-
-
-def swap(rows):
-    """Moved by so many rows while there's no weather and no lock: what happened lately takes the first row then,
-    and the hint the second."""
-    return '''
-            <animation effect="slide" end="0,%d" time="0" condition="String.IsEmpty(%s) + String.IsEmpty(%s)">Conditional</animation>''' % (
-        rows * ROW_STEP, house_prop('outside.line'), house_prop('door'))
+        </control>''' % {'x': GRID_LEFT, 'y': y, 'w': 1920 - 2 * GRID_LEFT, 'h': STRIP_H, 'gap': STRIP_GAP,
+                          'pills': pills, 'animation': animation}
 
 
 def strip():
@@ -196,10 +187,13 @@ def strip():
     door, ok = house_prop('door'), '!String.IsEmpty(%s)' % house_prop('door.ok')
     now += strip_pill('$INFO[%s]' % door, '!String.IsEmpty(%s) + %s' % (door, ok))
     now += strip_pill('$INFO[%s]' % door, '!String.IsEmpty(%s) + !%s' % (door, ok), AMBER)
+    # With no weather and no lock, what happened lately takes the first row.
+    up = '''
+            <animation effect="slide" end="0,-%d" time="0" condition="String.IsEmpty(%s) + String.IsEmpty(%s)">Conditional</animation>''' % (
+        ROW_STEP, weather, door)
     lately = ''.join(strip_pill('$INFO[%s]' % prop(key), '!String.IsEmpty(%s)' % prop(key)) for key in STRIP)
     return '''        <!-- The weather and the door; under them what happened lately (KodiConnectForSilo's cam.recent.*). -->''' \
-        + strip_row(STRIP_Y, 1920 - 2 * GRID_LEFT - HINT_W - 24, now) \
-        + strip_row(STRIP_Y + ROW_STEP, 1920 - 2 * GRID_LEFT, lately, swap(-1)) + '''
+        + strip_row(STRIP_Y, now) + strip_row(STRIP_Y + ROW_STEP, lately, up) + '''
         <control type="image">
             <left>%(icon_x)d</left><top>%(icon_y)d</top><width>40</width><height>40</height>
             <aspectratio>keep</aspectratio>
@@ -236,14 +230,6 @@ def page():
         </include>%(tiles)s
 %(strip)s
         <control type="label">
-            <left>%(hint_x)d</left><top>%(strip_y)d</top><width>%(hint_w)d</width><height>%(strip_h)d</height>
-            <align>right</align><aligny>center</aligny>
-            <font>silo_detail</font>
-            <textcolor>%(hint)s</textcolor>
-            <label>OK to watch a camera full screen</label>%(swap)s
-            <visible>%(live)s</visible>
-        </control>
-        <control type="label">
             <left>%(left)d</left><top>%(empty_y)d</top><width>1400</width><height>60</height>
             <font>silo_meta</font>
             <textcolor>%(text)s</textcolor>
@@ -260,8 +246,7 @@ def page():
     </controls>
 </window>
 ''' % {'page': PAGE, 'first': TILE_IDS[0], 'background': BACKGROUND, 'live': LIVE, 'tiles': ''.join(tile(n) for n in range(MOST)),
-       'left': GRID_LEFT, 'hint': HINT_DIM, 'strip': strip(), 'strip_y': STRIP_Y, 'strip_h': STRIP_H,
-       'hint_x': 1920 - GRID_LEFT - HINT_W, 'hint_w': HINT_W, 'swap': swap(1),
+       'left': GRID_LEFT, 'hint': HINT_DIM, 'strip': strip(),
        'sky': sky_group('!%s + !String.IsEmpty(%s)' % (LIVE, house_prop('sky'))), 'text': TEXT, 'count': prop('cam.count'),
        'empty_y': GRID_TOP, 'empty_hint_y': GRID_TOP + 54}
 
