@@ -142,9 +142,11 @@ def tile(n):
         'camera_id': prop(cam + '.id'), 'moves': moves(n)}
 
 
-STRIP_Y, STRIP_H, STRIP_GAP = GRID_TOP + 2 * TILE_H + TILE_GAP + 28, 52, 16
-HINT_W = 560
-# The strip's pills, after the weather: (the add-on's property, as text).
+# Two rows of pills under the grid: one can't hold them all when their times say 'yesterday' (1,900 px and more).
+STRIP_Y, STRIP_H, STRIP_GAP = GRID_TOP + 2 * TILE_H + TILE_GAP + 20, 52, 16
+ROW_STEP = STRIP_H + 12
+HINT_W = 420
+# The second row's pills: (the add-on's property, as text).
 STRIP = ('cam.recent.ring', 'cam.recent.sighting', 'cam.recent.motion')
 
 
@@ -165,31 +167,45 @@ def strip_pill(label, condition, colour=TEXT):
             </control>''' % {'h': STRIP_H, 'label': label, 'text': colour, 'visible': condition}
 
 
-def strip():
-    """Under the grid: the weather (its icon over the first pill's start, where its label leaves room with
-    non-breaking spaces: Kodi draws even a clear [COLOR]), the front door's lock, then the last ring, sighting
-    and motion, each only when known."""
-    weather = house_prop('outside.line')
-    pills = strip_pill('%s$INFO[%s]' % ('&#160;' * 7, weather), '!String.IsEmpty(%s)' % weather)
-    # The front door's lock: amber when it isn't locked, or its battery is low.
-    door, ok = house_prop('door'), '!String.IsEmpty(%s)' % house_prop('door.ok')
-    pills += strip_pill('$INFO[%s]' % door, '!String.IsEmpty(%s) + %s' % (door, ok))
-    pills += strip_pill('$INFO[%s]' % door, '!String.IsEmpty(%s) + !%s' % (door, ok), AMBER)
-    pills += ''.join(strip_pill('$INFO[%s]' % prop(key), '!String.IsEmpty(%s)' % prop(key)) for key in STRIP)
-    return '''        <!-- What happened lately (KodiConnectForSilo's cam.recent.*) and the weather. -->
+def strip_row(y, width, pills, animation=''):
+    return '''
         <control type="grouplist">
             <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
             <orientation>horizontal</orientation>
             <itemgap>%(gap)d</itemgap>
-            <usecontrolcoords>false</usecontrolcoords>%(pills)s
-        </control>
+            <usecontrolcoords>false</usecontrolcoords>%(animation)s%(pills)s
+        </control>''' % {'x': GRID_LEFT, 'y': y, 'w': width, 'h': STRIP_H, 'gap': STRIP_GAP, 'pills': pills,
+                          'animation': animation}
+
+
+def swap(rows):
+    """Moved by so many rows while there's no weather and no lock: what happened lately takes the first row then,
+    and the hint the second."""
+    return '''
+            <animation effect="slide" end="0,%d" time="0" condition="String.IsEmpty(%s) + String.IsEmpty(%s)">Conditional</animation>''' % (
+        rows * ROW_STEP, house_prop('outside.line'), house_prop('door'))
+
+
+def strip():
+    """Under the grid, each only when known: the weather (its icon over the first pill's start, where its label
+    leaves room with non-breaking spaces: Kodi draws even a clear [COLOR]) and the front door's lock, then on a
+    row of their own the last ring, sighting and motion."""
+    weather = house_prop('outside.line')
+    now = strip_pill('%s$INFO[%s]' % ('&#160;' * 7, weather), '!String.IsEmpty(%s)' % weather)
+    # The front door's lock: amber when it isn't locked, or its battery is low.
+    door, ok = house_prop('door'), '!String.IsEmpty(%s)' % house_prop('door.ok')
+    now += strip_pill('$INFO[%s]' % door, '!String.IsEmpty(%s) + %s' % (door, ok))
+    now += strip_pill('$INFO[%s]' % door, '!String.IsEmpty(%s) + !%s' % (door, ok), AMBER)
+    lately = ''.join(strip_pill('$INFO[%s]' % prop(key), '!String.IsEmpty(%s)' % prop(key)) for key in STRIP)
+    return '''        <!-- The weather and the door; under them what happened lately (KodiConnectForSilo's cam.recent.*). -->''' \
+        + strip_row(STRIP_Y, 1920 - 2 * GRID_LEFT - HINT_W - 24, now) \
+        + strip_row(STRIP_Y + ROW_STEP, 1920 - 2 * GRID_LEFT, lately, swap(-1)) + '''
         <control type="image">
             <left>%(icon_x)d</left><top>%(icon_y)d</top><width>40</width><height>40</height>
             <aspectratio>keep</aspectratio>
             <texture>%(icon)s</texture>
             <visible>!String.IsEmpty(%(weather)s) + !String.IsEmpty(%(icon_prop)s)</visible>
-        </control>''' % {'x': GRID_LEFT, 'y': STRIP_Y, 'w': 1920 - 2 * GRID_LEFT - HINT_W - 24, 'h': STRIP_H,
-                         'gap': STRIP_GAP, 'pills': pills, 'icon_x': GRID_LEFT + 20, 'icon_y': STRIP_Y + 6,
+        </control>''' % {'icon_x': GRID_LEFT + 20, 'icon_y': STRIP_Y + 6,
                          'icon': WEATHER_ICON % '$INFO[%s]' % house_prop('outside.icon'), 'weather': weather,
                          'icon_prop': house_prop('outside.icon')}
 
@@ -224,7 +240,7 @@ def page():
             <align>right</align><aligny>center</aligny>
             <font>silo_detail</font>
             <textcolor>%(hint)s</textcolor>
-            <label>OK to watch a camera full screen</label>
+            <label>OK to watch a camera full screen</label>%(swap)s
             <visible>%(live)s</visible>
         </control>
         <control type="label">
@@ -245,7 +261,7 @@ def page():
 </window>
 ''' % {'page': PAGE, 'first': TILE_IDS[0], 'background': BACKGROUND, 'live': LIVE, 'tiles': ''.join(tile(n) for n in range(MOST)),
        'left': GRID_LEFT, 'hint': HINT_DIM, 'strip': strip(), 'strip_y': STRIP_Y, 'strip_h': STRIP_H,
-       'hint_x': 1920 - GRID_LEFT - HINT_W, 'hint_w': HINT_W,
+       'hint_x': 1920 - GRID_LEFT - HINT_W, 'hint_w': HINT_W, 'swap': swap(1),
        'sky': sky_group('!%s + !String.IsEmpty(%s)' % (LIVE, house_prop('sky'))), 'text': TEXT, 'count': prop('cam.count'),
        'empty_y': GRID_TOP, 'empty_hint_y': GRID_TOP + 54}
 

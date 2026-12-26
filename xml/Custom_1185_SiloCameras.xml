@@ -398,9 +398,9 @@
                 <onup>noop</onup>
             </control>
         </control>
-        <!-- What happened lately (KodiConnectForSilo's cam.recent.*) and the weather. -->
+        <!-- The weather and the door; under them what happened lately (KodiConnectForSilo's cam.recent.*). -->
         <control type="grouplist">
-            <left>72</left><top>916</top><width>1192</width><height>52</height>
+            <left>72</left><top>908</top><width>1332</width><height>52</height>
             <orientation>horizontal</orientation>
             <itemgap>16</itemgap>
             <usecontrolcoords>false</usecontrolcoords>
@@ -440,6 +440,13 @@
                 <texturefocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturefocus>
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.door)) + String.IsEmpty(Window(Home).Property(silokodi.house.door.ok))</visible>
             </control>
+        </control>
+        <control type="grouplist">
+            <left>72</left><top>972</top><width>1776</width><height>52</height>
+            <orientation>horizontal</orientation>
+            <itemgap>16</itemgap>
+            <usecontrolcoords>false</usecontrolcoords>
+            <animation effect="slide" end="0,-64" time="0" condition="String.IsEmpty(Window(Home).Property(silokodi.house.outside.line)) + String.IsEmpty(Window(Home).Property(silokodi.house.door))">Conditional</animation>
             <control type="button">
                 <width>auto</width><height>52</height>
                 <label>$INFO[Window(Home).Property(silokodi.cam.recent.ring)]</label>
@@ -478,17 +485,18 @@
             </control>
         </control>
         <control type="image">
-            <left>92</left><top>922</top><width>40</width><height>40</height>
+            <left>92</left><top>914</top><width>40</width><height>40</height>
             <aspectratio>keep</aspectratio>
             <texture>weather/small/$INFO[Window(Home).Property(silokodi.house.outside.icon)].png</texture>
             <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.outside.line)) + !String.IsEmpty(Window(Home).Property(silokodi.house.outside.icon))</visible>
         </control>
         <control type="label">
-            <left>1288</left><top>916</top><width>560</width><height>52</height>
+            <left>1428</left><top>908</top><width>420</width><height>52</height>
             <align>right</align><aligny>center</aligny>
             <font>silo_detail</font>
             <textcolor>99EDEDED</textcolor>
             <label>OK to watch a camera full screen</label>
+            <animation effect="slide" end="0,64" time="0" condition="String.IsEmpty(Window(Home).Property(silokodi.house.outside.line)) + String.IsEmpty(Window(Home).Property(silokodi.house.door))">Conditional</animation>
             <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.grid_live))</visible>
         </control>
         <control type="label">
