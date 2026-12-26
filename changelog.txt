@@ -1,3 +1,8 @@
+[B]0.72.1[/B]
+• Match centre: the Remove reminder button shows in full
+• Match centre: the lineups are right before kick-off too, with each player where they'll play
+• Needs KodiConnectForSilo 0.78.2
+
 [B]0.72.0[/B]
 • Match centre: a shorter header with each side's scorers and who was sent off, and its buttons on the same row as Lineups, Stats and the rest: Up from any of them, or Right from the last
 • Match centre: the lineups fill the page, in the clubs' colours, with each player's goals and card and who came on for them; the timeline shows 14 events at once, not 10
