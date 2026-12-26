@@ -398,11 +398,11 @@
                 <onup>noop</onup>
             </control>
         </control>
-        <!-- The weather and the door; under them what happened lately (KodiConnectForSilo's cam.recent.*). -->
+        <!-- The weather, the door and what happened lately (KodiConnectForSilo's cam.recent.*). -->
         <control type="grouplist">
-            <left>72</left><top>908</top><width>1776</width><height>52</height>
+            <left>72</left><top>916</top><width>1776</width><height>52</height>
             <orientation>horizontal</orientation>
-            <itemgap>16</itemgap>
+            <itemgap>12</itemgap>
             <usecontrolcoords>false</usecontrolcoords>
             <control type="button">
                 <width>auto</width><height>52</height>
@@ -410,7 +410,7 @@
                 <font>silo_detail</font>
                 <textcolor>FFEDEDED</textcolor>
                 <focusedcolor>FFEDEDED</focusedcolor>
-                <textoffsetx>24</textoffsetx>
+                <textoffsetx>20</textoffsetx>
                 <aligny>center</aligny>
                 <texturenofocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
                 <texturefocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturefocus>
@@ -422,7 +422,7 @@
                 <font>silo_detail</font>
                 <textcolor>FFEDEDED</textcolor>
                 <focusedcolor>FFEDEDED</focusedcolor>
-                <textoffsetx>24</textoffsetx>
+                <textoffsetx>20</textoffsetx>
                 <aligny>center</aligny>
                 <texturenofocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
                 <texturefocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturefocus>
@@ -434,26 +434,19 @@
                 <font>silo_detail</font>
                 <textcolor>FFE8A33D</textcolor>
                 <focusedcolor>FFE8A33D</focusedcolor>
-                <textoffsetx>24</textoffsetx>
+                <textoffsetx>20</textoffsetx>
                 <aligny>center</aligny>
                 <texturenofocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
                 <texturefocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturefocus>
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.door)) + String.IsEmpty(Window(Home).Property(silokodi.house.door.ok))</visible>
             </control>
-        </control>
-        <control type="grouplist">
-            <left>72</left><top>972</top><width>1776</width><height>52</height>
-            <orientation>horizontal</orientation>
-            <itemgap>16</itemgap>
-            <usecontrolcoords>false</usecontrolcoords>
-            <animation effect="slide" end="0,-64" time="0" condition="String.IsEmpty(Window(Home).Property(silokodi.house.outside.line)) + String.IsEmpty(Window(Home).Property(silokodi.house.door))">Conditional</animation>
             <control type="button">
                 <width>auto</width><height>52</height>
                 <label>$INFO[Window(Home).Property(silokodi.cam.recent.ring)]</label>
                 <font>silo_detail</font>
                 <textcolor>FFEDEDED</textcolor>
                 <focusedcolor>FFEDEDED</focusedcolor>
-                <textoffsetx>24</textoffsetx>
+                <textoffsetx>20</textoffsetx>
                 <aligny>center</aligny>
                 <texturenofocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
                 <texturefocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturefocus>
@@ -465,7 +458,7 @@
                 <font>silo_detail</font>
                 <textcolor>FFEDEDED</textcolor>
                 <focusedcolor>FFEDEDED</focusedcolor>
-                <textoffsetx>24</textoffsetx>
+                <textoffsetx>20</textoffsetx>
                 <aligny>center</aligny>
                 <texturenofocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
                 <texturefocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturefocus>
@@ -477,7 +470,7 @@
                 <font>silo_detail</font>
                 <textcolor>FFEDEDED</textcolor>
                 <focusedcolor>FFEDEDED</focusedcolor>
-                <textoffsetx>24</textoffsetx>
+                <textoffsetx>20</textoffsetx>
                 <aligny>center</aligny>
                 <texturenofocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
                 <texturefocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturefocus>
@@ -485,7 +478,7 @@
             </control>
         </control>
         <control type="image">
-            <left>92</left><top>914</top><width>40</width><height>40</height>
+            <left>88</left><top>922</top><width>40</width><height>40</height>
             <aspectratio>keep</aspectratio>
             <texture>weather/small/$INFO[Window(Home).Property(silokodi.house.outside.icon)].png</texture>
             <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.outside.line)) + !String.IsEmpty(Window(Home).Property(silokodi.house.outside.icon))</visible>

@@ -142,10 +142,9 @@ def tile(n):
         'camera_id': prop(cam + '.id'), 'moves': moves(n)}
 
 
-# Two rows of pills under the grid: one can't hold them all when their times say 'yesterday' (1,900 px and more).
-STRIP_Y, STRIP_H, STRIP_GAP = GRID_TOP + 2 * TILE_H + TILE_GAP + 20, 52, 16
-ROW_STEP = STRIP_H + 12
-# The second row's pills: (the add-on's property, as text).
+# One row of pills under the grid, the page's width: the add-on keeps their texts short enough to fit it.
+STRIP_Y, STRIP_H, STRIP_GAP, STRIP_PAD = GRID_TOP + 2 * TILE_H + TILE_GAP + 28, 52, 12, 20
+# The strip's pills after the weather and the lock: (the add-on's property, as text).
 STRIP = ('cam.recent.ring', 'cam.recent.sighting', 'cam.recent.motion')
 
 
@@ -158,48 +157,39 @@ def strip_pill(label, condition, colour=TEXT):
                 <font>silo_detail</font>
                 <textcolor>%(text)s</textcolor>
                 <focusedcolor>%(text)s</focusedcolor>
-                <textoffsetx>24</textoffsetx>
+                <textoffsetx>%(pad)d</textoffsetx>
                 <aligny>center</aligny>
                 <texturenofocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
                 <texturefocus border="26" colordiffuse="26FFFFFF">silo/pill.png</texturefocus>
                 <visible>%(visible)s</visible>
-            </control>''' % {'h': STRIP_H, 'label': label, 'text': colour, 'visible': condition}
-
-
-def strip_row(y, pills, animation=''):
-    return '''
-        <control type="grouplist">
-            <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
-            <orientation>horizontal</orientation>
-            <itemgap>%(gap)d</itemgap>
-            <usecontrolcoords>false</usecontrolcoords>%(animation)s%(pills)s
-        </control>''' % {'x': GRID_LEFT, 'y': y, 'w': 1920 - 2 * GRID_LEFT, 'h': STRIP_H, 'gap': STRIP_GAP,
-                          'pills': pills, 'animation': animation}
+            </control>''' % {'h': STRIP_H, 'pad': STRIP_PAD, 'label': label, 'text': colour, 'visible': condition}
 
 
 def strip():
     """Under the grid, each only when known: the weather (its icon over the first pill's start, where its label
-    leaves room with non-breaking spaces: Kodi draws even a clear [COLOR]) and the front door's lock, then on a
-    row of their own the last ring, sighting and motion."""
+    leaves room with non-breaking spaces: Kodi draws even a clear [COLOR]), the front door's lock, then the last
+    ring, sighting and motion."""
     weather = house_prop('outside.line')
-    now = strip_pill('%s$INFO[%s]' % ('&#160;' * 7, weather), '!String.IsEmpty(%s)' % weather)
+    pills = strip_pill('%s$INFO[%s]' % ('&#160;' * 7, weather), '!String.IsEmpty(%s)' % weather)
     # The front door's lock: amber when it isn't locked, or its battery is low.
     door, ok = house_prop('door'), '!String.IsEmpty(%s)' % house_prop('door.ok')
-    now += strip_pill('$INFO[%s]' % door, '!String.IsEmpty(%s) + %s' % (door, ok))
-    now += strip_pill('$INFO[%s]' % door, '!String.IsEmpty(%s) + !%s' % (door, ok), AMBER)
-    # With no weather and no lock, what happened lately takes the first row.
-    up = '''
-            <animation effect="slide" end="0,-%d" time="0" condition="String.IsEmpty(%s) + String.IsEmpty(%s)">Conditional</animation>''' % (
-        ROW_STEP, weather, door)
-    lately = ''.join(strip_pill('$INFO[%s]' % prop(key), '!String.IsEmpty(%s)' % prop(key)) for key in STRIP)
-    return '''        <!-- The weather and the door; under them what happened lately (KodiConnectForSilo's cam.recent.*). -->''' \
-        + strip_row(STRIP_Y, now) + strip_row(STRIP_Y + ROW_STEP, lately, up) + '''
+    pills += strip_pill('$INFO[%s]' % door, '!String.IsEmpty(%s) + %s' % (door, ok))
+    pills += strip_pill('$INFO[%s]' % door, '!String.IsEmpty(%s) + !%s' % (door, ok), AMBER)
+    pills += ''.join(strip_pill('$INFO[%s]' % prop(key), '!String.IsEmpty(%s)' % prop(key)) for key in STRIP)
+    return '''        <!-- The weather, the door and what happened lately (KodiConnectForSilo's cam.recent.*). -->
+        <control type="grouplist">
+            <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
+            <orientation>horizontal</orientation>
+            <itemgap>%(gap)d</itemgap>
+            <usecontrolcoords>false</usecontrolcoords>%(pills)s
+        </control>
         <control type="image">
             <left>%(icon_x)d</left><top>%(icon_y)d</top><width>40</width><height>40</height>
             <aspectratio>keep</aspectratio>
             <texture>%(icon)s</texture>
             <visible>!String.IsEmpty(%(weather)s) + !String.IsEmpty(%(icon_prop)s)</visible>
-        </control>''' % {'icon_x': GRID_LEFT + 20, 'icon_y': STRIP_Y + 6,
+        </control>''' % {'x': GRID_LEFT, 'y': STRIP_Y, 'w': 1920 - 2 * GRID_LEFT, 'h': STRIP_H, 'gap': STRIP_GAP,
+                         'pills': pills, 'icon_x': GRID_LEFT + STRIP_PAD - 4, 'icon_y': STRIP_Y + 6,
                          'icon': WEATHER_ICON % '$INFO[%s]' % house_prop('outside.icon'), 'weather': weather,
                          'icon_prop': house_prop('outside.icon')}
 
