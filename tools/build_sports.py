@@ -1118,12 +1118,17 @@ CENTRE_XML = """<?xml version="1.0" encoding="UTF-8"?>
             </control>%(home_lines)s%(away_lines)s
             <!-- A fixture's: Remind me (Remove reminder once set), or Watch while it's on;
                  a finished match's: Highlights, when the playlist server kept them;
-                 then Goals in a row, once it keeps any of the match's goals. -->
+                 then Goals in a row, once it keeps any of the match's goals. The list
+                 ends 80 past the row's right edge, an empty 64 (and its gap) in it: Kodi
+                 cuts the longer Remove reminder at the list's end before it slides left. -->
             <control type="grouplist" id="%(actions)d">
-                <left>1132</left><top>%(actions_y)d</top><width>700</width><height>56</height>
+                <left>1132</left><top>%(actions_y)d</top><width>780</width><height>56</height>
                 <orientation>horizontal</orientation>
                 <itemgap>16</itemgap>
                 <align>right</align>%(action)s
+                <control type="group">
+                    <width>64</width><height>56</height>
+                </control>
             </control>%(sections)s
             <!-- Lineups -->
             <control type="group">
