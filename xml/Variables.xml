@@ -8471,7 +8471,7 @@
         <value>Remind me</value>
     </variable>
     <variable name="SiloCentreAction">
-        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.highlights))">Watch highlights</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.highlights))">Highlights</value>
         <value condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.live))">Watch</value>
         <value condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.reminded))">Remove reminder</value>
         <value>Remind me</value>

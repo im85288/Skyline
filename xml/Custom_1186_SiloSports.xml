@@ -361,6 +361,8 @@
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.hub.live.1.title)]</label>
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.1.title)]</property>
+                    <property name="heading">$INFO[Window(Home).Property(silokodi.hub.live.1.heading)]</property>
+                    <property name="badge">$INFO[Window(Home).Property(silokodi.hub.live.1.badge)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.1.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.1.logo)]</property>
                     <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.1.picture)]</property>
@@ -375,6 +377,8 @@
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.hub.live.2.title)]</label>
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.2.title)]</property>
+                    <property name="heading">$INFO[Window(Home).Property(silokodi.hub.live.2.heading)]</property>
+                    <property name="badge">$INFO[Window(Home).Property(silokodi.hub.live.2.badge)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.2.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.2.logo)]</property>
                     <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.2.picture)]</property>
@@ -389,6 +393,8 @@
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.hub.live.3.title)]</label>
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.3.title)]</property>
+                    <property name="heading">$INFO[Window(Home).Property(silokodi.hub.live.3.heading)]</property>
+                    <property name="badge">$INFO[Window(Home).Property(silokodi.hub.live.3.badge)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.3.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.3.logo)]</property>
                     <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.3.picture)]</property>
@@ -403,6 +409,8 @@
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.hub.live.4.title)]</label>
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.4.title)]</property>
+                    <property name="heading">$INFO[Window(Home).Property(silokodi.hub.live.4.heading)]</property>
+                    <property name="badge">$INFO[Window(Home).Property(silokodi.hub.live.4.badge)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.4.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.4.logo)]</property>
                     <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.4.picture)]</property>
@@ -417,6 +425,8 @@
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.hub.live.5.title)]</label>
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.5.title)]</property>
+                    <property name="heading">$INFO[Window(Home).Property(silokodi.hub.live.5.heading)]</property>
+                    <property name="badge">$INFO[Window(Home).Property(silokodi.hub.live.5.badge)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.5.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.5.logo)]</property>
                     <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.5.picture)]</property>
@@ -431,6 +441,8 @@
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.hub.live.6.title)]</label>
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.6.title)]</property>
+                    <property name="heading">$INFO[Window(Home).Property(silokodi.hub.live.6.heading)]</property>
+                    <property name="badge">$INFO[Window(Home).Property(silokodi.hub.live.6.badge)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.6.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.6.logo)]</property>
                     <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.6.picture)]</property>
@@ -445,6 +457,8 @@
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.hub.live.7.title)]</label>
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.7.title)]</property>
+                    <property name="heading">$INFO[Window(Home).Property(silokodi.hub.live.7.heading)]</property>
+                    <property name="badge">$INFO[Window(Home).Property(silokodi.hub.live.7.badge)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.7.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.7.logo)]</property>
                     <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.7.picture)]</property>
@@ -459,6 +473,8 @@
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.hub.live.8.title)]</label>
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.8.title)]</property>
+                    <property name="heading">$INFO[Window(Home).Property(silokodi.hub.live.8.heading)]</property>
+                    <property name="badge">$INFO[Window(Home).Property(silokodi.hub.live.8.badge)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.8.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.8.logo)]</property>
                     <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.8.picture)]</property>
@@ -473,6 +489,8 @@
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.hub.live.9.title)]</label>
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.9.title)]</property>
+                    <property name="heading">$INFO[Window(Home).Property(silokodi.hub.live.9.heading)]</property>
+                    <property name="badge">$INFO[Window(Home).Property(silokodi.hub.live.9.badge)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.9.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.9.logo)]</property>
                     <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.9.picture)]</property>
@@ -487,6 +505,8 @@
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.hub.live.10.title)]</label>
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.10.title)]</property>
+                    <property name="heading">$INFO[Window(Home).Property(silokodi.hub.live.10.heading)]</property>
+                    <property name="badge">$INFO[Window(Home).Property(silokodi.hub.live.10.badge)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.10.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.10.logo)]</property>
                     <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.10.picture)]</property>
@@ -501,6 +521,8 @@
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.hub.live.11.title)]</label>
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.11.title)]</property>
+                    <property name="heading">$INFO[Window(Home).Property(silokodi.hub.live.11.heading)]</property>
+                    <property name="badge">$INFO[Window(Home).Property(silokodi.hub.live.11.badge)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.11.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.11.logo)]</property>
                     <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.11.picture)]</property>
@@ -515,6 +537,8 @@
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.hub.live.12.title)]</label>
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.12.title)]</property>
+                    <property name="heading">$INFO[Window(Home).Property(silokodi.hub.live.12.heading)]</property>
+                    <property name="badge">$INFO[Window(Home).Property(silokodi.hub.live.12.badge)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.12.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.12.logo)]</property>
                     <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.12.picture)]</property>
@@ -529,6 +553,8 @@
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.hub.live.13.title)]</label>
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.13.title)]</property>
+                    <property name="heading">$INFO[Window(Home).Property(silokodi.hub.live.13.heading)]</property>
+                    <property name="badge">$INFO[Window(Home).Property(silokodi.hub.live.13.badge)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.13.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.13.logo)]</property>
                     <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.13.picture)]</property>
@@ -543,6 +569,8 @@
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.hub.live.14.title)]</label>
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.14.title)]</property>
+                    <property name="heading">$INFO[Window(Home).Property(silokodi.hub.live.14.heading)]</property>
+                    <property name="badge">$INFO[Window(Home).Property(silokodi.hub.live.14.badge)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.14.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.14.logo)]</property>
                     <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.14.picture)]</property>
@@ -557,6 +585,8 @@
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.hub.live.15.title)]</label>
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.15.title)]</property>
+                    <property name="heading">$INFO[Window(Home).Property(silokodi.hub.live.15.heading)]</property>
+                    <property name="badge">$INFO[Window(Home).Property(silokodi.hub.live.15.badge)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.15.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.15.logo)]</property>
                     <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.15.picture)]</property>
@@ -571,6 +601,8 @@
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.hub.live.16.title)]</label>
                     <property name="title">$INFO[Window(Home).Property(silokodi.hub.live.16.title)]</property>
+                    <property name="heading">$INFO[Window(Home).Property(silokodi.hub.live.16.heading)]</property>
+                    <property name="badge">$INFO[Window(Home).Property(silokodi.hub.live.16.badge)]</property>
                     <property name="sub">$INFO[Window(Home).Property(silokodi.hub.live.16.sub)]</property>
                     <property name="logo">$INFO[Window(Home).Property(silokodi.hub.live.16.logo)]</property>
                     <property name="picture">$INFO[Window(Home).Property(silokodi.hub.live.16.picture)]</property>
@@ -612,7 +644,7 @@
                 </control>
                         <control type="group">
                             <left>352</left><top>16</top>
-                            <visible>String.IsEqual(ListItem.Property(tag),LIVE)</visible>
+                            <visible>String.IsEqual(ListItem.Property(tag),LIVE) + [String.IsEqual(ListItem.Property(badge),LIVE) | String.IsEqual(ListItem.Property(badge),FT)]</visible>
                             <control type="image">
                                 <width>60</width><height>28</height>
                                 <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
@@ -623,7 +655,24 @@
                                 <align>center</align><aligny>center</aligny>
                                 <font>silo_badge</font>
                                 <textcolor>FFFFFFFF</textcolor>
-                                <label>LIVE</label>
+                                <label>$INFO[ListItem.Property(badge)]</label>
+                                <visible>true</visible>
+                            </control>
+                        </control>
+                        <control type="group">
+                            <left>290</left><top>16</top>
+                            <visible>String.IsEqual(ListItem.Property(tag),LIVE) + ![String.IsEqual(ListItem.Property(badge),LIVE) | String.IsEqual(ListItem.Property(badge),FT)]</visible>
+                            <control type="image">
+                                <width>122</width><height>28</height>
+                                <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
+                                <visible>true</visible>
+                            </control>
+                            <control type="label">
+                                <width>122</width><height>28</height>
+                                <align>center</align><aligny>center</aligny>
+                                <font>silo_badge</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Property(badge)]</label>
                                 <visible>true</visible>
                             </control>
                         </control>
@@ -655,14 +704,14 @@
                     <left>0</left><top>263</top><width>432</width><height>40</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_title</font>
-                    <textcolor>66EDEDED</textcolor>
-                    <label>$INFO[ListItem.Property(title)]</label>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[ListItem.Property(heading)]</label>
                 </control>
                 <control type="label">
                     <left>0</left><top>301</top><width>432</width><height>34</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
-                    <textcolor>4AEDEDED</textcolor>
+                    <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[ListItem.Property(sub)]</label>
                 </control>
                     </control>
@@ -720,7 +769,7 @@
                         </control>
                         <control type="group">
                             <left>352</left><top>16</top>
-                            <visible>String.IsEqual(ListItem.Property(tag),LIVE)</visible>
+                            <visible>String.IsEqual(ListItem.Property(tag),LIVE) + [String.IsEqual(ListItem.Property(badge),LIVE) | String.IsEqual(ListItem.Property(badge),FT)]</visible>
                             <control type="image">
                                 <width>60</width><height>28</height>
                                 <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
@@ -731,7 +780,24 @@
                                 <align>center</align><aligny>center</aligny>
                                 <font>silo_badge</font>
                                 <textcolor>FFFFFFFF</textcolor>
-                                <label>LIVE</label>
+                                <label>$INFO[ListItem.Property(badge)]</label>
+                                <visible>true</visible>
+                            </control>
+                        </control>
+                        <control type="group">
+                            <left>290</left><top>16</top>
+                            <visible>String.IsEqual(ListItem.Property(tag),LIVE) + ![String.IsEqual(ListItem.Property(badge),LIVE) | String.IsEqual(ListItem.Property(badge),FT)]</visible>
+                            <control type="image">
+                                <width>122</width><height>28</height>
+                                <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
+                                <visible>true</visible>
+                            </control>
+                            <control type="label">
+                                <width>122</width><height>28</height>
+                                <align>center</align><aligny>center</aligny>
+                                <font>silo_badge</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Property(badge)]</label>
                                 <visible>true</visible>
                             </control>
                         </control>
@@ -764,7 +830,7 @@
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_title</font>
                     <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[ListItem.Property(title)]</label>
+                    <label>$INFO[ListItem.Property(heading)]</label>
                 </control>
                 <control type="label">
                     <left>0</left><top>301</top><width>432</width><height>34</height>
@@ -814,7 +880,7 @@
                 </control>
                         <control type="group">
                             <left>352</left><top>16</top>
-                            <visible>String.IsEqual(ListItem.Property(tag),LIVE)</visible>
+                            <visible>String.IsEqual(ListItem.Property(tag),LIVE) + [String.IsEqual(ListItem.Property(badge),LIVE) | String.IsEqual(ListItem.Property(badge),FT)]</visible>
                             <control type="image">
                                 <width>60</width><height>28</height>
                                 <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
@@ -825,7 +891,24 @@
                                 <align>center</align><aligny>center</aligny>
                                 <font>silo_badge</font>
                                 <textcolor>FFFFFFFF</textcolor>
-                                <label>LIVE</label>
+                                <label>$INFO[ListItem.Property(badge)]</label>
+                                <visible>true</visible>
+                            </control>
+                        </control>
+                        <control type="group">
+                            <left>290</left><top>16</top>
+                            <visible>String.IsEqual(ListItem.Property(tag),LIVE) + ![String.IsEqual(ListItem.Property(badge),LIVE) | String.IsEqual(ListItem.Property(badge),FT)]</visible>
+                            <control type="image">
+                                <width>122</width><height>28</height>
+                                <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
+                                <visible>true</visible>
+                            </control>
+                            <control type="label">
+                                <width>122</width><height>28</height>
+                                <align>center</align><aligny>center</aligny>
+                                <font>silo_badge</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Property(badge)]</label>
                                 <visible>true</visible>
                             </control>
                         </control>
@@ -857,14 +940,14 @@
                     <left>0</left><top>263</top><width>432</width><height>40</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_title</font>
-                    <textcolor>66EDEDED</textcolor>
-                    <label>$INFO[ListItem.Property(title)]</label>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[ListItem.Property(heading)]</label>
                 </control>
                 <control type="label">
                     <left>0</left><top>301</top><width>432</width><height>34</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
-                    <textcolor>4AEDEDED</textcolor>
+                    <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[ListItem.Property(sub)]</label>
                 </control>
                     </control>
@@ -896,7 +979,8 @@
                     <label>$INFO[Window(Home).Property(silokodi.hub.fx.1.home)]</label>
                     <property name="home">$INFO[Window(Home).Property(silokodi.hub.fx.1.home)]</property>
                     <property name="away">$INFO[Window(Home).Property(silokodi.hub.fx.1.away)]</property>
-                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.fx.1.line)]</property>
+                    <property name="top">$INFO[Window(Home).Property(silokodi.hub.fx.1.top)]</property>
+                    <property name="foot">$INFO[Window(Home).Property(silokodi.hub.fx.1.foot)]</property>
                     <property name="time">$INFO[Window(Home).Property(silokodi.hub.fx.1.time)]</property>
                     <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.fx.1.home_badge)]</property>
                     <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.fx.1.away_badge)]</property>
@@ -909,7 +993,8 @@
                     <label>$INFO[Window(Home).Property(silokodi.hub.fx.2.home)]</label>
                     <property name="home">$INFO[Window(Home).Property(silokodi.hub.fx.2.home)]</property>
                     <property name="away">$INFO[Window(Home).Property(silokodi.hub.fx.2.away)]</property>
-                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.fx.2.line)]</property>
+                    <property name="top">$INFO[Window(Home).Property(silokodi.hub.fx.2.top)]</property>
+                    <property name="foot">$INFO[Window(Home).Property(silokodi.hub.fx.2.foot)]</property>
                     <property name="time">$INFO[Window(Home).Property(silokodi.hub.fx.2.time)]</property>
                     <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.fx.2.home_badge)]</property>
                     <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.fx.2.away_badge)]</property>
@@ -922,7 +1007,8 @@
                     <label>$INFO[Window(Home).Property(silokodi.hub.fx.3.home)]</label>
                     <property name="home">$INFO[Window(Home).Property(silokodi.hub.fx.3.home)]</property>
                     <property name="away">$INFO[Window(Home).Property(silokodi.hub.fx.3.away)]</property>
-                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.fx.3.line)]</property>
+                    <property name="top">$INFO[Window(Home).Property(silokodi.hub.fx.3.top)]</property>
+                    <property name="foot">$INFO[Window(Home).Property(silokodi.hub.fx.3.foot)]</property>
                     <property name="time">$INFO[Window(Home).Property(silokodi.hub.fx.3.time)]</property>
                     <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.fx.3.home_badge)]</property>
                     <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.fx.3.away_badge)]</property>
@@ -935,7 +1021,8 @@
                     <label>$INFO[Window(Home).Property(silokodi.hub.fx.4.home)]</label>
                     <property name="home">$INFO[Window(Home).Property(silokodi.hub.fx.4.home)]</property>
                     <property name="away">$INFO[Window(Home).Property(silokodi.hub.fx.4.away)]</property>
-                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.fx.4.line)]</property>
+                    <property name="top">$INFO[Window(Home).Property(silokodi.hub.fx.4.top)]</property>
+                    <property name="foot">$INFO[Window(Home).Property(silokodi.hub.fx.4.foot)]</property>
                     <property name="time">$INFO[Window(Home).Property(silokodi.hub.fx.4.time)]</property>
                     <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.fx.4.home_badge)]</property>
                     <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.fx.4.away_badge)]</property>
@@ -948,7 +1035,8 @@
                     <label>$INFO[Window(Home).Property(silokodi.hub.fx.5.home)]</label>
                     <property name="home">$INFO[Window(Home).Property(silokodi.hub.fx.5.home)]</property>
                     <property name="away">$INFO[Window(Home).Property(silokodi.hub.fx.5.away)]</property>
-                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.fx.5.line)]</property>
+                    <property name="top">$INFO[Window(Home).Property(silokodi.hub.fx.5.top)]</property>
+                    <property name="foot">$INFO[Window(Home).Property(silokodi.hub.fx.5.foot)]</property>
                     <property name="time">$INFO[Window(Home).Property(silokodi.hub.fx.5.time)]</property>
                     <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.fx.5.home_badge)]</property>
                     <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.fx.5.away_badge)]</property>
@@ -961,7 +1049,8 @@
                     <label>$INFO[Window(Home).Property(silokodi.hub.fx.6.home)]</label>
                     <property name="home">$INFO[Window(Home).Property(silokodi.hub.fx.6.home)]</property>
                     <property name="away">$INFO[Window(Home).Property(silokodi.hub.fx.6.away)]</property>
-                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.fx.6.line)]</property>
+                    <property name="top">$INFO[Window(Home).Property(silokodi.hub.fx.6.top)]</property>
+                    <property name="foot">$INFO[Window(Home).Property(silokodi.hub.fx.6.foot)]</property>
                     <property name="time">$INFO[Window(Home).Property(silokodi.hub.fx.6.time)]</property>
                     <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.fx.6.home_badge)]</property>
                     <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.fx.6.away_badge)]</property>
@@ -974,7 +1063,8 @@
                     <label>$INFO[Window(Home).Property(silokodi.hub.fx.7.home)]</label>
                     <property name="home">$INFO[Window(Home).Property(silokodi.hub.fx.7.home)]</property>
                     <property name="away">$INFO[Window(Home).Property(silokodi.hub.fx.7.away)]</property>
-                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.fx.7.line)]</property>
+                    <property name="top">$INFO[Window(Home).Property(silokodi.hub.fx.7.top)]</property>
+                    <property name="foot">$INFO[Window(Home).Property(silokodi.hub.fx.7.foot)]</property>
                     <property name="time">$INFO[Window(Home).Property(silokodi.hub.fx.7.time)]</property>
                     <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.fx.7.home_badge)]</property>
                     <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.fx.7.away_badge)]</property>
@@ -987,7 +1077,8 @@
                     <label>$INFO[Window(Home).Property(silokodi.hub.fx.8.home)]</label>
                     <property name="home">$INFO[Window(Home).Property(silokodi.hub.fx.8.home)]</property>
                     <property name="away">$INFO[Window(Home).Property(silokodi.hub.fx.8.away)]</property>
-                    <property name="line">$INFO[Window(Home).Property(silokodi.hub.fx.8.line)]</property>
+                    <property name="top">$INFO[Window(Home).Property(silokodi.hub.fx.8.top)]</property>
+                    <property name="foot">$INFO[Window(Home).Property(silokodi.hub.fx.8.foot)]</property>
                     <property name="time">$INFO[Window(Home).Property(silokodi.hub.fx.8.time)]</property>
                     <property name="home_badge">$INFO[Window(Home).Property(silokodi.hub.fx.8.home_badge)]</property>
                     <property name="away_badge">$INFO[Window(Home).Property(silokodi.hub.fx.8.away_badge)]</property>
@@ -1010,16 +1101,11 @@
                     <texture diffuse="silo/card_landscape_mask.png" colordiffuse="SkylineSportsTile">colors/white.png</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>14</top><width>332</width><height>36</height>
+                    <left>20</left><top>12</top><width>396</width><height>36</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
-                    <label>$INFO[ListItem.Property(line)]</label>
-                </control>
-                <control type="image">
-                    <left>380</left><top>18</top><width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/bell.png</texture>
-                    <visible>!String.IsEmpty(ListItem.Property(reminded))</visible>
+                    <label>$INFO[ListItem.Property(top)]</label>
                 </control>
                         <control type="group">
                             <left>348</left><top>18</top>
@@ -1039,35 +1125,51 @@
                             </control>
                         </control>
                 <control type="image">
-                    <left>40</left><top>64</top><width>104</width><height>104</height>
+                    <left>50</left><top>56</top><width>84</width><height>84</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[ListItem.Property(home_badge)]</texture>
                 </control>
                 <control type="image">
-                    <left>288</left><top>64</top><width>104</width><height>104</height>
+                    <left>298</left><top>56</top><width>84</width><height>84</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[ListItem.Property(away_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>144</left><top>76</top><width>144</width><height>80</height>
+                    <left>144</left><top>58</top><width>144</width><height>80</height>
                     <align>center</align><aligny>center</aligny>
-                    <font>silo_osd_title</font>
+                    <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(time)]</label>
                 </control>
                 <control type="label">
-                    <left>0</left><top>180</top><width>184</width><height>40</height>
+                    <left>0</left><top>142</top><width>184</width><height>40</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(home)]</label>
                 </control>
                 <control type="label">
-                    <left>248</left><top>180</top><width>184</width><height>40</height>
+                    <left>248</left><top>142</top><width>184</width><height>40</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(away)]</label>
+                </control>
+                <control type="image">
+                    <left>20</left><top>190</top><width>392</width><height>1</height>
+                    <texture colordiffuse="33FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="label">
+                    <left>20</left><top>196</top><width>348</width><height>38</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[ListItem.Property(foot)]</label>
+                </control>
+                <control type="image">
+                    <left>386</left><top>202</top><width>26</width><height>26</height>
+                    <texture colordiffuse="FFEDEDED">silo/bell.png</texture>
+                    <visible>!String.IsEmpty(ListItem.Property(reminded))</visible>
                 </control>
                     </control>
                     <control type="group">
@@ -1108,16 +1210,11 @@
                             </control>
                         </control>
                 <control type="label">
-                    <left>24</left><top>14</top><width>332</width><height>36</height>
+                    <left>20</left><top>12</top><width>396</width><height>36</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFEDEDED</textcolor>
-                    <label>$INFO[ListItem.Property(line)]</label>
-                </control>
-                <control type="image">
-                    <left>380</left><top>18</top><width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/bell.png</texture>
-                    <visible>!String.IsEmpty(ListItem.Property(reminded))</visible>
+                    <label>$INFO[ListItem.Property(top)]</label>
                 </control>
                         <control type="group">
                             <left>348</left><top>18</top>
@@ -1137,35 +1234,51 @@
                             </control>
                         </control>
                 <control type="image">
-                    <left>40</left><top>64</top><width>104</width><height>104</height>
+                    <left>50</left><top>56</top><width>84</width><height>84</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[ListItem.Property(home_badge)]</texture>
                 </control>
                 <control type="image">
-                    <left>288</left><top>64</top><width>104</width><height>104</height>
+                    <left>298</left><top>56</top><width>84</width><height>84</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[ListItem.Property(away_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>144</left><top>76</top><width>144</width><height>80</height>
+                    <left>144</left><top>58</top><width>144</width><height>80</height>
                     <align>center</align><aligny>center</aligny>
-                    <font>silo_osd_title</font>
+                    <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(time)]</label>
                 </control>
                 <control type="label">
-                    <left>0</left><top>180</top><width>184</width><height>40</height>
+                    <left>0</left><top>142</top><width>184</width><height>40</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(home)]</label>
                 </control>
                 <control type="label">
-                    <left>248</left><top>180</top><width>184</width><height>40</height>
+                    <left>248</left><top>142</top><width>184</width><height>40</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(away)]</label>
+                </control>
+                <control type="image">
+                    <left>20</left><top>190</top><width>392</width><height>1</height>
+                    <texture colordiffuse="33FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="label">
+                    <left>20</left><top>196</top><width>348</width><height>38</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$INFO[ListItem.Property(foot)]</label>
+                </control>
+                <control type="image">
+                    <left>386</left><top>202</top><width>26</width><height>26</height>
+                    <texture colordiffuse="FFEDEDED">silo/bell.png</texture>
+                    <visible>!String.IsEmpty(ListItem.Property(reminded))</visible>
                 </control>
                     </control>
                     <control type="group">
@@ -1192,16 +1305,11 @@
                     <texture diffuse="silo/card_landscape_mask.png" colordiffuse="SkylineSportsTile">colors/white.png</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>14</top><width>332</width><height>36</height>
+                    <left>20</left><top>12</top><width>396</width><height>36</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
-                    <label>$INFO[ListItem.Property(line)]</label>
-                </control>
-                <control type="image">
-                    <left>380</left><top>18</top><width>28</width><height>28</height>
-                    <texture colordiffuse="FFEDEDED">silo/bell.png</texture>
-                    <visible>!String.IsEmpty(ListItem.Property(reminded))</visible>
+                    <label>$INFO[ListItem.Property(top)]</label>
                 </control>
                         <control type="group">
                             <left>348</left><top>18</top>
@@ -1221,35 +1329,51 @@
                             </control>
                         </control>
                 <control type="image">
-                    <left>40</left><top>64</top><width>104</width><height>104</height>
+                    <left>50</left><top>56</top><width>84</width><height>84</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[ListItem.Property(home_badge)]</texture>
                 </control>
                 <control type="image">
-                    <left>288</left><top>64</top><width>104</width><height>104</height>
+                    <left>298</left><top>56</top><width>84</width><height>84</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[ListItem.Property(away_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>144</left><top>76</top><width>144</width><height>80</height>
+                    <left>144</left><top>58</top><width>144</width><height>80</height>
                     <align>center</align><aligny>center</aligny>
-                    <font>silo_osd_title</font>
+                    <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(time)]</label>
                 </control>
                 <control type="label">
-                    <left>0</left><top>180</top><width>184</width><height>40</height>
+                    <left>0</left><top>142</top><width>184</width><height>40</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(home)]</label>
                 </control>
                 <control type="label">
-                    <left>248</left><top>180</top><width>184</width><height>40</height>
+                    <left>248</left><top>142</top><width>184</width><height>40</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(away)]</label>
+                </control>
+                <control type="image">
+                    <left>20</left><top>190</top><width>392</width><height>1</height>
+                    <texture colordiffuse="33FFFFFF">colors/white.png</texture>
+                </control>
+                <control type="label">
+                    <left>20</left><top>196</top><width>348</width><height>38</height>
+                    <align>left</align><aligny>center</aligny>
+                    <font>silo_card_sub</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$INFO[ListItem.Property(foot)]</label>
+                </control>
+                <control type="image">
+                    <left>386</left><top>202</top><width>26</width><height>26</height>
+                    <texture colordiffuse="FFEDEDED">silo/bell.png</texture>
+                    <visible>!String.IsEmpty(ListItem.Property(reminded))</visible>
                 </control>
                     </control>
                     <control type="group">
@@ -2010,7 +2134,7 @@
                     <texture diffuse="silo/card_landscape_mask.png" colordiffuse="SkylineSportsTile">colors/white.png</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>14</top><width>332</width><height>36</height>
+                    <left>20</left><top>12</top><width>346</width><height>36</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
@@ -2125,7 +2249,7 @@
                             </control>
                         </control>
                 <control type="label">
-                    <left>24</left><top>14</top><width>332</width><height>36</height>
+                    <left>20</left><top>12</top><width>346</width><height>36</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -2226,7 +2350,7 @@
                     <texture diffuse="silo/card_landscape_mask.png" colordiffuse="SkylineSportsTile">colors/white.png</texture>
                 </control>
                 <control type="label">
-                    <left>24</left><top>14</top><width>332</width><height>36</height>
+                    <left>20</left><top>12</top><width>346</width><height>36</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
@@ -2915,14 +3039,14 @@
                     <left>0</left><top>263</top><width>432</width><height>40</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_title</font>
-                    <textcolor>66EDEDED</textcolor>
+                    <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(title)]</label>
                 </control>
                 <control type="label">
                     <left>0</left><top>301</top><width>432</width><height>34</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
-                    <textcolor>4AEDEDED</textcolor>
+                    <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[ListItem.Property(sub)]</label>
                 </control>
                     </control>
@@ -3041,14 +3165,14 @@
                     <left>0</left><top>263</top><width>432</width><height>40</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_title</font>
-                    <textcolor>66EDEDED</textcolor>
+                    <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[ListItem.Property(title)]</label>
                 </control>
                 <control type="label">
                     <left>0</left><top>301</top><width>432</width><height>34</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
-                    <textcolor>4AEDEDED</textcolor>
+                    <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[ListItem.Property(sub)]</label>
                 </control>
                     </control>
