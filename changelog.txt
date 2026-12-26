@@ -1,3 +1,9 @@
+[B]0.72.0[/B]
+• Match centre: a shorter header with each side's scorers and who was sent off, and its buttons on the same row as Lineups, Stats and the rest: Up from any of them, or Right from the last
+• Match centre: the lineups fill the page, in the clubs' colours, with each player's goals and card and who came on for them; the timeline shows 14 events at once, not 10
+• Sports: On TV's cards have the score and the minute, and read clearly over the page's picture; Fixtures' cards have their channel on a line of its own
+• Needs KodiConnectForSilo 0.78.0
+
 [B]0.71.3[/B]
 • Fixes and internal changes
 • Needs KodiConnectForSilo 0.77.3
