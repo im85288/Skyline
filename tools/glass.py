@@ -7,6 +7,10 @@ GLASS_TEXT = 'B3' + GLASS[2:]  # less see-through (70 per cent), for a panel of 
 
 # Shown over live TV only: elsewhere these keep the skin's usual panels.
 LIVE = 'VideoPlayer.Content(LiveTV) + Window.IsActive(fullscreenvideo)'
+# ... and over the match's clips a live channel gives way to for a while
+# (build_catchmeup.py): plain videos to Kodi, still live TV to the viewer.
+LIVE_OR_CLIPS = ('Window.IsActive(fullscreenvideo) + '
+                 '[VideoPlayer.Content(LiveTV) | !String.IsEmpty(Window(Home).Property(silokodi.cmu.state))]')
 
 
 def raised_glass(x, y, w, h, fill=GLASS, visible=None, indent='        '):

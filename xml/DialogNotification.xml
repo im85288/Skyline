@@ -19,11 +19,11 @@
 				<width>640</width>
 				<height>128</height>
 				<texture border="28" colordiffuse="SkylineGlass">silo/menu_panel.png</texture>
-				<visible>![VideoPlayer.Content(LiveTV) + Window.IsActive(fullscreenvideo)]</visible>
+				<visible>![Window.IsActive(fullscreenvideo) + [VideoPlayer.Content(LiveTV) | !String.IsEmpty(Window(Home).Property(silokodi.cmu.state))]]</visible>
 			</control>
 			<!-- Silo glass: notice -->
 			<control type="group">
-			    <visible>VideoPlayer.Content(LiveTV) + Window.IsActive(fullscreenvideo)</visible>
+			    <visible>Window.IsActive(fullscreenvideo) + [VideoPlayer.Content(LiveTV) | !String.IsEmpty(Window(Home).Property(silokodi.cmu.state))]</visible>
 			    <left>0</left><top>0</top>
 			    <control type="image">
 			        <left>-2</left><top>-2</top><width>644</width><height>132</height>
