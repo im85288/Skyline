@@ -204,7 +204,7 @@
                         <visible>String.IsEmpty(ListItem.Label2)</visible>
                     </control>
                     <control type="label">
-                        <left>80</left><top>0</top><width>344</width><height>64</height>
+                        <left>80</left><top>0</top><width>320</width><height>64</height>
                         <aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>FFEDEDED</textcolor>
@@ -212,7 +212,7 @@
                         <visible>!String.IsEmpty(ListItem.Label2)</visible>
                     </control>
                     <control type="label">
-                        <left>432</left><top>0</top><width>100</width><height>64</height>
+                        <left>408</left><top>0</top><width>124</width><height>64</height>
                         <align>right</align><aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>BEEDEDED</textcolor>
@@ -238,7 +238,7 @@
                         <visible>String.IsEmpty(ListItem.Label2)</visible>
                     </control>
                     <control type="label">
-                        <left>80</left><top>0</top><width>344</width><height>64</height>
+                        <left>80</left><top>0</top><width>320</width><height>64</height>
                         <aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>SkylineFocusText</textcolor>
@@ -247,7 +247,7 @@
                         <visible>!String.IsEmpty(ListItem.Label2)</visible>
                     </control>
                     <control type="label">
-                        <left>432</left><top>0</top><width>100</width><height>64</height>
+                        <left>408</left><top>0</top><width>124</width><height>64</height>
                         <align>right</align><aligny>center</aligny>
                         <font>silo_meta</font>
                         <textcolor>SkylineFocusTextDim</textcolor>
