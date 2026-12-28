@@ -33,10 +33,6 @@ ROWS = [(204, 'Box Sets', 'videodb://movies/titles/', 'boxsets'),
         (201, 'Movies', 'videodb://movies/titles/', 'movies'),
         (202, 'Shows', 'videodb://tvshows/titles/', 'tvshows'),
         (203, 'Request', 'plugin://plugin.video.kodiconnectforsilo/?mode=requests', None)]
-# Requests' search box (tools/build_home.py) sets Window(Home).Property(silo.search.mode)
-# to requests: only Silo's row shows (the menu bar's Search clears it).
-REQUEST_ONLY = 'String.IsEqual(Window(Home).Property(silo.search.mode),requests)'
-LIBRARY_LISTS = (204, 201, 202)
 ROWS_TOP = 236
 # Two rows fit below the pill; the third scrolls into view.
 ROW_H = (1080 - ROWS_TOP) // 2
@@ -147,13 +143,7 @@ def box_set_card(focused, list_id):
 
 
 def has_items(list_id):
-    has = 'Integer.IsGreater(Container(%d).NumItems,0)' % list_id
-    return '[!%s + %s]' % (REQUEST_ONLY, has) if list_id in LIBRARY_LISTS else has
-
-
-def shown(list_id, condition):
-    """A row's visibility: a library row never shows in request-only mode."""
-    return '!%s + [%s]' % (REQUEST_ONLY, condition) if list_id in LIBRARY_LISTS else condition
+    return 'Integer.IsGreater(Container(%d).NumItems,0)' % list_id
 
 
 def row(index, list_id, title, path, kind):
@@ -210,10 +200,9 @@ def row(index, list_id, title, path, kind):
                              'focused': box_set_card(True, list_id) if kind == 'boxsets' else card_layout(POSTER, True, list_id),
                              'info_type': 'set' if kind == 'boxsets' else '$INFO[ListItem.DBType]',
                              'info_id': '$INFO[ListItem.SetId]' if kind == 'boxsets' else '$INFO[ListItem.DBID]',
-                             
-                             'group_shown': shown(list_id, '%s | Container(%d).IsUpdating | String.IsEqual(Window(Home).Property(%s),1)'
-                                                  % (has_items(list_id), list_id, LOADING)),
-                             'title_shown': shown(list_id, '%s | Container(%d).IsUpdating' % (has_items(list_id), list_id))}
+                             'group_shown': '%s | Container(%d).IsUpdating | String.IsEqual(Window(Home).Property(%s),1)'
+                                            % (has_items(list_id), list_id, LOADING),
+                             'title_shown': '%s | Container(%d).IsUpdating' % (has_items(list_id), list_id)}
 
 
 def build():
@@ -253,7 +242,7 @@ def build():
         </control>
         <!-- The shared frame (tools/build_frame.py). -->
         <include content="SiloFrame">
-            <param name="title">$VAR[SiloSearchTitle]</param>
+            <param name="title">Search</param>
         </include>
 
         <!-- The search words, in a pill that asks for them again. -->
@@ -327,17 +316,12 @@ def build():
 
 VARIABLES = '''
     <!-- Silo Skyline search (tools/build_search.py) -->
-    <variable name="SiloSearchTitle">
-        <value condition="%(request_only)s">Search to request</value>
-        <value>Search</value>
-    </variable>
     <variable name="SiloSearchPill">
-        <value condition="String.IsEmpty(%(query)s) + %(request_only)s">Find a film or show to request</value>
         <value condition="String.IsEmpty(%(query)s)">Search films and shows</value>
         <value>$INFO[%(query)s]</value>
     </variable>
     <!-- end Silo Skyline search -->
-''' % {'query': QUERY, 'request_only': REQUEST_ONLY}
+''' % {'query': QUERY}
 
 
 def add_variables():

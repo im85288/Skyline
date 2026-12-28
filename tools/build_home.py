@@ -132,8 +132,9 @@ PAGE_FIELDS['recents'] = ('type', 'dbid', 'dismiss', 'card.title', 'card.sub', '
 # Pages drawn as the TV page: its cards (LANDSCAPE_TV), the channel's logo
 # above a smaller title, and their own buttons under the hero.
 TV_LOOK_PAGES = ('tv', 'recents')
-# Rows a page can show; Requests has Silo's Discover rows (six title rows,
-# then Studios, Networks and Genres), and every slot costs Home.xml size.
+# Rows a page can show; Requests has the profile's requests on the way, Silo's Discover rows (six
+# title rows, then Studios, Networks and Genres) and the requests in the library, and every slot costs
+# Home.xml size.
 # Silo's libraries have 6 rows each: fewer slots keep Home.xml quick to load.
 # TV: KodiConnectForSilo's Recent channels, up to six guide groups (Freeview and Match day
 # both fit on a match day), Coming up live, Catch up and My teams. Recents: Pick Up Where
@@ -337,7 +338,7 @@ def waiting_rows():
     """[(condition, list id)]: on a page other than Home, before any row has
     had focus, the hero shows the selected item of the page's first loaded
     row (Kodi gives a list's item without focus), not a black hero. The
-    first showing one: Requests' first rows are Yours', hidden under Discover,
+    first showing one: Requests' first is the requests on the way, often none,
     and Kodi gives no item for a hidden list."""
     out = []
     for index, page in enumerate(PAGES):
@@ -347,7 +348,7 @@ def waiting_rows():
         # them all (HasSiloHeroTmdb showed a later row's rating mark beside an
         # episode's empty one), while a variable takes the first that holds.
         before = []
-        for slot in range(1, (LOOKAHEAD if page == 'requests' else 2) + 1):
+        for slot in (1, 2):
             for landscape in styles(page):
                 target = list_id(index, slot, landscape)
                 ready = '%s + Integer.IsGreater(Container(%d).NumItems,0)' % (shown(target), target)
@@ -844,13 +845,8 @@ def row_rules(page, page_index, slot, landscape):
         # it. Not the list's item count: Kodi doesn't evaluate a hidden list's
         # items, so the row would wait for the page's loading flag. Its one
         # list draws either style (styles()).
-        rule = '%s + !String.IsEmpty(%s) + Integer.IsGreater(%s,0)' % (
+        return '%s + !String.IsEmpty(%s) + Integer.IsGreater(%s,0)' % (
             page_visible(page), prop(key + '.path'), prop(key + '.cards'))
-        if page == 'requests':
-            # Yours' rows under the Yours pill, Discover's under Discover.
-            rule += ' + [[String.IsEqual(%s,yours) + %s] | [String.IsEmpty(%s) + !%s]]' % (
-                prop(key + '.section'), YOURS_SHOWN, prop(key + '.section'), YOURS_SHOWN)
-        return rule
     # Empty rows hide, as in Silo; Kodi still loads a list hidden this way.
     # silo.<page>.loading (KodiConnectForSilo) keeps rows shown while they load:
     # Kodi never loads a hidden list whose path changed.
@@ -1149,10 +1145,6 @@ def close_on_back(menu):
 # Silo's library sections for a page (TvLibraryPill.set): its tab's sub menu
 # (sub_menus). Collections are the page's libraries' collections, linked by
 # KodiConnectForSilo.
-YOURS = 'Yours$INFO[Window(Home).Property(silokodi.requests_mine),   ,]'
-# The Requests page's view: Discover's rows, or Yours' (In progress, Available)
-# under the same hero.
-YOURS_SHOWN = 'String.IsEqual(Window(Home).Property(silo.requests.view),yours)'
 SECTIONS = {
     # As Silo's Apple TV app: Browse, its newest-first Recently Added, Genres
     # (Kodi's genre list) and Collections.
@@ -1164,9 +1156,6 @@ SECTIONS = {
     'series': [('Browse', 'videodb://tvshows/titles/'), ('Recently Added', None),
                ('Genres', 'videodb://tvshows/genres/'), ('Coming Soon', None),
                ('Collections', '$INFO[Window(Home).Property(silo.series.collections)]')],
-    # Silo's Requests: Search (a title not yet in the library), Discover (the
-    # page's rows) and Yours (the profile's requests, with their count).
-    'requests': [('Search', None), ('Discover', None), (YOURS, None)],
 }
 BAR_GAP = 8
 
@@ -1385,23 +1374,14 @@ def section_actions(page, label, path):
                 + ['ClearProperty(silo.browse.list.%s,home)' % other for other in PERSONAL_KEYS + COLLECTION_KEYS
                    if other != 'boxsets']
                 + ['ActivateWindow(1191)'])
-    if label == 'Search':
-        # Requests' own: the search page with Silo's titles to request alone (tools/build_search.py's
-        # request-only mode). A new search: that page opens on an empty keyboard (its onload asks while there
-        # are no words; the bar's Search reopens on the last). Not the keyboard here: Kodi checks all of a
-        # click's conditions before it runs any action, so a test after the keyboard saw the old words.
-        return ['SetProperty(silo.search.mode,requests,home)', 'Skin.Reset(silo.search)', 'ActivateWindow(1190)']
-    # Requests' Discover and Yours: the page, showing that view's rows, and focus on its tab, as OK on a tab.
-    return [('SetProperty(silo.requests.view,yours,home)' if label == YOURS else 'ClearProperty(silo.requests.view,home)'),
-            'SetProperty(silo.page,requests,home)', 'ClearProperty(silo.row,home)',
-            'SetFocus(%d)' % (9002 + PAGES.index('requests'))]
 
 
 # A tab's sections as its sub menu: a chevron over the focused tab says there is one, Up puts it in the bar's
-# place, and Down or Back brings the bar back. Movies, Series and Requests have one (TV's Guide is a hero
-# button, tv_hero), and so has a custom item with a submenu (CUSTOM_SUB). Movies and Series end with a
-# Collections row of fan cards, the biggest eight then See all.
-SUB_PAGES = ('movies', 'series', 'requests')
+# place, and Down or Back brings the bar back. Movies and Series have one (TV's Guide is a hero button,
+# tv_hero, and Requests is all on its page: the bar's Search finds titles to request), and so has a custom
+# item with a submenu (CUSTOM_SUB). Movies and Series end with a Collections row of fan cards, the biggest
+# eight then See all.
+SUB_PAGES = ('movies', 'series')
 REQUEST_BROWSE = 1197  # Silo's request browse page: a studio's, network's or genre's titles
 COLLECTION_PAGES = ('movies', 'series')
 SUB_MENUS = 4600  # the group they are all in
@@ -1460,21 +1440,18 @@ def sub_menu(index, page):
     buttons = ''
     for number, (label, path) in enumerate(SECTIONS[page]):
         control_id = gid * 10 + number
-        icon = 'icons/search.png' if label == 'Search' else ''
-        # Room for the count after Yours, its name in the middle either way.
-        width = 60 + 17 * len('Yours   9' if label == YOURS else label) + (36 if icon else 0)
+        width = 60 + 17 * len(label)
         # Another page's tab stops a channel playing on the TV page; so does its sub menu.
         clicks = '\n                        <onclick condition="%s">PlayerControl(Stop)</onclick>' % TV_PREVIEWING
         clicks += ''.join('\n                        <onclick>%s</onclick>' % a for a in section_actions(page, label, path))
-        showing = {'Discover': '!' + YOURS_SHOWN, YOURS: YOURS_SHOWN}.get(label)
         buttons += '''
                 <control type="group" id="%(group)d">
-                    <width>%(w)d</width><height>60</height>%(showing)s
+                    <width>%(w)d</width><height>60</height>
                     <control type="button" id="%(id)d">
                         <width>%(w)d</width><height>60</height>
                         <label>%(label)s</label>
                         <font>silo_tab</font>
-                        %(align)s<aligny>center</aligny>
+                        <align>center</align><aligny>center</aligny>
                         <textcolor>%(dim)s</textcolor>
                         <focusedcolor>FF000000</focusedcolor>
                         <texturefocus border="30" colordiffuse="%(text)s">silo/pill.png</texturefocus>
@@ -1482,27 +1459,12 @@ def sub_menu(index, page):
                         <onleft>%(left)s</onleft><onright>%(right)s</onright>
                         <ondown>SetFocus(%(tab)d)</ondown>
                         <onback>SetFocus(%(tab)d)</onback>
-                    </control>%(icon)s%(chevron)s
+                    </control>%(chevron)s
                 </control>''' % {
             'group': control_id + 1000, 'id': control_id, 'w': width, 'label': label, 'dim': BAR_TEXT, 'text': TEXT,
             'clicks': clicks, 'tab': tab_id,
-            'align': '<textoffsetx>66</textoffsetx>' if icon else '<align>center</align>',
             'left': 'SetFocus(%d)' % (control_id - 1) if number else 'noop',
             'right': 'SetFocus(%d)' % (control_id + 1) if number < len(SECTIONS[page]) - 1 else 'noop',
-            # Requests' view on screen, as the bar marks its page.
-            'showing': '''
-                    <control type="image">
-                        <width>%d</width><height>60</height>
-                        <texture border="30" colordiffuse="%s">silo/pill.png</texture>
-                        <visible>%s + %s + !Control.HasFocus(%d)</visible>
-                    </control>''' % (width, BAR_CURRENT, page_visible(page), showing, control_id) if showing else '',
-            'icon': ''.join('''
-                    <control type="image">
-                        <left>24</left><top>14</top><width>32</width><height>32</height>
-                        <texture colordiffuse="%s">%s</texture>
-                        <visible>%sControl.HasFocus(%d)</visible>
-                    </control>''' % (colour, icon, focus, control_id)
-                            for colour, focus in (('FF000000', ''), (BAR_TEXT, '!'))) if icon else '',
             'chevron': chevron((width - CHEVRON_W) // 2, 70, 'Control.HasFocus(%d)' % control_id, up=False)}
     return '''
             <!-- %(page)s: its tab's sub menu. -->
@@ -1792,7 +1754,7 @@ def tab(control_id, page, page_index):
                     <texturefocus border="30" colordiffuse="%(text)s">silo/pill.png</texturefocus>
                     <texturenofocus />
 %(preview_off)s                    <onclick>SetProperty(silo.page,%(page)s,home)</onclick>%(preview_on)s
-                    <onclick>ClearProperty(silo.row,home)</onclick>%(reset)s%(moves)s
+                    <onclick>ClearProperty(silo.row,home)</onclick>%(moves)s
 %(focus_rows)s%(sub)s
                 </control>%(icon)s%(chevron)s
             </control>''' % {'room': CHEVRON_ROOM, 'width': tab_width(page),
@@ -1800,9 +1762,6 @@ def tab(control_id, page, page_index):
                             'sub': '\n                    <onup>SetFocus(%d)</onup>' % (sub_id(page_index) * 10) if page in SUB_PAGES else '',
                             'chevron': chevron((tab_width(page) - CHEVRON_W) // 2, 2 - CHEVRON_ROOM, 'Control.HasFocus(%d)' % control_id)
                             if page in SUB_PAGES else '', 'visible': visible, 'group': control_id + 300, 'icon': icon,
-                            # Requests opens on Discover.
-                            'reset': '\n                    <onclick>ClearProperty(silo.requests.view,home)</onclick>'
-                            if page == 'requests' else '',
                             'selected': page_visible(page), 'id': control_id,
                             'label': '' if page in TAB_ICONS else TAB_LABELS[page],
                             'dim': BAR_TEXT, 'text': TEXT, 'page': page, 'current': BAR_CURRENT,
@@ -2731,8 +2690,7 @@ def build():
                    for slot in range(1, rows_of(page) + 1)
                    for landscape in styles(page)) + \
         ''.join(collection_row(page, index) for index, page in enumerate(PAGES) if page in COLLECTION_PAGES)
-    tabs = icon_tab(9001, 'icons/search.png', 'ClearProperty(silo.search.mode,home)</onclick>\n'
-                    '                    <onclick>ActivateWindow(1190)')
+    tabs = icon_tab(9001, 'icons/search.png', 'ActivateWindow(1190)')
     tabs += ''.join(tab(9002 + TABBED.index(page), page, TABBED.index(page)) for page in BAR_TABS)
     tabs += youtube_tab()
     shortcuts_list, custom_tabs = custom_items()

@@ -118,7 +118,7 @@
              Home, its first card until a row has focus). -->
         <control type="group">
             <left>88</left>
-            <visible>!String.IsEmpty(Window(Home).Property(silo.row)) | [[String.IsEqual(Window(Home).Property(silo.page),home) | String.IsEmpty(Window(Home).Property(silo.page))] + [Integer.IsGreater(Window(Home).Property(silo.home.1.cards),0) | Integer.IsGreater(Window(Home).Property(silo.home.2.cards),0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5102] + Integer.IsGreater(Container(5102).NumItems,0) + ![$EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5202] + Integer.IsGreater(Container(5202).NumItems,0) + ![$EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5303] + Integer.IsGreater(Container(5303).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] + ![$EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5304] + Integer.IsGreater(Container(5304).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] + ![$EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0)] + ![$EXP[SiloRow5303] + Integer.IsGreater(Container(5303).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),tv) + $EXP[SiloRow5401] + Integer.IsGreater(Container(5401).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),tv) + $EXP[SiloRow5402] + Integer.IsGreater(Container(5402).NumItems,0) + ![$EXP[SiloRow5401] + Integer.IsGreater(Container(5401).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),recents) + $EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),recents) + $EXP[SiloRow5502] + Integer.IsGreater(Container(5502).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5651] + Integer.IsGreater(Container(5651).NumItems,0) + ![$EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5602] + Integer.IsGreater(Container(5602).NumItems,0) + ![$EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)] + ![$EXP[SiloRow5651] + Integer.IsGreater(Container(5651).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5652] + Integer.IsGreater(Container(5652).NumItems,0) + ![$EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)] + ![$EXP[SiloRow5651] + Integer.IsGreater(Container(5651).NumItems,0)] + ![$EXP[SiloRow5602] + Integer.IsGreater(Container(5602).NumItems,0)]] | [String.IsEqual(Window(Home).Property(silo.page),tv) + Player.HasVideo]</visible>
+            <visible>!String.IsEmpty(Window(Home).Property(silo.row)) | [[String.IsEqual(Window(Home).Property(silo.page),home) | String.IsEmpty(Window(Home).Property(silo.page))] + [Integer.IsGreater(Window(Home).Property(silo.home.1.cards),0) | Integer.IsGreater(Window(Home).Property(silo.home.2.cards),0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5102] + Integer.IsGreater(Container(5102).NumItems,0) + ![$EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5202] + Integer.IsGreater(Container(5202).NumItems,0) + ![$EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),tv) + $EXP[SiloRow5401] + Integer.IsGreater(Container(5401).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),tv) + $EXP[SiloRow5402] + Integer.IsGreater(Container(5402).NumItems,0) + ![$EXP[SiloRow5401] + Integer.IsGreater(Container(5401).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),recents) + $EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),recents) + $EXP[SiloRow5502] + Integer.IsGreater(Container(5502).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5651] + Integer.IsGreater(Container(5651).NumItems,0) + ![$EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5602] + Integer.IsGreater(Container(5602).NumItems,0) + ![$EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)] + ![$EXP[SiloRow5651] + Integer.IsGreater(Container(5651).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5652] + Integer.IsGreater(Container(5652).NumItems,0) + ![$EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)] + ![$EXP[SiloRow5651] + Integer.IsGreater(Container(5651).NumItems,0)] + ![$EXP[SiloRow5602] + Integer.IsGreater(Container(5602).NumItems,0)]] | [String.IsEqual(Window(Home).Property(silo.page),tv) + Player.HasVideo]</visible>
             <animation effect="fade" start="0" end="100" time="240">Visible</animation>
             <control type="image">
                 <top>145</top>
@@ -7753,7 +7753,6 @@
                     <label />
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus />
-                    <onclick>ClearProperty(silo.search.mode,home)</onclick>
                     <onclick>ActivateWindow(1190)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
@@ -8187,7 +8186,6 @@
                     <onclick condition="VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv)">PlayerControl(Stop)</onclick>
                     <onclick>SetProperty(silo.page,requests,home)</onclick>
                     <onclick>ClearProperty(silo.row,home)</onclick>
-                    <onclick>ClearProperty(silo.requests.view,home)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
@@ -8245,14 +8243,6 @@
                     <onclick condition="$EXP[SiloRow5302] + !$EXP[SiloRow5301]">SetFocus(5302)</onclick>
                     <onclick condition="$EXP[SiloRow5303] + !$EXP[SiloRow5301] + !$EXP[SiloRow5302]">SetFocus(5303)</onclick>
                     <onclick condition="$EXP[SiloRow5304] + !$EXP[SiloRow5301] + !$EXP[SiloRow5302] + !$EXP[SiloRow5303]">SetFocus(5304)</onclick>
-                    <onup>SetFocus(46030)</onup>
-                </control>
-                <control type="image">
-                    <left>78</left><top>-30</top>
-                    <width>40</width><height>24</height>
-                    <texture colordiffuse="EBEDEDED">silo/chevron_up.png</texture>
-                    <visible>Control.HasFocus(9005)</visible>
-                    <animation effect="fade" start="0" end="100" time="200">Visible</animation>
                 </control>
             </control>
             <control type="group" id="9306">
@@ -9393,122 +9383,6 @@
                     <width>40</width><height>24</height>
                     <texture flipy="true" colordiffuse="EBEDEDED">silo/chevron_up.png</texture>
                     <visible>Control.HasFocus(46024)</visible>
-                    <animation effect="fade" start="0" end="100" time="200">Visible</animation>
-                </control>
-                </control>
-            </control>
-            <!-- Requests: its tab's sub menu. -->
-            <control type="grouplist" id="4603">
-                <left>164</left><top>58</top>
-                <width>1484</width><height>94</height>
-                <orientation>horizontal</orientation>
-                <align>center</align>
-                <itemgap>8</itemgap>
-                <visible allowhiddenfocus="true">ControlGroup(4603).HasFocus()</visible>
-                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
-                <animation effect="slide" start="0,-44" end="0,0" time="240" tween="cubic" easing="out">Visible</animation>
-                <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
-                <animation effect="slide" start="0,0" end="0,-44" time="200" tween="cubic" easing="in">Hidden</animation>
-                <control type="group" id="47030">
-                    <width>198</width><height>60</height>
-                    <control type="button" id="46030">
-                        <width>198</width><height>60</height>
-                        <label>Search</label>
-                        <font>silo_tab</font>
-                        <textoffsetx>66</textoffsetx><aligny>center</aligny>
-                        <textcolor>EBEDEDED</textcolor>
-                        <focusedcolor>SkylineFocusText</focusedcolor>
-                        <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
-                        <texturenofocus />
-                        <onclick condition="VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv)">PlayerControl(Stop)</onclick>
-                        <onclick>SetProperty(silo.search.mode,requests,home)</onclick>
-                        <onclick>Skin.Reset(silo.search)</onclick>
-                        <onclick>ActivateWindow(1190)</onclick>
-                        <onleft>noop</onleft><onright>SetFocus(46031)</onright>
-                        <ondown>SetFocus(9005)</ondown>
-                        <onback>SetFocus(9005)</onback>
-                    </control>
-                    <control type="image">
-                        <left>24</left><top>14</top><width>32</width><height>32</height>
-                        <texture colordiffuse="SkylineFocusText">icons/search.png</texture>
-                        <visible>Control.HasFocus(46030)</visible>
-                    </control>
-                    <control type="image">
-                        <left>24</left><top>14</top><width>32</width><height>32</height>
-                        <texture colordiffuse="EBEDEDED">icons/search.png</texture>
-                        <visible>!Control.HasFocus(46030)</visible>
-                    </control>
-                <control type="image">
-                    <left>79</left><top>70</top>
-                    <width>40</width><height>24</height>
-                    <texture flipy="true" colordiffuse="EBEDEDED">silo/chevron_up.png</texture>
-                    <visible>Control.HasFocus(46030)</visible>
-                    <animation effect="fade" start="0" end="100" time="200">Visible</animation>
-                </control>
-                </control>
-                <control type="group" id="47031">
-                    <width>196</width><height>60</height>
-                    <control type="image">
-                        <width>196</width><height>60</height>
-                        <texture border="30" colordiffuse="40FFFFFF">silo/pill.png</texture>
-                        <visible>String.IsEqual(Window(Home).Property(silo.page),requests) + !String.IsEqual(Window(Home).Property(silo.requests.view),yours) + !Control.HasFocus(46031)</visible>
-                    </control>
-                    <control type="button" id="46031">
-                        <width>196</width><height>60</height>
-                        <label>Discover</label>
-                        <font>silo_tab</font>
-                        <align>center</align><aligny>center</aligny>
-                        <textcolor>EBEDEDED</textcolor>
-                        <focusedcolor>SkylineFocusText</focusedcolor>
-                        <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
-                        <texturenofocus />
-                        <onclick condition="VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv)">PlayerControl(Stop)</onclick>
-                        <onclick>ClearProperty(silo.requests.view,home)</onclick>
-                        <onclick>SetProperty(silo.page,requests,home)</onclick>
-                        <onclick>ClearProperty(silo.row,home)</onclick>
-                        <onclick>SetFocus(9005)</onclick>
-                        <onleft>SetFocus(46030)</onleft><onright>SetFocus(46032)</onright>
-                        <ondown>SetFocus(9005)</ondown>
-                        <onback>SetFocus(9005)</onback>
-                    </control>
-                <control type="image">
-                    <left>78</left><top>70</top>
-                    <width>40</width><height>24</height>
-                    <texture flipy="true" colordiffuse="EBEDEDED">silo/chevron_up.png</texture>
-                    <visible>Control.HasFocus(46031)</visible>
-                    <animation effect="fade" start="0" end="100" time="200">Visible</animation>
-                </control>
-                </control>
-                <control type="group" id="47032">
-                    <width>213</width><height>60</height>
-                    <control type="image">
-                        <width>213</width><height>60</height>
-                        <texture border="30" colordiffuse="40FFFFFF">silo/pill.png</texture>
-                        <visible>String.IsEqual(Window(Home).Property(silo.page),requests) + String.IsEqual(Window(Home).Property(silo.requests.view),yours) + !Control.HasFocus(46032)</visible>
-                    </control>
-                    <control type="button" id="46032">
-                        <width>213</width><height>60</height>
-                        <label>Yours$INFO[Window(Home).Property(silokodi.requests_mine),   ,]</label>
-                        <font>silo_tab</font>
-                        <align>center</align><aligny>center</aligny>
-                        <textcolor>EBEDEDED</textcolor>
-                        <focusedcolor>SkylineFocusText</focusedcolor>
-                        <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
-                        <texturenofocus />
-                        <onclick condition="VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv)">PlayerControl(Stop)</onclick>
-                        <onclick>SetProperty(silo.requests.view,yours,home)</onclick>
-                        <onclick>SetProperty(silo.page,requests,home)</onclick>
-                        <onclick>ClearProperty(silo.row,home)</onclick>
-                        <onclick>SetFocus(9005)</onclick>
-                        <onleft>SetFocus(46031)</onleft><onright>noop</onright>
-                        <ondown>SetFocus(9005)</ondown>
-                        <onback>SetFocus(9005)</onback>
-                    </control>
-                <control type="image">
-                    <left>86</left><top>70</top>
-                    <width>40</width><height>24</height>
-                    <texture flipy="true" colordiffuse="EBEDEDED">silo/chevron_up.png</texture>
-                    <visible>Control.HasFocus(46032)</visible>
                     <animation effect="fade" start="0" end="100" time="200">Visible</animation>
                 </control>
                 </control>

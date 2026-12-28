@@ -29,7 +29,8 @@ Community project: not made or endorsed by the Silo team.
   the next one to watch. Movies > Box sets lists them all; a film's page has its box set's row; search
   lists box sets first.
 - **Detail, person and Requests pages** as Silo's Apple TV app: Play / Resume, trailers, watchlist, season
-  pills and episode rails, More Like This, cast to their person pages, and Silo's Requests (Discover and Yours).
+  pills and episode rails, More Like This, cast to their person pages, and Silo's Requests: yours on
+  the way, Silo's Discover rows, then yours you can watch.
   A Rate button gives a title one to five stars, and a show's theme tune plays while its page is open.
   Shows and box sets have Shuffle, and Resume shows how much is left.
 - **Coming Soon** on Series: each show you've started with its next episode's date, from Silo's calendar.
