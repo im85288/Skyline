@@ -25,7 +25,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import outlined_badge, HERO_META, property_badge_variables, RATING_SHOWN, ROOT, TEXT, TEXT_DIM, edit_file, put_section  # noqa: E402
+from skyline_common import CLOCK_W, clock, outlined_badge, HERO_META, property_badge_variables, RATING_SHOWN, ROOT, TEXT, TEXT_DIM, edit_file, put_section  # noqa: E402
 
 # Showcase is the default: the setting (off until chosen) picks Silo's player.
 SETTING = 'SkylineSiloOSD'
@@ -292,24 +292,17 @@ def overlay():
 					<itemgap>10</itemgap>
 					<usecontrolcoords>true</usecontrolcoords>%(badges)s
 				</control>
-				<control type="label">
-					<left>1224</left><top>40</top><width>600</width><height>48</height>
+				<control type="group">
 					<!-- The window slides down as it closes (Animation_BottomSlide); the clock,
 					     at the top, stays put and is gone first: fading over the window's 300 ms,
 					     alone and unmoving, its shadow stayed after its light text had faded
 					     into a bright picture, a dark clock left on the screen. -->
 					<animation type="WindowOpen" reversible="False"><effect type="slide" start="0,-200" end="0,0" time="300" tween="cubic" easing="out" /></animation>
 					<animation type="WindowClose" reversible="False"><effect type="slide" start="0,0" end="0,-200" time="300" tween="cubic" easing="out" /><effect type="fade" start="100" end="0" time="120" /></animation>
-					<align>right</align><aligny>center</aligny>
-					<!-- Skyline's small clock over video (as Live TV's): silo_meta, white, shadowed. -->
-					<font>silo_meta</font>
-					<textcolor>%(text)s</textcolor>
-					<label>$INFO[System.Time]</label>
-					<shadowcolor>99000000</shadowcolor>
-					<visible>!Skin.HasSetting(SkylineNoClock)</visible>
+					<!-- Its right edge is the player's (the time left's below it), 8 px in from the other screens'. -->%(clock)s
 				</control>
 			</control>''' % {
-        'on': ON, 'text': TEXT, 'chlogo': CATCHUP_LOGO, 'after_logo': CATCHUP_LINE_X, 'after_logo_w': 1596 - CATCHUP_LINE_X,
+        'on': ON, 'text': TEXT, 'clock': clock(1824 - CLOCK_W, indent=20), 'chlogo': CATCHUP_LOGO, 'after_logo': CATCHUP_LINE_X, 'after_logo_w': 1596 - CATCHUP_LINE_X,
         'logo': logo(96, 588, 720, 120, 'silo_osd_title', 1200).replace('\n\t\t\t', '\n\t\t\t\t'),
         # KodiConnectForSilo's badges for what's playing, else Kodi's player's own.
         'badges': badge('$VAR[SiloShowcaseMpaa]', '[!String.IsEmpty(%s) | !String.IsEmpty(VideoPlayer.mpaa)]' % PLAYING % 'mpaa')

@@ -37,7 +37,7 @@
         </include>
         <!-- The weather now, beside the clock: its icon, temperature, condition and the day's high and low. -->
         <control type="group">
-            <left>1236</left><top>44</top>
+            <left>1324</left><top>44</top>
             <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.outside))</visible>
                 <control type="image">
                     <left>0</left><top>6</top><width>84</width><height>84</height>

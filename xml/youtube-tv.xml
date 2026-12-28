@@ -1279,15 +1279,9 @@
             </control>
         </control>
         <!-- The time, left of the avatar (Skin settings' Look > Clock, on unless switched off). -->
-        <control type="label">
-            <left>1588</left><top>56</top>
-            <width>160</width><height>64</height>
-            <align>right</align><aligny>center</aligny>
-            <font>silo_meta</font>
-            <textcolor>BFEDEDED</textcolor>
-            <label>$INFO[System.Time]</label>
+        <control type="group">
             <animation effect="fade" start="100" end="70" time="200" condition="!ControlGroup(9000).HasFocus() + !Control.HasFocus(9011)">Conditional</animation>
-            <visible>!Skin.HasSetting(SkylineNoClock)</visible>
+            <include content="SiloTime"><param name="left">1588</param><param name="top">64</param><param name="colour">BFEDEDED</param><param name="shadow">00000000</param></include>
         </control>
 
         <!-- Loading: a pill at the top right, under the bar. -->

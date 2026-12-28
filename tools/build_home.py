@@ -14,7 +14,7 @@ Layout (Silo TV's 960-unit grid doubled to 1920x1080):
 import os
 import re
 
-from skyline_common import (BACKGROUND, BADGE_OUTLINE, CAST, HERO_META, HINT_DIM, PLOT, RATING_SHOWN, ROOT, RT_MARKS,
+from skyline_common import (BACKGROUND, BADGE_OUTLINE, CAST, CLOCK_W, HERO_META, HINT_DIM, PAGE_CLOCK_Y, PLOT, clock, RATING_SHOWN, ROOT, RT_MARKS,
                             SAFE_X, SUB_DIM, TAB_DIM, TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values,
                             empty_message, episodes_left, focus_sheen, focus_zoom, outlined_badge, spinner, watched_disc,
                             watched_veil, write_section,
@@ -262,8 +262,7 @@ FONTS = [  # name, file, size, and line spacing when not Kodi's
     # and at Kodi's spacing a g on the second line and the top of a | on the third leave no row between them.
     ('silo_card_title_spaced', 'Inter-SemiBold.ttf', 26, 1.15),
     ('silo_wordmark', 'Inter-Bold.ttf', 44),
-    ('silo_clock', 'Inter-SemiBold.ttf', 58),
-    ('silo_mono', 'NotoMono-Regular.ttf', 21),  # System info's columns (build_frame.py)  # the shared frame's clock (build_frame.py)
+    ('silo_mono', 'NotoMono-Regular.ttf', 21),  # System info's columns (build_frame.py)
     ('silo_key', 'Inter-Medium.ttf', 40),
     ('silo_rank', 'Inter-Bold.ttf', 96),  # a Top 10 row's numerals (Netflix)
     # The YouTube add-on's own windows (version 8: its TV interface and its player
@@ -2429,17 +2428,10 @@ def avatar():
             </control>
         </control>
         <!-- The time, left of the avatar (Skin settings' Look > Clock, on unless switched off). -->
-        <control type="label">
-            <left>%(clock_left)d</left><top>%(top)d</top>
-            <width>160</width><height>64</height>
-            <align>right</align><aligny>center</aligny>
-            <font>silo_meta</font>
-            <textcolor>%(dim)s</textcolor>
-            <label>$INFO[System.Time]</label>
-            <animation effect="fade" start="100" end="70" time="200" condition="%(bar_dim)s">Conditional</animation>
-            <visible>!Skin.HasSetting(SkylineNoClock)</visible>
+        <control type="group">
+            <animation effect="fade" start="100" end="70" time="200" condition="%(bar_dim)s">Conditional</animation>%(clock)s
         </control>''' % {'left': 1920 - SAFE_X - 64, 'top': BAR_TOP, 'name': prop('silo.profile_name'),
-                         'clock_left': 1920 - SAFE_X - 64 - 20 - 160, 'dim': TEXT_DIM,
+                         'clock': clock(1920 - SAFE_X - 64 - 20 - CLOCK_W, PAGE_CLOCK_Y, over_picture=False),
                          'moves': bar_moves(9011, 'SetFocus(%d,0,absolute)' % AVATAR_MENU, AVATAR_MENU), 'menu': AVATAR_MENU, 'has_picture': has_picture, 'text': TEXT,
                          'initial': prop('silo.profile_initial'), 'picture': prop('silo.avatar'),
                          'bar_dim': BAR_DIM}

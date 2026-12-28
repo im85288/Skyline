@@ -5,7 +5,7 @@
 
 xml/Custom_1179_SiloMultiview.xml, the TV page's Multiview button: two to four
 TV channels at once, as Sky's Multiview. Kodi plays one video at a time, so the
-IPTV playlist server makes one picture of them (dmb's iptv-playlist/multiview.py:
+IPTV playlist server makes one picture of them (its multiview.py:
 3840x2160, side by side or Spotlight), which the add-on plays in this page's
 video window, the whole screen. The page draws over each tile the focus (an
 edge in the theme's focus colour), the mark of the one heard and, focused, its

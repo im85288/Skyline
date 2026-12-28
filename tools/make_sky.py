@@ -4,7 +4,7 @@ house.py names the one for the weather now, silokodi.house.sky; build_house.py s
 behind the page, under a veil, fading from one to the next).
 
     uv run --with pillow --with numpy python3 tools/make_sky.py
-    uv run --with pillow --with numpy python3 tools/make_sky.py --veiled ../dmb/cameras/sky
+    uv run --with pillow --with numpy python3 tools/make_sky.py --veiled <folder>
 
 Drawn, not photographs: a sky's colours top to bottom, soft fractal clouds, and the
 sun's glow, the moon and stars, rain, snow, fog or a storm's light. Each sky is drawn
@@ -159,7 +159,7 @@ def draw(sky, night, seed, full=False):
 def veiled(folder):
     """Each sky as the Home and Cameras pages show it, under build_house.py's veil and scrims (55% black,
     the card scrim at 60% over the top 260 px, flipped, and at 50% over the foot): for the camera server,
-    whose grid video is the Cameras page's background (dmb cameras/sky/)."""
+    whose grid video is the Cameras page's background."""
     os.makedirs(folder, exist_ok=True)
     scrim = Image.open(os.path.join(ROOT, 'media', 'silo', 'card_scrim.png')).convert('RGBA')
 

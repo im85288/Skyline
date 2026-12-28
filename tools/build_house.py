@@ -298,7 +298,7 @@ def page():
         </include>
         <!-- The weather now, beside the clock: its icon, temperature, condition and the day's high and low. -->
         <control type="group">
-            <left>1236</left><top>44</top>
+            <left>1324</left><top>44</top>
             <visible>%(weather_shown)s</visible>%(weather)s
         </control>
         <control type="group">%(notes)s%(house)s%(pins)s%(foot)s

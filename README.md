@@ -68,7 +68,7 @@ submenu shows as pills on the item's page, reached with Down from the bar, as th
 Each setting explains itself in the line under the tab's name when it has focus.
 
 - **Look:** Colours; Recommended add-ons (Up Next, YouTube and more, with what each adds); Use slide animations;
-  Clock on Home; Silo screensaver (KodiConnectForSilo's backdrops as Kodi's screensaver, in one press), its
+  Clock; Silo screensaver (KodiConnectForSilo's backdrops as Kodi's screensaver, in one press), its
   Clear logo and the delay before it starts; Sharp pictures for 4K menus; Reset Skyline's options.
 - **Home:** Customise menu (Skin Shortcuts: menu items, their rows and sub-menus); **Top 10 rows**, which
   opens KodiConnectForSilo's choice of Home rows to number; the Recents, Requests and TV tabs (with Live TV's sport

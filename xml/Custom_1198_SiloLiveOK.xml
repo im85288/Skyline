@@ -23,6 +23,13 @@
             <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
             <animation effect="fade" start="100" end="0" time="140">WindowClose</animation>
         </control>
+        <!-- The clock; it stays while the row below has focus and the title goes. The shade
+             above keeps it readable over a sports channel's own logo. -->
+        <control type="group">
+            <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+            <animation effect="fade" start="100" end="0" time="140">WindowClose</animation>
+            <include content="SiloTime"><param name="left">1672</param><param name="top">40</param><param name="colour">FFEDEDED</param><param name="shadow">99000000</param></include>
+        </control>
         <!-- Live TV's glass (LIVE_GLASS), solid from just above the bar down, as the
              banner's and the mini TV guide's panels, with a short fade ending where
              the solid starts (overlapping it, the doubled frost showed as a pale

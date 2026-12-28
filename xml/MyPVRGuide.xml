@@ -72,14 +72,7 @@
             <left>0</left><top>0</top><width>1920</width><height>200</height>
             <texture flipy="true" colordiffuse="SkylineLiveGuide50">silo/scrim_bottom_white.png</texture>
         </control>
-        <control type="label">
-            <right>88</right><top>40</top><width>400</width><height>48</height>
-            <align>right</align><aligny>center</aligny>
-            <font>silo_meta</font>
-            <textcolor>FFEDEDED</textcolor><shadowcolor>99000000</shadowcolor>
-            <label>$INFO[System.Time]</label>
-            <visible>!Skin.HasSetting(SkylineNoClock)</visible>
-        </control>
+        <include content="SiloTime"><param name="left">1672</param><param name="top">40</param><param name="colour">FFEDEDED</param><param name="shadow">99000000</param></include>
 
         <!-- At the left, over the picture's fade: the channel, the title, Sky's
              line (LIVE, length, when it started) and the plot. -->

@@ -40,6 +40,7 @@
                 <textcolor>B3EDEDED</textcolor>
                 <label>$INFO[Window(Home).Property(silokodi.mc.competition)]$INFO[Window(Home).Property(silokodi.mc.when),  ·  ]$INFO[Window(Home).Property(silokodi.mc.venue),  ·  ]</label>
             </control>
+            <include content="SiloTime"><param name="left">1672</param><param name="top">40</param><param name="colour">BFEDEDED</param><param name="shadow">00000000</param></include>
             <!-- The teams, the score (else v) and how it stands; under each team its scorers and who was sent off. -->
             <control type="label">
                 <left>88</left><top>84</top><width>552</width><height>64</height>

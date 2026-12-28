@@ -7,12 +7,12 @@ only changes what's in the panel:
 
 - a header top left: the Silo Skyline mark, the screen's title and a facts
   line (KodiConnectForSilo's silo.library.facts: films, series, episodes);
-- the time and date top right, level with the title (Kodi's own screens
-  have a bottom strip of their own);
+- the time top right, level with Home's (Kodi's own screens have a bottom
+  strip of their own);
 - one rounded panel for the content;
 - rows with a white pill on the focused one (Silo's focus).
 
-It writes xml/Includes_SiloFrame.xml (SiloFrame, SiloPanel), puts the frame in
+It writes xml/Includes_SiloFrame.xml (SiloFrame, SiloTime, SiloClock, SiloPanel), puts the frame in
 place of Estuary's top bar (the TopBar include, which most screens use),
 writes Settings.xml and SettingsCategory.xml, and restyles the setting rows
 (DefaultSettingButton) for the white pill.
@@ -22,7 +22,8 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, YOUTUBE_TV, empty_message  # noqa: E402
+from skyline_common import (BACKGROUND, CLOCK_W, CLOCK_X, PAGE_CLOCK_Y, ROOT, SAFE_X, TEXT, TEXT_DIM, YOUTUBE_TV,  # noqa: E402
+                            empty_message)
 
 CARD = 'F21C1F24'
 FACTS = 'Window(Home).Property(silo.library.facts)'
@@ -71,25 +72,31 @@ def includes():
 			<include>SiloClock</include>
 		</definition>
 	</include>
+	<!-- The time, one look everywhere: small, no date, top right but for Live TV's banner (skyline_common.clock). Every
+	     clock is this one, so Look > Clock hides them all. Over a picture it's white with a shadow. -->
+	<include name="SiloTime">
+		<param name="left">%(clock_x)d</param>
+		<param name="top">%(clock_y)d</param>
+		<param name="colour">%(dim)s</param>
+		<param name="shadow">00000000</param>
+		<param name="align">right</param>
+		<definition>
+			<control type="label">
+				<left>$PARAM[left]</left><top>$PARAM[top]</top><width>%(clock_w)d</width><height>48</height>
+				<align>$PARAM[align]</align><aligny>center</aligny>
+				<font>silo_meta</font>
+				<textcolor>$PARAM[colour]</textcolor><shadowcolor>$PARAM[shadow]</shadowcolor>
+				<label>$INFO[System.Time]</label>
+				<visible>!Skin.HasSetting(SkylineNoClock)</visible>
+			</control>
+		</definition>
+	</include>
+	<!-- The clock on a full page, level with Home's. -->
 	<include name="SiloClock">
 		<control type="group">
-			<visible>!Skin.HasSetting(SkylineNoClock)</visible>
 			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
 			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
-			<control type="label">
-				<left>%(cx)d</left><top>%(cy)d</top><width>600</width><height>66</height>
-				<align>right</align><aligny>center</aligny>
-				<font>silo_clock</font>
-				<textcolor>%(text)s</textcolor>
-				<label>$INFO[System.Time]</label>
-			</control>
-			<control type="label">
-				<left>%(cx)d</left><top>%(dy)d</top><width>600</width><height>36</height>
-				<align>right</align><aligny>center</aligny>
-				<font>silo_detail</font>
-				<textcolor>%(dim)s</textcolor>
-				<label>$INFO[System.Date(ddd d mmm)]</label>
-			</control>
+			<include>SiloTime</include>
 		</control>
 	</include>
 	<!-- The rounded panel a screen's content sits in. -->
@@ -161,7 +168,7 @@ def includes():
 	</include>
 </includes>
 ''' % {'facts': FACTS, 'x': SAFE_X, 'tx': SAFE_X + 82, 'text': TEXT, 'dim': TEXT_DIM,
-       'cx': 1920 - SAFE_X - 600, 'cy': 46, 'dy': 106, 'px': PANEL_X, 'py': PANEL_Y,
+       'clock_x': CLOCK_X, 'clock_y': PAGE_CLOCK_Y, 'clock_w': CLOCK_W, 'px': PANEL_X, 'py': PANEL_Y,
        'pw': PANEL_W, 'ph': PANEL_H, 'card': CARD, 'bg': BACKGROUND, 'addon_states': addon_states()}
 
 

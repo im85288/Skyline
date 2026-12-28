@@ -35,14 +35,7 @@
                 <textcolor>B3EDEDED</textcolor>
                 <label>Sports</label>
             </control>
-            <control type="label">
-                <left>1232</left><top>40</top><width>600</width><height>48</height>
-                <align>right</align><aligny>center</aligny>
-                <font>silo_meta</font>
-                <textcolor>B3EDEDED</textcolor>
-                <label>$INFO[System.Date(ddd d mmm)]$INFO[System.Time,  ·  ,]</label>
-                <visible>!Skin.HasSetting(SkylineNoClock)</visible>
-            </control>
+            <include content="SiloTime"><param name="left">1672</param><param name="top">40</param><param name="colour">BFEDEDED</param><param name="shadow">00000000</param></include>
             <control type="group">
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.next.title))</visible>
                 <control type="label">

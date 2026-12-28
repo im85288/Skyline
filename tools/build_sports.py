@@ -31,7 +31,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_hub import DIM, FIXTURES, HIGHLIGHTS, HUB_ID, LIVE, OUTCOME, RESULTS, TABLE, items  # noqa: E402
 from build_tv import LIVE_RED, UPCOMING_W, live_badge, sky_key, upcoming_badge  # noqa: E402
-from skyline_common import ROOT, SAFE_X, TEXT, focus_sheen, focus_zoom, write_section  # noqa: E402
+from skyline_common import ROOT, SAFE_X, TEXT, clock, focus_sheen, focus_zoom, write_section  # noqa: E402
 
 PAGE_ID, CENTRE_ID = 1186, 1187
 HERO, REMIND, WATCH, PREVIEW, TEAM = 5709, 5710, 5711, 5712, 5713
@@ -442,6 +442,7 @@ def page():
             + sky_key('OK', 'Play', has(HIGHLIGHT_ROW) + ' + !' + item('empty'))
             + sky_key('Back', 'Close', 'true'))
     return PAGE_XML % {
+        'clock': clock(over_picture=False),
         'id': PAGE_ID, 'tabs_list': TABS_LIST, 'bg': BACKGROUND, 'x': SAFE_X, 'dim': DIM, 'text': TEXT,
         'known': known, 'hero': HERO, 'hero_buttons': hero_buttons,
         'competition': n('next.competition'), 'title': n('next.title'), 'when': n('next.when'),
@@ -491,15 +492,7 @@ PAGE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <font>silo_detail</font>
                 <textcolor>%(dim)s</textcolor>
                 <label>Sports</label>
-            </control>
-            <control type="label">
-                <left>1232</left><top>40</top><width>600</width><height>48</height>
-                <align>right</align><aligny>center</aligny>
-                <font>silo_meta</font>
-                <textcolor>%(dim)s</textcolor>
-                <label>$INFO[System.Date(ddd d mmm)]$INFO[System.Time,  ·  ,]</label>
-                <visible>!Skin.HasSetting(SkylineNoClock)</visible>
-            </control>
+            </control>%(clock)s
             <control type="group">
                 <visible>%(known)s</visible>
                 <control type="label">
@@ -991,6 +984,7 @@ def centre():
                       % (TIMELINE, TIMELINE))
             + sky_key('Back', 'Sports', 'true'))
     return CENTRE_XML % {
+        'clock': clock(over_picture=False),
         'id': CENTRE_ID, 'sections_id': SECTIONS, 'bg': BACKGROUND, 'x': SAFE_X, 'dim': DIM, 'text': TEXT,
         'competition': m('competition'), 'when': m('when'), 'home': m('home'), 'away': m('away'),
         'home_badge': m('home_badge'), 'away_badge': m('away_badge'), 'score': m('score'), 'status': m('status'),
@@ -1053,7 +1047,7 @@ CENTRE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <font>silo_detail</font>
                 <textcolor>%(dim)s</textcolor>
                 <label>$INFO[%(competition)s]$INFO[%(when)s,  ·  ]$INFO[%(venue)s,  ·  ]</label>
-            </control>
+            </control>%(clock)s
             <!-- The teams, the score (else v) and how it stands; under each team its scorers and who was sent off. -->
             <control type="label">
                 <left>%(x)d</left><top>84</top><width>552</width><height>64</height>

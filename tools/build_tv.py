@@ -16,7 +16,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, focus_zoom, opened_by, write_section  # noqa: E402
+from skyline_common import CLOCK_W, HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, clock, focus_zoom, opened_by, write_section  # noqa: E402
 
 GROUPS_ID, GRID_ID = 11, 51
 RAIL_ID = 52                # the guide's "Restart what's on now" row (KodiConnectForSilo's restart_now)
@@ -365,15 +365,7 @@ def build():
         <control type="image">
             <left>0</left><top>0</top><width>1920</width><height>200</height>
             <texture flipy="true" colordiffuse="%(top_fade)s">silo/scrim_bottom_white.png</texture>
-        </control>
-        <control type="label">
-            <right>%(x)d</right><top>40</top><width>400</width><height>48</height>
-            <align>right</align><aligny>center</aligny>
-            <font>silo_meta</font>
-            <textcolor>%(text)s</textcolor><shadowcolor>99000000</shadowcolor>
-            <label>$INFO[System.Time]</label>
-            <visible>!Skin.HasSetting(SkylineNoClock)</visible>
-        </control>
+        </control>%(clock)s
 
         <!-- At the left, over the picture's fade: the channel, the title, Sky's
              line (LIVE, length, when it started) and the plot. -->
@@ -672,6 +664,7 @@ def build():
        'rail_quality': quality_badge('String.IsEqual(Container(%d).ListItem.Property(silo.quality),UHD)' % RAIL_ID,
                                      '!String.IsEmpty(Container(%d).ListItem.Property(silo.quality))' % RAIL_ID),
        'soft': 'D9EDEDED',
+       'clock': clock(indent=8),
        'grid_y': GRID_Y, 'grid_h': grid_h, 'ruler_h': RULER_H, 'row_h': ROW_H, 'cw': CHANNEL_W,
        'date_x': SAFE_X + 4, 'date_w': CHANNEL_W - SAFE_X - 4,
        'channel': channel(False), 'channel_focused': channel(True),
@@ -963,7 +956,8 @@ def sky_banner():
     times_y = pic_y + SKY_PIC_H + 6
     playing = '!String.IsEmpty(VideoPlayer.EndTime) + !%s' % BANNER_STEPPED
     return """
-            <!-- The channel's column: up, the channel, down; the day and time. -->
+            <!-- The channel's column: up, the channel, down; the time (not top right as elsewhere:
+                 a sports channel's own logo is there, and the banner has no shade over it). -->
             <control type="label">
                 <left>%(col_x)d</left><top>%(up_y)d</top><width>%(col_w)d</width><height>40</height>
                 <align>center</align><aligny>center</aligny>
@@ -984,15 +978,7 @@ def sky_banner():
                 <font>silo_tab</font>
                 <textcolor>%(text)s</textcolor><shadowcolor>%(shadow)s</shadowcolor>
                 <label>↓</label>
-            </control>
-            <control type="label">
-                <left>%(col_x)d</left><top>%(clock_y)d</top><width>%(col_w)d</width><height>36</height>
-                <aligny>center</aligny>
-                <font>silo_card_sub</font>
-                <textcolor>%(text)s</textcolor><shadowcolor>%(shadow)s</shadowcolor>
-                <label>$INFO[System.Date(ddd d mmm)]$INFO[System.Time,  ·  ,]</label>
-                <visible>!Skin.HasSetting(SkylineNoClock)</visible>
-            </control>
+            </control>%(clock)s
             <!-- The card, as Sky Stream's (measured from its banner): frosted glass
                  that lightens the picture a little (BANNER_GLASS), a dark hairline
                  just outside it, a bright rim, and a soft glow down from its top
@@ -1086,7 +1072,7 @@ def sky_banner():
             </control>%(nexts)s""" % {
         'glass': raised_glass(SKY_CARD_X, y, SKY_CARD_W, SKY_H, BANNER_GLASS, indent='            '),
         'col_x': SKY_COL_X, 'col_w': SKY_COL_W, 'up_y': y + 10, 'name_y': y + 62, 'down_y': y + 134,
-        'clock_y': y + SKY_H - 44,
+        'clock': clock(SKY_COL_X + (SKY_COL_W - CLOCK_W) // 2, y + SKY_H - 50, align='center'),
         'px': px, 'pic_y': pic_y, 'pw': SKY_PIC_W, 'ph': SKY_PIC_H,
         'logo_x': px + 12, 'logo_y': pic_y + SKY_PIC_H - 12 - 40 - 8,
         'logo_alone_x': px + 40, 'logo_alone_y': pic_y + 30, 'logo_alone_w': SKY_PIC_W - 80,
@@ -1613,7 +1599,7 @@ LIVE_GLASS = BANNER_GLASS  # the banner's frosted blue-grey everywhere (80 per c
 
 NEXT_UP = '!String.IsEmpty(Window(Home).Property(silokodi.next.title))'
 NOTES_ID = 1182  # the notes' dialog
-NOTE_W, NOTE_X, NOTE_Y = 640, 88, 120  # under the banner's clock, top right
+NOTE_W, NOTE_X, NOTE_Y = 640, 88, 120  # top right
 
 
 def live_notes():
@@ -1813,6 +1799,12 @@ OK_XML = """<?xml version="1.0" encoding="UTF-8"?>
             <texture flipy="true" colordiffuse="B3000000">silo/scrim_bottom.png</texture>
             <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
             <animation effect="fade" start="100" end="0" time="140">WindowClose</animation>
+        </control>
+        <!-- The clock; it stays while the row below has focus and the title goes. The shade
+             above keeps it readable over a sports channel's own logo. -->
+        <control type="group">
+            <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+            <animation effect="fade" start="100" end="0" time="140">WindowClose</animation>%(clock)s
         </control>
         <!-- Live TV's glass (LIVE_GLASS), solid from just above the bar down, as the
              banner's and the mini TV guide's panels, with a short fade ending where
@@ -2132,7 +2124,7 @@ def build_ok():
     # The channel each step button plays, above it while it's selected.
     transport += (neighbour_card(PREV_CHANNEL, 'chprev', centre + BUTTON // 2)
                   + neighbour_card(NEXT_CHANNEL, 'chnext', centre + 2 * (BUTTON + 24) + BUTTON // 2))
-    return OK_XML % {'dim': HINT_DIM, 'window': OK_ID, 'first': OK_FIRST, 'hidden': LIVE_HIDDEN, 'text': TEXT, 'x': SAFE_X,
+    return OK_XML % {'clock': clock(), 'dim': HINT_DIM, 'window': OK_ID, 'first': OK_FIRST, 'hidden': LIVE_HIDDEN, 'text': TEXT, 'x': SAFE_X,
                      'ty': TITLE_Y, 'my': TITLE_Y + 76, 'tly': BAR_Y - 42, 'livey': BAR_Y - 42 + 3, 'lx': 1920 - SAFE_X - 60,
                      'rx': 1920 - SAFE_X - 600, 'live': live_badge('true', indent='                '),
                      'by': BAR_Y, 'by2': BAR_Y - 3, 'bfy': BAR_Y - 12, 'bw': 1920 - 2 * SAFE_X, 'bar': SEEK_BAR,

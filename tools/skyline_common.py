@@ -36,6 +36,22 @@ BACKGROUND = 'FF0D0F12'     # Silo's near-black page
 YOUTUBE_TV = ('System.AddonIsEnabled(plugin.video.youtube) + '
               '!String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)')
 
+# The clock (Includes_SiloFrame.xml's SiloTime): the one size, no date, its right edge on the margin. PAGE_CLOCK_Y is
+# level with Home's bar, CLOCK_Y nearer the top, over a picture and on the sports pages. 48 high, centred.
+CLOCK_W = 160
+CLOCK_X = 1920 - SAFE_X - CLOCK_W
+PAGE_CLOCK_Y, CLOCK_Y = 64, 40
+
+
+def clock(left=CLOCK_X, top=CLOCK_Y, over_picture=True, indent=12, align='right'):
+    """The clock: white with a shadow over a picture, else in the page's secondary text."""
+    pad = ' ' * indent
+    return ('\n%(p)s<include content="SiloTime"><param name="left">%(x)d</param><param name="top">%(y)d</param>'
+            '<param name="colour">%(colour)s</param><param name="shadow">%(shadow)s</param>%(align)s</include>'
+            % {'p': pad, 'x': left, 'y': top, 'colour': TEXT if over_picture else TEXT_DIM,
+               'shadow': '99000000' if over_picture else '00000000',
+               'align': '' if align == 'right' else '<param name="align">%s</param>' % align})
+
 
 # Focus as Silo's Apple TV app shows it: the card grows, with no ring.
 FOCUS_ZOOM = 110

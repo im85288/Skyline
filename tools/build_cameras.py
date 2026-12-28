@@ -29,7 +29,7 @@ from build_house import prop as house_prop  # noqa: E402
 from skyline_common import BACKGROUND, HINT_DIM, ROOT, TEXT, TEXT_DIM  # noqa: E402
 
 PAGE, PANEL = 1185, 1196
-# The camera server's grid (dmb cameras/cameras.py: TILE_W, TILE_H, TILE_GAP, GRID_LEFT, GRID_TOP).
+# The camera server's grid (its cameras.py: TILE_W, TILE_H, TILE_GAP, GRID_LEFT, GRID_TOP).
 TILE_W, TILE_H, TILE_GAP, GRID_LEFT, GRID_TOP = 576, 324, 24, 72, 216
 MOST = 6
 TILE_IDS = list(range(1851, 1851 + MOST))

@@ -2,7 +2,7 @@
 """The Cameras page's tile shape: a 576x324 rounded rectangle with silo/card_corners.png's corners (border 24),
 for the tiles over the weather's sky (they were rounded by painting the corners in the page's colour):
 
-    uv run --with pillow python3 tools/make_tile_mask.py [../dmb/cameras/sky/tile-mask.png]
+    uv run --with pillow python3 tools/make_tile_mask.py [<path>/tile-mask.png]
 
 - media/silo/camera_tile_mask.png: white, the shape as alpha; the page's stills use it as their diffuse.
 - media/silo/camera_tile_scrim.png: the tile's shade behind its name (card_scrim.png over its foot, SCRIM_H),
@@ -11,7 +11,7 @@ for the tiles over the weather's sky (they were rounded by painting the corners 
   one middle column (49x48, not 576x324: 9 KB loaded, not 746 KB), which build_cameras.py draws over the
   tile's foot with border="24,0,24,0".
 - with a path, the same shape in grey for the camera server, which rounds its grid's tiles with it
-  (dmb cameras/cameras.py: alphamerge).
+  (alphamerge).
 """
 import os
 import sys

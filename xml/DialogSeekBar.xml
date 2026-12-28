@@ -19,7 +19,8 @@
 				<left>0</left><top>560</top><width>1920</width><height>520</height>
 				<texture colordiffuse="B3FFFFFF">silo/scrim_bottom.png</texture>
 			</control>
-            <!-- The channel's column: up, the channel, down; the day and time. -->
+            <!-- The channel's column: up, the channel, down; the time (not top right as elsewhere:
+                 a sports channel's own logo is there, and the banner has no shade over it). -->
             <control type="label">
                 <left>88</left><top>784</top><width>380</width><height>40</height>
                 <align>center</align><aligny>center</aligny>
@@ -41,14 +42,7 @@
                 <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
                 <label>↓</label>
             </control>
-            <control type="label">
-                <left>88</left><top>1000</top><width>380</width><height>36</height>
-                <aligny>center</aligny>
-                <font>silo_card_sub</font>
-                <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
-                <label>$INFO[System.Date(ddd d mmm)]$INFO[System.Time,  ·  ,]</label>
-                <visible>!Skin.HasSetting(SkylineNoClock)</visible>
-            </control>
+            <include content="SiloTime"><param name="left">198</param><param name="top">994</param><param name="colour">FFEDEDED</param><param name="shadow">99000000</param><param name="align">center</param></include>
             <!-- The card, as Sky Stream's (measured from its banner): frosted glass
                  that lightens the picture a little (BANNER_GLASS), a dark hairline
                  just outside it, a bright rim, and a soft glow down from its top
@@ -1084,21 +1078,15 @@
 						<visible>String.IsEmpty(Window(Home).Property(silokodi.playing.badge1)) + !String.IsEmpty(VideoPlayer.AudioCodec)</visible>
 					</control>
 				</control>
-				<control type="label">
-					<left>1224</left><top>40</top><width>600</width><height>48</height>
+				<control type="group">
 					<!-- The window slides down as it closes (Animation_BottomSlide); the clock,
 					     at the top, stays put and is gone first: fading over the window's 300 ms,
 					     alone and unmoving, its shadow stayed after its light text had faded
 					     into a bright picture, a dark clock left on the screen. -->
 					<animation type="WindowOpen" reversible="False"><effect type="slide" start="0,-200" end="0,0" time="300" tween="cubic" easing="out" /></animation>
 					<animation type="WindowClose" reversible="False"><effect type="slide" start="0,0" end="0,-200" time="300" tween="cubic" easing="out" /><effect type="fade" start="100" end="0" time="120" /></animation>
-					<align>right</align><aligny>center</aligny>
-					<!-- Skyline's small clock over video (as Live TV's): silo_meta, white, shadowed. -->
-					<font>silo_meta</font>
-					<textcolor>FFEDEDED</textcolor>
-					<label>$INFO[System.Time]</label>
-					<shadowcolor>99000000</shadowcolor>
-					<visible>!Skin.HasSetting(SkylineNoClock)</visible>
+					<!-- Its right edge is the player's (the time left's below it), 8 px in from the other screens'. -->
+                    <include content="SiloTime"><param name="left">1664</param><param name="top">40</param><param name="colour">FFEDEDED</param><param name="shadow">99000000</param></include>
 				</control>
 			</control>
 			<!-- end Silo Skyline Showcase overlay -->

@@ -9,7 +9,8 @@
             <left>0</left><top>560</top><width>1920</width><height>520</height>
             <texture colordiffuse="B3FFFFFF">silo/scrim_bottom.png</texture>
         </control>
-            <!-- The channel's column: up, the channel, down; the day and time. -->
+            <!-- The channel's column: up, the channel, down; the time (not top right as elsewhere:
+                 a sports channel's own logo is there, and the banner has no shade over it). -->
             <control type="label">
                 <left>88</left><top>784</top><width>380</width><height>40</height>
                 <align>center</align><aligny>center</aligny>
@@ -31,14 +32,7 @@
                 <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
                 <label>↓</label>
             </control>
-            <control type="label">
-                <left>88</left><top>1000</top><width>380</width><height>36</height>
-                <aligny>center</aligny>
-                <font>silo_card_sub</font>
-                <textcolor>FFEDEDED</textcolor><shadowcolor>CC000000</shadowcolor>
-                <label>$INFO[System.Date(ddd d mmm)]$INFO[System.Time,  ·  ,]</label>
-                <visible>!Skin.HasSetting(SkylineNoClock)</visible>
-            </control>
+            <include content="SiloTime"><param name="left">198</param><param name="top">994</param><param name="colour">FFEDEDED</param><param name="shadow">99000000</param><param name="align">center</param></include>
             <!-- The card, as Sky Stream's (measured from its banner): frosted glass
                  that lightens the picture a little (BANNER_GLASS), a dark hairline
                  just outside it, a bright rim, and a soft glow down from its top
