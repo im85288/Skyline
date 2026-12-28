@@ -1,3 +1,8 @@
+[B]0.75.0[/B]
+• Sports: a Matches tab with every match of your team's league, a day at a time. It opens on today's or the next; live ones come first with the minute and scorers, then those to come with their channel, then the results. Your own team's is outlined, and OK opens the match centre
+• Sports: while your team plays, the page is in the two clubs' colours
+• Needs KodiConnectForSilo 0.81.0
+
 [B]0.74.1[/B]
 • Menu bar: the arrow for a sub menu of your own sits over its name, not over the middle of the bar
 • Needs KodiConnectForSilo 0.80.0
