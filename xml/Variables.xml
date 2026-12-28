@@ -7747,6 +7747,19 @@
     </variable>
     <!-- end Silo Skyline search -->
     <!-- Silo Up Next variables (tools/build_upnext.py) -->
+    <!-- The show, or the film itself: its set is named above (movieset). -->
+    <variable name="SiloUpNextName">
+        <value condition="!String.IsEmpty(Window.Property(movieset))">$INFO[Window.Property(title)]</value>
+        <value>$INFO[Window.Property(tvshowtitle)]</value>
+    </variable>
+    <variable name="SiloUpNextTitle">
+        <value condition="!String.IsEmpty(Window.Property(movieset))">$INFO[Window.Property(title)]</value>
+        <value>$INFO[Window.Property(season),S,]$INFO[Window.Property(episode), E,]$INFO[Window.Property(title), · ,]</value>
+    </variable>
+    <variable name="SiloUpNextFacts">
+        <value condition="!String.IsEmpty(Window.Property(moviefacts))">$INFO[Window.Property(moviefacts)]</value>
+        <value>$INFO[Window.Property(year)]</value>
+    </variable>
     <variable name="SiloUpNextBackdrop">
         <value condition="!String.IsEmpty(Window.Property(fanart))">$INFO[Window.Property(fanart)]</value>
         <value condition="!String.IsEmpty(Window.Property(landscape))">$INFO[Window.Property(landscape)]</value>
@@ -7759,6 +7772,9 @@
     </variable>
     <variable name="SiloFinishingArt">
         <value condition="!String.IsEmpty(Window.Property(preview_finishing_art))">$INFO[Window.Property(preview_finishing_art)]</value>
+        <!-- A film's thumb is its poster. -->
+        <value condition="!String.IsEmpty(Window.Property(movieset)) + !String.IsEmpty(Player.Art(landscape))">$INFO[Player.Art(landscape)]</value>
+        <value condition="!String.IsEmpty(Window.Property(movieset))">$INFO[Player.Art(fanart)]</value>
         <value condition="!String.IsEmpty(Player.Art(thumb))">$INFO[Player.Art(thumb)]</value>
         <value condition="!String.IsEmpty(Player.Art(tvshow.landscape))">$INFO[Player.Art(tvshow.landscape)]</value>
         <value>$INFO[Player.Art(fanart)]</value>

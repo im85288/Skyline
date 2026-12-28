@@ -20,6 +20,10 @@ instead (tools/build_showcase.py): the playing video dimmed behind, "UP NEXT",
 the show's logo, the episode, its facts and plot, and its still on the right.
 Up Next finds its controls by id, so the countdown, the buttons and the
 eyebrow are shared and slide into the Showcase layout.
+
+A film's popup (movieset, moviefacts) offers the next film in its set as the
+credits start. Nothing plays by itself then, so it counts nothing down: the
+set is named instead, and the film's facts take the episode's place.
 """
 import os
 import sys
@@ -31,6 +35,8 @@ from skyline_common import HERO_META, ROOT, TEXT, write_section  # noqa: E402
 UPNEXT = 'service.upnext'
 SILO = 'Skin.HasSetting(SkylineSiloOSD)'      # Silo's player style chosen
 SHOWCASE = '!' + SILO
+FILM = '!String.IsEmpty(Window.Property(movieset))'     # the next film in a set, not an episode
+EPISODE = 'String.IsEmpty(Window.Property(movieset))'
 
 
 def to_showcase(dx, dy, indent='                '):
@@ -116,19 +122,29 @@ def showcase():
                 <font>silo_osd_title</font>
                 <textcolor>%(text)s</textcolor>
                 <label>$INFO[Window.Property(tvshowtitle)]</label>
-                <visible>String.IsEmpty(Window.Property(clearlogo))</visible>
+                <visible>%(episode)s + String.IsEmpty(Window.Property(clearlogo))</visible>
+            </control>
+            <!-- A film without a logo: its title, large, in place of its line. -->
+            <control type="label">
+                <left>%(x)d</left><top>374</top><width>900</width><height>80</height>
+                <aligny>center</aligny>
+                <font>silo_osd_title</font>
+                <textcolor>%(text)s</textcolor>
+                <label>$INFO[Window.Property(title)]</label>
+                <visible>%(film)s + String.IsEmpty(Window.Property(clearlogo))</visible>
             </control>
             <control type="label">
                 <left>%(x)d</left><top>404</top><width>900</width><height>50</height>
                 <font>silo_row</font>
                 <textcolor>%(text)s</textcolor>
-                <label>$INFO[Window.Property(season),S,]$INFO[Window.Property(episode), E,]$INFO[Window.Property(title), · ,]</label>
+                <label>$VAR[SiloUpNextTitle]</label>
+                <visible>%(episode)s | !String.IsEmpty(Window.Property(clearlogo))</visible>
             </control>
             <control type="label">
                 <left>%(x)d</left><top>462</top><width>900</width><height>40</height>
                 <font>silo_meta</font>
                 <textcolor>%(dim)s</textcolor>
-                <label>$INFO[Window.Property(year)]$INFO[Window.Property(endtime),  ·  Ends ,]</label>
+                <label>$VAR[SiloUpNextFacts]$INFO[Window.Property(endtime),  ·  Ends ,]</label>
             </control>
             <control type="textbox">
                 <left>%(x)d</left><top>520</top><width>900</width><height>170</height>
@@ -148,7 +164,7 @@ def showcase():
                 <left>%(sx)d</left><top>%(fy)d</top>
                 <!-- Or Up Next's developer preview, where nothing plays: it
                      passes the episode before as preview_finishing_*. -->
-                <visible>VideoPlayer.Content(episodes) | !String.IsEmpty(Window.Property(preview_finishing_title))</visible>
+                <visible>VideoPlayer.Content(episodes) | %(film)s | !String.IsEmpty(Window.Property(preview_finishing_title))</visible>
                 <control type="image">
                     <width>192</width><height>108</height>
                     <aspectratio>scale</aspectratio>
@@ -198,7 +214,7 @@ def showcase():
                 </control>
             </control>
         </control>''' % {'on': SHOWCASE, 'x': SHOWCASE_X, 'text': TEXT, 'dim': HERO_META, 'sx': SHOWCASE_STILL_X,
-                         'sy': SHOWCASE_STILL_TOP, 'fy': SHOWCASE_STILL_TOP + 360 + 72}
+                         'sy': SHOWCASE_STILL_TOP, 'fy': SHOWCASE_STILL_TOP + 360 + 72, 'film': FILM, 'episode': EPISODE}
 
 
 def label(top, height, font, color, text, visible='', extra='', shared=False):
@@ -232,12 +248,14 @@ def popup(still_watching):
         seconds = '[[%s + !Integer.IsGreater(Window.Property(remaining),59)] | ' \
                   '[%s + !Integer.IsGreater(Player.TimeRemaining,59)]]' % (timed, untimed)
         eyebrows = (
+            label(top, 36, 'silo_meta', '85EDEDED', '[UPPERCASE]NEXT IN $INFO[Window.Property(movieset)][/UPPERCASE]',
+                  FILM, shared=True) +
             label(top, 36, 'silo_meta', '85EDEDED', 'UP NEXT IN $INFO[Window.Property(remaining_time)]',
-                  '!%s + %s' % (credits, long_wait), shared=True) +
+                  '%s + !%s + %s' % (EPISODE, credits, long_wait), shared=True) +
             label(top, 36, 'silo_meta', '85EDEDED', 'UP NEXT',
-                  '!%s + %s + Integer.IsGreater(Player.TimeRemaining,59)' % (credits, untimed), shared=True) +
+                  '%s + !%s + %s + Integer.IsGreater(Player.TimeRemaining,59)' % (EPISODE, credits, untimed), shared=True) +
             label(top, 36, 'silo_meta', '85EDEDED', 'UP NEXT IN $INFO[Window.Property(remaining)] S',
-                  '!%s + %s' % (credits, seconds), shared=True) +
+                  '%s + !%s + %s' % (EPISODE, credits, seconds), shared=True) +
             # While the credits roll: the countdown and how to keep watching them.
             label(top, 36, 'silo_meta', '85EDEDED',
                   'Next episode in $INFO[Window.Property(remaining_time)]  ·  $ADDON[%s 30051]' % UPNEXT,
@@ -247,7 +265,7 @@ def popup(still_watching):
                   '\n                <description>credits countdown</description>', shared=True).replace(
                       '<control type="label">', '<control type="label" id="3015">', 1))
         main = 'Play Now'
-        what = 'Up Next offers the next episode as this one ends.'
+        what = 'Up Next offers the next episode, or the next film in the set, as this one ends.'
     return '''<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated by tools/build_upnext.py: %(what)s
      Silo TV's Next Up, full screen: the next episode's art behind, its still
@@ -306,6 +324,7 @@ def popup(still_watching):
             </control>
             </control>
             <control type="progress" id="3014">%(bar_move)s
+                <visible>%(episode_shown)s</visible>
                 <left>%(bar_x)d</left><top>%(bar_top)d</top>
                 <width>%(bar_w)d</width><height>6</height>
                 <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
@@ -372,11 +391,13 @@ def popup(still_watching):
        'deck_x': MARGIN - 6, 'deck_w': 1920 - MARGIN + 6, 'deck_h': ON_DECK_CARD['height'] + 12 + 76,
        'deck_item_w': ON_DECK_CARD['width'] + GAP, 'deck_path': '$VAR[SiloUpNextDeckPath]',
        'deck_card': card_body(ON_DECK_CARD, False), 'deck_card_focused': card_body(ON_DECK_CARD, True, ON_DECK),
-       'show': label(top + 44, 60, 'silo_wordmark', TEXT, '$INFO[Window.Property(tvshowtitle)]'),
+       'show': label(top + 44, 60, 'silo_wordmark', TEXT, '$VAR[SiloUpNextName]'),
        'episode': label(top + 110, 40, 'silo_meta', '9EEDEDED',
                         '$INFO[Window.Property(season),S,]$INFO[Window.Property(episode), E,  ]'
                         '[COLOR %s]$INFO[Window.Property(title)][/COLOR]'
-                        '$INFO[Window.Property(endtime),  ·  Ends ,]' % TEXT),
+                        '$INFO[Window.Property(endtime),  ·  Ends ,]' % TEXT, EPISODE)
+       + label(top + 110, 40, 'silo_meta', '9EEDEDED',
+               '$INFO[Window.Property(moviefacts)]$INFO[Window.Property(endtime),  ·  Ends ,]', FILM),
        'plot': '''
             <control type="textbox">
                 <left>%d</left><top>%d</top>
@@ -386,7 +407,7 @@ def popup(still_watching):
                 <label>$INFO[Window.Property(plot)]</label>
                 <autoscroll>false</autoscroll>
             </control>''' % (PANEL_X, top + 162, PANEL_W),
-       'main': button(3012, main, 340, onright=3013),
+       'episode_shown': EPISODE, 'main': button(3012, main, 340, onright=3013),
        'close': button(3013, '$ADDON[%s 30034]' % UPNEXT, 220, onleft=3012)}
 
 SKIP = '''<?xml version="1.0" encoding="UTF-8"?>
@@ -433,7 +454,20 @@ SKIP = '''<?xml version="1.0" encoding="UTF-8"?>
 </window>
 '''
 
-VARIABLES = '''    <variable name="SiloUpNextBackdrop">
+VARIABLES = '''    <!-- The show, or the film itself: its set is named above (movieset). -->
+    <variable name="SiloUpNextName">
+        <value condition="!String.IsEmpty(Window.Property(movieset))">$INFO[Window.Property(title)]</value>
+        <value>$INFO[Window.Property(tvshowtitle)]</value>
+    </variable>
+    <variable name="SiloUpNextTitle">
+        <value condition="!String.IsEmpty(Window.Property(movieset))">$INFO[Window.Property(title)]</value>
+        <value>$INFO[Window.Property(season),S,]$INFO[Window.Property(episode), E,]$INFO[Window.Property(title), · ,]</value>
+    </variable>
+    <variable name="SiloUpNextFacts">
+        <value condition="!String.IsEmpty(Window.Property(moviefacts))">$INFO[Window.Property(moviefacts)]</value>
+        <value>$INFO[Window.Property(year)]</value>
+    </variable>
+    <variable name="SiloUpNextBackdrop">
         <value condition="!String.IsEmpty(Window.Property(fanart))">$INFO[Window.Property(fanart)]</value>
         <value condition="!String.IsEmpty(Window.Property(landscape))">$INFO[Window.Property(landscape)]</value>
         <value>$INFO[Window.Property(thumb)]</value>
@@ -445,6 +479,9 @@ VARIABLES = '''    <variable name="SiloUpNextBackdrop">
     </variable>
     <variable name="SiloFinishingArt">
         <value condition="!String.IsEmpty(Window.Property(preview_finishing_art))">$INFO[Window.Property(preview_finishing_art)]</value>
+        <!-- A film's thumb is its poster. -->
+        <value condition="!String.IsEmpty(Window.Property(movieset)) + !String.IsEmpty(Player.Art(landscape))">$INFO[Player.Art(landscape)]</value>
+        <value condition="!String.IsEmpty(Window.Property(movieset))">$INFO[Player.Art(fanart)]</value>
         <value condition="!String.IsEmpty(Player.Art(thumb))">$INFO[Player.Art(thumb)]</value>
         <value condition="!String.IsEmpty(Player.Art(tvshow.landscape))">$INFO[Player.Art(tvshow.landscape)]</value>
         <value>$INFO[Player.Art(fanart)]</value>

@@ -45,19 +45,29 @@
                 <font>silo_osd_title</font>
                 <textcolor>FFEDEDED</textcolor>
                 <label>$INFO[Window.Property(tvshowtitle)]</label>
-                <visible>String.IsEmpty(Window.Property(clearlogo))</visible>
+                <visible>String.IsEmpty(Window.Property(movieset)) + String.IsEmpty(Window.Property(clearlogo))</visible>
+            </control>
+            <!-- A film without a logo: its title, large, in place of its line. -->
+            <control type="label">
+                <left>120</left><top>374</top><width>900</width><height>80</height>
+                <aligny>center</aligny>
+                <font>silo_osd_title</font>
+                <textcolor>FFEDEDED</textcolor>
+                <label>$INFO[Window.Property(title)]</label>
+                <visible>!String.IsEmpty(Window.Property(movieset)) + String.IsEmpty(Window.Property(clearlogo))</visible>
             </control>
             <control type="label">
                 <left>120</left><top>404</top><width>900</width><height>50</height>
                 <font>silo_row</font>
                 <textcolor>FFEDEDED</textcolor>
-                <label>$INFO[Window.Property(season),S,]$INFO[Window.Property(episode), E,]$INFO[Window.Property(title), · ,]</label>
+                <label>$VAR[SiloUpNextTitle]</label>
+                <visible>String.IsEmpty(Window.Property(movieset)) | !String.IsEmpty(Window.Property(clearlogo))</visible>
             </control>
             <control type="label">
                 <left>120</left><top>462</top><width>900</width><height>40</height>
                 <font>silo_meta</font>
                 <textcolor>BFEDEDED</textcolor>
-                <label>$INFO[Window.Property(year)]$INFO[Window.Property(endtime),  ·  Ends ,]</label>
+                <label>$VAR[SiloUpNextFacts]$INFO[Window.Property(endtime),  ·  Ends ,]</label>
             </control>
             <control type="textbox">
                 <left>120</left><top>520</top><width>900</width><height>170</height>
@@ -77,7 +87,7 @@
                 <left>1160</left><top>592</top>
                 <!-- Or Up Next's developer preview, where nothing plays: it
                      passes the episode before as preview_finishing_*. -->
-                <visible>VideoPlayer.Content(episodes) | !String.IsEmpty(Window.Property(preview_finishing_title))</visible>
+                <visible>VideoPlayer.Content(episodes) | !String.IsEmpty(Window.Property(movieset)) | !String.IsEmpty(Window.Property(preview_finishing_title))</visible>
                 <control type="image">
                     <width>192</width><height>108</height>
                     <aspectratio>scale</aspectratio>
@@ -158,6 +168,7 @@
             </control>
             <control type="progress" id="3014">
                 <animation effect="slide" end="1012,6" time="0" condition="!Skin.HasSetting(SkylineSiloOSD)">Conditional</animation>
+                <visible>String.IsEmpty(Window.Property(movieset))</visible>
                 <left>178</left><top>530</top>
                 <width>580</width><height>6</height>
                 <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
@@ -182,7 +193,7 @@
                 <aligny>center</aligny>
                 <font>silo_wordmark</font>
                 <textcolor>FFEDEDED</textcolor>
-                <label>$INFO[Window.Property(tvshowtitle)]</label>
+                <label>$VAR[SiloUpNextName]</label>
             </control>
             <control type="label">
                 <left>816</left><top>310</top>
@@ -191,6 +202,16 @@
                 <font>silo_meta</font>
                 <textcolor>9EEDEDED</textcolor>
                 <label>$INFO[Window.Property(season),S,]$INFO[Window.Property(episode), E,  ][COLOR FFEDEDED]$INFO[Window.Property(title)][/COLOR]$INFO[Window.Property(endtime),  ·  Ends ,]</label>
+                <visible>String.IsEmpty(Window.Property(movieset))</visible>
+            </control>
+            <control type="label">
+                <left>816</left><top>310</top>
+                <width>944</width><height>40</height>
+                <aligny>center</aligny>
+                <font>silo_meta</font>
+                <textcolor>9EEDEDED</textcolor>
+                <label>$INFO[Window.Property(moviefacts)]$INFO[Window.Property(endtime),  ·  Ends ,]</label>
+                <visible>!String.IsEmpty(Window.Property(movieset))</visible>
             </control>
             <control type="textbox">
                 <left>816</left><top>362</top>
