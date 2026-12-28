@@ -14,7 +14,7 @@ Community project: not made or endorsed by the Silo team.
 - **Silo's home layout.** The focused title's artwork sits crisp in the top right, drifting slowly, and fades
   into the page; its clear logo, facts (age rating, year or episode, genre, IMDb, TMDB and Rotten Tomatoes ratings),
   cast and quality badges (4K, Dolby Vision or HDR10, audio) sit at the left; rows of titles run underneath.
-- **Sub menus out of the way.** A small chevron over Movies, Shows or Requests says there is more: Up brings Browse,
+- **Sub menus out of the way.** A small chevron over Movies or Shows says there is more: Up brings Browse,
   Recently Added, Genres and the rest in the menu bar's place, and Down brings the bar back.
 - **Pages from Silo.** Home, Movies and Series with the rows Silo shows for each, in Silo's order:
   KodiConnectForSilo publishes Home's first rows as ready-made cards, so they draw at once, and the rest load as

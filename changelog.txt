@@ -1,3 +1,8 @@
+[B]0.78.0[/B]
+• Requests: everything is on one page, without a sub menu: your requests on the way, what there is to discover, then those you can watch
+• TV guide: the day above the channels is Today, Tomorrow or the day's name, and larger; the full date was cut off
+• Needs KodiConnectForSilo 0.85.0
+
 [B]0.77.1[/B]
 • Movies, Shows and the other pages are filled as they open: the first time after Kodi started, each was empty for a second
 • A page's artwork and logo are loaded as you reach its name in the menu bar, so they are there when you press OK
