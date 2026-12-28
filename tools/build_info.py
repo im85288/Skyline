@@ -856,13 +856,16 @@ def build():
                             '?mode=mark&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID]&amp;action=unwatched)</onclick>\n'
                             '                    <onclick condition="!%s">RunPlugin(plugin://plugin.video.kodiconnectforsilo/'
                             '?mode=mark&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID]&amp;action=watched)' % (WATCHED, WATCHED)),
-       'trailer': round_button(11, 'silo/icon_trailer.png', '!String.IsEmpty(ListItem.Trailer)'),
-       # Silo's trailer (KodiConnectForSilo's silo.trailer, a YouTube id) when the
-       # library has none: played by the YouTube add-on, which it offers to
-       # install when it's missing.
+       # Kodi's own (the library's trailer), which doesn't come back to the
+       # page: only when Silo gave the page none.
+       'trailer': round_button(11, 'silo/icon_trailer.png',
+                               '!String.IsEmpty(ListItem.Trailer) + String.IsEmpty(ListItem.Property(silo.trailer))'),
+       # Silo's trailer (KodiConnectForSilo's silo.trailer, a YouTube id):
+       # played by the YouTube add-on, which it offers to install when it's
+       # missing.
        'silo_trailer': round_button(
            351, 'silo/icon_trailer.png',
-           'String.IsEmpty(ListItem.Trailer) + !String.IsEmpty(ListItem.Property(silo.trailer))',
+           '!String.IsEmpty(ListItem.Property(silo.trailer))',
            'noop</onclick>\n'
            # The page closes for the trailer and KodiConnectForSilo reopens it
            # when the trailer stops, ends or never starts (silokodi.trailer_return).
