@@ -150,6 +150,12 @@ def rows_of(page):
     return PAGE_ROWS.get(page, MAX_ROWS)
 LOOKAHEAD = 4  # rows a move may skip over when they are empty
 
+
+def lookahead(page):
+    """LOOKAHEAD, but all of a custom item's rows: any of its widgets may be empty."""
+    return WIDGETS if page == 'custom' else LOOKAHEAD
+
+
 BAR_TOP = 56
 ROWS_TOP = 592             # row titles sit where Silo's do (Silo TV, October 2026)
 HERO_ROOM = 80             # the rows slide down this far while Recents' hero buttons have focus
@@ -872,10 +878,11 @@ def moves(page_index, slot):
     up from the top row to the menu bar. Kodi doesn't move focus between
     lists in groups inside a grouplist, so each row names its neighbours."""
     # Look a few rows ahead: enough to skip empty rows without bloating the XML.
-    down = page_rows(page_index, range(slot + 1, min(rows_of(PAGES[page_index]), slot + LOOKAHEAD) + 1))
+    ahead = lookahead(PAGES[page_index])
+    down = page_rows(page_index, range(slot + 1, min(rows_of(PAGES[page_index]), slot + ahead) + 1))
     if PAGES[page_index] in COLLECTION_PAGES:
         down.append(collection_id(page_index))
-    up = page_rows(page_index, range(slot - 1, max(0, slot - LOOKAHEAD), -1))
+    up = page_rows(page_index, range(slot - 1, max(0, slot - ahead), -1))
     out = first_visible('ondown', down) + first_visible('onup', up)
     # The top row goes up to the current page's tab (a button: focusing the
     # bar's grouplist itself leaves left and right with nowhere to go).
@@ -899,7 +906,7 @@ def moves(page_index, slot):
     # Back goes to the page's tab, as in Silo, by way of the page's first row:
     # that scrolls the rows' grouplist back to the top, else the next page
     # opened from the bar showed its rows from this row's position down.
-    out += first_visible('onback', page_rows(page_index, range(1, min(LOOKAHEAD, rows_of(PAGES[page_index])) + 1)))
+    out += first_visible('onback', page_rows(page_index, range(1, min(ahead, rows_of(PAGES[page_index])) + 1)))
     out += '\n                    <onback>SetFocus(%s)</onback>' % target
     return out
 
@@ -2476,7 +2483,9 @@ def custom_items():
     buttons = ''
     for slot, control_id in enumerate(CUSTOM_IDS):
         label = shortcut(slot, 'Label')
-        has_widgets = '!String.IsEmpty(%s)' % shortcut(slot, 'Property(widgetPath)')
+        # Any of its widgets: the menu editor can leave the first place empty.
+        has_widgets = '[%s]' % ' | '.join('!String.IsEmpty(%s)' % shortcut(slot, 'Property(widgetPath%s)' % ('' if n == 1 else '.%d' % n))
+                                          for n in range(1, WIDGETS + 1))
         # OK opens the item's page when it has widgets; an item that is only
         # a submenu opens that, as Up does (custom_sub_menu).
         has_submenu = 'String.IsEqual(%s,True)' % shortcut(slot, 'Property(hasSubmenu)')
@@ -2604,7 +2613,7 @@ def bar_down(indent='            '):
     """Down from the bar: the first row showing, on whichever page is shown
     (only one page's rows are ever visible), as Netflix's and Infuse's: the
     content first; a tab's sub menu is the other way (sub_menus)."""
-    return ''.join(first_visible('ondown', page_rows(index, range(1, min(LOOKAHEAD, rows_of(PAGES[index])) + 1)), indent)
+    return ''.join(first_visible('ondown', page_rows(index, range(1, min(lookahead(PAGES[index]), rows_of(PAGES[index])) + 1)), indent)
                    for index in range(len(PAGES)))
 
 
@@ -2633,6 +2642,16 @@ def preload():
                 <texture background="true" colordiffuse="00FFFFFF">$INFO[Window(Home).Property(silokodi.preload.%d)]</texture>
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.preload.%d))</visible>
             </control>''' % (2 * (n - 1), n, n) for n in range(1, PRELOAD + 1))
+    # Movies' and Shows' first title's logo, so that it is there as the page opens: it came in after the row's posters.
+    # Not the artwork, which takes 33 MB at 4K.
+    images += ''.join('''
+            <control type="image">
+                <left>%d</left>
+                <top>0</top>
+                <width>2</width>
+                <height>2</height>
+                <texture background="true" colordiffuse="00FFFFFF">$INFO[Window(Home).Property(silo.%s.1.1.art.clearlogo)]</texture>
+            </control>''' % (2 * (PRELOAD + n), page) for n, page in enumerate(('movies', 'series')))
     return '''
         <!-- Pictures loaded ahead of a card change (KodiConnectForSilo's silokodi.preload.N;
              it preloads only while this group, PRELOAD_GROUP, is there). -->
@@ -3404,7 +3423,7 @@ def first_row_timer():
     starts again if that row was still loading. Timers.xml gets its conditions in full: it has no $EXP."""
     ready, focus = [], []
     for index, page in enumerate(PAGES):
-        rows = [(slot, landscape) for slot in range(1, LOOKAHEAD + 1) for landscape in styles(page)]
+        rows = [(slot, landscape) for slot in range(1, lookahead(page) + 1) for landscape in styles(page)]
         loaded = ' | '.join('Integer.IsGreater(Container(%d).NumItems,0)' % list_id(index, slot, landscape)
                             for slot, landscape in rows)
         # Not from the bar, where someone chose to be (a tab's page fills its
