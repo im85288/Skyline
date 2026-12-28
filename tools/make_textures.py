@@ -157,6 +157,28 @@ def tint_wash(width=192, height=108):
     write_png('tint_wash.png', width, height, alpha)
 
 
+def club_colours(width=192, height=108):
+    """The Sports page behind a match that's on (build_sports.py), each in
+    white for the skin to colour as the club: the home side's from the left
+    edge, gone past the middle, and the away side's from the right, both a
+    little darker at the very top (the clock) and gone above the cards."""
+    def alpha(x, y):
+        px, py = x / width * 1920.0, y / height * 1080.0
+        across = (px + 0.18 * py) / (1920 + 0.18 * 1080)
+        down = (0.86 + 0.14 * smoothstep(py / 260.0)) * (1.0 - smoothstep((py - 300) / 350.0))
+        return across, down
+
+    def home(x, y):
+        across, down = alpha(x, y)
+        return 0.74 * down * (1.0 - smoothstep(across / 0.6))
+
+    def away(x, y):
+        across, down = alpha(x, y)
+        return 0.82 * down * smoothstep((across - 0.36) / 0.6)
+    write_png('club_home.png', width, height, home)
+    write_png('club_away.png', width, height, away)
+
+
 def card_mask(name, width, height, radius):
     write_png(name, width, height, lambda x, y: rounded_rect_coverage(x, y, width, height, radius))
 
@@ -546,6 +568,7 @@ if __name__ == '__main__':
     bar_shade()
     chevron()
     tint_wash()
+    club_colours()
     card_mask('card_poster_mask.png', 176, 264, 18)
     card_mask('card_landscape_mask.png', 360, 202, 20)
     card_corners()

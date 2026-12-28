@@ -4,11 +4,16 @@
 The Sports page is the Sports Hub full screen, opened from the TV page's
 Sports button (KodiConnectForSilo's sports_hub&full=1), laid out as the TV
 page: the viewer's next match as the hero (Remind me, or Watch while it's
-on, and Match preview), the hub's five tabs under it, and the shown tab's
+on, and Match preview; while it's on, the page behind it is the two clubs'
+colours), the hub's five tabs and Matches under it, and the shown tab's
 cards in a row under those. Down goes hero, tabs, row; Up comes back. The
 tab stays shown wherever the focus is. OK on a card: On TV watches what's
-on (or sets a reminder for what's to come), Fixtures and Results open the
-match centre, Highlights play.
+on (or sets a reminder for what's to come), Matches, Fixtures and Results
+open the match centre, Highlights play.
+
+Matches has a strip of match days between the tabs and its cards, five to a
+line and two lines at a time: every match of the league on that day. The
+strip opens on today's, or the next day there is one (onload).
 
 The match centre is one match (KodiConnectForSilo's matchcentre.py, its
 values silokodi.mc.*): the teams, the score (shown: the viewer always knows
@@ -37,7 +42,8 @@ PAGE_ID, CENTRE_ID = 1186, 1187
 HERO, REMIND, WATCH, PREVIEW, TEAM = 5709, 5710, 5711, 5712, 5713
 TABS_LIST = 5720
 ON_TV, FIXTURE_ROW, RESULT_ROW, TABLE_ROW, HIGHLIGHT_ROW = 5721, 5722, 5723, 5724, 5725
-ROWS = ((ON_TV, 'On TV'), (FIXTURE_ROW, 'Fixtures'), (RESULT_ROW, 'Results'), (TABLE_ROW, 'Table'),
+DAY_LIST, MATCH_LIST = 5726, 5727  # the match days and that day's matches
+ROWS = ((ON_TV, 'On TV'), (MATCH_LIST, 'Matches'), (FIXTURE_ROW, 'Fixtures'), (RESULT_ROW, 'Results'), (TABLE_ROW, 'Table'),
         (HIGHLIGHT_ROW, 'Highlights'))
 ACTIONS, ACTION, GOALS, SECTIONS, STATS_LIST, TIMELINE = 5800, 5802, 5803, 5810, 5820, 5830
 BACKGROUND = 'FF0B0E14'
@@ -46,6 +52,11 @@ AWAY = 'FF4A72E8'  # the away side's bars
 CARD_W, CARD_H, CARD_GAP = 432, 243, 28
 LIVE_MINUTE_W = 122  # "LIVE  90+6'"
 ROW_Y = 616
+DAYS, DAY_MATCHES = 8, 12  # sportshub.py's places
+DAY_W, DAY_H, DAY_Y = 160, 40, 592
+MATCH_W, MATCH_H, MATCH_Y = 331, 170, 654  # a card on the Matches tab; its cell is 22 wider and 18 higher
+MATCH_ROOM_X, MATCH_ROOM_Y = 20, 10  # round the cards, inside the list: Kodi cuts off what grows out of one
+MATCH_LIT = 'FF33405A'
 WIDE = 1920 - SAFE_X  # rows run off the right edge, as the TV page's
 LINES, PER_LINE, EVENTS, STATS = 5, 5, 24, 10  # matchcentre.py's places
 SECTIONS_Y, TOP = 268, 344  # the match centre's sections (with its buttons after them), and what they show
@@ -315,6 +326,158 @@ def match_card(middle, corner, line='line', foot=''):
     return layout
 
 
+def day_items():
+    """The strip's match days (silokodi.hub.day.N.name), each knowing its
+    place: the cards are the selected day's. OK goes down to them. The place
+    is "d3", not 3: Kodi reads a bare number in a property as one of its own
+    strings' (3 is "Videos")."""
+    return ''.join("""
+                <item>
+                    <label>$INFO[%(name)s]</label>
+                    <property name="day">d%(n)d</property>
+                    <onclick>SetFocus(%(cards)d,0,absolute)</onclick>
+                    <visible>!String.IsEmpty(%(name)s)</visible>
+                </item>""" % {'name': hub('day.%d.name' % n), 'n': n, 'cards': MATCH_LIST} for n in range(1, DAYS + 1))
+
+
+def day_strip(shown, moves):
+    """The match days as words, the selected one in a pill: white while the
+    strip has focus, the cards' own when it hasn't."""
+    has = 'Control.HasFocus(%d)' % DAY_LIST
+    pill = lambda colour, cond: image(0, 0, DAY_W - 10, DAY_H, 'silo/pill_20.png', colour,  # noqa: E731
+                                      '\n                    <visible>%s</visible>' % cond).replace(
+        '<texture colordiffuse', '<texture border="20" colordiffuse')
+    text = lambda colour, cond='true': label(  # noqa: E731
+        0, 0, DAY_W - 10, DAY_H, '$INFO[ListItem.Label]', 'silo_detail', colour, 'center',
+        '' if cond == 'true' else '\n                    <visible>%s</visible>' % cond)
+    return """
+            <control type="list" id="%(id)d">
+                <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
+                <visible allowhiddenfocus="true">%(shown)s</visible>
+                <orientation>horizontal</orientation>
+                %(moves)s
+                <content>%(content)s
+                </content>
+                <itemlayout width="%(iw)d" height="%(h)d">%(rest)s
+                </itemlayout>
+                <focusedlayout width="%(iw)d" height="%(h)d">%(lit)s
+                </focusedlayout>
+            </control>""" % {
+        'id': DAY_LIST, 'x': SAFE_X, 'y': DAY_Y, 'w': DAY_W * DAYS, 'h': DAY_H, 'iw': DAY_W, 'shown': shown,
+        'moves': moves, 'content': day_items(), 'rest': text(DIM),
+        'lit': pill(TEXT, has) + pill('33FFFFFF', '!' + has) + text('FF000000', has) + text(TEXT, '!' + has)}
+
+
+def match_items():
+    """Every day's places on the Matches tab, a day's while the strip is on
+    it; a last item says there are none at all."""
+    fields = ('home', 'away', 'home_badge', 'away_badge', 'home_goals', 'away_goals', 'badge', 'when', 'channel',
+              'name', 'sub', 'lost', 'mine', 'live', 'reminded', 'added')
+    out = ''
+    for day in range(1, DAYS + 1):
+        for n in range(1, DAY_MATCHES + 1):
+            place = 'm.%d.%d' % (day, n)
+            out += """
+                <item>
+                    <label>$INFO[%(home)s]</label>%(props)s
+                    <onclick>%(centre)s</onclick>
+                    <visible>String.IsEqual(Container(%(strip)d).ListItem.Property(day),d%(day)d) + !String.IsEmpty(%(home)s)</visible>
+                </item>""" % {'home': hub(place + '.home'), 'strip': DAY_LIST, 'day': day,
+                              'centre': 'RunPlugin($INFO[%s])' % hub(place + '.centre'),
+                              'props': ''.join('\n                    <property name="%s">$INFO[%s]</property>'
+                                               % (f, hub('%s.%s' % (place, f))) for f in fields)}
+    return out + """
+                <item>
+                    <label>No matches for your team's league</label>
+                    <property name="empty">1</property>
+                    <visible>String.IsEmpty(%s)</visible>
+                </item>""" % hub('day.first')
+
+
+def match_tile(focused):
+    """A match on the Matches tab: LIVE and the minute (else its kick-off, or
+    Full time) with its channel, each side's badge, name and goals, and the
+    scorers. The viewer's team's is outlined; the side that lost is dim."""
+    ox, oy = MATCH_ROOM_X, MATCH_ROOM_Y
+    has = lambda field: '!String.IsEmpty(ListItem.Property(%s))' % field  # noqa: E731
+    when = lambda cond: '\n                    <visible>%s</visible>' % cond  # noqa: E731
+    words = lambda field: '$INFO[ListItem.Property(%s)]' % field  # noqa: E731
+    pill = lambda x, y, w, h, colour, extra='': image(x, y, w, h, 'silo/pill_18.png', colour, extra).replace(  # noqa: E731
+        '<texture colordiffuse', '<texture border="18" colordiffuse')
+    # Kodi can't size a pill to its label: one each for LIVE, "LIVE  63'" (or HT) and "LIVE  90+6'".
+    bare, added = 'String.IsEqual(ListItem.Property(badge),LIVE)', '!String.IsEmpty(ListItem.Property(added))'
+    plain = 'String.IsEmpty(ListItem.Property(added))'
+    live = ''.join("""
+                        <control type="group">
+                            <left>%d</left><top>%d</top>
+                            <visible>%s + %s</visible>%s
+                        </control>""" % (ox + 16, oy + 12, has('badge'), cond, live_badge(
+                            'true', indent='                            ', text=words('badge'), width=width))
+        for width, cond in ((60, bare), (100, '!%s + %s' % (bare, plain)), (LIVE_MINUTE_W, added)))
+
+    def side(name, y):
+        lost = 'String.IsEqual(ListItem.Property(lost),%s)' % name
+        return (image(ox + 18, oy + y + 3, 32, 32, words(name + '_badge'), None, '', 'keep')
+                .replace('<texture>', '<texture background="true">')
+                + ''.join(label(ox + 62, oy + y, 200, 38, words(name), 'silo_detail', colour, 'left', when(cond))
+                          + label(ox + MATCH_W - 78, oy + y, 60, 38, words(name + '_goals'), 'silo_tab', colour, 'right',
+                                  when(cond))
+                          for colour, cond in ((DIM, lost), (TEXT, '!' + lost))))
+    return """
+                    <control type="group">
+                        <visible>String.IsEmpty(ListItem.Property(empty))</visible>
+                        <control type="group">
+                            <width>%(w)d</width><height>%(h)d</height>%(lift)s%(tile)s%(live)s%(home)s%(away)s%(rest)s
+                        </control>
+                    </control>
+                    <control type="group">
+                        <left>%(ox)d</left><top>%(oy)d</top>%(empty)s
+                    </control>""" % {
+        'w': MATCH_W + 2 * ox, 'h': MATCH_H + 2 * oy, 'ox': ox, 'oy': oy, 'lift': lift(focused), 'live': live,
+        'empty': empty_card(focused),
+        'tile': pill(ox, oy, MATCH_W, MATCH_H, 'FF6B7488', when(has('mine')))
+        + pill(ox, oy, MATCH_W, MATCH_H, MATCH_LIT if focused else TILE, when('!' + has('mine')))
+        + pill(ox + 2, oy + 2, MATCH_W - 4, MATCH_H - 4, MATCH_LIT if focused else TILE, when(has('mine'))),
+        'home': side('home', 44), 'away': side('away', 82),
+        'rest': label(ox + 18, oy + 12, 150, 28, words('when'), 'silo_badge', DIM, 'left', when(has('home_goals')))
+        + label(ox + 18, oy + 12, 150, 28, words('when'), 'silo_badge', TEXT, 'left', when('!' + has('home_goals')))
+        + label(ox + 104, oy + 12, MATCH_W - 122, 28, words('channel'), 'silo_badge', DIM, 'right', when('!' + has('badge')))
+        + label(ox + 118, oy + 12, MATCH_W - 136, 28, words('channel'), 'silo_badge', DIM, 'right', when(
+            has('badge') + ' + ' + plain))
+        + label(ox + 140, oy + 12, MATCH_W - 158, 28, words('channel'), 'silo_badge', DIM, 'right', when(added))
+        + label(ox + 18, oy + 126, MATCH_W - 36, 30, words('sub'), 'silo_badge', TEXT if focused else DIM, 'left',
+                '\n                    <scroll>true</scroll>' if focused else '')
+        + image(ox + MATCH_W - 44, oy + 128, 26, 26, 'silo/bell.png', TEXT, when(has('reminded')))}
+
+
+def match_grid(shown, moves):
+    """The selected day's matches, five to a line; more than two lines scroll."""
+    has = 'Control.HasFocus(%d)' % MATCH_LIST
+    return """
+            <control type="panel" id="%(id)d">
+                <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
+                <visible allowhiddenfocus="true">%(shown)s</visible>
+                <orientation>vertical</orientation>
+                <scrolltime tween="cubic" easing="out">200</scrolltime>
+                %(moves)s
+                <content>%(content)s
+                </content>
+                <itemlayout width="%(iw)d" height="%(ih)d">%(plain)s
+                </itemlayout>
+                <focusedlayout width="%(iw)d" height="%(ih)d">
+                    <control type="group">
+                        <visible>%(has)s</visible>%(lit)s
+                    </control>
+                    <control type="group">
+                        <visible>!%(has)s</visible>%(plain)s
+                    </control>
+                </focusedlayout>
+            </control>""" % {
+        'id': MATCH_LIST, 'x': SAFE_X - MATCH_ROOM_X, 'y': MATCH_Y - MATCH_ROOM_Y, 'iw': MATCH_W + 22, 'ih': MATCH_H + 18,
+        'w': 5 * (MATCH_W + 22) + 2 * MATCH_ROOM_X, 'h': 2 * (MATCH_H + 18) + MATCH_ROOM_Y, 'shown': shown, 'moves': moves,
+        'content': match_items(), 'plain': match_tile(False), 'lit': match_tile(True), 'has': has}
+
+
 def fixture_corner(focused):
     del focused
     return """
@@ -392,9 +555,12 @@ def page():
         + pill_button(TEAM, 'Your team', '$INFO[%s]' % n('team.badge'),
                       ['RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=sports_team)'], 'true',
                       button_moves + from_team, 250, picture=True, slide=after_remind))
-    downs = ''.join('<ondown condition="%s">%s</ondown>' % (tab_shown(i + 1), (
+    # Matches: its days, or the line saying there are none.
+    days = '!String.IsEmpty(%s)' % n('day.first')
+    downs = ''.join('<ondown condition="%s">%s</ondown>' % (tab_shown(i + 1) + (' + !' + days if list_id == MATCH_LIST else ''), (
         'SetFocus(%d,$INFO[%s],absolute)' % (TABLE_ROW, n('table.mine')) if list_id == TABLE_ROW else 'SetFocus(%d)' % list_id))
-        for i, (list_id, _) in enumerate(ROWS))
+        for i, (list_id, _) in enumerate(ROWS)) + '<ondown condition="%s + %s">SetFocus(%d)</ondown>' % (
+            tab_shown(2), days, DAY_LIST)
     tab_moves = '<onup condition="%s">SetFocus(%d)</onup><onup condition="!%s">noop</onup>%s' % (
         known, HERO, known, downs)
     row_moves = '<onup>%s</onup><ondown>noop</ondown>' % to_tabs
@@ -408,24 +574,30 @@ def page():
     centre = lambda kind: lambda i: ('RunPlugin($INFO[%s])' % n('%s.%d.centre' % (kind, i)),)  # noqa: E731
     on_now = lambda i: 'String.IsEqual(%s,LIVE)' % n('live.%d.tag' % i)  # noqa: E731
     rows = (
-        # On TV's play and reminded: the key hints tell a reminder's OK from a channel's.
+        # On TV's play and reminded: the key hints tell a reminder's OK from a channel's; its channel
+        # is Menu's (sportshub.page_menu).
         row_list(ON_TV, 1, items('live', LIVE, (
-            'title', 'heading', 'badge', 'sub', 'logo', 'picture', 'tag', 'progress', 'play', 'reminded'),
+            'title', 'heading', 'badge', 'sub', 'logo', 'picture', 'tag', 'progress', 'play', 'reminded', 'channel'),
                                  'No live sport on TV in the next two days', close_play('live', on_now), value=n),
                  picture_card(True), row_moves)
-        + row_list(FIXTURE_ROW, 2, items('fx', FIXTURES, (
+        + day_strip(tab_shown(2), '<onup>%s</onup><ondown>SetFocus(%d,0,absolute)</ondown><onleft>noop</onleft>'
+                                  '<onright>noop</onright>' % (to_tabs, MATCH_LIST))
+        + match_grid(tab_shown(2), '<onup condition="%s">SetFocus(%d)</onup><onup condition="!%s">%s</onup>'
+                                   '<ondown>noop</ondown><onleft>noop</onleft><onright>noop</onright>'
+                     % (days, DAY_LIST, days, to_tabs))
+        + row_list(FIXTURE_ROW, 3, items('fx', FIXTURES, (
             'home', 'away', 'top', 'foot', 'time', 'home_badge', 'away_badge', 'reminded', 'live'),
             'No fixtures: add your teams in KodiConnectForSilo\'s Live TV settings', centre('fx'), value=n),
             match_card('time', fixture_corner, 'top', 'foot'), row_moves)
-        + row_list(RESULT_ROW, 3, items('result', RESULTS, (
+        + row_list(RESULT_ROW, 4, items('result', RESULTS, (
             'home', 'away', 'line', 'score', 'home_badge', 'away_badge', 'outcome'),
             'No results: add your teams in KodiConnectForSilo\'s Live TV settings', centre('result'), value=n),
             match_card('score', result_corner), row_moves)
-        + row_list(TABLE_ROW, 4, items('table', TABLE, ('name', 'rank', 'badge', 'played', 'gd', 'points', 'mine'),
+        + row_list(TABLE_ROW, 5, items('table', TABLE, ('name', 'rank', 'badge', 'played', 'gd', 'points', 'mine'),
                                        'No table for your team\'s league', value=n),
                    table_row, '<onup>%s</onup><onleft>noop</onleft><onright>noop</onright>' % to_tabs, 'vertical',
                    TABLE_W, 1000 - ROW_Y, (TABLE_W, 64))
-        + row_list(HIGHLIGHT_ROW, 5, items('hl', HIGHLIGHTS, ('title', 'sub', 'picture', 'percent'),
+        + row_list(HIGHLIGHT_ROW, 6, items('hl', HIGHLIGHTS, ('title', 'sub', 'picture', 'percent'),
                                            'No highlights of your teams yet', close_play('hl'), value=n),
                    picture_card(False), row_moves))
     headings = ''.join(label(SAFE_X + x, ROW_Y - 44, w, 36, h, 'silo_badge', DIM, 'right') for x, w, _, h in COLUMNS)
@@ -433,18 +605,29 @@ def page():
     item = lambda field: '!String.IsEmpty(ListItem.Property(%s))' % field  # noqa: E731
     reminds = 'String.Contains(ListItem.Property(play),mode=tv_remind)'  # sportshub.remind_url
     keys = (sky_key('◀ ▶', 'Tabs', has(TABS_LIST))
-            + sky_key('▼', 'Cards', has(TABS_LIST))
+            + sky_key('▼', 'Cards', has(TABS_LIST) + ' + !' + tab_shown(2))
+            + sky_key('▼', 'Days', has(TABS_LIST) + ' + ' + tab_shown(2) + ' + ' + days)
+            + sky_key('◀ ▶', 'Day', has(DAY_LIST))
+            + sky_key('▼', 'Matches', has(DAY_LIST))
             # On TV's OK: watch the channel (on now, or its build-up), else set or remove the reminder.
             + sky_key('OK', 'Watch', has(ON_TV) + ' + !%s + !%s' % (item('empty'), reminds))
             + sky_key('OK', 'Remind me', has(ON_TV) + ' + %s + !%s' % (reminds, item('reminded')))
             + sky_key('OK', 'Remove reminder', has(ON_TV) + ' + %s + %s' % (reminds, item('reminded')))
-            + sky_key('OK', 'Match centre', '[%s | %s] + !%s' % (has(FIXTURE_ROW), has(RESULT_ROW), item('empty')))
+            + sky_key('OK', 'Match centre', '[%s | %s | %s] + !%s' % (
+                has(MATCH_LIST), has(FIXTURE_ROW), has(RESULT_ROW), item('empty')))
+            # A live match's channel in Multiview, while the playlist server has it.
+            + sky_key('Menu', 'Multiview', '!String.IsEmpty(Window(Home).Property(silokodi.mv.on)) + '
+                      '[[%s + String.IsEqual(ListItem.Property(tag),LIVE)] | [%s + %s]]' % (
+                          has(ON_TV), has(MATCH_LIST), item('live')))
             + sky_key('OK', 'Play', has(HIGHLIGHT_ROW) + ' + !' + item('empty'))
             + sky_key('Back', 'Close', 'true'))
     return PAGE_XML % {
         'clock': clock(over_picture=False),
         'id': PAGE_ID, 'tabs_list': TABS_LIST, 'bg': BACKGROUND, 'x': SAFE_X, 'dim': DIM, 'text': TEXT,
-        'known': known, 'hero': HERO, 'hero_buttons': hero_buttons,
+        'known': known, 'days': days, 'day_list': DAY_LIST, 'first_day': n('day.first'),
+        'home_colour': n('next.home_colour'), 'away_colour': n('next.away_colour'),
+        'clubs': '!String.IsEmpty(%s)' % n('next.home_colour'), 'no_clubs': 'String.IsEmpty(%s)' % n('next.home_colour'),
+        'hero': HERO, 'hero_buttons': hero_buttons,
         'competition': n('next.competition'), 'title': n('next.title'), 'when': n('next.when'),
         'facts': n('next.facts'), 'channel': n('next.channel'), 'heading': n('next.heading'),
         'versus': n('next.versus'), 'playing': '!' + playing_not,
@@ -452,7 +635,7 @@ def page():
         'hero_live_badge': live_badge('String.IsEqual(%s,in)' % n('next.state'), indent='                        '),
         'home_badge': n('next.home_badge'), 'away_badge': n('next.away_badge'),
         'tabs': pill_list(TABS_LIST, [name for _, name in ROWS], SAFE_X, 520, tab_moves),
-        'rows': rows, 'league': n('table.name'), 'table_shown': tab_shown(4), 'headings': headings,
+        'rows': rows, 'league': n('table.name'), 'table_shown': tab_shown(5), 'headings': headings,
         'lx': SAFE_X + TABLE_W + 80, 'keys': keys}
 
 
@@ -460,7 +643,10 @@ PAGE_XML = """<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated by tools/build_sports.py: edit that, not this. Live TV's Sports page. -->
 <window id="%(id)d" type="dialog">
     <defaultcontrol always="true">%(tabs_list)d</defaultcontrol>
+    <!-- The match days open on today's (or the next); the focus then goes where it belongs. -->
+    <onload condition="%(days)s">SetFocus(%(day_list)d,$INFO[%(first_day)s],absolute)</onload>
     <onload condition="%(known)s">SetFocus(%(hero)d)</onload>
+    <onload condition="!%(known)s">SetFocus(%(tabs_list)d)</onload>
     <controls>
         <control type="group">
             <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
@@ -475,16 +661,31 @@ PAGE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <aspectratio>scale</aspectratio>
                 <fadetime>400</fadetime>
                 <texture background="true">$INFO[Window(Home).Property(silokodi.hub.backdrop)]</texture>
+                <visible>%(no_clubs)s</visible>
             </control>
             <control type="image">
                 <width>1920</width><height>1080</height>
                 <texture colordiffuse="D20D0F12">colors/white.png</texture>
-                <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.backdrop))</visible>
+                <visible>%(no_clubs)s + !String.IsEmpty(Window(Home).Property(silokodi.hub.backdrop))</visible>
             </control>
             <control type="image">
                 <left>680</left><width>1164</width><height>1080</height><!-- the stripes' columns, at 4x -->
                 <texture>silo/sports_stripes.png</texture>
-                <visible>String.IsEmpty(Window(Home).Property(silokodi.hub.backdrop))</visible>
+                <visible>%(no_clubs)s + String.IsEmpty(Window(Home).Property(silokodi.hub.backdrop))</visible>
+            </control>
+            <!-- While the hero's match is on: the clubs' colours instead, the home side's from the left and
+                 the away side's from the right, gone by the cards. -->
+            <control type="group">
+                <visible>%(clubs)s</visible>
+                <animation effect="fade" start="0" end="100" time="400">Visible</animation>
+                <control type="image">
+                    <width>1920</width><height>1080</height>
+                    <texture colordiffuse="$INFO[%(home_colour)s]">silo/club_home.png</texture>
+                </control>
+                <control type="image">
+                    <width>1920</width><height>1080</height>
+                    <texture colordiffuse="$INFO[%(away_colour)s]">silo/club_away.png</texture>
+                </control>
             </control>
             <!-- The hero: the next match. -->
             <control type="label">
