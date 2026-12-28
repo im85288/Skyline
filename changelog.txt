@@ -1,3 +1,12 @@
+[B]0.74.0[/B]
+• Home: the artwork covers more of the screen, and the logos are larger
+• Home, Movies and Shows: no plot under the logo, so the artwork speaks for itself; a title's page still has it
+• Menu bar: brighter names, with a soft shade behind them
+• Sub menus: Browse, Recently Added, Genres and the rest are off the screen until you want them. A small arrow over Movies, Shows or Requests shows there is more: Up opens it in the bar's place, Down or Back brings the bar back
+• New Episode and a title's place in a Top 10 follow the quality badges
+• The time is one size everywhere, without the date; the match centre and the Live TV controls show it too
+• Needs KodiConnectForSilo 0.80.0
+
 [B]0.73.0[/B]
 • Fixes and internal changes
 • Needs KodiConnectForSilo 0.79.0
