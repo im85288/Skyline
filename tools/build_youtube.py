@@ -19,7 +19,7 @@ follows it: check the contract against the add-on's own templates
 """
 import os
 
-from build_home import YOUTUBE_LEAVE, YOUTUBE_LEAVING, YOUTUBE_TAB, YOUTUBE_TO_BAR, youtube_bar
+from build_home import YOUTUBE_LEAVE, YOUTUBE_LEAVING, YOUTUBE_TAB, YOUTUBE_TO_BAR, bar_shade, youtube_bar
 from skyline_common import ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, HERO_META, HINT_DIM, PLOT, write_section
 
 # The add-on version these layouts were written against (checked by hand at each update).
@@ -298,7 +298,7 @@ def tv_window():
                 <visible>!Container(%(row)d).Scrolling</visible>
                 <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
                 <animation effect="fade" start="0" end="100" time="320">Visible</animation>
-            </control>
+            </control>%(shade)s
             <!-- Two lines at most: a textbox shows only the lines its box holds (with aligny it showed a third).
                  It draws whole lines at the font's line height, so the spaced font: at Kodi's own the
                  second line's descenders were cut ("Biggest"). -->
@@ -449,7 +449,7 @@ def tv_window():
        'list_x': LEFT - ROOM - 2, 'list_w': 1920 - (LEFT - ROOM - 2), 'slot_w': SLOT_W, 'slot_h': SLOT_H,
        'card': card(False), 'card_focused': card(True), 'rail_open_w': RAIL_OPEN_W,
        'rail_slide': RAIL_OPEN_W - RAIL_W, 'rail_item': rail_item(False), 'rail_item_focused': rail_item(True),
-       'bar': youtube_bar(), 'youtube_tab': YOUTUBE_TAB, 'leaving_now': LEAVING_NOW, 'leaving': YOUTUBE_LEAVING,
+       'bar': youtube_bar(), 'shade': bar_shade(), 'youtube_tab': YOUTUBE_TAB, 'leaving_now': LEAVING_NOW, 'leaving': YOUTUBE_LEAVING,
        'to_bar': YOUTUBE_TO_BAR}
 
 

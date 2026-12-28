@@ -79,22 +79,49 @@ def hero_mask(width=160, height=100):
 
 def home_mask(width=160, height=90):
     """Home's larger artwork (build_home.py: 1600x900 from the top right
-    corner). Above the plot it comes in to solid by 47% of the width; beside
-    the plot, whose lines run on into the picture, by 60% and more slowly, so
-    that their ends still read over a bright one. Solid down to 480 px, then
-    clear by 770, behind the cards."""
+    corner) on the pages with a plot. Above it the picture comes in to solid
+    by 47% of the width; beside it, whose lines run on into the picture, by
+    60% and more slowly, so that their ends still read over a bright one.
+    Solid down to 480 px, then clear by 770, behind the cards."""
+    write_png('home_mask.png', width, height, home_fade(width, height, 180, 420, 0.13, 0.9))
+
+
+def home_open_mask(width=160, height=90):
+    """The same for the pages without one (Home, Movies, Shows): solid by 47%
+    down to the info line, then by 57% beside it and the cast."""
+    write_png('home_open_mask.png', width, height, home_fade(width, height, 360, 470, 0.10, 0.5))
+
+
+def home_fade(width, height, start, end, later, slower):
+    """Solid by 47% of the width above start (px down the picture), by `later` more and `slower` below end."""
     def alpha(x, y):
         down = y / height * 900
-        beside = smoothstep((down - 180) / 240.0)
-        from_left = min(1.0, x / width / (0.47 + 0.13 * beside)) ** (1.3 + 0.9 * beside)
+        beside = smoothstep((down - start) / float(end - start))
+        from_left = min(1.0, x / width / (0.47 + later * beside)) ** (1.3 + slower * beside)
         return from_left * min(1.0, max(0.0, (770 - down) / 290.0))
-    write_png('home_mask.png', width, height, alpha)
+    return alpha
 
 
-def bar_end(width=80, height=160):
-    """The left end of the strip behind Home's bar (build_home.bar_strip): half
-    a circle, drawn at twice its size on screen; the right end is it mirrored."""
-    write_png('bar_end.png', width, height, lambda x, y: rounded_rect_coverage(x, y, 2 * width, height, height / 2.0))
+def bar_shade(width=8, height=115):
+    """The shade behind Home's bar (build_home.bar_shade: 1920x230 from the top): 74% down to 30 px, then
+    gone by 230."""
+    write_png('bar_shade.png', width, height,
+              lambda x, y: 0.74 * (1.0 - smoothstep((y / height * 230 - 30) / 200.0)))
+
+
+def chevron(width=80, height=48):
+    """The sign over a tab that has a sub menu (build_home.chevron), drawn at twice its size; upside down
+    under the sub menu."""
+    arms = (((18, 34), (40, 14)), ((40, 14), (62, 34)))
+
+    def near(x, y):
+        def distance(a, b):
+            (ax, ay), (bx, by) = a, b
+            t = ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / float((bx - ax) ** 2 + (by - ay) ** 2)
+            t = min(1.0, max(0.0, t))
+            return ((x - ax - t * (bx - ax)) ** 2 + (y - ay - t * (by - ay)) ** 2) ** 0.5
+        return min(1.0, max(0.0, 4.5 - min(distance(a, b) for a, b in arms)))
+    write_png('chevron_up.png', width, height, near)
 
 
 def guide_mask(width=160, height=90):
@@ -514,7 +541,9 @@ if __name__ == '__main__':
     focus_ring('camera_ring.png', 96, 96, 30, 5)
     hero_mask()
     home_mask()
-    bar_end()
+    home_open_mask()
+    bar_shade()
+    chevron()
     tint_wash()
     card_mask('card_poster_mask.png', 176, 264, 18)
     card_mask('card_landscape_mask.png', 360, 202, 20)

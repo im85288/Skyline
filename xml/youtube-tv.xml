@@ -32,6 +32,11 @@
                 <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
                 <animation effect="fade" start="0" end="100" time="320">Visible</animation>
             </control>
+        <!-- The shade behind the bar (bar_shade). -->
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>230</height>
+            <texture colordiffuse="SkylineBackground">silo/bar_shade.png</texture>
+        </control>
             <!-- Two lines at most: a textbox shows only the lines its box holds (with aligny it showed a third).
                  It draws whole lines at the font's line height, so the spaced font: at Kodi's own the
                  second line's descenders were cut ("Biggest"). -->
@@ -686,112 +691,6 @@
 
 
         <!-- Skyline's bar (tools/build_home.py, youtube_bar), YouTube's tab lit. -->
-        <!-- The strip behind the bar (bar_strip). -->
-        <control type="grouplist">
-            <left>156</left><top>48</top>
-            <width>1500</width><height>80</height>
-            <orientation>horizontal</orientation>
-            <align>center</align>
-            <itemgap>0</itemgap>
-            <control type="image">
-                <width>40</width><height>80</height>
-                <texture colordiffuse="8C0D0F12">silo/bar_end.png</texture>
-            </control>
-            <control type="image">
-                <width>32</width><height>80</height>
-                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
-            </control>
-            <control type="image">
-                <width>68</width><height>80</height>
-                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
-                <visible>!String.IsEmpty(Window(Home).Property(silo.recents.1.path)) + !Skin.HasSetting(SkylineHideRecentsTab)</visible>
-            </control>
-            <control type="image">
-                <width>136</width><height>80</height>
-                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
-            </control>
-            <control type="image">
-                <width>170</width><height>80</height>
-                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
-                <visible>String.Contains(Window(Home).Property(silo.pages),movies)</visible>
-            </control>
-            <control type="image">
-                <width>153</width><height>80</height>
-                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
-                <visible>String.Contains(Window(Home).Property(silo.pages),series)</visible>
-            </control>
-            <control type="image">
-                <width>204</width><height>80</height>
-                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
-                <visible>String.Contains(Window(Home).Property(silo.pages),requests) + !Skin.HasSetting(SkylineHideRequestsTab)</visible>
-            </control>
-            <control type="image">
-                <width>102</width><height>80</height>
-                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
-                <visible>PVR.HasTVChannels + !Skin.HasSetting(SkylineHideTvTab)</visible>
-            </control>
-            <control type="image">
-                <width>187</width><height>80</height>
-                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
-                <visible>System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.) + !Skin.HasSetting(SkylineHideYouTubeTab)</visible>
-            </control>
-            <control type="button">
-                <enable>false</enable>
-                <visible>!String.IsEmpty(Window(Home).Property(silo.youtube.custom.0))</visible>
-                <width max="124">auto</width><height>80</height>
-                <label>$INFO[Window(Home).Property(silo.youtube.custom.0)]</label>
-                <font>silo_tab</font>
-                <textoffsetx>24</textoffsetx>
-                <textcolor>00FFFFFF</textcolor>
-                <disabledcolor>00FFFFFF</disabledcolor>
-                <texturefocus />
-                <texturenofocus colordiffuse="8C0D0F12">colors/white.png</texturenofocus>
-            </control>
-            <control type="image">
-                <width>8</width><height>80</height>
-                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
-                <visible>!String.IsEmpty(Window(Home).Property(silo.youtube.custom.0))</visible>
-            </control>
-            <control type="button">
-                <enable>false</enable>
-                <visible>!String.IsEmpty(Window(Home).Property(silo.youtube.custom.1))</visible>
-                <width max="124">auto</width><height>80</height>
-                <label>$INFO[Window(Home).Property(silo.youtube.custom.1)]</label>
-                <font>silo_tab</font>
-                <textoffsetx>24</textoffsetx>
-                <textcolor>00FFFFFF</textcolor>
-                <disabledcolor>00FFFFFF</disabledcolor>
-                <texturefocus />
-                <texturenofocus colordiffuse="8C0D0F12">colors/white.png</texturenofocus>
-            </control>
-            <control type="image">
-                <width>8</width><height>80</height>
-                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
-                <visible>!String.IsEmpty(Window(Home).Property(silo.youtube.custom.1))</visible>
-            </control>
-            <control type="image">
-                <width>68</width><height>80</height>
-                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
-                <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.count))</visible>
-            </control>
-            <control type="image">
-                <width>68</width><height>80</height>
-                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
-                <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.on))</visible>
-            </control>
-            <control type="image">
-                <width>68</width><height>80</height>
-                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
-            </control>
-            <control type="image">
-                <width>32</width><height>80</height>
-                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
-            </control>
-            <control type="image">
-                <width>40</width><height>80</height>
-                <texture flipx="true" colordiffuse="8C0D0F12">silo/bar_end.png</texture>
-            </control>
-        </control>
         <control type="grouplist" id="9000">
             <left>164</left><top>58</top>
             <width>1484</width><height>60</height>
@@ -800,6 +699,7 @@
             <itemgap>8</itemgap>
             <ondown>SetFocus(200)</ondown>
             <control type="group" id="9301">
+                <top>32</top>
                 <width>60</width><height>60</height>
                 <control type="button" id="9001">
                     <width>60</width><height>60</height>
@@ -841,6 +741,7 @@
                 </control>
             </control>
             <control type="group" id="9307">
+                <top>32</top>
                 <width>60</width><height>60</height>
                 <visible>!String.IsEmpty(Window(Home).Property(silo.recents.1.path)) + !Skin.HasSetting(SkylineHideRecentsTab)</visible>
                 <control type="button" id="9007">
@@ -1158,6 +1059,7 @@
                     <onback>SetFocus(100)</onback>
             </control>
             <control type="group" id="9308">
+                <top>32</top>
                 <width>60</width><height>60</height>
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.count))</visible>
                 <control type="button" id="9008">
@@ -1200,6 +1102,7 @@
                 </control>
             </control>
             <control type="group" id="9312">
+                <top>32</top>
                 <width>60</width><height>60</height>
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.on))</visible>
                 <control type="button" id="9012">
@@ -1242,6 +1145,7 @@
                 </control>
             </control>
             <control type="group" id="9309">
+                <top>32</top>
                 <width>60</width><height>60</height>
                 <control type="button" id="9009">
                     <width>60</width><height>60</height>
@@ -1283,6 +1187,7 @@
                 </control>
             </control>
             <control type="group" id="9310">
+                <top>32</top>
                 <width>60</width><height>60</height>
                 <control type="button" id="9010">
                     <width>60</width><height>60</height>

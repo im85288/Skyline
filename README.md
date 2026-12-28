@@ -12,8 +12,10 @@ Community project: not made or endorsed by the Silo team.
 ## What it does
 
 - **Silo's home layout.** The focused title's artwork sits crisp in the top right, drifting slowly, and fades
-  into the page; its clear logo, facts (age rating, year or episode, genre, IMDb, TMDB and Rotten Tomatoes ratings), plot,
-  cast and quality badges (4K, Dolby Vision or HDR10, audio) fill the top left; rows of titles run underneath.
+  into the page; its clear logo, facts (age rating, year or episode, genre, IMDb, TMDB and Rotten Tomatoes ratings),
+  cast and quality badges (4K, Dolby Vision or HDR10, audio) sit at the left; rows of titles run underneath.
+- **Sub menus out of the way.** A small chevron over Movies, Shows or Requests says there is more: Up brings Browse,
+  Recently Added, Genres and the rest in the menu bar's place, and Down brings the bar back.
 - **Pages from Silo.** Home, Movies and Series with the rows Silo shows for each, in Silo's order:
   KodiConnectForSilo publishes Home's first rows as ready-made cards, so they draw at once, and the rest load as
   you reach them. Rows far from the one you're on drop their artwork to save memory.
@@ -52,8 +54,8 @@ Community project: not made or endorsed by the Silo team.
 With [Skin Shortcuts](https://github.com/mikesilvo164/script.skinshortcuts) installed, **Settings -> Customise
 menu** adds up to two items of your own to the menu bar (what fits beside the Silo tabs; a long name ends in
 "..."): any add-on, library node, playlist or other shortcut, renamed and in your order. Give an item up to six
-widgets and it opens them as rows on its own page, like Home's; an item without widgets runs its action. A
-submenu shows as pills on the item's page, reached with Down from the bar, as the Movies and Series sections are.
+widgets and it opens them as rows on its own page, like Home's; an item without widgets runs its action. Up on
+an item with a submenu opens it in the bar's place, as on Movies and Shows.
 
 ## Colours
 
