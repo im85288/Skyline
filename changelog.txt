@@ -1,3 +1,8 @@
+[B]0.77.0[/B]
+• Posters, logos and backgrounds are there as a page opens: KodiConnectForSilo 0.83.0 saves them ahead of time
+• A title's page: the Trailer button still brings you back to the page, now that Kodi's library has trailers of its own
+• Needs KodiConnectForSilo 0.83.0
+
 [B]0.76.0[/B]
 • Up Next: its popup can offer the next film in a box set, with the set's name and the film's details, and no countdown (needs an Up Next newer than 1.5.1)
 • Buttons: the lower corners are round in the Up Next popup, the player's settings and a list's smaller buttons; they were cut off flat
