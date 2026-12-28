@@ -2623,7 +2623,7 @@
             </control>
             <control type="group">
                 <height>488</height>
-                <visible>$EXP[SiloRow5101]</visible>
+                <visible>$EXP[SiloRow5101] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                 <!-- Silo marks Continue Watching with a play icon before its title. -->
                 <control type="image">
                     <left>88</left><top>9</top>
@@ -2648,7 +2648,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silo.movies.1.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5101">
-                    <visible>$EXP[SiloRow5101]</visible>
+                    <visible>$EXP[SiloRow5101] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                     <left>82</left><top>96</top>
                     <width>1838</width><height>352</height>
                     <orientation>horizontal</orientation>
@@ -2733,7 +2733,7 @@
             </control>
             <control type="group">
                 <height>488</height>
-                <visible>$EXP[SiloRow5102]</visible>
+                <visible>$EXP[SiloRow5102] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                 <!-- Silo marks Continue Watching with a play icon before its title. -->
                 <control type="image">
                     <left>88</left><top>9</top>
@@ -2758,7 +2758,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silo.movies.2.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5102">
-                    <visible>$EXP[SiloRow5102]</visible>
+                    <visible>$EXP[SiloRow5102] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                     <left>82</left><top>96</top>
                     <width>1838</width><height>352</height>
                     <orientation>horizontal</orientation>
@@ -2844,7 +2844,7 @@
             </control>
             <control type="group">
                 <height>488</height>
-                <visible>$EXP[SiloRow5103]</visible>
+                <visible>$EXP[SiloRow5103] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                 <!-- Silo marks Continue Watching with a play icon before its title. -->
                 <control type="image">
                     <left>88</left><top>9</top>
@@ -2869,7 +2869,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silo.movies.3.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5103">
-                    <visible>$EXP[SiloRow5103]</visible>
+                    <visible>$EXP[SiloRow5103] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                     <left>82</left><top>96</top>
                     <width>1838</width><height>352</height>
                     <orientation>horizontal</orientation>
@@ -3427,7 +3427,7 @@
             </control>
             <control type="group">
                 <height>488</height>
-                <visible>$EXP[SiloRow5201]</visible>
+                <visible>$EXP[SiloRow5201] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                 <!-- Silo marks Continue Watching with a play icon before its title. -->
                 <control type="image">
                     <left>88</left><top>9</top>
@@ -3452,7 +3452,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silo.series.1.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5201">
-                    <visible>$EXP[SiloRow5201]</visible>
+                    <visible>$EXP[SiloRow5201] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                     <left>82</left><top>96</top>
                     <width>1838</width><height>352</height>
                     <orientation>horizontal</orientation>
@@ -3537,7 +3537,7 @@
             </control>
             <control type="group">
                 <height>488</height>
-                <visible>$EXP[SiloRow5202]</visible>
+                <visible>$EXP[SiloRow5202] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                 <!-- Silo marks Continue Watching with a play icon before its title. -->
                 <control type="image">
                     <left>88</left><top>9</top>
@@ -3562,7 +3562,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silo.series.2.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5202">
-                    <visible>$EXP[SiloRow5202]</visible>
+                    <visible>$EXP[SiloRow5202] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                     <left>82</left><top>96</top>
                     <width>1838</width><height>352</height>
                     <orientation>horizontal</orientation>
@@ -3648,7 +3648,7 @@
             </control>
             <control type="group">
                 <height>488</height>
-                <visible>$EXP[SiloRow5203]</visible>
+                <visible>$EXP[SiloRow5203] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                 <!-- Silo marks Continue Watching with a play icon before its title. -->
                 <control type="image">
                     <left>88</left><top>9</top>
@@ -3673,7 +3673,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silo.series.3.type),continue_watching)</visible>
                 </control>
                 <control type="list" id="5203">
-                    <visible>$EXP[SiloRow5203]</visible>
+                    <visible>$EXP[SiloRow5203] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                     <left>82</left><top>96</top>
                     <width>1838</width><height>352</height>
                     <orientation>horizontal</orientation>
@@ -4231,7 +4231,7 @@
             </control>
             <control type="group">
                 <height>488</height>
-                <visible>$EXP[SiloRow5301]</visible>
+                <visible>$EXP[SiloRow5301] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
@@ -4240,7 +4240,7 @@
                     <label>$INFO[Window(Home).Property(silo.requests.1.title)]</label>
                 </control>
                 <control type="list" id="5301">
-                    <visible>$EXP[SiloRow5301]</visible>
+                    <visible>$EXP[SiloRow5301] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                     <left>82</left><top>96</top>
                     <width>1838</width><height>352</height>
                     <orientation>horizontal</orientation>
@@ -4315,7 +4315,7 @@
             </control>
             <control type="group">
                 <height>488</height>
-                <visible>$EXP[SiloRow5302]</visible>
+                <visible>$EXP[SiloRow5302] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
@@ -4324,7 +4324,7 @@
                     <label>$INFO[Window(Home).Property(silo.requests.2.title)]</label>
                 </control>
                 <control type="list" id="5302">
-                    <visible>$EXP[SiloRow5302]</visible>
+                    <visible>$EXP[SiloRow5302] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                     <left>82</left><top>96</top>
                     <width>1838</width><height>352</height>
                     <orientation>horizontal</orientation>
@@ -4400,7 +4400,7 @@
             </control>
             <control type="group">
                 <height>488</height>
-                <visible>$EXP[SiloRow5303]</visible>
+                <visible>$EXP[SiloRow5303] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
@@ -4409,7 +4409,7 @@
                     <label>$INFO[Window(Home).Property(silo.requests.3.title)]</label>
                 </control>
                 <control type="list" id="5303">
-                    <visible>$EXP[SiloRow5303]</visible>
+                    <visible>$EXP[SiloRow5303] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                     <left>82</left><top>96</top>
                     <width>1838</width><height>352</height>
                     <orientation>horizontal</orientation>
@@ -5259,7 +5259,7 @@
             </control>
             <control type="group">
                 <height>488</height>
-                <visible>$EXP[SiloRow5401]</visible>
+                <visible>$EXP[SiloRow5401] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
@@ -5268,7 +5268,7 @@
                     <label>$INFO[Window(Home).Property(silo.tv.1.title)]</label>
                 </control>
                 <control type="list" id="5401">
-                    <visible>$EXP[SiloRow5401]</visible>
+                    <visible>$EXP[SiloRow5401] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                     <left>82</left><top>96</top>
                     <width>1838</width><height>352</height>
                     <orientation>horizontal</orientation>
@@ -5333,7 +5333,7 @@
             </control>
             <control type="group">
                 <height>488</height>
-                <visible>$EXP[SiloRow5402]</visible>
+                <visible>$EXP[SiloRow5402] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
@@ -5342,7 +5342,7 @@
                     <label>$INFO[Window(Home).Property(silo.tv.2.title)]</label>
                 </control>
                 <control type="list" id="5402">
-                    <visible>$EXP[SiloRow5402]</visible>
+                    <visible>$EXP[SiloRow5402] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                     <left>82</left><top>96</top>
                     <width>1838</width><height>352</height>
                     <orientation>horizontal</orientation>
@@ -5408,7 +5408,7 @@
             </control>
             <control type="group">
                 <height>488</height>
-                <visible>$EXP[SiloRow5403]</visible>
+                <visible>$EXP[SiloRow5403] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
@@ -5417,7 +5417,7 @@
                     <label>$INFO[Window(Home).Property(silo.tv.3.title)]</label>
                 </control>
                 <control type="list" id="5403">
-                    <visible>$EXP[SiloRow5403]</visible>
+                    <visible>$EXP[SiloRow5403] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                     <left>82</left><top>96</top>
                     <width>1838</width><height>352</height>
                     <orientation>horizontal</orientation>
@@ -6398,7 +6398,7 @@
             </control>
             <control type="group">
                 <height>488</height>
-                <visible>$EXP[SiloRow5501]</visible>
+                <visible>$EXP[SiloRow5501] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
@@ -6407,7 +6407,7 @@
                     <label>$INFO[Window(Home).Property(silo.recents.1.title)]</label>
                 </control>
                 <control type="list" id="5501">
-                    <visible>$EXP[SiloRow5501]</visible>
+                    <visible>$EXP[SiloRow5501] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                     <left>82</left><top>96</top>
                     <width>1838</width><height>352</height>
                     <orientation>horizontal</orientation>
@@ -6469,7 +6469,7 @@
             </control>
             <control type="group">
                 <height>488</height>
-                <visible>$EXP[SiloRow5502]</visible>
+                <visible>$EXP[SiloRow5502] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
@@ -6478,7 +6478,7 @@
                     <label>$INFO[Window(Home).Property(silo.recents.2.title)]</label>
                 </control>
                 <control type="list" id="5502">
-                    <visible>$EXP[SiloRow5502]</visible>
+                    <visible>$EXP[SiloRow5502] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                     <left>82</left><top>96</top>
                     <width>1838</width><height>352</height>
                     <orientation>horizontal</orientation>
@@ -6540,7 +6540,7 @@
             </control>
             <control type="group">
                 <height>488</height>
-                <visible>$EXP[SiloRow5503]</visible>
+                <visible>$EXP[SiloRow5503] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                 <control type="label">
                     <left>88</left><top>0</top>
                     <width>1500</width><height>46</height>
@@ -6549,7 +6549,7 @@
                     <label>$INFO[Window(Home).Property(silo.recents.3.title)]</label>
                 </control>
                 <control type="list" id="5503">
-                    <visible>$EXP[SiloRow5503]</visible>
+                    <visible>$EXP[SiloRow5503] | [!String.IsEmpty(Window(Home).Property(silo.startup)) + String.IsEmpty(Window(Home).Property(silo.home.count))]</visible>
                     <left>82</left><top>96</top>
                     <width>1838</width><height>352</height>
                     <orientation>horizontal</orientation>

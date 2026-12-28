@@ -928,6 +928,9 @@ ROW_CLICKS = '''
                'String.IsEqual(ListItem.DBType,episode)] + Integer.IsGreater(ListItem.DBID,0)'}
 
 
+FIRST_ROWS = 3  # a page's rows drawn before any has focus
+
+
 def rows_near(page_index, slot):
     """When a row's cards show their artwork: its row within one above or two
     below the focused one (the first rows before any has focus). Kodi keeps
@@ -936,7 +939,7 @@ def rows_near(page_index, slot):
     starting then needed. A row's titles still load, so moves stay quick."""
     ids = page_rows(page_index, [k for k in range(slot - 2, slot + 2) if 1 <= k <= rows_of(PAGES[page_index])])
     terms = ['String.IsEqual(%s,%d)' % (prop('silo.row'), i) for i in ids]
-    if slot <= 3:
+    if slot <= FIRST_ROWS:
         terms.insert(0, 'String.IsEmpty(%s)' % prop('silo.row'))
     return '[%s]' % ' | '.join(terms)
 
@@ -993,6 +996,13 @@ def row(page, page_index, slot, landscape):
             published_item('silo.%s.%d.%d' % (page, slot, card), page)
             for card in range(1, PAGE_CARDS.get(page, OTHER_CARDS) + 1))
     near = rows_near(page_index, slot)
+    shown = rules
+    if published(page, slot) and page != 'home' and slot <= FIRST_ROWS:
+        # Kodi fills static cards' values at most once a second, and a list's first second starts when it is
+        # first shown (loading Home doesn't start it: Kodi has drawn no frame yet). A page's first opening was
+        # empty for that second: no artwork, titles or posters. So its first rows are shown, with no cards yet,
+        # from Home's load until KodiConnectForSilo publishes, and their second is over before anyone opens it.
+        shown = '%s | [!String.IsEmpty(%s) + String.IsEmpty(%s)]' % (rules, prop('silo.startup'), prop('silo.home.count'))
     def layouts(card, condition=''):
         # A row away from focus (rows_near) lays its cards out empty, same
         # size: Kodi processes every row of the grouplist each frame, off
@@ -1056,9 +1066,9 @@ def row(page, page_index, slot, landscape):
     return '''
             <control type="group">
                 <height>%(group_h)d</height>
-                <visible>%(rules)s</visible>%(header)s
+                <visible>%(shown)s</visible>%(header)s
                 <control type="list" id="%(id)d">
-                    <visible>%(rules)s</visible>
+                    <visible>%(shown)s</visible>
                     <left>%(lx)d</left><top>%(cards_top)d</top>
                     <width>%(lw)d</width><height>%(item_h)d</height>
                     <orientation>horizontal</orientation>
@@ -1069,7 +1079,7 @@ def row(page, page_index, slot, landscape):
                     %(content)s%(layouts)s
                 </control>
             </control>''' % {
-        'group_h': BAND_H, 'rules': rules, 'header': header,
+        'group_h': BAND_H, 'shown': shown, 'header': header,
         'cards_top': CARDS_TOP, 'id': list_id(page_index, slot, landscape), 'lx': SAFE_X - 6, 'lw': 1920 - SAFE_X + 6, 'item_h': item_h,
         'moves': moves(page_index, slot), 'content': content, 'layouts': item_layouts,
         # A custom item's widgets are any Kodi list: OK does what Kodi does
