@@ -1,3 +1,9 @@
+[B]0.77.1[/B]
+• Movies, Shows and the other pages are filled as they open: the first time after Kodi started, each was empty for a second
+• A page's artwork and logo are loaded as you reach its name in the menu bar, so they are there when you press OK
+• Your own menu items: one whose first widget is empty opens its page again, not its sub menu over the page before
+• Needs KodiConnectForSilo 0.83.0
+
 [B]0.77.0[/B]
 • Posters, logos and backgrounds are there as a page opens: KodiConnectForSilo 0.83.0 saves them ahead of time
 • A title's page: the Trailer button still brings you back to the page, now that Kodi's library has trailers of its own
