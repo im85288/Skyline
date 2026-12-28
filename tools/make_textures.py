@@ -77,6 +77,26 @@ def hero_mask(width=160, height=100):
     write_png('hero_mask.png', width, height, alpha)
 
 
+def home_mask(width=160, height=90):
+    """Home's larger artwork (build_home.py: 1600x900 from the top right
+    corner). Above the plot it comes in to solid by 47% of the width; beside
+    the plot, whose lines run on into the picture, by 60% and more slowly, so
+    that their ends still read over a bright one. Solid down to 480 px, then
+    clear by 770, behind the cards."""
+    def alpha(x, y):
+        down = y / height * 900
+        beside = smoothstep((down - 180) / 240.0)
+        from_left = min(1.0, x / width / (0.47 + 0.13 * beside)) ** (1.3 + 0.9 * beside)
+        return from_left * min(1.0, max(0.0, (770 - down) / 290.0))
+    write_png('home_mask.png', width, height, alpha)
+
+
+def bar_end(width=80, height=160):
+    """The left end of the strip behind Home's bar (build_home.bar_strip): half
+    a circle, drawn at twice its size on screen; the right end is it mirrored."""
+    write_png('bar_end.png', width, height, lambda x, y: rounded_rect_coverage(x, y, 2 * width, height, height / 2.0))
+
+
 def guide_mask(width=160, height=90):
     """The TV guide's picture, full screen (build_tv.py): in the top part a
     third of it shows behind the programme's details on the left, coming in
@@ -493,6 +513,8 @@ if __name__ == '__main__':
     # The Cameras page's focus: 6 px outside the tile's rounded corners, stretched with border="32".
     focus_ring('camera_ring.png', 96, 96, 30, 5)
     hero_mask()
+    home_mask()
+    bar_end()
     tint_wash()
     card_mask('card_poster_mask.png', 176, 264, 18)
     card_mask('card_landscape_mask.png', 360, 202, 20)

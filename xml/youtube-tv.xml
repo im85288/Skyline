@@ -686,8 +686,113 @@
 
 
         <!-- Skyline's bar (tools/build_home.py, youtube_bar), YouTube's tab lit. -->
+        <!-- The strip behind the bar (bar_strip). -->
+        <control type="grouplist">
+            <left>156</left><top>48</top>
+            <width>1500</width><height>80</height>
+            <orientation>horizontal</orientation>
+            <align>center</align>
+            <itemgap>0</itemgap>
+            <control type="image">
+                <width>40</width><height>80</height>
+                <texture colordiffuse="8C0D0F12">silo/bar_end.png</texture>
+            </control>
+            <control type="image">
+                <width>32</width><height>80</height>
+                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
+            </control>
+            <control type="image">
+                <width>68</width><height>80</height>
+                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silo.recents.1.path)) + !Skin.HasSetting(SkylineHideRecentsTab)</visible>
+            </control>
+            <control type="image">
+                <width>136</width><height>80</height>
+                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
+            </control>
+            <control type="image">
+                <width>170</width><height>80</height>
+                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
+                <visible>String.Contains(Window(Home).Property(silo.pages),movies)</visible>
+            </control>
+            <control type="image">
+                <width>153</width><height>80</height>
+                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
+                <visible>String.Contains(Window(Home).Property(silo.pages),series)</visible>
+            </control>
+            <control type="image">
+                <width>204</width><height>80</height>
+                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
+                <visible>String.Contains(Window(Home).Property(silo.pages),requests) + !Skin.HasSetting(SkylineHideRequestsTab)</visible>
+            </control>
+            <control type="image">
+                <width>102</width><height>80</height>
+                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
+                <visible>PVR.HasTVChannels + !Skin.HasSetting(SkylineHideTvTab)</visible>
+            </control>
+            <control type="image">
+                <width>187</width><height>80</height>
+                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
+                <visible>System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.) + !Skin.HasSetting(SkylineHideYouTubeTab)</visible>
+            </control>
+            <control type="button">
+                <enable>false</enable>
+                <visible>!String.IsEmpty(Window(Home).Property(silo.youtube.custom.0))</visible>
+                <width max="124">auto</width><height>80</height>
+                <label>$INFO[Window(Home).Property(silo.youtube.custom.0)]</label>
+                <font>silo_tab</font>
+                <textoffsetx>24</textoffsetx>
+                <textcolor>00FFFFFF</textcolor>
+                <disabledcolor>00FFFFFF</disabledcolor>
+                <texturefocus />
+                <texturenofocus colordiffuse="8C0D0F12">colors/white.png</texturenofocus>
+            </control>
+            <control type="image">
+                <width>8</width><height>80</height>
+                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silo.youtube.custom.0))</visible>
+            </control>
+            <control type="button">
+                <enable>false</enable>
+                <visible>!String.IsEmpty(Window(Home).Property(silo.youtube.custom.1))</visible>
+                <width max="124">auto</width><height>80</height>
+                <label>$INFO[Window(Home).Property(silo.youtube.custom.1)]</label>
+                <font>silo_tab</font>
+                <textoffsetx>24</textoffsetx>
+                <textcolor>00FFFFFF</textcolor>
+                <disabledcolor>00FFFFFF</disabledcolor>
+                <texturefocus />
+                <texturenofocus colordiffuse="8C0D0F12">colors/white.png</texturenofocus>
+            </control>
+            <control type="image">
+                <width>8</width><height>80</height>
+                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silo.youtube.custom.1))</visible>
+            </control>
+            <control type="image">
+                <width>68</width><height>80</height>
+                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.count))</visible>
+            </control>
+            <control type="image">
+                <width>68</width><height>80</height>
+                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(silokodi.house.on))</visible>
+            </control>
+            <control type="image">
+                <width>68</width><height>80</height>
+                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
+            </control>
+            <control type="image">
+                <width>32</width><height>80</height>
+                <texture colordiffuse="8C0D0F12">colors/white.png</texture>
+            </control>
+            <control type="image">
+                <width>40</width><height>80</height>
+                <texture flipx="true" colordiffuse="8C0D0F12">silo/bar_end.png</texture>
+            </control>
+        </control>
         <control type="grouplist" id="9000">
-            <animation effect="fade" start="100" end="70" time="200" condition="!ControlGroup(9000).HasFocus() + !Control.HasFocus(9011)">Conditional</animation>
             <left>164</left><top>58</top>
             <width>1484</width><height>60</height>
             <orientation>horizontal</orientation>
@@ -731,7 +836,7 @@
                 <control type="image">
                     <left>14</left><top>14</top>
                     <width>32</width><height>32</height>
-                    <texture colordiffuse="B3EDEDED">icons/search.png</texture>
+                    <texture colordiffuse="EBEDEDED">icons/search.png</texture>
                     <visible>!Control.HasFocus(9001)</visible>
                 </control>
             </control>
@@ -774,7 +879,7 @@
                 <control type="image">
                     <left>14</left><top>14</top>
                     <width>32</width><height>32</height>
-                    <texture colordiffuse="B3EDEDED">silo/menu_history.png</texture>
+                    <texture colordiffuse="EBEDEDED">silo/menu_history.png</texture>
                     <visible>!Control.HasFocus(9007)</visible>
                 </control>
             </control>
@@ -782,7 +887,7 @@
                 <width>128</width><height>60</height>
                 <control type="image">
                     <width>128</width><height>60</height>
-                    <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
+                    <texture border="30" colordiffuse="40FFFFFF">silo/pill.png</texture>
                     <visible>false + !Control.HasFocus(9002)</visible>
                 </control>
                 <control type="button" id="9002">
@@ -790,7 +895,7 @@
                     <label>Home</label>
                     <font>silo_tab</font>
                     <align>center</align><aligny>center</aligny>
-                    <textcolor>B3EDEDED</textcolor>
+                    <textcolor>EBEDEDED</textcolor>
                     <focusedcolor>SkylineFocusText</focusedcolor>
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus />
@@ -822,7 +927,7 @@
                 <visible>String.Contains(Window(Home).Property(silo.pages),movies)</visible>
                 <control type="image">
                     <width>162</width><height>60</height>
-                    <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
+                    <texture border="30" colordiffuse="40FFFFFF">silo/pill.png</texture>
                     <visible>false + !Control.HasFocus(9003)</visible>
                 </control>
                 <control type="button" id="9003">
@@ -831,7 +936,7 @@
                     <label>Movies</label>
                     <font>silo_tab</font>
                     <align>center</align><aligny>center</aligny>
-                    <textcolor>B3EDEDED</textcolor>
+                    <textcolor>EBEDEDED</textcolor>
                     <focusedcolor>SkylineFocusText</focusedcolor>
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus />
@@ -863,7 +968,7 @@
                 <visible>String.Contains(Window(Home).Property(silo.pages),series)</visible>
                 <control type="image">
                     <width>145</width><height>60</height>
-                    <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
+                    <texture border="30" colordiffuse="40FFFFFF">silo/pill.png</texture>
                     <visible>false + !Control.HasFocus(9004)</visible>
                 </control>
                 <control type="button" id="9004">
@@ -872,7 +977,7 @@
                     <label>Shows</label>
                     <font>silo_tab</font>
                     <align>center</align><aligny>center</aligny>
-                    <textcolor>B3EDEDED</textcolor>
+                    <textcolor>EBEDEDED</textcolor>
                     <focusedcolor>SkylineFocusText</focusedcolor>
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus />
@@ -904,7 +1009,7 @@
                 <visible>String.Contains(Window(Home).Property(silo.pages),requests) + !Skin.HasSetting(SkylineHideRequestsTab)</visible>
                 <control type="image">
                     <width>196</width><height>60</height>
-                    <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
+                    <texture border="30" colordiffuse="40FFFFFF">silo/pill.png</texture>
                     <visible>false + !Control.HasFocus(9005)</visible>
                 </control>
                 <control type="button" id="9005">
@@ -913,7 +1018,7 @@
                     <label>Requests</label>
                     <font>silo_tab</font>
                     <align>center</align><aligny>center</aligny>
-                    <textcolor>B3EDEDED</textcolor>
+                    <textcolor>EBEDEDED</textcolor>
                     <focusedcolor>SkylineFocusText</focusedcolor>
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus />
@@ -945,7 +1050,7 @@
                 <visible>PVR.HasTVChannels + !Skin.HasSetting(SkylineHideTvTab)</visible>
                 <control type="image">
                     <width>94</width><height>60</height>
-                    <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
+                    <texture border="30" colordiffuse="40FFFFFF">silo/pill.png</texture>
                     <visible>false + !Control.HasFocus(9006)</visible>
                 </control>
                 <control type="button" id="9006">
@@ -954,7 +1059,7 @@
                     <label>TV</label>
                     <font>silo_tab</font>
                     <align>center</align><aligny>center</aligny>
-                    <textcolor>B3EDEDED</textcolor>
+                    <textcolor>EBEDEDED</textcolor>
                     <focusedcolor>SkylineFocusText</focusedcolor>
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus />
@@ -986,7 +1091,7 @@
                 <visible>System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.) + !Skin.HasSetting(SkylineHideYouTubeTab)</visible>
                 <control type="image">
                     <width>179</width><height>60</height>
-                    <texture border="30" colordiffuse="26FFFFFF">silo/pill.png</texture>
+                    <texture border="30" colordiffuse="40FFFFFF">silo/pill.png</texture>
                     <visible>true + !Control.HasFocus(9013)</visible>
                 </control>
                 <control type="button" id="9013">
@@ -995,7 +1100,7 @@
                     <label>YouTube</label>
                     <font>silo_tab</font>
                     <align>center</align><aligny>center</aligny>
-                    <textcolor>B3EDEDED</textcolor>
+                    <textcolor>EBEDEDED</textcolor>
                     <focusedcolor>SkylineFocusText</focusedcolor>
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus />
@@ -1027,7 +1132,7 @@
                 <font>silo_tab</font>
                 <textoffsetx>24</textoffsetx>
                 <align>center</align><aligny>center</aligny>
-                <textcolor>B3EDEDED</textcolor>
+                <textcolor>EBEDEDED</textcolor>
                 <focusedcolor>SkylineFocusText</focusedcolor>
                 <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                 <texturenofocus />
@@ -1043,7 +1148,7 @@
                 <font>silo_tab</font>
                 <textoffsetx>24</textoffsetx>
                 <align>center</align><aligny>center</aligny>
-                <textcolor>B3EDEDED</textcolor>
+                <textcolor>EBEDEDED</textcolor>
                 <focusedcolor>SkylineFocusText</focusedcolor>
                 <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                 <texturenofocus />
@@ -1090,7 +1195,7 @@
                 <control type="image">
                     <left>14</left><top>14</top>
                     <width>32</width><height>32</height>
-                    <texture colordiffuse="B3EDEDED">silo/camera_icon.png</texture>
+                    <texture colordiffuse="EBEDEDED">silo/camera_icon.png</texture>
                     <visible>!Control.HasFocus(9008)</visible>
                 </control>
             </control>
@@ -1132,7 +1237,7 @@
                 <control type="image">
                     <left>14</left><top>14</top>
                     <width>32</width><height>32</height>
-                    <texture colordiffuse="B3EDEDED">silo/house_icon.png</texture>
+                    <texture colordiffuse="EBEDEDED">silo/house_icon.png</texture>
                     <visible>!Control.HasFocus(9012)</visible>
                 </control>
             </control>
@@ -1173,7 +1278,7 @@
                 <control type="image">
                     <left>14</left><top>14</top>
                     <width>32</width><height>32</height>
-                    <texture colordiffuse="B3EDEDED">icons/settings.png</texture>
+                    <texture colordiffuse="EBEDEDED">icons/settings.png</texture>
                     <visible>!Control.HasFocus(9009)</visible>
                 </control>
             </control>
@@ -1214,7 +1319,7 @@
                 <control type="image">
                     <left>14</left><top>14</top>
                     <width>32</width><height>32</height>
-                    <texture colordiffuse="B3EDEDED">icons/power.png</texture>
+                    <texture colordiffuse="EBEDEDED">icons/power.png</texture>
                     <visible>!Control.HasFocus(9010)</visible>
                 </control>
             </control>
@@ -1223,7 +1328,6 @@
             <left>1768</left><top>56</top>
             <width>64</width><height>64</height>
             <visible>!String.IsEmpty(Window(Home).Property(silo.profile_name))</visible>
-            <animation effect="fade" start="100" end="70" time="200" condition="!ControlGroup(9000).HasFocus() + !Control.HasFocus(9011)">Conditional</animation>
             <control type="button" id="9011">
                 <width>64</width><height>64</height>
                 <label />
@@ -1280,8 +1384,7 @@
         </control>
         <!-- The time, left of the avatar (Skin settings' Look > Clock, on unless switched off). -->
         <control type="group">
-            <animation effect="fade" start="100" end="70" time="200" condition="!ControlGroup(9000).HasFocus() + !Control.HasFocus(9011)">Conditional</animation>
-            <include content="SiloTime"><param name="left">1588</param><param name="top">64</param><param name="colour">BFEDEDED</param><param name="shadow">00000000</param></include>
+            <include content="SiloTime"><param name="left">1588</param><param name="top">64</param><param name="colour">FFEDEDED</param><param name="shadow">99000000</param></include>
         </control>
 
         <!-- Loading: a pill at the top right, under the bar. -->
