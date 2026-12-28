@@ -544,11 +544,13 @@ def build():
                     <visible>String.Contains(ListItem.Label,:)</visible>
                 </control>
                 <!-- The ruler's first cell is the day shown (Kodi's long date, as
-                     System.Date's): "Today" for today, as Sky's, in white. -->
+                     System.Date's): "Today" for today, as Sky's, in white. The
+                     times' font: the longest ("Wednesday, 30 September") has to
+                     fit over the channels, and a size up it was cut off. -->
                 <control type="label">
                     <left>%(date_x)d</left><width>%(date_w)d</width><height>%(ruler_h)d</height>
                     <aligny>center</aligny>
-                    <font>silo_detail</font>
+                    <font>silo_badge</font>
                     <textcolor>%(text)s</textcolor>
                     <selectedcolor>%(text)s</selectedcolor>
                     <label>$LOCALIZE[33006]</label>
@@ -557,7 +559,7 @@ def build():
                 <control type="label">
                     <left>%(date_x)d</left><width>%(date_w)d</width><height>%(ruler_h)d</height>
                     <aligny>center</aligny>
-                    <font>silo_detail</font>
+                    <font>silo_badge</font>
                     <textcolor>%(text)s</textcolor>
                     <selectedcolor>%(text)s</selectedcolor>
                     <label>$INFO[ListItem.Label]</label>
