@@ -150,11 +150,16 @@ LOOKAHEAD = 4  # rows a move may skip over when they are empty
 
 BAR_TOP = 56
 ROWS_TOP = 592             # row titles sit where Silo's do (Silo TV, October 2026)
-HERO_ROOM = 80             # the rows slide down this far while the hero's buttons have focus
+HERO_ROOM = 80             # the rows slide down this far while Recents' hero buttons have focus
 ART_W, ART_H = 1600, 900   # the hero's artwork, from the top right corner (hero_art)
 # The hero's logo, its foot at LOGO_FOOT whatever its height. Narrower than the plot: the artwork is brighter up there.
 LOGO_W, LOGO_H, LOGO_FOOT = 760, 215, 360
-PLOT_ROOM = 80  # the plot's height: with none (HERO_PAGES), the logo and the info line are this much lower
+# With no plot (HERO_PAGES) half its room goes to the logo, a fifth larger from the same top; the name and the info line
+# are that much lower, and the cast and the badges as much higher.
+PLOT_ROOM = 80
+LOGO_MORE = PLOT_ROOM // 2
+OPEN_LOGO_W, OPEN_LOGO_H = 900, LOGO_H + LOGO_MORE
+BADGES_TOP = 548
 # As in Silo, the row band shows the focused row and a sliver of the next
 # row's title, never its cards. Each row is the band's full height with its
 # content in the top ROW_PITCH, and rows overlap by the rest (a negative
@@ -2341,16 +2346,15 @@ def hero_buttons():
                                      'action': action, 'row': row, 'icon': icon, 'label': label, 'lit': lit,
                                      'left': sides[control_id][0], 'right': sides[control_id][1], 'ups': ups}
     return '''
-            <!-- The hero's Play and More info (Up from the top row of Home, Movies or Series), in the badges' place. -->
-            <!-- 16 px under the cast line (504-538); the rows slide down HERO_ROOM
-                 meanwhile, as Netflix's billboard grows when it has focus. -->
+            <!-- The hero's Play and More info (Up from the top row of Home, Movies or Series), in the badges' place,
+                 clear of the rows. -->
             <control type="grouplist" id="%(id)d">
-                <top>554</top>
+                <top>%(top)d</top>
                 <width>1000</width><height>56</height>
                 <orientation>horizontal</orientation>
                 <itemgap>14</itemgap>
                 <visible allowhiddenfocus="true">ControlGroup(%(id)d).HasFocus()</visible>%(play)s%(info)s
-            </control>''' % {'id': HERO_BUTTONS,
+            </control>''' % {'id': HERO_BUTTONS, 'top': BADGES_TOP - PLOT_ROOM + LOGO_MORE + 4,
                          'play': button(HERO_PLAY, '$VAR[SiloHeroPlayLabel]', 'silo/icon_play.png',
                                         'RunPlugin(%s?mode=playitem&amp;%s)' % (plugin, item), 200),  # fits Resume
                          'info': button(HERO_INFO, 'More info', 'silo/icon_info.png',
@@ -2584,15 +2588,18 @@ def preload():
 
 
 def hero_logo():
-    """The title's logo, over its info line."""
-    return '''
+    """The title's logo, over its info line: larger on the pages without a plot. A control's size can't change, so
+    there is one for each; Kodi loads nothing for the hidden one."""
+    return ''.join('''
             <control type="image">
                 <top>%d</top>
                 <width>%d</width><height>%d</height>
+                <visible>%s$EXP[IsSiloArtHero]</visible>
                 <aspectratio align="left" aligny="bottom">keep</aspectratio>
                 <fadetime>240</fadetime>
                 <texture background="true">$VAR[SiloLogoArt]</texture>
-            </control>''' % (LOGO_FOOT - LOGO_H, LOGO_W, LOGO_H)
+            </control>''' % (LOGO_FOOT - LOGO_H, width, height, no)
+                   for width, height, no in ((OPEN_LOGO_W, OPEN_LOGO_H, ''), (LOGO_W, LOGO_H, '!')))
 
 
 def hero_art():
@@ -2691,41 +2698,10 @@ def build():
         <control type="group">
             <left>%(x)d</left>
             <visible>!String.IsEmpty(%(row_prop)s) | [[String.IsEqual(Window(Home).Property(silo.page),home) | String.IsEmpty(Window(Home).Property(silo.page))] + [Integer.IsGreater(Window(Home).Property(silo.home.1.cards),0) | Integer.IsGreater(Window(Home).Property(silo.home.2.cards),0)]] | %(waiting)s | [%(tv_playing)s]</visible>
-            <animation effect="fade" start="0" end="100" time="240">Visible</animation>
-            <!-- Down to the info line: lower on the pages without a plot, which leaves its room above. -->
+            <animation effect="fade" start="0" end="100" time="240">Visible</animation>%(logo)s
+            <!-- Under the larger logo of the pages without a plot. -->
             <control type="group">
-            <animation effect="slide" end="0,%(plot_room)d" time="0" condition="$EXP[IsSiloArtHero]">Conditional</animation>
-            <!-- Why this title, as Netflix's: its place in a Top 10 row
-                 (a red TOP 10 badge), or a new episode. Home's alone. -->
-            <control type="grouplist">
-                <top>100</top>
-                <width>1100</width><height>40</height>
-                <orientation>horizontal</orientation>
-                <itemgap>14</itemgap>
-                <usecontrolcoords>true</usecontrolcoords>
-                <control type="group">
-                    <width>92</width><height>40</height>
-                    <visible>$EXP[HasSiloHeroRank]</visible>
-                    <control type="image">
-                        <top>4</top><width>92</width><height>32</height>
-                        <texture border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texture>
-                    </control>
-                    <control type="label">
-                        <top>4</top><width>92</width><height>32</height>
-                        <align>center</align><aligny>center</aligny>
-                        <font>silo_badge</font>
-                        <textcolor>%(text)s</textcolor>
-                        <label>TOP 10</label>
-                    </control>
-                </control>
-                <control type="label">
-                    <width>auto</width><height>40</height>
-                    <aligny>center</aligny>
-                    <font>silo_meta</font>
-                    <textcolor>%(text)s</textcolor>
-                    <label>$VAR[SiloHeroReason]</label>
-                </control>
-            </control>%(logo)s
+            <animation effect="slide" end="0,%(logo_more)d" time="0" condition="$EXP[IsSiloArtHero]">Conditional</animation>
             <!-- The name where there's no logo, ending where a logo does (y 360).
                  Kodi has no aligny bottom for a label (it draws from the top),
                  so the box is one line high, set just above the info line. -->
@@ -2851,10 +2827,13 @@ def build():
                 <autoscroll>false</autoscroll>
                 <visible>!$EXP[IsSiloArtHero]</visible>
             </control>
+            <!-- What follows the plot moves up where there is none. -->
+            <control type="group">
+            <animation effect="slide" end="0,-%(badges_up)d" time="0" condition="$EXP[IsSiloArtHero]">Conditional</animation>
             <!-- Cast, or a programme's channels: not on the TV page, whose Watch,
                  Guide and Sports buttons sit here (516); its info line names
                  the first channel. Recents' cards have it (its buttons come up
-                 in the badges' place, as Home's): when one was last watched. -->
+                 in the badges' place): when one was last watched. -->
             <control type="grouplist">
                 <top>504</top>
                 <width>1000</width><height>34</height>
@@ -2868,13 +2847,37 @@ def build():
                     <label>$VAR[SiloStatusDot]$VAR[SiloDetail]</label>
                 </control>
             </control>
-            <!-- Quality badges. -->
+            <!-- Quality badges, then why this title, as Netflix's: its place in a Top 10 row
+                 (a TOP 10 badge), or a new episode (Home's alone: SiloHeroReason). -->
             <control type="grouplist">
-                <top>548</top>
+                <top>%(badges_top)d</top>
                 <width>1000</width><height>36</height>
                 <orientation>horizontal</orientation>
                 <itemgap>12</itemgap>%(quality_badges)s
+                <control type="group">
+                    <width>92</width><height>36</height>
+                    <visible>$EXP[HasSiloHeroRank]</visible>
+                    <control type="image">
+                        <width>92</width><height>36</height>
+                        <texture border="8" colordiffuse="%(outline)s">silo/badge_outline.png</texture>
+                    </control>
+                    <control type="label">
+                        <width>92</width><height>36</height>
+                        <align>center</align><aligny>center</aligny>
+                        <font>silo_badge</font>
+                        <textcolor>%(text)s</textcolor>
+                        <label>TOP 10</label>
+                    </control>
+                </control>
+                <control type="label">
+                    <width>auto</width><height>36</height>
+                    <aligny>center</aligny>
+                    <font>silo_detail</font>
+                    <textcolor>%(text)s</textcolor>
+                    <label>$VAR[SiloHeroReason]</label>
+                </control>
                 <visible>!ControlGroup(%(hero_buttons)d).HasFocus() + !ControlGroup(%(recents_buttons)d).HasFocus()</visible>
+            </control>
             </control>%(hero_buttons_xml)s
         </control>%(tv_hero)s
 
@@ -2885,8 +2888,8 @@ def build():
             <orientation>vertical</orientation>
             <itemgap>%(row_overlap)d</itemgap>
             <scrolltime tween="cubic" easing="out">300</scrolltime>
-            <!-- Room for the hero's Play and More info (Recents' buttons too) while they have focus. -->
-            <animation effect="slide" end="0,%(hero_room)d" time="300" tween="cubic" easing="out" condition="ControlGroup(%(hero_buttons)d).HasFocus() | ControlGroup(%(recents_buttons)d).HasFocus()">Conditional</animation>
+            <!-- Room for Recents' buttons while they have focus. -->
+            <animation effect="slide" end="0,%(hero_room)d" time="300" tween="cubic" easing="out" condition="ControlGroup(%(recents_buttons)d).HasFocus()">Conditional</animation>
             <onup>9000</onup>%(rows)s
         </control>
 
@@ -2920,7 +2923,7 @@ def build():
         <include>SiloTrailerCover</include>%(preload)s
     </controls>
 </window>
-''' % {'hero_art': hero_art(), 'shade': bar_shade(), 'plot_room': PLOT_ROOM, 'logo': hero_logo(), 'outline': BADGE_OUTLINE, 'x': SAFE_X, 'text': TEXT, 'meta': HERO_META, 'plot': PLOT, 'cast': CAST, 'rows_top': ROWS_TOP, 'rows_h': BAND_H, 'hero_room': HERO_ROOM,
+''' % {'hero_art': hero_art(), 'shade': bar_shade(), 'logo_more': LOGO_MORE, 'badges_up': PLOT_ROOM - LOGO_MORE, 'badges_top': BADGES_TOP, 'logo': hero_logo(), 'outline': BADGE_OUTLINE, 'x': SAFE_X, 'text': TEXT, 'meta': HERO_META, 'plot': PLOT, 'cast': CAST, 'rows_top': ROWS_TOP, 'rows_h': BAND_H, 'hero_room': HERO_ROOM,
        'row_overlap': ROW_PITCH - BAND_H,
        'empty_home': empty_message(SAFE_X, ROWS_TOP, 1600, '$VAR[SiloEmptyHome]', '$VAR[SiloEmptyHomeHint]',
                                    '%s + [%s | %s]' % (no_rows, NO_ADDON, SIGNED_OUT)) + recents_empty(),
@@ -3143,7 +3146,7 @@ NEW_OF = '[!String.IsEmpty(LI.Property(home.new)) | !String.IsEmpty(LI.Property(
 
 
 def hero_reason():
-    """Netflix's line above the hero's title, for Home's rows (only they are
+    """Netflix's line on why this title, after its badges, for Home's rows (only they are
     charts): "#3 in IMDb Popular Shows" in a chart's top ten, else "New Episode".
     HasSiloHeroRank shows the TOP 10 badge before it."""
     home = PAGES.index('home')

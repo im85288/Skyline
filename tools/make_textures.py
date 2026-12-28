@@ -87,17 +87,18 @@ def home_mask(width=160, height=90):
 
 
 def home_open_mask(width=160, height=90):
-    """The same for the pages without one (Home, Movies, Shows): solid by 47%
-    down to the info line, then by 57% beside it and the cast."""
-    write_png('home_open_mask.png', width, height, home_fade(width, height, 360, 470, 0.10, 0.5))
+    """The same for the pages without one (Home, Movies, Shows): solid by 53%
+    down to the info line, the larger logo reaching further into it, then by
+    60% beside that line and the cast."""
+    write_png('home_open_mask.png', width, height, home_fade(width, height, 320, 430, 0.07, 0.35, 0.53, 1.48))
 
 
-def home_fade(width, height, start, end, later, slower):
-    """Solid by 47% of the width above start (px down the picture), by `later` more and `slower` below end."""
+def home_fade(width, height, start, end, later, slower, solid=0.47, power=1.3):
+    """Solid by `solid` of the width above start (px down the picture), by `later` more and `slower` below end."""
     def alpha(x, y):
         down = y / height * 900
         beside = smoothstep((down - start) / float(end - start))
-        from_left = min(1.0, x / width / (0.47 + later * beside)) ** (1.3 + slower * beside)
+        from_left = min(1.0, x / width / (solid + later * beside)) ** (power + slower * beside)
         return from_left * min(1.0, max(0.0, (770 - down) / 290.0))
     return alpha
 

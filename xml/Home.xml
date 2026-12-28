@@ -120,47 +120,25 @@
             <left>88</left>
             <visible>!String.IsEmpty(Window(Home).Property(silo.row)) | [[String.IsEqual(Window(Home).Property(silo.page),home) | String.IsEmpty(Window(Home).Property(silo.page))] + [Integer.IsGreater(Window(Home).Property(silo.home.1.cards),0) | Integer.IsGreater(Window(Home).Property(silo.home.2.cards),0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5102] + Integer.IsGreater(Container(5102).NumItems,0) + ![$EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5202] + Integer.IsGreater(Container(5202).NumItems,0) + ![$EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5303] + Integer.IsGreater(Container(5303).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] + ![$EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5304] + Integer.IsGreater(Container(5304).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] + ![$EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0)] + ![$EXP[SiloRow5303] + Integer.IsGreater(Container(5303).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),tv) + $EXP[SiloRow5401] + Integer.IsGreater(Container(5401).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),tv) + $EXP[SiloRow5402] + Integer.IsGreater(Container(5402).NumItems,0) + ![$EXP[SiloRow5401] + Integer.IsGreater(Container(5401).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),recents) + $EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),recents) + $EXP[SiloRow5502] + Integer.IsGreater(Container(5502).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5651] + Integer.IsGreater(Container(5651).NumItems,0) + ![$EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5602] + Integer.IsGreater(Container(5602).NumItems,0) + ![$EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)] + ![$EXP[SiloRow5651] + Integer.IsGreater(Container(5651).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5652] + Integer.IsGreater(Container(5652).NumItems,0) + ![$EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)] + ![$EXP[SiloRow5651] + Integer.IsGreater(Container(5651).NumItems,0)] + ![$EXP[SiloRow5602] + Integer.IsGreater(Container(5602).NumItems,0)]] | [String.IsEqual(Window(Home).Property(silo.page),tv) + Player.HasVideo]</visible>
             <animation effect="fade" start="0" end="100" time="240">Visible</animation>
-            <!-- Down to the info line: lower on the pages without a plot, which leaves its room above. -->
-            <control type="group">
-            <animation effect="slide" end="0,80" time="0" condition="$EXP[IsSiloArtHero]">Conditional</animation>
-            <!-- Why this title, as Netflix's: its place in a Top 10 row
-                 (a red TOP 10 badge), or a new episode. Home's alone. -->
-            <control type="grouplist">
-                <top>100</top>
-                <width>1100</width><height>40</height>
-                <orientation>horizontal</orientation>
-                <itemgap>14</itemgap>
-                <usecontrolcoords>true</usecontrolcoords>
-                <control type="group">
-                    <width>92</width><height>40</height>
-                    <visible>$EXP[HasSiloHeroRank]</visible>
-                    <control type="image">
-                        <top>4</top><width>92</width><height>32</height>
-                        <texture border="8" colordiffuse="B3FFFFFF">silo/badge_outline.png</texture>
-                    </control>
-                    <control type="label">
-                        <top>4</top><width>92</width><height>32</height>
-                        <align>center</align><aligny>center</aligny>
-                        <font>silo_badge</font>
-                        <textcolor>FFEDEDED</textcolor>
-                        <label>TOP 10</label>
-                    </control>
-                </control>
-                <control type="label">
-                    <width>auto</width><height>40</height>
-                    <aligny>center</aligny>
-                    <font>silo_meta</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>$VAR[SiloHeroReason]</label>
-                </control>
-            </control>
             <control type="image">
                 <top>145</top>
-                <width>760</width><height>215</height>
+                <width>900</width><height>255</height>
+                <visible>$EXP[IsSiloArtHero]</visible>
                 <aspectratio align="left" aligny="bottom">keep</aspectratio>
                 <fadetime>240</fadetime>
                 <texture background="true">$VAR[SiloLogoArt]</texture>
             </control>
+            <control type="image">
+                <top>145</top>
+                <width>760</width><height>215</height>
+                <visible>!$EXP[IsSiloArtHero]</visible>
+                <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                <fadetime>240</fadetime>
+                <texture background="true">$VAR[SiloLogoArt]</texture>
+            </control>
+            <!-- Under the larger logo of the pages without a plot. -->
+            <control type="group">
+            <animation effect="slide" end="0,40" time="0" condition="$EXP[IsSiloArtHero]">Conditional</animation>
             <!-- The name where there's no logo, ending where a logo does (y 360).
                  Kodi has no aligny bottom for a label (it draws from the top),
                  so the box is one line high, set just above the info line. -->
@@ -299,10 +277,13 @@
                 <autoscroll>false</autoscroll>
                 <visible>!$EXP[IsSiloArtHero]</visible>
             </control>
+            <!-- What follows the plot moves up where there is none. -->
+            <control type="group">
+            <animation effect="slide" end="0,-40" time="0" condition="$EXP[IsSiloArtHero]">Conditional</animation>
             <!-- Cast, or a programme's channels: not on the TV page, whose Watch,
                  Guide and Sports buttons sit here (516); its info line names
                  the first channel. Recents' cards have it (its buttons come up
-                 in the badges' place, as Home's): when one was last watched. -->
+                 in the badges' place): when one was last watched. -->
             <control type="grouplist">
                 <top>504</top>
                 <width>1000</width><height>34</height>
@@ -316,7 +297,8 @@
                     <label>$VAR[SiloStatusDot]$VAR[SiloDetail]</label>
                 </control>
             </control>
-            <!-- Quality badges. -->
+            <!-- Quality badges, then why this title, as Netflix's: its place in a Top 10 row
+                 (a TOP 10 badge), or a new episode (Home's alone: SiloHeroReason). -->
             <control type="grouplist">
                 <top>548</top>
                 <width>1000</width><height>36</height>
@@ -361,13 +343,35 @@
                     <texturefocus border="8" colordiffuse="B3FFFFFF">silo/badge_outline.png</texturefocus>
                     <visible>$EXP[HasSiloBadge3]</visible>
                 </control>
+                <control type="group">
+                    <width>92</width><height>36</height>
+                    <visible>$EXP[HasSiloHeroRank]</visible>
+                    <control type="image">
+                        <width>92</width><height>36</height>
+                        <texture border="8" colordiffuse="B3FFFFFF">silo/badge_outline.png</texture>
+                    </control>
+                    <control type="label">
+                        <width>92</width><height>36</height>
+                        <align>center</align><aligny>center</aligny>
+                        <font>silo_badge</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>TOP 10</label>
+                    </control>
+                </control>
+                <control type="label">
+                    <width>auto</width><height>36</height>
+                    <aligny>center</aligny>
+                    <font>silo_detail</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$VAR[SiloHeroReason]</label>
+                </control>
                 <visible>!ControlGroup(4800).HasFocus() + !ControlGroup(4830).HasFocus()</visible>
             </control>
-            <!-- The hero's Play and More info (Up from the top row of Home, Movies or Series), in the badges' place. -->
-            <!-- 16 px under the cast line (504-538); the rows slide down HERO_ROOM
-                 meanwhile, as Netflix's billboard grows when it has focus. -->
+            </control>
+            <!-- The hero's Play and More info (Up from the top row of Home, Movies or Series), in the badges' place,
+                 clear of the rows. -->
             <control type="grouplist" id="4800">
-                <top>554</top>
+                <top>512</top>
                 <width>1000</width><height>56</height>
                 <orientation>horizontal</orientation>
                 <itemgap>14</itemgap>
@@ -908,8 +912,8 @@
             <orientation>vertical</orientation>
             <itemgap>-24</itemgap>
             <scrolltime tween="cubic" easing="out">300</scrolltime>
-            <!-- Room for the hero's Play and More info (Recents' buttons too) while they have focus. -->
-            <animation effect="slide" end="0,80" time="300" tween="cubic" easing="out" condition="ControlGroup(4800).HasFocus() | ControlGroup(4830).HasFocus()">Conditional</animation>
+            <!-- Room for Recents' buttons while they have focus. -->
+            <animation effect="slide" end="0,80" time="300" tween="cubic" easing="out" condition="ControlGroup(4830).HasFocus()">Conditional</animation>
             <onup>9000</onup>
             <control type="group">
                 <height>488</height>
