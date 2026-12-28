@@ -13,6 +13,8 @@ Layout (Silo TV's 960-unit grid doubled to 1920x1080):
 """
 import os
 import re
+from xml.etree import ElementTree
+from xml.sax.saxutils import escape
 
 from skyline_common import (BACKGROUND, BADGE_OUTLINE, CAST, CLOCK_W, HERO_META, HINT_DIM, PAGE_CLOCK_Y, PLOT, clock, RATING_SHOWN, ROOT, RT_MARKS,
                             SAFE_X, SUB_DIM, TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values,
@@ -2536,6 +2538,47 @@ def custom_items():
             <content><include>skinshortcuts-mainmenu</include></content>
         </control>''' % SHORTCUTS, buttons
 
+
+def custom_chevron(tabs):
+    """The chevron over a custom item with a submenu. The item is as wide as its name, which only Kodi knows, so
+    nothing can be centred in it. But the bar is centred, so the item's middle depends on its neighbours' widths
+    alone: this is the bar again, unseen, with the chevron in the focused item's place. Right while the bar's buttons
+    fit its room (one too full for it scrolls instead)."""
+    out = ''
+    for child in ElementTree.fromstring('<tabs>%s</tabs>' % tabs):
+        control_id = int(child.get('id'))
+        shown = [visible.text for visible in child.findall('visible')]
+        if control_id not in CUSTOM_IDS:
+            out += '''
+            <control type="group"><width>%s</width><height>%d</height>%s</control>''' % (
+                child.findtext('width'), CHEVRON_H, ''.join('<visible>%s</visible>' % escape(text) for text in shown))
+            continue
+        slot = CUSTOM_IDS.index(control_id)
+        has_chevron = 'Control.HasFocus(%d) + String.IsEqual(%s,True)' % (control_id, shortcut(slot, 'Property(hasSubmenu)'))
+        out += chevron(0, 0, has_chevron) + '''
+            <control type="button">
+                <visible>%s + ![%s]</visible>
+                <width max="%d">auto</width><height>%d</height>
+                <label>$INFO[%s]</label>
+                <font>silo_tab</font>
+                <textoffsetx>24</textoffsetx>
+                <textcolor>00FFFFFF</textcolor><disabledcolor>00FFFFFF</disabledcolor>
+                <texturefocus /><texturenofocus />
+                <enable>false</enable>
+            </control>''' % (' + '.join('[%s]' % escape(text) for text in shown), has_chevron, custom_button_max(),
+                              CHEVRON_H, shortcut(slot, 'Label'))
+    return '''
+        <!-- A custom item's chevron, over its middle: the bar's widths again, unseen (custom_chevron). -->
+        <control type="grouplist">
+            <left>%d</left><top>%d</top>
+            <width>%d</width><height>%d</height>
+            <orientation>horizontal</orientation>
+            <usecontrolcoords>true</usecontrolcoords>
+            <align>center</align>
+            <itemgap>%d</itemgap>%s
+        </control>''' % (BAR_LEFT, BAR_TOP + 4 - CHEVRON_ROOM, BAR_RIGHT - BAR_LEFT, CHEVRON_H, BAR_GAP, out)
+
+
 def custom_tab_variables():
     """A custom item's faint pill while its page shows, as the tabs'."""
     out = ''
@@ -2914,7 +2957,7 @@ def build():
             <align>center</align>
             <itemgap>8</itemgap>%(bar_down)s%(tabs)s
         </control>
-        <!-- A custom item is as wide as its name, so Kodi can't centre a chevron over it: over the bar's middle. -->%(custom_chevron)s
+%(custom_chevron)s
         <!-- The tabs' sub menus, in the bar's place. -->%(sub_menus)s
 %(avatar)s
 %(custom)s
@@ -2931,9 +2974,7 @@ def build():
                                caption='Loading Silo…'),
        'rows': rows, 'tabs_top': BAR_TOP + 2 - CHEVRON_ROOM, 'tabs_h': 60 + CHEVRON_ROOM, 'tabs': tabs,
        'sub_open': SUB_OPEN, 'sub_slide': SUB_SLIDE, 'sub_menus': sub_menus(),
-       'custom_chevron': chevron((BAR_LEFT + BAR_RIGHT - CHEVRON_W) // 2, BAR_TOP + 4 - CHEVRON_ROOM, ' | '.join(
-           '[Control.HasFocus(%d) + String.IsEqual(%s,True)]' % (control_id, shortcut(slot, 'Property(hasSubmenu)'))
-           for slot, control_id in enumerate(CUSTOM_IDS))),
+       'custom_chevron': custom_chevron(tabs),
        'youtube_return': youtube_return(),
        'bar_down': bar_down(), 'avatar': avatar(), 'custom': shortcuts_list, 'preload': preload(),
        'bar_left': BAR_LEFT, 'bar_w': BAR_RIGHT - BAR_LEFT, 'shortcuts': SHORTCUTS, 'sections': sections, 'drop_dim': dropdown_dim(),

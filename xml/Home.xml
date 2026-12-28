@@ -8803,14 +8803,62 @@
                 </control>
             </control>
         </control>
-        <!-- A custom item is as wide as its name, so Kodi can't centre a chevron over it: over the bar's middle. -->
+
+        <!-- A custom item's chevron, over its middle: the bar's widths again, unseen (custom_chevron). -->
+        <control type="grouplist">
+            <left>164</left><top>28</top>
+            <width>1484</width><height>24</height>
+            <orientation>horizontal</orientation>
+            <usecontrolcoords>true</usecontrolcoords>
+            <align>center</align>
+            <itemgap>8</itemgap>
+            <control type="group"><width>60</width><height>24</height></control>
+            <control type="group"><width>60</width><height>24</height><visible>!String.IsEmpty(Window(Home).Property(silo.recents.1.path)) + !Skin.HasSetting(SkylineHideRecentsTab)</visible></control>
+            <control type="group"><width>128</width><height>24</height></control>
+            <control type="group"><width>162</width><height>24</height><visible>String.Contains(Window(Home).Property(silo.pages),movies)</visible></control>
+            <control type="group"><width>145</width><height>24</height><visible>String.Contains(Window(Home).Property(silo.pages),series)</visible></control>
+            <control type="group"><width>196</width><height>24</height><visible>String.Contains(Window(Home).Property(silo.pages),requests) + !Skin.HasSetting(SkylineHideRequestsTab)</visible></control>
+            <control type="group"><width>94</width><height>24</height><visible>PVR.HasTVChannels + !Skin.HasSetting(SkylineHideTvTab)</visible></control>
+            <control type="group"><width>179</width><height>24</height><visible>System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.) + !Skin.HasSetting(SkylineHideYouTubeTab)</visible></control>
                 <control type="image">
-                    <left>886</left><top>28</top>
+                    <left>0</left><top>0</top>
                     <width>40</width><height>24</height>
                     <texture colordiffuse="EBEDEDED">silo/chevron_up.png</texture>
-                    <visible>[Control.HasFocus(9031) + String.IsEqual(Container(9100).ListItemAbsolute(0).Property(hasSubmenu),True)] | [Control.HasFocus(9032) + String.IsEqual(Container(9100).ListItemAbsolute(1).Property(hasSubmenu),True)]</visible>
+                    <visible>Control.HasFocus(9031) + String.IsEqual(Container(9100).ListItemAbsolute(0).Property(hasSubmenu),True)</visible>
                     <animation effect="fade" start="0" end="100" time="200">Visible</animation>
                 </control>
+            <control type="button">
+                <visible>[!String.IsEmpty(Container(9100).ListItemAbsolute(0).Label)] + ![Control.HasFocus(9031) + String.IsEqual(Container(9100).ListItemAbsolute(0).Property(hasSubmenu),True)]</visible>
+                <width max="124">auto</width><height>24</height>
+                <label>$INFO[Container(9100).ListItemAbsolute(0).Label]</label>
+                <font>silo_tab</font>
+                <textoffsetx>24</textoffsetx>
+                <textcolor>00FFFFFF</textcolor><disabledcolor>00FFFFFF</disabledcolor>
+                <texturefocus /><texturenofocus />
+                <enable>false</enable>
+            </control>
+                <control type="image">
+                    <left>0</left><top>0</top>
+                    <width>40</width><height>24</height>
+                    <texture colordiffuse="EBEDEDED">silo/chevron_up.png</texture>
+                    <visible>Control.HasFocus(9032) + String.IsEqual(Container(9100).ListItemAbsolute(1).Property(hasSubmenu),True)</visible>
+                    <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                </control>
+            <control type="button">
+                <visible>[!String.IsEmpty(Container(9100).ListItemAbsolute(1).Label)] + ![Control.HasFocus(9032) + String.IsEqual(Container(9100).ListItemAbsolute(1).Property(hasSubmenu),True)]</visible>
+                <width max="124">auto</width><height>24</height>
+                <label>$INFO[Container(9100).ListItemAbsolute(1).Label]</label>
+                <font>silo_tab</font>
+                <textoffsetx>24</textoffsetx>
+                <textcolor>00FFFFFF</textcolor><disabledcolor>00FFFFFF</disabledcolor>
+                <texturefocus /><texturenofocus />
+                <enable>false</enable>
+            </control>
+            <control type="group"><width>60</width><height>24</height><visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.count))</visible></control>
+            <control type="group"><width>60</width><height>24</height><visible>!String.IsEmpty(Window(Home).Property(silokodi.house.on))</visible></control>
+            <control type="group"><width>60</width><height>24</height></control>
+            <control type="group"><width>60</width><height>24</height></control>
+        </control>
         <!-- The tabs' sub menus, in the bar's place. -->
         <control type="group" id="4600">
             <!-- Movies: its tab's sub menu. -->
