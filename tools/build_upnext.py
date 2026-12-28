@@ -56,6 +56,7 @@ def button(control_id, label, width, onleft=None, onright=None):
     # Only Silo's style has the row: Kodi would focus a list in a hidden group.
     moves += ('\n                    <ondown condition="%s">SetProperty(silo.deck,1)</ondown>'
               '\n                    <ondown condition="%s">SetFocus(%d)</ondown>' % (SILO, SILO, ON_DECK))
+    # The border is half the height: Kodi cuts the bottom off when the two borders don't fit.
     return '''
                 <control type="button" id="%(id)d">
                     <width>%(w)d</width><height>80</height>
@@ -64,8 +65,8 @@ def button(control_id, label, width, onleft=None, onright=None):
                     <textcolor>%(text)s</textcolor>
                     <focusedcolor>FF000000</focusedcolor>
                     <align>center</align><aligny>center</aligny>
-                    <texturefocus border="46" colordiffuse="%(text)s">silo/dialog_button.png</texturefocus>
-                    <texturenofocus border="46" colordiffuse="26FFFFFF">silo/dialog_button.png</texturenofocus>
+                    <texturefocus border="40" colordiffuse="%(text)s">silo/dialog_button.png</texturefocus>
+                    <texturenofocus border="40" colordiffuse="26FFFFFF">silo/dialog_button.png</texturenofocus>
                     <pulseonselect>false</pulseonselect>%(moves)s
                 </control>''' % {'id': control_id, 'w': width, 'label': label, 'text': TEXT, 'moves': moves}
 

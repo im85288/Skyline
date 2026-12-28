@@ -287,8 +287,8 @@
                     <textcolor>FFEDEDED</textcolor>
                     <focusedcolor>SkylineFocusText</focusedcolor>
                     <align>center</align><aligny>center</aligny>
-                    <texturefocus border="46" colordiffuse="SkylineFocus">silo/dialog_button.png</texturefocus>
-                    <texturenofocus border="46" colordiffuse="26FFFFFF">silo/dialog_button.png</texturenofocus>
+                    <texturefocus border="40" colordiffuse="SkylineFocus">silo/dialog_button.png</texturefocus>
+                    <texturenofocus border="40" colordiffuse="26FFFFFF">silo/dialog_button.png</texturenofocus>
                     <pulseonselect>false</pulseonselect>
                     <onright>3013</onright>
                     <ondown condition="Skin.HasSetting(SkylineSiloOSD)">SetProperty(silo.deck,1)</ondown>
@@ -301,8 +301,8 @@
                     <textcolor>FFEDEDED</textcolor>
                     <focusedcolor>SkylineFocusText</focusedcolor>
                     <align>center</align><aligny>center</aligny>
-                    <texturefocus border="46" colordiffuse="SkylineFocus">silo/dialog_button.png</texturefocus>
-                    <texturenofocus border="46" colordiffuse="26FFFFFF">silo/dialog_button.png</texturenofocus>
+                    <texturefocus border="40" colordiffuse="SkylineFocus">silo/dialog_button.png</texturefocus>
+                    <texturenofocus border="40" colordiffuse="26FFFFFF">silo/dialog_button.png</texturenofocus>
                     <pulseonselect>false</pulseonselect>
                     <onleft>3012</onleft>
                     <ondown condition="Skin.HasSetting(SkylineSiloOSD)">SetProperty(silo.deck,1)</ondown>
