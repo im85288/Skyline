@@ -1,3 +1,7 @@
+[B]0.74.1[/B]
+• Menu bar: the arrow for a sub menu of your own sits over its name, not over the middle of the bar
+• Needs KodiConnectForSilo 0.80.0
+
 [B]0.74.0[/B]
 • Home: the artwork covers more of the screen, and the logos are larger
 • Home, Movies and Shows: no plot under the logo, so the artwork speaks for itself; a title's page still has it
