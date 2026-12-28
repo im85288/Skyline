@@ -10009,6 +10009,14 @@
                 <height>2</height>
                 <texture background="true" colordiffuse="00FFFFFF">$INFO[Window(Home).Property(silo.series.1.1.art.clearlogo)]</texture>
             </control>
+            <control type="image">
+                <left>20</left>
+                <top>0</top>
+                <width>2</width>
+                <height>2</height>
+                <texture background="true" colordiffuse="00FFFFFF">$VAR[SiloAheadArt]</texture>
+                <visible>Control.HasFocus(9002) | Control.HasFocus(9003) | Control.HasFocus(9004)</visible>
+            </control>
         </control>
     </controls>
 </window>

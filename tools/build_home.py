@@ -2643,7 +2643,7 @@ def preload():
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.preload.%d))</visible>
             </control>''' % (2 * (n - 1), n, n) for n in range(1, PRELOAD + 1))
     # Movies' and Shows' first title's logo, so that it is there as the page opens: it came in after the row's posters.
-    # Not the artwork, which takes 33 MB at 4K.
+    # The artwork takes 33 MB at 4K, so only the page's whose tab is focused is loaded: ready by the time OK opens it.
     images += ''.join('''
             <control type="image">
                 <left>%d</left>
@@ -2652,11 +2652,32 @@ def preload():
                 <height>2</height>
                 <texture background="true" colordiffuse="00FFFFFF">$INFO[Window(Home).Property(silo.%s.1.1.art.clearlogo)]</texture>
             </control>''' % (2 * (PRELOAD + n), page) for n, page in enumerate(('movies', 'series')))
+    images += '''
+            <control type="image">
+                <left>%d</left>
+                <top>0</top>
+                <width>2</width>
+                <height>2</height>
+                <texture background="true" colordiffuse="00FFFFFF">$VAR[SiloAheadArt]</texture>
+                <visible>%s</visible>
+            </control>''' % (2 * (PRELOAD + 2), ' | '.join('Control.HasFocus(%d)' % (9002 + TABBED.index(page)) for page in HERO_PAGES))
     return '''
         <!-- Pictures loaded ahead of a card change (KodiConnectForSilo's silokodi.preload.N;
              it preloads only while this group, PRELOAD_GROUP, is there). -->
         <control type="group" id="%d">%s
         </control>''' % (PRELOAD_GROUP, images)
+
+
+def ahead_art():
+    """The artwork a focused tab's page would open with: its first row's selected card's, or its first card's while
+    the page hasn't been shown (a list's values are filled as it shows)."""
+    out = '    <variable name="SiloAheadArt">\n'
+    for page in HERO_PAGES:
+        focused = 'Control.HasFocus(%d)' % (9002 + TABBED.index(page))
+        first = 'Container(%d).ListItem.Property(home.%%s)' % page_rows(PAGES.index(page), (1,))[0]
+        out += ('        <value condition="%s + !String.IsEmpty(%s)">$INFO[%s]</value>\n        <value condition="%s">$INFO[%s]</value>\n'
+                % (focused, first % 'art.fanart', first % 'art.fanart', focused, prop('silo.%s.1.1.art.fanart' % page)))
+    return out + '    </variable>\n'
 
 
 def hero_logo():
@@ -3396,7 +3417,7 @@ def variables():
                 full = shown_first + (' + [%s]' % condition.replace('LI', item) if condition else '')
                 out += '        <value condition="%s">%s</value>\n' % (full, value.replace('LI', item))
         out += '    </variable>\n'
-    return out + recents_variables() + '    <!-- end Silo Skyline -->\n'
+    return out + ahead_art() + recents_variables() + '    <!-- end Silo Skyline -->\n'
 
 
 def add_fonts():

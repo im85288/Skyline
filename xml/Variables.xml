@@ -7233,6 +7233,14 @@
         <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5652] + Integer.IsGreater(Container(5652).NumItems,0) + ![$EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)] + ![$EXP[SiloRow5651] + Integer.IsGreater(Container(5651).NumItems,0)] + ![$EXP[SiloRow5602] + Integer.IsGreater(Container(5602).NumItems,0)] + [!Skin.HasSetting(SkylineHideDVProfile) + String.IsEqual(Container(5652).ListItem.Art(silobadge3),DOLBY VISION) + !String.IsEmpty(Container(5652).ListItem.Art(silodv))]">$INFO[Container(5652).ListItem.Art(silobadge3)] $INFO[Container(5652).ListItem.Art(silodv)]</value>
         <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5652] + Integer.IsGreater(Container(5652).NumItems,0) + ![$EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)] + ![$EXP[SiloRow5651] + Integer.IsGreater(Container(5651).NumItems,0)] + ![$EXP[SiloRow5602] + Integer.IsGreater(Container(5602).NumItems,0)]">$INFO[Container(5652).ListItem.Art(silobadge3)]</value>
     </variable>
+    <variable name="SiloAheadArt">
+        <value condition="Control.HasFocus(9002) + !String.IsEmpty(Container(5001).ListItem.Property(home.art.fanart))">$INFO[Container(5001).ListItem.Property(home.art.fanart)]</value>
+        <value condition="Control.HasFocus(9002)">$INFO[Window(Home).Property(silo.home.1.1.art.fanart)]</value>
+        <value condition="Control.HasFocus(9003) + !String.IsEmpty(Container(5101).ListItem.Property(home.art.fanart))">$INFO[Container(5101).ListItem.Property(home.art.fanart)]</value>
+        <value condition="Control.HasFocus(9003)">$INFO[Window(Home).Property(silo.movies.1.1.art.fanart)]</value>
+        <value condition="Control.HasFocus(9004) + !String.IsEmpty(Container(5201).ListItem.Property(home.art.fanart))">$INFO[Container(5201).ListItem.Property(home.art.fanart)]</value>
+        <value condition="Control.HasFocus(9004)">$INFO[Window(Home).Property(silo.series.1.1.art.fanart)]</value>
+    </variable>
     <variable name="SiloRecentsVerb">
         <value condition="String.IsEqual(Window(Home).Property(silo.row),5501) + !String.IsEmpty(Container(5501).ListItem.Property(home.recents.verb))">$INFO[Container(5501).ListItem.Property(home.recents.verb)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.row),5502) + !String.IsEmpty(Container(5502).ListItem.Property(home.recents.verb))">$INFO[Container(5502).ListItem.Property(home.recents.verb)]</value>
