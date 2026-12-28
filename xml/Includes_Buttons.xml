@@ -86,7 +86,7 @@
 			<focusedcolor>SkylineFocusText</focusedcolor>
 			<invalidcolor>invalid</invalidcolor>
 			<selectedcolor>selected</selectedcolor>
-			<texturefocus border="46" colordiffuse="SkylineFocus">silo/dialog_button.png</texturefocus>
+			<texturefocus border="35" colordiffuse="SkylineFocus">silo/dialog_button.png</texturefocus>
 			<texturenofocus />
 		</definition>
 	</include>
@@ -120,6 +120,8 @@
 	<include name="DefaultDialogButton">
 		<param name="width">300</param>
 		<param name="height">100</param>
+		<!-- At most half the height: Kodi cuts the bottom off when the two borders don't fit. -->
+		<param name="border">46</param>
 		<param name="wrapmultiline">false</param>
 		<param name="font">silo_meta</param>
 		<param name="onclick"></param>
@@ -138,8 +140,8 @@
 				<!-- Silo Skyline: Silo's buttons, faint at rest, white with dark text on focus. -->
 				<textcolor>FFEDEDED</textcolor>
 				<focusedcolor>SkylineFocusText</focusedcolor>
-				<texturefocus border="46" colordiffuse="SkylineFocus">silo/dialog_button.png</texturefocus>
-				<texturenofocus border="46" colordiffuse="1FFFFFFF">silo/dialog_button.png</texturenofocus>
+				<texturefocus border="$PARAM[border]" colordiffuse="SkylineFocus">silo/dialog_button.png</texturefocus>
+				<texturenofocus border="$PARAM[border]" colordiffuse="1FFFFFFF">silo/dialog_button.png</texturenofocus>
 				<visible>$PARAM[visible]</visible>
 				<enable>$PARAM[enable]</enable>
 			</control>

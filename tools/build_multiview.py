@@ -600,6 +600,7 @@ def picker():
                     <param name="label" value="Done" />
                     <param name="width" value="272" />
                     <param name="height" value="80" />
+                    <param name="border" value="40" />
                 </include>
             </control>
         </control>

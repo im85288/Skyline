@@ -186,6 +186,7 @@
 					<param name="label" value="" />
 					<param name="width" value="272" />
 					<param name="height" value="80" />
+					<param name="border" value="40" />
 					<param name="visible" value="!String.IsEmpty(Control.GetLabel(5))" />
 				</include>
 				<include content="DefaultDialogButton">
@@ -193,6 +194,7 @@
 					<param name="label" value="" />
 					<param name="width" value="272" />
 					<param name="height" value="80" />
+					<param name="border" value="40" />
 					<param name="visible" value="!String.IsEmpty(Control.GetLabel(8))" />
 				</include>
 				<include content="DefaultDialogButton">
