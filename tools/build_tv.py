@@ -152,11 +152,28 @@ def programme(focused):
                                       'label': '$VAR[SiloGuideTitle]' if focused else '$VAR[SiloGuideTitleRest]'}
 
 
+def guide_day():
+    """The ruler's day, from its cell's long date: today, tomorrow, else the
+    day's name (Kodi's strings 11 to 17, Monday first, which its long date
+    uses too). Tomorrow is the day whose name follows today's: a guide more
+    than a week long would say it twice (Kodi's default is three days). A
+    long date without the day's name is shown as it is."""
+    days = ['$LOCALIZE[%d]' % n for n in range(11, 18)]
+    values = ['<value condition="String.IsEqual(ListItem.Label,System.Date)">$LOCALIZE[33006]</value>']
+    values += ['<value condition="String.Contains(System.Date,%s) + String.Contains(ListItem.Label,%s)">'
+               '$LOCALIZE[33007]</value>' % (day, days[(n + 1) % 7]) for n, day in enumerate(days)]
+    values += ['<value condition="String.Contains(ListItem.Label,%s)">%s</value>' % (day, day) for day in days]
+    values += ['<value>$INFO[ListItem.Label]</value>']
+    return ('    <variable name="SiloGuideDay">\n' + ''.join('        %s\n' % v for v in values)
+            + '    </variable>\n')
+
+
 def variables():
     """The focused programme's block and title: white with dark text while
     the grid has focus, as the others otherwise."""
     lit = 'Control.HasFocus(%d)' % GRID_ID
     return ('    <!-- Silo Skyline TV guide (tools/build_tv.py) -->\n'
+            + guide_day() +
             '    <variable name="SiloGuideCell">\n'
             '        <value condition="%(lit)s">FFFFFFFF</value>\n'
             '        <value>%(divider)s</value>\n'
@@ -543,27 +560,17 @@ def build():
                     <label>$INFO[ListItem.Label]</label>
                     <visible>String.Contains(ListItem.Label,:)</visible>
                 </control>
-                <!-- The ruler's first cell is the day shown (Kodi's long date, as
-                     System.Date's): "Today" for today, as Sky's, in white. The
-                     times' font: the longest ("Wednesday, 30 September") has to
-                     fit over the channels, and a size up it was cut off. -->
+                <!-- The ruler's first cell is the day shown: "Today", "Tomorrow" or
+                     the day's name (Kodi's label is the long date with its year,
+                     too long to fit over the channels). -->
                 <control type="label">
                     <left>%(date_x)d</left><width>%(date_w)d</width><height>%(ruler_h)d</height>
                     <aligny>center</aligny>
-                    <font>silo_badge</font>
+                    <font>silo_card_title</font>
                     <textcolor>%(text)s</textcolor>
                     <selectedcolor>%(text)s</selectedcolor>
-                    <label>$LOCALIZE[33006]</label>
-                    <visible>!String.Contains(ListItem.Label,:) + String.IsEqual(ListItem.Label,System.Date)</visible>
-                </control>
-                <control type="label">
-                    <left>%(date_x)d</left><width>%(date_w)d</width><height>%(ruler_h)d</height>
-                    <aligny>center</aligny>
-                    <font>silo_badge</font>
-                    <textcolor>%(text)s</textcolor>
-                    <selectedcolor>%(text)s</selectedcolor>
-                    <label>$INFO[ListItem.Label]</label>
-                    <visible>!String.Contains(ListItem.Label,:) + !String.IsEqual(ListItem.Label,System.Date)</visible>
+                    <label>$VAR[SiloGuideDay]</label>
+                    <visible>!String.Contains(ListItem.Label,:)</visible>
                 </control>
             </rulerlayout>
             <channellayout height="%(row_h)d" width="%(cw)d">%(channel)s

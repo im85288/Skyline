@@ -7970,6 +7970,24 @@
     </variable>
     <!-- end Silo Skyline person -->
     <!-- Silo Skyline TV guide (tools/build_tv.py) -->
+    <variable name="SiloGuideDay">
+        <value condition="String.IsEqual(ListItem.Label,System.Date)">$LOCALIZE[33006]</value>
+        <value condition="String.Contains(System.Date,$LOCALIZE[11]) + String.Contains(ListItem.Label,$LOCALIZE[12])">$LOCALIZE[33007]</value>
+        <value condition="String.Contains(System.Date,$LOCALIZE[12]) + String.Contains(ListItem.Label,$LOCALIZE[13])">$LOCALIZE[33007]</value>
+        <value condition="String.Contains(System.Date,$LOCALIZE[13]) + String.Contains(ListItem.Label,$LOCALIZE[14])">$LOCALIZE[33007]</value>
+        <value condition="String.Contains(System.Date,$LOCALIZE[14]) + String.Contains(ListItem.Label,$LOCALIZE[15])">$LOCALIZE[33007]</value>
+        <value condition="String.Contains(System.Date,$LOCALIZE[15]) + String.Contains(ListItem.Label,$LOCALIZE[16])">$LOCALIZE[33007]</value>
+        <value condition="String.Contains(System.Date,$LOCALIZE[16]) + String.Contains(ListItem.Label,$LOCALIZE[17])">$LOCALIZE[33007]</value>
+        <value condition="String.Contains(System.Date,$LOCALIZE[17]) + String.Contains(ListItem.Label,$LOCALIZE[11])">$LOCALIZE[33007]</value>
+        <value condition="String.Contains(ListItem.Label,$LOCALIZE[11])">$LOCALIZE[11]</value>
+        <value condition="String.Contains(ListItem.Label,$LOCALIZE[12])">$LOCALIZE[12]</value>
+        <value condition="String.Contains(ListItem.Label,$LOCALIZE[13])">$LOCALIZE[13]</value>
+        <value condition="String.Contains(ListItem.Label,$LOCALIZE[14])">$LOCALIZE[14]</value>
+        <value condition="String.Contains(ListItem.Label,$LOCALIZE[15])">$LOCALIZE[15]</value>
+        <value condition="String.Contains(ListItem.Label,$LOCALIZE[16])">$LOCALIZE[16]</value>
+        <value condition="String.Contains(ListItem.Label,$LOCALIZE[17])">$LOCALIZE[17]</value>
+        <value>$INFO[ListItem.Label]</value>
+    </variable>
     <variable name="SiloGuideCell">
         <value condition="Control.HasFocus(51)">FFFFFFFF</value>
         <value>26FFFFFF</value>
