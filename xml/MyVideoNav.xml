@@ -43,6 +43,7 @@
             <left>88</left><top>200</top>
             <width>1110</width><height>880</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <pagecontrol>501</pagecontrol>
             <onright>501</onright>
             <scrolltime tween="cubic" easing="out">240</scrolltime>
@@ -292,6 +293,7 @@
             <left>82</left><top>200</top>
             <width>1756</width><height>880</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <pagecontrol>511</pagecontrol>
             <onright condition="![[Container.Content(movies) | Container.Content(tvshows)] + Integer.IsGreater(Container.NumItems,0) + [String.StartsWith(Container.FolderPath,videodb://movies/) | String.StartsWith(Container.FolderPath,videodb://tvshows/)]]">511</onright>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
@@ -703,6 +705,7 @@
                 <visible>!Control.HasFocus(60)</visible>
                 <width>96</width><height>880</height>
                 <orientation>vertical</orientation>
+                <ondown>noop</ondown>
                 <itemlayout width="96" height="30">
                     <control type="image">
                         <left>43</left><top>10</top><width>10</width><height>10</height>
@@ -761,6 +764,7 @@
                 <visible allowhiddenfocus="true">Control.HasFocus(60)</visible>
                 <width>96</width><height>880</height>
                 <orientation>vertical</orientation>
+                <ondown>noop</ondown>
                 <onleft condition="Control.IsVisible(51)">51</onleft>
                 <onleft condition="Control.IsVisible(55)">55</onleft>
                 <onleft condition="Control.IsVisible(56)">56</onleft>
@@ -943,6 +947,7 @@
             <left>82</left><top>496</top>
             <width>1636</width><height>584</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <pagecontrol>551</pagecontrol>
             <onright condition="![[Container.Content(movies) | Container.Content(tvshows)] + Integer.IsGreater(Container.NumItems,0) + [String.StartsWith(Container.FolderPath,videodb://movies/) | String.StartsWith(Container.FolderPath,videodb://tvshows/)]]">551</onright>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
@@ -1401,6 +1406,7 @@
             <left>82</left><top>200</top>
             <width>780</width><height>856</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <scrolltime tween="cubic" easing="out">200</scrolltime>
             <viewtype label="List">biginfo</viewtype>
             <visible>$EXP[SiloBrowseTitles]</visible>
@@ -1508,6 +1514,7 @@
             <left>82</left><top>528</top>
             <width>1756</width><height>552</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <pagecontrol>571</pagecontrol>
             <onright>571</onright>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
@@ -1652,6 +1659,7 @@
             <left>82</left><top>200</top>
             <width>1756</width><height>880</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <pagecontrol>541</pagecontrol>
             <onright>541</onright>
             <scrolltime tween="cubic" easing="out">240</scrolltime>
@@ -1705,6 +1713,7 @@
             <left>82</left><top>200</top>
             <width>1756</width><height>880</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <pagecontrol>531</pagecontrol>
             <onright>531</onright>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
@@ -1800,6 +1809,7 @@
             <left>82</left><top>200</top>
             <width>1756</width><height>880</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <pagecontrol>521</pagecontrol>
             <onright>521</onright>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
@@ -2017,6 +2027,7 @@
             <left>768</left><top>200</top>
             <width>1064</width><height>856</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <scrolltime tween="cubic" easing="out">200</scrolltime>
             <viewtype label="Extra Info">biginfo</viewtype>
             <visible>$EXP[SiloBrowseExtra]</visible>

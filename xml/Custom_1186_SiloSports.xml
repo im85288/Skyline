@@ -46,30 +46,29 @@
                     <texture colordiffuse="$INFO[Window(Home).Property(silokodi.hub.next.away_colour)]">silo/club_away.png</texture>
                 </control>
             </control>
+            <!-- The header and clock every page has. -->
+            <include content="SiloFrame">
+                <param name="title">Sports</param>
+                <param name="sub" value="" />
+                <param name="titley">61</param>
+            </include>
             <!-- The hero: the next match. -->
-            <control type="label">
-                <left>88</left><top>44</top><width>600</width><height>36</height>
-                <font>silo_detail</font>
-                <textcolor>B3EDEDED</textcolor>
-                <label>Sports</label>
-            </control>
-            <include content="SiloTime"><param name="left">1672</param><param name="top">40</param><param name="colour">BFEDEDED</param><param name="shadow">00000000</param></include>
             <control type="group">
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.next.title))</visible>
                 <control type="label">
-                    <left>88</left><top>118</top><width>900</width><height>36</height>
+                    <left>88</left><top>148</top><width>900</width><height>36</height>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.hub.next.heading)]$INFO[Window(Home).Property(silokodi.hub.next.competition),  ·  ]</label>
                 </control>
                 <control type="label">
-                    <left>88</left><top>158</top><width>900</width><height>84</height>
+                    <left>88</left><top>182</top><width>900</width><height>84</height>
                     <font>silo_tv_title</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.hub.next.title)]</label>
                 </control>
                 <control type="group">
-                    <left>88</left><top>258</top>
+                    <left>88</left><top>276</top>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.hub.next.state),in)</visible>
                         <control type="image">
                             <width>60</width><height>28</height>
@@ -86,26 +85,26 @@
                         </control>
                 </control>
                 <control type="label">
-                    <left>88</left><top>250</top><width>900</width><height>44</height>
+                    <left>88</left><top>268</top><width>900</width><height>44</height>
                     <font>silo_row</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.hub.next.when)]</label>
                     <animation effect="slide" end="76,0" time="0" condition="String.IsEqual(Window(Home).Property(silokodi.hub.next.state),in)">Conditional</animation>
                 </control>
                 <control type="label">
-                    <left>88</left><top>300</top><width>900</width><height>36</height>
+                    <left>88</left><top>314</top><width>900</width><height>36</height>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.hub.next.facts)]</label>
                 </control>
                 <control type="label">
-                    <left>88</left><top>340</top><width>900</width><height>36</height>
+                    <left>88</left><top>352</top><width>900</width><height>36</height>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.hub.next.channel)]</label>
                 </control>
                 <control type="grouplist" id="5709">
-                    <left>88</left><top>414</top><width>1000</width><height>56</height>
+                    <left>88</left><top>420</top><width>1000</width><height>56</height>
                     <orientation>horizontal</orientation>
                     <itemgap>16</itemgap>
                 <control type="group">
@@ -5260,6 +5259,7 @@
                 <left>88</left><top>616</top><width>1100</width><height>384</height>
                 <visible allowhiddenfocus="true">Integer.IsEqual(Container(5720).CurrentItem,5)</visible>
                 <orientation>vertical</orientation>
+                <ondown>noop</ondown>
                 <scrolltime tween="cubic" easing="out">200</scrolltime>
                 <onup>SetFocus(5720)</onup><onleft>noop</onleft><onright>noop</onright>
                 <content>

@@ -50,6 +50,13 @@
                     <texture background="true">$INFO[Window(Home).Property(silokodi.opt.logo)]</texture>
                     <visible>String.IsEmpty(Window(Home).Property(silokodi.opt.picture))</visible>
                 </control>
+                <!-- Neither (a genre): the icon of its pages. -->
+                <control type="image">
+                    <left>216</left><top>100</top><width>96</width><height>96</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture colordiffuse="59FFFFFF">silo/menu_browse.png</texture>
+                    <visible>String.IsEmpty(Window(Home).Property(silokodi.opt.picture)) + String.IsEmpty(Window(Home).Property(silokodi.opt.logo))</visible>
+                </control>
             </control>
             <!-- No channel name: the logo on the picture says it. -->
             <control type="textbox">
@@ -114,6 +121,7 @@
             <control type="list" id="5690">
                 <left>1320</left><top>640</top><width>560</width><height>400</height>
                 <orientation>vertical</orientation>
+                <ondown>noop</ondown>
                 <scrolltime tween="cubic" easing="out">160</scrolltime>
                 <onleft condition="String.IsEqual(Window(Home).Property(silokodi.opt.list),goals)">5691</onleft>
                 <onleft condition="!String.IsEqual(Window(Home).Property(silokodi.opt.list),goals)">Dialog.Close(1181)</onleft><onright>noop</onright>

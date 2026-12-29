@@ -12,12 +12,13 @@
             <texture colordiffuse="SkylineBackground">colors/white.png</texture>
         </control>
         <include content="SiloFrame">
-            <param name="title">$LOCALIZE[1036]</param>
+            <param name="title">Kodi Favorites</param>
             <param name="sub">$VAR[SiloFavouritesCount]</param>
         </include>
         <control type="panel" id="50">
             <left>82</left><top>200</top><width>1756</width><height>880</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <onleft>noop</onleft><onright>noop</onright>
             <itemlayout width="348" height="262">
@@ -105,14 +106,14 @@
                 <align>left</align>
                 <font>silo_meta</font>
                 <textcolor>FFEDEDED</textcolor>
-                <label>No favourites yet</label>
+                <label>No favorites yet</label>
             </control>
             <control type="label">
                 <top>50</top><width>1400</width><height>40</height>
                 <align>left</align>
                 <font>silo_detail</font>
                 <textcolor>99EDEDED</textcolor>
-                <label>Press Menu on a title in Browse or on its page, choose More options, then Add to favourites.</label>
+                <label>Press Menu on a title in Browse or on its page, choose More options, then $LOCALIZE[14076].</label>
             </control>
         </control>
     </controls>

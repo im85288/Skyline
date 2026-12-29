@@ -317,7 +317,7 @@ def build():
 VARIABLES = '''
     <!-- Silo Skyline search (tools/build_search.py) -->
     <variable name="SiloSearchPill">
-        <value condition="String.IsEmpty(%(query)s)">Search films and shows</value>
+        <value condition="String.IsEmpty(%(query)s)">Search movies and shows</value>
         <value>$INFO[%(query)s]</value>
     </variable>
     <!-- end Silo Skyline search -->

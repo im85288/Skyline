@@ -79,7 +79,7 @@ def build():
             <texture colordiffuse="%(background)s">colors/white.png</texture>
         </control>
         <include content="SiloFrame">
-            <param name="title">$LOCALIZE[1036]</param>
+            <param name="title">Kodi Favorites</param>
             <param name="sub">$VAR[SiloFavouritesCount]</param>
         </include>
         <control type="panel" id="%(list)d">
@@ -95,7 +95,7 @@ def build():
 %(empty)s
     </controls>
 </window>
-''' % {'empty': empty_message(SAFE_X, TOP, 1400, 'No favourites yet', 'Press Menu on a title in Browse or on its page, choose More options, then Add to favourites.', 'Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating'),
+''' % {'empty': empty_message(SAFE_X, TOP, 1400, 'No favorites yet', 'Press Menu on a title in Browse or on its page, choose More options, then $LOCALIZE[14076].', 'Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating'),
        'list': LIST_ID, 'background': BACKGROUND, 'x': SAFE_X - 6, 'top': TOP, 'w': 1920 - 2 * (SAFE_X - 6),
        'h': 1080 - TOP, 'iw': ITEM_W, 'ih': ITEM_H, 'normal': card(False), 'focus': card(True)}
 

@@ -80,6 +80,7 @@
 						<defaultcontrol always="true">2101</defaultcontrol>
 						<height>560</height>
 						<orientation>vertical</orientation>
+						<ondown>noop</ondown>
 						<itemlayout condition="!Control.IsVisible(2200)" width="700" height="80">
 							<control type="image">
 								<left>8</left>

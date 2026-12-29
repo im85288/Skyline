@@ -26,6 +26,7 @@
         <control type="list" id="11">
             <left>208</left><top>246</top><width>1040</width><height>746</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <scrolltime tween="cubic" easing="out">200</scrolltime>
             <onleft>noop</onleft><onright>9001</onright>
             <itemlayout width="1040" height="72">

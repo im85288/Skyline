@@ -12,7 +12,7 @@ only changes what's in the panel:
 - one rounded panel for the content;
 - rows with a white pill on the focused one (Silo's focus).
 
-It writes xml/Includes_SiloFrame.xml (SiloFrame, SiloTime, SiloClock, SiloPanel), puts the frame in
+It writes xml/Includes_SiloFrame.xml (SiloFrame, SiloHeader, SiloTime, SiloClock, SiloPanel), puts the frame in
 place of Estuary's top bar (the TopBar include, which most screens use),
 writes Settings.xml and SettingsCategory.xml, and restyles the setting rows
 (DefaultSettingButton) for the white pill.
@@ -46,6 +46,22 @@ def includes():
 	<include name="SiloFrame">
 		<param name="title"></param>
 		<param name="sub">$INFO[%(facts)s]</param>
+		<param name="titley">50</param>
+		<definition>
+			<include content="SiloHeader">
+				<param name="title">$PARAM[title]</param>
+				<param name="titley">$PARAM[titley]</param>
+				<param name="sub">$PARAM[sub]</param>
+			</include>
+			<include>SiloClock</include>
+		</definition>
+	</include>
+	<!-- The header alone, for a page whose clock stays while it goes. A page with no facts
+	     centres its title on the mark: titley 61. -->
+	<include name="SiloHeader">
+		<param name="title"></param>
+		<param name="sub"></param>
+		<param name="titley">50</param>
 		<definition>
 			<control type="group">
 				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
@@ -55,7 +71,7 @@ def includes():
 					<texture>silo/skyline_mark.png</texture>
 				</control>
 				<control type="label">
-					<left>%(tx)d</left><top>50</top><width>1300</width><height>58</height>
+					<left>%(tx)d</left><top>$PARAM[titley]</top><width>1300</width><height>58</height>
 					<aligny>center</aligny>
 					<font>silo_wordmark</font>
 					<textcolor>%(text)s</textcolor>
@@ -69,7 +85,6 @@ def includes():
 					<label>$PARAM[sub]</label>
 				</control>
 			</control>
-			<include>SiloClock</include>
 		</definition>
 	</include>
 	<!-- The time, one look everywhere: small, no date, top right but for Live TV's banner (skyline_common.clock). Every
@@ -758,13 +773,13 @@ SETTING_HELP = (
     (789, "Show the time at the top of Home, beside your profile picture."),
     (788, "How many minutes Kodi waits with nothing pressed before the screensaver starts."),
     (770, "Put every Skyline option back to how it came. Your menu items and Kodi's own settings stay."),
-    (783, "Use KodiConnectForSilo's screensaver: your films' and shows' backdrops, one after another. Off: the one you had before."),
+    (783, "Use KodiConnectForSilo's screensaver: your movies' and shows' backdrops, one after another. Off: the one you had before."),
     (784, "Show each title's logo over its backdrop in the screensaver. Off: the backdrops alone."),
     (787, "With 4K menus, Kodi keeps posters and backgrounds smaller than it draws them, so they look soft. "
           "Raises the sizes (or puts them back). Kodi restarts to use them."),
     (782, "Choose Home's menu items, the rows each one shows and their sub-menus."),
     (794, 'Choose which Home rows show big numbers beside their first ten posters, as a chart does.'),
-    (780, "Show the Requests tab in Home's bar, to find and request films and shows through Silo."),
+    (780, "Show the Requests tab in Home's bar, to find and request movies and shows through Silo."),
     (781, "Show the TV tab in Home's bar, with live channels and the guide."),
     (773, "Teams whose matches the TV tab's My teams row looks for, in any group. Several: separate them with commas."),
     (774, "What the TV tab plays behind its rows as it opens: the last channel you watched, nothing until Watch has focus, or nothing at all (a channel then plays only when you choose one)."),
@@ -775,14 +790,14 @@ SETTING_HELP = (
     (799, 'Name the Dolby Vision profile on its badge: DOLBY VISION 7.6 instead of DOLBY VISION.'),
     (795, "Play a show's theme tune while its page is open, when Silo has one."),
     (771, "How loud a theme tune plays, compared with Kodi's volume. Kodi's volume comes back as the tune stops."),
-    (785, "Hide the plot and picture of episodes you haven't watched, everywhere in Kodi. Films are not affected."),
+    (785, "Hide the plot and picture of episodes you haven't watched, everywhere in Kodi. Movies are not affected."),
     (793, "How the player looks. Showcase: the title's logo over the bar and a pause screen. Silo: as Silo's own apps."),
     (623, "Hide the player's controls by themselves a few seconds after the last key press."),
     (624, "How many seconds the player's controls stay up before they hide."),
     (625, "After a pause of more than a few seconds, a Silo title picks up this much earlier, so you don't lose the thread."),
 )
 TAB_HELP = ((1, 'Colours, movement and the screensaver.'), (2, 'What Home shows: its menu, numbered rows and tabs.'),
-            (3, 'What badges, ratings and plots show for each film and show.'), (4, 'How the player looks while you watch.'))
+            (3, 'What badges, ratings and plots show for each movie and show.'), (4, 'How the player looks while you watch.'))
 
 
 def settings_help_variable():

@@ -2415,6 +2415,13 @@ OPTIONS_XML = """<?xml version="1.0" encoding="UTF-8"?>
                     <texture background="true">$INFO[%(p)slogo)]</texture>
                     <visible>String.IsEmpty(%(p)spicture))</visible>
                 </control>
+                <!-- Neither (a genre): the icon of its pages. -->
+                <control type="image">
+                    <left>%(icx)d</left><top>%(icy)d</top><width>96</width><height>96</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture colordiffuse="59FFFFFF">silo/menu_browse.png</texture>
+                    <visible>String.IsEmpty(%(p)spicture)) + String.IsEmpty(%(p)slogo))</visible>
+                </control>
             </control>
             <!-- No channel name: the logo on the picture says it. -->
             <control type="textbox">
@@ -2556,6 +2563,7 @@ def build_options():
                           # 16:9 across the text's width; with no picture, the logo centred on its tile.
                           'ph_pic': (w - 112) * 9 // 16, 'lgx': (w - 112) // 4, 'lgy': (w - 112) * 9 // 16 // 4,
                           'lgw': (w - 112) // 2, 'lgh': (w - 112) * 9 // 32,
+                          'icx': (w - 112) // 2 - 48, 'icy': (w - 112) * 9 // 32 - 48,
                           'lx': OPTIONS_X + 40, 'lw': w - 80, 'lh': OPTIONS_ROW * 5, 'row': OPTIONS_ROW,
                           'ph': 64, 'iy': 16, 'items': options_items(), 'back': OPTIONS_BACK,
                           'goals': 'String.IsEqual(Window(Home).Property(silokodi.opt.list),goals)',

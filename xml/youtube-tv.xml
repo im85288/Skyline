@@ -543,6 +543,7 @@
         <control type="list" id="100">
             <left>0</left><top>140</top><width>440</width><height>900</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <onright>200</onright>
             <onleft>100</onleft>
             <!-- Up from the first entry: Skyline's bar, on YouTube's tab. -->

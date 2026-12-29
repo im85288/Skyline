@@ -27,35 +27,35 @@
                 <texture>silo/sports_stripes.png</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.hub.backdrop))</visible>
             </control>
+            <!-- The header and clock every page has. -->
+            <include content="SiloFrame">
+                <param name="title">Match centre</param>
+                <param name="sub" value="" />
+                <param name="titley">61</param>
+            </include>
+            <!-- Beside the header's title: as wide as it can be, centred over the score. -->
             <control type="label">
-                <left>88</left><top>44</top><width>800</width><height>36</height>
-                <font>silo_detail</font>
-                <textcolor>B3EDEDED</textcolor>
-                <label>Sports  ›  Match centre</label>
-            </control>
-            <control type="label">
-                <left>360</left><top>44</top><width>1200</width><height>36</height>
+                <left>470</left><top>72</top><width>980</width><height>36</height>
                 <align>center</align><aligny>center</aligny>
                 <font>silo_detail</font>
                 <textcolor>B3EDEDED</textcolor>
                 <label>$INFO[Window(Home).Property(silokodi.mc.competition)]$INFO[Window(Home).Property(silokodi.mc.when),  ·  ]$INFO[Window(Home).Property(silokodi.mc.venue),  ·  ]</label>
             </control>
-            <include content="SiloTime"><param name="left">1672</param><param name="top">40</param><param name="colour">BFEDEDED</param><param name="shadow">00000000</param></include>
             <!-- The teams, the score (else v) and how it stands; under each team its scorers and who was sent off. -->
             <control type="label">
-                <left>88</left><top>84</top><width>552</width><height>64</height>
+                <left>88</left><top>128</top><width>552</width><height>60</height>
                 <align>right</align><aligny>center</aligny>
                 <font>silo_osd_title</font>
                 <textcolor>FFEDEDED</textcolor>
                 <label>$INFO[Window(Home).Property(silokodi.mc.home)]</label>
             </control>
             <control type="image">
-                <left>664</left><top>92</top><width>120</width><height>120</height>
+                <left>664</left><top>132</top><width>120</width><height>120</height>
                 <aspectratio>keep</aspectratio>
                 <texture background="true">$INFO[Window(Home).Property(silokodi.mc.home_badge)]</texture>
             </control>
             <control type="label">
-                <left>784</left><top>88</top><width>352</width><height>84</height>
+                <left>784</left><top>128</top><width>352</width><height>84</height>
                 <align>center</align><aligny>center</aligny>
                 <font>silo_tv_title</font>
                 <textcolor>FFEDEDED</textcolor>
@@ -63,7 +63,7 @@
                 <visible>!String.IsEqual(Window(Home).Property(silokodi.mc.state),pre)</visible>
             </control>
             <control type="label">
-                <left>784</left><top>88</top><width>352</width><height>84</height>
+                <left>784</left><top>128</top><width>352</width><height>84</height>
                 <align>center</align><aligny>center</aligny>
                 <font>silo_tv_title</font>
                 <textcolor>B3EDEDED</textcolor>
@@ -71,7 +71,7 @@
                 <visible>String.IsEqual(Window(Home).Property(silokodi.mc.state),pre)</visible>
             </control>
             <control type="grouplist">
-                <left>800</left><top>176</top><width>320</width><height>36</height>
+                <left>800</left><top>216</top><width>320</width><height>36</height>
                 <orientation>horizontal</orientation>
                 <align>center</align>
                 <itemgap>10</itemgap>
@@ -105,19 +105,19 @@
                 </control>
             </control>
             <control type="image">
-                <left>1136</left><top>92</top><width>120</width><height>120</height>
+                <left>1136</left><top>132</top><width>120</width><height>120</height>
                 <aspectratio>keep</aspectratio>
                 <texture background="true">$INFO[Window(Home).Property(silokodi.mc.away_badge)]</texture>
             </control>
             <control type="label">
-                <left>1280</left><top>84</top><width>552</width><height>64</height>
+                <left>1280</left><top>128</top><width>552</width><height>60</height>
                 <align>left</align><aligny>center</aligny>
                 <font>silo_osd_title</font>
                 <textcolor>FFEDEDED</textcolor>
                 <label>$INFO[Window(Home).Property(silokodi.mc.away)]</label>
             </control>
             <control type="grouplist">
-                <left>88</left><top>150</top><width>552</width><height>102</height>
+                <left>88</left><top>188</top><width>552</width><height>102</height>
                 <orientation>vertical</orientation>
                 <itemgap>0</itemgap>
                 <control type="label">
@@ -146,7 +146,7 @@
                 </control>
             </control>
             <control type="grouplist">
-                <left>1280</left><top>150</top><width>552</width><height>102</height>
+                <left>1280</left><top>188</top><width>552</width><height>102</height>
                 <orientation>vertical</orientation>
                 <itemgap>0</itemgap>
                 <control type="label">
@@ -180,7 +180,7 @@
                  ends 80 past the row's right edge, an empty 64 (and its gap) in it: Kodi
                  cuts the longer Remove reminder at the list's end before it slides left. -->
             <control type="grouplist" id="5800">
-                <left>1132</left><top>266</top><width>780</width><height>56</height>
+                <left>1132</left><top>302</top><width>780</width><height>56</height>
                 <orientation>horizontal</orientation>
                 <itemgap>16</itemgap>
                 <align>right</align>
@@ -261,7 +261,7 @@
                 </control>
             </control>
             <control type="list" id="5810">
-                <left>88</left><top>268</top><width>1680</width><height>52</height>
+                <left>88</left><top>304</top><width>1680</width><height>52</height>
                 <orientation>horizontal</orientation>
                 <onup condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.play))">SetFocus(5802)</onup><onup condition="String.IsEmpty(Window(Home).Property(silokodi.mc.play)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.goals))">SetFocus(5803)</onup><onright condition="!String.IsEmpty(Window(Home).Property(silokodi.mc.play))">SetFocus(5802)</onright><onright condition="String.IsEmpty(Window(Home).Property(silokodi.mc.play)) + !String.IsEmpty(Window(Home).Property(silokodi.mc.goals))">SetFocus(5803)</onright><onup condition="String.IsEmpty(Window(Home).Property(silokodi.mc.play)) + String.IsEmpty(Window(Home).Property(silokodi.mc.goals))">noop</onup><ondown condition="String.IsEqual(Container(5810).ListItem.Label,Timeline)">SetFocus(5830)</ondown><ondown condition="!String.IsEqual(Container(5810).ListItem.Label,Timeline)">noop</ondown>
                 <content>
@@ -320,11 +320,11 @@
             <control type="group">
                 <visible>String.IsEqual(Container(5810).ListItem.Label,Lineups) + !String.IsEmpty(Window(Home).Property(silokodi.mc.home_lineup))</visible>
                 <control type="image">
-                    <left>88</left><top>344</top><width>1744</width><height>648</height>
+                    <left>88</left><top>376</top><width>1744</width><height>616</height>
                     <texture colordiffuse="FF2B6A3C">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>88</left><top>344</top><width>1744</width><height>2</height>
+                    <left>88</left><top>376</top><width>1744</width><height>2</height>
                     <texture colordiffuse="59FFFFFF">colors/white.png</texture>
                 </control>
                 <control type="image">
@@ -332,66 +332,66 @@
                     <texture colordiffuse="59FFFFFF">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>88</left><top>344</top><width>2</width><height>648</height>
+                    <left>88</left><top>376</top><width>2</width><height>616</height>
                     <texture colordiffuse="59FFFFFF">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>1830</left><top>344</top><width>2</width><height>648</height>
+                    <left>1830</left><top>376</top><width>2</width><height>616</height>
                     <texture colordiffuse="59FFFFFF">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>959</left><top>344</top><width>2</width><height>648</height>
+                    <left>959</left><top>376</top><width>2</width><height>616</height>
                     <texture colordiffuse="59FFFFFF">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>870</left><top>578</top><width>180</width><height>180</height>
+                    <left>870</left><top>594</top><width>180</width><height>180</height>
                     <texture colordiffuse="59FFFFFF">silo/avatar_ring.png</texture>
                 </control>
                 <control type="image">
-                    <left>88</left><top>508</top><width>180</width><height>2</height>
+                    <left>88</left><top>524</top><width>180</width><height>2</height>
                     <texture colordiffuse="59FFFFFF">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>88</left><top>828</top><width>180</width><height>2</height>
+                    <left>88</left><top>844</top><width>180</width><height>2</height>
                     <texture colordiffuse="59FFFFFF">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>268</left><top>508</top><width>2</width><height>320</height>
+                    <left>268</left><top>524</top><width>2</width><height>320</height>
                     <texture colordiffuse="59FFFFFF">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>1652</left><top>508</top><width>180</width><height>2</height>
+                    <left>1652</left><top>524</top><width>180</width><height>2</height>
                     <texture colordiffuse="59FFFFFF">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>1652</left><top>828</top><width>180</width><height>2</height>
+                    <left>1652</left><top>844</top><width>180</width><height>2</height>
                     <texture colordiffuse="59FFFFFF">colors/white.png</texture>
                 </control>
                 <control type="image">
-                    <left>1652</left><top>508</top><width>2</width><height>320</height>
+                    <left>1652</left><top>524</top><width>2</width><height>320</height>
                     <texture colordiffuse="59FFFFFF">colors/white.png</texture>
                 </control>
                 <control type="label">
-                    <left>108</left><top>354</top><width>200</width><height>40</height>
+                    <left>108</left><top>386</top><width>200</width><height>40</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.home_formation)]</label>
                 </control>
                 <control type="label">
-                    <left>1612</left><top>354</top><width>200</width><height>40</height>
+                    <left>1612</left><top>386</top><width>200</width><height>40</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.away_formation)]</label>
                 </control>
                 <control type="grouplist">
-                    <left>67</left><top>353</top><width>210</width><height>630</height>
+                    <left>67</left><top>385</top><width>210</width><height>598</height>
                     <orientation>vertical</orientation>
                     <align>center</align><aligny>center</aligny>
                     <itemgap>0</itemgap>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.0.1.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -441,7 +441,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.0.2.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -491,7 +491,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.0.3.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -541,7 +541,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.0.4.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -591,7 +591,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.0.5.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -642,14 +642,14 @@
                     </control>
                 </control>
                 <control type="grouplist">
-                    <left>239</left><top>353</top><width>210</width><height>630</height>
+                    <left>239</left><top>385</top><width>210</width><height>598</height>
                     <orientation>vertical</orientation>
                     <align>center</align><aligny>center</aligny>
                     <itemgap>0</itemgap>
                     <visible>Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.mc.home_lines),1)</visible>
                     <animation effect="slide" end="224,0" time="0" condition="String.IsEqual(Window(Home).Property(silokodi.mc.home_lines),1)">Conditional</animation>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.1.1.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -699,7 +699,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.1.2.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -749,7 +749,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.1.3.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -799,7 +799,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.1.4.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -849,7 +849,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.1.5.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -900,7 +900,7 @@
                     </control>
                 </control>
                 <control type="grouplist">
-                    <left>367</left><top>353</top><width>210</width><height>630</height>
+                    <left>367</left><top>385</top><width>210</width><height>598</height>
                     <orientation>vertical</orientation>
                     <align>center</align><aligny>center</aligny>
                     <itemgap>0</itemgap>
@@ -909,7 +909,7 @@
                     <animation effect="slide" end="129,0" time="0" condition="String.IsEqual(Window(Home).Property(silokodi.mc.home_lines),3)">Conditional</animation>
                     <animation effect="slide" end="43,0" time="0" condition="String.IsEqual(Window(Home).Property(silokodi.mc.home_lines),4)">Conditional</animation>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.2.1.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -959,7 +959,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.2.2.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1009,7 +1009,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.2.3.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1059,7 +1059,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.2.4.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1109,7 +1109,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.2.5.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1160,7 +1160,7 @@
                     </control>
                 </control>
                 <control type="grouplist">
-                    <left>496</left><top>353</top><width>210</width><height>630</height>
+                    <left>496</left><top>385</top><width>210</width><height>598</height>
                     <orientation>vertical</orientation>
                     <align>center</align><aligny>center</aligny>
                     <itemgap>0</itemgap>
@@ -1168,7 +1168,7 @@
                     <animation effect="slide" end="257,0" time="0" condition="String.IsEqual(Window(Home).Property(silokodi.mc.home_lines),3)">Conditional</animation>
                     <animation effect="slide" end="85,0" time="0" condition="String.IsEqual(Window(Home).Property(silokodi.mc.home_lines),4)">Conditional</animation>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.3.1.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1218,7 +1218,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.3.2.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1268,7 +1268,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.3.3.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1318,7 +1318,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.3.4.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1368,7 +1368,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.3.5.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1419,14 +1419,14 @@
                     </control>
                 </control>
                 <control type="grouplist">
-                    <left>624</left><top>353</top><width>210</width><height>630</height>
+                    <left>624</left><top>385</top><width>210</width><height>598</height>
                     <orientation>vertical</orientation>
                     <align>center</align><aligny>center</aligny>
                     <itemgap>0</itemgap>
                     <visible>Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.mc.home_lines),4)</visible>
                     <animation effect="slide" end="129,0" time="0" condition="String.IsEqual(Window(Home).Property(silokodi.mc.home_lines),4)">Conditional</animation>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.4.1.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1476,7 +1476,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.4.2.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1526,7 +1526,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.4.3.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1576,7 +1576,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.4.4.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1626,7 +1626,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.4.5.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1677,13 +1677,13 @@
                     </control>
                 </control>
                 <control type="grouplist">
-                    <left>753</left><top>353</top><width>210</width><height>630</height>
+                    <left>753</left><top>385</top><width>210</width><height>598</height>
                     <orientation>vertical</orientation>
                     <align>center</align><aligny>center</aligny>
                     <itemgap>0</itemgap>
                     <visible>Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.mc.home_lines),5)</visible>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.5.1.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1733,7 +1733,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.5.2.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1783,7 +1783,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.5.3.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1833,7 +1833,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.5.4.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1883,7 +1883,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.home.5.5.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1934,12 +1934,12 @@
                     </control>
                 </control>
                 <control type="grouplist">
-                    <left>1643</left><top>353</top><width>210</width><height>630</height>
+                    <left>1643</left><top>385</top><width>210</width><height>598</height>
                     <orientation>vertical</orientation>
                     <align>center</align><aligny>center</aligny>
                     <itemgap>0</itemgap>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.0.5.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -1989,7 +1989,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.0.4.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2039,7 +2039,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.0.3.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2089,7 +2089,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.0.2.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2139,7 +2139,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.0.1.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2190,14 +2190,14 @@
                     </control>
                 </control>
                 <control type="grouplist">
-                    <left>1471</left><top>353</top><width>210</width><height>630</height>
+                    <left>1471</left><top>385</top><width>210</width><height>598</height>
                     <orientation>vertical</orientation>
                     <align>center</align><aligny>center</aligny>
                     <itemgap>0</itemgap>
                     <visible>Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.mc.away_lines),1)</visible>
                     <animation effect="slide" end="-224,0" time="0" condition="String.IsEqual(Window(Home).Property(silokodi.mc.away_lines),1)">Conditional</animation>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.1.5.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2247,7 +2247,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.1.4.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2297,7 +2297,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.1.3.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2347,7 +2347,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.1.2.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2397,7 +2397,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.1.1.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2448,7 +2448,7 @@
                     </control>
                 </control>
                 <control type="grouplist">
-                    <left>1343</left><top>353</top><width>210</width><height>630</height>
+                    <left>1343</left><top>385</top><width>210</width><height>598</height>
                     <orientation>vertical</orientation>
                     <align>center</align><aligny>center</aligny>
                     <itemgap>0</itemgap>
@@ -2457,7 +2457,7 @@
                     <animation effect="slide" end="-129,0" time="0" condition="String.IsEqual(Window(Home).Property(silokodi.mc.away_lines),3)">Conditional</animation>
                     <animation effect="slide" end="-43,0" time="0" condition="String.IsEqual(Window(Home).Property(silokodi.mc.away_lines),4)">Conditional</animation>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.2.5.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2507,7 +2507,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.2.4.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2557,7 +2557,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.2.3.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2607,7 +2607,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.2.2.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2657,7 +2657,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.2.1.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2708,7 +2708,7 @@
                     </control>
                 </control>
                 <control type="grouplist">
-                    <left>1214</left><top>353</top><width>210</width><height>630</height>
+                    <left>1214</left><top>385</top><width>210</width><height>598</height>
                     <orientation>vertical</orientation>
                     <align>center</align><aligny>center</aligny>
                     <itemgap>0</itemgap>
@@ -2716,7 +2716,7 @@
                     <animation effect="slide" end="-257,0" time="0" condition="String.IsEqual(Window(Home).Property(silokodi.mc.away_lines),3)">Conditional</animation>
                     <animation effect="slide" end="-85,0" time="0" condition="String.IsEqual(Window(Home).Property(silokodi.mc.away_lines),4)">Conditional</animation>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.3.5.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2766,7 +2766,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.3.4.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2816,7 +2816,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.3.3.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2866,7 +2866,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.3.2.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2916,7 +2916,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.3.1.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -2967,14 +2967,14 @@
                     </control>
                 </control>
                 <control type="grouplist">
-                    <left>1086</left><top>353</top><width>210</width><height>630</height>
+                    <left>1086</left><top>385</top><width>210</width><height>598</height>
                     <orientation>vertical</orientation>
                     <align>center</align><aligny>center</aligny>
                     <itemgap>0</itemgap>
                     <visible>Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.mc.away_lines),4)</visible>
                     <animation effect="slide" end="-129,0" time="0" condition="String.IsEqual(Window(Home).Property(silokodi.mc.away_lines),4)">Conditional</animation>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.4.5.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -3024,7 +3024,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.4.4.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -3074,7 +3074,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.4.3.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -3124,7 +3124,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.4.2.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -3174,7 +3174,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.4.1.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -3225,13 +3225,13 @@
                     </control>
                 </control>
                 <control type="grouplist">
-                    <left>957</left><top>353</top><width>210</width><height>630</height>
+                    <left>957</left><top>385</top><width>210</width><height>598</height>
                     <orientation>vertical</orientation>
                     <align>center</align><aligny>center</aligny>
                     <itemgap>0</itemgap>
                     <visible>Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.mc.away_lines),5)</visible>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.5.5.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -3281,7 +3281,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.5.4.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -3331,7 +3331,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.5.3.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -3381,7 +3381,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.5.2.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -3431,7 +3431,7 @@
                 </control>
                     </control>
                     <control type="group">
-                        <width>210</width><height>126</height>
+                        <width>210</width><height>119</height>
                         <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.away.5.1.name))</visible>
                 <control type="image">
                     <left>79</left><top>0</top><width>52</width><height>52</height>
@@ -3536,7 +3536,7 @@
                 </control>
             </control>
             <control type="label">
-                <left>88</left><top>344</top><width>1744</width><height>60</height>
+                <left>88</left><top>376</top><width>1744</width><height>60</height>
                 <font>silo_row</font>
                 <textcolor>B3EDEDED</textcolor>
                 <label>Lineups show about an hour before kick-off</label>
@@ -3544,9 +3544,10 @@
             </control>
             <!-- Stats and Timeline -->
             <control type="list" id="5820">
-                <left>0</left><top>356</top><width>1920</width><height>600</height>
+                <left>0</left><top>388</top><width>1920</width><height>600</height>
                 <visible>String.IsEqual(Container(5810).ListItem.Label,Stats)</visible>
                 <orientation>vertical</orientation>
+                <ondown>noop</ondown>
                 <content>
                 <item>
                     <label>$INFO[Window(Home).Property(silokodi.mc.stat.1.label)]</label>
@@ -3715,16 +3716,17 @@
                 </focusedlayout>
             </control>
             <control type="label">
-                <left>88</left><top>344</top><width>1744</width><height>60</height>
+                <left>88</left><top>376</top><width>1744</width><height>60</height>
                 <font>silo_row</font>
                 <textcolor>B3EDEDED</textcolor>
                 <label>Stats show once the match starts</label>
                 <visible>String.IsEqual(Container(5810).ListItem.Label,Stats) + String.IsEmpty(Window(Home).Property(silokodi.mc.stat.1.label))</visible>
             </control>
             <control type="list" id="5830">
-                <left>88</left><top>348</top><width>1744</width><height>644</height>
+                <left>88</left><top>380</top><width>1744</width><height>598</height>
                 <visible allowhiddenfocus="true">String.IsEqual(Container(5810).ListItem.Label,Timeline)</visible>
                 <orientation>vertical</orientation>
+                <ondown>noop</ondown>
                 <onup>SetFocus(5810)</onup><onleft>noop</onleft><onright>noop</onright>
                 <content>
                 <item>
@@ -4191,7 +4193,7 @@
                 </focusedlayout>
             </control>
             <control type="label">
-                <left>88</left><top>344</top><width>1744</width><height>60</height>
+                <left>88</left><top>376</top><width>1744</width><height>60</height>
                 <font>silo_row</font>
                 <textcolor>B3EDEDED</textcolor>
                 <label>Goals, cards and substitutions show once the match starts</label>
@@ -4201,7 +4203,7 @@
             <control type="group">
                 <visible>String.IsEqual(Container(5810).ListItem.Label,Team news)</visible>
                 <control type="label">
-                    <left>88</left><top>344</top><width>1744</width><height>44</height>
+                    <left>88</left><top>376</top><width>1744</width><height>44</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -4209,7 +4211,7 @@
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.lineups_out))</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>344</top><width>1744</width><height>44</height>
+                    <left>88</left><top>376</top><width>1744</width><height>44</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
@@ -4217,12 +4219,12 @@
                     <visible>String.IsEmpty(Window(Home).Property(silokodi.mc.lineups_out))</visible>
                 </control>
                 <control type="image">
-                    <left>88</left><top>414</top><width>44</width><height>44</height>
+                    <left>88</left><top>446</top><width>44</width><height>44</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.home_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>148</left><top>410</top><width>700</width><height>52</height>
+                    <left>148</left><top>442</top><width>700</width><height>52</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -4231,14 +4233,14 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.home.1.name))</visible>
                 <control type="label">
-                    <left>88</left><top>482</top><width>240</width><height>48</height>
+                    <left>88</left><top>514</top><width>240</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.news.home.1.name)]</label>
                 </control>
                 <control type="label">
-                    <left>338</left><top>482</top><width>560</width><height>48</height>
+                    <left>338</left><top>514</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF09595</textcolor>
@@ -4246,7 +4248,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.news.home.1.status),out)</visible>
                 </control>
                 <control type="label">
-                    <left>338</left><top>482</top><width>560</width><height>48</height>
+                    <left>338</left><top>514</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF3D3A0</textcolor>
@@ -4257,14 +4259,14 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.home.2.name))</visible>
                 <control type="label">
-                    <left>88</left><top>542</top><width>240</width><height>48</height>
+                    <left>88</left><top>574</top><width>240</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.news.home.2.name)]</label>
                 </control>
                 <control type="label">
-                    <left>338</left><top>542</top><width>560</width><height>48</height>
+                    <left>338</left><top>574</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF09595</textcolor>
@@ -4272,7 +4274,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.news.home.2.status),out)</visible>
                 </control>
                 <control type="label">
-                    <left>338</left><top>542</top><width>560</width><height>48</height>
+                    <left>338</left><top>574</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF3D3A0</textcolor>
@@ -4283,14 +4285,14 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.home.3.name))</visible>
                 <control type="label">
-                    <left>88</left><top>602</top><width>240</width><height>48</height>
+                    <left>88</left><top>634</top><width>240</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.news.home.3.name)]</label>
                 </control>
                 <control type="label">
-                    <left>338</left><top>602</top><width>560</width><height>48</height>
+                    <left>338</left><top>634</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF09595</textcolor>
@@ -4298,7 +4300,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.news.home.3.status),out)</visible>
                 </control>
                 <control type="label">
-                    <left>338</left><top>602</top><width>560</width><height>48</height>
+                    <left>338</left><top>634</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF3D3A0</textcolor>
@@ -4309,14 +4311,14 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.home.4.name))</visible>
                 <control type="label">
-                    <left>88</left><top>662</top><width>240</width><height>48</height>
+                    <left>88</left><top>694</top><width>240</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.news.home.4.name)]</label>
                 </control>
                 <control type="label">
-                    <left>338</left><top>662</top><width>560</width><height>48</height>
+                    <left>338</left><top>694</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF09595</textcolor>
@@ -4324,7 +4326,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.news.home.4.status),out)</visible>
                 </control>
                 <control type="label">
-                    <left>338</left><top>662</top><width>560</width><height>48</height>
+                    <left>338</left><top>694</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF3D3A0</textcolor>
@@ -4335,14 +4337,14 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.home.5.name))</visible>
                 <control type="label">
-                    <left>88</left><top>722</top><width>240</width><height>48</height>
+                    <left>88</left><top>754</top><width>240</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.news.home.5.name)]</label>
                 </control>
                 <control type="label">
-                    <left>338</left><top>722</top><width>560</width><height>48</height>
+                    <left>338</left><top>754</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF09595</textcolor>
@@ -4350,7 +4352,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.news.home.5.status),out)</visible>
                 </control>
                 <control type="label">
-                    <left>338</left><top>722</top><width>560</width><height>48</height>
+                    <left>338</left><top>754</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF3D3A0</textcolor>
@@ -4361,14 +4363,14 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.home.6.name))</visible>
                 <control type="label">
-                    <left>88</left><top>782</top><width>240</width><height>48</height>
+                    <left>88</left><top>814</top><width>240</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.news.home.6.name)]</label>
                 </control>
                 <control type="label">
-                    <left>338</left><top>782</top><width>560</width><height>48</height>
+                    <left>338</left><top>814</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF09595</textcolor>
@@ -4376,7 +4378,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.news.home.6.status),out)</visible>
                 </control>
                 <control type="label">
-                    <left>338</left><top>782</top><width>560</width><height>48</height>
+                    <left>338</left><top>814</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF3D3A0</textcolor>
@@ -4387,14 +4389,14 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.home.7.name))</visible>
                 <control type="label">
-                    <left>88</left><top>842</top><width>240</width><height>48</height>
+                    <left>88</left><top>874</top><width>240</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.news.home.7.name)]</label>
                 </control>
                 <control type="label">
-                    <left>338</left><top>842</top><width>560</width><height>48</height>
+                    <left>338</left><top>874</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF09595</textcolor>
@@ -4402,7 +4404,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.news.home.7.status),out)</visible>
                 </control>
                 <control type="label">
-                    <left>338</left><top>842</top><width>560</width><height>48</height>
+                    <left>338</left><top>874</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF3D3A0</textcolor>
@@ -4413,14 +4415,14 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.home.8.name))</visible>
                 <control type="label">
-                    <left>88</left><top>902</top><width>240</width><height>48</height>
+                    <left>88</left><top>934</top><width>240</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.news.home.8.name)]</label>
                 </control>
                 <control type="label">
-                    <left>338</left><top>902</top><width>560</width><height>48</height>
+                    <left>338</left><top>934</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF09595</textcolor>
@@ -4428,7 +4430,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.news.home.8.status),out)</visible>
                 </control>
                 <control type="label">
-                    <left>338</left><top>902</top><width>560</width><height>48</height>
+                    <left>338</left><top>934</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF3D3A0</textcolor>
@@ -4437,7 +4439,7 @@
                 </control>
                 </control>
                 <control type="label">
-                    <left>88</left><top>482</top><width>780</width><height>48</height>
+                    <left>88</left><top>514</top><width>780</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
@@ -4445,7 +4447,7 @@
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.home)) + String.IsEmpty(Window(Home).Property(silokodi.mc.news.home.1.name))</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>482</top><width>780</width><height>48</height>
+                    <left>88</left><top>514</top><width>780</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
@@ -4453,12 +4455,12 @@
                     <visible>String.IsEmpty(Window(Home).Property(silokodi.mc.news.home))</visible>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>414</top><width>44</width><height>44</height>
+                    <left>1020</left><top>446</top><width>44</width><height>44</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.away_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>1080</left><top>410</top><width>700</width><height>52</height>
+                    <left>1080</left><top>442</top><width>700</width><height>52</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -4467,14 +4469,14 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.away.1.name))</visible>
                 <control type="label">
-                    <left>1020</left><top>482</top><width>240</width><height>48</height>
+                    <left>1020</left><top>514</top><width>240</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.news.away.1.name)]</label>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>482</top><width>560</width><height>48</height>
+                    <left>1270</left><top>514</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF09595</textcolor>
@@ -4482,7 +4484,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.news.away.1.status),out)</visible>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>482</top><width>560</width><height>48</height>
+                    <left>1270</left><top>514</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF3D3A0</textcolor>
@@ -4493,14 +4495,14 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.away.2.name))</visible>
                 <control type="label">
-                    <left>1020</left><top>542</top><width>240</width><height>48</height>
+                    <left>1020</left><top>574</top><width>240</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.news.away.2.name)]</label>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>542</top><width>560</width><height>48</height>
+                    <left>1270</left><top>574</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF09595</textcolor>
@@ -4508,7 +4510,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.news.away.2.status),out)</visible>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>542</top><width>560</width><height>48</height>
+                    <left>1270</left><top>574</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF3D3A0</textcolor>
@@ -4519,14 +4521,14 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.away.3.name))</visible>
                 <control type="label">
-                    <left>1020</left><top>602</top><width>240</width><height>48</height>
+                    <left>1020</left><top>634</top><width>240</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.news.away.3.name)]</label>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>602</top><width>560</width><height>48</height>
+                    <left>1270</left><top>634</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF09595</textcolor>
@@ -4534,7 +4536,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.news.away.3.status),out)</visible>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>602</top><width>560</width><height>48</height>
+                    <left>1270</left><top>634</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF3D3A0</textcolor>
@@ -4545,14 +4547,14 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.away.4.name))</visible>
                 <control type="label">
-                    <left>1020</left><top>662</top><width>240</width><height>48</height>
+                    <left>1020</left><top>694</top><width>240</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.news.away.4.name)]</label>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>662</top><width>560</width><height>48</height>
+                    <left>1270</left><top>694</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF09595</textcolor>
@@ -4560,7 +4562,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.news.away.4.status),out)</visible>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>662</top><width>560</width><height>48</height>
+                    <left>1270</left><top>694</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF3D3A0</textcolor>
@@ -4571,14 +4573,14 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.away.5.name))</visible>
                 <control type="label">
-                    <left>1020</left><top>722</top><width>240</width><height>48</height>
+                    <left>1020</left><top>754</top><width>240</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.news.away.5.name)]</label>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>722</top><width>560</width><height>48</height>
+                    <left>1270</left><top>754</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF09595</textcolor>
@@ -4586,7 +4588,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.news.away.5.status),out)</visible>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>722</top><width>560</width><height>48</height>
+                    <left>1270</left><top>754</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF3D3A0</textcolor>
@@ -4597,14 +4599,14 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.away.6.name))</visible>
                 <control type="label">
-                    <left>1020</left><top>782</top><width>240</width><height>48</height>
+                    <left>1020</left><top>814</top><width>240</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.news.away.6.name)]</label>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>782</top><width>560</width><height>48</height>
+                    <left>1270</left><top>814</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF09595</textcolor>
@@ -4612,7 +4614,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.news.away.6.status),out)</visible>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>782</top><width>560</width><height>48</height>
+                    <left>1270</left><top>814</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF3D3A0</textcolor>
@@ -4623,14 +4625,14 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.away.7.name))</visible>
                 <control type="label">
-                    <left>1020</left><top>842</top><width>240</width><height>48</height>
+                    <left>1020</left><top>874</top><width>240</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.news.away.7.name)]</label>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>842</top><width>560</width><height>48</height>
+                    <left>1270</left><top>874</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF09595</textcolor>
@@ -4638,7 +4640,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.news.away.7.status),out)</visible>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>842</top><width>560</width><height>48</height>
+                    <left>1270</left><top>874</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF3D3A0</textcolor>
@@ -4649,14 +4651,14 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.away.8.name))</visible>
                 <control type="label">
-                    <left>1020</left><top>902</top><width>240</width><height>48</height>
+                    <left>1020</left><top>934</top><width>240</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.news.away.8.name)]</label>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>902</top><width>560</width><height>48</height>
+                    <left>1270</left><top>934</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF09595</textcolor>
@@ -4664,7 +4666,7 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.news.away.8.status),out)</visible>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>902</top><width>560</width><height>48</height>
+                    <left>1270</left><top>934</top><width>560</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>FFF3D3A0</textcolor>
@@ -4673,7 +4675,7 @@
                 </control>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>482</top><width>780</width><height>48</height>
+                    <left>1020</left><top>514</top><width>780</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
@@ -4681,7 +4683,7 @@
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.news.away)) + String.IsEmpty(Window(Home).Property(silokodi.mc.news.away.1.name))</visible>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>482</top><width>780</width><height>48</height>
+                    <left>1020</left><top>514</top><width>780</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
@@ -4692,19 +4694,19 @@
             <control type="group">
                 <visible>String.IsEqual(Container(5810).ListItem.Label,Form)</visible>
                 <control type="image">
-                    <left>88</left><top>348</top><width>44</width><height>44</height>
+                    <left>88</left><top>380</top><width>44</width><height>44</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.home_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>148</left><top>344</top><width>700</width><height>52</height>
+                    <left>148</left><top>376</top><width>700</width><height>52</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.home)]</label>
                 </control>
                 <control type="label">
-                    <left>148</left><top>382</top><width>700</width><height>32</height>
+                    <left>148</left><top>414</top><width>700</width><height>32</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>B3EDEDED</textcolor>
@@ -4713,12 +4715,12 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.home.1.opponent))</visible>
                 <control type="image">
-                    <left>88</left><top>456</top><width>40</width><height>32</height>
+                    <left>88</left><top>488</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.1.outcome),W)</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>456</top><width>40</width><height>32</height>
+                    <left>88</left><top>488</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -4726,12 +4728,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.1.outcome),W)</visible>
                 </control>
                 <control type="image">
-                    <left>88</left><top>456</top><width>40</width><height>32</height>
+                    <left>88</left><top>488</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.1.outcome),D)</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>456</top><width>40</width><height>32</height>
+                    <left>88</left><top>488</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -4739,12 +4741,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.1.outcome),D)</visible>
                 </control>
                 <control type="image">
-                    <left>88</left><top>456</top><width>40</width><height>32</height>
+                    <left>88</left><top>488</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.1.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>456</top><width>40</width><height>32</height>
+                    <left>88</left><top>488</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -4752,33 +4754,33 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.1.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>148</left><top>444</top><width>130</width><height>56</height>
+                    <left>148</left><top>476</top><width>130</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.home.1.date)]</label>
                 </control>
                 <control type="label">
-                    <left>284</left><top>444</top><width>40</width><height>56</height>
+                    <left>284</left><top>476</top><width>40</width><height>56</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.home.1.where)]</label>
                 </control>
                 <control type="image">
-                    <left>338</left><top>452</top><width>40</width><height>40</height>
+                    <left>338</left><top>484</top><width>40</width><height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.home.1.badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>394</left><top>444</top><width>340</width><height>56</height>
+                    <left>394</left><top>476</top><width>340</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.home.1.opponent)]</label>
                 </control>
                 <control type="label">
-                    <left>740</left><top>444</top><width>140</width><height>56</height>
+                    <left>740</left><top>476</top><width>140</width><height>56</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -4788,12 +4790,12 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.home.2.opponent))</visible>
                 <control type="image">
-                    <left>88</left><top>552</top><width>40</width><height>32</height>
+                    <left>88</left><top>584</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.2.outcome),W)</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>552</top><width>40</width><height>32</height>
+                    <left>88</left><top>584</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -4801,12 +4803,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.2.outcome),W)</visible>
                 </control>
                 <control type="image">
-                    <left>88</left><top>552</top><width>40</width><height>32</height>
+                    <left>88</left><top>584</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.2.outcome),D)</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>552</top><width>40</width><height>32</height>
+                    <left>88</left><top>584</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -4814,12 +4816,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.2.outcome),D)</visible>
                 </control>
                 <control type="image">
-                    <left>88</left><top>552</top><width>40</width><height>32</height>
+                    <left>88</left><top>584</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.2.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>552</top><width>40</width><height>32</height>
+                    <left>88</left><top>584</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -4827,33 +4829,33 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.2.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>148</left><top>540</top><width>130</width><height>56</height>
+                    <left>148</left><top>572</top><width>130</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.home.2.date)]</label>
                 </control>
                 <control type="label">
-                    <left>284</left><top>540</top><width>40</width><height>56</height>
+                    <left>284</left><top>572</top><width>40</width><height>56</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.home.2.where)]</label>
                 </control>
                 <control type="image">
-                    <left>338</left><top>548</top><width>40</width><height>40</height>
+                    <left>338</left><top>580</top><width>40</width><height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.home.2.badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>394</left><top>540</top><width>340</width><height>56</height>
+                    <left>394</left><top>572</top><width>340</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.home.2.opponent)]</label>
                 </control>
                 <control type="label">
-                    <left>740</left><top>540</top><width>140</width><height>56</height>
+                    <left>740</left><top>572</top><width>140</width><height>56</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -4863,12 +4865,12 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.home.3.opponent))</visible>
                 <control type="image">
-                    <left>88</left><top>648</top><width>40</width><height>32</height>
+                    <left>88</left><top>680</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.3.outcome),W)</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>648</top><width>40</width><height>32</height>
+                    <left>88</left><top>680</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -4876,12 +4878,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.3.outcome),W)</visible>
                 </control>
                 <control type="image">
-                    <left>88</left><top>648</top><width>40</width><height>32</height>
+                    <left>88</left><top>680</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.3.outcome),D)</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>648</top><width>40</width><height>32</height>
+                    <left>88</left><top>680</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -4889,12 +4891,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.3.outcome),D)</visible>
                 </control>
                 <control type="image">
-                    <left>88</left><top>648</top><width>40</width><height>32</height>
+                    <left>88</left><top>680</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.3.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>648</top><width>40</width><height>32</height>
+                    <left>88</left><top>680</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -4902,33 +4904,33 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.3.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>148</left><top>636</top><width>130</width><height>56</height>
+                    <left>148</left><top>668</top><width>130</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.home.3.date)]</label>
                 </control>
                 <control type="label">
-                    <left>284</left><top>636</top><width>40</width><height>56</height>
+                    <left>284</left><top>668</top><width>40</width><height>56</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.home.3.where)]</label>
                 </control>
                 <control type="image">
-                    <left>338</left><top>644</top><width>40</width><height>40</height>
+                    <left>338</left><top>676</top><width>40</width><height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.home.3.badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>394</left><top>636</top><width>340</width><height>56</height>
+                    <left>394</left><top>668</top><width>340</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.home.3.opponent)]</label>
                 </control>
                 <control type="label">
-                    <left>740</left><top>636</top><width>140</width><height>56</height>
+                    <left>740</left><top>668</top><width>140</width><height>56</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -4938,12 +4940,12 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.home.4.opponent))</visible>
                 <control type="image">
-                    <left>88</left><top>744</top><width>40</width><height>32</height>
+                    <left>88</left><top>776</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.4.outcome),W)</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>744</top><width>40</width><height>32</height>
+                    <left>88</left><top>776</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -4951,12 +4953,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.4.outcome),W)</visible>
                 </control>
                 <control type="image">
-                    <left>88</left><top>744</top><width>40</width><height>32</height>
+                    <left>88</left><top>776</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.4.outcome),D)</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>744</top><width>40</width><height>32</height>
+                    <left>88</left><top>776</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -4964,12 +4966,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.4.outcome),D)</visible>
                 </control>
                 <control type="image">
-                    <left>88</left><top>744</top><width>40</width><height>32</height>
+                    <left>88</left><top>776</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.4.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>744</top><width>40</width><height>32</height>
+                    <left>88</left><top>776</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -4977,33 +4979,33 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.4.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>148</left><top>732</top><width>130</width><height>56</height>
+                    <left>148</left><top>764</top><width>130</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.home.4.date)]</label>
                 </control>
                 <control type="label">
-                    <left>284</left><top>732</top><width>40</width><height>56</height>
+                    <left>284</left><top>764</top><width>40</width><height>56</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.home.4.where)]</label>
                 </control>
                 <control type="image">
-                    <left>338</left><top>740</top><width>40</width><height>40</height>
+                    <left>338</left><top>772</top><width>40</width><height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.home.4.badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>394</left><top>732</top><width>340</width><height>56</height>
+                    <left>394</left><top>764</top><width>340</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.home.4.opponent)]</label>
                 </control>
                 <control type="label">
-                    <left>740</left><top>732</top><width>140</width><height>56</height>
+                    <left>740</left><top>764</top><width>140</width><height>56</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -5013,12 +5015,12 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.home.5.opponent))</visible>
                 <control type="image">
-                    <left>88</left><top>840</top><width>40</width><height>32</height>
+                    <left>88</left><top>872</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.5.outcome),W)</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>840</top><width>40</width><height>32</height>
+                    <left>88</left><top>872</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5026,12 +5028,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.5.outcome),W)</visible>
                 </control>
                 <control type="image">
-                    <left>88</left><top>840</top><width>40</width><height>32</height>
+                    <left>88</left><top>872</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.5.outcome),D)</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>840</top><width>40</width><height>32</height>
+                    <left>88</left><top>872</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5039,12 +5041,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.5.outcome),D)</visible>
                 </control>
                 <control type="image">
-                    <left>88</left><top>840</top><width>40</width><height>32</height>
+                    <left>88</left><top>872</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.5.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>88</left><top>840</top><width>40</width><height>32</height>
+                    <left>88</left><top>872</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5052,33 +5054,33 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.home.5.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>148</left><top>828</top><width>130</width><height>56</height>
+                    <left>148</left><top>860</top><width>130</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.home.5.date)]</label>
                 </control>
                 <control type="label">
-                    <left>284</left><top>828</top><width>40</width><height>56</height>
+                    <left>284</left><top>860</top><width>40</width><height>56</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.home.5.where)]</label>
                 </control>
                 <control type="image">
-                    <left>338</left><top>836</top><width>40</width><height>40</height>
+                    <left>338</left><top>868</top><width>40</width><height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.home.5.badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>394</left><top>828</top><width>340</width><height>56</height>
+                    <left>394</left><top>860</top><width>340</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.home.5.opponent)]</label>
                 </control>
                 <control type="label">
-                    <left>740</left><top>828</top><width>140</width><height>56</height>
+                    <left>740</left><top>860</top><width>140</width><height>56</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -5086,7 +5088,7 @@
                 </control>
                 </control>
                 <control type="label">
-                    <left>88</left><top>444</top><width>780</width><height>56</height>
+                    <left>88</left><top>476</top><width>780</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
@@ -5094,19 +5096,19 @@
                     <visible>String.IsEmpty(Window(Home).Property(silokodi.mc.form.home.1.opponent))</visible>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>348</top><width>44</width><height>44</height>
+                    <left>1020</left><top>380</top><width>44</width><height>44</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.away_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>1080</left><top>344</top><width>700</width><height>52</height>
+                    <left>1080</left><top>376</top><width>700</width><height>52</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.away)]</label>
                 </control>
                 <control type="label">
-                    <left>1080</left><top>382</top><width>700</width><height>32</height>
+                    <left>1080</left><top>414</top><width>700</width><height>32</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>B3EDEDED</textcolor>
@@ -5115,12 +5117,12 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.away.1.opponent))</visible>
                 <control type="image">
-                    <left>1020</left><top>456</top><width>40</width><height>32</height>
+                    <left>1020</left><top>488</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.1.outcome),W)</visible>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>456</top><width>40</width><height>32</height>
+                    <left>1020</left><top>488</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5128,12 +5130,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.1.outcome),W)</visible>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>456</top><width>40</width><height>32</height>
+                    <left>1020</left><top>488</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.1.outcome),D)</visible>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>456</top><width>40</width><height>32</height>
+                    <left>1020</left><top>488</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5141,12 +5143,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.1.outcome),D)</visible>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>456</top><width>40</width><height>32</height>
+                    <left>1020</left><top>488</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.1.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>456</top><width>40</width><height>32</height>
+                    <left>1020</left><top>488</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5154,33 +5156,33 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.1.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>1080</left><top>444</top><width>130</width><height>56</height>
+                    <left>1080</left><top>476</top><width>130</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.away.1.date)]</label>
                 </control>
                 <control type="label">
-                    <left>1216</left><top>444</top><width>40</width><height>56</height>
+                    <left>1216</left><top>476</top><width>40</width><height>56</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.away.1.where)]</label>
                 </control>
                 <control type="image">
-                    <left>1270</left><top>452</top><width>40</width><height>40</height>
+                    <left>1270</left><top>484</top><width>40</width><height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.away.1.badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>1326</left><top>444</top><width>340</width><height>56</height>
+                    <left>1326</left><top>476</top><width>340</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.away.1.opponent)]</label>
                 </control>
                 <control type="label">
-                    <left>1672</left><top>444</top><width>140</width><height>56</height>
+                    <left>1672</left><top>476</top><width>140</width><height>56</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -5190,12 +5192,12 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.away.2.opponent))</visible>
                 <control type="image">
-                    <left>1020</left><top>552</top><width>40</width><height>32</height>
+                    <left>1020</left><top>584</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.2.outcome),W)</visible>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>552</top><width>40</width><height>32</height>
+                    <left>1020</left><top>584</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5203,12 +5205,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.2.outcome),W)</visible>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>552</top><width>40</width><height>32</height>
+                    <left>1020</left><top>584</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.2.outcome),D)</visible>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>552</top><width>40</width><height>32</height>
+                    <left>1020</left><top>584</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5216,12 +5218,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.2.outcome),D)</visible>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>552</top><width>40</width><height>32</height>
+                    <left>1020</left><top>584</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.2.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>552</top><width>40</width><height>32</height>
+                    <left>1020</left><top>584</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5229,33 +5231,33 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.2.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>1080</left><top>540</top><width>130</width><height>56</height>
+                    <left>1080</left><top>572</top><width>130</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.away.2.date)]</label>
                 </control>
                 <control type="label">
-                    <left>1216</left><top>540</top><width>40</width><height>56</height>
+                    <left>1216</left><top>572</top><width>40</width><height>56</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.away.2.where)]</label>
                 </control>
                 <control type="image">
-                    <left>1270</left><top>548</top><width>40</width><height>40</height>
+                    <left>1270</left><top>580</top><width>40</width><height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.away.2.badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>1326</left><top>540</top><width>340</width><height>56</height>
+                    <left>1326</left><top>572</top><width>340</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.away.2.opponent)]</label>
                 </control>
                 <control type="label">
-                    <left>1672</left><top>540</top><width>140</width><height>56</height>
+                    <left>1672</left><top>572</top><width>140</width><height>56</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -5265,12 +5267,12 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.away.3.opponent))</visible>
                 <control type="image">
-                    <left>1020</left><top>648</top><width>40</width><height>32</height>
+                    <left>1020</left><top>680</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.3.outcome),W)</visible>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>648</top><width>40</width><height>32</height>
+                    <left>1020</left><top>680</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5278,12 +5280,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.3.outcome),W)</visible>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>648</top><width>40</width><height>32</height>
+                    <left>1020</left><top>680</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.3.outcome),D)</visible>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>648</top><width>40</width><height>32</height>
+                    <left>1020</left><top>680</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5291,12 +5293,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.3.outcome),D)</visible>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>648</top><width>40</width><height>32</height>
+                    <left>1020</left><top>680</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.3.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>648</top><width>40</width><height>32</height>
+                    <left>1020</left><top>680</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5304,33 +5306,33 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.3.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>1080</left><top>636</top><width>130</width><height>56</height>
+                    <left>1080</left><top>668</top><width>130</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.away.3.date)]</label>
                 </control>
                 <control type="label">
-                    <left>1216</left><top>636</top><width>40</width><height>56</height>
+                    <left>1216</left><top>668</top><width>40</width><height>56</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.away.3.where)]</label>
                 </control>
                 <control type="image">
-                    <left>1270</left><top>644</top><width>40</width><height>40</height>
+                    <left>1270</left><top>676</top><width>40</width><height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.away.3.badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>1326</left><top>636</top><width>340</width><height>56</height>
+                    <left>1326</left><top>668</top><width>340</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.away.3.opponent)]</label>
                 </control>
                 <control type="label">
-                    <left>1672</left><top>636</top><width>140</width><height>56</height>
+                    <left>1672</left><top>668</top><width>140</width><height>56</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -5340,12 +5342,12 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.away.4.opponent))</visible>
                 <control type="image">
-                    <left>1020</left><top>744</top><width>40</width><height>32</height>
+                    <left>1020</left><top>776</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.4.outcome),W)</visible>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>744</top><width>40</width><height>32</height>
+                    <left>1020</left><top>776</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5353,12 +5355,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.4.outcome),W)</visible>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>744</top><width>40</width><height>32</height>
+                    <left>1020</left><top>776</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.4.outcome),D)</visible>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>744</top><width>40</width><height>32</height>
+                    <left>1020</left><top>776</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5366,12 +5368,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.4.outcome),D)</visible>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>744</top><width>40</width><height>32</height>
+                    <left>1020</left><top>776</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.4.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>744</top><width>40</width><height>32</height>
+                    <left>1020</left><top>776</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5379,33 +5381,33 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.4.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>1080</left><top>732</top><width>130</width><height>56</height>
+                    <left>1080</left><top>764</top><width>130</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.away.4.date)]</label>
                 </control>
                 <control type="label">
-                    <left>1216</left><top>732</top><width>40</width><height>56</height>
+                    <left>1216</left><top>764</top><width>40</width><height>56</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.away.4.where)]</label>
                 </control>
                 <control type="image">
-                    <left>1270</left><top>740</top><width>40</width><height>40</height>
+                    <left>1270</left><top>772</top><width>40</width><height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.away.4.badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>1326</left><top>732</top><width>340</width><height>56</height>
+                    <left>1326</left><top>764</top><width>340</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.away.4.opponent)]</label>
                 </control>
                 <control type="label">
-                    <left>1672</left><top>732</top><width>140</width><height>56</height>
+                    <left>1672</left><top>764</top><width>140</width><height>56</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -5415,12 +5417,12 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.form.away.5.opponent))</visible>
                 <control type="image">
-                    <left>1020</left><top>840</top><width>40</width><height>32</height>
+                    <left>1020</left><top>872</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF2E9E5B">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.5.outcome),W)</visible>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>840</top><width>40</width><height>32</height>
+                    <left>1020</left><top>872</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5428,12 +5430,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.5.outcome),W)</visible>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>840</top><width>40</width><height>32</height>
+                    <left>1020</left><top>872</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FF7A8394">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.5.outcome),D)</visible>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>840</top><width>40</width><height>32</height>
+                    <left>1020</left><top>872</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5441,12 +5443,12 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.5.outcome),D)</visible>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>840</top><width>40</width><height>32</height>
+                    <left>1020</left><top>872</top><width>40</width><height>32</height>
                     <texture border="8" colordiffuse="FFE0262F">silo/badge_solid.png</texture>
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.5.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>840</top><width>40</width><height>32</height>
+                    <left>1020</left><top>872</top><width>40</width><height>32</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_badge</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -5454,33 +5456,33 @@
                     <visible>String.IsEqual(Window(Home).Property(silokodi.mc.form.away.5.outcome),L)</visible>
                 </control>
                 <control type="label">
-                    <left>1080</left><top>828</top><width>130</width><height>56</height>
+                    <left>1080</left><top>860</top><width>130</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.away.5.date)]</label>
                 </control>
                 <control type="label">
-                    <left>1216</left><top>828</top><width>40</width><height>56</height>
+                    <left>1216</left><top>860</top><width>40</width><height>56</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.away.5.where)]</label>
                 </control>
                 <control type="image">
-                    <left>1270</left><top>836</top><width>40</width><height>40</height>
+                    <left>1270</left><top>868</top><width>40</width><height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.form.away.5.badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>1326</left><top>828</top><width>340</width><height>56</height>
+                    <left>1326</left><top>860</top><width>340</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.form.away.5.opponent)]</label>
                 </control>
                 <control type="label">
-                    <left>1672</left><top>828</top><width>140</width><height>56</height>
+                    <left>1672</left><top>860</top><width>140</width><height>56</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -5488,7 +5490,7 @@
                 </control>
                 </control>
                 <control type="label">
-                    <left>1020</left><top>444</top><width>780</width><height>56</height>
+                    <left>1020</left><top>476</top><width>780</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
@@ -5499,7 +5501,7 @@
             <control type="group">
                 <visible>String.IsEqual(Container(5810).ListItem.Label,Head to head)</visible>
                 <control type="label">
-                    <left>88</left><top>344</top><width>1744</width><height>48</height>
+                    <left>88</left><top>376</top><width>1744</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
@@ -5508,42 +5510,42 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.h2h.1.score))</visible>
                 <control type="image">
-                    <left>88</left><top>416</top><width>1744</width><height>72</height>
+                    <left>88</left><top>448</top><width>1744</width><height>72</height>
                     <texture border="20" colordiffuse="SkylineSportsTile">silo/pill_20.png</texture>
                 </control>
                 <control type="label">
-                    <left>116</left><top>416</top><width>400</width><height>72</height>
+                    <left>116</left><top>448</top><width>400</width><height>72</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.h2h.1.line)]</label>
                 </control>
                 <control type="label">
-                    <left>440</left><top>416</top><width>400</width><height>72</height>
+                    <left>440</left><top>448</top><width>400</width><height>72</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.h2h.1.home)]</label>
                 </control>
                 <control type="image">
-                    <left>856</left><top>430</top><width>44</width><height>44</height>
+                    <left>856</left><top>462</top><width>44</width><height>44</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.1.home_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>900</left><top>416</top><width>120</width><height>72</height>
+                    <left>900</left><top>448</top><width>120</width><height>72</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.h2h.1.score)]</label>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>430</top><width>44</width><height>44</height>
+                    <left>1020</left><top>462</top><width>44</width><height>44</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.1.away_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>1080</left><top>416</top><width>420</width><height>72</height>
+                    <left>1080</left><top>448</top><width>420</width><height>72</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -5553,42 +5555,42 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.h2h.2.score))</visible>
                 <control type="image">
-                    <left>88</left><top>516</top><width>1744</width><height>72</height>
+                    <left>88</left><top>548</top><width>1744</width><height>72</height>
                     <texture border="20" colordiffuse="SkylineSportsTile">silo/pill_20.png</texture>
                 </control>
                 <control type="label">
-                    <left>116</left><top>516</top><width>400</width><height>72</height>
+                    <left>116</left><top>548</top><width>400</width><height>72</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.h2h.2.line)]</label>
                 </control>
                 <control type="label">
-                    <left>440</left><top>516</top><width>400</width><height>72</height>
+                    <left>440</left><top>548</top><width>400</width><height>72</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.h2h.2.home)]</label>
                 </control>
                 <control type="image">
-                    <left>856</left><top>530</top><width>44</width><height>44</height>
+                    <left>856</left><top>562</top><width>44</width><height>44</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.2.home_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>900</left><top>516</top><width>120</width><height>72</height>
+                    <left>900</left><top>548</top><width>120</width><height>72</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.h2h.2.score)]</label>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>530</top><width>44</width><height>44</height>
+                    <left>1020</left><top>562</top><width>44</width><height>44</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.2.away_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>1080</left><top>516</top><width>420</width><height>72</height>
+                    <left>1080</left><top>548</top><width>420</width><height>72</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -5598,42 +5600,42 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.h2h.3.score))</visible>
                 <control type="image">
-                    <left>88</left><top>616</top><width>1744</width><height>72</height>
+                    <left>88</left><top>648</top><width>1744</width><height>72</height>
                     <texture border="20" colordiffuse="SkylineSportsTile">silo/pill_20.png</texture>
                 </control>
                 <control type="label">
-                    <left>116</left><top>616</top><width>400</width><height>72</height>
+                    <left>116</left><top>648</top><width>400</width><height>72</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.h2h.3.line)]</label>
                 </control>
                 <control type="label">
-                    <left>440</left><top>616</top><width>400</width><height>72</height>
+                    <left>440</left><top>648</top><width>400</width><height>72</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.h2h.3.home)]</label>
                 </control>
                 <control type="image">
-                    <left>856</left><top>630</top><width>44</width><height>44</height>
+                    <left>856</left><top>662</top><width>44</width><height>44</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.3.home_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>900</left><top>616</top><width>120</width><height>72</height>
+                    <left>900</left><top>648</top><width>120</width><height>72</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.h2h.3.score)]</label>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>630</top><width>44</width><height>44</height>
+                    <left>1020</left><top>662</top><width>44</width><height>44</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.3.away_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>1080</left><top>616</top><width>420</width><height>72</height>
+                    <left>1080</left><top>648</top><width>420</width><height>72</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -5643,42 +5645,42 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.h2h.4.score))</visible>
                 <control type="image">
-                    <left>88</left><top>716</top><width>1744</width><height>72</height>
+                    <left>88</left><top>748</top><width>1744</width><height>72</height>
                     <texture border="20" colordiffuse="SkylineSportsTile">silo/pill_20.png</texture>
                 </control>
                 <control type="label">
-                    <left>116</left><top>716</top><width>400</width><height>72</height>
+                    <left>116</left><top>748</top><width>400</width><height>72</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.h2h.4.line)]</label>
                 </control>
                 <control type="label">
-                    <left>440</left><top>716</top><width>400</width><height>72</height>
+                    <left>440</left><top>748</top><width>400</width><height>72</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.h2h.4.home)]</label>
                 </control>
                 <control type="image">
-                    <left>856</left><top>730</top><width>44</width><height>44</height>
+                    <left>856</left><top>762</top><width>44</width><height>44</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.4.home_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>900</left><top>716</top><width>120</width><height>72</height>
+                    <left>900</left><top>748</top><width>120</width><height>72</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.h2h.4.score)]</label>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>730</top><width>44</width><height>44</height>
+                    <left>1020</left><top>762</top><width>44</width><height>44</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.4.away_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>1080</left><top>716</top><width>420</width><height>72</height>
+                    <left>1080</left><top>748</top><width>420</width><height>72</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -5688,42 +5690,42 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.h2h.5.score))</visible>
                 <control type="image">
-                    <left>88</left><top>816</top><width>1744</width><height>72</height>
+                    <left>88</left><top>848</top><width>1744</width><height>72</height>
                     <texture border="20" colordiffuse="SkylineSportsTile">silo/pill_20.png</texture>
                 </control>
                 <control type="label">
-                    <left>116</left><top>816</top><width>400</width><height>72</height>
+                    <left>116</left><top>848</top><width>400</width><height>72</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.h2h.5.line)]</label>
                 </control>
                 <control type="label">
-                    <left>440</left><top>816</top><width>400</width><height>72</height>
+                    <left>440</left><top>848</top><width>400</width><height>72</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.h2h.5.home)]</label>
                 </control>
                 <control type="image">
-                    <left>856</left><top>830</top><width>44</width><height>44</height>
+                    <left>856</left><top>862</top><width>44</width><height>44</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.5.home_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>900</left><top>816</top><width>120</width><height>72</height>
+                    <left>900</left><top>848</top><width>120</width><height>72</height>
                     <align>center</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.h2h.5.score)]</label>
                 </control>
                 <control type="image">
-                    <left>1020</left><top>830</top><width>44</width><height>44</height>
+                    <left>1020</left><top>862</top><width>44</width><height>44</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.h2h.5.away_badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>1080</left><top>816</top><width>420</width><height>72</height>
+                    <left>1080</left><top>848</top><width>420</width><height>72</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -5731,7 +5733,7 @@
                 </control>
                 </control>
                 <control type="label">
-                    <left>88</left><top>416</top><width>1744</width><height>56</height>
+                    <left>88</left><top>448</top><width>1744</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
@@ -5742,49 +5744,49 @@
             <control type="group">
                 <visible>String.IsEqual(Container(5810).ListItem.Label,Table)</visible>
                 <control type="label">
-                    <left>510</left><top>344</top><width>500</width><height>48</height>
+                    <left>510</left><top>376</top><width>500</width><height>48</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl)]</label>
                 </control>
                 <control type="label">
-                    <left>1030</left><top>344</top><width>80</width><height>48</height>
+                    <left>1030</left><top>376</top><width>80</width><height>48</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>P</label>
                 </control>
                 <control type="label">
-                    <left>1110</left><top>344</top><width>80</width><height>48</height>
+                    <left>1110</left><top>376</top><width>80</width><height>48</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>W</label>
                 </control>
                 <control type="label">
-                    <left>1190</left><top>344</top><width>80</width><height>48</height>
+                    <left>1190</left><top>376</top><width>80</width><height>48</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>D</label>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>344</top><width>80</width><height>48</height>
+                    <left>1270</left><top>376</top><width>80</width><height>48</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>L</label>
                 </control>
                 <control type="label">
-                    <left>1350</left><top>344</top><width>100</width><height>48</height>
+                    <left>1350</left><top>376</top><width>100</width><height>48</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>GD</label>
                 </control>
                 <control type="label">
-                    <left>1450</left><top>344</top><width>100</width><height>48</height>
+                    <left>1450</left><top>376</top><width>100</width><height>48</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_card_sub</font>
                     <textcolor>B3EDEDED</textcolor>
@@ -5793,66 +5795,66 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.1.name))</visible>
                 <control type="image">
-                    <left>370</left><top>410</top><width>1180</width><height>56</height>
+                    <left>370</left><top>442</top><width>1180</width><height>56</height>
                     <texture border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texture>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.1.mine))</visible>
                 </control>
                 <control type="label">
-                    <left>370</left><top>408</top><width>60</width><height>60</height>
+                    <left>370</left><top>440</top><width>60</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.1.rank)]</label>
                 </control>
                 <control type="image">
-                    <left>454</left><top>418</top><width>40</width><height>40</height>
+                    <left>454</left><top>450</top><width>40</width><height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.tbl.1.badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>510</left><top>408</top><width>500</width><height>60</height>
+                    <left>510</left><top>440</top><width>500</width><height>60</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.1.name)]</label>
                 </control>
                 <control type="label">
-                    <left>1030</left><top>408</top><width>80</width><height>60</height>
+                    <left>1030</left><top>440</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.1.played)]</label>
                 </control>
                 <control type="label">
-                    <left>1110</left><top>408</top><width>80</width><height>60</height>
+                    <left>1110</left><top>440</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.1.won)]</label>
                 </control>
                 <control type="label">
-                    <left>1190</left><top>408</top><width>80</width><height>60</height>
+                    <left>1190</left><top>440</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.1.drawn)]</label>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>408</top><width>80</width><height>60</height>
+                    <left>1270</left><top>440</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.1.lost)]</label>
                 </control>
                 <control type="label">
-                    <left>1350</left><top>408</top><width>100</width><height>60</height>
+                    <left>1350</left><top>440</top><width>100</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.1.gd)]</label>
                 </control>
                 <control type="label">
-                    <left>1450</left><top>408</top><width>100</width><height>60</height>
+                    <left>1450</left><top>440</top><width>100</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -5862,66 +5864,66 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.2.name))</visible>
                 <control type="image">
-                    <left>370</left><top>494</top><width>1180</width><height>56</height>
+                    <left>370</left><top>526</top><width>1180</width><height>56</height>
                     <texture border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texture>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.2.mine))</visible>
                 </control>
                 <control type="label">
-                    <left>370</left><top>492</top><width>60</width><height>60</height>
+                    <left>370</left><top>524</top><width>60</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.2.rank)]</label>
                 </control>
                 <control type="image">
-                    <left>454</left><top>502</top><width>40</width><height>40</height>
+                    <left>454</left><top>534</top><width>40</width><height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.tbl.2.badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>510</left><top>492</top><width>500</width><height>60</height>
+                    <left>510</left><top>524</top><width>500</width><height>60</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.2.name)]</label>
                 </control>
                 <control type="label">
-                    <left>1030</left><top>492</top><width>80</width><height>60</height>
+                    <left>1030</left><top>524</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.2.played)]</label>
                 </control>
                 <control type="label">
-                    <left>1110</left><top>492</top><width>80</width><height>60</height>
+                    <left>1110</left><top>524</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.2.won)]</label>
                 </control>
                 <control type="label">
-                    <left>1190</left><top>492</top><width>80</width><height>60</height>
+                    <left>1190</left><top>524</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.2.drawn)]</label>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>492</top><width>80</width><height>60</height>
+                    <left>1270</left><top>524</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.2.lost)]</label>
                 </control>
                 <control type="label">
-                    <left>1350</left><top>492</top><width>100</width><height>60</height>
+                    <left>1350</left><top>524</top><width>100</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.2.gd)]</label>
                 </control>
                 <control type="label">
-                    <left>1450</left><top>492</top><width>100</width><height>60</height>
+                    <left>1450</left><top>524</top><width>100</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -5931,66 +5933,66 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.3.name))</visible>
                 <control type="image">
-                    <left>370</left><top>578</top><width>1180</width><height>56</height>
+                    <left>370</left><top>610</top><width>1180</width><height>56</height>
                     <texture border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texture>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.3.mine))</visible>
                 </control>
                 <control type="label">
-                    <left>370</left><top>576</top><width>60</width><height>60</height>
+                    <left>370</left><top>608</top><width>60</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.3.rank)]</label>
                 </control>
                 <control type="image">
-                    <left>454</left><top>586</top><width>40</width><height>40</height>
+                    <left>454</left><top>618</top><width>40</width><height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.tbl.3.badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>510</left><top>576</top><width>500</width><height>60</height>
+                    <left>510</left><top>608</top><width>500</width><height>60</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.3.name)]</label>
                 </control>
                 <control type="label">
-                    <left>1030</left><top>576</top><width>80</width><height>60</height>
+                    <left>1030</left><top>608</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.3.played)]</label>
                 </control>
                 <control type="label">
-                    <left>1110</left><top>576</top><width>80</width><height>60</height>
+                    <left>1110</left><top>608</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.3.won)]</label>
                 </control>
                 <control type="label">
-                    <left>1190</left><top>576</top><width>80</width><height>60</height>
+                    <left>1190</left><top>608</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.3.drawn)]</label>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>576</top><width>80</width><height>60</height>
+                    <left>1270</left><top>608</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.3.lost)]</label>
                 </control>
                 <control type="label">
-                    <left>1350</left><top>576</top><width>100</width><height>60</height>
+                    <left>1350</left><top>608</top><width>100</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.3.gd)]</label>
                 </control>
                 <control type="label">
-                    <left>1450</left><top>576</top><width>100</width><height>60</height>
+                    <left>1450</left><top>608</top><width>100</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -6000,66 +6002,66 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.4.name))</visible>
                 <control type="image">
-                    <left>370</left><top>662</top><width>1180</width><height>56</height>
+                    <left>370</left><top>694</top><width>1180</width><height>56</height>
                     <texture border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texture>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.4.mine))</visible>
                 </control>
                 <control type="label">
-                    <left>370</left><top>660</top><width>60</width><height>60</height>
+                    <left>370</left><top>692</top><width>60</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.4.rank)]</label>
                 </control>
                 <control type="image">
-                    <left>454</left><top>670</top><width>40</width><height>40</height>
+                    <left>454</left><top>702</top><width>40</width><height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.tbl.4.badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>510</left><top>660</top><width>500</width><height>60</height>
+                    <left>510</left><top>692</top><width>500</width><height>60</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.4.name)]</label>
                 </control>
                 <control type="label">
-                    <left>1030</left><top>660</top><width>80</width><height>60</height>
+                    <left>1030</left><top>692</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.4.played)]</label>
                 </control>
                 <control type="label">
-                    <left>1110</left><top>660</top><width>80</width><height>60</height>
+                    <left>1110</left><top>692</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.4.won)]</label>
                 </control>
                 <control type="label">
-                    <left>1190</left><top>660</top><width>80</width><height>60</height>
+                    <left>1190</left><top>692</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.4.drawn)]</label>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>660</top><width>80</width><height>60</height>
+                    <left>1270</left><top>692</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.4.lost)]</label>
                 </control>
                 <control type="label">
-                    <left>1350</left><top>660</top><width>100</width><height>60</height>
+                    <left>1350</left><top>692</top><width>100</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.4.gd)]</label>
                 </control>
                 <control type="label">
-                    <left>1450</left><top>660</top><width>100</width><height>60</height>
+                    <left>1450</left><top>692</top><width>100</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -6069,66 +6071,66 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.5.name))</visible>
                 <control type="image">
-                    <left>370</left><top>746</top><width>1180</width><height>56</height>
+                    <left>370</left><top>778</top><width>1180</width><height>56</height>
                     <texture border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texture>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.5.mine))</visible>
                 </control>
                 <control type="label">
-                    <left>370</left><top>744</top><width>60</width><height>60</height>
+                    <left>370</left><top>776</top><width>60</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.5.rank)]</label>
                 </control>
                 <control type="image">
-                    <left>454</left><top>754</top><width>40</width><height>40</height>
+                    <left>454</left><top>786</top><width>40</width><height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.tbl.5.badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>510</left><top>744</top><width>500</width><height>60</height>
+                    <left>510</left><top>776</top><width>500</width><height>60</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.5.name)]</label>
                 </control>
                 <control type="label">
-                    <left>1030</left><top>744</top><width>80</width><height>60</height>
+                    <left>1030</left><top>776</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.5.played)]</label>
                 </control>
                 <control type="label">
-                    <left>1110</left><top>744</top><width>80</width><height>60</height>
+                    <left>1110</left><top>776</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.5.won)]</label>
                 </control>
                 <control type="label">
-                    <left>1190</left><top>744</top><width>80</width><height>60</height>
+                    <left>1190</left><top>776</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.5.drawn)]</label>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>744</top><width>80</width><height>60</height>
+                    <left>1270</left><top>776</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.5.lost)]</label>
                 </control>
                 <control type="label">
-                    <left>1350</left><top>744</top><width>100</width><height>60</height>
+                    <left>1350</left><top>776</top><width>100</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.5.gd)]</label>
                 </control>
                 <control type="label">
-                    <left>1450</left><top>744</top><width>100</width><height>60</height>
+                    <left>1450</left><top>776</top><width>100</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -6138,66 +6140,66 @@
                 <control type="group">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.6.name))</visible>
                 <control type="image">
-                    <left>370</left><top>830</top><width>1180</width><height>56</height>
+                    <left>370</left><top>862</top><width>1180</width><height>56</height>
                     <texture border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texture>
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.mc.tbl.6.mine))</visible>
                 </control>
                 <control type="label">
-                    <left>370</left><top>828</top><width>60</width><height>60</height>
+                    <left>370</left><top>860</top><width>60</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.6.rank)]</label>
                 </control>
                 <control type="image">
-                    <left>454</left><top>838</top><width>40</width><height>40</height>
+                    <left>454</left><top>870</top><width>40</width><height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture background="true">$INFO[Window(Home).Property(silokodi.mc.tbl.6.badge)]</texture>
                 </control>
                 <control type="label">
-                    <left>510</left><top>828</top><width>500</width><height>60</height>
+                    <left>510</left><top>860</top><width>500</width><height>60</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.6.name)]</label>
                 </control>
                 <control type="label">
-                    <left>1030</left><top>828</top><width>80</width><height>60</height>
+                    <left>1030</left><top>860</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.6.played)]</label>
                 </control>
                 <control type="label">
-                    <left>1110</left><top>828</top><width>80</width><height>60</height>
+                    <left>1110</left><top>860</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.6.won)]</label>
                 </control>
                 <control type="label">
-                    <left>1190</left><top>828</top><width>80</width><height>60</height>
+                    <left>1190</left><top>860</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.6.drawn)]</label>
                 </control>
                 <control type="label">
-                    <left>1270</left><top>828</top><width>80</width><height>60</height>
+                    <left>1270</left><top>860</top><width>80</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.6.lost)]</label>
                 </control>
                 <control type="label">
-                    <left>1350</left><top>828</top><width>100</width><height>60</height>
+                    <left>1350</left><top>860</top><width>100</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>
                     <label>$INFO[Window(Home).Property(silokodi.mc.tbl.6.gd)]</label>
                 </control>
                 <control type="label">
-                    <left>1450</left><top>828</top><width>100</width><height>60</height>
+                    <left>1450</left><top>860</top><width>100</width><height>60</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
@@ -6205,7 +6207,7 @@
                 </control>
                 </control>
                 <control type="label">
-                    <left>88</left><top>408</top><width>1744</width><height>56</height>
+                    <left>88</left><top>440</top><width>1744</width><height>56</height>
                     <align>left</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>B3EDEDED</textcolor>

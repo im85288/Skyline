@@ -60,6 +60,7 @@
             <left>82</left><top>252</top>
             <width>1620</width><height>828</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <visible>String.IsEmpty(Window(Home).Property(silo.browse.list)) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]</visible>
             <onright>SetFocus(60,$VAR[SiloBrowseLetterAt],absolute)</onright>
             <onleft>noop</onleft>
@@ -67,8 +68,8 @@
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <!-- Details, not Kodi's play or open (KodiConnectForSilo's info page, else Kodi's). -->
             <!-- A box set's card opens the box set (KodiConnectForSilo's page for Kodi's movie set). -->
-            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
-            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
             <onclick condition="!System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
             <itemlayout width="270" height="485">
                 <control type="group">
@@ -79,16 +80,23 @@
                 </control>
                 <!-- The rating is in Silo's poster art itself (top left). -->
                 <!-- Watched: Silo's frosted disc with a white tick, top right. -->
+                <control type="progress">
+                    <left>22</left><top>369</top><width>214</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="image">
                     <left>6</left><top>6</top>
                     <width>246</width><height>369</height>
                     <texture diffuse="silo/card_poster_mask.png" colordiffuse="99000000">colors/white.png</texture>
-                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]</visible>
+                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]</visible>
                     <animation effect="fade" time="160">VisibleChange</animation>
                 </control>
                 <control type="group">
                     <left>202</left><top>16</top>
-                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
                     <control type="image">
                         <width>40</width><height>40</height>
                         <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
@@ -226,7 +234,7 @@
                 </control>
                 <control type="group">
                     <left>6</left><top>6</top>
-                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] | String.IsEqual(ListItem.DBType,set)</visible>
+                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
@@ -286,16 +294,23 @@
                         <texture colordiffuse="33FFFFFF">silo/card_poster_rim.png</texture>
                     </control>
                 </control>
+                <control type="progress">
+                    <left>22</left><top>369</top><width>214</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="image">
                     <left>6</left><top>6</top>
                     <width>246</width><height>369</height>
                     <texture diffuse="silo/card_poster_mask.png" colordiffuse="99000000">colors/white.png</texture>
-                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]] + !Control.HasFocus(50)</visible>
+                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]] + !Control.HasFocus(50)</visible>
                     <animation effect="fade" time="160">VisibleChange</animation>
                 </control>
                 <control type="group">
                     <left>202</left><top>16</top>
-                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
                     <control type="image">
                         <width>40</width><height>40</height>
                         <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
@@ -433,7 +448,7 @@
                 </control>
                 <control type="group">
                     <left>6</left><top>6</top>
-                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] | String.IsEqual(ListItem.DBType,set)</visible>
+                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
@@ -478,6 +493,7 @@
             <left>82</left><top>496</top>
             <width>1624</width><height>584</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <visible>String.IsEmpty(Window(Home).Property(silo.browse.list)) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]</visible>
             <onright>SetFocus(60,$VAR[SiloBrowseLetterAt],absolute)</onright>
             <onleft>noop</onleft>
@@ -485,8 +501,8 @@
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <!-- Details, not Kodi's play or open (KodiConnectForSilo's info page, else Kodi's). -->
             <!-- A box set's card opens the box set (KodiConnectForSilo's page for Kodi's movie set). -->
-            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
-            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
             <onclick condition="!System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
             <itemlayout width="203" height="288">
                 <control type="group">
@@ -495,16 +511,23 @@
                     <aspectratio>scale</aspectratio>
                     <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$VAR[SiloLibraryPoster]</texture>
                 </control>
+                <control type="progress">
+                    <left>22</left><top>268</top><width>147</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="image">
                     <left>6</left><top>6</top>
                     <width>179</width><height>268</height>
                     <texture diffuse="silo/card_poster_mask.png" colordiffuse="99000000">colors/white.png</texture>
-                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]</visible>
+                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]</visible>
                     <animation effect="fade" time="160">VisibleChange</animation>
                 </control>
                 <control type="group">
                     <left>135</left><top>16</top>
-                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
                     <control type="image">
                         <width>40</width><height>40</height>
                         <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
@@ -642,7 +665,7 @@
                 </control>
                 <control type="group">
                     <left>6</left><top>6</top>
-                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] | String.IsEqual(ListItem.DBType,set)</visible>
+                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
@@ -688,16 +711,23 @@
                         <texture colordiffuse="33FFFFFF">silo/card_poster_rim.png</texture>
                     </control>
                 </control>
+                <control type="progress">
+                    <left>22</left><top>268</top><width>147</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="image">
                     <left>6</left><top>6</top>
                     <width>179</width><height>268</height>
                     <texture diffuse="silo/card_poster_mask.png" colordiffuse="99000000">colors/white.png</texture>
-                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]] + !Control.HasFocus(57)</visible>
+                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]] + !Control.HasFocus(57)</visible>
                     <animation effect="fade" time="160">VisibleChange</animation>
                 </control>
                 <control type="group">
                     <left>135</left><top>16</top>
-                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
                     <control type="image">
                         <width>40</width><height>40</height>
                         <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
@@ -835,7 +865,7 @@
                 </control>
                 <control type="group">
                     <left>6</left><top>6</top>
-                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] | String.IsEqual(ListItem.DBType,set)</visible>
+                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
@@ -978,7 +1008,7 @@
                 <left>88</left><top>236</top><width>760</width><height>130</height>
                 <aspectratio align="left" aligny="bottom">keep</aspectratio>
                 <texture background="true">$INFO[Container(57).ListItem.Art(clearlogo)]</texture>
-                <visible>![Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
+                <visible>![Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]</visible>
             </control>
             <control type="label">
                 <left>88</left><top>236</top><width>760</width><height>130</height>
@@ -986,9 +1016,9 @@
                 <font>silo_osd_title</font>
                 <textcolor>FFEDEDED</textcolor>
                 <label>$INFO[Container(57).ListItem.Label]</label>
-                <visible>String.IsEmpty(Container(57).ListItem.Art(clearlogo)) + ![Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
+                <visible>String.IsEmpty(Container(57).ListItem.Art(clearlogo)) + ![Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]</visible>
             </control>
-            <!-- A box set: its name, "Box set · 8 films · 2001 – 2011" and overview
+            <!-- A box set: its name, "Box set · 8 movies · 2001 – 2011" and overview
                  (KodiConnectForSilo's set art), as Silo's box set page. -->
             <control type="label">
                 <left>88</left><top>236</top><width>1200</width><height>130</height>
@@ -996,7 +1026,7 @@
                 <font>silo_osd_title</font>
                 <textcolor>FFEDEDED</textcolor>
                 <label>$INFO[Container(57).ListItem.Set]</label>
-                <visible>[Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
+                <visible>[Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]</visible>
             </control>
             <control type="label">
                 <left>88</left><top>378</top><width>1100</width><height>40</height>
@@ -1004,17 +1034,17 @@
                 <font>silo_meta</font>
                 <textcolor>BFEDEDED</textcolor>
                 <label>Box set$INFO[Container(57).ListItem.Art(set.silocount),  ·  ,]$INFO[Container(57).ListItem.Art(set.siloyears),  ·  ,]</label>
-                <visible>[Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
+                <visible>[Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]</visible>
             </control>
             <control type="textbox">
                 <left>88</left><top>424</top><width>960</width><height>62</height>
                 <font>silo_detail</font>
                 <textcolor>FFEDEDED</textcolor>
                 <label>$INFO[Container(57).ListItem.Art(set.silooverview)]</label>
-                <visible>[Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
+                <visible>[Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]</visible>
             </control>
             <control type="grouplist">
-                <visible>![Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
+                <visible>![Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]</visible>
                 <left>88</left><top>378</top><width>1100</width><height>40</height>
                 <orientation>horizontal</orientation>
                 <usecontrolcoords>true</usecontrolcoords>
@@ -1075,7 +1105,7 @@
                 <font>silo_detail</font>
                 <textcolor>BFEDEDED</textcolor>
                 <label>$INFO[Container(57).ListItem.Plot]</label>
-                <visible>![Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
+                <visible>![Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]</visible>
             </control>
         </control>
         <!-- The list view's details: the focused title's poster and facts (a
@@ -1100,7 +1130,7 @@
                 <left>1230</left><top>252</top><width>482</width><height>140</height>
                 <aspectratio align="left" aligny="bottom">keep</aspectratio>
                 <texture background="true">$INFO[Container(58).ListItem.Art(clearlogo)]</texture>
-                <visible>![Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
+                <visible>![Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]</visible>
             </control>
             <control type="label">
                 <left>1230</left><top>252</top><width>482</width><height>140</height>
@@ -1108,9 +1138,9 @@
                 <font>silo_osd_title</font>
                 <textcolor>FFEDEDED</textcolor>
                 <label>$INFO[Container(58).ListItem.Label]</label>
-                <visible>String.IsEmpty(Container(58).ListItem.Art(clearlogo)) + ![Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
+                <visible>String.IsEmpty(Container(58).ListItem.Art(clearlogo)) + ![Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]</visible>
             </control>
-            <!-- A box set: its name, "Box set · 8 films · 2001 – 2011" and overview
+            <!-- A box set: its name, "Box set · 8 movies · 2001 – 2011" and overview
                  (KodiConnectForSilo's set art), as Silo's box set page. -->
             <control type="label">
                 <left>1230</left><top>252</top><width>482</width><height>140</height>
@@ -1118,24 +1148,24 @@
                 <font>silo_osd_title</font>
                 <textcolor>FFEDEDED</textcolor>
                 <label>$INFO[Container(58).ListItem.Set]</label>
-                <visible>[Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
+                <visible>[Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]</visible>
             </control>
             <control type="label">
                 <left>1230</left><top>408</top><width>482</width><height>40</height>
                 <font>silo_meta</font>
                 <textcolor>BFEDEDED</textcolor>
                 <label>Box set$INFO[Container(58).ListItem.Art(set.silocount),  ·  ,]$INFO[Container(58).ListItem.Art(set.siloyears),  ·  ,]</label>
-                <visible>[Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
+                <visible>[Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]</visible>
             </control>
             <control type="textbox">
                 <left>900</left><top>732</top><width>812</width><height>260</height>
                 <font>silo_detail</font>
                 <textcolor>BFEDEDED</textcolor>
                 <label>$INFO[Container(58).ListItem.Art(set.silooverview)]</label>
-                <visible>[Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
+                <visible>[Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]</visible>
             </control>
             <control type="group">
-                <visible>![Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]</visible>
+                <visible>![Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]</visible>
                 <control type="label">
                     <left>1230</left><top>408</top><width>482</width><height>40</height>
                     <font>silo_meta</font>
@@ -1214,20 +1244,30 @@
         <control type="list" id="58">
             <left>82</left><top>252</top><width>780</width><height>804</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <visible>String.IsEmpty(Window(Home).Property(silo.browse.list)) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]</visible>
             <onup>70</onup><onright>SetFocus(60,$VAR[SiloBrowseLetterAt],absolute)</onright><onleft>noop</onleft>
             <scrolltime tween="cubic" easing="out">200</scrolltime>
             <!-- A box set's card opens the box set (KodiConnectForSilo's page for Kodi's movie set). -->
-            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
-            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
             <onclick condition="!System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
             <itemlayout width="780" height="66">
+                <control type="label">
+                    <left>28</left><width>500</width><height>66</height>
+                    <aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>66EDEDED</textcolor>
+                    <label>$VAR[SiloBrowseCardTitle]</label>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="label">
                     <left>28</left><width>600</width><height>66</height>
                     <aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>66EDEDED</textcolor>
                     <label>$VAR[SiloBrowseCardTitle]</label>
+                    <visible>![![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)]</visible>
                 </control>
                 <control type="label">
                     <right>28</right><width>140</width><height>66</height>
@@ -1235,6 +1275,14 @@
                     <font>silo_meta</font>
                     <textcolor>4AEDEDED</textcolor>
                     <label>$VAR[SiloBrowseListYear]</label>
+                </control>
+                <!-- Where it was left, before the year. -->
+                <control type="progress">
+                    <left>552</left><top>30</top><width>100</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="66EDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
                 </control>
             </itemlayout>
             <focusedlayout width="780" height="66">
@@ -1244,12 +1292,20 @@
                     <visible>Control.HasFocus(58)</visible>
                 </control>
                 <control type="label">
+                    <left>28</left><width>500</width><height>66</height>
+                    <aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>SkylineFocusText</textcolor>
+                    <label>$VAR[SiloBrowseCardTitle]</label>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0) + Control.HasFocus(58)</visible>
+                </control>
+                <control type="label">
                     <left>28</left><width>600</width><height>66</height>
                     <aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>SkylineFocusText</textcolor>
                     <label>$VAR[SiloBrowseCardTitle]</label>
-                    <visible>Control.HasFocus(58)</visible>
+                    <visible>![![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)] + Control.HasFocus(58)</visible>
                 </control>
                 <control type="label">
                     <right>28</right><width>140</width><height>66</height>
@@ -1259,13 +1315,29 @@
                     <label>$VAR[SiloBrowseListYear]</label>
                     <visible>Control.HasFocus(58)</visible>
                 </control>
+                <!-- Where it was left, before the year. -->
+                <control type="progress">
+                    <left>552</left><top>30</top><width>100</width><height>6</height>
+                    <texturebg colordiffuse="33000000">colors/white.png</texturebg>
+                    <midtexture colordiffuse="SkylineFocusText">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0) + Control.HasFocus(58)</visible>
+                </control>
+                <control type="label">
+                    <left>28</left><width>500</width><height>66</height>
+                    <aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$VAR[SiloBrowseCardTitle]</label>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0) + !Control.HasFocus(58)</visible>
+                </control>
                 <control type="label">
                     <left>28</left><width>600</width><height>66</height>
                     <aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
                     <label>$VAR[SiloBrowseCardTitle]</label>
-                    <visible>!Control.HasFocus(58)</visible>
+                    <visible>![![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)] + !Control.HasFocus(58)</visible>
                 </control>
                 <control type="label">
                     <right>28</right><width>140</width><height>66</height>
@@ -1275,6 +1347,14 @@
                     <label>$VAR[SiloBrowseListYear]</label>
                     <visible>!Control.HasFocus(58)</visible>
                 </control>
+                <!-- Where it was left, before the year. -->
+                <control type="progress">
+                    <left>552</left><top>30</top><width>100</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0) + !Control.HasFocus(58)</visible>
+                </control>
             </focusedlayout>
             <content target="videos" sortby="$INFO[Window(Home).Property(silo.browse.sort)]" sortorder="$INFO[Window(Home).Property(silo.browse.order)]">$INFO[Window(Home).Property(silo.browse.vpath.list)]$VAR[SiloBrowseFilter_list]</content>
         </control>
@@ -1282,6 +1362,7 @@
             <left>82</left><top>252</top>
             <width>1620</width><height>828</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <visible>String.IsEqual(Window(Home).Property(silo.browse.type),watchlist) + !String.IsEmpty(Window(Home).Property(silo.browse.list))</visible>
             <onright>noop</onright>
             <onleft>noop</onleft>
@@ -1289,8 +1370,8 @@
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <!-- Details, not Kodi's play or open (KodiConnectForSilo's info page, else Kodi's). -->
             <!-- A box set's card opens the box set (KodiConnectForSilo's page for Kodi's movie set). -->
-            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
-            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
             <onclick condition="!System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
             <itemlayout width="270" height="485">
                 <control type="group">
@@ -1301,16 +1382,23 @@
                 </control>
                 <!-- The rating is in Silo's poster art itself (top left). -->
                 <!-- Watched: Silo's frosted disc with a white tick, top right. -->
+                <control type="progress">
+                    <left>22</left><top>369</top><width>214</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="image">
                     <left>6</left><top>6</top>
                     <width>246</width><height>369</height>
                     <texture diffuse="silo/card_poster_mask.png" colordiffuse="99000000">colors/white.png</texture>
-                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]</visible>
+                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]</visible>
                     <animation effect="fade" time="160">VisibleChange</animation>
                 </control>
                 <control type="group">
                     <left>202</left><top>16</top>
-                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
                     <control type="image">
                         <width>40</width><height>40</height>
                         <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
@@ -1448,7 +1536,7 @@
                 </control>
                 <control type="group">
                     <left>6</left><top>6</top>
-                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] | String.IsEqual(ListItem.DBType,set)</visible>
+                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
@@ -1508,16 +1596,23 @@
                         <texture colordiffuse="33FFFFFF">silo/card_poster_rim.png</texture>
                     </control>
                 </control>
+                <control type="progress">
+                    <left>22</left><top>369</top><width>214</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="image">
                     <left>6</left><top>6</top>
                     <width>246</width><height>369</height>
                     <texture diffuse="silo/card_poster_mask.png" colordiffuse="99000000">colors/white.png</texture>
-                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]] + !Control.HasFocus(51)</visible>
+                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]] + !Control.HasFocus(51)</visible>
                     <animation effect="fade" time="160">VisibleChange</animation>
                 </control>
                 <control type="group">
                     <left>202</left><top>16</top>
-                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
                     <control type="image">
                         <width>40</width><height>40</height>
                         <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
@@ -1655,7 +1750,7 @@
                 </control>
                 <control type="group">
                     <left>6</left><top>6</top>
-                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] | String.IsEqual(ListItem.DBType,set)</visible>
+                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
@@ -1737,6 +1832,7 @@
             <left>82</left><top>252</top>
             <width>1620</width><height>828</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <visible>String.IsEqual(Window(Home).Property(silo.browse.type),favorites) + !String.IsEmpty(Window(Home).Property(silo.browse.list))</visible>
             <onright>noop</onright>
             <onleft>noop</onleft>
@@ -1744,8 +1840,8 @@
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <!-- Details, not Kodi's play or open (KodiConnectForSilo's info page, else Kodi's). -->
             <!-- A box set's card opens the box set (KodiConnectForSilo's page for Kodi's movie set). -->
-            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
-            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
             <onclick condition="!System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
             <itemlayout width="270" height="485">
                 <control type="group">
@@ -1756,16 +1852,23 @@
                 </control>
                 <!-- The rating is in Silo's poster art itself (top left). -->
                 <!-- Watched: Silo's frosted disc with a white tick, top right. -->
+                <control type="progress">
+                    <left>22</left><top>369</top><width>214</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="image">
                     <left>6</left><top>6</top>
                     <width>246</width><height>369</height>
                     <texture diffuse="silo/card_poster_mask.png" colordiffuse="99000000">colors/white.png</texture>
-                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]</visible>
+                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]</visible>
                     <animation effect="fade" time="160">VisibleChange</animation>
                 </control>
                 <control type="group">
                     <left>202</left><top>16</top>
-                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
                     <control type="image">
                         <width>40</width><height>40</height>
                         <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
@@ -1903,7 +2006,7 @@
                 </control>
                 <control type="group">
                     <left>6</left><top>6</top>
-                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] | String.IsEqual(ListItem.DBType,set)</visible>
+                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
@@ -1963,16 +2066,23 @@
                         <texture colordiffuse="33FFFFFF">silo/card_poster_rim.png</texture>
                     </control>
                 </control>
+                <control type="progress">
+                    <left>22</left><top>369</top><width>214</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="image">
                     <left>6</left><top>6</top>
                     <width>246</width><height>369</height>
                     <texture diffuse="silo/card_poster_mask.png" colordiffuse="99000000">colors/white.png</texture>
-                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]] + !Control.HasFocus(52)</visible>
+                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]] + !Control.HasFocus(52)</visible>
                     <animation effect="fade" time="160">VisibleChange</animation>
                 </control>
                 <control type="group">
                     <left>202</left><top>16</top>
-                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
                     <control type="image">
                         <width>40</width><height>40</height>
                         <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
@@ -2110,7 +2220,7 @@
                 </control>
                 <control type="group">
                     <left>6</left><top>6</top>
-                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] | String.IsEqual(ListItem.DBType,set)</visible>
+                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
@@ -2192,6 +2302,7 @@
             <left>82</left><top>252</top>
             <width>1620</width><height>828</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <visible>String.IsEqual(Window(Home).Property(silo.browse.type),history) + !String.IsEmpty(Window(Home).Property(silo.browse.list))</visible>
             <onright>noop</onright>
             <onleft>noop</onleft>
@@ -2199,8 +2310,8 @@
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <!-- Details, not Kodi's play or open (KodiConnectForSilo's info page, else Kodi's). -->
             <!-- A box set's card opens the box set (KodiConnectForSilo's page for Kodi's movie set). -->
-            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
-            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
             <onclick condition="!System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
             <itemlayout width="270" height="485">
                 <control type="group">
@@ -2211,16 +2322,23 @@
                 </control>
                 <!-- The rating is in Silo's poster art itself (top left). -->
                 <!-- Watched: Silo's frosted disc with a white tick, top right. -->
+                <control type="progress">
+                    <left>22</left><top>369</top><width>214</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="image">
                     <left>6</left><top>6</top>
                     <width>246</width><height>369</height>
                     <texture diffuse="silo/card_poster_mask.png" colordiffuse="99000000">colors/white.png</texture>
-                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]</visible>
+                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]</visible>
                     <animation effect="fade" time="160">VisibleChange</animation>
                 </control>
                 <control type="group">
                     <left>202</left><top>16</top>
-                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
                     <control type="image">
                         <width>40</width><height>40</height>
                         <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
@@ -2358,7 +2476,7 @@
                 </control>
                 <control type="group">
                     <left>6</left><top>6</top>
-                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] | String.IsEqual(ListItem.DBType,set)</visible>
+                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
@@ -2418,16 +2536,23 @@
                         <texture colordiffuse="33FFFFFF">silo/card_poster_rim.png</texture>
                     </control>
                 </control>
+                <control type="progress">
+                    <left>22</left><top>369</top><width>214</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="image">
                     <left>6</left><top>6</top>
                     <width>246</width><height>369</height>
                     <texture diffuse="silo/card_poster_mask.png" colordiffuse="99000000">colors/white.png</texture>
-                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]] + !Control.HasFocus(53)</visible>
+                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]] + !Control.HasFocus(53)</visible>
                     <animation effect="fade" time="160">VisibleChange</animation>
                 </control>
                 <control type="group">
                     <left>202</left><top>16</top>
-                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
                     <control type="image">
                         <width>40</width><height>40</height>
                         <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
@@ -2565,7 +2690,7 @@
                 </control>
                 <control type="group">
                     <left>6</left><top>6</top>
-                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] | String.IsEqual(ListItem.DBType,set)</visible>
+                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
@@ -2647,6 +2772,7 @@
             <left>82</left><top>252</top>
             <width>1620</width><height>828</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <visible>String.IsEqual(Window(Home).Property(silo.browse.type),comingsoon) + !String.IsEmpty(Window(Home).Property(silo.browse.list))</visible>
             <onright>noop</onright>
             <onleft>noop</onleft>
@@ -2654,8 +2780,8 @@
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <!-- Details, not Kodi's play or open (KodiConnectForSilo's info page, else Kodi's). -->
             <!-- A box set's card opens the box set (KodiConnectForSilo's page for Kodi's movie set). -->
-            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
-            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
             <onclick condition="!System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
             <itemlayout width="270" height="485">
                 <control type="group">
@@ -2666,16 +2792,23 @@
                 </control>
                 <!-- The rating is in Silo's poster art itself (top left). -->
                 <!-- Watched: Silo's frosted disc with a white tick, top right. -->
+                <control type="progress">
+                    <left>22</left><top>369</top><width>214</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="image">
                     <left>6</left><top>6</top>
                     <width>246</width><height>369</height>
                     <texture diffuse="silo/card_poster_mask.png" colordiffuse="99000000">colors/white.png</texture>
-                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]</visible>
+                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]</visible>
                     <animation effect="fade" time="160">VisibleChange</animation>
                 </control>
                 <control type="group">
                     <left>202</left><top>16</top>
-                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
                     <control type="image">
                         <width>40</width><height>40</height>
                         <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
@@ -2813,7 +2946,7 @@
                 </control>
                 <control type="group">
                     <left>6</left><top>6</top>
-                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] | String.IsEqual(ListItem.DBType,set)</visible>
+                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
@@ -2873,16 +3006,23 @@
                         <texture colordiffuse="33FFFFFF">silo/card_poster_rim.png</texture>
                     </control>
                 </control>
+                <control type="progress">
+                    <left>22</left><top>369</top><width>214</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="image">
                     <left>6</left><top>6</top>
                     <width>246</width><height>369</height>
                     <texture diffuse="silo/card_poster_mask.png" colordiffuse="99000000">colors/white.png</texture>
-                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]] + !Control.HasFocus(54)</visible>
+                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]] + !Control.HasFocus(54)</visible>
                     <animation effect="fade" time="160">VisibleChange</animation>
                 </control>
                 <control type="group">
                     <left>202</left><top>16</top>
-                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
                     <control type="image">
                         <width>40</width><height>40</height>
                         <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
@@ -3020,7 +3160,7 @@
                 </control>
                 <control type="group">
                     <left>6</left><top>6</top>
-                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] | String.IsEqual(ListItem.DBType,set)</visible>
+                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
@@ -3102,6 +3242,7 @@
             <left>82</left><top>252</top>
             <width>1620</width><height>828</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <visible>String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list))</visible>
             <onright>SetFocus(60,$VAR[SiloBrowseLetterAt],absolute)</onright>
             <onleft>noop</onleft>
@@ -3109,8 +3250,8 @@
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <!-- Details, not Kodi's play or open (KodiConnectForSilo's info page, else Kodi's). -->
             <!-- A box set's card opens the box set (KodiConnectForSilo's page for Kodi's movie set). -->
-            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
-            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
             <onclick condition="!System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
             <itemlayout width="270" height="485">
                 <control type="group">
@@ -3121,16 +3262,23 @@
                 </control>
                 <!-- The rating is in Silo's poster art itself (top left). -->
                 <!-- Watched: Silo's frosted disc with a white tick, top right. -->
+                <control type="progress">
+                    <left>22</left><top>369</top><width>214</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="image">
                     <left>6</left><top>6</top>
                     <width>246</width><height>369</height>
                     <texture diffuse="silo/card_poster_mask.png" colordiffuse="99000000">colors/white.png</texture>
-                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]</visible>
+                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]</visible>
                     <animation effect="fade" time="160">VisibleChange</animation>
                 </control>
                 <control type="group">
                     <left>202</left><top>16</top>
-                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
                     <control type="image">
                         <width>40</width><height>40</height>
                         <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
@@ -3268,7 +3416,7 @@
                 </control>
                 <control type="group">
                     <left>6</left><top>6</top>
-                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] | String.IsEqual(ListItem.DBType,set)</visible>
+                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
@@ -3328,16 +3476,23 @@
                         <texture colordiffuse="33FFFFFF">silo/card_poster_rim.png</texture>
                     </control>
                 </control>
+                <control type="progress">
+                    <left>22</left><top>369</top><width>214</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="image">
                     <left>6</left><top>6</top>
                     <width>246</width><height>369</height>
                     <texture diffuse="silo/card_poster_mask.png" colordiffuse="99000000">colors/white.png</texture>
-                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]] + !Control.HasFocus(62)</visible>
+                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]] + !Control.HasFocus(62)</visible>
                     <animation effect="fade" time="160">VisibleChange</animation>
                 </control>
                 <control type="group">
                     <left>202</left><top>16</top>
-                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
                     <control type="image">
                         <width>40</width><height>40</height>
                         <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
@@ -3475,7 +3630,7 @@
                 </control>
                 <control type="group">
                     <left>6</left><top>6</top>
-                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] | String.IsEqual(ListItem.DBType,set)</visible>
+                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
@@ -3532,7 +3687,7 @@
                 <align>left</align>
                 <font>silo_detail</font>
                 <textcolor>99EDEDED</textcolor>
-                <label>Silo groups a library's films into box sets once they're turned on for it.</label>
+                <label>Silo groups a library's movies into box sets once they're turned on for it.</label>
             </control>
         </control>
 
@@ -3618,6 +3773,7 @@
             <left>82</left><top>252</top>
             <width>1744</width><height>828</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <visible>String.IsEqual(Window(Home).Property(silo.browse.type),genres) + !String.IsEmpty(Window(Home).Property(silo.browse.list))</visible>
             <scrolltime tween="cubic" easing="out">240</scrolltime>
             <onclick>SetProperty(silo.browse.from,genres,home)</onclick>
@@ -3668,7 +3824,7 @@
                         <visible>!Control.HasFocus(59)</visible>
                     </control>
             </focusedlayout>
-            <content target="videos">$INFO[Window(Home).Property(silo.browse.list.genres)]</content>
+            <content target="videos" sortby="label" sortorder="ascending">$INFO[Window(Home).Property(silo.browse.list.genres)]</content>
         </control>
         <!-- One collection's hero: eyebrow, name, size and Shuffle. -->
         <control type="group">
@@ -3739,7 +3895,9 @@
             <left>82</left><top>252</top>
             <width>1620</width><height>828</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <visible>String.IsEqual(Window(Home).Property(silo.browse.type),collection) + !String.IsEmpty(Window(Home).Property(silo.browse.list))</visible>
+            <visible>Window.Is(1193) | !String.IsEqual(Window(Home).Property(silo.browse.from),collections)</visible>
             <!-- Under the hero while on its first row. -->
             <animation effect="slide" end="0,300" time="280" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(silo.browse.type),collection) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + [Control.HasFocus(77) | !Integer.IsGreater(Container(55).CurrentItem,6) | !String.IsEqual(Container(55).ListItemAbsolute(0).Property(silo.collection.path),Window(Home).Property(silo.browse.list.collection))]">Conditional</animation>
             <animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(55).ListItemAbsolute(0).Property(silo.collection.path),Window(Home).Property(silo.browse.list.collection))">Conditional</animation>
@@ -3750,8 +3908,8 @@
             <!-- Details, not Kodi's play or open (KodiConnectForSilo's info page, else Kodi's). -->
             <!-- A box set's card opens the box set (KodiConnectForSilo's page for Kodi's movie set). -->
             <onclick condition="!String.IsEqual(Container(55).ListItemAbsolute(0).Property(silo.collection.path),Window(Home).Property(silo.browse.list.collection))">noop</onclick>
-            <onclick condition="String.IsEqual(Container(55).ListItemAbsolute(0).Property(silo.collection.path),Window(Home).Property(silo.browse.list.collection)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
-            <onclick condition="String.IsEqual(Container(55).ListItemAbsolute(0).Property(silo.collection.path),Window(Home).Property(silo.browse.list.collection)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
+            <onclick condition="String.IsEqual(Container(55).ListItemAbsolute(0).Property(silo.collection.path),Window(Home).Property(silo.browse.list.collection)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
+            <onclick condition="String.IsEqual(Container(55).ListItemAbsolute(0).Property(silo.collection.path),Window(Home).Property(silo.browse.list.collection)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + ![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
             <onclick condition="String.IsEqual(Container(55).ListItemAbsolute(0).Property(silo.collection.path),Window(Home).Property(silo.browse.list.collection)) + !System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
             <itemlayout width="270" height="485">
                 <control type="group">
@@ -3762,16 +3920,23 @@
                 </control>
                 <!-- The rating is in Silo's poster art itself (top left). -->
                 <!-- Watched: Silo's frosted disc with a white tick, top right. -->
+                <control type="progress">
+                    <left>22</left><top>369</top><width>214</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="image">
                     <left>6</left><top>6</top>
                     <width>246</width><height>369</height>
                     <texture diffuse="silo/card_poster_mask.png" colordiffuse="99000000">colors/white.png</texture>
-                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]</visible>
+                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]</visible>
                     <animation effect="fade" time="160">VisibleChange</animation>
                 </control>
                 <control type="group">
                     <left>202</left><top>16</top>
-                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
                     <control type="image">
                         <width>40</width><height>40</height>
                         <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
@@ -3909,7 +4074,7 @@
                 </control>
                 <control type="group">
                     <left>6</left><top>6</top>
-                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] | String.IsEqual(ListItem.DBType,set)</visible>
+                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
@@ -3969,16 +4134,23 @@
                         <texture colordiffuse="33FFFFFF">silo/card_poster_rim.png</texture>
                     </control>
                 </control>
+                <control type="progress">
+                    <left>22</left><top>369</top><width>214</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
                 <control type="image">
                     <left>6</left><top>6</top>
                     <width>246</width><height>369</height>
                     <texture diffuse="silo/card_poster_mask.png" colordiffuse="99000000">colors/white.png</texture>
-                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]] + !Control.HasFocus(55)</visible>
+                    <visible>[![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]] + !Control.HasFocus(55)</visible>
                     <animation effect="fade" time="160">VisibleChange</animation>
                 </control>
                 <control type="group">
                     <left>202</left><top>16</top>
-                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
+                    <visible>![Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]</visible>
                     <control type="image">
                         <width>40</width><height>40</height>
                         <texture colordiffuse="F2EDEDED">silo/avatar_mask.png</texture>
@@ -4116,7 +4288,7 @@
                 </control>
                 <control type="group">
                     <left>6</left><top>6</top>
-                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + !Skin.HasSetting(silo.unwatched) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)]] | String.IsEqual(ListItem.DBType,set)</visible>
+                    <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
@@ -4161,6 +4333,7 @@
             <left>82</left><top>252</top>
             <width>1728</width><height>828</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <visible>String.IsEqual(Window(Home).Property(silo.browse.type),collections) + !String.IsEmpty(Window(Home).Property(silo.browse.list))</visible>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <onclick>SetProperty(silo.browse.from,collections,home)</onclick>
@@ -4168,6 +4341,9 @@
             <onclick>SetProperty(silo.browse.list.collection,$INFO[ListItem.FolderPath],home)</onclick>
             <onclick>SetProperty(silo.browse.list,$INFO[ListItem.FolderPath],home)</onclick>
             <onclick>SetProperty(silo.browse.type,collection,home)</onclick>
+            <!-- These cards' own list is put by until Back: Kodi loads a window's hidden lists as it opens. -->
+            <onclick>SetProperty(silo.browse.back,$INFO[Window(Home).Property(silo.browse.list.collections)],home)</onclick>
+            <onclick>ClearProperty(silo.browse.list.collections,home)</onclick>
             <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
             <onclick>ActivateWindow(1193)</onclick>
             <itemlayout width="576" height="308">
@@ -4264,6 +4440,7 @@
                 <visible>!Control.HasFocus(60)</visible>
                 <width>96</width><height>828</height>
                 <orientation>vertical</orientation>
+                <ondown>noop</ondown>
                 <itemlayout width="96" height="30">
                     <control type="image">
                         <left>43</left><top>10</top><width>10</width><height>10</height>
@@ -4322,6 +4499,7 @@
                 <visible allowhiddenfocus="true">Control.HasFocus(60)</visible>
                 <width>96</width><height>828</height>
                 <orientation>vertical</orientation>
+                <ondown>noop</ondown>
                 <onleft condition="Control.IsVisible(50)">50</onleft>
                 <onleft condition="Control.IsVisible(57)">57</onleft>
                 <onleft condition="Control.IsVisible(58)">58</onleft>

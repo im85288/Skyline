@@ -33,7 +33,7 @@
     <property property="siloIcon" label="Collection">silo/menu_collections.png</property>
     <property property="siloIcon" label="Play">silo/play_circle.png</property>
     <property property="siloIcon" label="Search">icons/search.png</property>
-    <property property="siloIcon" label="Film">icons/sidemenu/movies.png</property>
+    <property property="siloIcon" label="Movie">icons/sidemenu/movies.png</property>
     <property property="siloIcon" label="TV">icons/sidemenu/tv.png</property>
     <property property="siloIcon" label="Star">icons/sidemenu/favourites.png</property>
 </overrides>

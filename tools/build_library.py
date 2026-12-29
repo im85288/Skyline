@@ -89,25 +89,30 @@ SHUFFLE_ID = 75
 SHUFFLE_SHOWN = ('[String.IsEqual(%s,movies) | String.IsEqual(%s,tvshows)] + String.IsEmpty(%s) + '
                  'System.AddonIsEnabled(plugin.video.kodiconnectforsilo)')
 UNWATCHED = 'Skin.HasSetting(silo.unwatched)'
-# Silo's box sets in the films browse: KodiConnectForSilo tags each box set's
-# films but its first by title, which the list leaves out (BOX_SET_MEMBER,
-# kodidb.py); the first stands for the box set there, with the set's art, as
-# Silo's grouped browse. Only in the plain films browse (videodb://movies/titles/,
-# not a genre's), Unwatched off and not sorted by date added: the tag is the
-# whole library's, so a list without a set's first film (a genre it isn't in,
-# watched, added before the others) would lose the set's other films with it.
-# A genre, a set's own folder, Unwatched and Date Added list every film.
-GROUPED = ('[String.StartsWith(%s,videodb://movies/titles/) + !%s + !String.IsEqual(%s,dateadded)]'
-           % (PATH, UNWATCHED, SORT_BY))
+# Silo's box sets in the films browse: one of a set's films stands for it, with
+# the set's art, as Silo's grouped browse, and the list leaves out the others by
+# the tag KodiConnectForSilo gives them (kodidb.py's SET_TAGS). Which film that
+# is depends on the list: the set's first by title, or its newest by date
+# added; with Unwatched on, of its unwatched films. Only in the plain films
+# browse (videodb://movies/titles/, not a genre's): the tags are the whole
+# library's, so a genre a set's film isn't in would lose the set's others with
+# it. A genre, a set's own folder and Recently Added list every film.
+GROUPED = '[String.StartsWith(%s,videodb://movies/titles/) + String.IsEmpty(%s)]' % (PATH, RECENT)
+BY_DATE = 'String.IsEqual(%s,dateadded)' % SORT_BY
 BOX_SET = '[Integer.IsGreater(ListItem.SetId,0) + %s]' % GROUPED
 BOX_SET_MEMBER = 'Silo box set member'
+# (conditions, unwatched only, the tag left out) for the films browse, the first that holds.
+FOLDS = (([UNWATCHED, BY_DATE], True, BOX_SET_MEMBER + ' unwatched by date added'),
+         ([UNWATCHED], True, BOX_SET_MEMBER + ' unwatched'),
+         ([BY_DATE], False, BOX_SET_MEMBER + ' by date added'),
+         ([], False, BOX_SET_MEMBER))
 
 
-def library_filter(kind, unwatched, grouped):
+def library_filter(kind, unwatched, tag=None):
     """Kodi's library filter: titles not watched (a show: not every episode),
-    or the films browse without its box sets' other films (GROUPED)."""
+    and the films browse without its box sets' other films (tag: FOLDS)."""
     rules = ([{'field': 'playcount', 'operator': 'is', 'value': ['0']}] if unwatched else []) + \
-        ([{'field': 'tag', 'operator': 'isnot', 'value': [BOX_SET_MEMBER]}] if grouped else [])
+        ([{'field': 'tag', 'operator': 'isnot', 'value': [tag]}] if tag else [])
     rule = {'type': kind, 'rules': {'and': rules}}
     return quote(json.dumps(rule, separators=(',', ':')), safe='')
 VIEWS = [('Grid', 'grid', GRID_ID), ('Hero', 'hero', HERO_ID), ('List', 'list', LIST_VIEW_ID)]
@@ -186,6 +191,23 @@ def box_set_marks(width, height, indent=16, visible=None):
                        'count_y': height - 52, 'count_w': width - 18}
 
 
+# Where a title was left, as on Home's cards: not on a box set's, which is no one film's.
+RESUMABLE = '!%s + Integer.IsGreater(ListItem.PercentPlayed,0)' % BOX_SET
+
+
+def resume_bar(height, width):
+    """How far a poster card's title was watched: along the poster's foot,
+    short of its rounded corners, as Home's."""
+    return '''
+                <control type="progress">
+                    <left>22</left><top>%(y)d</top><width>%(w)d</width><height>6</height>
+                    <texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+                    <midtexture colordiffuse="%(text)s">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>%(shown)s</visible>
+                </control>''' % {'y': height, 'w': width - 32, 'text': TEXT, 'shown': RESUMABLE}
+
+
 def card(focused, control_id=GRID_ID, size=None):
     """A grid's poster card; size (width, height) for the hero grid's, which
     has no captions (the hero names the title)."""
@@ -209,7 +231,7 @@ def card(focused, control_id=GRID_ID, size=None):
                     <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$VAR[SiloLibraryPoster]</texture>
                 </control>
                 <!-- The rating is in Silo's poster art itself (top left). -->
-                <!-- Watched: Silo's frosted disc with a white tick, top right. -->%(sheen)s%(watched)s%(box)s%(title)s
+                <!-- Watched: Silo's frosted disc with a white tick, top right. -->%(sheen)s%(resume)s%(watched)s%(box)s%(title)s
                 <control type="label">
                     <left>6</left><top>%(yy)d</top><width>%(w)d</width><height>34</height>
                     <font>silo_detail</font>
@@ -225,6 +247,7 @@ def card(focused, control_id=GRID_ID, size=None):
                                                          '[Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + '
                                                          'Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]' % BOX_SET,
                                                          lit if focused else '', 16, left=True),
+                                 'resume': resume_bar(POSTER_H, POSTER_W),
                                  'yy': POSTER_H + 58, 'w': POSTER_W, 'dim': TEXT if focused else SUB_DIM,
                                  'box': box_set_marks(POSTER_W, POSTER_H)}
 
@@ -237,8 +260,8 @@ def hero_card(focused, control_id, width, height):
                     <left>6</left><top>6</top><width>%(w)d</width><height>%(h)d</height>
                     <aspectratio>scale</aspectratio>
                     <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$VAR[SiloLibraryPoster]</texture>
-                </control>%(sheen)s%(watched)s%(box)s
-                </control>''' % {'box': box_set_marks(width, height), 'w': width, 'h': height, 'zoom': focus_zoom(lit, 20) if focused else '',
+                </control>%(sheen)s%(resume)s%(watched)s%(box)s
+                </control>''' % {'resume': resume_bar(height, width), 'box': box_set_marks(width, height), 'w': width, 'h': height, 'zoom': focus_zoom(lit, 20) if focused else '',
                                  'sheen': focus_sheen(width, height, 'silo/card_poster_mask.png', 'silo/card_poster_rim.png',
                                                       lit, 16) if focused else '',
                                  'watched': watched_mark(width, height, 'silo/card_poster_mask.png',
@@ -577,7 +600,7 @@ def sort_controls():
 
 
 def box_set_text(item, box, name, line, overview, overview_colour, centred=False):
-    """A box set's name, "Box set · 8 films · 2001 – 2011" and overview
+    """A box set's name, "Box set · 8 movies · 2001 – 2011" and overview
     (KodiConnectForSilo's set art), as Silo's box set page, at a view's
     places ((left, top, width, height) each) for a film's title, facts and
     plot, while box (the view hides the film's meanwhile). centred: the line
@@ -585,7 +608,7 @@ def box_set_text(item, box, name, line, overview, overview_colour, centred=False
     def at(place):
         return '<left>%d</left><top>%d</top><width>%d</width><height>%d</height>' % place
     return '''
-            <!-- A box set: its name, "Box set · 8 films · 2001 – 2011" and overview
+            <!-- A box set: its name, "Box set · 8 movies · 2001 – 2011" and overview
                  (KodiConnectForSilo's set art), as Silo's box set page. -->
             <control type="label">
                 %(name)s
@@ -905,21 +928,35 @@ def list_row(focused):
     lit = 'Control.HasFocus(%d)' % LIST_VIEW_ID
     def parts(colour, dim, visible):
         v = '\n                    <visible>%s</visible>' % visible if visible else ''
-        return """
+        also = ' + ' + visible if visible else ''
+        # The title, shorter where the bar follows it (Kodi can't fit a label's width to another control).
+        return ''.join("""
                 <control type="label">
-                    <left>28</left><width>600</width><height>%(row)d</height>
+                    <left>28</left><width>%d</width><height>%d</height>
                     <aligny>center</aligny>
                     <font>silo_meta</font>
-                    <textcolor>%(c)s</textcolor>
-                    <label>$VAR[SiloBrowseCardTitle]</label>%(v)s
-                </control>
+                    <textcolor>%s</textcolor>
+                    <label>$VAR[SiloBrowseCardTitle]</label>
+                    <visible>%s</visible>
+                </control>""" % (width, LIST_ROW, colour, shown + also)
+                       for width, shown in ((500, RESUMABLE), (600, '![%s]' % RESUMABLE))) + """
                 <control type="label">
                     <right>28</right><width>140</width><height>%(row)d</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>%(d)s</textcolor>
                     <label>$VAR[SiloBrowseListYear]</label>%(v)s
-                </control>""" % {'row': LIST_ROW, 'c': colour, 'd': dim, 'v': v}
+                </control>
+                <!-- Where it was left, before the year. -->
+                <control type="progress">
+                    <left>552</left><top>%(bar)d</top><width>100</width><height>6</height>
+                    <texturebg colordiffuse="%(back)s">colors/white.png</texturebg>
+                    <midtexture colordiffuse="%(c)s">colors/white.png</midtexture>
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>%(shown)s</visible>
+                </control>""" % {'row': LIST_ROW, 'c': colour, 'd': dim, 'v': v, 'bar': (LIST_ROW - 6) // 2,
+                                 'back': '33000000' if colour.endswith('000000') else '33FFFFFF',
+                                 'shown': RESUMABLE + also}
     if not focused:
         return parts(TITLE_DIM, SUB_DIM, '')
     return """
@@ -940,7 +977,7 @@ def is_list(key):
 
 # What an empty personal list says: (heading, hint).
 EMPTY_NOTES = {'comingsoon': ('Nothing coming up', 'No new episodes of your shows in the next two weeks.'),
-               'boxsets': ('No box sets yet', "Silo groups a library's films into box sets once they're turned on for it.")}
+               'boxsets': ('No box sets yet', "Silo groups a library's movies into box sets once they're turned on for it.")}
 EMPTY_NOTE = ('Nothing here yet', 'Add titles from Silo and they appear here.')
 
 
@@ -1107,9 +1144,14 @@ def collection_controls():
     hero, slide = collection_hero(is_one)
     marker = '<visible>%s</visible>' % is_one
     assert marker in grid
+    # Chosen from the Collections page, a collection opens in the other window: this
+    # one's grid asked for it too, as it was leaving, and Kodi can crash running the
+    # add-on twice at once.
+    there = ('\n            <visible>Window.Is(%d) | !String.IsEqual(Window(Home).Property(silo.browse.from),collections)</visible>'
+             % COLLECTION_WINDOW)
     slide += ('\n            <animation effect="fade" start="100" end="0" time="0" condition="!%s">Conditional</animation>'
               % COLLECTION_IN)
-    grid = hero + grid.replace(marker, marker + slide, 1).replace('<onclick condition="', '<onclick condition="%s + ' % COLLECTION_IN)
+    grid = hero + grid.replace(marker, marker + there + slide, 1).replace('<onclick condition="', '<onclick condition="%s + ' % COLLECTION_IN)
     # Kodi plays the title when no onclick's condition holds.
     first = '            <onclick condition="'
     grid = grid.replace(first, '            <onclick condition="!%s">noop</onclick>\n' % COLLECTION_IN + first, 1)
@@ -1131,7 +1173,7 @@ def collection_controls():
             </itemlayout>
             <focusedlayout width="%(iw)d" height="%(ih)d">%(chip_focused)s
             </focusedlayout>
-            <content target="videos">$INFO[Window(Home).Property(silo.browse.list.genres)]</content>
+            <content target="videos" sortby="label" sortorder="ascending">$INFO[Window(Home).Property(silo.browse.list.genres)]</content>
         </control>
 ''' % {'id': GENRES_ID, 'gx': GRID_X, 'gy': GRID_TOP, 'gw': 1920 - 2 * SAFE_X, 'gh': 1080 - GRID_TOP,
        'visible': is_list('genres'), 'window': COLLECTION_WINDOW, 'iw': CHIP_W + CHIP_GAP, 'ih': CHIP_H + CHIP_GAP,
@@ -1147,6 +1189,9 @@ def collection_controls():
             <onclick>SetProperty(silo.browse.list.collection,$INFO[ListItem.FolderPath],home)</onclick>
             <onclick>SetProperty(silo.browse.list,$INFO[ListItem.FolderPath],home)</onclick>
             <onclick>SetProperty(silo.browse.type,collection,home)</onclick>
+            <!-- These cards' own list is put by until Back: Kodi loads a window's hidden lists as it opens. -->
+            <onclick>SetProperty(silo.browse.back,$INFO[Window(Home).Property(silo.browse.list.collections)],home)</onclick>
+            <onclick>ClearProperty(silo.browse.list.collections,home)</onclick>
             <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
             <onclick>ActivateWindow(%(collection_window)d)</onclick>
             <itemlayout width="%(iw)d" height="%(ih)d">%(fan)s
@@ -1377,19 +1422,19 @@ def filter_variables():
     for _, view, _ in VIEWS:
         path = VPATH % view
         out += '    <variable name="SiloBrowseFilter_%s">\n' % view
-        # The films browse leaves out its box sets' other films (GROUPED, never
-        # with Unwatched on); Unwatched lists every title not watched.
-        cases = [('tvshows', ['String.IsEqual(%s,tvshows)' % TYPE, UNWATCHED], True, False),
-                 ('movies', [GROUPED], False, True),
-                 ('movies', [UNWATCHED], True, False)]
-        for kind, conditions, unwatched, grouped in cases:
+        # The films browse leaves out its box sets' other films (FOLDS); Unwatched
+        # lists every title not watched anywhere else.
+        cases = ([('tvshows', ['String.IsEqual(%s,tvshows)' % TYPE, UNWATCHED], True, None)]
+                 + [('movies', [GROUPED] + conditions, unwatched, tag) for conditions, unwatched, tag in FOLDS]
+                 + [('movies', [UNWATCHED], True, None)])
+        for kind, conditions, unwatched, tag in cases:
             for joiner, has_query in (('&amp;', True), ('?', False)):
                 # Not before the page has its path: Kodi would ask for a bare
                 # "?filter=..." and log GetDirectory errors (seen on a 89,000-film library).
                 parts = conditions + ['!String.IsEmpty(%s)' % path,
                                       ('' if has_query else '!') + 'String.Contains(%s,?)' % path]
                 out += '        <value condition="%s">%sfilter=%s</value>\n' % (
-                    ' + '.join(parts), joiner, library_filter(kind, unwatched, grouped))
+                    ' + '.join(parts), joiner, library_filter(kind, unwatched, tag))
         out += '    </variable>\n'
     return out
 
@@ -1489,7 +1534,8 @@ if __name__ == '__main__':
     # The collection a card opened, over the cards; leaving it shows the cards again.
     back = '\n'.join('    <onunload condition="String.IsEqual(Window(Home).Property(silo.browse.from),collections)">%s</onunload>'
                      % action for action in ('SetProperty(silo.browse.type,collections,home)',
-                                             'SetProperty(silo.browse.list,$INFO[Window(Home).Property(silo.browse.list.collections)],home)'))
+                                             'SetProperty(silo.browse.list.collections,$INFO[Window(Home).Property(silo.browse.back)],home)',
+                                             'SetProperty(silo.browse.list,$INFO[Window(Home).Property(silo.browse.back)],home)'))
     # A genre's titles, over the genres; leaving them shows the genres again.
     back += '\n' + '\n'.join('    <onunload condition="String.IsEqual(Window(Home).Property(silo.browse.from),genres)">%s</onunload>'
                              % action for action in ('ClearProperty(silo.browse.genre,home)',

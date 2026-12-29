@@ -21,6 +21,7 @@ PILLS_ID, GRID_ID = 5300, 5301
 PERSON = 'Window(Home).Property(silo.person.%s)'
 KIND = PERSON % 'type'
 X, TEXT_X = SAFE_X, SAFE_X + 348  # the portrait, and the text beside it: 88 from the left, as every page (was 160)
+DROP = 42  # below the header every page has; the titles keep their place, so the second row still shows
 FILMOGRAPHY_TOP = 600
 GRID_TOP = FILMOGRAPHY_TOP + 160
 # Into the grid, the page slides up to leave Filmography and its pills at the top.
@@ -106,7 +107,7 @@ def variables():
                 '    </variable>\n') % {'i': index, 'focused': focused, 'chosen': chosen, 'text': TEXT, 'label': label}
     # The grid with nothing in it, by the chosen filter (Not on server has its own note).
     out += ('    <variable name="SiloPersonEmpty">\n'
-            '        <value condition="String.IsEqual(%(kind)s,movie)">None of their films are on your server</value>\n'
+            '        <value condition="String.IsEqual(%(kind)s,movie)">None of their movies are on your server</value>\n'
             '        <value condition="String.IsEqual(%(kind)s,series)">None of their shows are on your server</value>\n'
             '        <value>None of their titles are on your server</value>\n'
             '    </variable>\n'
@@ -131,32 +132,41 @@ def build():
             <left>0</left><top>0</top><width>1920</width><height>1080</height>
             <texture colordiffuse="%(background)s">colors/white.png</texture>
         </control>
+        <!-- The header, gone while the page is up at its titles; the clock stays. -->
+        <control type="group">
+            <animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(%(grid)d)">Conditional</animation>
+            <include content="SiloHeader">
+                <param name="title">Cast &amp; Crew</param>
+                <param name="titley">61</param>
+            </include>
+        </control>
+        <include>SiloClock</include>
         <control type="group">
             <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
             <animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
             <animation effect="slide" end="0,-%(lift)d" time="300" tween="cubic" easing="out" condition="Control.HasFocus(%(grid)d)">Conditional</animation>
             <control type="image">
-                <left>%(x)d</left><top>108</top><width>300</width><height>450</height>
+                <left>%(x)d</left><top>%(photo_y)d</top><width>300</width><height>450</height>
                 <!-- Gone as the page slides up (its foot would show above Filmography). -->
                 <animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(%(grid)d)">Conditional</animation>
                 <aspectratio>scale</aspectratio>
                 <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/person_placeholder.png">$INFO[%(photo)s]</texture>
             </control>
             <control type="label">
-                <left>%(tx)d</left><top>118</top><width>%(tw)d</width><height>96</height>
+                <left>%(tx)d</left><top>%(name_y)d</top><width>%(tw)d</width><height>96</height>
                 <font>silo_title</font>
                 <textcolor>%(text)s</textcolor>
                 <label>$INFO[%(name)s]</label>
             </control>
             <control type="grouplist">
-                <left>%(tx)d</left><top>226</top><width>%(tw)d</width><height>40</height>
+                <left>%(tx)d</left><top>%(chips_y)d</top><width>%(tw)d</width><height>40</height>
                 <orientation>horizontal</orientation>
                 <itemgap>12</itemgap>%(chips)s
             </control>
             <!-- KodiConnectForSilo trims a long biography to fit, ending it with "…" as
                  Silo's app does (Kodi's textbox would just cut it off). -->
             <control type="textbox">
-                <left>%(tx)d</left><top>290</top><width>920</width><height>210</height>
+                <left>%(tx)d</left><top>%(bio_y)d</top><width>920</width><height>210</height>
                 <font>silo_bio</font>
                 <textcolor>%(bio)s</textcolor>
                 <label>$INFO[%(bio_text)s]</label>
@@ -215,6 +225,7 @@ def build():
        'x': X, 'tx': TEXT_X, 'tw': 1920 - TEXT_X - X, 'text': TEXT, 'bio': BIO,
        'photo': PERSON % 'photo', 'name': PERSON % 'name', 'bio_text': PERSON % 'bio',
        'chips': ''.join(chip(fact) for fact in ('born', 'died', 'age', 'place')),
+       'photo_y': 108 + DROP, 'name_y': 118 + DROP, 'chips_y': 226 + DROP, 'bio_y': 290 + DROP,
        'ftop': FILMOGRAPHY_TOP, 'ptop': FILMOGRAPHY_TOP + 78,
        'filters': ''.join(filter_pill(index, kind, label) for index, (kind, label) in enumerate(FILTERS)),
        'loading': spinner('Container(%d).IsUpdating' % GRID_ID, cy=GRID_TOP + 120, indent=12,

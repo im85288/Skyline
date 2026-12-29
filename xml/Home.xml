@@ -9836,7 +9836,7 @@
                         <onclick>ActivateWindow(1191)</onclick>
                     </item>
                     <item>
-                        <label>Settings</label>
+                        <label>Silo Settings</label>
                         <icon>silo/menu_settings.png</icon>
                         <onclick>ActivateWindow(Videos,plugin://plugin.video.kodiconnectforsilo/,return)</onclick>
                     </item>

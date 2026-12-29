@@ -197,6 +197,7 @@
                 <left>1128</left><top>276</top><width>744</width><height>724</height>
                 <visible allowhiddenfocus="true">Control.HasFocus(5701)</visible>
                 <orientation>vertical</orientation>
+                <ondown>noop</ondown>
                 <scrolltime tween="cubic" easing="out">160</scrolltime>
                 <onleft>noop</onleft><onright>5705</onright>
                 <content>
@@ -665,6 +666,7 @@
                 <left>1128</left><top>276</top><width>744</width><height>724</height>
                 <visible allowhiddenfocus="true">Control.HasFocus(5705)</visible>
                 <orientation>vertical</orientation>
+                <ondown>noop</ondown>
                 <scrolltime tween="cubic" easing="out">160</scrolltime>
                 <onleft>5701</onleft><onright>5702</onright>
                 <content>
@@ -933,6 +935,7 @@
                 <left>1128</left><top>276</top><width>744</width><height>724</height>
                 <visible allowhiddenfocus="true">Control.HasFocus(5702)</visible>
                 <orientation>vertical</orientation>
+                <ondown>noop</ondown>
                 <scrolltime tween="cubic" easing="out">160</scrolltime>
                 <onleft>5705</onleft><onright>SetFocus(5703,$INFO[Window(Home).Property(silokodi.hub.table.mine)],absolute)</onright>
                 <content>
@@ -1923,6 +1926,7 @@
                 <left>1128</left><top>276</top><width>744</width><height>724</height>
                 <visible allowhiddenfocus="true">Control.HasFocus(5703)</visible>
                 <orientation>vertical</orientation>
+                <ondown>noop</ondown>
                 <scrolltime tween="cubic" easing="out">160</scrolltime>
                 <onleft>5702</onleft><onright>5704</onright>
                 <content>
@@ -2318,6 +2322,7 @@
                 <left>1128</left><top>276</top><width>744</width><height>724</height>
                 <visible allowhiddenfocus="true">Control.HasFocus(5704)</visible>
                 <orientation>vertical</orientation>
+                <ondown>noop</ondown>
                 <scrolltime tween="cubic" easing="out">160</scrolltime>
                 <onleft>SetFocus(5703,$INFO[Window(Home).Property(silokodi.hub.table.mine)],absolute)</onleft><onright>noop</onright>
                 <content>

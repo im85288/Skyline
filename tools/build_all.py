@@ -6,9 +6,10 @@
 Each builder writes its own XML and its own section of the shared files
 (xml/Variables.xml, Timers.xml, Font.xml), between its marker comments
 (tools/skyline_common.py): a section is replaced where it is, so a builder
-run alone touches only its own lines. Three passes over everything the
+run alone touches only its own lines. Four passes over everything the
 builders wrote go last, in this order: build_colours rewrites colour values,
-scroll_gaps gives every scrolling label a gap, and tidy_conditions turns
+scroll_gaps gives every scrolling label a gap, list_ends stops every
+vertical list at its end, and tidy_conditions turns
 "!!x" into "x". Then every file must parse, every move must name a control
 in its window (check_moves.py), and every control id in a condition, font,
 variable, include and list item property read must exist (check_refs.py).
@@ -25,7 +26,7 @@ TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
 BUILDERS = ('build_home', 'build_info', 'build_browse', 'build_search', 'build_upnext', 'build_shortcuts',
             'build_options', 'build_glass', 'build_frame', 'build_working', 'build_library', 'build_person', 'build_favourites', 'build_tv', 'build_hub', 'build_sports', 'build_requests', 'build_showcase', 'build_addons', 'build_playback', 'build_coreelec', 'build_youtube', 'build_cameras', 'build_multiview', 'build_house', 'build_catchmeup',
-            'build_colours', 'scroll_gaps', 'tidy_conditions')
+            'build_colours', 'scroll_gaps', 'list_ends', 'tidy_conditions')
 
 
 def main():

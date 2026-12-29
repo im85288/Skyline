@@ -1660,7 +1660,7 @@ def avatar_menu():
         ('Watchlist', 'watchlist', personal('watchlist')),
         ('Favorites', 'favorites', personal('favorites')),
         ('History', 'history', personal('history')),
-        ('Settings', 'settings', ['ActivateWindow(Videos,%s,return)' % PLUGIN_URL]),
+        ('Silo Settings', 'settings', ['ActivateWindow(Videos,%s,return)' % PLUGIN_URL]),  # the bar's Settings is Kodi's
         ('Sign out', 'signout', ['RunPlugin(%s?mode=signout)' % PLUGIN_URL]),
     ]
     items = ''
@@ -3215,7 +3215,7 @@ EMPTY_HOME = '''    <variable name="SiloEmptyHome">
     </variable>
     <variable name="SiloEmptyHomeHint">
         <value condition="%(no_addon)s">Install KodiConnectForSilo and sign in to Silo to fill this screen.</value>
-        <value condition="%(signed_out)s">Sign in to see your films and shows here.</value>
+        <value condition="%(signed_out)s">Sign in to see your movies and shows here.</value>
         <value>$INFO[Window(Home).Property(silokodi.home.problem)] Trying again every minute.</value>
     </variable>
 ''' % {'no_addon': NO_ADDON, 'signed_out': SIGNED_OUT}

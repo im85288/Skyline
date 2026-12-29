@@ -27,7 +27,7 @@ ICON_BUTTON = 9480     # a submenu entry's icon in its tab's dropdown
 ICONS = (('silo/menu_default.png', 'List'), ('silo/menu_recommended.png', 'Sparkle'),
          ('silo/menu_browse.png', 'Grid'),
          ('silo/menu_collections.png', 'Collection'), ('silo/play_circle.png', 'Play'),
-         ('icons/search.png', 'Search'), ('icons/sidemenu/movies.png', 'Film'),
+         ('icons/search.png', 'Search'), ('icons/sidemenu/movies.png', 'Movie'),
          ('icons/sidemenu/tv.png', 'TV'), ('icons/sidemenu/favourites.png', 'Star'))
 # The same dialog edits a submenu (group = the item's id), which has no
 # widgets or options of its own.

@@ -36,7 +36,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_hub import DIM, FIXTURES, HIGHLIGHTS, HUB_ID, LIVE, OUTCOME, RESULTS, TABLE, items, nothing  # noqa: E402
 from build_tv import LIVE_RED, UPCOMING_W, live_badge, sky_key, upcoming_badge  # noqa: E402
-from skyline_common import ROOT, SAFE_X, TEXT, clock, focus_sheen, focus_zoom, write_section  # noqa: E402
+from skyline_common import ROOT, SAFE_X, TEXT, focus_sheen, focus_zoom, write_section  # noqa: E402
 
 PAGE_ID, CENTRE_ID = 1186, 1187
 HERO, REMIND, WATCH, PREVIEW, TEAM = 5709, 5710, 5711, 5712, 5713
@@ -59,9 +59,9 @@ MATCH_ROOM_X, MATCH_ROOM_Y = 20, 10  # round the cards, inside the list: Kodi cu
 MATCH_LIT = 'FF33405A'
 WIDE = 1920 - SAFE_X  # rows run off the right edge, as the TV page's
 LINES, PER_LINE, EVENTS, STATS = 5, 5, 24, 10  # matchcentre.py's places
-SECTIONS_Y, TOP = 268, 344  # the match centre's sections (with its buttons after them), and what they show
-PITCH_X, PITCH_Y, PITCH_W, PITCH_H = SAFE_X, TOP, 1744, 648
-SLOT_W, SLOT_H, DISC = 210, 126, 52  # a player on the pitch
+SECTIONS_Y, TOP = 304, 376  # the match centre's sections (with its buttons after them), and what they show
+PITCH_X, PITCH_Y, PITCH_W, PITCH_H = SAFE_X, TOP, 1744, 616
+SLOT_W, SLOT_H, DISC = 210, 119, 52  # a player on the pitch
 CARD_YELLOW, CARD_RED, CAME_ON = 'FFF5C518', LIVE_RED, 'FFC9F0B4'
 VAR_START, VAR_END = '<!-- Silo Skyline Sports page (tools/build_sports.py) -->', '<!-- end Silo Skyline Sports page -->'
 
@@ -622,7 +622,7 @@ def page():
             + sky_key('OK', 'Play', has(HIGHLIGHT_ROW) + ' + !' + item('empty'))
             + sky_key('Back', 'Close', 'true'))
     return PAGE_XML % {
-        'nothing': n('none.team'), 'clock': clock(over_picture=False),
+        'nothing': n('none.team'),
         'id': PAGE_ID, 'tabs_list': TABS_LIST, 'bg': BACKGROUND, 'x': SAFE_X, 'dim': DIM, 'text': TEXT,
         'known': known, 'days': days, 'day_list': DAY_LIST, 'first_day': n('day.first'),
         'home_colour': n('next.home_colour'), 'away_colour': n('next.away_colour'),
@@ -687,52 +687,52 @@ PAGE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                     <texture colordiffuse="$INFO[%(away_colour)s]">silo/club_away.png</texture>
                 </control>
             </control>
+            <!-- The header and clock every page has. -->
+            <include content="SiloFrame">
+                <param name="title">Sports</param>
+                <param name="sub" value="" />
+                <param name="titley">61</param>
+            </include>
             <!-- The hero: the next match. -->
-            <control type="label">
-                <left>%(x)d</left><top>44</top><width>600</width><height>36</height>
-                <font>silo_detail</font>
-                <textcolor>%(dim)s</textcolor>
-                <label>Sports</label>
-            </control>%(clock)s
             <control type="group">
                 <visible>%(known)s</visible>
                 <control type="label">
-                    <left>%(x)d</left><top>118</top><width>900</width><height>36</height>
+                    <left>%(x)d</left><top>148</top><width>900</width><height>36</height>
                     <font>silo_meta</font>
                     <textcolor>%(dim)s</textcolor>
                     <label>$INFO[%(heading)s]$INFO[%(competition)s,  ·  ]</label>
                 </control>
                 <control type="label">
-                    <left>%(x)d</left><top>158</top><width>900</width><height>84</height>
+                    <left>%(x)d</left><top>182</top><width>900</width><height>84</height>
                     <font>silo_tv_title</font>
                     <textcolor>%(text)s</textcolor>
                     <label>$INFO[%(title)s]</label>
                 </control>
                 <control type="group">
-                    <left>%(x)d</left><top>258</top>
+                    <left>%(x)d</left><top>276</top>
                     <visible>%(on_now)s</visible>%(hero_live_badge)s
                 </control>
                 <control type="label">
-                    <left>%(x)d</left><top>250</top><width>900</width><height>44</height>
+                    <left>%(x)d</left><top>268</top><width>900</width><height>44</height>
                     <font>silo_row</font>
                     <textcolor>%(text)s</textcolor>
                     <label>$INFO[%(when)s]</label>
                     <animation effect="slide" end="76,0" time="0" condition="%(on_now)s">Conditional</animation>
                 </control>
                 <control type="label">
-                    <left>%(x)d</left><top>300</top><width>900</width><height>36</height>
+                    <left>%(x)d</left><top>314</top><width>900</width><height>36</height>
                     <font>silo_meta</font>
                     <textcolor>%(dim)s</textcolor>
                     <label>$INFO[%(facts)s]</label>
                 </control>
                 <control type="label">
-                    <left>%(x)d</left><top>340</top><width>900</width><height>36</height>
+                    <left>%(x)d</left><top>352</top><width>900</width><height>36</height>
                     <font>silo_meta</font>
                     <textcolor>%(dim)s</textcolor>
                     <label>$INFO[%(channel)s]</label>
                 </control>
                 <control type="grouplist" id="%(hero)d">
-                    <left>%(x)d</left><top>414</top><width>1000</width><height>56</height>
+                    <left>%(x)d</left><top>420</top><width>1000</width><height>56</height>
                     <orientation>horizontal</orientation>
                     <itemgap>16</itemgap>%(hero_buttons)s
                 </control>
@@ -923,7 +923,7 @@ def header_lines(side, align, x, width):
     reds = mc(side + '_reds')
     return """
             <control type="grouplist">
-                <left>%d</left><top>150</top><width>%d</width><height>102</height>
+                <left>%d</left><top>188</top><width>%d</width><height>102</height>
                 <orientation>vertical</orientation>
                 <itemgap>0</itemgap>%s%s
             </control>""" % (x, width, scorers, line('[COLOR %s]■[/COLOR]  $INFO[%s]' % (CARD_RED, reds), reds))
@@ -1158,7 +1158,7 @@ def centre():
                              'content': items('stat', STATS, ('label', 'home', 'away', 'home_rest', 'away_share'), value=m)}
     timeline = """
             <control type="list" id="%(id)d">
-                <left>%(x)d</left><top>%(top)d</top><width>1744</width><height>644</height>
+                <left>%(x)d</left><top>%(top)d</top><width>1744</width><height>598</height>
                 <visible allowhiddenfocus="true">%(shown)s</visible>
                 <orientation>vertical</orientation>
                 <onup>SetFocus(%(sections)d)</onup><onleft>noop</onleft><onright>noop</onright>
@@ -1185,7 +1185,6 @@ def centre():
                       % (TIMELINE, TIMELINE))
             + sky_key('Back', 'Sports', 'true'))
     return CENTRE_XML % {
-        'clock': clock(over_picture=False),
         'id': CENTRE_ID, 'sections_id': SECTIONS, 'bg': BACKGROUND, 'x': SAFE_X, 'dim': DIM, 'text': TEXT,
         'competition': m('competition'), 'when': m('when'), 'home': m('home'), 'away': m('away'),
         'home_badge': m('home_badge'), 'away_badge': m('away_badge'), 'score': m('score'), 'status': m('status'),
@@ -1236,34 +1235,35 @@ CENTRE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <texture>silo/sports_stripes.png</texture>
                 <visible>String.IsEmpty(Window(Home).Property(silokodi.hub.backdrop))</visible>
             </control>
+            <!-- The header and clock every page has. -->
+            <include content="SiloFrame">
+                <param name="title">Match centre</param>
+                <param name="sub" value="" />
+                <param name="titley">61</param>
+            </include>
+            <!-- Beside the header's title: as wide as it can be, centred over the score. -->
             <control type="label">
-                <left>%(x)d</left><top>44</top><width>800</width><height>36</height>
-                <font>silo_detail</font>
-                <textcolor>%(dim)s</textcolor>
-                <label>Sports  ›  Match centre</label>
-            </control>
-            <control type="label">
-                <left>360</left><top>44</top><width>1200</width><height>36</height>
+                <left>470</left><top>72</top><width>980</width><height>36</height>
                 <align>center</align><aligny>center</aligny>
                 <font>silo_detail</font>
                 <textcolor>%(dim)s</textcolor>
                 <label>$INFO[%(competition)s]$INFO[%(when)s,  ·  ]$INFO[%(venue)s,  ·  ]</label>
-            </control>%(clock)s
+            </control>
             <!-- The teams, the score (else v) and how it stands; under each team its scorers and who was sent off. -->
             <control type="label">
-                <left>%(x)d</left><top>84</top><width>552</width><height>64</height>
+                <left>%(x)d</left><top>128</top><width>552</width><height>60</height>
                 <align>right</align><aligny>center</aligny>
                 <font>silo_osd_title</font>
                 <textcolor>%(text)s</textcolor>
                 <label>$INFO[%(home)s]</label>
             </control>
             <control type="image">
-                <left>664</left><top>92</top><width>120</width><height>120</height>
+                <left>664</left><top>132</top><width>120</width><height>120</height>
                 <aspectratio>keep</aspectratio>
                 <texture background="true">$INFO[%(home_badge)s]</texture>
             </control>
             <control type="label">
-                <left>784</left><top>88</top><width>352</width><height>84</height>
+                <left>784</left><top>128</top><width>352</width><height>84</height>
                 <align>center</align><aligny>center</aligny>
                 <font>silo_tv_title</font>
                 <textcolor>%(text)s</textcolor>
@@ -1271,7 +1271,7 @@ CENTRE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <visible>!%(pre)s</visible>
             </control>
             <control type="label">
-                <left>784</left><top>88</top><width>352</width><height>84</height>
+                <left>784</left><top>128</top><width>352</width><height>84</height>
                 <align>center</align><aligny>center</aligny>
                 <font>silo_tv_title</font>
                 <textcolor>%(dim)s</textcolor>
@@ -1279,7 +1279,7 @@ CENTRE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <visible>%(pre)s</visible>
             </control>
             <control type="grouplist">
-                <left>800</left><top>176</top><width>320</width><height>36</height>
+                <left>800</left><top>216</top><width>320</width><height>36</height>
                 <orientation>horizontal</orientation>
                 <align>center</align>
                 <itemgap>10</itemgap>
@@ -1300,12 +1300,12 @@ CENTRE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 </control>
             </control>
             <control type="image">
-                <left>1136</left><top>92</top><width>120</width><height>120</height>
+                <left>1136</left><top>132</top><width>120</width><height>120</height>
                 <aspectratio>keep</aspectratio>
                 <texture background="true">$INFO[%(away_badge)s]</texture>
             </control>
             <control type="label">
-                <left>1280</left><top>84</top><width>552</width><height>64</height>
+                <left>1280</left><top>128</top><width>552</width><height>60</height>
                 <align>left</align><aligny>center</aligny>
                 <font>silo_osd_title</font>
                 <textcolor>%(text)s</textcolor>

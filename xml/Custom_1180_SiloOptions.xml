@@ -274,6 +274,7 @@
                 <left>28</left><top>80</top>
                 <width>720</width><height>410</height>
                 <orientation>vertical</orientation>
+                <ondown>noop</ondown>
                 <onup>102</onup>
                 <onleft>noop</onleft><onright>302</onright>
                 <itemlayout width="720" height="60">
@@ -466,6 +467,7 @@
                 <left>28</left><top>80</top>
                 <width>720</width><height>410</height>
                 <orientation>vertical</orientation>
+                <ondown>noop</ondown>
                 <onup>103</onup>
                 <onleft>noop</onleft><onright>303</onright>
                 <itemlayout width="720" height="60">

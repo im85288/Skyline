@@ -59,6 +59,7 @@
             <left>76</left><top>252</top>
             <width>1780</width><height>828</height>
             <orientation>vertical</orientation>
+            <ondown>noop</ondown>
             <onup condition="String.StartsWith(Window(Home).Property(silo.rbrowse.row),browse:genre:)">70</onup>
             <onleft>noop</onleft><onright>noop</onright>
             <scrolltime tween="cubic" easing="out">280</scrolltime>

@@ -5,6 +5,22 @@
 	<include name="SiloFrame">
 		<param name="title"></param>
 		<param name="sub">$INFO[Window(Home).Property(silo.library.facts)]</param>
+		<param name="titley">50</param>
+		<definition>
+			<include content="SiloHeader">
+				<param name="title">$PARAM[title]</param>
+				<param name="titley">$PARAM[titley]</param>
+				<param name="sub">$PARAM[sub]</param>
+			</include>
+			<include>SiloClock</include>
+		</definition>
+	</include>
+	<!-- The header alone, for a page whose clock stays while it goes. A page with no facts
+	     centres its title on the mark: titley 61. -->
+	<include name="SiloHeader">
+		<param name="title"></param>
+		<param name="sub"></param>
+		<param name="titley">50</param>
 		<definition>
 			<control type="group">
 				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
@@ -14,7 +30,7 @@
 					<texture>silo/skyline_mark.png</texture>
 				</control>
 				<control type="label">
-					<left>170</left><top>50</top><width>1300</width><height>58</height>
+					<left>170</left><top>$PARAM[titley]</top><width>1300</width><height>58</height>
 					<aligny>center</aligny>
 					<font>silo_wordmark</font>
 					<textcolor>FFEDEDED</textcolor>
@@ -28,7 +44,6 @@
 					<label>$PARAM[sub]</label>
 				</control>
 			</control>
-			<include>SiloClock</include>
 		</definition>
 	</include>
 	<!-- The time, one look everywhere: small, no date, top right but for Live TV's banner (skyline_common.clock). Every

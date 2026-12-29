@@ -13,6 +13,7 @@
 			<left>110</left><top>218</top>
 			<width>1200</width><height>648</height>
 			<orientation>vertical</orientation>
+			<ondown>noop</ondown>
 			<onleft>noop</onleft><onright>noop</onright>
 			<scrolltime tween="cubic" easing="out">240</scrolltime>
 			<itemlayout width="300" height="216">
