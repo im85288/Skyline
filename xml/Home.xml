@@ -79,7 +79,7 @@
             <fadetime>240</fadetime>
             <texture background="true" diffuse="silo/home_open_mask.png">$VAR[SiloHeroArt]</texture>
             <!-- Held while the row scrolls; then a slow drift, which comes to rest. -->
-            <visible>$EXP[IsSiloArtHero] + !Container.Scrolling</visible>
+            <visible>$EXP[IsSiloArtPage] + !Container.Scrolling</visible>
             <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
             <animation effect="fade" start="0" end="100" time="320">Visible</animation>
             <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
@@ -94,7 +94,7 @@
             <fadetime>240</fadetime>
             <texture background="true" diffuse="silo/home_mask.png">$VAR[SiloHeroArt]</texture>
             <!-- Held while the row scrolls; then a slow drift, which comes to rest. -->
-            <visible>!$EXP[IsSiloArtHero] + !Container.Scrolling</visible>
+            <visible>!$EXP[IsSiloArtPage] + !Container.Scrolling</visible>
             <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
             <animation effect="fade" start="0" end="100" time="320">Visible</animation>
             <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
@@ -752,10 +752,12 @@
                 </control>
         </control>
         <!-- Recents' Resume, From the beginning and Remove (Up from its top row), as Home's Play and
-             More info: in the badges' place while they have focus, 16 px under the cast line. -->
+             More info: in the badges' place while they have focus, 16 px under the cast line. That is higher for a
+             Silo title, which has no plot: where Home's are. -->
         <control type="grouplist" id="4830">
             <left>88</left><top>554</top>
             <width>1300</width><height>56</height>
+            <animation effect="slide" end="0,-42" time="0" condition="$EXP[IsSiloRecentsTitle]">Conditional</animation>
             <orientation>horizontal</orientation>
             <itemgap>14</itemgap>
             <visible allowhiddenfocus="true">ControlGroup(4830).HasFocus()</visible>
@@ -912,8 +914,8 @@
             <orientation>vertical</orientation>
             <itemgap>-54</itemgap>
             <scrolltime tween="cubic" easing="out">300</scrolltime>
-            <!-- Room for Recents' buttons while they have focus. -->
-            <animation effect="slide" end="0,80" time="300" tween="cubic" easing="out" condition="ControlGroup(4830).HasFocus()">Conditional</animation>
+            <!-- Room for Recents' buttons while they have focus, under a card's plot. -->
+            <animation effect="slide" end="0,80" time="300" tween="cubic" easing="out" condition="ControlGroup(4830).HasFocus() + !$EXP[IsSiloRecentsTitle]">Conditional</animation>
             <onup>9000</onup>
             <control type="group">
                 <height>488</height>

@@ -723,7 +723,8 @@
         <value condition="String.StartsWith(ListItem.Icon,silo/)">$INFO[ListItem.Icon]</value>
         <value>silo/menu_default.png</value>
     </variable>
-    <expression name="IsSiloArtHero">[[String.IsEmpty(Window(Home).Property(silo.page)) | String.IsEqual(Window(Home).Property(silo.page),home)] | String.IsEqual(Window(Home).Property(silo.page),movies) | String.IsEqual(Window(Home).Property(silo.page),series)]</expression>
+    <expression name="IsSiloArtPage">[[String.IsEmpty(Window(Home).Property(silo.page)) | String.IsEqual(Window(Home).Property(silo.page),home)] | String.IsEqual(Window(Home).Property(silo.page),movies) | String.IsEqual(Window(Home).Property(silo.page),series)]</expression>
+    <expression name="IsSiloArtHero">$EXP[IsSiloArtPage] | $EXP[IsSiloRecentsTitle]</expression>
     <expression name="SiloRow5001">[String.IsEmpty(Window(Home).Property(silo.page)) | String.IsEqual(Window(Home).Property(silo.page),home)] + !String.IsEmpty(Window(Home).Property(silo.home.1.path)) + Integer.IsGreater(Window(Home).Property(silo.home.1.cards),0)</expression>
     <expression name="SiloRow5002">[String.IsEmpty(Window(Home).Property(silo.page)) | String.IsEqual(Window(Home).Property(silo.page),home)] + !String.IsEmpty(Window(Home).Property(silo.home.2.path)) + Integer.IsGreater(Window(Home).Property(silo.home.2.cards),0)</expression>
     <expression name="SiloRow5003">[String.IsEmpty(Window(Home).Property(silo.page)) | String.IsEqual(Window(Home).Property(silo.page),home)] + !String.IsEmpty(Window(Home).Property(silo.home.3.path)) + Integer.IsGreater(Window(Home).Property(silo.home.3.cards),0)</expression>
