@@ -7773,7 +7773,7 @@
             <!-- Centred however many custom items it holds. -->
             <align>center</align>
             <itemgap>8</itemgap>
-            <ondown condition="Control.IsVisible(9290)">9290</ondown>
+            <ondown condition="String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">SetFocus(9290)</ondown>
             <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
             <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
             <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -7820,7 +7820,7 @@
                     <onclick>ActivateWindow(1190)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
-                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
+                    <ondown condition="String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">SetFocus(9290)</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -7908,7 +7908,7 @@
                     <onclick>ClearProperty(silo.row,home)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
-                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
+                    <ondown condition="String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">SetFocus(9290)</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -7998,7 +7998,7 @@
                     <onclick>ClearProperty(silo.row,home)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
-                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
+                    <ondown condition="String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">SetFocus(9290)</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8079,7 +8079,7 @@
                     <onclick>ClearProperty(silo.row,home)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
-                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
+                    <ondown condition="String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">SetFocus(9290)</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8168,7 +8168,7 @@
                     <onclick>ClearProperty(silo.row,home)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
-                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
+                    <ondown condition="String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">SetFocus(9290)</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8257,7 +8257,7 @@
                     <onclick>ClearProperty(silo.row,home)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
-                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
+                    <ondown condition="String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">SetFocus(9290)</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8338,7 +8338,7 @@
                     <onclick>ClearProperty(silo.row,home)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
-                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
+                    <ondown condition="String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">SetFocus(9290)</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8419,7 +8419,7 @@
                     <onclick>RunPlugin(plugin://plugin.video.youtube/tv/)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
-                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
+                    <ondown condition="String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">SetFocus(9290)</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8483,7 +8483,7 @@
                     <focusedcolor>SkylineFocusText</focusedcolor>
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus border="30" colordiffuse="$VAR[SiloCustomTab9031]">silo/pill.png</texturenofocus>
-                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
+                    <ondown condition="String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">SetFocus(9290)</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8591,7 +8591,7 @@
                     <focusedcolor>SkylineFocusText</focusedcolor>
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus border="30" colordiffuse="$VAR[SiloCustomTab9032]">silo/pill.png</texturenofocus>
-                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
+                    <ondown condition="String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">SetFocus(9290)</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8700,7 +8700,7 @@
                     <onclick>ActivateWindow(1185)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
-                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
+                    <ondown condition="String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">SetFocus(9290)</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8777,7 +8777,7 @@
                     <onclick>ActivateWindow(1178)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
-                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
+                    <ondown condition="String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">SetFocus(9290)</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8853,7 +8853,7 @@
                     <onclick>ActivateWindow(Settings)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
-                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
+                    <ondown condition="String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">SetFocus(9290)</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8929,7 +8929,7 @@
                     <onclick>ActivateWindow(ShutdownMenu)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
-                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
+                    <ondown condition="String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">SetFocus(9290)</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -9543,7 +9543,7 @@
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
                     <onback condition="!String.IsEqual(Window(Home).Property(silo.drop.closed),9211)">SetProperty(silo.drop.closed,9211,home)</onback>
-                    <ondown condition="String.IsEqual(Window(Home).Property(silo.drop.closed),9211) + [Control.IsVisible(9290)]">9290</ondown>
+                    <ondown condition="String.IsEqual(Window(Home).Property(silo.drop.closed),9211) + [String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)]">SetFocus(9290)</ondown>
                     <ondown condition="String.IsEqual(Window(Home).Property(silo.drop.closed),9211) + [$EXP[SiloRow5001]]">SetFocus(5001)</ondown>
                     <ondown condition="String.IsEqual(Window(Home).Property(silo.drop.closed),9211) + [$EXP[SiloRow5002] + !$EXP[SiloRow5001]]">SetFocus(5002)</ondown>
                     <ondown condition="String.IsEqual(Window(Home).Property(silo.drop.closed),9211) + [$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]]">SetFocus(5003)</ondown>
@@ -9706,7 +9706,7 @@
                 <onleft>noop</onleft><onright>noop</onright>
                 <!-- Down past the last entry: closed, and on to the page's rows. -->
                 <ondown>SetProperty(silo.drop.closed,9211,home)</ondown>
-                <ondown condition="Control.IsVisible(9290)">9290</ondown>
+                <ondown condition="String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)">SetFocus(9290)</ondown>
                 <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                 <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                 <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
