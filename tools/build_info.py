@@ -173,7 +173,22 @@ def build():
     <onload>SetProperty(silo.episode_id,$INFO[ListItem.DBID],movieinformation)</onload>
     <onload>SetProperty(silo.episode_number,$INFO[ListItem.Episode],movieinformation)</onload>
     <onload>SetProperty(silo.episode_season,$INFO[ListItem.Season],movieinformation)</onload>
+    <!-- The page's show, by which its lists are told from the last page's (they stay
+         until this page's are in), and an episode's own season, which its row lists
+         from the start (SiloEpisodeFolder). -->
+    <onload condition="String.IsEqual(ListItem.DBType,episode)">SetProperty(silo.page_show,$ESCINFO[ListItem.TVShowTitle],movieinformation)</onload>
+    <onload condition="String.IsEqual(ListItem.DBType,tvshow)">SetProperty(silo.page_show,$ESCINFO[ListItem.Title],movieinformation)</onload>
+    <onload condition="String.IsEqual(ListItem.DBType,episode)">SetProperty(silo.season_folder,$INFO[ListItem.Property(silo.season_path)],movieinformation)</onload>
+    <!-- The rows start where the last page left them. Back past the first card, which
+         comes round to the last one, and on from there: an episode's to its number (the
+         timers put right a season that doesn't run from 1), a show's to its first. -->
+    <onload>Control.Move(64,-$INFO[Container(64).CurrentItem])</onload>
+    <onload condition="Integer.IsGreater(ListItem.Episode,0)">Control.Move(64,$INFO[ListItem.Episode])</onload>
+    <onload>Control.Move(61,-$INFO[Container(61).CurrentItem])</onload>
+    <onload>Control.Move(61,1)</onload>
     <onunload>ClearProperty(silo.jump,movieinformation)</onunload>
+    <onunload>ClearProperty(silo.jump_row,movieinformation)</onunload>
+    <onunload>ClearProperty(silo.season_folder,movieinformation)</onunload>
     <!-- Back from its trailer: the cover under the page can go. -->
     <onload>ClearProperty(silokodi.trailer_playing,home)</onload>
     <onload>ClearProperty(silokodi.trailer_return,home)</onload>
@@ -511,6 +526,16 @@ def build():
             <focusedlayout width="10" height="10" />
             <visible>%(show)s</visible>
         </control>
+        <!-- The season each episode row lists, as labels: Kodi keeps a $VAR in a label
+             up to date, but reads one in a list's path only as the page opens. -->
+        <control type="label" id="%(show_folder)d">
+            <left>-3000</left><top>0</top><width>10</width><height>10</height>
+            <label>$VAR[SiloShowFolder]</label>
+        </control>
+        <control type="label" id="%(episode_folder)d">
+            <left>-3000</left><top>0</top><width>10</width><height>10</height>
+            <label>$VAR[SiloEpisodeFolder]</label>
+        </control>
 
         <!-- Below the actions: a show's seasons and episodes, then the cast;
              the column scrolls to whichever has focus. -->
@@ -563,7 +588,7 @@ def build():
                     <left>%(lx)d</left><top>76</top>
                     <width>%(lw)d</width><height>%(episode_h)d</height>
                     <orientation>horizontal</orientation>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(61).ListItem.TVShowTitle,ListItem.Title)">Conditional</animation>
+                    <animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(61).ListItem.TVShowTitle,ListItem.Title) | [%(moving_61)s]">Conditional</animation>
                     <onup>60</onup>
 %(down_own)s
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
@@ -573,7 +598,7 @@ def build():
                     <onclick condition="!%(gap)s + ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
                     <onclick condition="!%(gap)s + !ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
                     <onclick condition="!%(gap)s">Dialog.Close(movieinformation)</onclick>
-                    <content target="videos">%(season_row)s$INFO[Container(60).ListItem.FolderPath]</content>
+                    <content target="videos">%(season_row)s$INFO[Control.GetLabel(%(show_folder)d)]</content>
                     <itemlayout width="%(episode_item)d" height="%(episode_h)d">%(episode_card)s
                     </itemlayout>
                     <focusedlayout width="%(episode_item)d" height="%(episode_h)d">%(episode_card_focused)s
@@ -617,6 +642,7 @@ def build():
                 </control>
                 <control type="list" id="64">
                     <visible>%(episode)s</visible>
+                    <animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(64).ListItem.TVShowTitle,ListItem.TVShowTitle) | [%(moving_64)s]">Conditional</animation>
                     <left>%(lx)d</left><top>76</top>
                     <width>%(lw)d</width><height>%(episode_h)d</height>
                     <orientation>horizontal</orientation>
@@ -631,7 +657,7 @@ def build():
                     <onclick condition="!%(gap)s + !ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
                     <onclick condition="!%(gap)s">Dialog.Close(movieinformation)</onclick>
                     <!-- $INFO, not a $VAR: Kodi reads a $VAR here only when the page opens. -->
-                    <content target="videos">%(season_row)s$INFO[Container(65).ListItem.FolderPath]</content>
+                    <content target="videos">%(season_row)s$INFO[Control.GetLabel(%(episode_folder)d)]</content>
                     <itemlayout width="%(episode_item)d" height="%(episode_h)d">%(season_card)s
                     </itemlayout>
                     <focusedlayout width="%(episode_item)d" height="%(episode_h)d">%(season_card_focused)s
@@ -928,7 +954,8 @@ def build():
        'episode_season': season(False, 65), 'episode_season_focused': season(True, 65),
        'season_card': episode_card(False, 64), 'season_card_focused': episode_card(True, 64, CURRENT),
        'request': '!String.IsEmpty(ListItem.Property(silo.request.tmdb))', 'episode': episode, 'show': SHOW, 'has_next': HAS_NEXT, 'next_path': NEXT_EPISODE, 'lower_top': LOWER_TOP, 'lower_h': SECTION_H,
-       'episodes_h': SECTION_H, 'episode_h': EPISODE_H, 'season_row': SEASON_ROW, 'gap': GAP, 'episode_item': EPISODE_ITEM, 'cast_h': SECTION_H,
+       'episodes_h': SECTION_H, 'episode_h': EPISODE_H, 'season_row': SEASON_ROW, 'show_folder': SHOW_FOLDER, 'episode_folder': EPISODE_FOLDER,
+       'moving_61': moving(61), 'moving_64': moving(64), 'gap': GAP, 'episode_item': EPISODE_ITEM, 'cast_h': SECTION_H,
        'season': season(False), 'season_focused': season(True),
        'episode_card': episode_card(False), 'episode_card_focused': episode_card(True)}
 
@@ -1149,7 +1176,9 @@ def show_pill():
 
 def season(focused, list_id=60):
     """A season pill as Silo's Apple TV app draws them: a faint chip, the
-    chosen season a lighter one, and white with dark text while focused."""
+    chosen season a lighter one, and white with dark text while focused.
+    Until the pills are put on the page's season (jump_timers), it's lit as
+    the chosen one."""
     def pill(texture, colour, visible=''):
         return '''
                         <control type="image">
@@ -1169,10 +1198,13 @@ def season(focused, list_id=60):
                         </control>''' % {'w': PILL_W, 'colour': colour,
                                          'visible': '<visible>%s</visible>' % visible if visible else ''}
     has = 'Control.HasFocus(%d)' % list_id
+    early, its = '[%s]' % unplaced(list_id), 'String.IsEqual(ListItem.Season,%s)' % PAGE_SEASON[list_id]
     if focused:
         return (pill('silo/pill_28.png', TEXT, has) + label('FF000000', has) +
-                pill('silo/pill_28.png', '38FFFFFF', '!' + has) + label(TEXT, '!' + has))
-    return pill('silo/pill_28.png', '14FFFFFF') + label(TEXT)
+                pill('silo/pill_28.png', '38FFFFFF', '!%s + [!%s | %s]' % (has, early, its)) +
+                pill('silo/pill_28.png', '14FFFFFF', '!%s + %s + !%s' % (has, early, its)) + label(TEXT, '!' + has))
+    return (pill('silo/pill_28.png', '14FFFFFF', '!%s | !%s' % (early, its)) +
+            pill('silo/pill_28.png', '38FFFFFF', '%s + %s' % (early, its)) + label(TEXT))
 
 
 def episode_title(scroll, visible):
@@ -1757,11 +1789,16 @@ VARIABLES = VARIABLES.replace('    <variable name="SiloDetailHdr">', property_ba
 
 
 def add_variables():
+    end = '    <!-- end Silo Skyline detail -->'
+    assert VARIABLES.count(end) == 1
     write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), '<!-- Silo Skyline detail (tools/build_info.py) -->', '<!-- end Silo Skyline detail -->',
-                  split_ratings(VARIABLES.replace('%(first_labels)s', first_labels()))[0], '</includes>')
+                  split_ratings(VARIABLES.replace('%(first_labels)s', first_labels()).replace(end, folder_variables() + end))[0], '</includes>')
 
 
-JUMP = 'Window(movieinformation).Property(silo.jump)'
+JUMP = 'Window(movieinformation).Property(silo.jump)'          # the season pills are on the page's season
+JUMP_ROW = 'Window(movieinformation).Property(silo.jump_row)'  # its episode row is on the page's episode
+SEASON_FOLDER = 'Window(movieinformation).Property(silo.season_folder)'  # an episode's page: its season
+PAGE_SHOW = 'Window(movieinformation).Property(silo.page_show)'
 # A show's page with a season chosen other than its next episode's (or with
 # no next episode): Play plays that season's first episode.
 OTHER_SEASON = ('[Integer.IsGreater(Container(61).NumItems,0) + '
@@ -1791,54 +1828,98 @@ def first_labels():
 MAX_SEASONS, MAX_EPISODES = 40, 60
 
 
+SHOW_FOLDER, EPISODE_FOLDER = 6210, 6211  # the labels holding the season each row lists
+# A page's season pills and the season it opens on: a show's next episode's, an episode's own.
+PAGE_SEASON = {60: NEXT + '.Season', 65: 'Window(movieinformation).Property(silo.episode_season)'}
+
+
+def unplaced(pills):
+    """The pills aren't on the page's season yet (jump_timers). A show with
+    every episode watched has no next one: it opens on its first season."""
+    return 'String.IsEmpty(%s)' % JUMP + (' + Integer.IsGreater(Container(62).NumItems,0)' if pills == 60 else '')
+
+
+def holds(container):
+    """A list has loaded, and for this page's show rather than the last page's."""
+    return ('Integer.IsGreater(Container(%d).NumItems,0) + !Container(%d).IsUpdating + '
+            'String.IsEqual(Container(%d).ListItem.TVShowTitle,%s)' % (container, container, container, PAGE_SHOW))
+
+
+def to_row(row):
+    """An episode row still to be put on the page's episode (jump_timers)."""
+    page, season = (300, PAGE_SEASON[60]) if row == 61 else (308, PAGE_SEASON[65])
+    return ('Control.HasFocus(%d) + String.IsEmpty(%s) + %s%s + String.IsEqual(Container(%d).ListItemAbsolute(0).Season,%s)'
+            % (page, JUMP_ROW, holds(62) + ' + ' if row == 61 else '', holds(row), row, season))
+
+
+def moving(row):
+    """The same, while that episode isn't among the three cards shown whole:
+    the row isn't drawn then, to come in at the right place."""
+    its = NEXT + '.DBID' if row == 61 else 'Window(movieinformation).Property(silo.episode_id)'
+    return to_row(row) + ''.join(' + !String.IsEqual(Container(%d).ListItemPosition(%d).DBID,%s)' % (row, k, its) for k in range(3))
+
+
+def folder_variables():
+    """The season an episode row lists, as Kodi names its folder: the page's
+    own from the start, without waiting for the season pills to load and be
+    put on it (the row listed the first season, then the one wanted), and
+    once they are, the pill chosen."""
+    show_id = '$INFO[Window(movieinformation).Property(silo.page_dbid)]'
+    chosen = '$INFO[Container(%d).ListItem.FolderPath]'
+    return '''    <variable name="SiloShowFolder">
+        <value condition="!%(show)s"></value>
+        <value condition="Integer.IsEqual(Container(60).NumItems,1) + %(seasons)s">%(pill)s</value>
+        <value condition="%(early)s + %(next)s">videodb://tvshows/titles/%(id)s/$INFO[%(season)s]/?tvshowid=%(id)s</value>
+        <value condition="[!String.IsEmpty(%(jump)s) | [!Integer.IsGreater(Container(62).NumItems,0) + !Container(62).IsUpdating]] + String.IsEqual(Container(60).ListItem.TVShowTitle,%(page_show)s)">%(pill)s</value>
+    </variable>
+    <variable name="SiloEpisodeFolder">
+        <value condition="!%(episode)s"></value>
+        <value condition="String.IsEmpty(%(jump)s)">$INFO[%(own)s]</value>
+        <value>%(episode_pill)s</value>
+    </variable>
+''' % {'show': PAGE_IS % 'tvshow', 'episode': PAGE_IS % 'episode', 'early': unplaced(60), 'next': holds(62), 'seasons': holds(60), 'id': show_id,
+       'season': PAGE_SEASON[60], 'jump': JUMP, 'page_show': PAGE_SHOW, 'pill': chosen % 60, 'episode_pill': chosen % 65, 'own': SEASON_FOLDER}
+
+
+PAGE_IS = 'String.IsEqual(Window(movieinformation).Property(silo.page_type),%s)'
+
+
 def jump_timers():
-    """Two skin timers that open a show's page on its next episode, as Silo
-    does: once the season pills have loaded, select the next episode's season
-    (by its number, so an "All seasons" or Specials pill doesn't throw it off);
-    once that season's episodes have loaded, select the episode by its number.
-    Focus goes back to Play/Resume each time, and each runs once per opening
-    (silo.jump), never while you are moving around the page."""
-    page = 'Window.IsActive(movieinformation) + Control.HasFocus(300)'
-    loaded = 'Integer.IsGreater(Container(%d).NumItems,0) + !Container(%d).IsUpdating'
+    """Skin timers that open a show's page on its next episode, as Silo does,
+    and an episode's page on that episode: the season pills, once loaded, are
+    put on its season (by its number, so an "All seasons" or Specials pill
+    doesn't throw it off), and the episode row, which lists that season from
+    the start (folder_variables), on the episode by its number. Focus goes
+    back to Play/Resume each time, and each runs once per opening (silo.jump,
+    silo.jump_row), never while you are moving around the page. Kodi looks at
+    timers about twice a second: what the page shows first doesn't wait for one."""
+    active = 'Window.IsActive(movieinformation)'
 
     def timer(name, start, actions):
         return ('    <timer>\n        <name>%s</name>\n'
-                '        <description>Open a show\'s page on its next episode (tools/build_info.py)</description>\n'
+                '        <description>Open a title\'s page on its episode (tools/build_info.py)</description>\n'
                 '        <start reset="true">%s</start>\n'
                 '        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(%s),0)</stop>\n%s    </timer>\n'
-                % (name, start, name, ''.join('        <onstop condition="Window.IsActive(movieinformation)%s">%s</onstop>\n'
+                % (name, start, name, ''.join('        <onstart condition="Window.IsActive(movieinformation)%s">%s</onstart>\n'
                                               % (' + ' + c if c else '', action) for c, action in actions)))
-    season = timer('silo_next_season',
-                   '%s + %s + %s + String.IsEmpty(%s)' % (page, loaded % (62, 62), loaded % (60, 60), JUMP),
-                   [('String.IsEqual(Container(60).ListItemAbsolute(%d).Season,%s.Season)' % (k, NEXT),
-                     'SetFocus(60,%d,absolute)' % k) for k in range(MAX_SEASONS)]
-                   + [('', 'SetProperty(silo.jump,season,movieinformation)'), ('', 'SetFocus(300)')])
-    episode = timer('silo_next_episode',
-                    '%s + String.IsEqual(%s,season) + %s + String.IsEqual(Container(61).ListItemAbsolute(0).Season,%s.Season)'
-                    % (page, JUMP, loaded % (61, 61), NEXT),
-                    [('String.IsEqual(Container(61).ListItemAbsolute(%d).Episode,%s.Episode)' % (k, NEXT),
-                      'SetFocus(61,%d,absolute)' % k) for k in range(MAX_EPISODES)]
-                    + [('', 'SetProperty(silo.jump,done,movieinformation)'), ('', 'SetFocus(300)')])
-    # An episode's page: select its season's pill (when there are pills),
-    # then the opened episode in the rail.
-    episode_page = 'Window.IsActive(movieinformation) + Control.HasFocus(308)'
-    opened_season = timer('silo_this_season',
-                          '%s + String.IsEmpty(%s) + %s + Integer.IsGreater(Container(65).NumItems,1)'
-                          % (episode_page, JUMP, loaded % (65, 65)),
-                          [('String.IsEqual(Container(65).ListItemAbsolute(%d).Season,'
-                            'Window(movieinformation).Property(silo.episode_season))' % k,
-                            'SetFocus(65,%d,absolute)' % k) for k in range(MAX_SEASONS)]
-                          + [('', 'SetProperty(silo.jump,episode_season,movieinformation)'), ('', 'SetFocus(308)')])
-    opened = timer('silo_this_episode',
-                   '%s + [String.IsEmpty(%s) + !Integer.IsGreater(Container(65).NumItems,1) | '
-                   'String.IsEqual(%s,episode_season)] + %s + String.IsEqual(Container(64).ListItemAbsolute(0).Season,'
-                   'Window(movieinformation).Property(silo.episode_season))'
-                   % (episode_page, JUMP, JUMP, loaded % (64, 64)),
-                   [('String.IsEqual(Container(64).ListItemAbsolute(%d).Episode,'
-                     'Window(movieinformation).Property(silo.episode_number))' % k, 'SetFocus(64,%d,absolute)' % k)
-                    for k in range(MAX_EPISODES)]
-                   + [('', 'SetProperty(silo.jump,done,movieinformation)'), ('', 'SetFocus(308)')])
-    return TIMER_START + season + episode + opened_season + opened + TIMER_END
+
+    def season(name, pills, button, also):
+        # And without giving focus back, when Down was pressed before it ran.
+        return ''.join(timer(
+            name + suffix, '%s + Control.HasFocus(%d) + String.IsEmpty(%s) + %s + %s' % (active, focused, JUMP, holds(pills), also),
+            [('String.IsEqual(Container(%d).ListItemAbsolute(%d).Season,%s)' % (pills, k, PAGE_SEASON[pills]),
+              'SetFocus(%d,%d,absolute)' % (pills, k)) for k in range(MAX_SEASONS)]
+            + [('', 'SetProperty(silo.jump,done,movieinformation)'), ('', 'SetFocus(%d)' % focused)])
+            for suffix, focused in (('', button), ('_pills', pills)))
+
+    def episode(name, row, button, number):
+        return timer(name, '%s + %s' % (active, to_row(row)),
+                     [('String.IsEqual(Container(%d).ListItemAbsolute(%d).Episode,%s)' % (row, k, number),
+                       'SetFocus(%d,%d,absolute)' % (row, k)) for k in range(MAX_EPISODES)]
+                     + [('', 'SetProperty(silo.jump_row,done,movieinformation)'), ('', 'SetFocus(%d)' % button)])
+    return (TIMER_START + season('silo_next_season', 60, 300, holds(62)) + episode('silo_next_episode', 61, 300, NEXT + '.Episode')
+            + season('silo_this_season', 65, 308, 'Integer.IsGreater(Container(65).NumItems,1)')
+            + episode('silo_this_episode', 64, 308, 'Window(movieinformation).Property(silo.episode_number)') + TIMER_END)
 
 
 TIMER_START, TIMER_END = '    <!-- Silo Skyline detail (tools/build_info.py) -->\n', '    <!-- end Silo Skyline detail -->\n'

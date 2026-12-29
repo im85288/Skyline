@@ -34,7 +34,22 @@
     <onload>SetProperty(silo.episode_id,$INFO[ListItem.DBID],movieinformation)</onload>
     <onload>SetProperty(silo.episode_number,$INFO[ListItem.Episode],movieinformation)</onload>
     <onload>SetProperty(silo.episode_season,$INFO[ListItem.Season],movieinformation)</onload>
+    <!-- The page's show, by which its lists are told from the last page's (they stay
+         until this page's are in), and an episode's own season, which its row lists
+         from the start (SiloEpisodeFolder). -->
+    <onload condition="String.IsEqual(ListItem.DBType,episode)">SetProperty(silo.page_show,$ESCINFO[ListItem.TVShowTitle],movieinformation)</onload>
+    <onload condition="String.IsEqual(ListItem.DBType,tvshow)">SetProperty(silo.page_show,$ESCINFO[ListItem.Title],movieinformation)</onload>
+    <onload condition="String.IsEqual(ListItem.DBType,episode)">SetProperty(silo.season_folder,$INFO[ListItem.Property(silo.season_path)],movieinformation)</onload>
+    <!-- The rows start where the last page left them. Back past the first card, which
+         comes round to the last one, and on from there: an episode's to its number (the
+         timers put right a season that doesn't run from 1), a show's to its first. -->
+    <onload>Control.Move(64,-$INFO[Container(64).CurrentItem])</onload>
+    <onload condition="Integer.IsGreater(ListItem.Episode,0)">Control.Move(64,$INFO[ListItem.Episode])</onload>
+    <onload>Control.Move(61,-$INFO[Container(61).CurrentItem])</onload>
+    <onload>Control.Move(61,1)</onload>
     <onunload>ClearProperty(silo.jump,movieinformation)</onunload>
+    <onunload>ClearProperty(silo.jump_row,movieinformation)</onunload>
+    <onunload>ClearProperty(silo.season_folder,movieinformation)</onunload>
     <!-- Back from its trailer: the cover under the page can go. -->
     <onload>ClearProperty(silokodi.trailer_playing,home)</onload>
     <onload>ClearProperty(silokodi.trailer_return,home)</onload>
@@ -1334,6 +1349,16 @@
             <focusedlayout width="10" height="10" />
             <visible>[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]</visible>
         </control>
+        <!-- The season each episode row lists, as labels: Kodi keeps a $VAR in a label
+             up to date, but reads one in a list's path only as the page opens. -->
+        <control type="label" id="6210">
+            <left>-3000</left><top>0</top><width>10</width><height>10</height>
+            <label>$VAR[SiloShowFolder]</label>
+        </control>
+        <control type="label" id="6211">
+            <left>-3000</left><top>0</top><width>10</width><height>10</height>
+            <label>$VAR[SiloEpisodeFolder]</label>
+        </control>
 
         <!-- Below the actions: a show's seasons and episodes, then the cast;
              the column scrolls to whichever has focus. -->
@@ -1380,7 +1405,11 @@
                     <itemlayout width="184" height="56">
                         <control type="image">
                             <width>168</width><height>56</height>
-                            <texture border="28" colordiffuse="14FFFFFF">silo/pill_28.png</texture>
+                            <texture border="28" colordiffuse="14FFFFFF">silo/pill_28.png</texture><visible>![String.IsEmpty(Window(movieinformation).Property(silo.jump)) + Integer.IsGreater(Container(62).NumItems,0)] | !String.IsEqual(ListItem.Season,Container(62).ListItem.Season)</visible>
+                        </control>
+                        <control type="image">
+                            <width>168</width><height>56</height>
+                            <texture border="28" colordiffuse="38FFFFFF">silo/pill_28.png</texture><visible>[String.IsEmpty(Window(movieinformation).Property(silo.jump)) + Integer.IsGreater(Container(62).NumItems,0)] + String.IsEqual(ListItem.Season,Container(62).ListItem.Season)</visible>
                         </control>
                         <control type="label">
                             <width>168</width><height>56</height>
@@ -1404,7 +1433,11 @@
                         </control>
                         <control type="image">
                             <width>168</width><height>56</height>
-                            <texture border="28" colordiffuse="38FFFFFF">silo/pill_28.png</texture><visible>!Control.HasFocus(60)</visible>
+                            <texture border="28" colordiffuse="38FFFFFF">silo/pill_28.png</texture><visible>!Control.HasFocus(60) + [![String.IsEmpty(Window(movieinformation).Property(silo.jump)) + Integer.IsGreater(Container(62).NumItems,0)] | String.IsEqual(ListItem.Season,Container(62).ListItem.Season)]</visible>
+                        </control>
+                        <control type="image">
+                            <width>168</width><height>56</height>
+                            <texture border="28" colordiffuse="14FFFFFF">silo/pill_28.png</texture><visible>!Control.HasFocus(60) + [String.IsEmpty(Window(movieinformation).Property(silo.jump)) + Integer.IsGreater(Container(62).NumItems,0)] + !String.IsEqual(ListItem.Season,Container(62).ListItem.Season)</visible>
                         </control>
                         <control type="label">
                             <width>168</width><height>56</height>
@@ -1419,7 +1452,7 @@
                     <left>82</left><top>76</top>
                     <width>1838</width><height>358</height>
                     <orientation>horizontal</orientation>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(61).ListItem.TVShowTitle,ListItem.Title)">Conditional</animation>
+                    <animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(61).ListItem.TVShowTitle,ListItem.Title) | [Control.HasFocus(300) + String.IsEmpty(Window(movieinformation).Property(silo.jump_row)) + Integer.IsGreater(Container(62).NumItems,0) + !Container(62).IsUpdating + String.IsEqual(Container(62).ListItem.TVShowTitle,Window(movieinformation).Property(silo.page_show)) + Integer.IsGreater(Container(61).NumItems,0) + !Container(61).IsUpdating + String.IsEqual(Container(61).ListItem.TVShowTitle,Window(movieinformation).Property(silo.page_show)) + String.IsEqual(Container(61).ListItemAbsolute(0).Season,Container(62).ListItem.Season) + !String.IsEqual(Container(61).ListItemPosition(0).DBID,Container(62).ListItem.DBID) + !String.IsEqual(Container(61).ListItemPosition(1).DBID,Container(62).ListItem.DBID) + !String.IsEqual(Container(61).ListItemPosition(2).DBID,Container(62).ListItem.DBID)]">Conditional</animation>
                     <onup>60</onup>
                     <ondown condition="Integer.IsGreater(Container(70).NumItems,0)">70</ondown>
                     <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + Integer.IsGreater(Container(71).NumItems,0)">71</ondown>
@@ -1433,7 +1466,7 @@
                     <onclick condition="String.IsEmpty(ListItem.Property(silo.gap)) + ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
                     <onclick condition="String.IsEmpty(ListItem.Property(silo.gap)) + !ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
                     <onclick condition="String.IsEmpty(ListItem.Property(silo.gap))">Dialog.Close(movieinformation)</onclick>
-                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=episodes&amp;v=$INFO[Window(home).Property(silokodi.library_updated)]&amp;folder=$INFO[Container(60).ListItem.FolderPath]</content>
+                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=episodes&amp;v=$INFO[Window(home).Property(silokodi.library_updated)]&amp;folder=$INFO[Control.GetLabel(6210)]</content>
                     <itemlayout width="534" height="358">
                     <control type="group">
                         <control type="image">
@@ -1749,7 +1782,11 @@
                     <itemlayout width="184" height="56">
                         <control type="image">
                             <width>168</width><height>56</height>
-                            <texture border="28" colordiffuse="14FFFFFF">silo/pill_28.png</texture>
+                            <texture border="28" colordiffuse="14FFFFFF">silo/pill_28.png</texture><visible>![String.IsEmpty(Window(movieinformation).Property(silo.jump))] | !String.IsEqual(ListItem.Season,Window(movieinformation).Property(silo.episode_season))</visible>
+                        </control>
+                        <control type="image">
+                            <width>168</width><height>56</height>
+                            <texture border="28" colordiffuse="38FFFFFF">silo/pill_28.png</texture><visible>[String.IsEmpty(Window(movieinformation).Property(silo.jump))] + String.IsEqual(ListItem.Season,Window(movieinformation).Property(silo.episode_season))</visible>
                         </control>
                         <control type="label">
                             <width>168</width><height>56</height>
@@ -1773,7 +1810,11 @@
                         </control>
                         <control type="image">
                             <width>168</width><height>56</height>
-                            <texture border="28" colordiffuse="38FFFFFF">silo/pill_28.png</texture><visible>!Control.HasFocus(65)</visible>
+                            <texture border="28" colordiffuse="38FFFFFF">silo/pill_28.png</texture><visible>!Control.HasFocus(65) + [![String.IsEmpty(Window(movieinformation).Property(silo.jump))] | String.IsEqual(ListItem.Season,Window(movieinformation).Property(silo.episode_season))]</visible>
+                        </control>
+                        <control type="image">
+                            <width>168</width><height>56</height>
+                            <texture border="28" colordiffuse="14FFFFFF">silo/pill_28.png</texture><visible>!Control.HasFocus(65) + [String.IsEmpty(Window(movieinformation).Property(silo.jump))] + !String.IsEqual(ListItem.Season,Window(movieinformation).Property(silo.episode_season))</visible>
                         </control>
                         <control type="label">
                             <width>168</width><height>56</height>
@@ -1795,6 +1836,7 @@
                 </control>
                 <control type="list" id="64">
                     <visible>String.IsEqual(ListItem.DBType,episode)</visible>
+                    <animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(64).ListItem.TVShowTitle,ListItem.TVShowTitle) | [Control.HasFocus(308) + String.IsEmpty(Window(movieinformation).Property(silo.jump_row)) + Integer.IsGreater(Container(64).NumItems,0) + !Container(64).IsUpdating + String.IsEqual(Container(64).ListItem.TVShowTitle,Window(movieinformation).Property(silo.page_show)) + String.IsEqual(Container(64).ListItemAbsolute(0).Season,Window(movieinformation).Property(silo.episode_season)) + !String.IsEqual(Container(64).ListItemPosition(0).DBID,Window(movieinformation).Property(silo.episode_id)) + !String.IsEqual(Container(64).ListItemPosition(1).DBID,Window(movieinformation).Property(silo.episode_id)) + !String.IsEqual(Container(64).ListItemPosition(2).DBID,Window(movieinformation).Property(silo.episode_id))]">Conditional</animation>
                     <left>82</left><top>76</top>
                     <width>1838</width><height>358</height>
                     <orientation>horizontal</orientation>
@@ -1813,7 +1855,7 @@
                     <onclick condition="String.IsEmpty(ListItem.Property(silo.gap)) + !ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
                     <onclick condition="String.IsEmpty(ListItem.Property(silo.gap))">Dialog.Close(movieinformation)</onclick>
                     <!-- $INFO, not a $VAR: Kodi reads a $VAR here only when the page opens. -->
-                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=episodes&amp;v=$INFO[Window(home).Property(silokodi.library_updated)]&amp;folder=$INFO[Container(65).ListItem.FolderPath]</content>
+                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=episodes&amp;v=$INFO[Window(home).Property(silokodi.library_updated)]&amp;folder=$INFO[Control.GetLabel(6211)]</content>
                     <itemlayout width="534" height="358">
                     <control type="group">
                         <control type="image">
