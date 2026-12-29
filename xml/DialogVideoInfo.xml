@@ -281,6 +281,8 @@
     <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),58) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,57)</onload>
     <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),59) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,58)</onload>
     <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),60) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,59)</onload>
+    <onunload condition="String.IsEqual(Window(movieinformation).Property(silo.page_type),tvshow)">SetProperty(silo.row.tvshow,$INFO[Control.GetLabel(6212)],movieinformation)</onunload>
+    <onunload condition="String.IsEqual(Window(movieinformation).Property(silo.page_type),episode)">SetProperty(silo.row.episode,$INFO[Control.GetLabel(6213)],movieinformation)</onunload>
     <onload>ClearProperty(silo.jump,movieinformation)</onload>
     <onload>ClearProperty(silo.jump_row,movieinformation)</onload>
     <!-- Back from its trailer: the cover under the page can go. -->

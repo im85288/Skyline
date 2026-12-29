@@ -185,6 +185,8 @@ def build():
     <!-- The rows start where the last page left them (row_places); jump_timers does the
          rest. Cleared here, not as the page closes: its rows would change then. -->
 %(row_places)s
+    <onunload condition="String.IsEqual(Window(movieinformation).Property(silo.page_type),tvshow)">SetProperty(silo.row.tvshow,$INFO[Control.GetLabel(%(show_row)d)],movieinformation)</onunload>
+    <onunload condition="String.IsEqual(Window(movieinformation).Property(silo.page_type),episode)">SetProperty(silo.row.episode,$INFO[Control.GetLabel(%(episode_row)d)],movieinformation)</onunload>
     <onload>ClearProperty(silo.jump,movieinformation)</onload>
     <onload>ClearProperty(silo.jump_row,movieinformation)</onload>
     <!-- Back from its trailer: the cover under the page can go. -->
@@ -1024,6 +1026,8 @@ EPISODE_W, EPISODE_STILL_H = 480, 270
 # folder last, as Kodi writes it), read again when the library changes.
 SEASON_ROW = ('plugin://plugin.video.kodiconnectforsilo/?mode=episodes'
               '&amp;v=$INFO[Window(home).Property(silokodi.library_updated)]&amp;folder=')
+# An empty folder of KodiConnectForSilo's (its rows.py): Kodi logs an error for a list whose path becomes empty.
+NOTHING = 'special://profile/addon_data/plugin.video.kodiconnectforsilo/info/empty/'
 SEASON_GAPS = SEASON_ROW.replace('mode=episodes', 'mode=season_gaps')  # an empty list: it answers in Home's silokodi.gaps_in
 # A missing or upcoming episode's card (KodiConnectForSilo's silo.gap).
 GAP = '!String.IsEmpty(ListItem.Property(silo.gap))'
@@ -1926,25 +1930,30 @@ def folder_variables():
         <value>%(episode_pill)s</value>
     </variable>
 %(rows)s''' % {'rows': ''.join('''    <variable name="%s">
+        <value condition="!%s + !String.IsEmpty(%s)">$INFO[%s]</value>
         <value condition="!String.IsEmpty(Window(home).Property(silokodi.gaps_in)) + String.IsEqual(Window(home).Property(silokodi.gaps_in),Control.GetLabel(%d))">%s$INFO[Control.GetLabel(%d)]</value>
-        <value>$INFO[Control.GetLabel(%d)]</value>
+        <value condition="!String.IsEmpty(Control.GetLabel(%d))">$INFO[Control.GetLabel(%d)]</value>
+        <value>%s</value>
     </variable>
-''' % (name, folder, SEASON_ROW, folder, folder) for name, folder in (('SiloShowRow', SHOW_FOLDER), ('SiloEpisodeRow', EPISODE_FOLDER)))
+''' % (name, PAGE_IS % kind, LAST_ROW % kind, LAST_ROW % kind, folder, SEASON_ROW, folder, folder, folder, NOTHING)
+               for name, kind, folder in (('SiloShowRow', 'tvshow', SHOW_FOLDER), ('SiloEpisodeRow', 'episode', EPISODE_FOLDER)))
        + '''    <variable name="SiloRowMove">
         <value condition="%s">64,$INFO[Window(movieinformation).Property(silo.episode_number)]</value>
         <value condition="%s">61,$INFO[%s.Episode]</value>
         <value></value>
     </variable>
 ''' % (moving(64), moving(61), NEXT) + '''    <variable name="SiloSeasonGaps">
-%s        <value></value>
+%s        <value>%s</value>
     </variable>
-''' % ''.join('''        <value condition="%s + %s + !String.IsEqual(Window(home).Property(silokodi.gaps_in),Control.GetLabel(%d))">%s$INFO[Control.GetLabel(%d)]</value>
-''' % (PAGE_IS % kind, holds(row), folder, SEASON_GAPS, folder) for kind, row, folder in (('tvshow', 61, SHOW_FOLDER), ('episode', 64, EPISODE_FOLDER))),
+''' % (''.join('''        <value condition="%s + %s + !String.IsEqual(Window(home).Property(silokodi.gaps_in),Control.GetLabel(%d))">%s$INFO[Control.GetLabel(%d)]</value>
+''' % (PAGE_IS % kind, holds(row), folder, SEASON_GAPS, folder) for kind, row, folder in (('tvshow', 61, SHOW_FOLDER), ('episode', 64, EPISODE_FOLDER))), NOTHING),
        'show': PAGE_IS % 'tvshow', 'episode': PAGE_IS % 'episode', 'early': unplaced(60), 'next': holds(62), 'seasons': holds(60), 'id': show_id,
        'season': PAGE_SEASON[60], 'jump': JUMP, 'page_show': PAGE_SHOW, 'pill': chosen % 60, 'episode_pill': chosen % 65, 'own': SEASON_FOLDER}
 
 
 PAGE_IS = 'String.IsEqual(Window(movieinformation).Property(silo.page_type),%s)'
+# What each kind of page's row listed as its last page closed: it keeps that while another kind shows.
+LAST_ROW = 'Window(movieinformation).Property(silo.row.%s)'
 
 
 def jump_timers():

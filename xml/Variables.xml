@@ -7452,12 +7452,16 @@
         <value>$INFO[Container(65).ListItem.FolderPath]</value>
     </variable>
     <variable name="SiloShowRow">
+        <value condition="!String.IsEqual(Window(movieinformation).Property(silo.page_type),tvshow) + !String.IsEmpty(Window(movieinformation).Property(silo.row.tvshow))">$INFO[Window(movieinformation).Property(silo.row.tvshow)]</value>
         <value condition="!String.IsEmpty(Window(home).Property(silokodi.gaps_in)) + String.IsEqual(Window(home).Property(silokodi.gaps_in),Control.GetLabel(6210))">plugin://plugin.video.kodiconnectforsilo/?mode=episodes&amp;v=$INFO[Window(home).Property(silokodi.library_updated)]&amp;folder=$INFO[Control.GetLabel(6210)]</value>
-        <value>$INFO[Control.GetLabel(6210)]</value>
+        <value condition="!String.IsEmpty(Control.GetLabel(6210))">$INFO[Control.GetLabel(6210)]</value>
+        <value>special://profile/addon_data/plugin.video.kodiconnectforsilo/info/empty/</value>
     </variable>
     <variable name="SiloEpisodeRow">
+        <value condition="!String.IsEqual(Window(movieinformation).Property(silo.page_type),episode) + !String.IsEmpty(Window(movieinformation).Property(silo.row.episode))">$INFO[Window(movieinformation).Property(silo.row.episode)]</value>
         <value condition="!String.IsEmpty(Window(home).Property(silokodi.gaps_in)) + String.IsEqual(Window(home).Property(silokodi.gaps_in),Control.GetLabel(6211))">plugin://plugin.video.kodiconnectforsilo/?mode=episodes&amp;v=$INFO[Window(home).Property(silokodi.library_updated)]&amp;folder=$INFO[Control.GetLabel(6211)]</value>
-        <value>$INFO[Control.GetLabel(6211)]</value>
+        <value condition="!String.IsEmpty(Control.GetLabel(6211))">$INFO[Control.GetLabel(6211)]</value>
+        <value>special://profile/addon_data/plugin.video.kodiconnectforsilo/info/empty/</value>
     </variable>
     <variable name="SiloRowMove">
         <value condition="Control.HasFocus(308) + String.IsEmpty(Window(movieinformation).Property(silo.jump_row)) + Integer.IsGreater(Container(64).NumItems,0) + !Container(64).IsUpdating + String.IsEqual(Container(64).ListItem.TVShowTitle,Window(movieinformation).Property(silo.page_show)) + String.IsEqual(Container(64).ListItemAbsolute(0).Season,Window(movieinformation).Property(silo.episode_season)) + !String.IsEqual(Container(64).ListItemPosition(0).DBID,Window(movieinformation).Property(silo.episode_id)) + !String.IsEqual(Container(64).ListItemPosition(1).DBID,Window(movieinformation).Property(silo.episode_id)) + !String.IsEqual(Container(64).ListItemPosition(2).DBID,Window(movieinformation).Property(silo.episode_id))">64,$INFO[Window(movieinformation).Property(silo.episode_number)]</value>
@@ -7467,7 +7471,7 @@
     <variable name="SiloSeasonGaps">
         <value condition="String.IsEqual(Window(movieinformation).Property(silo.page_type),tvshow) + Integer.IsGreater(Container(61).NumItems,0) + !Container(61).IsUpdating + String.IsEqual(Container(61).ListItem.TVShowTitle,Window(movieinformation).Property(silo.page_show)) + !String.IsEqual(Window(home).Property(silokodi.gaps_in),Control.GetLabel(6210))">plugin://plugin.video.kodiconnectforsilo/?mode=season_gaps&amp;v=$INFO[Window(home).Property(silokodi.library_updated)]&amp;folder=$INFO[Control.GetLabel(6210)]</value>
         <value condition="String.IsEqual(Window(movieinformation).Property(silo.page_type),episode) + Integer.IsGreater(Container(64).NumItems,0) + !Container(64).IsUpdating + String.IsEqual(Container(64).ListItem.TVShowTitle,Window(movieinformation).Property(silo.page_show)) + !String.IsEqual(Window(home).Property(silokodi.gaps_in),Control.GetLabel(6211))">plugin://plugin.video.kodiconnectforsilo/?mode=season_gaps&amp;v=$INFO[Window(home).Property(silokodi.library_updated)]&amp;folder=$INFO[Control.GetLabel(6211)]</value>
-        <value></value>
+        <value>special://profile/addon_data/plugin.video.kodiconnectforsilo/info/empty/</value>
     </variable>
     <!-- end Silo Skyline detail -->
 
