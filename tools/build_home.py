@@ -902,9 +902,12 @@ def moves(page_index, slot):
     # Back goes to the page's tab, as in Silo, by way of the page's first row:
     # that scrolls the rows' grouplist back to the top, else the next page
     # opened from the bar showed its rows from this row's position down.
-    out += first_visible('onback', page_rows(page_index, range(1, min(ahead, rows_of(PAGES[page_index])) + 1)))
-    out += '\n                    <onback>SetFocus(%s)</onback>' % target
-    return out
+    return out + back_to_tab(page_index, target)
+
+
+def back_to_tab(page_index, target):
+    first = range(1, min(lookahead(PAGES[page_index]), rows_of(PAGES[page_index])) + 1)
+    return first_visible('onback', page_rows(page_index, first)) + '\n                    <onback>SetFocus(%s)</onback>' % target
 
 
 ROW_CLICKS = '''
@@ -1543,7 +1546,7 @@ def collection_row(page, page_index):
     above = ' + '.join('!' + shown(k) for k in up)
     moves = first_visible('onup', up)
     moves += '\n                    <onup condition="%s">SetFocus(%d)</onup>' % (above, 9002 + page_index)
-    moves += '\n                    <onback>SetFocus(%d)</onback>' % (9002 + page_index)
+    moves += back_to_tab(page_index, '%d' % (9002 + page_index))
     item_w, item_h = FAN_CARD_W + 40, FAN_CARD_H + 12 + 24
     return '''
             <control type="group">

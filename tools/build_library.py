@@ -141,6 +141,13 @@ def focus_view(action='SetFocus(%d)'):
     return [(view_is(view), action % control) for _, view, control in VIEWS]
 
 
+def down_to_titles():
+    """Down from the pills above the titles. None there: it stays, as Kodi
+    leaves nothing focused when it's asked to focus an empty list."""
+    return ''.join('            <ondown condition="%s + Integer.IsGreater(Container(%d).NumItems,0)">SetFocus(%d)</ondown>\n'
+                   % (view_is(view), control, control) for _, view, control in VIEWS)
+
+
 def box_set_marks(width, height, indent=16, visible=None):
     """A box set card's marks, as Silo's: BOX SET top left, the film count
     bottom right (KodiConnectForSilo's set art 'silocount')."""
@@ -362,7 +369,8 @@ def library_letters():
         'SetProperty(silo.browse.jump,$INFO[ListItem.Label],home)', 'SetProperty(silo.browse.order,ascending,home)',
         'SetProperty(silo.browse.sort,%s,home)' % KODI_SORT['title'], 'SetProperty(silo.browse.resort,1,home)')]
     clicks += [('Control.IsVisible(%d) + !String.IsEqual(%s,%s)' % (i, SORT_BY, KODI_SORT['title']), 'SetFocus(%d)' % i) for i in views]
-    shown = ' | '.join('[Control.IsVisible(%d) + Integer.IsGreater(Container(%d).NumItems,0)]' % (i, i) for i in lists)
+    shown = ' | '.join('[Control.IsVisible(%d) + Integer.IsGreater(Container(%d).NumItems,0)%s]' % (
+        i, i, ' + ' + COLLECTION_IN if i == COLLECTION_ID else '') for i in lists)
     return '        <!-- Silo\'s A-Z: a letter jumps to its first title. -->\n' + letter_column(
         AZ_ID, lists, clicks, shown, GRID_TOP, LETTER_AT)
 
@@ -405,8 +413,9 @@ def sort_current(kind, value):
 
 
 def sort_controls():
-    """Silo's Sort button above the grid and its list, shown while either
-    has focus. Choosing a sort applies it and goes back to the grid's top."""
+    """Silo's Sort button above the grid and its list, which OK opens (Down
+    goes to the titles). Choosing a sort applies it and goes back to the
+    grid's top."""
     items = ''
     for label, value, desc, kinds, _ in SORTS:
         clicks = []
@@ -487,16 +496,15 @@ def sort_controls():
                         <visible>%(lit)s</visible>
                     </control>''' % {'w': SORT_W - 40, 'h': SORT_ROW - 8, 'r': (SORT_ROW - 8) // 2, 'text': TEXT, 'lit': lit} \
             + parts('FF000000', '8C000000', lit) + parts(TEXT, HINT_DIM, '!' + lit)
-    # OK or Down opens the list on the current sort (its place among the
-    # sorts the kind offers).
+    # OK opens the list on the current sort (its place among the sorts the
+    # kind offers).
     open_list = ''
     for kind in ('movies', 'tvshows'):
         offered = [value for _, value, _, kinds, _ in SORTS if kind in kinds]
         for index, value in enumerate(offered):
             condition = 'String.IsEqual(%s,%s) + %s' % (TYPE, kind, sort_current(kind, value))
-            for action in ('onclick', 'ondown'):
-                open_list += '            <%s condition="%s">SetFocus(%d,%d,absolute)</%s>\n' % (
-                    action, condition, SORT_LIST_ID, index, action)
+            open_list += '            <onclick condition="%s">SetFocus(%d,%d,absolute)</onclick>\n' % (condition, SORT_LIST_ID, index)
+    open_list += down_to_titles()
     # The card fits the kind's sorts (Series has fewer than Movies).
     frames = ''.join('''
             <control type="image">
@@ -536,7 +544,8 @@ def sort_controls():
         <control type="group">
             <left>%(x)d</left><top>%(ly)d</top>
             <visible>Control.HasFocus(%(pill)d) | Control.HasFocus(%(list)d)</visible>
-            <animation effect="fade" start="0" end="100" time="140">Visible</animation>%(frames)s
+            <!-- There, but not drawn, while the pill has focus: Kodi can't focus a hidden list. -->
+            <animation effect="fade" start="100" end="0" time="140" condition="!Control.HasFocus(%(list)d)">Conditional</animation>%(frames)s
             <control type="label">
                 <left>28</left><top>16</top><width>%(lw)d</width><height>40</height>
                 <aligny>center</aligny>
@@ -663,11 +672,11 @@ def view_controls():
                         <visible>%(lit)s</visible>
                     </control>""" % {'w': VIEW_W - 40, 'h': SORT_ROW - 8, 'text': TEXT, 'lit': lit} \
             + parts('FF000000', lit) + parts(TEXT, '!' + lit)
-    # OK or Down on the pill opens the list on the current view.
-    open_list = ''.join('            <%s condition="%s">SetFocus(%d,%d,absolute)</%s>\n' % (a, view_is(v), VIEW_LIST_ID, n, a)
-                        for n, (_, v, _) in enumerate(VIEWS) for a in ('onclick', 'ondown'))
+    # OK on the pill opens the list on the current view.
+    open_list = ''.join('            <onclick condition="%s">SetFocus(%d,%d,absolute)</onclick>\n' % (view_is(v), VIEW_LIST_ID, n)
+                        for n, (_, v, _) in enumerate(VIEWS)) + down_to_titles()
     return """        <!-- Browse's views: a View pill on Sort's line, at the right, and its
-             list below it (shown while either has focus, as Sort's). -->
+             list below it, as Sort's. -->
         <control type="button" id="%(pill)d">
             <right>%(px)d</right><top>%(top)d</top>
             <width>%(pw)d</width><height>56</height>
@@ -725,7 +734,8 @@ def view_controls():
         <control type="group">
             <right>%(px)d</right><top>%(ly)d</top><width>%(vw)d</width>
             <visible>Control.HasFocus(%(pill)d) | Control.HasFocus(%(list)d)</visible>
-            <animation effect="fade" start="0" end="100" time="140">Visible</animation>
+            <!-- There, but not drawn, while the pill has focus: Kodi can't focus a hidden list. -->
+            <animation effect="fade" start="100" end="0" time="140" condition="!Control.HasFocus(%(list)d)">Conditional</animation>
             <control type="image">
                 <width>%(vw)d</width><height>%(fh)d</height>
                 <texture border="24" colordiffuse="F21C1F24">silo/card_landscape_mask.png</texture>
@@ -860,7 +870,7 @@ def view_controls():
        'shuffle': SHUFFLE_ID, 'shuffle_shown': SHUFFLE_SHOWN % (TYPE, TYPE, LIST), 'type': TYPE,
        'shx': SAFE_X + AZ_W + 24 + 260 + 16 + 300 + 16, 'shxi': SAFE_X + AZ_W + 24 + 260 + 16 + 300 + 16 + 14,
        'shiy': SORT_TOP + 14,
-       'unwatched_down': ''.join('            <ondown condition="%s">%s</ondown>\n' % (c, a) for c, a in focus_view()),
+       'unwatched_down': down_to_titles(),
        'ly': SORT_TOP + 68, 'open_list': open_list, 'fh': SORT_HEAD + 16 + SORT_ROW * len(VIEWS), 'head': SORT_HEAD,
        'text': TEXT, 'dim': TEXT_DIM, 'personal': IS_PERSONAL, 'sort': SORT_ID, 'vw': VIEW_W,
        'lw': VIEW_W - 32,
@@ -976,13 +986,21 @@ COLLECTION_SHUFFLE_ID = 77
 COLLECTION_HERO_DROP = 300
 
 
+# Opened after another collection, the grid still has that one's titles until
+# its own are in: each carries its collection's address (KodiConnectForSilo).
+# They're not drawn, nor opened by OK, meanwhile. Not hidden: Kodi doesn't load
+# a hidden list's new path.
+COLLECTION_IN = ('String.IsEqual(Container(%d).ListItemAbsolute(0).Property(silo.collection.path),'
+                 'Window(Home).Property(silo.browse.list.collection))' % COLLECTION_ID)
+
+
 def collection_hero(is_one):
-    on_top = '[Control.HasFocus(%d) | !Integer.IsGreater(Container(%d).CurrentItem,%d)]' % (
-        COLLECTION_SHUFFLE_ID, COLLECTION_ID, COLS)
+    on_top = '[Control.HasFocus(%d) | !Integer.IsGreater(Container(%d).CurrentItem,%d) | !%s]' % (
+        COLLECTION_SHUFFLE_ID, COLLECTION_ID, COLS, COLLECTION_IN)
     shown = '%s + %s' % (is_one, on_top)
     backdrop = '''        <!-- HERO BACKDROP -->
         <control type="group">
-            <visible>%(shown)s</visible>
+            <visible>%(shown)s + %(in)s</visible>
             <animation effect="fade" start="0" end="100" time="320">Visible</animation>
             <animation effect="fade" start="100" end="0" time="200">Hidden</animation>
             <control type="image">
@@ -1002,7 +1020,7 @@ def collection_hero(is_one):
             </control>
         </control>
         <!-- END HERO BACKDROP -->
-''' % {'shown': shown, 'grid': COLLECTION_ID}
+''' % {'shown': shown, 'grid': COLLECTION_ID, 'in': COLLECTION_IN}
     pill = ''
     for lit in (True, False):
         state = ('' if lit else '!') + 'Control.HasFocus(%d)' % COLLECTION_SHUFFLE_ID
@@ -1044,6 +1062,7 @@ def collection_hero(is_one):
                 <font>silo_meta</font>
                 <textcolor>%(dim)s</textcolor>
                 <label>$INFO[Container(%(grid)d).NumItems,, titles]</label>
+                <visible>%(in)s</visible>
             </control>
             <control type="group">
                 <left>%(x)d</left><top>442</top>
@@ -1060,7 +1079,7 @@ def collection_hero(is_one):
             </control>
         </control>
 ''' % {'shown': shown, 'x': SAFE_X, 'dim': TEXT_DIM, 'text': TEXT, 'grid': COLLECTION_ID,
-       'id': COLLECTION_SHUFFLE_ID, 'pill': pill}
+       'id': COLLECTION_SHUFFLE_ID, 'pill': pill, 'in': COLLECTION_IN}
     slide = ('\n            <!-- Under the hero while on its first row. -->'
              '\n            <animation effect="slide" end="0,%d" time="280" tween="cubic" easing="out" '
              'condition="%s">Conditional</animation>' % (COLLECTION_HERO_DROP, shown))
@@ -1076,7 +1095,12 @@ def collection_controls():
     hero, slide = collection_hero(is_one)
     marker = '<visible>%s</visible>' % is_one
     assert marker in grid
-    grid = hero + grid.replace(marker, marker + slide, 1)
+    slide += ('\n            <animation effect="fade" start="100" end="0" time="0" condition="!%s">Conditional</animation>'
+              % COLLECTION_IN)
+    grid = hero + grid.replace(marker, marker + slide, 1).replace('<onclick condition="', '<onclick condition="%s + ' % COLLECTION_IN)
+    # Kodi plays the title when no onclick's condition holds.
+    first = '            <onclick condition="'
+    grid = grid.replace(first, '            <onclick condition="!%s">noop</onclick>\n' % COLLECTION_IN + first, 1)
     from build_browse import chip, CHIP_W, CHIP_H, CHIP_GAP
     genres = '''        <control type="panel" id="%(id)d">
             <left>%(gx)d</left><top>%(gy)d</top>
@@ -1170,9 +1194,10 @@ def build():
 </window>
 ''' % {'backdrop': GRID_BACKDROP, 'window': WINDOW_ID, 'grid': GRID_ID, 'background': BACKGROUND, 
        'letters': library_letters(),
-       'spinner': spinner(' | '.join('[%s + Container(%d).IsUpdating]' % (is_list(key), list_id)
-                                     for key, list_id in [('collections', 56), ('collection', 55)]
-                                     + [(key, list_id) for key, (_, list_id) in PERSONAL.items()])),
+       'spinner': spinner(' | '.join('[%s + Container(%d).IsUpdating]' % (condition, list_id) for condition, list_id in
+                                     [(is_list('collections'), FANS_ID),
+                                      ('%s + !%s' % (is_list('collection'), COLLECTION_IN), COLLECTION_ID)]
+                                     + [(is_list(key), list_id) for key, (_, list_id) in PERSONAL.items()])),
        'onload': fresh_start() + ''.join('    <onload condition="String.IsEqual(%s,%s)">SetProperty(silo.browse.sort,%s,home)</onload>\n'
                          '    <onload condition="String.IsEqual(%s,%s) + !String.IsEmpty(Skin.String(silo.sort.%s)) + '
                          '!String.IsEqual(Skin.String(silo.sort.%s),title)">'
@@ -1223,6 +1248,7 @@ VARIABLES = '''
     <variable name="SiloLibrarySub">
 %(subs)s        <value condition="String.IsEqual(%(type)s,collections)">$INFO[Container(56).NumItems,, collections]</value>
         <value condition="String.IsEqual(%(type)s,genres)">$INFO[Container(%(genres)d).NumItems,, genres]</value>
+        <value condition="String.IsEqual(%(type)s,collection) + !%(in)s"></value>
         <value condition="String.IsEqual(%(type)s,collection)">$INFO[Container(55).NumItems,, titles]</value>
 %(view_subs)s        <value>$INFO[Container(%(grid)d).NumItems,, titles]</value>
     </variable>
@@ -1241,6 +1267,7 @@ VARIABLES = '''
     </variable>
     <variable name="SiloLibraryFanart">
 %(fanarts)s        <value condition="String.IsEqual(%(type)s,collections)">$INFO[Container(56).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(%(type)s,collection) + !%(in)s"></value>
         <value condition="String.IsEqual(%(type)s,collection)">$INFO[Container(55).ListItem.Art(fanart)]</value>
 %(view_fanarts)s        <value>$INFO[Container(%(grid)d).ListItem.Art(fanart)]</value>
     </variable>
@@ -1248,7 +1275,7 @@ VARIABLES = '''
 %(view_labels)s        <value>Grid</value>
     </variable>
     <!-- end Silo Skyline library -->
-''' % {'hint': HINT_DIM, 'type': TYPE, 'grid': GRID_ID, 'genre': GENRE, 'genres': GENRES_ID,
+''' % {'hint': HINT_DIM, 'type': TYPE, 'grid': GRID_ID, 'genre': GENRE, 'genres': GENRES_ID, 'in': COLLECTION_IN,
        'view_subs': ''.join('        <value condition="%s">$INFO[Container(%d).NumItems,, titles]</value>\n'
                             % (view_is(v), ctrl) for _, v, ctrl in VIEWS[1:]),
        # The hero and list views draw the backdrop themselves.
