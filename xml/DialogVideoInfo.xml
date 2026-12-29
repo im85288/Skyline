@@ -40,17 +40,249 @@
     <onload condition="String.IsEqual(ListItem.DBType,episode)">SetProperty(silo.page_show,$ESCINFO[ListItem.TVShowTitle],movieinformation)</onload>
     <onload condition="String.IsEqual(ListItem.DBType,tvshow)">SetProperty(silo.page_show,$ESCINFO[ListItem.Title],movieinformation)</onload>
     <onload>SetProperty(silo.season_folder,$INFO[ListItem.Property(silo.season_path)],movieinformation)</onload>
-    <onload>ClearProperty(silokodi.gaps_in,home)</onload>
-    <!-- The rows start where the last page left them. Back past the first card, which
-         comes round to the last one, and on from there: an episode's to its number (the
-         timers put right a season that doesn't run from 1), a show's to its first. -->
-    <onload condition="!String.IsEqual(Container(64).ListItem.DBID,ListItem.DBID)">Control.Move(64,-$INFO[Container(64).CurrentItem])</onload>
-    <onload condition="Integer.IsGreater(ListItem.Episode,0) + !String.IsEqual(Container(64).ListItem.DBID,ListItem.DBID)">Control.Move(64,$INFO[ListItem.Episode])</onload>
-    <onload>Control.Move(61,-$INFO[Container(61).CurrentItem])</onload>
-    <onload>Control.Move(61,1)</onload>
-    <onunload>ClearProperty(silo.jump,movieinformation)</onunload>
-    <onunload>ClearProperty(silo.jump_row,movieinformation)</onunload>
-    <onunload>ClearProperty(silo.season_folder,movieinformation)</onunload>
+    <!-- Another show's page last: its row is listed as Kodi has it first (SiloShowRow). -->
+    <onload condition="!String.IsEqual(Container(64).ListItem.TVShowTitle,ListItem.TVShowTitle) + String.IsEqual(ListItem.DBType,episode)">ClearProperty(silokodi.gaps_in,home)</onload>
+    <onload condition="!String.IsEqual(Container(61).ListItem.TVShowTitle,ListItem.Title) + String.IsEqual(ListItem.DBType,tvshow)">ClearProperty(silokodi.gaps_in,home)</onload>
+    <!-- The rows start where the last page left them (row_places); jump_timers does the
+         rest. Cleared here, not as the page closes: its rows would change then. -->
+    <onload condition="String.IsEqual(Container(64).CurrentItem,2) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-1)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,3) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-2)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,4) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-3)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,5) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-4)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,6) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-5)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,7) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-6)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,8) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-7)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,9) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-8)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,10) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-9)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,11) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-10)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,12) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-11)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,13) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-12)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,14) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-13)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,15) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-14)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,16) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-15)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,17) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-16)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,18) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-17)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,19) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-18)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,20) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-19)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,21) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-20)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,22) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-21)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,23) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-22)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,24) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-23)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,25) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-24)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,26) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-25)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,27) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-26)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,28) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-27)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,29) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-28)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,30) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-29)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,31) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-30)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,32) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-31)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,33) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-32)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,34) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-33)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,35) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-34)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,36) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-35)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,37) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-36)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,38) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-37)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,39) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-38)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,40) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-39)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,41) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-40)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,42) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-41)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,43) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-42)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,44) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-43)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,45) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-44)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,46) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-45)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,47) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-46)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,48) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-47)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,49) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-48)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,50) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-49)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,51) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-50)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,52) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-51)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,53) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-52)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,54) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-53)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,55) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-54)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,56) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-55)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,57) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-56)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,58) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-57)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,59) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-58)</onload>
+    <onload condition="String.IsEqual(Container(64).CurrentItem,60) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,-59)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,2) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,1)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,3) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,2)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,4) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,3)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,5) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,4)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,6) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,5)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,7) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,6)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,8) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,7)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,9) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,8)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,10) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,9)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,11) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,10)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,12) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,11)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,13) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,12)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,14) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,13)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,15) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,14)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,16) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,15)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,17) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,16)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,18) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,17)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,19) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,18)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,20) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,19)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,21) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,20)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,22) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,21)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,23) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,22)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,24) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,23)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,25) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,24)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,26) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,25)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,27) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,26)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,28) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,27)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,29) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,28)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,30) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,29)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,31) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,30)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,32) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,31)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,33) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,32)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,34) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,33)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,35) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,34)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,36) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,35)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,37) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,36)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,38) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,37)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,39) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,38)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,40) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,39)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,41) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,40)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,42) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,41)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,43) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,42)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,44) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,43)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,45) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,44)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,46) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,45)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,47) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,46)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,48) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,47)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,49) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,48)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,50) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,49)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,51) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,50)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,52) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,51)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,53) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,52)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,54) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,53)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,55) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,54)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,56) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,55)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,57) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,56)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,58) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,57)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,59) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,58)</onload>
+    <onload condition="String.IsEqual(ListItem.Episode,60) + !String.IsEqual(Container(64).CurrentItem,ListItem.Episode)">Control.Move(64,59)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,2) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-1)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,3) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-2)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,4) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-3)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,5) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-4)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,6) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-5)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,7) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-6)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,8) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-7)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,9) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-8)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,10) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-9)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,11) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-10)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,12) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-11)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,13) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-12)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,14) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-13)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,15) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-14)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,16) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-15)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,17) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-16)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,18) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-17)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,19) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-18)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,20) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-19)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,21) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-20)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,22) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-21)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,23) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-22)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,24) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-23)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,25) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-24)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,26) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-25)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,27) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-26)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,28) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-27)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,29) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-28)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,30) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-29)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,31) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-30)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,32) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-31)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,33) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-32)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,34) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-33)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,35) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-34)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,36) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-35)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,37) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-36)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,38) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-37)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,39) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-38)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,40) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-39)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,41) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-40)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,42) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-41)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,43) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-42)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,44) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-43)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,45) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-44)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,46) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-45)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,47) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-46)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,48) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-47)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,49) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-48)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,50) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-49)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,51) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-50)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,52) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-51)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,53) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-52)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,54) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-53)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,55) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-54)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,56) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-55)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,57) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-56)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,58) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-57)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,59) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-58)</onload>
+    <onload condition="String.IsEqual(Container(61).CurrentItem,60) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,-59)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),2) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,1)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),3) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,2)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),4) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,3)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),5) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,4)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),6) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,5)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),7) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,6)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),8) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,7)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),9) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,8)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),10) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,9)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),11) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,10)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),12) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,11)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),13) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,12)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),14) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,13)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),15) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,14)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),16) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,15)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),17) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,16)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),18) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,17)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),19) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,18)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),20) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,19)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),21) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,20)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),22) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,21)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),23) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,22)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),24) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,23)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),25) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,24)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),26) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,25)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),27) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,26)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),28) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,27)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),29) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,28)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),30) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,29)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),31) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,30)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),32) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,31)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),33) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,32)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),34) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,33)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),35) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,34)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),36) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,35)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),37) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,36)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),38) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,37)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),39) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,38)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),40) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,39)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),41) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,40)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),42) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,41)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),43) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,42)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),44) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,43)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),45) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,44)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),46) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,45)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),47) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,46)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),48) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,47)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),49) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,48)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),50) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,49)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),51) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,50)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),52) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,51)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),53) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,52)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),54) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,53)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),55) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,54)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),56) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,55)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),57) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,56)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),58) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,57)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),59) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,58)</onload>
+    <onload condition="String.IsEqual(ListItem.Property(silo.next_episode),60) + !String.IsEqual(Container(61).CurrentItem,ListItem.Property(silo.next_episode))">Control.Move(61,59)</onload>
+    <onload>ClearProperty(silo.jump,movieinformation)</onload>
+    <onload>ClearProperty(silo.jump_row,movieinformation)</onload>
     <!-- Back from its trailer: the cover under the page can go. -->
     <onload>ClearProperty(silokodi.trailer_playing,home)</onload>
     <onload>ClearProperty(silokodi.trailer_return,home)</onload>
@@ -2674,6 +2906,13 @@
                     <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.6.label))</visible>
                 </control>
             </control>
+        </control>
+        <!-- An episode row still to be put on the page's episode, as "<row>,<number>":
+             KodiConnectForSilo moves it as soon as it's in (its pagerow.py), sooner than
+             the timers can. -->
+        <control type="label" id="6216">
+            <left>-3000</left><top>0</top><width>10</width><height>10</height>
+            <label>$VAR[SiloRowMove]</label>
         </control>
         <!-- Asks whether the season listed has missing or upcoming episodes, once its row is
              in: last here, as Kodi loads only a few lists at a time. -->

@@ -179,17 +179,14 @@ def build():
     <onload condition="String.IsEqual(ListItem.DBType,episode)">SetProperty(silo.page_show,$ESCINFO[ListItem.TVShowTitle],movieinformation)</onload>
     <onload condition="String.IsEqual(ListItem.DBType,tvshow)">SetProperty(silo.page_show,$ESCINFO[ListItem.Title],movieinformation)</onload>
     <onload>SetProperty(silo.season_folder,$INFO[ListItem.Property(silo.season_path)],movieinformation)</onload>
-    <onload>ClearProperty(silokodi.gaps_in,home)</onload>
-    <!-- The rows start where the last page left them. Back past the first card, which
-         comes round to the last one, and on from there: an episode's to its number (the
-         timers put right a season that doesn't run from 1), a show's to its first. -->
-    <onload condition="!String.IsEqual(Container(64).ListItem.DBID,ListItem.DBID)">Control.Move(64,-$INFO[Container(64).CurrentItem])</onload>
-    <onload condition="Integer.IsGreater(ListItem.Episode,0) + !String.IsEqual(Container(64).ListItem.DBID,ListItem.DBID)">Control.Move(64,$INFO[ListItem.Episode])</onload>
-    <onload>Control.Move(61,-$INFO[Container(61).CurrentItem])</onload>
-    <onload>Control.Move(61,1)</onload>
-    <onunload>ClearProperty(silo.jump,movieinformation)</onunload>
-    <onunload>ClearProperty(silo.jump_row,movieinformation)</onunload>
-    <onunload>ClearProperty(silo.season_folder,movieinformation)</onunload>
+    <!-- Another show's page last: its row is listed as Kodi has it first (SiloShowRow). -->
+    <onload condition="!String.IsEqual(Container(64).ListItem.TVShowTitle,ListItem.TVShowTitle) + String.IsEqual(ListItem.DBType,episode)">ClearProperty(silokodi.gaps_in,home)</onload>
+    <onload condition="!String.IsEqual(Container(61).ListItem.TVShowTitle,ListItem.Title) + String.IsEqual(ListItem.DBType,tvshow)">ClearProperty(silokodi.gaps_in,home)</onload>
+    <!-- The rows start where the last page left them (row_places); jump_timers does the
+         rest. Cleared here, not as the page closes: its rows would change then. -->
+%(row_places)s
+    <onload>ClearProperty(silo.jump,movieinformation)</onload>
+    <onload>ClearProperty(silo.jump_row,movieinformation)</onload>
     <!-- Back from its trailer: the cover under the page can go. -->
     <onload>ClearProperty(silokodi.trailer_playing,home)</onload>
     <onload>ClearProperty(silokodi.trailer_return,home)</onload>
@@ -862,6 +859,13 @@ def build():
                 </control>%(details_rows)s
             </control>
         </control>
+        <!-- An episode row still to be put on the page's episode, as "<row>,<number>":
+             KodiConnectForSilo moves it as soon as it's in (its pagerow.py), sooner than
+             the timers can. -->
+        <control type="label" id="%(row_move)d">
+            <left>-3000</left><top>0</top><width>10</width><height>10</height>
+            <label>$VAR[SiloRowMove]</label>
+        </control>
         <!-- Asks whether the season listed has missing or upcoming episodes, once its row is
              in: last here, as Kodi loads only a few lists at a time. -->
         <control type="label" id="%(gaps_path)d">
@@ -963,7 +967,7 @@ def build():
        'has_similar': HAS_SIMILAR, 'similar_h': SECTION_H,
        'has_facts': HAS_FACTS, 'details_h': SECTION_H, 'details_rows': details_rows(),
        'details_x': SAFE_X - 28, 'details_w': DETAILS_W + 56, 'details_rows_h': DETAILS_TOP - 64 + FACT_H * MAX_FACTS + 14,
-       'details_up': up_from(7090), 'page_copies': page_copies(), 'down_own': down_from(61),
+       'details_up': up_from(7090), 'page_copies': page_copies(), 'row_places': row_places(), 'down_own': down_from(61),
        **{'%s_%d' % (move, row): moves(row) for row in (70, 71, 63, 72) for move, moves in (('up', up_from), ('down', down_from))},
        'lift': LIFT, 'has_videos': HAS_VIDEOS, 'videos_h': SECTION_H, 'video_play': video_play(),
        'video_item_w': VIDEO_W + 40, 'video_item_h': VIDEO_H + 12 + 84,
@@ -979,7 +983,7 @@ def build():
        'episode_season': season(False, 65), 'episode_season_focused': season(True, 65),
        'season_card': episode_card(False, 64), 'season_card_focused': episode_card(True, 64, CURRENT),
        'request': '!String.IsEmpty(ListItem.Property(silo.request.tmdb))', 'episode': episode, 'show': SHOW, 'has_next': HAS_NEXT, 'next_path': NEXT_EPISODE, 'lower_top': LOWER_TOP, 'lower_h': SECTION_H,
-       'episodes_h': SECTION_H, 'episode_h': EPISODE_H, 'show_row': SHOW_ROW, 'episode_row': EPISODE_ROW, 'gaps_path': GAPS_PATH, 'gaps_list': GAPS_LIST, 'show_folder': SHOW_FOLDER, 'episode_folder': EPISODE_FOLDER,
+       'episodes_h': SECTION_H, 'episode_h': EPISODE_H, 'show_row': SHOW_ROW, 'episode_row': EPISODE_ROW, 'row_move': ROW_MOVE, 'gaps_path': GAPS_PATH, 'gaps_list': GAPS_LIST, 'show_folder': SHOW_FOLDER, 'episode_folder': EPISODE_FOLDER,
        'moving_61': moving(61), 'moving_64': moving(64), 'gap': GAP, 'episode_item': EPISODE_ITEM, 'cast_h': SECTION_H,
        'season': season(False), 'season_focused': season(True),
        'episode_card': episode_card(False), 'episode_card_focused': episode_card(True)}
@@ -1856,6 +1860,7 @@ MAX_SEASONS, MAX_EPISODES = 40, 60
 
 SHOW_FOLDER, EPISODE_FOLDER = 6210, 6211  # the labels holding the season each row lists
 SHOW_ROW, EPISODE_ROW = 6212, 6213  # the labels holding its path
+ROW_MOVE = 6216  # the label asking the add-on to move a row
 GAPS_PATH, GAPS_LIST = 6214, 6215  # the list asking for its missing and upcoming episodes, and its path
 # A page's season pills and the season it opens on: a show's next episode's, an episode's own.
 PAGE_SEASON = {60: NEXT + '.Season', 65: 'Window(movieinformation).Property(silo.episode_season)'}
@@ -1887,6 +1892,20 @@ def moving(row):
     return to_row(row) + ''.join(' + !String.IsEqual(Container(%d).ListItemPosition(%d).DBID,%s)' % (row, k, its) for k in range(3))
 
 
+def row_places():
+    """A page's episode row put on its episode as the page opens, by its number,
+    from where the last page left the row: back to the first card and on from
+    there, never round the end, which slides the row along a card. Kodi reads
+    every onload's condition before it runs any."""
+    lines = []
+    for row, number in ((64, 'ListItem.Episode'), (61, 'ListItem.Property(silo.next_episode)')):
+        at = 'Container(%d).CurrentItem' % row
+        move = '    <onload condition="String.IsEqual(%s,%%d) + !String.IsEqual(%s,%s)">Control.Move(%d,%%d)</onload>'
+        lines += [move % (at, at, number, row) % (k, 1 - k) for k in range(2, MAX_EPISODES + 1)]
+        lines += [move % (number, at, number, row) % (k, k - 1) for k in range(2, MAX_EPISODES + 1)]
+    return '\n'.join(lines)
+
+
 def folder_variables():
     """The season an episode row lists, as Kodi names its folder: the page's
     own from the start, without waiting for the season pills to load and be
@@ -1911,7 +1930,12 @@ def folder_variables():
         <value>$INFO[Control.GetLabel(%d)]</value>
     </variable>
 ''' % (name, folder, SEASON_ROW, folder, folder) for name, folder in (('SiloShowRow', SHOW_FOLDER), ('SiloEpisodeRow', EPISODE_FOLDER)))
-       + '''    <variable name="SiloSeasonGaps">
+       + '''    <variable name="SiloRowMove">
+        <value condition="%s">64,$INFO[Window(movieinformation).Property(silo.episode_number)]</value>
+        <value condition="%s">61,$INFO[%s.Episode]</value>
+        <value></value>
+    </variable>
+''' % (moving(64), moving(61), NEXT) + '''    <variable name="SiloSeasonGaps">
 %s        <value></value>
     </variable>
 ''' % ''.join('''        <value condition="%s + %s + !String.IsEqual(Window(home).Property(silokodi.gaps_in),Control.GetLabel(%d))">%s$INFO[Control.GetLabel(%d)]</value>
