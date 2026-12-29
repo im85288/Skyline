@@ -599,7 +599,8 @@ def build():
                     <onup>5000</onup>
                     <ondown>64</ondown>
                     <scrolltime tween="cubic" easing="out">200</scrolltime>
-                    <content target="videos">$INFO[ListItem.Property(silo.show_path)]</content>
+                    <!-- In season order: Kodi lists seasons in the order they were added. -->
+                    <content target="videos" sortby="episode" sortorder="ascending">$INFO[ListItem.Property(silo.show_path)]</content>
                     <itemlayout width="%(pill_item)d" height="56">%(episode_season)s
                     </itemlayout>
                     <focusedlayout width="%(pill_item)d" height="56">%(episode_season_focused)s

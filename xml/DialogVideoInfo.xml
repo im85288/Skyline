@@ -1744,7 +1744,8 @@
                     <onup>5000</onup>
                     <ondown>64</ondown>
                     <scrolltime tween="cubic" easing="out">200</scrolltime>
-                    <content target="videos">$INFO[ListItem.Property(silo.show_path)]</content>
+                    <!-- In season order: Kodi lists seasons in the order they were added. -->
+                    <content target="videos" sortby="episode" sortorder="ascending">$INFO[ListItem.Property(silo.show_path)]</content>
                     <itemlayout width="184" height="56">
                         <control type="image">
                             <width>168</width><height>56</height>
