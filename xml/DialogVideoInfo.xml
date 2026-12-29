@@ -7,6 +7,10 @@
          seasons out of sight. Focusing the column's top (7001, an empty button)
          scrolls it back up; the button then gives the page its first focus. -->
     <onload>SetFocus(7001)</onload>
+    <!-- What Silo told of the last page after it opened (LATE). -->
+    <onload>ClearProperty(silo.late.trailer,movieinformation)</onload>
+    <onload>ClearProperty(silo.late.watchlist,movieinformation)</onload>
+    <onload>ClearProperty(silo.late.myrating,movieinformation)</onload>
     <onload>SetProperty(silo.tint,$INFO[ListItem.Property(silo.tint)],movieinformation)</onload>
     <onload>SetProperty(silo.tint.base,$ESCINFO[ListItem.Property(silo.tint.base)],movieinformation)</onload>
     <onload>SetProperty(silo.tint.accent,$ESCINFO[ListItem.Property(silo.tint.accent)],movieinformation)</onload>
@@ -1021,7 +1025,7 @@
                 </control>
                 <control type="group" id="1011">
                     <width>64</width><height>64</height>
-                    <visible>!String.IsEmpty(ListItem.Trailer) + String.IsEmpty(ListItem.Property(silo.trailer))</visible>
+                    <visible>!String.IsEmpty(ListItem.Trailer) + ![!String.IsEmpty(ListItem.Property(silo.trailer)) | !String.IsEmpty(Window(movieinformation).Property(silo.late.trailer))]</visible>
                     <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
                     <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
                     <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
@@ -1080,7 +1084,7 @@
                 </control>
                 <control type="group" id="1351">
                     <width>64</width><height>64</height>
-                    <visible>!String.IsEmpty(ListItem.Property(silo.trailer))</visible>
+                    <visible>[!String.IsEmpty(ListItem.Property(silo.trailer)) | !String.IsEmpty(Window(movieinformation).Property(silo.late.trailer))]</visible>
                     <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
                     <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
                     <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
@@ -1114,7 +1118,7 @@
                     <onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(silokodi.trailer_return,$INFO[ListItem.DBType]|$INFO[ListItem.DBID],home)</onclick>
                     <onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(silokodi.trailer_focus,351|,home)</onclick>
                     <onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(silokodi.trailer_playing,1,home)</onclick>
-                    <onclick condition="System.HasAddon(plugin.video.youtube)">PlayMedia(plugin://plugin.video.youtube/play/?video_id=$INFO[ListItem.Property(silo.trailer)])</onclick>
+                    <onclick condition="System.HasAddon(plugin.video.youtube)">PlayMedia(plugin://plugin.video.youtube/play/?video_id=$INFO[ListItem.Property(silo.trailer)]$INFO[Window(movieinformation).Property(silo.late.trailer)])</onclick>
                     <onclick condition="System.HasAddon(plugin.video.youtube)">Dialog.Close(movieinformation)</onclick>
                     <onclick condition="!System.HasAddon(plugin.video.youtube)">InstallAddon(plugin.video.youtube)</onclick>
                     </control>
@@ -1148,7 +1152,7 @@
                 </control>
                 <control type="group" id="1352">
                     <width>64</width><height>64</height>
-                    <visible>!String.IsEmpty(ListItem.Property(silo.watchlist))</visible>
+                    <visible>[!String.IsEmpty(ListItem.Property(silo.watchlist)) | !String.IsEmpty(Window(movieinformation).Property(silo.late.watchlist))]</visible>
                     <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
                     <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
                     <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
@@ -1227,7 +1231,7 @@
                 </control>
                 <control type="group" id="1353">
                     <width>64</width><height>64</height>
-                    <visible>!String.IsEmpty(ListItem.Property(silo.myrating))</visible>
+                    <visible>[!String.IsEmpty(ListItem.Property(silo.myrating)) | !String.IsEmpty(Window(movieinformation).Property(silo.late.myrating))]</visible>
                     <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
                     <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
                     <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(305)">Conditional</animation>

@@ -161,6 +161,10 @@ def build():
          seasons out of sight. Focusing the column's top (7001, an empty button)
          scrolls it back up; the button then gives the page its first focus. -->
     <onload>SetFocus(7001)</onload>
+    <!-- What Silo told of the last page after it opened (LATE). -->
+    <onload>ClearProperty(silo.late.trailer,movieinformation)</onload>
+    <onload>ClearProperty(silo.late.watchlist,movieinformation)</onload>
+    <onload>ClearProperty(silo.late.myrating,movieinformation)</onload>
     <onload>SetProperty(silo.tint,$INFO[ListItem.Property(silo.tint)],movieinformation)</onload>
 %(page_copies)s    <onload>SetProperty(silo.content_id,$INFO[ListItem.Property(silo.content_id)],movieinformation)</onload>
     <!-- For Trailers & More, where ListItem is the video: the page's own title and art. -->
@@ -917,13 +921,13 @@ def build():
        # Kodi's own (the library's trailer), which doesn't come back to the
        # page: only when Silo gave the page none.
        'trailer': round_button(11, 'silo/icon_trailer.png',
-                               '!String.IsEmpty(ListItem.Trailer) + String.IsEmpty(ListItem.Property(silo.trailer))'),
+                               '!String.IsEmpty(ListItem.Trailer) + !%s' % told('trailer')),
        # Silo's trailer (KodiConnectForSilo's silo.trailer, a YouTube id):
        # played by the YouTube add-on, which it offers to install when it's
        # missing.
        'silo_trailer': round_button(
            351, 'silo/icon_trailer.png',
-           '!String.IsEmpty(ListItem.Property(silo.trailer))',
+           told('trailer'),
            'noop</onclick>\n'
            # The page closes for the trailer and KodiConnectForSilo reopens it
            # when the trailer stops, ends or never starts (silokodi.trailer_return).
@@ -939,14 +943,14 @@ def build():
            '                    <onclick condition="System.HasAddon(plugin.video.youtube)">'
            'SetProperty(silokodi.trailer_playing,1,home)</onclick>\n'
            '                    <onclick condition="System.HasAddon(plugin.video.youtube)">'
-           'PlayMedia(plugin://plugin.video.youtube/play/?video_id=$INFO[ListItem.Property(silo.trailer)])</onclick>\n'
+           'PlayMedia(plugin://plugin.video.youtube/play/?video_id=$INFO[ListItem.Property(silo.trailer)]$INFO[' + LATE % 'trailer' + '])</onclick>\n'
            # Closed, so the player's own controls get the remote (left open,
            # even unseen, the page takes OK).
            '                    <onclick condition="System.HasAddon(plugin.video.youtube)">Dialog.Close(movieinformation)</onclick>\n'
            '                    <onclick condition="!System.HasAddon(plugin.video.youtube)">InstallAddon(plugin.video.youtube)'),
        # Silo's watchlist, for a film or series: a filled bookmark when on it.
        'watchlist': round_button(
-           352, '$VAR[SiloWatchlistIcon]', '!String.IsEmpty(ListItem.Property(silo.watchlist))',
+           352, '$VAR[SiloWatchlistIcon]', told('watchlist'),
            'noop</onclick>\n'
            '                    <onclick condition="$EXP[SiloOnWatchlist]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/'
            '?mode=watchlist&amp;id=$INFO[ListItem.Property(silo.content_id)]&amp;add=0)</onclick>\n'
@@ -955,7 +959,7 @@ def build():
        # Silo's rating, for a film or series (KodiConnectForSilo's silo.myrating,
        # '0' not rated): a filled star once rated; OK chooses the stars.
        'rate': round_button(
-           353, '$VAR[SiloRateIcon]', '!String.IsEmpty(ListItem.Property(silo.myrating))',
+           353, '$VAR[SiloRateIcon]', told('myrating'),
            'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=rate'
            '&amp;id=$INFO[ListItem.Property(silo.content_id)]&amp;current=$VAR[SiloMyRating])'),
        # Audio and Subtitles, as Silo's Apple TV app has them: a list of the
@@ -1053,6 +1057,17 @@ DETAILS_TOP = 78           # the first row, under the heading
 DETAILS_W = 1400           # as wide as Silo's (a 260 label column, then the value)
 FACT = 'Window(movieinformation).Property(silo.fact.%d.%s)'
 HAS_FACTS = '!String.IsEmpty(%s)' % (FACT % (1, 'label'))
+
+
+# A page doesn't wait for Silo: what KodiConnectForSilo hears after it opened
+# comes as this window's properties (its pageanswers.py), as a button's own
+# change does. These bring a button the page opened without.
+LATE = 'Window(movieinformation).Property(silo.late.%s)'
+
+
+def told(name):
+    """Whether Silo has told of a title's trailer, watchlist or rating."""
+    return '[!String.IsEmpty(ListItem.Property(silo.%s)) | !String.IsEmpty(%s)]' % (name, LATE % name)
 
 
 def page_copies():
