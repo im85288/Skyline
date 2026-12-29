@@ -1,3 +1,14 @@
+[B]0.80.0[/B]
+• A show's page opens on the episode you're up to, as Continue Watching does. It was the first unwatched one, even one you had skipped
+• An empty page says why, when Silo can't be reached for one, and Home has a Sign in button while you're signed out
+• Long OK opens a menu on every card, and a ring shows when what you pressed OK for takes a moment
+• A film or show on Recents looks as it does on Home: a larger logo, and its plot on its own page
+• Browse: a box set is one card in every order and with Unwatched on. A half-watched title shows how far you got on every page
+• Easier to read: brighter titles under the posters, the next row's title shown whole, two lines for a long name without a logo
+• The same everywhere: Movies, Shows and Favorites, the header and clock, and Down stops at the end of a list
+• Home, Movies and Shows ask less of a TV box while they sit still
+• Needs KodiConnectForSilo 0.87.0
+
 [B]0.79.0[/B]
 • Browse: the A–Z jumps to a letter and the list stays whole, so you can carry on to the next; it used to show that letter's titles alone. A genre's titles and the box sets have it too
 • Browse: opened from a menu, it starts at the top of its list; back from a title, it's where you were. Titles that start with "A" are sorted by their next word, as those with "The" were
