@@ -35,16 +35,17 @@
     <onload>SetProperty(silo.episode_number,$INFO[ListItem.Episode],movieinformation)</onload>
     <onload>SetProperty(silo.episode_season,$INFO[ListItem.Season],movieinformation)</onload>
     <!-- The page's show, by which its lists are told from the last page's (they stay
-         until this page's are in), and an episode's own season, which its row lists
-         from the start (SiloEpisodeFolder). -->
+         until this page's are in), and the season it opens on, which its row lists
+         from the start (folder_variables): an episode's own, a show's next episode's. -->
     <onload condition="String.IsEqual(ListItem.DBType,episode)">SetProperty(silo.page_show,$ESCINFO[ListItem.TVShowTitle],movieinformation)</onload>
     <onload condition="String.IsEqual(ListItem.DBType,tvshow)">SetProperty(silo.page_show,$ESCINFO[ListItem.Title],movieinformation)</onload>
-    <onload condition="String.IsEqual(ListItem.DBType,episode)">SetProperty(silo.season_folder,$INFO[ListItem.Property(silo.season_path)],movieinformation)</onload>
+    <onload>SetProperty(silo.season_folder,$INFO[ListItem.Property(silo.season_path)],movieinformation)</onload>
+    <onload>ClearProperty(silokodi.gaps_in,home)</onload>
     <!-- The rows start where the last page left them. Back past the first card, which
          comes round to the last one, and on from there: an episode's to its number (the
          timers put right a season that doesn't run from 1), a show's to its first. -->
-    <onload>Control.Move(64,-$INFO[Container(64).CurrentItem])</onload>
-    <onload condition="Integer.IsGreater(ListItem.Episode,0)">Control.Move(64,$INFO[ListItem.Episode])</onload>
+    <onload condition="!String.IsEqual(Container(64).ListItem.DBID,ListItem.DBID)">Control.Move(64,-$INFO[Container(64).CurrentItem])</onload>
+    <onload condition="Integer.IsGreater(ListItem.Episode,0) + !String.IsEqual(Container(64).ListItem.DBID,ListItem.DBID)">Control.Move(64,$INFO[ListItem.Episode])</onload>
     <onload>Control.Move(61,-$INFO[Container(61).CurrentItem])</onload>
     <onload>Control.Move(61,1)</onload>
     <onunload>ClearProperty(silo.jump,movieinformation)</onunload>
@@ -1359,6 +1360,17 @@
             <left>-3000</left><top>0</top><width>10</width><height>10</height>
             <label>$VAR[SiloEpisodeFolder]</label>
         </control>
+        <!-- What each row lists: the season as Kodi has it, at once, then with Silo's
+             missing and upcoming episodes if it has any (the list at the end asks). An open
+             page keeps the add-on busy, so a row of its own is a while in coming. -->
+        <control type="label" id="6212">
+            <left>-3000</left><top>0</top><width>10</width><height>10</height>
+            <label>$VAR[SiloShowRow]</label>
+        </control>
+        <control type="label" id="6213">
+            <left>-3000</left><top>0</top><width>10</width><height>10</height>
+            <label>$VAR[SiloEpisodeRow]</label>
+        </control>
 
         <!-- Below the actions: a show's seasons and episodes, then the cast;
              the column scrolls to whichever has focus. -->
@@ -1466,7 +1478,7 @@
                     <onclick condition="String.IsEmpty(ListItem.Property(silo.gap)) + ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
                     <onclick condition="String.IsEmpty(ListItem.Property(silo.gap)) + !ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
                     <onclick condition="String.IsEmpty(ListItem.Property(silo.gap))">Dialog.Close(movieinformation)</onclick>
-                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=episodes&amp;v=$INFO[Window(home).Property(silokodi.library_updated)]&amp;folder=$INFO[Control.GetLabel(6210)]</content>
+                    <content target="videos" sortby="episode" sortorder="ascending">$INFO[Control.GetLabel(6212)]</content>
                     <itemlayout width="534" height="358">
                     <control type="group">
                         <control type="image">
@@ -1855,7 +1867,7 @@
                     <onclick condition="String.IsEmpty(ListItem.Property(silo.gap)) + !ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
                     <onclick condition="String.IsEmpty(ListItem.Property(silo.gap))">Dialog.Close(movieinformation)</onclick>
                     <!-- $INFO, not a $VAR: Kodi reads a $VAR here only when the page opens. -->
-                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=episodes&amp;v=$INFO[Window(home).Property(silokodi.library_updated)]&amp;folder=$INFO[Control.GetLabel(6211)]</content>
+                    <content target="videos" sortby="episode" sortorder="ascending">$INFO[Control.GetLabel(6213)]</content>
                     <itemlayout width="534" height="358">
                     <control type="group">
                         <control type="image">
@@ -2662,6 +2674,19 @@
                     <visible>!String.IsEmpty(Window(movieinformation).Property(silo.fact.6.label))</visible>
                 </control>
             </control>
+        </control>
+        <!-- Asks whether the season listed has missing or upcoming episodes, once its row is
+             in: last here, as Kodi loads only a few lists at a time. -->
+        <control type="label" id="6214">
+            <left>-3000</left><top>0</top><width>10</width><height>10</height>
+            <label>$VAR[SiloSeasonGaps]</label>
+        </control>
+        <control type="list" id="6215">
+            <left>-3000</left><top>0</top>
+            <width>10</width><height>10</height>
+            <content target="videos">$INFO[Control.GetLabel(6214)]</content>
+            <itemlayout width="10" height="10" />
+            <focusedlayout width="10" height="10" />
         </control>
     </controls>
 </window>

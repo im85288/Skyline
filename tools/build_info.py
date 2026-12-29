@@ -174,16 +174,17 @@ def build():
     <onload>SetProperty(silo.episode_number,$INFO[ListItem.Episode],movieinformation)</onload>
     <onload>SetProperty(silo.episode_season,$INFO[ListItem.Season],movieinformation)</onload>
     <!-- The page's show, by which its lists are told from the last page's (they stay
-         until this page's are in), and an episode's own season, which its row lists
-         from the start (SiloEpisodeFolder). -->
+         until this page's are in), and the season it opens on, which its row lists
+         from the start (folder_variables): an episode's own, a show's next episode's. -->
     <onload condition="String.IsEqual(ListItem.DBType,episode)">SetProperty(silo.page_show,$ESCINFO[ListItem.TVShowTitle],movieinformation)</onload>
     <onload condition="String.IsEqual(ListItem.DBType,tvshow)">SetProperty(silo.page_show,$ESCINFO[ListItem.Title],movieinformation)</onload>
-    <onload condition="String.IsEqual(ListItem.DBType,episode)">SetProperty(silo.season_folder,$INFO[ListItem.Property(silo.season_path)],movieinformation)</onload>
+    <onload>SetProperty(silo.season_folder,$INFO[ListItem.Property(silo.season_path)],movieinformation)</onload>
+    <onload>ClearProperty(silokodi.gaps_in,home)</onload>
     <!-- The rows start where the last page left them. Back past the first card, which
          comes round to the last one, and on from there: an episode's to its number (the
          timers put right a season that doesn't run from 1), a show's to its first. -->
-    <onload>Control.Move(64,-$INFO[Container(64).CurrentItem])</onload>
-    <onload condition="Integer.IsGreater(ListItem.Episode,0)">Control.Move(64,$INFO[ListItem.Episode])</onload>
+    <onload condition="!String.IsEqual(Container(64).ListItem.DBID,ListItem.DBID)">Control.Move(64,-$INFO[Container(64).CurrentItem])</onload>
+    <onload condition="Integer.IsGreater(ListItem.Episode,0) + !String.IsEqual(Container(64).ListItem.DBID,ListItem.DBID)">Control.Move(64,$INFO[ListItem.Episode])</onload>
     <onload>Control.Move(61,-$INFO[Container(61).CurrentItem])</onload>
     <onload>Control.Move(61,1)</onload>
     <onunload>ClearProperty(silo.jump,movieinformation)</onunload>
@@ -536,6 +537,17 @@ def build():
             <left>-3000</left><top>0</top><width>10</width><height>10</height>
             <label>$VAR[SiloEpisodeFolder]</label>
         </control>
+        <!-- What each row lists: the season as Kodi has it, at once, then with Silo's
+             missing and upcoming episodes if it has any (the list at the end asks). An open
+             page keeps the add-on busy, so a row of its own is a while in coming. -->
+        <control type="label" id="%(show_row)d">
+            <left>-3000</left><top>0</top><width>10</width><height>10</height>
+            <label>$VAR[SiloShowRow]</label>
+        </control>
+        <control type="label" id="%(episode_row)d">
+            <left>-3000</left><top>0</top><width>10</width><height>10</height>
+            <label>$VAR[SiloEpisodeRow]</label>
+        </control>
 
         <!-- Below the actions: a show's seasons and episodes, then the cast;
              the column scrolls to whichever has focus. -->
@@ -598,7 +610,7 @@ def build():
                     <onclick condition="!%(gap)s + ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
                     <onclick condition="!%(gap)s + !ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
                     <onclick condition="!%(gap)s">Dialog.Close(movieinformation)</onclick>
-                    <content target="videos">%(season_row)s$INFO[Control.GetLabel(%(show_folder)d)]</content>
+                    <content target="videos" sortby="episode" sortorder="ascending">$INFO[Control.GetLabel(%(show_row)d)]</content>
                     <itemlayout width="%(episode_item)d" height="%(episode_h)d">%(episode_card)s
                     </itemlayout>
                     <focusedlayout width="%(episode_item)d" height="%(episode_h)d">%(episode_card_focused)s
@@ -657,7 +669,7 @@ def build():
                     <onclick condition="!%(gap)s + !ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
                     <onclick condition="!%(gap)s">Dialog.Close(movieinformation)</onclick>
                     <!-- $INFO, not a $VAR: Kodi reads a $VAR here only when the page opens. -->
-                    <content target="videos">%(season_row)s$INFO[Control.GetLabel(%(episode_folder)d)]</content>
+                    <content target="videos" sortby="episode" sortorder="ascending">$INFO[Control.GetLabel(%(episode_row)d)]</content>
                     <itemlayout width="%(episode_item)d" height="%(episode_h)d">%(season_card)s
                     </itemlayout>
                     <focusedlayout width="%(episode_item)d" height="%(episode_h)d">%(season_card_focused)s
@@ -850,6 +862,19 @@ def build():
                 </control>%(details_rows)s
             </control>
         </control>
+        <!-- Asks whether the season listed has missing or upcoming episodes, once its row is
+             in: last here, as Kodi loads only a few lists at a time. -->
+        <control type="label" id="%(gaps_path)d">
+            <left>-3000</left><top>0</top><width>10</width><height>10</height>
+            <label>$VAR[SiloSeasonGaps]</label>
+        </control>
+        <control type="list" id="%(gaps_list)d">
+            <left>-3000</left><top>0</top>
+            <width>10</width><height>10</height>
+            <content target="videos">$INFO[Control.GetLabel(%(gaps_path)d)]</content>
+            <itemlayout width="10" height="10" />
+            <focusedlayout width="10" height="10" />
+        </control>
     </controls>
 </window>
 ''' % {'background': BACKGROUND, 'x': SAFE_X, 'top': TOP, 'text': TEXT, 'dim': TEXT_DIM, 'has_logo': has_logo,
@@ -954,7 +979,7 @@ def build():
        'episode_season': season(False, 65), 'episode_season_focused': season(True, 65),
        'season_card': episode_card(False, 64), 'season_card_focused': episode_card(True, 64, CURRENT),
        'request': '!String.IsEmpty(ListItem.Property(silo.request.tmdb))', 'episode': episode, 'show': SHOW, 'has_next': HAS_NEXT, 'next_path': NEXT_EPISODE, 'lower_top': LOWER_TOP, 'lower_h': SECTION_H,
-       'episodes_h': SECTION_H, 'episode_h': EPISODE_H, 'season_row': SEASON_ROW, 'show_folder': SHOW_FOLDER, 'episode_folder': EPISODE_FOLDER,
+       'episodes_h': SECTION_H, 'episode_h': EPISODE_H, 'show_row': SHOW_ROW, 'episode_row': EPISODE_ROW, 'gaps_path': GAPS_PATH, 'gaps_list': GAPS_LIST, 'show_folder': SHOW_FOLDER, 'episode_folder': EPISODE_FOLDER,
        'moving_61': moving(61), 'moving_64': moving(64), 'gap': GAP, 'episode_item': EPISODE_ITEM, 'cast_h': SECTION_H,
        'season': season(False), 'season_focused': season(True),
        'episode_card': episode_card(False), 'episode_card_focused': episode_card(True)}
@@ -995,6 +1020,7 @@ EPISODE_W, EPISODE_STILL_H = 480, 270
 # folder last, as Kodi writes it), read again when the library changes.
 SEASON_ROW = ('plugin://plugin.video.kodiconnectforsilo/?mode=episodes'
               '&amp;v=$INFO[Window(home).Property(silokodi.library_updated)]&amp;folder=')
+SEASON_GAPS = SEASON_ROW.replace('mode=episodes', 'mode=season_gaps')  # an empty list: it answers in Home's silokodi.gaps_in
 # A missing or upcoming episode's card (KodiConnectForSilo's silo.gap).
 GAP = '!String.IsEmpty(ListItem.Property(silo.gap))'
 # Its tag's text width in silo_badge, measured; the chip adds 22.
@@ -1829,6 +1855,8 @@ MAX_SEASONS, MAX_EPISODES = 40, 60
 
 
 SHOW_FOLDER, EPISODE_FOLDER = 6210, 6211  # the labels holding the season each row lists
+SHOW_ROW, EPISODE_ROW = 6212, 6213  # the labels holding its path
+GAPS_PATH, GAPS_LIST = 6214, 6215  # the list asking for its missing and upcoming episodes, and its path
 # A page's season pills and the season it opens on: a show's next episode's, an episode's own.
 PAGE_SEASON = {60: NEXT + '.Season', 65: 'Window(movieinformation).Property(silo.episode_season)'}
 
@@ -1869,6 +1897,7 @@ def folder_variables():
     return '''    <variable name="SiloShowFolder">
         <value condition="!%(show)s"></value>
         <value condition="Integer.IsEqual(Container(60).NumItems,1) + %(seasons)s">%(pill)s</value>
+        <value condition="String.IsEmpty(%(jump)s) + !String.IsEmpty(%(own)s)">$INFO[%(own)s]</value>
         <value condition="%(early)s + %(next)s">videodb://tvshows/titles/%(id)s/$INFO[%(season)s]/?tvshowid=%(id)s</value>
         <value condition="[!String.IsEmpty(%(jump)s) | [!Integer.IsGreater(Container(62).NumItems,0) + !Container(62).IsUpdating]] + String.IsEqual(Container(60).ListItem.TVShowTitle,%(page_show)s)">%(pill)s</value>
     </variable>
@@ -1877,7 +1906,17 @@ def folder_variables():
         <value condition="String.IsEmpty(%(jump)s)">$INFO[%(own)s]</value>
         <value>%(episode_pill)s</value>
     </variable>
-''' % {'show': PAGE_IS % 'tvshow', 'episode': PAGE_IS % 'episode', 'early': unplaced(60), 'next': holds(62), 'seasons': holds(60), 'id': show_id,
+%(rows)s''' % {'rows': ''.join('''    <variable name="%s">
+        <value condition="!String.IsEmpty(Window(home).Property(silokodi.gaps_in)) + String.IsEqual(Window(home).Property(silokodi.gaps_in),Control.GetLabel(%d))">%s$INFO[Control.GetLabel(%d)]</value>
+        <value>$INFO[Control.GetLabel(%d)]</value>
+    </variable>
+''' % (name, folder, SEASON_ROW, folder, folder) for name, folder in (('SiloShowRow', SHOW_FOLDER), ('SiloEpisodeRow', EPISODE_FOLDER)))
+       + '''    <variable name="SiloSeasonGaps">
+%s        <value></value>
+    </variable>
+''' % ''.join('''        <value condition="%s + %s + !String.IsEqual(Window(home).Property(silokodi.gaps_in),Control.GetLabel(%d))">%s$INFO[Control.GetLabel(%d)]</value>
+''' % (PAGE_IS % kind, holds(row), folder, SEASON_GAPS, folder) for kind, row, folder in (('tvshow', 61, SHOW_FOLDER), ('episode', 64, EPISODE_FOLDER))),
+       'show': PAGE_IS % 'tvshow', 'episode': PAGE_IS % 'episode', 'early': unplaced(60), 'next': holds(62), 'seasons': holds(60), 'id': show_id,
        'season': PAGE_SEASON[60], 'jump': JUMP, 'page_show': PAGE_SHOW, 'pill': chosen % 60, 'episode_pill': chosen % 65, 'own': SEASON_FOLDER}
 
 
