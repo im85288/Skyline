@@ -495,26 +495,35 @@ def rating_marks(item, indent):
     return out + rt_list_marks(item, indent, TEXT_DIM)
 
 
-def title_art(item, left, top, width, height, hidden=None, indent=' ' * 12):
+def title_name(label, left, foot, width, shown, line=62, font='silo_osd_title', indent=' ' * 12):
+    """A title's name where its logo would be, ending at foot. One line high: Kodi has no aligny bottom for a
+    label (it draws from the top)."""
+    return """
+%(i)s<control type="label">
+%(i)s    <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
+%(i)s    <aligny>center</aligny>
+%(i)s    <font>%(font)s</font>
+%(i)s    <textcolor>%(text)s</textcolor>
+%(i)s    <label>%(label)s</label>
+%(i)s    <visible>%(shown)s</visible>
+%(i)s</control>""" % {'i': indent, 'x': left, 'y': foot - line, 'w': width, 'h': line, 'font': font, 'text': TEXT,
+                       'label': label, 'shown': shown}
+
+
+def title_art(item, left, top, width, height, hidden=None, indent=' ' * 12, name=None):
     """item's clearlogo (ListItem or a container's), or its name in Silo's title
-    font without one; neither while hidden (a box set has its own name)."""
+    font without one; neither while hidden (a box set has its own name). name:
+    title_name's width, line and font for it, if not the logo's width."""
     shown = '!%s' % hidden if hidden else ''
     return """
 %(i)s<control type="image">
 %(i)s    <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
 %(i)s    <aspectratio align="left" aligny="bottom">keep</aspectratio>
 %(i)s    <texture background="true">$INFO[%(item)s.Art(clearlogo)]</texture>%(image_shown)s
-%(i)s</control>
-%(i)s<control type="label">
-%(i)s    <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
-%(i)s    <aligny>bottom</aligny>
-%(i)s    <font>silo_osd_title</font>
-%(i)s    <textcolor>%(text)s</textcolor>
-%(i)s    <label>$INFO[%(item)s.Label]</label>
-%(i)s    <visible>%(label_shown)s</visible>
-%(i)s</control>""" % {'i': indent, 'x': left, 'y': top, 'w': width, 'h': height, 'item': item, 'text': TEXT,
-                       'image_shown': '\n%s    <visible>%s</visible>' % (indent, shown) if shown else '',
-                       'label_shown': ' + '.join(c for c in ('String.IsEmpty(%s.Art(clearlogo))' % item, shown) if c)}
+%(i)s</control>""" % {'i': indent, 'x': left, 'y': top, 'w': width, 'h': height, 'item': item,
+                       'image_shown': '\n%s    <visible>%s</visible>' % (indent, shown) if shown else ''} \
+        + title_name('$INFO[%s.Label]' % item, left, top + height, indent=indent, shown=' + '.join(
+            c for c in ('String.IsEmpty(%s.Art(clearlogo))' % item, shown) if c), **(name or {'width': width}))
 
 
 def opened_by(label):

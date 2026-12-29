@@ -32,8 +32,8 @@ MENU_ID, MENU_W = 9000, 560
 EPISODES = 'Container.Content(episodes)'
 VIEWS_TOP = 200
 
-# Poster grid: Silo's 2:3 cards, six to a row, the size of Browse's
-# (tools/build_library.py) so a collection or genre reads the same.
+# Poster grid: Silo's 2:3 cards, six to a row, the size of a collection's
+# and the personal lists' (tools/build_library.py), so they read the same.
 POSTER_COLS = 6
 POSTER_GAP = 24
 POSTER_W = (1920 - 2 * SAFE_X - 96 - 24) // POSTER_COLS - POSTER_GAP
@@ -916,12 +916,6 @@ def build():
             <texture background="true" colordiffuse="%(backdrop)s" diffuse="silo/hero_mask.png">$VAR[SiloBrowseArt]</texture>
 %(held)s        </control>
 
-        <!-- The shared frame (tools/build_frame.py): where you are and the clock. -->
-        <include content="SiloFrame">
-            <param name="title">$VAR[SiloBrowseTitle]</param>
-            <param name="sub">$VAR[SiloBrowseFacts]</param>
-        </include>
-
         <!-- Everything else: a list of pills. -->
         <control type="list" id="50">
             <left>%(lx)d</left><top>%(views_top)d</top>
@@ -976,8 +970,8 @@ def build():
             <focusedlayout width="%(pw)d" height="%(ph)d">%(poster_focused)s
             </focusedlayout>
         </control>
-%(jump_bar)s
-%(title_views)s%(addon_videos)s
+%(title_views)s%(addon_videos)s%(jump_bar)s
+
         <!-- Genres: Silo's chips. -->
         <control type="panel" id="54">
             <left>%(gx)d</left><top>%(views_top)d</top>
@@ -1020,6 +1014,12 @@ def build():
             <focusedlayout width="%(ew)d" height="%(eh)d">%(episode_focused)s
             </focusedlayout>
         </control>
+        <!-- The shared frame (tools/build_frame.py): where you are and the clock, over the
+             views' artwork and the letters' shade. -->
+        <include content="SiloFrame">
+            <param name="title">$VAR[SiloBrowseTitle]</param>
+            <param name="sub">$VAR[SiloBrowseFacts]</param>
+        </include>
 %(extra)s%(side_menu)s
         <!-- A trailer from an info page: its cover (Includes_SiloFrame.xml). -->
         <include>SiloTrailerCover</include>

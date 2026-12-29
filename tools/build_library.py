@@ -4,11 +4,12 @@
 
 Movies' and Series' Browse (their tab's dropdown) open it with
 Window(Home).Property(silo.browse.type) movies or tvshows and
-silo.browse.path the library folder to list. It is Silo's grid: six large
-posters to a row (their rating is in Silo's art) with a watched tick, the title and year
-under each; selecting one opens its details page (through KodiConnectForSilo,
-as from Home), not Kodi's play-or-open. On the right, Silo's A-Z: a column of
-dots that opens into letters when it has focus, on the selected title's; a
+silo.browse.path the library folder to list, as a wall of posters, a hero over
+a row of them, or a list with the focused title's details (VIEWS; their rating
+is in Silo's art). Selecting a title opens its details page (through
+KodiConnectForSilo, as from Home), not Kodi's play-or-open. Right from the
+titles, Silo's A-Z, on the selected title's letter (nothing shows of it at
+rest; a small one comes up while the titles go by fast); a
 letter jumps to its first title (KodiConnectForSilo's jump.py), the list
 staying whole. Every list in title order has it: Browse, a genre's titles, a
 collection's and the box sets (letter_column, Kodi's own lists' too).
@@ -24,7 +25,8 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import held, drift, HINT_DIM, LIST_PROBLEM, art_badge_variables, focus_sheen, focus_zoom, rating_marks, title_art, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, count_values, count_variable, empty_message, empty_or_problem, spinner, write_section  # noqa: E402
+from skyline_common import held, drift, HINT_DIM, LIST_PROBLEM, art_badge_variables, focus_sheen, focus_zoom, outlined_badge, rating_marks, title_art, title_name, watched_mark, BACKGROUND, CAST, CLOCK_X, PLOT, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, count_values, count_variable, empty_message, empty_or_problem, spinner, write_section  # noqa: E402
+from build_home import ART_H, ART_W, BADGES_TOP, LOGO_FOOT, LOGO_MORE, OPEN_LOGO_W, PLOT_ROOM, POSTER, bar_shade  # noqa: E402
 
 WINDOW_ID = 1191
 TYPE = 'Window(Home).Property(silo.browse.type)'
@@ -41,14 +43,22 @@ PERSONAL = {'watchlist': ('Watchlist', 51), 'favorites': ('Favorites', 52), 'his
 IS_PERSONAL = '!String.IsEmpty(%s)' % LIST
 COLS = 6
 GRID_X, GRID_TOP = SAFE_X - 6, 252
-SORT_TOP = 168
+# Browse's pills (Sort, Shuffle, Show, View) are on the header's line, left of the clock, and its titles start
+# below that line: as many as the screen has room for.
+SORT_TOP = 60
+PILLS_RIGHT = CLOCK_X - 16
+VIEW_PILL_W, SHOW_PILL_W, SHUFFLE_W, PILL_GAP = 212, 300, 56, 14
+VIEWS_TOP = 152
 AZ_W = 96
 ITEM_W = (1920 - 2 * SAFE_X - AZ_W - 24) // COLS        # a card and its gap
 POSTER_W = ITEM_W - 24
 POSTER_H = POSTER_W * 3 // 2
 ITEM_H = POSTER_H + 12 + 44 + 34 + 26
 LETTERS = ['#'] + [chr(c) for c in range(ord('A'), ord('Z') + 1)]
-DOT_H, LETTER_H = 30, 72
+SMALL_H, LETTER_H = 30, 72
+# What shows while the titles go by fast comes in quickly, and stays a second after they stop.
+LINGER = ('<animation effect="fade" start="0" end="100" time="160">Visible</animation>\n                '
+          '<animation effect="fade" start="100" end="0" time="300" delay="900">Hidden</animation>')
 
 # Silo's Sort (TvLibrarySortOption): (label, Kodi sort, descending first,
 # kinds it applies to, Silo's words for ascending and descending). Kept per
@@ -75,9 +85,10 @@ DESCENDING = 'String.IsEqual(%s,descending)' % SORT_ORDER
 KODI_SORT = {'title': 'sorttitle'}
 SORT_W, SORT_ROW, SORT_HEAD = 440, 64, 58
 
-# Browse's views, per kind in Skin.String(silo.view.<kind>): Silo's grid (none
-# chosen), a hero over two rows of posters (Plex's and Apple TV's), or a list
-# beside the focused title's details (Infuse's). Each view has its own path,
+# Browse's views, per kind in Skin.String(silo.view.<kind>): a wall of posters
+# (none chosen), to find a title; a hero, as the Movies and Shows pages, to
+# look around; or a list with the focused title's details, to read about it.
+# Each view has its own path,
 # set only while it shows (silo.browse.vpath.<view>): Kodi loads a hidden
 # container's path too, and each would hold the whole library.
 HERO_ID, LIST_VIEW_ID = 57, 58
@@ -115,15 +126,23 @@ def library_filter(kind, unwatched, tag=None):
         ([{'field': 'tag', 'operator': 'isnot', 'value': [tag]}] if tag else [])
     rule = {'type': kind, 'rules': {'and': rules}}
     return quote(json.dumps(rule, separators=(',', ':')), safe='')
-VIEWS = [('Grid', 'grid', GRID_ID), ('Hero', 'hero', HERO_ID), ('List', 'list', LIST_VIEW_ID)]
+VIEWS = [('Wall', 'grid', GRID_ID), ('Hero', 'hero', HERO_ID), ('List', 'list', LIST_VIEW_ID)]
 VPATH = 'Window(Home).Property(silo.browse.vpath.%s)'
-HERO_COLS = 8
-HERO_ITEM_W = (1920 - 2 * SAFE_X - AZ_W - 24) // HERO_COLS
-HERO_POSTER_W = HERO_ITEM_W - 24
-HERO_POSTER_H = HERO_POSTER_W * 3 // 2
-HERO_ITEM_H = HERO_POSTER_H + 20
-HERO_GRID_TOP = 1080 - 2 * HERO_ITEM_H - 8
-LIST_ROW = 66
+# The wall's and the hero view's posters: Home's size, from margin to margin (the letters come up over the last),
+# nine to a row in the wall and eight, spaced about as Home's, in the hero view. (to a row, from one to the next)
+VIEW_POSTER_W, VIEW_POSTER_H = POSTER['width'], POSTER['height']
+VIEW_COLS = {view: (cols, (1920 - 2 * SAFE_X - VIEW_POSTER_W) // (cols - 1)) for view, cols in (('grid', 9), ('hero', 8))}
+# Where a poster is in its place: Kodi cuts a list's cards at its edges, so
+# there's room for the focused one to grow.
+CARD_X, CARD_Y = 9, 14
+# The wall: three rows, all of each to be seen, then the focused title's line.
+WALL_ROWS, WALL_ITEM_H, WALL_LINE_TOP = 3, VIEW_POSTER_H + 2 * CARD_Y, 1020
+# The hero view: a row of posters with their names, the next one's tops below.
+HERO_POSTERS_TOP, HERO_ITEM_H = 624, VIEW_POSTER_H + 76
+# The list view: its rows, then the focused title's details from DETAILS_X.
+LIST_ROW, LIST_ROWS, LIST_W = 64, 14, 720
+DETAILS_X = SAFE_X - 6 + LIST_W + 42
+DETAILS_W = 1920 - SAFE_X - AZ_W - 12 - DETAILS_X
 
 
 def view_is(view, kind=None):
@@ -210,11 +229,8 @@ def resume_bar(height, width):
                 </control>''' % {'y': height, 'w': width - 32, 'text': TEXT, 'shown': RESUMABLE}
 
 
-def card(focused, control_id=GRID_ID, size=None):
-    """A grid's poster card; size (width, height) for the hero grid's, which
-    has no captions (the hero names the title)."""
-    if size:
-        return hero_card(focused, control_id, *size)
+def card(focused, control_id=GRID_ID):
+    """A grid's poster card, with the title and its year under it."""
     lit = 'Control.HasFocus(%d)' % control_id
     zoom = focus_zoom(lit, 20) if focused else ''
     title = '''
@@ -254,16 +270,29 @@ def card(focused, control_id=GRID_ID, size=None):
                                  'box': box_set_marks(POSTER_W, POSTER_H, tag='![%s]' % is_list('boxsets'))}
 
 
-def hero_card(focused, control_id, width, height):
+def view_card(focused, control_id, named):
+    """A poster in the wall, whose line at the foot names the focused one, or
+    in the hero view (named), with its name under it."""
     lit = 'Control.HasFocus(%d)' % control_id
+    width, height = VIEW_POSTER_W, VIEW_POSTER_H
+    name = '''
+                <control type="label">
+                    <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>44</height>
+                    <font>silo_card_title</font>
+                    <textcolor>%(colour)s</textcolor>
+                    <label>$VAR[SiloBrowseCardTitle]</label>%(scroll)s
+                </control>''' % {'x': CARD_X, 'y': CARD_Y + height + 18, 'w': VIEW_COLS['hero'][1] - 14, 'colour': TEXT if focused else TITLE_DIM,
+                                  'scroll': '\n                    <scroll>true</scroll>' if focused else ''}
     return '''
-                <control type="group">%(zoom)s
+                <control type="group">
+                <left>%(x)d</left><top>%(y)d</top><width>%(gw)d</width><height>%(gh)d</height>%(zoom)s
                 <control type="image">
                     <left>6</left><top>6</top><width>%(w)d</width><height>%(h)d</height>
                     <aspectratio>scale</aspectratio>
                     <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$VAR[SiloLibraryPoster]</texture>
                 </control>%(sheen)s%(resume)s%(watched)s%(box)s
-                </control>''' % {'resume': resume_bar(height, width), 'box': box_set_marks(width, height), 'w': width, 'h': height, 'zoom': focus_zoom(lit, 20) if focused else '',
+                </control>%(name)s''' % {'x': CARD_X - 6, 'y': CARD_Y - 6, 'gw': width + 12, 'gh': height + 12, 'name': name if named else '',
+                                 'resume': resume_bar(height, width), 'box': box_set_marks(width, height), 'w': width, 'h': height, 'zoom': focus_zoom(lit, 20) if focused else '',
                                  'sheen': focus_sheen(width, height, 'silo/card_poster_mask.png', 'silo/card_poster_rim.png',
                                                       lit, 16) if focused else '',
                                  'watched': watched_mark(width, height, 'silo/card_poster_mask.png',
@@ -273,27 +302,36 @@ def hero_card(focused, control_id, width, height):
                                                          lit if focused else '', 16, left=True)}
 
 
-def letter_column(control_id, lists, clicks, shown, top, start):
-    """Silo's A-Z column, shared by every screen that has one: dots at rest,
-    letters while it has focus. lists: the ids of the lists it's for (the one
-    showing is the one it follows); clicks: [(condition, action)] for a letter
+def letter_column(control_id, lists, clicks, shown, top, start, moved=''):
+    """Silo's A-Z column, shared by every screen that has one, over the right edge of its titles: nothing at rest;
+    the letters while it has focus (Right from the titles); and, while the titles go by fast (a held key), all of
+    the alphabet, small, with the place they're at, which stays a moment after (Infuse's). lists: the ids of the
+    lists it's for (the one showing is the one it follows); clicks: [(condition, action)] for a letter
     chosen ($INFO[ListItem.Label]); shown: when the screen has it; start: the
-    variable (letter_variable) lists' onright opens it with (to_letters).
+    variable (letter_variable) lists' onright opens it with (to_letters);
+    moved: an animation for where the column is higher.
 
-    The dots and the letters are a list each, not one that changes its layout:
-    Kodi could keep the letters' layout for its items after the page closed on
-    them, and draw them over the dots when it opened again."""
+    The small letters and the large are a list each, not one that changes its layout:
+    Kodi could keep the large ones' layout for its items after the page closed on
+    them, and draw them over the small when it opened again."""
     current = '[%s]' % ' | '.join('[Control.IsVisible(%d) + String.IsEqual(ListItem.Label,Container(%d).ListItem.SortLetter)]'
                                   % (i, i) for i in lists)
     lit = 'Control.HasFocus(%d)' % control_id
-    dot = '''
+    fast = ' | '.join('Container(%d).Scrolling' % i for i in lists)
+    small = '''
                     <control type="image">
-                        <left>%(x)d</left><top>%(y)d</top><width>10</width><height>10</height>
-                        <texture colordiffuse="%(c)s">silo/avatar_mask.png</texture>
-                        <visible>%(v)s</visible>
-                    </control>'''
-    dots = (dot % {'x': (AZ_W - 10) // 2, 'y': (DOT_H - 10) // 2, 'c': TEXT, 'v': current}
-            + dot % {'x': (AZ_W - 10) // 2, 'y': (DOT_H - 10) // 2, 'c': '59EDEDED', 'v': '!' + current})
+                        <left>%(x)d</left><width>%(h)d</width><height>%(h)d</height>
+                        <texture colordiffuse="%(text)s">silo/avatar_mask.png</texture>
+                        <visible>%(current)s</visible>
+                    </control>''' % {'x': (AZ_W - SMALL_H) // 2, 'h': SMALL_H, 'text': TEXT, 'current': current} + ''.join('''
+                    <control type="label">
+                        <width>%d</width><height>%d</height>
+                        <align>center</align><aligny>center</aligny>
+                        <font>silo_badge</font>
+                        <textcolor>%s</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>%s</visible>
+                    </control>''' % (AZ_W, SMALL_H, colour, visible) for colour, visible in (('FF000000', current), (TEXT_DIM, '!' + current)))
     def letter(colour, visible):
         return '''
                     <control type="label">
@@ -314,19 +352,34 @@ def letter_column(control_id, lists, clicks, shown, top, start):
     focused = (square % {'w': AZ_W - 24, 'h': LETTER_H - 12, 'c': TEXT, 'v': ''} + letter('FF000000', ''))
     items = '<content>%s\n                </content>' % ''.join(
         '\n                    <item><label>%s</label></item>' % name for name in LETTERS)
-    return '''        <control type="group">
+    # The page's colour behind them, for the titles or the picture they're over.
+    shade = '''        <control type="group">
             <visible>%(shown)s</visible>
+            <control type="image">
+                <left>1500</left><top>0</top><width>420</width><height>1080</height>
+                <texture flipx="true" colordiffuse="%(colour)s">silo/scrim_side.png</texture>
+                <visible>%(lit)s | %(fast)s</visible>
+                %(linger)s
+            </control>
+        </control>
+''' % {'shown': shown, 'lit': lit, 'fast': fast, 'colour': 'F2' + BACKGROUND[2:], 'linger': LINGER}
+    return shade + '''        <control type="group">
+            <visible>%(shown)s</visible>%(moved)s
             <left>%(x)d</left><top>%(top)d</top>
             <width>%(w)d</width><height>%(h)d</height>
+            <control type="group">
+            <visible>!%(lit)s</visible>
             <control type="list">
-                <visible>!%(lit)s</visible>
+                <visible>%(fast)s</visible>
+                %(linger)s
                 <width>%(w)d</width><height>%(h)d</height>
                 <orientation>vertical</orientation>
-                <itemlayout width="%(w)d" height="%(dh)d">%(dots)s
+                <itemlayout width="%(w)d" height="%(sh)d">%(small)s
                 </itemlayout>
-                <focusedlayout width="%(w)d" height="%(dh)d">%(dots)s
+                <focusedlayout width="%(w)d" height="%(sh)d">%(small)s
                 </focusedlayout>
                 %(items)s
+            </control>
             </control>
             <control type="list" id="%(id)d">
                 <visible allowhiddenfocus="true">%(lit)s</visible>
@@ -343,8 +396,8 @@ def letter_column(control_id, lists, clicks, shown, top, start):
                 %(items)s
             </control>
         </control>
-''' % {'shown': shown, 'x': 1920 - SAFE_X - AZ_W, 'top': top, 'w': AZ_W, 'h': 1080 - top, 'id': control_id,
-       'lit': lit, 'dh': DOT_H, 'lh': LETTER_H, 'dots': dots, 'resting': resting, 'focused': focused, 'items': items,
+''' % {'shown': shown, 'moved': moved, 'x': 1920 - SAFE_X - AZ_W, 'top': top, 'w': AZ_W, 'h': 1080 - top, 'id': control_id,
+       'lit': lit, 'fast': fast, 'linger': LINGER, 'sh': SMALL_H, 'lh': LETTER_H, 'small': small, 'resting': resting, 'focused': focused, 'items': items,
        'back': '\n'.join('                <onleft condition="Control.IsVisible(%d)">%d</onleft>' % (i, i) for i in lists),
        'clicks': '\n'.join('                <onclick condition="%s">%s</onclick>' % c for c in clicks)}
 
@@ -402,12 +455,23 @@ def library_letters():
     shown = ' | '.join('[Control.IsVisible(%d) + Integer.IsGreater(Container(%d).NumItems,0)%s]' % (
         i, i, ' + ' + COLLECTION_IN if i == COLLECTION_ID else '') for i in lists)
     return '        <!-- Silo\'s A-Z: a letter jumps to its first title. -->\n' + letter_column(
-        AZ_ID, lists, clicks, shown, GRID_TOP, LETTER_AT)
+        AZ_ID, lists, clicks, shown, GRID_TOP, LETTER_AT,
+        # Beside Browse's views, which start higher than the other lists.
+        '\n            <animation effect="slide" end="0,%d" time="0" condition="!%s">Conditional</animation>' % (VIEWS_TOP - GRID_TOP, IS_PERSONAL))
 
 
-def panel(control_id, content, right, visible, up='noop', hero=False, left='<onleft>noop</onleft>'):
-    """The poster grid (hero: the hero view's smaller one under the hero):
-    content is its <content> element."""
+def panel(control_id, content, right, visible, up='noop', view=None, left='<onleft>noop</onleft>'):
+    """A poster grid, or Browse's wall ('grid') or its hero view's posters
+    ('hero') as view: content is its <content> element."""
+    place = {'gx': GRID_X, 'gy': GRID_TOP, 'gw': COLS * ITEM_W, 'gh': 1080 - GRID_TOP, 'iw': ITEM_W, 'ih': ITEM_H}
+    cards = {'card': card(False), 'card_focused': card(True, control_id)}
+    if view:
+        hero = view == 'hero'
+        item_h, top = (HERO_ITEM_H, HERO_POSTERS_TOP - CARD_Y) if hero else (WALL_ITEM_H, VIEWS_TOP - CARD_Y)
+        cols, item_w = VIEW_COLS[view]
+        place = {'gx': SAFE_X - CARD_X, 'gy': top, 'gw': cols * item_w, 'gh': 1080 - top if hero else WALL_ROWS * item_h,
+                 'iw': item_w, 'ih': item_h}
+        cards = {'card': view_card(False, control_id, hero), 'card_focused': view_card(True, control_id, hero)}
     return '''        <control type="panel" id="%(id)d">
             <left>%(gx)d</left><top>%(gy)d</top>
             <width>%(gw)d</width><height>%(gh)d</height>
@@ -428,12 +492,7 @@ def panel(control_id, content, right, visible, up='noop', hero=False, left='<onl
             </focusedlayout>
             %(content)s
         </control>
-''' % dict({'box': BOX_SET, 'id': control_id, 'gx': GRID_X, 'gy': GRID_TOP, 'gw': COLS * ITEM_W, 'gh': 1080 - GRID_TOP,
-            'visible': visible, 'right': right, 'iw': ITEM_W, 'ih': ITEM_H, 'card': card(False),
-            'card_focused': card(True, control_id), 'content': content, 'up': up, 'left': left},
-           **({'gy': HERO_GRID_TOP, 'gw': HERO_COLS * HERO_ITEM_W, 'gh': 1080 - HERO_GRID_TOP, 'iw': HERO_ITEM_W,
-               'ih': HERO_ITEM_H, 'card': card(False, control_id, (HERO_POSTER_W, HERO_POSTER_H)),
-               'card_focused': card(True, control_id, (HERO_POSTER_W, HERO_POSTER_H))} if hero else {}))
+''' % dict(place, box=BOX_SET, id=control_id, visible=visible, right=right, content=content, up=up, left=left, **cards)
 
 
 def sort_current(value):
@@ -540,19 +599,23 @@ def sort_controls():
             </control>''' % {'w': SORT_W, 'type': TYPE, 'kind': kind,
                             'h': SORT_HEAD + 16 + SORT_ROW * len([1 for *_, kinds, _ in SORTS if kind in kinds])}
                      for kind in KINDS)
-    # Silo's Sort button: its swap icon, "Sort · Title" and the direction,
-    # dimmed. It is as wide as its words; the spaces leave room for the icon.
-    pill_icon = lambda colour, visible: '''
-            <control type="image">
-                <left>%d</left><top>%d</top><width>26</width><height>26</height>
-                <texture colordiffuse="%s">silo/sort.png</texture>
-                <visible>%s</visible>
-            </control>''' % (SAFE_X + 26, SORT_TOP + 15, colour, visible)
-    return '''        <!-- Silo's Sort: a pill above the grid, its list below it. -->
+    # Silo's Sort button, "Sort · Title" and the direction, dimmed: as wide as
+    # its words, ending where Shuffle begins.
+    right = PILLS_RIGHT - VIEW_PILL_W - SHOW_PILL_W - SHUFFLE_W - 3 * PILL_GAP
+    return '''        <!-- PILLS -->
+        <!-- Silo's Sort: a pill above the titles, its list below it. -->
+        <control type="grouplist">
+            <left>%(px)d</left><top>%(top)d</top><width>520</width><height>56</height>
+            <orientation>horizontal</orientation>
+            <align>right</align>
+            <!-- Here, not on the button: Kodi takes a group list's sideways moves from the list. -->
+            <onleft>noop</onleft>
+            <onright condition="Control.IsVisible(%(shuffle)d)">%(shuffle)d</onright>
+            <onright condition="!Control.IsVisible(%(shuffle)d)">%(unwatched)d</onright>
+            <visible>!%(personal)s</visible>
         <control type="button" id="%(pill)d">
-            <left>%(x)d</left><top>%(top)d</top>
             <width>auto</width><height>56</height>
-            <label>        Sort · $VAR[SiloSortLabel]  $VAR[SiloSortPillDirection]</label>
+            <label>Sort · $VAR[SiloSortLabel]$VAR[SiloSortPillDirection]</label>
             <font>silo_meta</font>
             <textoffsetx>28</textoffsetx>
             <aligny>center</aligny>
@@ -561,11 +624,10 @@ def sort_controls():
             <texturefocus border="28" colordiffuse="%(text)s">silo/pill_28.png</texturefocus>
             <texturenofocus border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texturenofocus>
             <visible>!%(personal)s</visible>
-%(open_list)s
-            <onleft>noop</onleft><onup>noop</onup>
-            <onright condition="Control.IsVisible(%(shuffle)d)">%(shuffle)d</onright>
-            <onright condition="!Control.IsVisible(%(shuffle)d)">%(unwatched)d</onright>
-        </control>%(pill_icons)s
+%(open_list)s            <onup>noop</onup>
+        </control>
+        </control>
+        <!-- END PILLS -->
         <!-- DROPDOWN -->
         <control type="group">
             <left>%(x)d</left><top>%(ly)d</top>
@@ -593,49 +655,15 @@ def sort_controls():
             </control>
         </control>
         <!-- END DROPDOWN -->
-''' % {'hint': HINT_DIM, 'shuffle': SHUFFLE_ID, 'pill': SORT_ID, 'list': SORT_LIST_ID, 'x': SAFE_X, 'top': SORT_TOP, 'text': TEXT,
+''' % {'hint': HINT_DIM, 'shuffle': SHUFFLE_ID, 'pill': SORT_ID, 'list': SORT_LIST_ID, 'x': right - SORT_W, 'px': right - 520, 'top': SORT_TOP, 'text': TEXT,
        'personal': IS_PERSONAL, 'ly': SORT_TOP + 68, 'frames': frames, 'head': SORT_HEAD,
        'lw': SORT_W - 32, 'lh': len(SORTS) * SORT_ROW, 'row': SORT_ROW, 'normal': row(False), 'focused': row(True),
-       'items': items, 'open_list': open_list, 'unwatched': UNWATCHED_ID,
-       'pill_icons': pill_icon('FF000000', '!%s + Control.HasFocus(%d)' % (IS_PERSONAL, SORT_ID))
-                     + pill_icon(TEXT, '!%s + !Control.HasFocus(%d)' % (IS_PERSONAL, SORT_ID))}
+       'items': items, 'open_list': open_list, 'unwatched': UNWATCHED_ID}
 
 
-def box_set_text(item, box, name, line, overview, overview_colour, centred=False):
-    """A box set's name, "Box set · 8 movies · 2001 – 2011" and overview
-    (KodiConnectForSilo's set art), as Silo's box set page, at a view's
-    places ((left, top, width, height) each) for a film's title, facts and
-    plot, while box (the view hides the film's meanwhile). centred: the line
-    centred in its height, as the view's facts."""
-    def at(place):
-        return '<left>%d</left><top>%d</top><width>%d</width><height>%d</height>' % place
-    return '''
-            <!-- A box set: its name, "Box set · 8 movies · 2001 – 2011" and overview
-                 (KodiConnectForSilo's set art), as Silo's box set page. -->
-            <control type="label">
-                %(name)s
-                <aligny>bottom</aligny>
-                <font>silo_osd_title</font>
-                <textcolor>%(text)s</textcolor>
-                <label>$INFO[%(item)s.Set]</label>
-                <visible>%(box)s</visible>
-            </control>
-            <control type="label">
-                %(line)s%(centred)s
-                <font>silo_meta</font>
-                <textcolor>%(dim)s</textcolor>
-                <label>Box set$INFO[%(item)s.Art(set.silocount),  ·  ,]$INFO[%(item)s.Art(set.siloyears),  ·  ,]</label>
-                <visible>%(box)s</visible>
-            </control>
-            <control type="textbox">
-                %(overview)s
-                <font>silo_detail</font>
-                <textcolor>%(colour)s</textcolor>
-                <label>$INFO[%(item)s.Art(set.silooverview)]</label>
-                <visible>%(box)s</visible>
-            </control>''' % {'item': item, 'box': box, 'name': at(name), 'line': at(line), 'overview': at(overview),
-                             'centred': '\n                <aligny>center</aligny>' if centred else '',
-                             'text': TEXT, 'dim': TEXT_DIM, 'colour': overview_colour}
+def box_set_line(item):
+    """A box set's facts, as Silo's box set page: "Box set · 8 movies · 2001 – 2011" (KodiConnectForSilo's set art)."""
+    return 'Box set$INFO[%(i)s.Art(set.silocount),  ·  ,]$INFO[%(i)s.Art(set.siloyears),  ·  ,]' % {'i': item}
 
 
 # A title's facts as the hero's: year, runtime (a film), genre (KodiConnectForSilo's
@@ -645,16 +673,158 @@ def facts(item):
             '$INFO[%(i)s.Art(silogenre),  ·  ,]' % {'i': item})
 
 
+# Each view's focused title: its container's, whether that's a box set, and its quality badges' variables
+# (SiloLibraryBadge<view>1-3).
+FOCUSED = {view: 'Container(%d).ListItem' % control for _, view, control in VIEWS}
+FOCUSED_SET = {view: BOX_SET.replace('ListItem.', item + '.') for view, item in FOCUSED.items()}
+BADGES = 'SiloLibraryBadge%s'
+
+
+def view_shown(view):
+    return '!%s + %s' % (IS_PERSONAL, view_is(view))
+
+
+def text_line(label, left, top, width, height=40, font='silo_meta', colour=TEXT_DIM, visible=None):
+    return """
+            <control type="label">
+                <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
+                <aligny>center</aligny>
+                <font>%s</font>
+                <textcolor>%s</textcolor>
+                <label>%s</label>%s
+            </control>""" % (left, top, width, height, font, colour, label,
+                              '\n                <visible>%s</visible>' % visible if visible else '')
+
+
+def view_badges(view, gap_first=False, indent=' ' * 16):
+    """The focused title's quality badges for a horizontal grouplist (4K, DOLBY VISION, ATMOS), outlined as the
+    hero's on Home. gap_first: something comes before them in it."""
+    return ''.join(outlined_badge('$VAR[%s%d]' % (BADGES % view, n), '!String.IsEmpty(%s.Art(silobadge%d))' % (FOCUSED[view], n),
+                                  indent=indent).replace('<width>auto</width>', '%s<top>2</top><width>auto</width>' % (
+                                      '<left>12</left>' if n > 1 or gap_first else ''), 1) for n in (1, 2, 3))
+
+
+def view_line(left, top, width, content, visible):
+    """A line of the focused title's facts, marks or badges: each control beside the last (its left is the gap)."""
+    return """
+            <control type="grouplist">
+                <left>%d</left><top>%d</top><width>%d</width><height>40</height>
+                <orientation>horizontal</orientation>
+                <usecontrolcoords>true</usecontrolcoords>
+                <visible>%s</visible>%s
+            </control>""" % (left, top, width, visible, content)
+
+
+def facts_label(item, left=0):
+    return """
+                <control type="label">
+                    <left>%d</left><width>auto</width><height>40</height>
+                    <aligny>center</aligny>
+                    <font>silo_meta</font>
+                    <textcolor>%s</textcolor>
+                    <label>%s   </label>
+                </control>""" % (left, TEXT_DIM, facts(item))
+
+
+def view_art(view, picture, mask):
+    """A view's artwork, as Home's (build_home.hero_art): at full strength from the top right corner, held while the
+    titles scroll, then a slow drift. 16:9 like the picture, so that Kodi draws it whole."""
+    return """
+            <control type="image">
+                <left>%d</left><top>0</top><width>%d</width><height>%d</height>
+                <aspectratio>stretch</aspectratio>
+                <fadetime>240</fadetime>
+                <texture background="true" diffuse="silo/%s">$VAR[%s]</texture>
+%s%s            </control>""" % (1920 - ART_W, ART_W, ART_H, mask, picture, held(16, view_is(view)),
+                                 drift(16, 'Container(%d).CurrentItem' % dict((v, c) for _, v, c in VIEWS)[view]))
+
+
+def view_backdrops():
+    """The hero and list views' artwork, behind the header (arrange), whose line stays readable over it (Home's shade)."""
+    return """        <!-- HERO BACKDROP -->
+        <control type="group">
+            <visible>!%s + [%s | %s]</visible>%s%s%s
+        </control>
+        <!-- END HERO BACKDROP -->
+""" % (IS_PERSONAL, view_is('hero'), view_is('list'), view_art('hero', 'SiloBrowseHeroFanart', 'home_open_mask.png'),
+       view_art('list', 'SiloBrowseListFanart', 'browse_list_mask.png'), bar_shade().replace('\n', '\n    '))
+
+
+def wall_details():
+    """The wall's focused title along the foot: its name, facts, ratings and badges."""
+    item, box = FOCUSED['grid'], FOCUSED_SET['grid']
+    def name(label):
+        return """
+                <control type="label">
+                    <width max="600">auto</width><height>40</height>
+                    <aligny>center</aligny>
+                    <font>silo_tab</font>
+                    <textcolor>%s</textcolor>
+                    <label>%s</label>
+                    <scroll>true</scroll>
+                </control>""" % (TEXT, label)
+    width = 1920 - 2 * SAFE_X
+    return """        <!-- The wall's line: the focused title (or box set). -->
+        <control type="group">
+            <visible>%s</visible>%s%s
+        </control>
+""" % (view_shown('grid'),
+       view_line(SAFE_X, WALL_LINE_TOP, width, name('$INFO[%s.Label]' % item) + facts_label(item, 24)
+                 + rating_marks(item, ' ' * 16) + view_badges('grid', True), '!' + box),
+       view_line(SAFE_X, WALL_LINE_TOP, width, name('$INFO[%s.Set]' % item) + facts_label(item, 24).replace(
+           facts(item) + '   ', box_set_line(item)), box))
+
+
+def hero_details():
+    """The hero view's focused title at Home's places, as its Movies page: logo, facts, cast and badges, and no plot
+    (its page has it). The logo is a little lower, for the header."""
+    item, box = FOCUSED['hero'], FOCUSED_SET['hero']
+    foot, up = LOGO_FOOT + LOGO_MORE, PLOT_ROOM - LOGO_MORE
+    name = {'width': 1100, 'line': 98, 'font': 'silo_title'}
+    return """        <!-- The hero view: the focused title over a row of posters. -->
+        <control type="group">
+            <visible>%s</visible>%s%s%s%s%s%s
+        </control>
+""" % (view_shown('hero'), title_art(item, SAFE_X, foot - 230, OPEN_LOGO_W, 230, box, name=name),
+       title_name('$INFO[%s.Set]' % item, SAFE_X, foot, shown=box, **name),
+       text_line(box_set_line(item), SAFE_X, foot + 16, 1100, visible=box),
+       view_line(SAFE_X, foot + 16, 1300, facts_label(item) + rating_marks(item, ' ' * 16), '!' + box),
+       text_line('$INFO[%s.Art(silocast)]' % item, SAFE_X, 504 - up, 1000, 34, 'silo_detail', CAST, '!' + box),
+       view_line(SAFE_X, BADGES_TOP - up - 2, 1000, view_badges('hero'), '!' + box))
+
+
+def list_details():
+    """The list view's focused title, right of the titles and over its artwork: logo, facts, ratings and badges, cast
+    and all of its plot. A box set: its name, facts and overview."""
+    item, box = FOCUSED['list'], FOCUSED_SET['list']
+    x, w, foot = DETAILS_X, DETAILS_W, 588
+    def words(label, top, colour, visible):
+        return """
+            <control type="textbox">
+                <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
+                <font>silo_detail</font>
+                <textcolor>%s</textcolor>
+                <label>%s</label>
+                <!-- The few longer ones scroll, once there's been time to read the start. -->
+                <autoscroll delay="8000" time="3000" repeat="8000">true</autoscroll>
+                <visible>%s</visible>
+            </control>""" % (x, top, w, VIEWS_TOP + LIST_ROWS * LIST_ROW - top, colour, label, visible)
+    return """        <!-- The list view's details: the focused title's (or box set's). -->
+        <control type="group">
+            <visible>%s</visible>%s%s%s%s%s%s%s%s
+        </control>
+""" % (view_shown('list'), title_art(item, x, foot - 170, 640, 170, box, name={'width': w}),
+       title_name('$INFO[%s.Set]' % item, x, foot, w, box),
+       text_line(facts(item), x, foot + 16, w, visible='!' + box), text_line(box_set_line(item), x, foot + 16, w, visible=box),
+       view_line(x, foot + 62, w, rating_marks(item, ' ' * 16) + view_badges('list', True), '!' + box),
+       text_line('$INFO[%s.Art(silocast)]' % item, x, foot + 118, w, 34, 'silo_detail', CAST, '!' + box),
+       words('$INFO[%s.Plot]' % item, foot + 166, PLOT, '!' + box),
+       words('$INFO[%s.Art(set.silooverview)]' % item, foot + 74, PLOT, box))
+
+
 def view_controls():
-    """The View pill (right of Sort, at the right edge), its list, and the
-    hero and list views with their details."""
-    hero, lst = 'Container(%d).ListItem' % HERO_ID, 'Container(%d).ListItem' % LIST_VIEW_ID
-    hero_box, list_box = (BOX_SET.replace('ListItem.', item + '.') for item in (hero, lst))
-    # The hero's facts and plot; the list view's poster (dx), and its details (ix) right of it.
-    facts_y, plot_y = 378, 424
-    dx = SAFE_X + 812
-    ix = dx + 330
-    iw, plw = 1920 - SAFE_X - AZ_W - 24 - ix, 1920 - SAFE_X - AZ_W - 24 - dx
+    """The View pill (the last on the header's line), its list, the Show and
+    Shuffle pills left of it, and the views' artwork and details."""
     pick = ''
     for label, view, control in VIEWS:
         clicks = [(c, a) for c, a in [(None, 'ClearProperty(silo.browse.vpath.%s,home)' % v) for _, v, _ in VIEWS if v != view]]
@@ -698,10 +868,15 @@ def view_controls():
                         <visible>%(lit)s</visible>
                     </control>""" % {'w': VIEW_W - 40, 'h': SORT_ROW - 8, 'text': TEXT, 'lit': lit} \
             + parts('FF000000', lit) + parts(TEXT, '!' + lit)
+    # The pills from the right: View, Show, Shuffle (then Sort, sort_controls).
+    view_x = 1920 - PILLS_RIGHT
+    show_x = view_x + VIEW_PILL_W + PILL_GAP
+    shuffle_x = show_x + SHOW_PILL_W + PILL_GAP
     # OK on the pill opens the list on the current view.
     open_list = ''.join('            <onclick condition="%s">SetFocus(%d,%d,absolute)</onclick>\n' % (view_is(v), VIEW_LIST_ID, n)
                         for n, (_, v, _) in enumerate(VIEWS)) + down_to_titles()
-    return """        <!-- Browse's views: a View pill on Sort's line, at the right, and its
+    return """        <!-- PILLS -->
+        <!-- Browse's views: a View pill on Sort's line, at its end, and its
              list below it, as Sort's. -->
         <control type="button" id="%(pill)d">
             <right>%(px)d</right><top>%(top)d</top>
@@ -737,7 +912,7 @@ def view_controls():
              or a random show's next episode. -->
         <control type="button" id="%(shuffle)d">
             <right>%(shx)d</right><top>%(top)d</top>
-            <width>56</width><height>56</height>
+            <width>%(shw)d</width><height>56</height>
             <label />
             <texturefocus border="28" colordiffuse="%(text)s">silo/pill_28.png</texturefocus>
             <texturenofocus border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texturenofocus>
@@ -756,6 +931,7 @@ def view_controls():
             <texture colordiffuse="%(text)s">silo/icon_shuffle.png</texture>
             <visible>%(shuffle_shown)s + !Control.HasFocus(%(shuffle)d)</visible>
         </control>
+        <!-- END PILLS -->
         <!-- DROPDOWN -->
         <control type="group">
             <right>%(px)d</right><top>%(ly)d</top><width>%(vw)d</width>
@@ -787,95 +963,7 @@ def view_controls():
             </control>
         </control>
         <!-- END DROPDOWN -->
-        <!-- HERO BACKDROP -->
-        <control type="group">
-            <visible>!%(personal)s + %(is_hero)s</visible>
-            <control type="image">
-                <left>576</left><top>0</top><width>1344</width><height>756</height>
-                <aspectratio>scale</aspectratio>
-                <fadetime>240</fadetime>
-                <texture background="true" colordiffuse="80FFFFFF" diffuse="silo/hero_mask.png">$VAR[SiloBrowseHeroFanart]</texture>
-%(held)s            </control>
-            <!-- The header, Sort and View stay readable over a bright picture. -->
-            <control type="image">
-                <left>0</left><top>0</top><width>1920</width><height>320</height>
-                <texture flipy="true" colordiffuse="CCFFFFFF">silo/scrim_bottom.png</texture>
-            </control>
-        </control>
-        <!-- END HERO BACKDROP -->
-        <!-- The hero view: the focused title over two rows of posters. -->
-        <control type="group">
-            <visible>!%(personal)s + %(is_hero)s</visible>%(hero_title)s%(hero_box_text)s
-            <control type="grouplist">
-                <visible>!%(hero_box)s</visible>
-                <left>%(sx)d</left><top>%(fy)d</top><width>1100</width><height>40</height>
-                <orientation>horizontal</orientation>
-                <usecontrolcoords>true</usecontrolcoords>
-                <control type="label">
-                    <width>auto</width><height>40</height>
-                    <aligny>center</aligny>
-                    <font>silo_meta</font>
-                    <textcolor>%(dim)s</textcolor>
-                    <label>%(hero_facts)s   </label>
-                </control>%(hero_marks)s
-            </control>
-            <control type="textbox">
-                <left>%(sx)d</left><top>%(py)d</top><width>960</width><height>62</height>
-                <font>silo_detail</font>
-                <textcolor>%(dim)s</textcolor>
-                <label>$INFO[%(hero)s.Plot]</label>
-                <visible>!%(hero_box)s</visible>
-            </control>
-        </control>
-        <!-- The list view's details: the focused title's poster and facts (a
-             box set's, as the hero's, where the list has one). -->
-        <control type="group">
-            <visible>!%(personal)s + %(is_list)s</visible>
-            <control type="image">
-                <left>576</left><top>0</top><width>1344</width><height>756</height>
-                <aspectratio>stretch</aspectratio>
-                <fadetime>240</fadetime>
-                <texture background="true" colordiffuse="%(backdrop)s" diffuse="silo/hero_mask.png">$VAR[SiloBrowseListFanart]</texture>
-%(held)s            </control>
-            <control type="image">
-                <left>%(dx)d</left><top>%(dy)d</top><width>300</width><height>450</height>
-                <aspectratio>scale</aspectratio>
-                <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$VAR[SiloBrowseListPoster]</texture>
-            </control>%(list_title)s%(list_box_text)s
-            <control type="group">
-                <visible>!%(list_box)s</visible>
-                <control type="label">
-                    <left>%(ix)d</left><top>%(iy)d</top><width>%(iw)d</width><height>40</height>
-                    <font>silo_meta</font>
-                    <textcolor>%(dim)s</textcolor>
-                    <label>%(list_facts)s</label>
-                </control>
-                <control type="label">
-                    <left>%(ix)d</left><top>%(by)d</top><width>%(iw)d</width><height>40</height>
-                    <font>silo_meta</font>
-                    <textcolor>%(dim)s</textcolor>
-                    <label>$VAR[SiloLibraryBadge1]$VAR[SiloLibraryBadge2,  ·  ,]$VAR[SiloLibraryBadge3,  ·  ,]</label>
-                </control>
-                <control type="grouplist">
-                    <left>%(ix)d</left><top>%(ry)d</top><width>%(iw)d</width><height>40</height>
-                    <orientation>horizontal</orientation>
-                    <usecontrolcoords>true</usecontrolcoords>%(list_marks)s
-                </control>
-                <control type="textbox">
-                    <left>%(ix)d</left><top>%(cy)d</top><width>%(iw)d</width><height>90</height>
-                    <font>silo_detail</font>
-                    <textcolor>%(dim)s</textcolor>
-                    <label>$INFO[%(lst)s.Art(silocast)]</label>
-                </control>
-                <control type="textbox">
-                    <left>%(dx)d</left><top>%(ply)d</top><width>%(plw)d</width><height>260</height>
-                    <font>silo_detail</font>
-                    <textcolor>%(dim)s</textcolor>
-                    <label>$INFO[%(lst)s.Plot]</label>
-                </control>
-            </control>
-        </control>
-        <control type="list" id="%(lv)d">
+%(backdrops)s%(details)s        <control type="list" id="%(lv)d">
             <left>%(lx)d</left><top>%(gy)d</top><width>%(lvw)d</width><height>%(gh)d</height>
             <orientation>vertical</orientation>
             <visible>!%(personal)s + %(is_list)s</visible>
@@ -891,32 +979,17 @@ def view_controls():
             </focusedlayout>
             <content target="videos" sortby="$INFO[%(sort_by)s]" sortorder="$INFO[%(sort_order)s]">$INFO[%(vpath_list)s]$VAR[SiloBrowseFilter_list]</content>
         </control>
-""" % {'hint': HINT_DIM, 'box': BOX_SET, 'list': VIEW_LIST_ID, 'pill': VIEW_ID, 'px': SAFE_X + AZ_W + 24, 'pw': 260, 'top': SORT_TOP,
-       'unwatched': UNWATCHED_ID, 'ux': SAFE_X + AZ_W + 24 + 260 + 16, 'uw': 300,
+""" % {'hint': HINT_DIM, 'box': BOX_SET, 'list': VIEW_LIST_ID, 'pill': VIEW_ID, 'px': view_x, 'pw': VIEW_PILL_W, 'top': SORT_TOP,
+       'unwatched': UNWATCHED_ID, 'ux': show_x, 'uw': SHOW_PILL_W,
        'shuffle': SHUFFLE_ID, 'shuffle_shown': SHUFFLE_SHOWN % (TYPE, TYPE, LIST), 'type': TYPE,
-       'shx': SAFE_X + AZ_W + 24 + 260 + 16 + 300 + 16, 'shxi': SAFE_X + AZ_W + 24 + 260 + 16 + 300 + 16 + 14,
-       'shiy': SORT_TOP + 14,
+       'shw': SHUFFLE_W, 'shx': shuffle_x, 'shxi': shuffle_x + 14, 'shiy': SORT_TOP + 14,
        'unwatched_down': down_to_titles(),
        'ly': SORT_TOP + 68, 'open_list': open_list, 'fh': SORT_HEAD + 16 + SORT_ROW * len(VIEWS), 'head': SORT_HEAD,
-       'text': TEXT, 'dim': TEXT_DIM, 'personal': IS_PERSONAL, 'sort': SORT_ID, 'vw': VIEW_W,
-       'lw': VIEW_W - 32,
+       'text': TEXT, 'personal': IS_PERSONAL, 'sort': SORT_ID, 'vw': VIEW_W, 'lw': VIEW_W - 32,
        'lh': SORT_ROW * len(VIEWS), 'row': SORT_ROW, 'normal': row(False), 'focused': row(True), 'items': pick,
-       'is_hero': view_is('hero'), 'is_list': view_is('list'), 'held': held(16), 'hero': hero, 'lst': lst, 'backdrop': GRID_BACKDROP,
-       'hero_title': title_art(hero, SAFE_X, 236, 760, 130, hero_box),
-       'hero_box': hero_box,
-       'hero_box_text': box_set_text(hero, hero_box, (SAFE_X, 236, 1200, 130), (SAFE_X, facts_y, 1100, 40),
-                                     (SAFE_X, plot_y, 960, 62), TEXT, centred=True),
-       'sx': SAFE_X, 'fy': facts_y, 'py': plot_y, 'hero_facts': facts(hero), 'hero_marks': rating_marks(hero, '                '),
-       'dx': dx, 'dy': GRID_TOP, 'ix': ix, 'iw': iw,
-       'list_title': title_art(lst, ix, GRID_TOP, iw, 140, list_box),
-       'list_box': list_box,
-       'list_box_text': box_set_text(lst, list_box, (ix, GRID_TOP, iw, 140), (ix, GRID_TOP + 156, iw, 40),
-                                     (dx, GRID_TOP + 480, plw, 260), TEXT_DIM),
-       'iy': GRID_TOP + 156, 'by': GRID_TOP + 204, 'ry': GRID_TOP + 252, 'cy': GRID_TOP + 306,
-       'list_facts': facts(lst), 'list_marks': rating_marks(lst, ' ' * 20),
-       'ply': GRID_TOP + 480, 'plw': plw,
-       'lv': LIST_VIEW_ID, 'lx': SAFE_X - 6, 'gy': GRID_TOP, 'lvw': 780, 'gh': 1080 - GRID_TOP - 24, 'az': to_letters(AZ_ID, LETTER_AT),
-       'box': BOX_SET, 'lrow': LIST_ROW, 'lrow_normal': list_row(False), 'lrow_focused': list_row(True),
+       'backdrops': view_backdrops(), 'details': wall_details() + hero_details() + list_details(), 'is_list': view_is('list'),
+       'lv': LIST_VIEW_ID, 'lx': SAFE_X - 6, 'gy': VIEWS_TOP, 'lvw': LIST_W, 'gh': LIST_ROWS * LIST_ROW, 'az': to_letters(AZ_ID, LETTER_AT),
+       'lrow': LIST_ROW, 'lrow_normal': list_row(False), 'lrow_focused': list_row(True),
        'sort_by': SORT_BY, 'sort_order': SORT_ORDER, 'vpath_list': VPATH % 'list'}
 
 
@@ -941,7 +1014,7 @@ def list_row(focused):
                     <label>$VAR[SiloBrowseCardTitle]</label>
                     <visible>%s</visible>
                 </control>""" % (width, LIST_ROW, colour, shown + also)
-                       for width, shown in ((500, RESUMABLE), (600, '![%s]' % RESUMABLE))) + """
+                       for width, shown in ((LIST_W - 280, RESUMABLE), (LIST_W - 190, '![%s]' % RESUMABLE))) + """
                 <control type="label">
                     <right>28</right><width>140</width><height>%(row)d</height>
                     <align>right</align><aligny>center</aligny>
@@ -951,7 +1024,7 @@ def list_row(focused):
                 </control>
                 <!-- Where it was left, before the year. -->
                 <control type="progress">
-                    <left>552</left><top>%(bar)d</top><width>100</width><height>6</height>
+                    <right>112</right><top>%(bar)d</top><width>100</width><height>6</height>
                     <texturebg colordiffuse="%(back)s">colors/white.png</texturebg>
                     <midtexture colordiffuse="%(c)s">colors/white.png</midtexture>
                     <info>ListItem.PercentPlayed</info>
@@ -963,10 +1036,10 @@ def list_row(focused):
         return parts(TITLE_DIM, SUB_DIM, '')
     return """
                 <control type="image">
-                    <left>4</left><top>4</top><width>772</width><height>%(h)d</height>
+                    <left>4</left><top>4</top><width>%(w)d</width><height>%(h)d</height>
                     <texture border="%(r)d" colordiffuse="%(text)s">silo/pill_%(r)d.png</texture>
                     <visible>%(lit)s</visible>
-                </control>""" % {'h': LIST_ROW - 8, 'r': (LIST_ROW - 8) // 2, 'text': TEXT, 'lit': lit} \
+                </control>""" % {'w': LIST_W - 8, 'h': LIST_ROW - 8, 'r': (LIST_ROW - 8) // 2, 'text': TEXT, 'lit': lit} \
         + parts('FF000000', '8C000000', lit) + parts(TEXT, TEXT_DIM, '!' + lit)
 
 
@@ -1209,13 +1282,16 @@ def collection_controls():
 
 
 def arrange(text):
-    """The window with the hero's backdrop behind the header and the Sort and
-    View lists above everything (Kodi draws controls in order)."""
+    """The window with the hero's backdrop behind everything, the Sort and View pills above the letters' shade, and
+    their lists above everything (Kodi draws controls in order)."""
     backdrops = re.findall(r'        <!-- HERO BACKDROP -->\n(.*?)        <!-- END HERO BACKDROP -->\n', text, re.S)
     dropdowns = re.findall(r'        <!-- DROPDOWN -->\n(.*?)        <!-- END DROPDOWN -->\n', text, re.S)
     text = re.sub(r'        <!-- (HERO BACKDROP|DROPDOWN) -->\n.*?        <!-- END \1 -->\n', '', text, flags=re.S)
-    frame = '        <include content="SiloFrame">'
-    text = text.replace(frame, ''.join(backdrops) + frame, 1)
+    pills = re.findall(r'        <!-- PILLS -->\n(.*?)        <!-- END PILLS -->\n', text, re.S)
+    text = re.sub(r'        <!-- PILLS -->\n.*?        <!-- END PILLS -->\n', '', text, flags=re.S)
+    frame, start = "        <!-- The page's name and the clock", '        <!-- PANELS -->\n'
+    assert len(pills) == 2 and text.count(frame) == 1 and text.count(start) == 1
+    text = text.replace(start, ''.join(backdrops), 1).replace(frame, ''.join(pills) + frame, 1)
     spinner = '        <!-- A list from KodiConnectForSilo still loading. -->'
     return text.replace(spinner, ''.join(dropdowns) + spinner, 1)
 
@@ -1242,11 +1318,13 @@ def build():
             <fadetime>240</fadetime>
             <texture background="true" colordiffuse="%(backdrop)s" diffuse="silo/hero_mask.png">$VAR[SiloLibraryFanart]</texture>
 %(held)s        </control>
+        <!-- PANELS -->
+%(panels)s%(letters)s        <!-- The page's name and the clock, over the views' artwork and the letters' shade. -->
         <include content="SiloFrame">
             <param name="title">$VAR[SiloLibraryTitle]</param>
             <param name="sub">$VAR[SiloLibrarySub]</param>
         </include>
-%(panels)s%(letters)s        <!-- A list from KodiConnectForSilo still loading. -->%(spinner)s
+        <!-- A list from KodiConnectForSilo still loading. -->%(spinner)s
         <!-- A trailer from an info page: its cover (Includes_SiloFrame.xml). -->
         <include>SiloTrailerCover</include>
     </controls>
@@ -1285,10 +1363,10 @@ def build():
                  '    <onload>ClearProperty(silo.browse.fresh,home)</onload>\n' % (IS_PERSONAL, IS_PERSONAL, FRESH),
        'panels': panel(GRID_ID, '<content target="videos" sortby="$INFO[%s]" sortorder="$INFO[%s]">'
                        '$INFO[%s]$VAR[SiloBrowseFilter_grid]</content>' % (SORT_BY, SORT_ORDER, VPATH % 'grid'), to_letters(AZ_ID, LETTER_AT),
-                       '!%s + %s' % (IS_PERSONAL, view_is('grid')), str(SORT_ID))
+                       '!%s + %s' % (IS_PERSONAL, view_is('grid')), str(SORT_ID), view='grid')
                  + panel(HERO_ID, '<content target="videos" sortby="$INFO[%s]" sortorder="$INFO[%s]">'
                          '$INFO[%s]$VAR[SiloBrowseFilter_hero]</content>' % (SORT_BY, SORT_ORDER, VPATH % 'hero'), to_letters(AZ_ID, LETTER_AT),
-                         '!%s + %s' % (IS_PERSONAL, view_is('hero')), str(SORT_ID), hero=True)
+                         '!%s + %s' % (IS_PERSONAL, view_is('hero')), str(SORT_ID), view='hero')
                  + sort_controls() + view_controls()
                  # Each grid has its own path (only the open list's is set: Kodi
                  # loads a grid's path even while it is hidden).
@@ -1321,9 +1399,11 @@ VARIABLES = '''
     <variable name="SiloSortDirection">
 %(direction_values)s        <value>A–Z</value>
     </variable>
+    <!-- Not on Recently Added: its own name says so, and takes the pill's room. -->
     <variable name="SiloSortPillDirection">
-        <value condition="Control.HasFocus(%(pill)d)">[COLOR 8C000000]$VAR[SiloSortDirection][/COLOR]</value>
-        <value>[COLOR %(hint)s]$VAR[SiloSortDirection][/COLOR]</value>
+        <value condition="!String.IsEmpty(%(recent)s)"></value>
+        <value condition="Control.HasFocus(%(pill)d)">  [COLOR 8C000000]$VAR[SiloSortDirection][/COLOR]</value>
+        <value>  [COLOR %(hint)s]$VAR[SiloSortDirection][/COLOR]</value>
     </variable>
     <variable name="SiloSortArrowIcon">
 %(arrow_values)s        <value>silo/arrow_up.png</value>
@@ -1336,7 +1416,7 @@ VARIABLES = '''
 %(view_fanarts)s        <value>$INFO[Container(%(grid)d).ListItem.Art(fanart)]</value>
     </variable>
     <variable name="SiloBrowseViewLabel">
-%(view_labels)s        <value>Grid</value>
+%(view_labels)s        <value>%(first_view)s</value>
     </variable>
     <!-- end Silo Skyline library -->
 ''' % {'hint': HINT_DIM, 'type': TYPE, 'grid': GRID_ID, 'genre': GENRE, 'in': COLLECTION_IN,
@@ -1349,6 +1429,7 @@ VARIABLES = '''
        + ''.join(count_values('Container(%d).NumItems' % ctrl, 'title', view_is(v)) for _, v, ctrl in VIEWS[1:])
        + count_values('Container(%d).NumItems' % GRID_ID, 'title'),
        # The hero and list views draw the backdrop themselves.
+       'first_view': VIEWS[0][0],
        'view_labels': ''.join('        <value condition="%s">%s</value>\n' % (view_is(v), label)
                               for label, v, _ in VIEWS[1:]),
        'view_fanarts': ''.join('        <value condition="%s"></value>\n' % view_is(v) for _, v, _ in VIEWS[1:]),
@@ -1394,7 +1475,7 @@ def filter_variables():
         <value>$INFO[Container(%(hero_id)d).ListItem.Art(fanart)]</value>
     </variable>
     <!-- The list view's: a box set's row has its film count where a film has its
-         year, and its details the set's poster and backdrop, as the hero's. -->
+         year, and its details the set's backdrop, as the hero's. -->
     <variable name="SiloBrowseListYear">
         <value condition="%(box)s">$INFO[ListItem.Art(set.silocount)]</value>
         <value>$INFO[ListItem.Year]</value>
@@ -1402,10 +1483,6 @@ def filter_variables():
     <variable name="SiloBrowseListFanart">
         <value condition="%(list_box)s + !String.IsEmpty(Container(%(list_id)d).ListItem.Art(set.fanart))">$INFO[Container(%(list_id)d).ListItem.Art(set.fanart)]</value>
         <value>$INFO[Container(%(list_id)d).ListItem.Art(fanart)]</value>
-    </variable>
-    <variable name="SiloBrowseListPoster">
-        <value condition="%(list_box)s + !String.IsEmpty(Container(%(list_id)d).ListItem.Art(set.poster))">$INFO[Container(%(list_id)d).ListItem.Art(set.poster)]</value>
-        <value>$INFO[Container(%(list_id)d).ListItem.Art(poster)]</value>
     </variable>
     <!-- Browse with no titles to show (browse_empty): why, and what to do. -->
     <variable name="SiloBrowseEmpty">
@@ -1448,7 +1525,7 @@ def add_variables():
     write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), start, end,
                   VARIABLES.replace(start + '\n', start + '\n' + filter_variables()
                                     + letter_variable(LETTER_AT, [c for _, _, c in VIEWS] + [COLLECTION_ID, PERSONAL['boxsets'][1]])
-                                    + art_badge_variables('SiloLibraryBadge', 'Container(%d).ListItem' % LIST_VIEW_ID), 1),
+                                    + ''.join(art_badge_variables(BADGES % view, item) for view, item in FOCUSED.items()), 1),
                   '</includes>')
 
 

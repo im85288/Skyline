@@ -93,6 +93,15 @@ def home_open_mask(width=160, height=90):
     write_png('home_open_mask.png', width, height, home_fade(width, height, 320, 430, 0.07, 0.35, 0.53, 1.48))
 
 
+def browse_list_mask(width=160, height=90):
+    """Browse's list view: the same picture, clear of the titles on the left (they end 480 px into it), solid
+    halfway across, and mostly gone by the facts and the plot, which lie across all of it (565 px down)."""
+    def alpha(x, y):
+        from_left = min(1.0, max(0.0, (x / width - 0.2) / 0.36))
+        return from_left * min(1.0, max(0.0, (720 - y / height * 900) / 330.0))
+    write_png('browse_list_mask.png', width, height, alpha)
+
+
 def home_fade(width, height, start, end, later, slower, solid=0.47, power=1.3):
     """Solid by `solid` of the width above start (px down the picture), by `later` more and `slower` below end."""
     def alpha(x, y):
@@ -565,6 +574,7 @@ if __name__ == '__main__':
     hero_mask()
     home_mask()
     home_open_mask()
+    browse_list_mask()
     bar_shade()
     chevron()
     tint_wash()
@@ -993,7 +1003,7 @@ if __name__ == '__main__':
         frame = (8 <= x <= 12 and 8 <= y <= 40) or (8 <= x <= 25 and (8 <= y <= 12 or 36 <= y <= 40))
         arrow = (18 <= x <= 34 and 22 <= y <= 26) or (31 <= x <= 42 and abs(y - 24) <= (42 - x) * 0.85)
         return frame or arrow
-    # Silo's Sort icons (Material SwapVert, Check, ArrowUpward/Downward).
+    # Silo's Sort list's icons (Material Check, ArrowUpward/Downward).
     def seg_dist(px, py, ax, ay, bx, by):
         t = max(0.0, min(1.0, ((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / float((bx - ax) ** 2 + (by - ay) ** 2)))
         return math.hypot(px - ax - t * (bx - ax), py - ay - t * (by - ay))
@@ -1001,11 +1011,6 @@ if __name__ == '__main__':
         yy = y if up else 48 - y
         head = seg_dist(x, yy, 24, 8, 12, 20) <= 2.6 or seg_dist(x, yy, 24, 8, 36, 20) <= 2.6
         return head or (abs(x - 24) <= 2.6 and 9 <= yy <= 40)
-    def swap_vert(x, y):
-        def small(px, py):  # an up arrow in a 24-wide column
-            head = seg_dist(px, py, 16, 8, 8, 16) <= 2.4 or seg_dist(px, py, 16, 8, 24, 16) <= 2.4
-            return head or (abs(px - 16) <= 2.4 and 9 <= py <= 34)
-        return small(x, y) or small(48 - x, 48 - y)
     def check(x, y):
         return seg_dist(x, y, 10, 25, 20, 35) <= 3 or seg_dist(x, y, 20, 35, 39, 14) <= 3
     # Live TV's options panel: a match's Goals (a goal's frame and net, KodiConnectForSilo's
@@ -1015,7 +1020,7 @@ if __name__ == '__main__':
         # The net: a lattice of diagonals, 11 px apart, inside the frame.
         net = 10.5 < x < 37.5 and 13.5 < y <= 40 and (abs((x + y) % 11 - 5.5) >= 4.6 or abs((x - y) % 11 - 5.5) >= 4.6)
         return frame or net
-    for name, inside in (('sort', swap_vert), ('check', check), ('arrow_up', lambda x, y: arrow(x, y, True)),
+    for name, inside in (('check', check), ('arrow_up', lambda x, y: arrow(x, y, True)),
                          ('arrow_down', lambda x, y: arrow(x, y, False)), ('arrow_left', lambda x, y: arrow(y, x, True)),
                          ('goal_net', goal_net)):
         write_png('%s.png' % name, 48, 48, shape(inside))

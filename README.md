@@ -23,7 +23,7 @@ Community project: not made or endorsed by the Silo team.
   Watching on the context menu key (a long OK); watched titles dimmed; a NEW EPISODE tab on shows you've
   started with an episode out this week; Top 10 rows numbered on their posters; and a "TOP 10 · #3 in IMDb
   Popular Shows" line over the hero for a title in a chart's top ten; and Play and More info on the hero, reached with Up from the first row.
-- **Browse.** Films and series in Grid, Hero or List view, with Sort, an Unwatched filter, A-Z, genre chips and
+- **Browse.** Films and series in Wall, Hero or List view, with Sort, an Unwatched filter, A-Z, genre chips and
   collections, all in Silo's own windows. Silo's box sets (Harry Potter's eight films, say) show as one card,
   with BOX SET and the film count, and open a box set page: its films in release order and a Play button for
   the next one to watch. Movies > Box sets lists them all; a film's page has its box set's row; search
