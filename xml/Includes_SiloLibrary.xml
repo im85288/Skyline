@@ -9,6 +9,9 @@
             <aspectratio>stretch</aspectratio>
             <fadetime>240</fadetime>
             <texture background="true" colordiffuse="40FFFFFF" diffuse="silo/hero_mask.png">$VAR[SiloLibraryFanart]</texture>
+            <visible>!Container.Scrolling</visible>
+            <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
+            <animation effect="fade" start="0" end="100" time="320">Visible</animation>
         </control>
         <control type="group">
             <visible>String.IsEmpty(Window(Home).Property(silo.browse.list)) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]</visible>
@@ -17,6 +20,9 @@
                 <aspectratio>scale</aspectratio>
                 <fadetime>240</fadetime>
                 <texture background="true" colordiffuse="80FFFFFF" diffuse="silo/hero_mask.png">$VAR[SiloBrowseHeroFanart]</texture>
+                <visible>!Container.Scrolling</visible>
+                <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
+                <animation effect="fade" start="0" end="100" time="320">Visible</animation>
             </control>
             <!-- The header, Sort and View stay readable over a bright picture. -->
             <control type="image">
@@ -34,10 +40,12 @@
                 <fadetime>240</fadetime>
                 <!-- The focused poster's (the last focused while Shuffle has focus). -->
                 <texture background="true" diffuse="silo/hero_mask.png">$INFO[Container(55).ListItem.Art(fanart)]</texture>
-                <!-- Silo's slow pan: a gentle zoom from the top right, there and back
-                     (off with Look > Background drift: a still screen lets Kodi stop redrawing). -->
+                <!-- Held while the grid scrolls; then a slow drift, which comes to rest. -->
+                <visible>!Container.Scrolling</visible>
+                <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
+                <animation effect="fade" start="0" end="100" time="320">Visible</animation>
                 <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
-                           pulse="true" condition="!Skin.HasSetting(SkylineNoDrift)">Conditional</animation>
+                           condition="!Skin.HasSetting(SkylineNoDrift) + Integer.IsEven(Container(55).CurrentItem)">Conditional</animation>
             </control>
             <control type="image">
                 <left>0</left><top>0</top><width>1920</width><height>320</height>
@@ -1079,6 +1087,9 @@
                 <aspectratio>stretch</aspectratio>
                 <fadetime>240</fadetime>
                 <texture background="true" colordiffuse="40FFFFFF" diffuse="silo/hero_mask.png">$VAR[SiloBrowseListFanart]</texture>
+                <visible>!Container.Scrolling</visible>
+                <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
+                <animation effect="fade" start="0" end="100" time="320">Visible</animation>
             </control>
             <control type="image">
                 <left>900</left><top>252</top><width>300</width><height>450</height>

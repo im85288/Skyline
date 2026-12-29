@@ -21,7 +21,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import outlined_badge, HINT_DIM, art_badge_variables, rating_marks, title_art, focus_sheen, focus_zoom, watched_disc, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, count_values, count_variable, write_section  # noqa: E402
+from skyline_common import held, outlined_badge, HINT_DIM, art_badge_variables, rating_marks, title_art, focus_sheen, focus_zoom, watched_disc, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, count_values, count_variable, write_section  # noqa: E402
 
 # An add-on's videos (content videos) get the poster grid too, and its views.
 GRID = ('Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets) | Container.Content(seasons)'
@@ -627,7 +627,7 @@ def title_views():
                 <aspectratio>stretch</aspectratio>
                 <fadetime>240</fadetime>
                 <texture background="true" colordiffuse="99FFFFFF" diffuse="silo/hero_mask.png">$VAR[SiloViewArt]</texture>
-            </control>%(hero_title)s%(hero_facts)s
+%(held)s            </control>%(hero_title)s%(hero_facts)s
             <control type="textbox">
                 <left>%(x)d</left><top>%(plot_y)d</top><width>980</width><height>66</height>
                 <font>silo_detail</font>
@@ -714,7 +714,7 @@ def title_views():
             <visible>Control.IsVisible(%(detail)d) + ![%(bar)s]</visible>
             <onleft>%(detail)d</onleft><onright>noop</onright>
         </control>
-''' % {'hero': HERO_VIEW, 'detail': DETAIL_VIEW, 'menu': MENU_ID, 'x': SAFE_X, 'text': TEXT, 'dim': TEXT_DIM,
+''' % {'held': held(16), 'hero': HERO_VIEW, 'detail': DETAIL_VIEW, 'menu': MENU_ID, 'x': SAFE_X, 'text': TEXT, 'dim': TEXT_DIM,
        'hero_title': title_art('ListItem', SAFE_X, 206, 820, 130), 'hero_facts': facts_line(SAFE_X, 344, 1200),
        'plot_y': 394, 'gx': SAFE_X - 6, 'hero_top': HERO_TOP, 'hw': 8 * HERO_ITEM_W + 12, 'hh': 1080 - HERO_TOP,
        'hiw': HERO_ITEM_W, 'hih': HERO_ITEM_H, 'hero_card': hero_poster(False, HERO_VIEW),
@@ -914,7 +914,7 @@ def build():
             <aspectratio>stretch</aspectratio>
             <fadetime>240</fadetime>
             <texture background="true" colordiffuse="%(backdrop)s" diffuse="silo/hero_mask.png">$VAR[SiloBrowseArt]</texture>
-        </control>
+%(held)s        </control>
 
         <!-- The shared frame (tools/build_frame.py): where you are and the clock. -->
         <include content="SiloFrame">
@@ -1025,7 +1025,7 @@ def build():
         <include>SiloTrailerCover</include>
     </controls>
 </window>
-''' % {'backdrop': GRID_BACKDROP, 'background': BACKGROUND, 'lx': SAFE_X, 'detail_x': SAFE_X + 1110 + 64, 'detail_w': 1920 - 2 * SAFE_X - 1110 - 64, 'text': TEXT, 'dim': TEXT_DIM,
+''' % {'backdrop': GRID_BACKDROP, 'held': held(12), 'background': BACKGROUND, 'lx': SAFE_X, 'detail_x': SAFE_X + 1110 + 64, 'detail_w': 1920 - 2 * SAFE_X - 1110 - 64, 'text': TEXT, 'dim': TEXT_DIM,
        'views_top': VIEWS_TOP, 'views_h': 1080 - VIEWS_TOP, 'gx': SAFE_X - 6,
        'gw': 1920 - 2 * (SAFE_X - 6), 'pw': poster_item_w, 'ph': POSTER_ITEM_H,
        'ew': 1920 - 2 * (SAFE_X - 6), 'eh': EPISODE_ITEM_H,

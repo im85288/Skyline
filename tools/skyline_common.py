@@ -217,6 +217,35 @@ def count_variable(name, number, thing):
     return '    <variable name="%s">\n%s    </variable>\n' % (name, count_values(number, thing))
 
 
+def held(indent=12, also=''):
+    """For a big picture of the focused title: Netflix and Apple TV hold it
+    while you fly along a row. Hidden while the list in focus scrolls (a held
+    key, or presses one after another), so Kodi loads none of the backdrops
+    passed; it fades back in on the title stopped at. A single press changes
+    it straight away. also: its other condition, first."""
+    pad = ' ' * indent
+    return ('%(p)s<visible>%(also)s!Container.Scrolling</visible>\n'
+            '%(p)s<animation effect="fade" start="100" end="0" time="160">Hidden</animation>\n'
+            '%(p)s<animation effect="fade" start="0" end="100" time="320">Visible</animation>\n') % {
+                'p': pad, 'also': also + ' + ' if also else ''}
+
+
+def drift(indent, place, row=''):
+    """Apple TV's slow drift on a big picture: a gentle zoom from the top right,
+    in on one title and out on the next, then still (off with Look > Background
+    drift). It used to go back and forth for good, and Kodi drew the whole
+    screen again for every frame of it: two thirds of what Home asked of a TV
+    box's processor. place: an info with the title's number in its list (one
+    without a number reads as even); row: one with its row's, where there are
+    several. In while both are even or both odd: a step along the row turns it,
+    one to another row does when that row's place is of the same kind."""
+    even, odd = 'Integer.IsEven(%s)', 'Integer.IsOdd(%s)'
+    way = '[[%s + %s] | [%s + %s]]' % (even % place, even % row, odd % place, odd % row) if row else even % place
+    return ('%(p)s<animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"\n'
+            '%(p)s           condition="!Skin.HasSetting(SkylineNoDrift) + %(way)s">Conditional</animation>\n') % {
+                'p': ' ' * indent, 'way': way}
+
+
 def spinner(visible, cx=960, cy=540, caption='', indent=8, size=64):
     """A list still loading: Skyline's arc turning, centred on (cx, cy), with
     an optional line under it (silo_detail, HINT_DIM). One look on every page."""

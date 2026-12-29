@@ -13,6 +13,9 @@
             <aspectratio>stretch</aspectratio>
             <fadetime>240</fadetime>
             <texture background="true" colordiffuse="40FFFFFF" diffuse="silo/hero_mask.png">$INFO[Container(50).ListItem.Art(fanart)]</texture>
+            <visible>!Container.Scrolling</visible>
+            <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
+            <animation effect="fade" start="0" end="100" time="320">Visible</animation>
         </control>
         <include content="SiloFrame">
             <param name="title">$INFO[Window(Home).Property(silo.rbrowse.title)]</param>

@@ -16,7 +16,7 @@ import re
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
-from skyline_common import (BACKGROUND, BADGE_OUTLINE, CAST, CLOCK_W, HERO_META, HINT_DIM, PAGE_CLOCK_Y, PLOT, clock, RATING_SHOWN, ROOT, RT_MARKS,
+from skyline_common import (held, drift, BACKGROUND, BADGE_OUTLINE, CAST, CLOCK_W, HERO_META, HINT_DIM, PAGE_CLOCK_Y, PLOT, clock, RATING_SHOWN, ROOT, RT_MARKS,
                             SAFE_X, SUB_DIM, TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values,
                             empty_message, episodes_left, focus_sheen, focus_zoom, outlined_badge, spinner, watched_disc,
                             watched_veil, write_section,
@@ -2680,17 +2680,9 @@ def hero_art():
             <aspectratio>stretch</aspectratio>
             <fadetime>240</fadetime>
             <texture background="true" diffuse="silo/%s">$VAR[SiloHeroArt]</texture>
-            <!-- Netflix and Apple TV hold the hero while you fly along a row:
-                 hidden while the row moves (each Left or Right, and a held
-                 key's fast scroll), Kodi loads none of the backdrops passed. -->
-            <visible>%s + !Container.Scrolling + !Container.OnNext + !Container.OnPrevious</visible>
-            <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
-            <animation effect="fade" start="0" end="100" time="320">Visible</animation>
-            <!-- Apple TV's slow drift: a gentle zoom from the top right, there and back
-                 (off with Look > Background drift: a still screen lets Kodi stop redrawing). -->
-            <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
-                       pulse="true" condition="!Skin.HasSetting(SkylineNoDrift)">Conditional</animation>
-        </control>''' % (1920 - ART_W, ART_W, ART_H, mask, shown)
+            <!-- Held while the row scrolls; then a slow drift, which comes to rest. -->
+%s%s        </control>''' % (1920 - ART_W, ART_W, ART_H, mask, held(12, shown),
+                         drift(12, 'ListItem.CurrentItem', 'System.CurrentControlID'))
                    for mask, shown in (('home_open_mask.png', '$EXP[IsSiloArtHero]'), ('home_mask.png', '!$EXP[IsSiloArtHero]')))
 
 

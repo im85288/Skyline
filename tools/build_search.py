@@ -17,7 +17,7 @@ from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import POSTER, card_layout  # noqa: E402
 from build_library import box_set_marks, BOX_SET_MEMBER  # noqa: E402
-from skyline_common import empty_message, spinner, focus_sheen, focus_zoom, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
+from skyline_common import held, empty_message, spinner, focus_sheen, focus_zoom, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
 
 WINDOW_ID = 1190
 QUERY = 'Skin.String(silo.search)'
@@ -239,7 +239,7 @@ def build():
             <aspectratio>stretch</aspectratio>
             <fadetime>240</fadetime>
             <texture background="true" colordiffuse="%(backdrop)s" diffuse="silo/hero_mask.png">$INFO[Container.ListItem.Art(fanart)]</texture>
-        </control>
+%(held)s        </control>
         <!-- The shared frame (tools/build_frame.py). -->
         <include content="SiloFrame">
             <param name="title">Search</param>
@@ -303,7 +303,7 @@ def build():
         <include>SiloTrailerCover</include>
     </controls>
 </window>
-''' % {'backdrop': GRID_BACKDROP, 'window': WINDOW_ID, 'pill': PILL_ID, 'background': BACKGROUND, 'x': SAFE_X, 'text': TEXT, 'dim': TEXT_DIM,
+''' % {'backdrop': GRID_BACKDROP, 'held': held(12), 'window': WINDOW_ID, 'pill': PILL_ID, 'background': BACKGROUND, 'x': SAFE_X, 'text': TEXT, 'dim': TEXT_DIM,
        'empty': empty_message(SAFE_X, ROWS_TOP, 1500, 'No titles match "$INFO[%s]"' % QUERY,
                               'Try fewer words, or check the spelling.', '!String.IsEmpty(%s) + %s' % (QUERY, nothing)),
        'spinner': spinner('!String.IsEmpty(%s) + %s + [%s]' % (

@@ -27,6 +27,9 @@
             <aspectratio>stretch</aspectratio>
             <fadetime>240</fadetime>
             <texture background="true" colordiffuse="40FFFFFF" diffuse="silo/hero_mask.png">$VAR[SiloBrowseArt]</texture>
+            <visible>!Container.Scrolling</visible>
+            <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
+            <animation effect="fade" start="0" end="100" time="320">Visible</animation>
         </control>
 
         <!-- The shared frame (tools/build_frame.py): where you are and the clock. -->
@@ -843,6 +846,9 @@
                 <aspectratio>stretch</aspectratio>
                 <fadetime>240</fadetime>
                 <texture background="true" colordiffuse="99FFFFFF" diffuse="silo/hero_mask.png">$VAR[SiloViewArt]</texture>
+                <visible>!Container.Scrolling</visible>
+                <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
+                <animation effect="fade" start="0" end="100" time="320">Visible</animation>
             </control>
             <control type="image">
                 <left>88</left><top>206</top><width>820</width><height>130</height>

@@ -24,7 +24,7 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import HINT_DIM, LIST_PROBLEM, art_badge_variables, focus_sheen, focus_zoom, rating_marks, title_art, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, count_values, count_variable, empty_message, empty_or_problem, spinner, write_section  # noqa: E402
+from skyline_common import held, drift, HINT_DIM, LIST_PROBLEM, art_badge_variables, focus_sheen, focus_zoom, rating_marks, title_art, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, count_values, count_variable, empty_message, empty_or_problem, spinner, write_section  # noqa: E402
 
 WINDOW_ID = 1191
 TYPE = 'Window(Home).Property(silo.browse.type)'
@@ -770,7 +770,7 @@ def view_controls():
                 <aspectratio>scale</aspectratio>
                 <fadetime>240</fadetime>
                 <texture background="true" colordiffuse="80FFFFFF" diffuse="silo/hero_mask.png">$VAR[SiloBrowseHeroFanart]</texture>
-            </control>
+%(held)s            </control>
             <!-- The header, Sort and View stay readable over a bright picture. -->
             <control type="image">
                 <left>0</left><top>0</top><width>1920</width><height>320</height>
@@ -811,7 +811,7 @@ def view_controls():
                 <aspectratio>stretch</aspectratio>
                 <fadetime>240</fadetime>
                 <texture background="true" colordiffuse="%(backdrop)s" diffuse="silo/hero_mask.png">$VAR[SiloBrowseListFanart]</texture>
-            </control>
+%(held)s            </control>
             <control type="image">
                 <left>%(dx)d</left><top>%(dy)d</top><width>300</width><height>450</height>
                 <aspectratio>scale</aspectratio>
@@ -876,7 +876,7 @@ def view_controls():
        'text': TEXT, 'dim': TEXT_DIM, 'personal': IS_PERSONAL, 'sort': SORT_ID, 'vw': VIEW_W,
        'lw': VIEW_W - 32,
        'lh': SORT_ROW * len(VIEWS), 'row': SORT_ROW, 'normal': row(False), 'focused': row(True), 'items': pick,
-       'is_hero': view_is('hero'), 'is_list': view_is('list'), 'hero': hero, 'lst': lst, 'backdrop': GRID_BACKDROP,
+       'is_hero': view_is('hero'), 'is_list': view_is('list'), 'held': held(16), 'hero': hero, 'lst': lst, 'backdrop': GRID_BACKDROP,
        'hero_title': title_art(hero, SAFE_X, 236, 760, 130, hero_box),
        'hero_box': hero_box,
        'hero_box_text': box_set_text(hero, hero_box, (SAFE_X, 236, 1200, 130), (SAFE_X, facts_y, 1100, 40),
@@ -1023,18 +1023,16 @@ def collection_hero(is_one):
                 <fadetime>240</fadetime>
                 <!-- The focused poster's (the last focused while Shuffle has focus). -->
                 <texture background="true" diffuse="silo/hero_mask.png">$INFO[Container(%(grid)d).ListItem.Art(fanart)]</texture>
-                <!-- Silo's slow pan: a gentle zoom from the top right, there and back
-                     (off with Look > Background drift: a still screen lets Kodi stop redrawing). -->
-                <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
-                           pulse="true" condition="!Skin.HasSetting(SkylineNoDrift)">Conditional</animation>
-            </control>
+                <!-- Held while the grid scrolls; then a slow drift, which comes to rest. -->
+%(held)s%(drift)s            </control>
             <control type="image">
                 <left>0</left><top>0</top><width>1920</width><height>320</height>
                 <texture flipy="true" colordiffuse="CCFFFFFF">silo/scrim_bottom.png</texture>
             </control>
         </control>
         <!-- END HERO BACKDROP -->
-''' % {'shown': shown, 'grid': COLLECTION_ID, 'in': COLLECTION_IN}
+''' % {'shown': shown, 'grid': COLLECTION_ID, 'in': COLLECTION_IN, 'held': held(16),
+       'drift': drift(16, 'Container(%d).CurrentItem' % COLLECTION_ID)}
     pill = ''
     for lit in (True, False):
         state = ('' if lit else '!') + 'Control.HasFocus(%d)' % COLLECTION_SHUFFLE_ID
@@ -1196,7 +1194,7 @@ def build():
             <aspectratio>stretch</aspectratio>
             <fadetime>240</fadetime>
             <texture background="true" colordiffuse="%(backdrop)s" diffuse="silo/hero_mask.png">$VAR[SiloLibraryFanart]</texture>
-        </control>
+%(held)s        </control>
         <include content="SiloFrame">
             <param name="title">$VAR[SiloLibraryTitle]</param>
             <param name="sub">$VAR[SiloLibrarySub]</param>
@@ -1206,7 +1204,7 @@ def build():
         <include>SiloTrailerCover</include>
     </controls>
 </window>
-''' % {'backdrop': GRID_BACKDROP, 'window': WINDOW_ID, 'grid': GRID_ID, 'background': BACKGROUND, 
+''' % {'backdrop': GRID_BACKDROP, 'held': held(12), 'window': WINDOW_ID, 'grid': GRID_ID, 'background': BACKGROUND, 
        'letters': library_letters(),
        'spinner': spinner(' | '.join('[%s + Container(%d).IsUpdating]' % (condition, list_id) for condition, list_id in
                                      [(is_list('collections'), FANS_ID),

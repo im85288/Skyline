@@ -682,8 +682,7 @@ TV = 'PVR.HasTVChannels + ' + SILO
 LOOK_SETTINGS = (
     setting('radiobutton', 789, 'Clock', 'Skin.ToggleSetting(SkylineNoClock)',
             selected='!Skin.HasSetting(SkylineNoClock)')
-    # The backdrop's slow zoom on Home and in the library. Off, a still menu
-    # lets Kodi stop redrawing (on a 4K GUI the drift keeps a core busy).
+    # The backdrop's slow zoom on Home and on a collection's page, for 18 s after each title stopped at.
     + setting('radiobutton', 791, 'Background drift', 'Skin.ToggleSetting(SkylineNoDrift)',
               selected='!Skin.HasSetting(SkylineNoDrift)')
     + setting('radiobutton', 783, 'Silo screensaver', SILO_OPTION % 'screensaver',
