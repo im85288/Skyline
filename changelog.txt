@@ -1,3 +1,11 @@
+[B]0.81.0[/B]
+• Browse has three new views: Wall, 27 posters at once; Hero, laid out as the Movies page is; and List, the titles down the left with the selected one's artwork, details and plot beside them
+• Browse: Left opens a menu with Sort, Unwatched only, View and Shuffle, from anywhere in the list (in Wall and Hero, from the first column). It takes the place of the buttons at the top, and what's set is under the page's name
+• The A–Z keeps out of the way: Right brings it up, and a small one shows where you are while you hold a button to scroll
+• With Unwatched only on and nothing left to watch, a button shows everything again
+• Recently Added opens on the newest title; after Shows it could open on the oldest
+• Needs KodiConnectForSilo 0.87.0
+
 [B]0.80.0[/B]
 • A show's page opens on the episode you're up to, as Continue Watching does. It was the first unwatched one, even one you had skipped
 • An empty page says why, when Silo can't be reached for one, and Home has a Sign in button while you're signed out
