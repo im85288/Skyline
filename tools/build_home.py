@@ -3428,9 +3428,61 @@ def add_fonts():
     write_section(os.path.join(ROOT, 'xml', 'Font.xml'), start, end, block, '\t</fontset>', every=True)
 
 
+SHORT_LIST = 24  # entries: a variable no longer than this stays whole
+ROW_IS = re.compile(r'String\.IsEqual\(%s,((\d\d)\d\d)\)' % re.escape(prop('silo.row')))
+
+
+def by_page(xml):
+    """The hero's variables, each with its rows' values in a variable per page (SiloTitleHome, SiloTitleMovies...),
+    a long one's in one per row (SiloTitleHome3), and one for before a row has had focus (SiloTitleFirst): the
+    variable itself only picks which. Some builds of Kodi copy a variable's whole list each time they read it, on
+    every frame, wherever in it the answer is: with all pages' rows in each (740 values for the artwork) that was a
+    good part of what Home cost a TV box at rest. A value goes with its row's number (silo.row's first two digits
+    are its page's), so none can stand in for another's."""
+    def variable(name, lines):
+        assert '"%s"' % name not in xml, name
+        return '    <variable name="%s">\n%s    </variable>\n' % (name, ''.join(lines))
+
+    def pick(condition, name):
+        return '        <value condition="%s">$VAR[%s]</value>\n' % (condition, name)
+
+    def split(match):
+        name, body = match.groups()
+        values = re.findall(r'        <value condition="([^"]*)">.*?</value>\n', body)
+        lines = body.splitlines(True)
+        if len(values) <= SHORT_LIST or not any(ROW_IS.match(c) for c in values):
+            return match.group(0)
+        assert len(lines) == len(values), name
+        empty = 'String.IsEmpty(%s)' % prop('silo.row')
+        first, groups = [], {}
+        for condition, line in zip(values, lines):
+            row = ROW_IS.match(condition)
+            key = row.group(2) if row else '' if condition.startswith(empty) else None
+            if key is None:  # what's playing on TV, say: before any row's
+                assert not groups, (name, condition)
+                first.append(line)
+            else:
+                groups.setdefault(key, []).append((row and row.group(1), line))
+        out = ''
+        for key, own in groups.items():
+            part = name + (PAGES[int(key) - 50].capitalize() if key else 'First')
+            lines = [line for _, line in own]
+            if key and len(lines) > SHORT_LIST:
+                rows = {}
+                for row, line in own:
+                    rows.setdefault(row, []).append(line)
+                names = {row: '%s%d' % (part, int(row[2:])) for row in rows}
+                out += ''.join(variable(names[row], rows[row]) for row in rows)
+                lines = [pick('String.IsEqual(%s,%s)' % (prop('silo.row'), row), names[row]) for row in rows]
+            out += variable(part, lines)
+            first.append(pick('String.StartsWith(%s,%s)' % (prop('silo.row'), key) if key else empty, part))
+        return out + '    <variable name="%s">\n%s    </variable>\n' % (name, ''.join(first))
+    return re.sub(r'    <variable name="(\w+)">\n(.*?)    </variable>\n', split, xml, flags=re.S)
+
+
 def add_variables():
     write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), '<!-- Silo Skyline (tools/build_home.py) -->', '<!-- end Silo Skyline -->',
-                  variables(), '</includes>')
+                  by_page(variables()), '</includes>')
 
 
 def first_row_timer():
