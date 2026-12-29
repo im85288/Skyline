@@ -1,3 +1,10 @@
+[B]0.79.0[/B]
+• Browse: the A–Z jumps to a letter and the list stays whole, so you can carry on to the next; it used to show that letter's titles alone. A genre's titles and the box sets have it too
+• Browse: opened from a menu, it starts at the top of its list; back from a title, it's where you were. Titles that start with "A" are sorted by their next word, as those with "The" were
+• A title's page opens at once, without waiting for the server, and with its episodes and their pictures on the right season
+• An episode's page: its season tabs are in order
+• Needs KodiConnectForSilo 0.86.0
+
 [B]0.78.0[/B]
 • Requests: everything is on one page, without a sub menu: your requests on the way, what there is to discover, then those you can watch
 • TV guide: the day above the channels is Today, Tomorrow or the day's name, and larger; the full date was cut off
