@@ -524,7 +524,7 @@ def build():
             </control>
         </control>
 
-        <!-- A show's next episode: the first unwatched one, specials aside. Off
+        <!-- A show's next episode: from where you are in it, specials aside. Off
              screen rather than hidden, so Kodi loads it. -->
         <control type="list" id="62">
             <left>-3000</left><top>0</top>
@@ -1020,11 +1020,25 @@ EPISODE_PILLS = '[Integer.IsGreater(Container(65).NumItems,1) | Container(65).Is
 # On an episode's page: the episode opened (silo.episode_id, set on load).
 CURRENT = 'String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.episode_id))'
 HAS_NEXT = '[Integer.IsGreater(Container(62).NumItems,0) + %s]' % NOT_REQUEST
+
+
+def rule(field, operator, value):
+    return {'field': field, 'operator': operator, 'value': [value]}
+
+
+# The first unwatched episode after the place KodiConnectForSilo says is just before a show's
+# next one (its plugin.next_episode); without a place (0 before nothing), or once the page's
+# Mark unwatched has set silo.from_start, the first unwatched of all. Specials aside.
+AFTER = {'SEASON': '0$INFO[ListItem.Property(silo.after_season)]', 'EPISODE': '0$INFO[ListItem.Property(silo.after_episode)]',
+         'START': '0$INFO[Window(movieinformation).Property(silo.from_start)]'}
 NEXT_EPISODE = 'videodb://tvshows/titles/$INFO[ListItem.DBID]/-1/?xsp=' + quote(json.dumps(
     {'type': 'episodes', 'order': {'method': 'episode', 'direction': 'ascending'}, 'limit': 1,
-     'rules': {'and': [{'field': 'playcount', 'operator': 'is', 'value': ['0']},
-                       {'field': 'season', 'operator': 'greaterthan', 'value': ['0']}]}},
+     'rules': {'and': [rule('playcount', 'is', '0'), rule('season', 'greaterthan', '0'),
+                       {'or': [rule('season', 'greaterthan', '{SEASON}'), rule('season', 'lessthan', '{START}'),
+                               {'and': [rule('season', 'is', '{SEASON}'), rule('episode', 'greaterthan', '{EPISODE}')]}]}]}},
     separators=(',', ':')), safe='')
+for _name, _value in AFTER.items():
+    NEXT_EPISODE = NEXT_EPISODE.replace(quote('{%s}' % _name, safe=''), _value)
 LOWER_TOP = 676
 # An episode card: a still as Silo's Apple TV app's (480x270, 54 apart), then
 # "S1 E2 · Title" and its runtime. Taller than the column shows: the page

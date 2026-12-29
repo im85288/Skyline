@@ -1582,12 +1582,12 @@
             </control>
         </control>
 
-        <!-- A show's next episode: the first unwatched one, specials aside. Off
+        <!-- A show's next episode: from where you are in it, specials aside. Off
              screen rather than hidden, so Kodi loads it. -->
         <control type="list" id="62">
             <left>-3000</left><top>0</top>
             <width>10</width><height>10</height>
-            <content target="videos">videodb://tvshows/titles/$INFO[ListItem.DBID]/-1/?xsp=%7B%22type%22%3A%22episodes%22%2C%22order%22%3A%7B%22method%22%3A%22episode%22%2C%22direction%22%3A%22ascending%22%7D%2C%22limit%22%3A1%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22playcount%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%220%22%5D%7D%2C%7B%22field%22%3A%22season%22%2C%22operator%22%3A%22greaterthan%22%2C%22value%22%3A%5B%220%22%5D%7D%5D%7D%7D</content>
+            <content target="videos">videodb://tvshows/titles/$INFO[ListItem.DBID]/-1/?xsp=%7B%22type%22%3A%22episodes%22%2C%22order%22%3A%7B%22method%22%3A%22episode%22%2C%22direction%22%3A%22ascending%22%7D%2C%22limit%22%3A1%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22playcount%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%220%22%5D%7D%2C%7B%22field%22%3A%22season%22%2C%22operator%22%3A%22greaterthan%22%2C%22value%22%3A%5B%220%22%5D%7D%2C%7B%22or%22%3A%5B%7B%22field%22%3A%22season%22%2C%22operator%22%3A%22greaterthan%22%2C%22value%22%3A%5B%220$INFO[ListItem.Property(silo.after_season)]%22%5D%7D%2C%7B%22field%22%3A%22season%22%2C%22operator%22%3A%22lessthan%22%2C%22value%22%3A%5B%220$INFO[Window(movieinformation).Property(silo.from_start)]%22%5D%7D%2C%7B%22and%22%3A%5B%7B%22field%22%3A%22season%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%220$INFO[ListItem.Property(silo.after_season)]%22%5D%7D%2C%7B%22field%22%3A%22episode%22%2C%22operator%22%3A%22greaterthan%22%2C%22value%22%3A%5B%220$INFO[ListItem.Property(silo.after_episode)]%22%5D%7D%5D%7D%5D%7D%5D%7D%7D</content>
             <itemlayout width="10" height="10" />
             <focusedlayout width="10" height="10" />
             <visible>[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]</visible>
