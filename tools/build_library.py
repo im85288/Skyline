@@ -262,9 +262,13 @@ def card(focused, control_id=GRID_ID):
                                  'box': box_set_marks(POSTER_W, POSTER_H, tag='![%s]' % is_list('boxsets'))}
 
 
-def view_card(focused, control_id, named):
+def view_card(focused, control_id, named, kind):
     """A poster in the wall, whose line at the foot names the focused one, or
-    in the hero view (named), with its name under it."""
+    in the hero view (named), with its name under it. kind: films and shows
+    have a card each, with only the marks that kind can have: a wall draws
+    some 36 cards at once while it scrolls, and Kodi asks every part of each
+    whether it shows, every frame, which took all of its drawing thread."""
+    shows = kind == 'tvshows'
     lit = 'Control.HasFocus(%d)' % control_id
     width, height = VIEW_POSTER_W, VIEW_POSTER_H
     name = '''
@@ -284,14 +288,15 @@ def view_card(focused, control_id, named):
                     <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$VAR[SiloLibraryPoster]</texture>
                 </control>%(sheen)s%(resume)s%(watched)s%(box)s
                 </control>%(name)s''' % {'x': CARD_X - 6, 'y': CARD_Y - 6, 'gw': width + 12, 'gh': height + 12, 'name': name if named else '',
-                                 'resume': resume_bar(height, width), 'box': box_set_marks(width, height), 'w': width, 'h': height, 'zoom': focus_zoom(lit, 20) if focused else '',
+                                 'resume': resume_bar(height, width), 'box': '' if shows else box_set_marks(width, height), 'w': width, 'h': height, 'zoom': focus_zoom(lit, 20) if focused else '',
                                  'sheen': focus_sheen(width, height, 'silo/card_poster_mask.png', 'silo/card_poster_rim.png',
                                                       lit, 16) if focused else '',
                                  'watched': watched_mark(width, height, 'silo/card_poster_mask.png',
-                                                         '!%s + [Integer.IsGreater(ListItem.PlayCount,0) | '
+                                                         '[Integer.IsGreater(ListItem.PlayCount,0) | '
                                                          '[Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + '
-                                                         'Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]' % BOX_SET,
-                                                         lit if focused else '', 16, left=True)}
+                                                         'Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]' if shows
+                                                         else '!%s + Integer.IsGreater(ListItem.PlayCount,0)' % BOX_SET,
+                                                         lit if focused else '', 16, left=shows)}
 
 
 def letter_column(control_id, lists, clicks, shown, top, start, moved=''):
@@ -310,20 +315,30 @@ def letter_column(control_id, lists, clicks, shown, top, start, moved=''):
                                   % (i, i) for i in lists)
     lit = 'Control.HasFocus(%d)' % control_id
     fast = ' | '.join('Container(%d).Scrolling' % i for i in lists)
-    small = '''
-                    <control type="image">
-                        <left>%(x)d</left><width>%(h)d</width><height>%(h)d</height>
-                        <texture colordiffuse="%(text)s">silo/avatar_mask.png</texture>
-                        <visible>%(current)s</visible>
-                    </control>''' % {'x': (AZ_W - SMALL_H) // 2, 'h': SMALL_H, 'text': TEXT, 'current': current} + ''.join('''
-                    <control type="label">
+    def small(i):
+        """A small letter, while list i goes by: every letter, and over the one it's at a disc with that letter in black.
+        One question a letter, about one list: 27 letters asking three times about each of the lists, every frame, took
+        a wall of posters from 47 frames a second to 39."""
+        def label(colour):
+            return '''<control type="label">
                         <width>%d</width><height>%d</height>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_badge</font>
                         <textcolor>%s</textcolor>
                         <label>$INFO[ListItem.Label]</label>
-                        <visible>%s</visible>
-                    </control>''' % (AZ_W, SMALL_H, colour, visible) for colour, visible in (('FF000000', current), (TEXT_DIM, '!' + current)))
+                    </control>''' % (AZ_W, SMALL_H, colour)
+        return '''
+                    %(plain)s
+                    <control type="group">
+                    <visible>String.IsEqual(ListItem.Label,Container(%(i)d).ListItem.SortLetter)</visible>
+                    <control type="image">
+                        <left>%(x)d</left><width>%(h)d</width><height>%(h)d</height>
+                        <texture colordiffuse="%(text)s">silo/avatar_mask.png</texture>
+                    </control>
+                    %(black)s
+                    </control>''' % {'i': i, 'x': (AZ_W - SMALL_H) // 2, 'h': SMALL_H, 'text': TEXT, 'plain': label(TEXT_DIM),
+                                     'black': label('FF000000')}
+
     def letter(colour, visible):
         return '''
                     <control type="label">
@@ -355,14 +370,10 @@ def letter_column(control_id, lists, clicks, shown, top, start, moved=''):
             </control>
         </control>
 ''' % {'shown': shown, 'lit': lit, 'fast': fast, 'colour': 'F2' + BACKGROUND[2:], 'linger': LINGER}
-    return shade + '''        <control type="group">
-            <visible>%(shown)s</visible>%(moved)s
-            <left>%(x)d</left><top>%(top)d</top>
-            <width>%(w)d</width><height>%(h)d</height>
-            <control type="group">
-            <visible>!%(lit)s</visible>
+    # A list of small letters for each of the page's lists: only the one going by is drawn.
+    alphabets = ''.join('''
             <control type="list">
-                <visible>%(fast)s</visible>
+                <visible>Container(%(i)d).Scrolling</visible>
                 %(linger)s
                 <width>%(w)d</width><height>%(h)d</height>
                 <orientation>vertical</orientation>
@@ -371,7 +382,13 @@ def letter_column(control_id, lists, clicks, shown, top, start, moved=''):
                 <focusedlayout width="%(w)d" height="%(sh)d">%(small)s
                 </focusedlayout>
                 %(items)s
-            </control>
+            </control>''' % {'i': i, 'linger': LINGER, 'w': AZ_W, 'h': 1080 - top, 'sh': SMALL_H, 'small': small(i), 'items': items} for i in lists)
+    return shade + '''        <control type="group">
+            <visible>%(shown)s</visible>%(moved)s
+            <left>%(x)d</left><top>%(top)d</top>
+            <width>%(w)d</width><height>%(h)d</height>
+            <control type="group">
+            <visible>!%(lit)s</visible>%(alphabets)s
             </control>
             <control type="list" id="%(id)d">
                 <visible allowhiddenfocus="true">%(lit)s</visible>
@@ -389,7 +406,7 @@ def letter_column(control_id, lists, clicks, shown, top, start, moved=''):
             </control>
         </control>
 ''' % {'shown': shown, 'moved': moved, 'x': 1920 - SAFE_X - AZ_W, 'top': top, 'w': AZ_W, 'h': 1080 - top, 'id': control_id,
-       'lit': lit, 'fast': fast, 'linger': LINGER, 'sh': SMALL_H, 'lh': LETTER_H, 'small': small, 'resting': resting, 'focused': focused, 'items': items,
+       'lit': lit, 'alphabets': alphabets, 'lh': LETTER_H, 'resting': resting, 'focused': focused, 'items': items,
        'back': '\n'.join('                <onleft condition="Control.IsVisible(%d)">%d</onleft>' % (i, i) for i in lists),
        'clicks': '\n'.join('                <onclick condition="%s">%s</onclick>' % c for c in clicks)}
 
@@ -456,14 +473,20 @@ def panel(control_id, content, right, visible, up='noop', view=None, left='     
     """A poster grid, or Browse's wall ('grid') or its hero view's posters
     ('hero') as view: content is its <content> element."""
     place = {'gx': GRID_X, 'gy': GRID_TOP, 'gw': COLS * ITEM_W, 'gh': 1080 - GRID_TOP, 'iw': ITEM_W, 'ih': ITEM_H}
-    cards = {'card': card(False), 'card_focused': card(True, control_id)}
+    layouts = [('', card(False), card(True, control_id))]
     if view:
         hero = view == 'hero'
         item_h, top = (HERO_ITEM_H, HERO_POSTERS_TOP - CARD_Y) if hero else (WALL_ITEM_H, VIEWS_TOP - CARD_Y)
         cols, item_w = VIEW_COLS[view]
         place = {'gx': SAFE_X - CARD_X, 'gy': top, 'gw': cols * item_w, 'gh': 1080 - top if hero else WALL_ROWS * item_h,
                  'iw': item_w, 'ih': item_h}
-        cards = {'card': view_card(False, control_id, hero), 'card_focused': view_card(True, control_id, hero)}
+        # Both with a condition: Kodi looks for another layout only once the one it has stops applying.
+        layouts = [(' condition="String.IsEqual(%s,%s)"' % (TYPE, kind), view_card(False, control_id, hero, kind),
+                    view_card(True, control_id, hero, kind)) for kind in ('movies', 'tvshows')]
+    cards = ''.join('''            <%(tag)s width="%(w)d" height="%(h)d"%(when)s>%(card)s
+            </%(tag)s>
+''' % {'tag': tag, 'w': place['iw'], 'h': place['ih'], 'when': layout[0], 'card': layout[n]}
+                    for tag, n in (('itemlayout', 1), ('focusedlayout', 2)) for layout in layouts)
     return '''        <control type="panel" id="%(id)d">
             <left>%(gx)d</left><top>%(gy)d</top>
             <width>%(gw)d</width><height>%(gh)d</height>
@@ -477,13 +500,9 @@ def panel(control_id, content, right, visible, up='noop', view=None, left='     
             <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + %(box)s">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
             <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !%(box)s">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
             <onclick condition="!System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
-            <itemlayout width="%(iw)d" height="%(ih)d">%(card)s
-            </itemlayout>
-            <focusedlayout width="%(iw)d" height="%(ih)d">%(card_focused)s
-            </focusedlayout>
-            %(content)s
+%(cards)s            %(content)s
         </control>
-''' % dict(place, box=BOX_SET, id=control_id, visible=visible, right=right, content=content, up=up, left=left, **cards)
+''' % dict(place, box=BOX_SET, id=control_id, visible=visible, right=right, content=content, up=up, left=left, cards=cards)
 
 
 def sort_current(value):
