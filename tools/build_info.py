@@ -255,13 +255,17 @@ def build():
                 <texture background="true">$VAR[SiloDetailLogo]</texture>
                 <visible>%(has_logo)s</visible>
             </control>
-            <control type="label">
-                <width>1100</width><height>160</height>
-                <aligny>bottom</aligny>
-                <font>silo_title</font>
-                <textcolor>%(text)s</textcolor>
-                <label>$VAR[SiloDetailTitle]</label>
+            <control type="grouplist">
+                <width>1200</width><height>172</height>
+                <orientation>vertical</orientation>
+                <align>bottom</align>
                 <visible>!%(has_logo)s</visible>
+                <control type="textbox">
+                    <width>1200</width><height max="172">auto</height>
+                    <font>silo_tv_title</font>
+                    <textcolor>%(text)s</textcolor>
+                    <label>$VAR[SiloDetailTitle]</label>
+                </control>
             </control>
             <!-- Age rating, then the facts. -->
             <control type="grouplist">

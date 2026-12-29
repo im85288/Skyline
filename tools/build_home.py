@@ -173,12 +173,12 @@ BADGES_TOP = 548
 # row's title, never its cards. Each row is the band's full height with its
 # content in the top ROW_PITCH, and rows overlap by the rest (a negative
 # item gap): Kodi scrolls a grouplist just far enough to show the focused
-# row whole, which puts it at the top and the next title in the last 24 px
-# (just below a poster row's captions, as in Silo).
+# row whole, which puts it at the top and the next title, all of it, in the
+# last 54 px (just below a poster row's captions; Silo shows half of it).
 BAND_H = 1080 - ROWS_TOP
-ROW_PITCH = BAND_H - 24
-# Cards sit this far below their row's title, leaving Silo's gap between them.
-CARDS_TOP = 96
+ROW_PITCH = BAND_H - 54
+# Cards sit this far below their row's title: closer than Silo's (96), for the next title's room.
+CARDS_TOP = 68
 
 # Cards as Silo TV draws them: dense posters (88x132 units) and backdrops
 # (180x101), each with a title and a second line beneath.
@@ -1592,7 +1592,7 @@ def fan_row_card(focused, list_id_):
     lit = 'Control.HasFocus(%d)' % list_id_
     see_all = 'String.IsEqual(ListItem.Property(silo.see_all),true)'
     minis = ''
-    for number, x, angle in ((3, 132, 7), (1, 28, -8), (2, 80, -1)):
+    for number, x, angle in ((3, 112, 7), (1, 20, -8), (2, 66, -1)):
         minis += '''
                         <control type="image">
                             <left>%(x)d</left><top>%(y)d</top><width>104</width><height>156</height>
@@ -1611,13 +1611,13 @@ def fan_row_card(focused, list_id_):
                         <control type="group">
                             <visible>!%(see_all)s</visible>%(minis)s
                             <control type="textbox">
-                                <left>230</left><top>40</top><width>184</width><height>110</height>
+                                <left>240</left><top>40</top><width>180</width><height>110</height>
                                 <font>silo_card_title</font>
                                 <textcolor>%(text)s</textcolor>
                                 <label>$INFO[ListItem.Label]</label>
                             </control>
                             <control type="label">
-                                <left>230</left><top>%(cy)d</top><width>184</width><height>30</height>
+                                <left>240</left><top>%(cy)d</top><width>180</width><height>30</height>
                                 <font>silo_badge</font>
                                 <textcolor>%(hint)s</textcolor>
                                 <label>[UPPERCASE]$VAR[SiloCardCount][/UPPERCASE]</label>
@@ -2049,7 +2049,7 @@ TV_HERO_PLAYING = '%s + [ControlGroup(%d).HasFocus() | String.IsEmpty(Window(Hom
 TV_HERO = {'SiloTvLogo': '$INFO[Player.Icon]',
            'SiloTitle': '$INFO[Window(Home).Property(silokodi.tv.playing_title)]',
            'SiloHeroFacts': '$INFO[VideoPlayer.ChannelName]$INFO[VideoPlayer.StartTime,  ·  ,]$INFO[VideoPlayer.EndTime, – ,]',
-           'SiloPlot': '$INFO[VideoPlayer.Plot]', 'SiloDetail': '', 'SiloLogoArt': '',
+           'SiloPlot': '$INFO[Window(Home).Property(silokodi.tv.playing_plot)]', 'SiloDetail': '', 'SiloLogoArt': '',
            # The programme's picture (KodiConnectForSilo's): the channel itself plays in
            # its Recent channels card (tv_logo), as Sky Stream's.
            'SiloHeroArt': '$INFO[Window(Home).Property(silokodi.tv.banner_picture)]'}

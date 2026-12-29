@@ -166,7 +166,7 @@
                 <control type="label">
                     <left>14</left><top>250</top><width>380</width><height>36</height>
                     <font>silo_card_title</font>
-                    <textcolor>66EDEDED</textcolor>
+                    <textcolor>99EDEDED</textcolor>
                     <scroll>false</scroll>
                     <label>$INFO[ListItem.Label]</label>
                     <visible>!String.IsEqual(ListItem.Property(text_tile),1)</visible>
@@ -174,7 +174,7 @@
                 <control type="label">
                     <left>14</left><top>286</top><width>380</width><height>32</height>
                     <font>silo_card_sub</font>
-                    <textcolor>4AEDEDED</textcolor>
+                    <textcolor>80EDEDED</textcolor>
                     <scroll>false</scroll>
                     <label>$INFO[ListItem.Label2]</label>
                 </control>
@@ -401,7 +401,7 @@
                 <control type="label">
                     <left>14</left><top>250</top><width>380</width><height>36</height>
                     <font>silo_card_title</font>
-                    <textcolor>66EDEDED</textcolor>
+                    <textcolor>99EDEDED</textcolor>
                     <scroll>false</scroll>
                     <label>$INFO[ListItem.Label]</label>
                     <visible>!String.IsEqual(ListItem.Property(text_tile),1)</visible>
@@ -409,7 +409,7 @@
                 <control type="label">
                     <left>14</left><top>286</top><width>380</width><height>32</height>
                     <font>silo_card_sub</font>
-                    <textcolor>4AEDEDED</textcolor>
+                    <textcolor>80EDEDED</textcolor>
                     <scroll>false</scroll>
                     <label>$INFO[ListItem.Label2]</label>
                 </control>
@@ -498,7 +498,7 @@
                 <control type="label">
                     <left>14</left><top>250</top><width>380</width><height>36</height>
                     <font>silo_card_title</font>
-                    <textcolor>66EDEDED</textcolor>
+                    <textcolor>99EDEDED</textcolor>
                     <scroll>false</scroll>
                     <label>$INFO[ListItem.Label]</label>
                     <visible>!String.IsEqual(ListItem.Property(text_tile),1)</visible>
@@ -506,7 +506,7 @@
                 <control type="label">
                     <left>14</left><top>286</top><width>380</width><height>32</height>
                     <font>silo_card_sub</font>
-                    <textcolor>4AEDEDED</textcolor>
+                    <textcolor>80EDEDED</textcolor>
                     <scroll>false</scroll>
                     <label>$INFO[ListItem.Label2]</label>
                 </control>

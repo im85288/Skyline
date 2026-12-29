@@ -21,8 +21,8 @@ TEXT = 'FFEDEDED'
 TEXT_DIM = 'BFEDEDED'      # Silo's secondary text: 75%
 TAB_DIM = 'B3EDEDED'       # Silo's dimmed bar items: 70%
 # Measured on Silo's Apple TV app (October 2026) against Kodi on the SHIELD.
-TITLE_DIM = '66EDEDED'     # a card's title until it has focus: 40%
-SUB_DIM = '4AEDEDED'       # its second line until it has focus: 29%
+TITLE_DIM = '99EDEDED'     # a card's title until it has focus: 60% (40% until 2026-12-29, hard to read)
+SUB_DIM = '80EDEDED'       # its second line until it has focus: 50% (29% until then)
 HERO_META = 'BFEDEDED'     # the hero's info line: 75%, as the info page's plot (53% until 2026-12-16, dim over a picture)
 HINT_DIM = '99EDEDED'      # headings, counts, hints and spinners: 60%
 BADGE_OUTLINE = 'B3FFFFFF'  # an outlined badge's rim: 70%

@@ -596,11 +596,11 @@ def page():
         + row_list(TABLE_ROW, 5, items('table', TABLE, ('name', 'rank', 'badge', 'played', 'gd', 'points', 'mine'),
                                        nothing('table'), value=n, choose=True),
                    table_row, '<onup>%s</onup><onleft>noop</onleft><onright>noop</onright>' % to_tabs, 'vertical',
-                   TABLE_W, 1000 - ROW_Y, (TABLE_W, 64))
+                   TABLE_W, 360, (TABLE_W, 60)).replace('<top>%d</top>' % ROW_Y, '<top>%d</top>' % (ROW_Y + 28), 1)
         + row_list(HIGHLIGHT_ROW, 6, items('hl', HIGHLIGHTS, ('title', 'sub', 'picture', 'percent'),
                                            'No highlights of your teams yet', close_play('hl'), value=n),
                    picture_card(False), row_moves))
-    headings = ''.join(label(SAFE_X + x, ROW_Y - 44, w, 36, h, 'silo_badge', DIM, 'right') for x, w, _, h in COLUMNS)
+    headings = ''.join(label(SAFE_X + x, ROW_Y - 16, w, 36, h, 'silo_badge', DIM, 'right') for x, w, _, h in COLUMNS)
     has = lambda control: 'Control.HasFocus(%d)' % control  # noqa: E731
     item = lambda field: '!String.IsEmpty(ListItem.Property(%s))' % field  # noqa: E731
     reminds = 'String.Contains(ListItem.Property(play),mode=tv_remind)'  # sportshub.remind_url
@@ -636,7 +636,7 @@ def page():
         'home_badge': n('next.home_badge'), 'away_badge': n('next.away_badge'),
         'tabs': pill_list(TABS_LIST, [name for _, name in ROWS], SAFE_X, 520, tab_moves),
         'rows': rows, 'league': n('table.name'), 'table_shown': tab_shown(5), 'headings': headings,
-        'lx': SAFE_X + TABLE_W + 80, 'keys': keys}
+        'lx': SAFE_X + 24, 'keys': keys}
 
 
 PAGE_XML = """<?xml version="1.0" encoding="UTF-8"?>
@@ -789,10 +789,10 @@ PAGE_XML = """<?xml version="1.0" encoding="UTF-8"?>
             <control type="group">
                 <visible>%(table_shown)s</visible>%(headings)s
                 <control type="label">
-                    <left>%(lx)d</left><top>616</top><width>500</width><height>40</height>
-                    <font>silo_meta</font>
+                    <left>%(lx)d</left><top>603</top><width>640</width><height>36</height>
+                    <font>silo_badge</font>
                     <textcolor>%(dim)s</textcolor>
-                    <label>$INFO[%(league)s]</label>
+                    <label>[UPPERCASE]$INFO[%(league)s][/UPPERCASE]</label>
                 </control>
             </control>%(rows)s
             <control type="grouplist">

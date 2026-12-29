@@ -238,14 +238,14 @@
                             <left>6</left><top>284</top>
                             <width>176</width><height>34</height>
                             <font>silo_card_title</font>
-                            <textcolor>66EDEDED</textcolor>
+                            <textcolor>99EDEDED</textcolor>
                             <label>$VAR[SiloCardTitle]</label>
                         </control>
                         <control type="label">
                             <left>6</left><top>318</top>
                             <width>176</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <label>$VAR[SiloCardYear]</label>
                         </control>
                     </control>
@@ -502,7 +502,7 @@
                             <left>6</left><top>284</top>
                             <width>176</width><height>34</height>
                             <font>silo_card_title</font>
-                            <textcolor>66EDEDED</textcolor>
+                            <textcolor>99EDEDED</textcolor>
                             <label>$VAR[SiloCardTitle]</label>
                             <visible>!Control.HasFocus($PARAM[id])</visible>
                         </control>
@@ -519,7 +519,7 @@
                             <left>6</left><top>318</top>
                             <width>176</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <label>$VAR[SiloCardYear]</label>
                             <visible>!Control.HasFocus($PARAM[id])</visible>
                         </control>
@@ -617,14 +617,14 @@
                             <left>6</left><top>256</top>
                             <width>360</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <label>$VAR[SiloCardEpisode]</label>
                         </control>
                         <control type="label">
                             <left>6</left><top>288</top>
                             <width>360</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <label>$VAR[SiloCardStatus]</label>
                         </control>
                     </control>
@@ -737,7 +737,7 @@
                             <left>6</left><top>256</top>
                             <width>360</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <label>$VAR[SiloCardEpisode]</label>
                             <visible>!Control.HasFocus($PARAM[id])</visible>
                         </control>
@@ -753,7 +753,7 @@
                             <left>6</left><top>288</top>
                             <width>360</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <label>$VAR[SiloCardStatus]</label>
                         </control>
                     </control>
@@ -995,42 +995,42 @@
                             <left>6</left><top>256</top>
                             <width>360</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <visible>String.IsEmpty(ListItem.Property(home.tv.tag))</visible>
                             <label>$VAR[SiloCardEpisode]</label>
                         </control><control type="label">
                             <left>76</left><top>256</top>
                             <width>290</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <visible>String.IsEqual(ListItem.Property(home.tv.tag),LIVE)</visible>
                             <label>$VAR[SiloCardEpisode]</label>
                         </control><control type="label">
                             <left>134</left><top>256</top>
                             <width>232</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <visible>String.IsEqual(ListItem.Property(home.tv.tag),UPCOMING)</visible>
                             <label>$VAR[SiloCardEpisode]</label>
                         </control><control type="label">
                             <left>134</left><top>256</top>
                             <width>232</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <visible>String.IsEqual(ListItem.Property(home.tv.tag),CATCH UP)</visible>
                             <label>$VAR[SiloCardEpisode]</label>
                         </control><control type="label">
                             <left>152</left><top>256</top>
                             <width>214</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <visible>String.IsEqual(ListItem.Property(home.tv.tag),HIGHLIGHTS)</visible>
                             <label>$VAR[SiloCardEpisode]</label>
                         </control><control type="label">
                             <left>120</left><top>256</top>
                             <width>246</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <visible>String.IsEqual(ListItem.Property(home.tv.tag),iPLAYER)</visible>
                             <label>$VAR[SiloCardEpisode]</label>
                         </control>
@@ -1038,7 +1038,7 @@
                             <left>6</left><top>288</top>
                             <width>360</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <label>$VAR[SiloCardStatus]</label>
                         </control>
                     </control>
@@ -1304,7 +1304,7 @@
                             <left>6</left><top>256</top>
                             <width>360</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <visible>String.IsEmpty(ListItem.Property(home.tv.tag))</visible>
                             <label>$VAR[SiloCardEpisode]</label>
                             <visible>!Control.HasFocus($PARAM[id])</visible>
@@ -1312,7 +1312,7 @@
                             <left>76</left><top>256</top>
                             <width>290</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <visible>String.IsEqual(ListItem.Property(home.tv.tag),LIVE)</visible>
                             <label>$VAR[SiloCardEpisode]</label>
                             <visible>!Control.HasFocus($PARAM[id])</visible>
@@ -1320,7 +1320,7 @@
                             <left>134</left><top>256</top>
                             <width>232</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <visible>String.IsEqual(ListItem.Property(home.tv.tag),UPCOMING)</visible>
                             <label>$VAR[SiloCardEpisode]</label>
                             <visible>!Control.HasFocus($PARAM[id])</visible>
@@ -1328,7 +1328,7 @@
                             <left>134</left><top>256</top>
                             <width>232</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <visible>String.IsEqual(ListItem.Property(home.tv.tag),CATCH UP)</visible>
                             <label>$VAR[SiloCardEpisode]</label>
                             <visible>!Control.HasFocus($PARAM[id])</visible>
@@ -1336,7 +1336,7 @@
                             <left>152</left><top>256</top>
                             <width>214</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <visible>String.IsEqual(ListItem.Property(home.tv.tag),HIGHLIGHTS)</visible>
                             <label>$VAR[SiloCardEpisode]</label>
                             <visible>!Control.HasFocus($PARAM[id])</visible>
@@ -1344,7 +1344,7 @@
                             <left>120</left><top>256</top>
                             <width>246</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <visible>String.IsEqual(ListItem.Property(home.tv.tag),iPLAYER)</visible>
                             <label>$VAR[SiloCardEpisode]</label>
                             <visible>!Control.HasFocus($PARAM[id])</visible>
@@ -1407,7 +1407,7 @@
                             <left>6</left><top>288</top>
                             <width>360</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <label>$VAR[SiloCardStatus]</label>
                         </control>
                     </control>
@@ -1640,14 +1640,14 @@
                             <left>6</left><top>404</top>
                             <width>256</width><height>34</height>
                             <font>silo_card_title</font>
-                            <textcolor>66EDEDED</textcolor>
+                            <textcolor>99EDEDED</textcolor>
                             <label>$VAR[SiloCardTitle]</label>
                         </control>
                         <control type="label">
                             <left>6</left><top>438</top>
                             <width>256</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <label>$VAR[SiloCardYear]</label>
                         </control>
                     </control>
@@ -1894,7 +1894,7 @@
                             <left>6</left><top>404</top>
                             <width>256</width><height>34</height>
                             <font>silo_card_title</font>
-                            <textcolor>66EDEDED</textcolor>
+                            <textcolor>99EDEDED</textcolor>
                             <label>$VAR[SiloCardTitle]</label>
                             <visible>!Control.HasFocus($PARAM[id])</visible>
                         </control>
@@ -1911,7 +1911,7 @@
                             <left>6</left><top>438</top>
                             <width>256</width><height>32</height>
                             <font>silo_card_sub</font>
-                            <textcolor>4AEDEDED</textcolor>
+                            <textcolor>80EDEDED</textcolor>
                             <label>$VAR[SiloCardYear]</label>
                             <visible>!Control.HasFocus($PARAM[id])</visible>
                         </control>

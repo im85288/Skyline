@@ -4417,7 +4417,7 @@
         <value condition="String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5652] + Integer.IsGreater(Container(5652).NumItems,0) + ![$EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)] + ![$EXP[SiloRow5651] + Integer.IsGreater(Container(5651).NumItems,0)] + ![$EXP[SiloRow5602] + Integer.IsGreater(Container(5602).NumItems,0)]">$INFO[Container(5652).ListItem.Art(silortcritic)]</value>
     </variable>
     <variable name="SiloPlot">
-        <value condition="String.IsEqual(Window(Home).Property(silo.page),tv) + Player.HasVideo + [ControlGroup(4820).HasFocus() | String.IsEmpty(Window(Home).Property(silo.row))]">$INFO[VideoPlayer.Plot]</value>
+        <value condition="String.IsEqual(Window(Home).Property(silo.page),tv) + Player.HasVideo + [ControlGroup(4820).HasFocus() | String.IsEmpty(Window(Home).Property(silo.row))]">$INFO[Window(Home).Property(silokodi.tv.playing_plot)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.row),5001) + [!String.IsEmpty(Container(5001).ListItem.Property(home.type))]">$INFO[Container(5001).ListItem.Property(home.plot)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.row),5001)">$INFO[Container(5001).ListItem.Plot]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.row),5002) + [!String.IsEmpty(Container(5002).ListItem.Property(home.type))]">$INFO[Container(5002).ListItem.Property(home.plot)]</value>
@@ -7979,7 +7979,7 @@
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collections)">Collections</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),genres)">Genres</value>
         <value condition="!String.IsEmpty(Window(Home).Property(silo.browse.genre))">$INFO[Window(Home).Property(silo.browse.genre)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collection)">$INFO[Window(Home).Property(silo.browse.title)]</value>
+        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collection)">Collections</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEmpty(Window(Home).Property(silo.browse.recent))">Recently Added Shows</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Shows</value>
         <value condition="!String.IsEmpty(Window(Home).Property(silo.browse.recent))">Recently Added Movies</value>
@@ -8002,13 +8002,15 @@
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(62).NumItems,0)">$INFO[Container(62).NumItems,, box sets]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list))"></value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collections) + !String.IsEmpty(Window(Home).Property(silokodi.list.problem)) + Integer.IsEqual(Container(56).NumItems,0)"></value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collections) + Integer.IsEqual(Container(56).NumItems,1)">1 collection</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collections)">$INFO[Container(56).NumItems,, collections]</value>
+        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collections) + Integer.IsGreater(Container(56).NumItems,0) + Integer.IsEqual(Container(56).NumItems,1)">1 collection</value>
+        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collections) + Integer.IsGreater(Container(56).NumItems,0)">$INFO[Container(56).NumItems,, collections]</value>
+        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collections)"></value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),genres) + Integer.IsEqual(Container(59).NumItems,1)">1 genre</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),genres)">$INFO[Container(59).NumItems,, genres]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collection) + !String.IsEqual(Container(55).ListItemAbsolute(0).Property(silo.collection.path),Window(Home).Property(silo.browse.list.collection))"></value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collection) + Integer.IsEqual(Container(55).NumItems,1)">1 title</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collection)">$INFO[Container(55).NumItems,, titles]</value>
+        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collection)"></value>
+        <value condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]] + Integer.IsEqual(Container(50).NumItems,0)"></value>
+        <value condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + Integer.IsEqual(Container(57).NumItems,0)"></value>
+        <value condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + Integer.IsEqual(Container(58).NumItems,0)"></value>
         <value condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + Integer.IsEqual(Container(57).NumItems,1)">1 title</value>
         <value condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]">$INFO[Container(57).NumItems,, titles]</value>
         <value condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + Integer.IsEqual(Container(58).NumItems,1)">1 title</value>
@@ -8057,6 +8059,7 @@
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),history) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">$INFO[Container(53).ListItem.Art(fanart)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),comingsoon) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">$INFO[Container(54).ListItem.Art(fanart)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">$INFO[Container(62).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),genres)"></value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collections)">$INFO[Container(56).ListItem.Art(fanart)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collection) + !String.IsEqual(Container(55).ListItemAbsolute(0).Property(silo.collection.path),Window(Home).Property(silo.browse.list.collection))"></value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collection)">$INFO[Container(55).ListItem.Art(fanart)]</value>

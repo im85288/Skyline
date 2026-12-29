@@ -168,27 +168,28 @@
                             <label>BOX SET</label>
                         </control>
                         <control type="image">
-                            <left>0</left><top>174</top><width>176</width><height>90</height>
-                            <texture diffuse="silo/card_poster_mask.png" flipy="false">silo/card_scrim.png</texture>
+                            <left>36</left><top>212</top><width>126</width><height>40</height>
+                            <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
+                            <visible>!String.IsEmpty(ListItem.Art(set.silocount)) | !String.IsEmpty(ListItem.Art(silocount))</visible>
                         </control>
                         <control type="label">
-                            <left>0</left><top>212</top><width>158</width><height>40</height>
-                            <align>right</align><aligny>center</aligny>
-                            <font>silo_detail</font>
+                            <left>36</left><top>212</top><width>126</width><height>40</height>
+                            <align>center</align><aligny>center</aligny>
+                            <font>silo_badge</font>
                             <textcolor>FFEDEDED</textcolor>
-                            <label>[B]$INFO[ListItem.Art(set.silocount)]$INFO[ListItem.Art(silocount)][/B]</label>
+                            <label>$INFO[ListItem.Art(set.silocount)]$INFO[ListItem.Art(silocount)]</label>
                         </control>
                     </control>
                     <control type="label">
                         <left>6</left><top>280</top><width>176</width><height>40</height>
                         <font>silo_card_title</font>
-                        <textcolor>66EDEDED</textcolor>
+                        <textcolor>99EDEDED</textcolor>
                         <label>$INFO[ListItem.Set]</label>
                     </control>
                     <control type="label">
                         <left>6</left><top>316</top><width>176</width><height>32</height>
                         <font>silo_detail</font>
-                        <textcolor>4AEDEDED</textcolor>
+                        <textcolor>80EDEDED</textcolor>
                         <label>$INFO[ListItem.Art(set.siloyears)]</label>
                     </control>
                     </control>
@@ -228,15 +229,16 @@
                             <label>BOX SET</label>
                         </control>
                         <control type="image">
-                            <left>0</left><top>174</top><width>176</width><height>90</height>
-                            <texture diffuse="silo/card_poster_mask.png" flipy="false">silo/card_scrim.png</texture>
+                            <left>36</left><top>212</top><width>126</width><height>40</height>
+                            <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
+                            <visible>!String.IsEmpty(ListItem.Art(set.silocount)) | !String.IsEmpty(ListItem.Art(silocount))</visible>
                         </control>
                         <control type="label">
-                            <left>0</left><top>212</top><width>158</width><height>40</height>
-                            <align>right</align><aligny>center</aligny>
-                            <font>silo_detail</font>
+                            <left>36</left><top>212</top><width>126</width><height>40</height>
+                            <align>center</align><aligny>center</aligny>
+                            <font>silo_badge</font>
                             <textcolor>FFEDEDED</textcolor>
-                            <label>[B]$INFO[ListItem.Art(set.silocount)]$INFO[ListItem.Art(silocount)][/B]</label>
+                            <label>$INFO[ListItem.Art(set.silocount)]$INFO[ListItem.Art(silocount)]</label>
                         </control>
                     </control>
                     <control type="label">

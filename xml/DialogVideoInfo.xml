@@ -351,13 +351,17 @@
                 <texture background="true">$VAR[SiloDetailLogo]</texture>
                 <visible>[!String.IsEmpty(ListItem.Art(clearlogo)) | !String.IsEmpty(ListItem.Art(tvshow.clearlogo))]</visible>
             </control>
-            <control type="label">
-                <width>1100</width><height>160</height>
-                <aligny>bottom</aligny>
-                <font>silo_title</font>
-                <textcolor>FFEDEDED</textcolor>
-                <label>$VAR[SiloDetailTitle]</label>
+            <control type="grouplist">
+                <width>1200</width><height>172</height>
+                <orientation>vertical</orientation>
+                <align>bottom</align>
                 <visible>![!String.IsEmpty(ListItem.Art(clearlogo)) | !String.IsEmpty(ListItem.Art(tvshow.clearlogo))]</visible>
+                <control type="textbox">
+                    <width>1200</width><height max="172">auto</height>
+                    <font>silo_tv_title</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>$VAR[SiloDetailTitle]</label>
+                </control>
             </control>
             <!-- Age rating, then the facts. -->
             <control type="grouplist">

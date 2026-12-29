@@ -46,7 +46,7 @@
                     <left>6</left><top>200</top><width>324</width><height>34</height>
                     <aligny>center</aligny>
                     <font>silo_card_title</font>
-                    <textcolor>66EDEDED</textcolor>
+                    <textcolor>99EDEDED</textcolor>
                     <label>$INFO[ListItem.Label]</label>
                     <visible>!ListItem.IsParentFolder</visible>
                 </control>

@@ -161,7 +161,7 @@ def fan_card(focused, view_id):
     lit = 'Control.HasFocus(%d)' % view_id
     minis = ''
     # Back to front: the right one, the left one, the middle one on top.
-    for number, x, angle in ((3, 160, 7), (1, 36, -8), (2, 98, -1)):
+    for number, x, angle in ((3, 142, 7), (1, 28, -8), (2, 85, -1)):
         minis += '''
                     <control type="image">
                         <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
@@ -190,8 +190,8 @@ def fan_card(focused, view_id):
                         <textcolor>%(hint)s</textcolor>
                         <label>[UPPERCASE]$VAR[SiloCardCount][/UPPERCASE]</label>
                     </control>
-                </control>''' % {'hint': HINT_DIM, 'zoom': zoom, 'w': FAN_W, 'h': FAN_H, 'minis': minis, 'tx': 292, 'ty': 50,
-                                 'tw': FAN_W - 292 - 20, 'cy': FAN_H - 62, 'text': TEXT}
+                </control>''' % {'hint': HINT_DIM, 'zoom': zoom, 'w': FAN_W, 'h': FAN_H, 'minis': minis, 'tx': 300, 'ty': 50,
+                                 'tw': FAN_W - 304, 'cy': FAN_H - 62, 'text': TEXT}
 
 
 def episode(focused, view_id):

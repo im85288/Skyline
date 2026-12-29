@@ -474,14 +474,14 @@
                         <left>6</left><top>389</top>
                         <width>246</width><height>34</height>
                         <font>silo_card_title</font>
-                        <textcolor>66EDEDED</textcolor>
+                        <textcolor>99EDEDED</textcolor>
                         <label>$VAR[SiloBrowseLabel]</label>
                     </control>
                     <control type="label">
                         <left>6</left><top>423</top>
                         <width>246</width><height>32</height>
                         <font>silo_card_sub</font>
-                        <textcolor>4AEDEDED</textcolor>
+                        <textcolor>80EDEDED</textcolor>
                         <label>$VAR[SiloBrowseSub]</label>
                     </control>
                 </control>
@@ -671,7 +671,7 @@
                         <left>6</left><top>389</top>
                         <width>246</width><height>34</height>
                         <font>silo_card_title</font>
-                        <textcolor>66EDEDED</textcolor>
+                        <textcolor>99EDEDED</textcolor>
                         <label>$VAR[SiloBrowseLabel]</label>
                         <visible>!Control.HasFocus(51)</visible>
                     </control>
@@ -1420,14 +1420,14 @@
                     <left>28</left><width>580</width><height>66</height>
                     <aligny>center</aligny>
                     <font>silo_meta</font>
-                    <textcolor>66EDEDED</textcolor>
+                    <textcolor>99EDEDED</textcolor>
                     <label>$VAR[SiloBrowseLabel]</label>
                 </control>
                 <control type="label">
                     <right>28</right><width>140</width><height>66</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_meta</font>
-                    <textcolor>4AEDEDED</textcolor>
+                    <textcolor>80EDEDED</textcolor>
                     <label>$INFO[ListItem.Year]</label>
                 </control>
             </itemlayout>
@@ -1567,14 +1567,14 @@
                         <left>6</left><top>200</top>
                         <width>324</width><height>34</height>
                         <font>silo_card_title</font>
-                        <textcolor>66EDEDED</textcolor>
+                        <textcolor>99EDEDED</textcolor>
                         <label>$VAR[SiloVideoTitle]</label>
                     </control>
                     <control type="label">
                         <left>6</left><top>234</top>
                         <width>324</width><height>32</height>
                         <font>silo_card_sub</font>
-                        <textcolor>4AEDEDED</textcolor>
+                        <textcolor>80EDEDED</textcolor>
                         <label>$VAR[SiloVideoCardSub]</label>
                     </control>
                 </control>
@@ -1726,34 +1726,34 @@
                         <texture border="24" colordiffuse="FF1E2024">silo/card_landscape_mask.png</texture>
                     </control>
                     <control type="image">
-                        <left>160</left><top>53</top><width>124</width><height>186</height>
+                        <left>142</left><top>53</top><width>124</width><height>186</height>
                         <aspectratio>scale</aspectratio>
                         <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Property(silo.fan3)]</texture>
                         <animation effect="rotate" end="-7" center="auto" time="0" condition="true">Conditional</animation>
                         <visible>!String.IsEmpty(ListItem.Property(silo.fan3))</visible>
                     </control>
                     <control type="image">
-                        <left>36</left><top>53</top><width>124</width><height>186</height>
+                        <left>28</left><top>53</top><width>124</width><height>186</height>
                         <aspectratio>scale</aspectratio>
                         <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Property(silo.fan1)]</texture>
                         <animation effect="rotate" end="8" center="auto" time="0" condition="true">Conditional</animation>
                         <visible>!String.IsEmpty(ListItem.Property(silo.fan1))</visible>
                     </control>
                     <control type="image">
-                        <left>98</left><top>53</top><width>124</width><height>186</height>
+                        <left>85</left><top>53</top><width>124</width><height>186</height>
                         <aspectratio>scale</aspectratio>
                         <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Property(silo.fan2)]</texture>
                         <animation effect="rotate" end="1" center="auto" time="0" condition="true">Conditional</animation>
                         <visible>!String.IsEmpty(ListItem.Property(silo.fan2))</visible>
                     </control>
                     <control type="textbox">
-                        <left>292</left><top>50</top><width>236</width><height>132</height>
+                        <left>300</left><top>50</top><width>244</width><height>132</height>
                         <font>silo_row</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>292</left><top>218</top><width>236</width><height>32</height>
+                        <left>300</left><top>218</top><width>244</width><height>32</height>
                         <font>silo_badge</font>
                         <textcolor>99EDEDED</textcolor>
                         <label>[UPPERCASE]$VAR[SiloCardCount][/UPPERCASE]</label>
@@ -1768,34 +1768,34 @@
                         <texture border="24" colordiffuse="FF1E2024">silo/card_landscape_mask.png</texture>
                     </control>
                     <control type="image">
-                        <left>160</left><top>53</top><width>124</width><height>186</height>
+                        <left>142</left><top>53</top><width>124</width><height>186</height>
                         <aspectratio>scale</aspectratio>
                         <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Property(silo.fan3)]</texture>
                         <animation effect="rotate" end="-7" center="auto" time="0" condition="true">Conditional</animation>
                         <visible>!String.IsEmpty(ListItem.Property(silo.fan3))</visible>
                     </control>
                     <control type="image">
-                        <left>36</left><top>53</top><width>124</width><height>186</height>
+                        <left>28</left><top>53</top><width>124</width><height>186</height>
                         <aspectratio>scale</aspectratio>
                         <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Property(silo.fan1)]</texture>
                         <animation effect="rotate" end="8" center="auto" time="0" condition="true">Conditional</animation>
                         <visible>!String.IsEmpty(ListItem.Property(silo.fan1))</visible>
                     </control>
                     <control type="image">
-                        <left>98</left><top>53</top><width>124</width><height>186</height>
+                        <left>85</left><top>53</top><width>124</width><height>186</height>
                         <aspectratio>scale</aspectratio>
                         <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Property(silo.fan2)]</texture>
                         <animation effect="rotate" end="1" center="auto" time="0" condition="true">Conditional</animation>
                         <visible>!String.IsEmpty(ListItem.Property(silo.fan2))</visible>
                     </control>
                     <control type="textbox">
-                        <left>292</left><top>50</top><width>236</width><height>132</height>
+                        <left>300</left><top>50</top><width>244</width><height>132</height>
                         <font>silo_row</font>
                         <textcolor>FFEDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>292</left><top>218</top><width>236</width><height>32</height>
+                        <left>300</left><top>218</top><width>244</width><height>32</height>
                         <font>silo_badge</font>
                         <textcolor>99EDEDED</textcolor>
                         <label>[UPPERCASE]$VAR[SiloCardCount][/UPPERCASE]</label>
@@ -1866,7 +1866,7 @@
                         <left>412</left><top>14</top>
                         <width>1100</width><height>40</height>
                         <font>silo_meta</font>
-                        <textcolor>66EDEDED</textcolor>
+                        <textcolor>99EDEDED</textcolor>
                         <label>$VAR[SiloBrowseEpisodeTitle]</label>
                     </control>
                     <control type="label">
@@ -2039,14 +2039,14 @@
                     <left>28</left><width>816</width><height>80</height>
                     <aligny>center</aligny>
                     <font>silo_meta</font>
-                    <textcolor>66EDEDED</textcolor>
+                    <textcolor>99EDEDED</textcolor>
                     <label>$VAR[SiloVideoTitle]</label>
                 </control>
                 <control type="label">
                     <left>856</left><width>140</width><height>80</height>
                     <align>right</align><aligny>center</aligny>
                     <font>silo_detail</font>
-                    <textcolor>4AEDEDED</textcolor>
+                    <textcolor>80EDEDED</textcolor>
                     <label>$INFO[ListItem.Duration]</label>
                 </control>
                 <control type="group">
