@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import GRID_POSTER, REQUEST_BROWSE  # noqa: E402
-from skyline_common import ROOT, TEXT, TAB_DIM, GRID_BACKDROP, empty_message, spinner, write_section  # noqa: E402
+from skyline_common import ROOT, TEXT, TAB_DIM, GRID_BACKDROP, count_variable, empty_or_problem, spinner, write_section  # noqa: E402
 
 GRID = 50
 MOVIES, SERIES = 70, 71
@@ -94,7 +94,7 @@ def build():
         </control>
         <include content="SiloFrame">
             <param name="title">$INFO[Window(Home).Property(silo.rbrowse.title)]</param>
-            <param name="sub">$INFO[Container(%(grid)d).NumItems,, titles]</param>
+            <param name="sub">$VAR[SiloRequestCount]</param>
         </include>
         <control type="grouplist">
             <left>82</left><top>176</top><width>800</width><height>48</height>
@@ -114,7 +114,7 @@ def build():
     </controls>
 </window>
 ''' % {'loading': spinner('Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)' % (GRID, GRID), cy=560),
-       'empty': empty_message(82, 272, 1600, 'Nothing to show here', "Silo found no titles for this one: try again later.",
+       'empty': empty_or_problem(82, 272, 1600, 'Nothing to show here', "Silo found no titles for this one: try again later.",
                               '!Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)' % (GRID, GRID)),
        'backdrop': GRID_BACKDROP, 'window': REQUEST_BROWSE, 'grid': GRID, 'genre': GENRE, 'movies': MOVIES, 
        'path': PATH, 'clicks': CLICKS, 'cards': cards(GRID, item[0], item[1]),
@@ -125,7 +125,8 @@ START, END = '    <!-- Silo Skyline request browse (tools/build_requests.py) -->
 
 
 def add_variables():
-    write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), START, END, START + variables() + END, '</includes>')
+    write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), START, END, START + variables()
+                  + count_variable('SiloRequestCount', 'Container(%d).NumItems' % GRID, 'title') + END, '</includes>')
 
 
 if __name__ == '__main__':

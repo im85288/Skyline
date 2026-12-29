@@ -16,7 +16,7 @@
         </control>
         <include content="SiloFrame">
             <param name="title">$INFO[Window(Home).Property(silo.rbrowse.title)]</param>
-            <param name="sub">$INFO[Container(50).NumItems,, titles]</param>
+            <param name="sub">$VAR[SiloRequestCount]</param>
         </include>
         <control type="grouplist">
             <left>82</left><top>176</top><width>800</width><height>48</height>
@@ -80,7 +80,7 @@
         </control>
         <control type="group">
             <left>82</left><top>272</top>
-            <visible>!Container(50).IsUpdating + Integer.IsEqual(Container(50).NumItems,0)</visible>
+            <visible>[!Container(50).IsUpdating + Integer.IsEqual(Container(50).NumItems,0)] + String.IsEmpty(Window(Home).Property(silokodi.list.problem))</visible>
             <control type="label">
                 <width>1600</width><height>44</height>
                 <align>left</align>
@@ -94,6 +94,24 @@
                 <font>silo_detail</font>
                 <textcolor>99EDEDED</textcolor>
                 <label>Silo found no titles for this one: try again later.</label>
+            </control>
+        </control>
+        <control type="group">
+            <left>82</left><top>272</top>
+            <visible>[!Container(50).IsUpdating + Integer.IsEqual(Container(50).NumItems,0)] + !String.IsEmpty(Window(Home).Property(silokodi.list.problem))</visible>
+            <control type="label">
+                <width>1600</width><height>44</height>
+                <align>left</align>
+                <font>silo_meta</font>
+                <textcolor>FFEDEDED</textcolor>
+                <label>This list couldn't be loaded</label>
+            </control>
+            <control type="label">
+                <top>50</top><width>1600</width><height>40</height>
+                <align>left</align>
+                <font>silo_detail</font>
+                <textcolor>99EDEDED</textcolor>
+                <label>$INFO[Window(Home).Property(silokodi.list.problem)]</label>
             </control>
         </control>
     </controls>

@@ -27,6 +27,8 @@
     <onload condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEmpty(Skin.String(silo.sort.tvshows)) + !String.IsEqual(Skin.String(silo.sort.tvshows),title)">SetProperty(silo.browse.sort,$INFO[Skin.String(silo.sort.tvshows)],home)</onload>
     <onload condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + Skin.HasSetting(silo.sort.tvshows.desc)">SetProperty(silo.browse.order,descending,home)</onload>
     <onload condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !Skin.HasSetting(silo.sort.tvshows.desc)">SetProperty(silo.browse.order,ascending,home)</onload>
+    <onload condition="!String.IsEmpty(Window(Home).Property(silo.browse.recent))">SetProperty(silo.browse.sort,dateadded,home)</onload>
+    <onload condition="!String.IsEmpty(Window(Home).Property(silo.browse.recent))">SetProperty(silo.browse.order,descending,home)</onload>
     <onload condition="String.IsEqual(Window(Home).Property(silo.browse.type),watchlist) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">SetFocus(51)</onload>
     <onload condition="String.IsEqual(Window(Home).Property(silo.browse.type),favorites) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">SetFocus(52)</onload>
     <onload condition="String.IsEqual(Window(Home).Property(silo.browse.type),history) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">SetFocus(53)</onload>

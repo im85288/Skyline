@@ -195,6 +195,28 @@ def empty_message(x, y, width, heading, hint, visible, indent=8, align='left'):
     return out + '%s</control>' % pad
 
 
+# Why the list last asked of KodiConnectForSilo came back empty (Silo didn't answer, say); empty when it answered.
+LIST_PROBLEM = 'Window(Home).Property(silokodi.list.problem)'
+
+
+def empty_or_problem(x, y, width, heading, hint, visible, indent=8):
+    """empty_message for a list from KodiConnectForSilo: with no answer, what's wrong instead."""
+    return (empty_message(x, y, width, heading, hint, '[%s] + String.IsEmpty(%s)' % (visible, LIST_PROBLEM), indent)
+            + empty_message(x, y, width, "This list couldn't be loaded", '$INFO[%s]' % LIST_PROBLEM,
+                            '[%s] + !String.IsEmpty(%s)' % (visible, LIST_PROBLEM), indent))
+
+
+def count_values(number, thing, condition='', things=None):
+    """A variable's values for a count (an info label): '1 title', '12 titles'."""
+    one = ' + '.join(c for c in (condition, 'Integer.IsEqual(%s,1)' % number) if c)
+    return ('        <value condition="%s">1 %s</value>\n        <value%s>$INFO[%s,, %s]</value>\n'
+            % (one, thing, ' condition="%s"' % condition if condition else '', number, things or thing + 's'))
+
+
+def count_variable(name, number, thing):
+    return '    <variable name="%s">\n%s    </variable>\n' % (name, count_values(number, thing))
+
+
 def spinner(visible, cx=960, cy=540, caption='', indent=8, size=64):
     """A list still loading: Skyline's arc turning, centred on (cx, cy), with
     an optional line under it (silo_detail, HINT_DIM). One look on every page."""

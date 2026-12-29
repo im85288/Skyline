@@ -1321,7 +1321,7 @@ BROWSE_FRESH = 'SetProperty(silo.browse.fresh,1,home)'
 def browse_clear():
     """Every Browse list path (Kodi loads a hidden grid's path too)."""
     return (['ClearProperty(silo.browse.list.%s,home)' % key for key in PERSONAL_KEYS + COLLECTION_KEYS]
-            + ['ClearProperty(silo.browse.genre,home)'])
+            + ['ClearProperty(silo.browse.genre,home)', 'ClearProperty(silo.browse.recent,home)'])
 
 
 def collections_actions(path):
@@ -1341,14 +1341,13 @@ def section_actions(page, label, path):
     """What choosing one of a tab's sections does (sub_menus)."""
     if label in ('Browse', 'Recently Added'):
         # Silo's Browse: Silo Skyline's own grid (tools/build_library.py);
-        # Recently Added is the same grid sorted newest first (Browse's
-        # Sort remembers it).
+        # Recently Added is the same grid newest first, for this visit only
+        # (silo.browse.recent): the sort chosen in Browse stays as it is.
         kind = 'movies' if page == 'movies' else 'tvshows'
-        newest = (['Skin.SetString(silo.sort.%s,dateadded)' % kind, 'Skin.SetBool(silo.sort.%s.desc)' % kind]
-                  if label == 'Recently Added' else [])
-        return newest + (['SetProperty(silo.browse.type,%s,home)' % kind, 'ClearProperty(silo.browse.list,home)']
-                         + browse_clear()
-                         + ['SetProperty(silo.browse.path,videodb://%s/titles/,home)' % kind, BROWSE_FRESH, 'ActivateWindow(1191)'])
+        newest = ['SetProperty(silo.browse.recent,1,home)'] if label == 'Recently Added' else []
+        return (['SetProperty(silo.browse.type,%s,home)' % kind, 'ClearProperty(silo.browse.list,home)']
+                + browse_clear() + newest
+                + ['SetProperty(silo.browse.path,videodb://%s/titles/,home)' % kind, BROWSE_FRESH, 'ActivateWindow(1191)'])
     if label == 'Collections':
         # Silo's collections in Skyline's Browse window (OK opens details).
         return collections_actions(path)
@@ -1621,7 +1620,7 @@ def fan_row_card(focused, list_id_):
                                 <left>230</left><top>%(cy)d</top><width>184</width><height>30</height>
                                 <font>silo_badge</font>
                                 <textcolor>%(hint)s</textcolor>
-                                <label>[UPPERCASE]$INFO[ListItem.Property(silo.count),, titles][/UPPERCASE]</label>
+                                <label>[UPPERCASE]$VAR[SiloCardCount][/UPPERCASE]</label>
                             </control>
                         </control>
                         <control type="label">
@@ -2154,7 +2153,17 @@ def tv_hero():
     multiview = hero_pill(TV_MULTIVIEW, 'Multiview', 'silo/multiview.png', [(None, 'ActivateWindow(1179)')],
                           236, hero_pill_moves(TV_TAB, 'tv', 'SetFocus(%d)' % TV_SPORTS, 'noop', TV_TAB),
                           visible='!String.IsEmpty(Window(Home).Property(silokodi.mv.on))')
-    return '''
+    # Its rows couldn't be built (the playlist server away): from when they are, at the buttons' right.
+    stale = '''
+        <control type="label">
+            <right>%d</right><top>%d</top><width>560</width><height>56</height>
+            <align>right</align><aligny>center</aligny>
+            <font>silo_detail</font>
+            <textcolor>%s</textcolor>
+            <label>$INFO[Window(Home).Property(silokodi.tv.stale)]</label>
+            <visible>%s</visible>
+        </control>''' % (SAFE_X, 516, HINT_DIM, page_visible('tv'))
+    return stale + '''
         <!-- The TV page's Watch, Start over, Guide, Sports and Multiview (Up from its top row),
              shown (Multiview when the playlist server has it): 16 px under the description (424-500), 20 px above
              the row titles (592), where 540 left them touching. -->
@@ -2575,7 +2584,7 @@ def bar_down(indent='            '):
     """Down from the bar: the first row showing, on whichever page is shown
     (only one page's rows are ever visible), as Netflix's and Infuse's: the
     content first; a tab's sub menu is the other way (sub_menus)."""
-    return ''.join(first_visible('ondown', page_rows(index, range(1, min(lookahead(PAGES[index]), rows_of(PAGES[index])) + 1)), indent)
+    return '\n%s<ondown condition="Control.IsVisible(%d)">%d</ondown>' % (indent, SIGN_IN, SIGN_IN) + ''.join(first_visible('ondown', page_rows(index, range(1, min(lookahead(PAGES[index]), rows_of(PAGES[index])) + 1)), indent)
                    for index in range(len(PAGES)))
 
 
@@ -2703,7 +2712,8 @@ def build():
     tabs += icon_tab(9009, 'icons/settings.png', 'ActivateWindow(Settings)')
     # Estuary keeps the power menu on its home screen; this replaces it.
     tabs += icon_tab(9010, 'icons/power.png', 'ActivateWindow(ShutdownMenu)')
-    no_rows = 'String.IsEmpty(%s)' % prop('silo.home.count')
+    # Silo's pages only: the TV page's and Recents' rows are the add-on's own, signed in or not.
+    no_rows = 'String.IsEmpty(%s) + !%s + !%s' % (prop('silo.home.count'), page_visible('tv'), page_visible('recents'))
     return '''<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated by tools/build_home.py: edit that, not this. -->
 <window>
@@ -2980,8 +2990,8 @@ def build():
 ''' % {'hero_art': hero_art(), 'shade': bar_shade(), 'logo_more': LOGO_MORE, 'badges_up': PLOT_ROOM - LOGO_MORE, 'badges_top': BADGES_TOP, 'logo': hero_logo(), 'outline': BADGE_OUTLINE, 'x': SAFE_X, 'text': TEXT, 'meta': HERO_META, 'plot': PLOT, 'cast': CAST, 'rows_top': ROWS_TOP, 'rows_h': BAND_H, 'hero_room': HERO_ROOM,
        'row_overlap': ROW_PITCH - BAND_H,
        'empty_home': empty_message(SAFE_X, ROWS_TOP, 1600, '$VAR[SiloEmptyHome]', '$VAR[SiloEmptyHomeHint]',
-                                   '%s + [%s | %s]' % (no_rows, NO_ADDON, SIGNED_OUT)) + recents_empty(),
-       'loading_home': spinner('%s + !%s + !%s' % (no_rows, NO_ADDON, SIGNED_OUT), cy=ROWS_TOP + 160,
+                                   '%s + [%s | %s | %s]' % (no_rows, NO_ADDON, SIGNED_OUT, HOME_PROBLEM)) + sign_in(no_rows) + recents_empty(),
+       'loading_home': spinner('%s + !%s + !%s + !%s' % (no_rows, NO_ADDON, SIGNED_OUT, HOME_PROBLEM), cy=ROWS_TOP + 160,
                                caption='Loading Silo…'),
        'rows': rows, 'tabs_top': BAR_TOP + 2 - CHEVRON_ROOM, 'tabs_h': 60 + CHEVRON_ROOM, 'tabs': tabs,
        'sub_open': SUB_OPEN, 'sub_slide': SUB_SLIDE, 'sub_menus': sub_menus(),
@@ -3180,15 +3190,34 @@ CARDS = '''
 # silokodi.signed_in as soon as its service starts.
 NO_ADDON = '!System.AddonIsEnabled(plugin.video.kodiconnectforsilo)'
 SIGNED_OUT = 'String.IsEqual(Window(Home).Property(silokodi.signed_in),false)'
+# Silo hasn't answered since a start with no rows kept: why, asked again each minute.
+HOME_PROBLEM = '!String.IsEmpty(Window(Home).Property(silokodi.home.problem))'
+SIGN_IN = 9290  # the message's button
+
+
+def sign_in(no_rows):
+    """Under Home's message while signed out: Sign in, by Down from the bar (bar_down)."""
+    moves = '\n                        <onup>%d</onup><ondown>noop</ondown><onleft>noop</onleft><onright>noop</onright>' % 9002
+    button = hero_pill(SIGN_IN, 'Sign in', 'silo/menu_profile.png',
+                       [(None, 'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=signin)')], 200, moves)
+    return '''
+        <control type="group">
+            <left>%d</left><top>%d</top><width>200</width><height>56</height>
+            <visible>%s + !%s + %s</visible>%s
+        </control>''' % (SAFE_X, ROWS_TOP + 112, no_rows, NO_ADDON, SIGNED_OUT, button)
+
+
 EMPTY_HOME = '''    <variable name="SiloEmptyHome">
         <value condition="%(no_addon)s">Nothing to show yet</value>
-        <value>Not signed in to Silo</value>
+        <value condition="%(signed_out)s">Not signed in to Silo</value>
+        <value>Nothing to show yet</value>
     </variable>
     <variable name="SiloEmptyHomeHint">
         <value condition="%(no_addon)s">Install KodiConnectForSilo and sign in to Silo to fill this screen.</value>
-        <value>Sign in to Silo in KodiConnectForSilo to fill this screen.</value>
+        <value condition="%(signed_out)s">Sign in to see your films and shows here.</value>
+        <value>$INFO[Window(Home).Property(silokodi.home.problem)] Trying again every minute.</value>
     </variable>
-''' % {'no_addon': NO_ADDON}
+''' % {'no_addon': NO_ADDON, 'signed_out': SIGNED_OUT}
 
 
 # A title's place in a chart row's first ten (KodiConnectForSilo's place: any

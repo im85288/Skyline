@@ -13,7 +13,7 @@
         </control>
         <include content="SiloFrame">
             <param name="title">$LOCALIZE[1036]</param>
-            <param name="sub">$INFO[Container.NumItems,, items]</param>
+            <param name="sub">$VAR[SiloFavouritesCount]</param>
         </include>
         <control type="panel" id="50">
             <left>82</left><top>200</top><width>1756</width><height>880</height>

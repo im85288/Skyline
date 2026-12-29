@@ -773,8 +773,10 @@
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.fx.8.home))</visible>
                 </item>
                 <item>
-                    <label>No fixtures: add your teams in KodiConnectForSilo's Live TV settings</label>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.none.fx)]</label>
                     <property name="empty">1</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.none.pick))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=sports_team)</onclick>
+                    <onclick condition="String.IsEmpty(Window(Home).Property(silokodi.hub.none.pick))">noop</onclick>
                     <visible>String.IsEmpty(Window(Home).Property(silokodi.hub.fx.1.home))</visible>
                 </item>
                 </content>
@@ -1715,8 +1717,10 @@
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.result.60.home))</visible>
                 </item>
                 <item>
-                    <label>No results: add your teams in KodiConnectForSilo's Live TV settings</label>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.none.result)]</label>
                     <property name="empty">1</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.none.pick))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=sports_team)</onclick>
+                    <onclick condition="String.IsEmpty(Window(Home).Property(silokodi.hub.none.pick))">noop</onclick>
                     <visible>String.IsEmpty(Window(Home).Property(silokodi.hub.result.1.home))</visible>
                 </item>
                 </content>
@@ -2187,8 +2191,10 @@
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.hub.table.24.name))</visible>
                 </item>
                 <item>
-                    <label>No table for your team's league</label>
+                    <label>$INFO[Window(Home).Property(silokodi.hub.none.table)]</label>
                     <property name="empty">1</property>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(silokodi.hub.none.pick))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=sports_team)</onclick>
+                    <onclick condition="String.IsEmpty(Window(Home).Property(silokodi.hub.none.pick))">noop</onclick>
                     <visible>String.IsEmpty(Window(Home).Property(silokodi.hub.table.1.name))</visible>
                 </item>
                 </content>

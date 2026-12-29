@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_library import card, COLS, ITEM_H, ITEM_W  # noqa: E402
-from skyline_common import HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, empty_message, spinner, write_section  # noqa: E402
+from skyline_common import HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, count_variable, empty_message, empty_or_problem, spinner, write_section  # noqa: E402
 
 WINDOW_ID = 1195
 PILLS_ID, GRID_ID = 5300, 5301
@@ -117,6 +117,7 @@ def variables():
             '    <variable name="SiloPersonLoading">\n'
             '        <value condition="%(missing)s">Looking for their other titles…</value>\n'
             '    </variable>\n') % {'kind': KIND, 'can_missing': CAN_LIST_MISSING, 'missing': MISSING}
+    out += count_variable('SiloPersonCount', 'Container(%d).NumItems' % GRID_ID, 'title')
     return out + '    <!-- end Silo Skyline person -->\n'
 
 
@@ -177,7 +178,7 @@ def build():
                     <aligny>center</aligny>
                     <font>silo_detail</font>
                     <textcolor>%(hint)s</textcolor>
-                    <label>$INFO[Container(%(grid)d).NumItems,, titles]</label>
+                    <label>$VAR[SiloPersonCount]</label>
                     <visible>!Container(%(grid)d).IsUpdating + Integer.IsGreater(Container(%(grid)d).NumItems,0)</visible>
                 </control>
             </control>
@@ -222,7 +223,7 @@ def build():
                                       "Everything they're best known for is already on your server.",
                                       '%s + !Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)'
                                       % (MISSING, GRID_ID, GRID_ID), indent=12),
-       'empty': empty_message(X, GRID_TOP, 1600, '$VAR[SiloPersonEmpty]', '$VAR[SiloPersonEmptyHint]',
+       'empty': empty_or_problem(X, GRID_TOP, 1600, '$VAR[SiloPersonEmpty]', '$VAR[SiloPersonEmptyHint]',
                               '!%s + !Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)'
                               % (MISSING, GRID_ID, GRID_ID), indent=12),
        'gx': X - 6, 'gtop': GRID_TOP, 'gw': COLS * ITEM_W, 'gh': 1080 - GRID_TOP + LIFT,

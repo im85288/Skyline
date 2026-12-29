@@ -24,7 +24,7 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import HINT_DIM, art_badge_variables, focus_sheen, focus_zoom, rating_marks, title_art, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, empty_message, spinner, write_section  # noqa: E402
+from skyline_common import HINT_DIM, LIST_PROBLEM, art_badge_variables, focus_sheen, focus_zoom, rating_marks, title_art, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, count_values, count_variable, empty_message, empty_or_problem, spinner, write_section  # noqa: E402
 
 WINDOW_ID = 1191
 TYPE = 'Window(Home).Property(silo.browse.type)'
@@ -66,6 +66,10 @@ SORTS = [('Title', 'title', False, ('movies', 'tvshows'), ('A–Z', 'Z–A')),
          ('Runtime', 'runtime', True, ('movies',), ('Shortest', 'Longest')),
          ('Resolution', 'videoresolution', True, ('movies',), ('Lowest', 'Highest'))]
 KINDS = ('movies', 'tvshows')
+# Opened by Recently Added (build_home.py section_actions): newest first and named so, this visit only.
+# The kind's own sort (Skin.String(silo.sort.<kind>)) stays as chosen until another is chosen here.
+RECENT = 'Window(Home).Property(silo.browse.recent)'
+DESCENDING = 'String.IsEqual(%s,descending)' % SORT_ORDER
 # Title sorts by the library's sort title: "A Film" under F, as in Kodi's own lists
 # (Kodi's title sort sets only "The" aside).
 KODI_SORT = {'title': 'sorttitle'}
@@ -366,6 +370,7 @@ def library_letters():
         this = '%s + String.IsEqual(%s,%s)' % (other, TYPE, kind)
         clicks += [(this, 'Skin.SetString(silo.sort.%s,title)' % kind), (this, 'Skin.Reset(silo.sort.%s.desc)' % kind)]
     clicks += [(other, action) for action in (
+        'ClearProperty(silo.browse.recent,home)',
         'SetProperty(silo.browse.jump,$INFO[ListItem.Label],home)', 'SetProperty(silo.browse.order,ascending,home)',
         'SetProperty(silo.browse.sort,%s,home)' % KODI_SORT['title'], 'SetProperty(silo.browse.resort,1,home)')]
     clicks += [('Control.IsVisible(%d) + !String.IsEqual(%s,%s)' % (i, SORT_BY, KODI_SORT['title']), 'SetFocus(%d)' % i) for i in views]
@@ -406,10 +411,9 @@ def panel(control_id, content, right, visible, up='noop', hero=False, left='<onl
                'card_focused': card(True, control_id, (HERO_POSTER_W, HERO_POSTER_H))} if hero else {}))
 
 
-def sort_current(kind, value):
-    """The kind's sort is value (none chosen yet reads as Title)."""
-    current = 'String.IsEqual(Skin.String(silo.sort.%s),%s)' % (kind, value)
-    return '[%s | String.IsEmpty(Skin.String(silo.sort.%s))]' % (current, kind) if value == 'title' else current
+def sort_current(value):
+    """The list is sorted by value now (SORT_BY: the kind's chosen sort, or Recently Added's)."""
+    return 'String.IsEqual(%s,%s)' % (SORT_BY, KODI_SORT.get(value, value))
 
 
 def sort_controls():
@@ -421,18 +425,19 @@ def sort_controls():
         clicks = []
         for kind in kinds:
             this = 'String.IsEqual(%s,%s)' % (TYPE, kind)
-            same, other = '%s + %s' % (this, sort_current(kind, value)), '%s + !%s' % (this, sort_current(kind, value))
-            desc_now = 'Skin.HasSetting(silo.sort.%s.desc)' % kind
+            same, other = '%s + %s' % (this, sort_current(value)), '%s + !%s' % (this, sort_current(value))
             # The same sort again flips it. Kodi checks every condition of a
             # click before it runs any of its actions, so all of them see the
             # old sort, whatever their order.
-            clicks += [(same + ' + ' + desc_now, 'SetProperty(silo.browse.order,ascending,home)'),
-                       (same + ' + !' + desc_now, 'SetProperty(silo.browse.order,descending,home)'),
-                       (same, 'Skin.ToggleSetting(silo.sort.%s.desc)' % kind),
+            clicks += [(same + ' + ' + DESCENDING, 'Skin.Reset(silo.sort.%s.desc)' % kind),
+                       (same + ' + !' + DESCENDING, 'Skin.SetBool(silo.sort.%s.desc)' % kind),
+                       (same + ' + ' + DESCENDING, 'SetProperty(silo.browse.order,ascending,home)'),
+                       (same + ' + !' + DESCENDING, 'SetProperty(silo.browse.order,descending,home)'),
                        (other, ('Skin.SetBool(silo.sort.%s.desc)' if desc else 'Skin.Reset(silo.sort.%s.desc)') % kind),
                        (other, 'SetProperty(silo.browse.order,%s,home)' % ('descending' if desc else 'ascending')),
                        (other, 'SetProperty(silo.browse.sort,%s,home)' % KODI_SORT.get(value, value)),
-                       (other, 'Skin.SetString(silo.sort.%s,%s)' % (kind, value))]
+                       (this, 'Skin.SetString(silo.sort.%s,%s)' % (kind, value))]
+        clicks.append((None, 'ClearProperty(silo.browse.recent,home)'))  # a sort chosen: plain Browse from here
         # Back to the grid's top, and again once the re-sorted list is in
         # (the silo_sort_top timer): Kodi reselects the title that was selected.
         clicks += focus_view('SetFocus(%d,0,absolute)')
@@ -442,17 +447,13 @@ def sort_controls():
                     <label>%s</label>
                     <property name="sort">%s</property>%s
                     <visible>%s</visible>
-                </item>''' % (label, value, ''.join(
+                </item>''' % (label, KODI_SORT.get(value, value), ''.join(
             '\n                    <onclick%s>%s</onclick>' % (' condition="%s"' % c if c else '', a) for c, a in clicks),
             ' | '.join('String.IsEqual(%s,%s)' % (TYPE, kind) for kind in kinds))
     def row(focused):
         # The chosen sort's row has Silo's tick, and its direction (a word and
-        # an arrow) on the right. A condition compares with another info label
-        # as it is; none chosen yet means Title.
-        chosen = '[%s]' % ' | '.join(
-            '[String.IsEqual(%s,%s) + [String.IsEqual(ListItem.Property(sort),Skin.String(silo.sort.%s)) | '
-            '[String.IsEqual(ListItem.Property(sort),title) + String.IsEmpty(Skin.String(silo.sort.%s))]]]'
-            % (TYPE, kind, kind, kind) for kind in KINDS)
+        # an arrow) on the right. A condition compares with another info label as it is.
+        chosen = 'String.IsEqual(ListItem.Property(sort),%s)' % SORT_BY
         # The focused row is black on the white pill only while the list has
         # focus: with the Sort button focused it is drawn as the others.
         lit = 'Control.HasFocus(%d)' % SORT_LIST_ID
@@ -502,7 +503,7 @@ def sort_controls():
     for kind in ('movies', 'tvshows'):
         offered = [value for _, value, _, kinds, _ in SORTS if kind in kinds]
         for index, value in enumerate(offered):
-            condition = 'String.IsEqual(%s,%s) + %s' % (TYPE, kind, sort_current(kind, value))
+            condition = 'String.IsEqual(%s,%s) + %s' % (TYPE, kind, sort_current(value))
             open_list += '            <onclick condition="%s">SetFocus(%d,%d,absolute)</onclick>\n' % (condition, SORT_LIST_ID, index)
     open_list += down_to_titles()
     # The card fits the kind's sorts (Series has fewer than Movies).
@@ -946,9 +947,22 @@ EMPTY_NOTE = ('Nothing here yet', 'Add titles from Silo and they appear here.')
 def empty_note(key, list_id):
     """Shown when a personal list has nothing in it."""
     heading, hint = EMPTY_NOTES.get(key, EMPTY_NOTE)
-    return empty_message(SAFE_X, GRID_TOP + 20, 1920 - 2 * SAFE_X, heading, hint,
+    # The box sets are Kodi's own list; the others KodiConnectForSilo asks Silo for.
+    message = empty_message if key == 'boxsets' else empty_or_problem
+    return message(SAFE_X, GRID_TOP + 20, 1920 - 2 * SAFE_X, heading, hint,
                          '%s + !Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)'
                          % (is_list(key), list_id, list_id)) + '\n'
+
+
+def silo_list_empty():
+    """Shown when Silo's collections, or one collection's titles, aren't there: none, or no answer."""
+    return ''.join(empty_or_problem(SAFE_X, top, 1920 - 2 * SAFE_X, heading, '',
+                                    '%s + !Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)'
+                                    % (is_list(key), list_id, list_id)) + '\n'
+                   for key, list_id, top, heading in (
+                       ('collections', FANS_ID, GRID_TOP + 20, 'No collections yet'),
+                       # Its titles start under its hero.
+                       ('collection', COLLECTION_ID, GRID_TOP + COLLECTION_HERO_DROP + 20, 'Nothing in this collection')))
 
 
 def browse_empty():
@@ -1061,7 +1075,7 @@ def collection_hero(is_one):
                 <left>%(x)d</left><top>382</top><width>1200</width><height>40</height>
                 <font>silo_meta</font>
                 <textcolor>%(dim)s</textcolor>
-                <label>$INFO[Container(%(grid)d).NumItems,, titles]</label>
+                <label>$VAR[SiloCollectionCount]</label>
                 <visible>%(in)s</visible>
             </control>
             <control type="group">
@@ -1208,6 +1222,10 @@ def build():
                          'SetProperty(silo.browse.order,ascending,home)</onload>\n'
                          % (TYPE, kind, KODI_SORT['title'], TYPE, kind, kind, kind, kind, TYPE, kind, kind, TYPE, kind, kind)
                          for kind in ('movies', 'tvshows'))
+                 # Recently Added's own, over the kind's chosen sort.
+                 + '    <onload condition="!String.IsEmpty(%s)">SetProperty(silo.browse.sort,dateadded,home)</onload>\n'
+                 '    <onload condition="!String.IsEmpty(%s)">SetProperty(silo.browse.order,descending,home)</onload>\n'
+                 % (RECENT, RECENT)
                  + ''.join('    <onload condition="%s">SetFocus(%d)</onload>\n' % (is_list(key), list_id)
                          for key, (_, list_id) in PERSONAL.items())
                  + '    <onload condition="%s">SetFocus(%d)</onload>\n' % (is_list('collections'), FANS_ID)
@@ -1232,7 +1250,7 @@ def build():
                                  '</content>' % (BY_TITLE if key == 'boxsets' else '', key),
                                  to_letters(AZ_ID, LETTER_AT) if key == 'boxsets' else 'noop', is_list(key))
                            + empty_note(key, list_id) for key, (_, list_id) in PERSONAL.items())
-                 + browse_empty() + collection_controls()})
+                 + browse_empty() + silo_list_empty() + collection_controls()})
 
 
 VARIABLES = '''
@@ -1242,17 +1260,16 @@ VARIABLES = '''
         <value condition="String.IsEqual(%(type)s,genres)">Genres</value>
         <value condition="!String.IsEmpty(%(genre)s)">$INFO[%(genre)s]</value>
         <value condition="String.IsEqual(%(type)s,collection)">$INFO[Window(Home).Property(silo.browse.title)]</value>
+        <value condition="String.IsEqual(%(type)s,tvshows) + !String.IsEmpty(%(recent)s)">Recently Added Shows</value>
         <value condition="String.IsEqual(%(type)s,tvshows)">Shows</value>
+        <value condition="!String.IsEmpty(%(recent)s)">Recently Added Movies</value>
         <value>Movies</value>
     </variable>
     <variable name="SiloLibrarySub">
-%(subs)s        <value condition="String.IsEqual(%(type)s,collections)">$INFO[Container(56).NumItems,, collections]</value>
-        <value condition="String.IsEqual(%(type)s,genres)">$INFO[Container(%(genres)d).NumItems,, genres]</value>
-        <value condition="String.IsEqual(%(type)s,collection) + !%(in)s"></value>
-        <value condition="String.IsEqual(%(type)s,collection)">$INFO[Container(55).NumItems,, titles]</value>
-%(view_subs)s        <value>$INFO[Container(%(grid)d).NumItems,, titles]</value>
-    </variable>
-    <variable name="SiloSortLabel">
+%(subs)s        <value condition="String.IsEqual(%(type)s,collections) + !String.IsEmpty(%(problem)s) + Integer.IsEqual(Container(%(fans)d).NumItems,0)"></value>
+%(collections_sub)s%(genres_sub)s        <value condition="String.IsEqual(%(type)s,collection) + !%(in)s"></value>
+%(collection_sub)s%(view_subs)s    </variable>
+%(collection_count)s    <variable name="SiloSortLabel">
 %(label_values)s        <value>Title</value>
     </variable>
     <variable name="SiloSortDirection">
@@ -1275,28 +1292,31 @@ VARIABLES = '''
 %(view_labels)s        <value>Grid</value>
     </variable>
     <!-- end Silo Skyline library -->
-''' % {'hint': HINT_DIM, 'type': TYPE, 'grid': GRID_ID, 'genre': GENRE, 'genres': GENRES_ID, 'in': COLLECTION_IN,
-       'view_subs': ''.join('        <value condition="%s">$INFO[Container(%d).NumItems,, titles]</value>\n'
-                            % (view_is(v), ctrl) for _, v, ctrl in VIEWS[1:]),
+''' % {'hint': HINT_DIM, 'type': TYPE, 'grid': GRID_ID, 'genre': GENRE, 'in': COLLECTION_IN,
+       'recent': RECENT,
+       'problem': LIST_PROBLEM, 'fans': FANS_ID,
+       'collections_sub': count_values('Container(%d).NumItems' % FANS_ID, 'collection', 'String.IsEqual(%s,collections)' % TYPE),
+       'genres_sub': count_values('Container(%d).NumItems' % GENRES_ID, 'genre', 'String.IsEqual(%s,genres)' % TYPE),
+       'collection_sub': count_values('Container(%d).NumItems' % COLLECTION_ID, 'title', 'String.IsEqual(%s,collection)' % TYPE),
+       'collection_count': count_variable('SiloCollectionCount', 'Container(%d).NumItems' % COLLECTION_ID, 'title'),
+       'view_subs': ''.join(count_values('Container(%d).NumItems' % ctrl, 'title', view_is(v)) for _, v, ctrl in VIEWS[1:])
+       + count_values('Container(%d).NumItems' % GRID_ID, 'title'),
        # The hero and list views draw the backdrop themselves.
        'view_labels': ''.join('        <value condition="%s">%s</value>\n' % (view_is(v), label)
                               for label, v, _ in VIEWS[1:]),
        'view_fanarts': ''.join('        <value condition="%s"></value>\n' % view_is(v) for _, v, _ in VIEWS[1:]),
        'personal': ''.join('        <value condition="%s">%s</value>\n' % (is_list(key), title)
                            for key, (title, _) in PERSONAL.items()),
-       'subs': ''.join('        <value condition="%s + Integer.IsGreater(Container(%d).NumItems,0)">'
-                       '$INFO[Container(%d).NumItems,, %s]</value>\n        <value condition="%s"></value>\n'
-                       % (is_list(key), list_id, list_id, 'box sets' if key == 'boxsets' else 'titles', is_list(key))
+       'subs': ''.join(count_values('Container(%d).NumItems' % list_id, 'box set' if key == 'boxsets' else 'title',
+                                    '%s + Integer.IsGreater(Container(%d).NumItems,0)' % (is_list(key), list_id))
+                       + '        <value condition="%s"></value>\n' % is_list(key)
                        for key, (_, list_id) in PERSONAL.items()),
-       'label_values': ''.join('        <value condition="String.IsEqual(%s,%s) + String.IsEqual(Skin.String(silo.sort.%s),%s)">'
-                               '%s</value>\n' % (TYPE, kind, kind, value, label)
-                               for kind in KINDS for label, value, _, kinds, _ in SORTS if kind in kinds),
-       'arrow_values': ''.join('        <value condition="String.IsEqual(%s,%s) + Skin.HasSetting(silo.sort.%s.desc)">'
-                               'silo/arrow_down.png</value>\n' % (TYPE, kind, kind) for kind in KINDS),
-       'direction_values': ''.join(
-           '        <value condition="String.IsEqual(%s,%s) + %s + %sSkin.HasSetting(silo.sort.%s.desc)">%s</value>\n'
-           % (TYPE, kind, sort_current(kind, value), '' if down else '!', kind, words[down])
-           for kind in KINDS for _, value, _, kinds, words in SORTS if kind in kinds for down in (0, 1)),
+       'label_values': ''.join('        <value condition="%s">%s</value>\n' % (sort_current(value), label)
+                               for label, value, _, _, _ in SORTS if value != 'title'),
+       'arrow_values': '        <value condition="%s">silo/arrow_down.png</value>\n' % DESCENDING,
+       'direction_values': ''.join('        <value condition="%s + %s%s">%s</value>\n'
+                                   % (sort_current(value), '' if down else '!', DESCENDING, words[down])
+                                   for _, value, _, _, words in SORTS for down in (0, 1)),
        'pill': SORT_ID,
        'fanarts': ''.join('        <value condition="%s">$INFO[Container(%d).ListItem.Art(fanart)]</value>\n'
                           % (is_list(key), list_id) for key, (_, list_id) in PERSONAL.items())}

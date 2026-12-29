@@ -21,7 +21,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import outlined_badge, HINT_DIM, art_badge_variables, rating_marks, title_art, focus_sheen, focus_zoom, watched_disc, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
+from skyline_common import outlined_badge, HINT_DIM, art_badge_variables, rating_marks, title_art, focus_sheen, focus_zoom, watched_disc, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, count_values, count_variable, write_section  # noqa: E402
 
 # An add-on's videos (content videos) get the poster grid too, and its views.
 GRID = ('Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets) | Container.Content(seasons)'
@@ -188,7 +188,7 @@ def fan_card(focused, view_id):
                         <left>%(tx)d</left><top>%(cy)d</top><width>%(tw)d</width><height>32</height>
                         <font>silo_badge</font>
                         <textcolor>%(hint)s</textcolor>
-                        <label>[UPPERCASE]$INFO[ListItem.Property(silo.count),, titles][/UPPERCASE]</label>
+                        <label>[UPPERCASE]$VAR[SiloCardCount][/UPPERCASE]</label>
                     </control>
                 </control>''' % {'hint': HINT_DIM, 'zoom': zoom, 'w': FAN_W, 'h': FAN_H, 'minis': minis, 'tx': 292, 'ty': 50,
                                  'tw': FAN_W - 292 - 20, 'cy': FAN_H - 62, 'text': TEXT}
@@ -1069,14 +1069,10 @@ VARIABLES = '''
         <value>$INFO[ListItem.Art(tvshow.fanart)]</value>
     </variable>
     <variable name="SiloBrowseFacts">
-        <value condition="$EXP[SiloBrowseAddonVideos] + Integer.IsGreater(Container.NumItems,0)">$INFO[Container.NumItems,, videos]</value>
-        <!-- Another add-on's folder: what's in it, not Silo's library. -->
+%(videos_facts)s        <!-- Another add-on's folder: what's in it, not Silo's library. -->
         <value condition="String.StartsWith(Container.FolderPath,plugin://) + !String.StartsWith(Container.FolderPath,plugin://plugin.video.kodiconnectforsilo) + Integer.IsEqual(Container.NumItems,1)">1 item</value>
         <value condition="String.StartsWith(Container.FolderPath,plugin://) + !String.StartsWith(Container.FolderPath,plugin://plugin.video.kodiconnectforsilo)">$INFO[Container.NumItems,, items]</value>
-        <value condition="Integer.IsGreater(Container.NumItems,0) + [$EXP[SiloBrowseGrid] | $EXP[SiloBrowseEpisodes]]">$INFO[Container.NumItems,, titles]</value>
-        <value condition="$EXP[SiloBrowseFans]">$INFO[Container.NumItems,, collections]</value>
-        <value condition="$EXP[SiloBrowseChips]">$INFO[Container.NumItems,, genres]</value>
-        <value>$INFO[Window(Home).Property(silo.library.facts)]</value>
+%(kinds_facts)s        <value>$INFO[Window(Home).Property(silo.library.facts)]</value>
     </variable>
     <variable name="SiloBrowseTitle">
         <value condition="String.IsEqual(Container.FolderPath,plugin://plugin.video.kodiconnectforsilo/)">KodiConnectForSilo</value>
@@ -1099,9 +1095,10 @@ VARIABLES = '''
         <value condition="Container.Content(seasons) + String.StartsWith(ListItem.Label,*)">All episodes</value>
         <value>$INFO[ListItem.Label]</value>
     </variable>
-    <variable name="SiloBrowseSub">
-        <value condition="!String.IsEmpty(ListItem.Property(silo.count))">$INFO[ListItem.Property(silo.count),, titles]</value>
-        <value condition="Container.Content(seasons) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0)">$INFO[ListItem.Property(TotalEpisodes),, episodes]</value>
+    <!-- A collection card's count, and Favourites'. -->
+%(count_variables)s    <variable name="SiloBrowseSub">
+        <value condition="!String.IsEmpty(ListItem.Property(silo.count))">$VAR[SiloCardCount]</value>
+%(episodes_sub)s        <value condition="Container.Content(tvshows) + Integer.IsEqual(ListItem.Property(TotalSeasons),1)">$INFO[ListItem.Year,, · ]1 season</value>
         <value condition="Container.Content(tvshows) + Integer.IsGreater(ListItem.Property(TotalSeasons),0)">$INFO[ListItem.Year]$INFO[ListItem.Property(TotalSeasons), · , seasons]</value>
         <value>$INFO[ListItem.Year]</value>
     </variable>
@@ -1184,7 +1181,17 @@ VARIABLES = '''
         <value>$INFO[Container(%(video_view)d).ListItem.Plot]</value>
     </variable>
     <!-- end Silo Skyline browse -->
-''' % {'grid': GRID, 'episodes': EPISODES, 'fans': FANS, 'chips': CHIPS, 'hero_view': HERO_VIEW,
+''' % {
+    'videos_facts': count_values('Container.NumItems', 'video', '$EXP[SiloBrowseAddonVideos] + Integer.IsGreater(Container.NumItems,0)'),
+    'kinds_facts': count_values('Container.NumItems', 'title',
+                                'Integer.IsGreater(Container.NumItems,0) + [$EXP[SiloBrowseGrid] | $EXP[SiloBrowseEpisodes]]')
+    + count_values('Container.NumItems', 'collection', '$EXP[SiloBrowseFans]')
+    + count_values('Container.NumItems', 'genre', '$EXP[SiloBrowseChips]'),
+    'episodes_sub': count_values('ListItem.Property(TotalEpisodes)', 'episode',
+                                 'Container.Content(seasons) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0)'),
+    'count_variables': count_variable('SiloCardCount', 'ListItem.Property(silo.count)', 'title')
+    + count_variable('SiloFavouritesCount', 'Container.NumItems', 'item'),
+    'grid': GRID, 'episodes': EPISODES, 'fans': FANS, 'chips': CHIPS, 'hero_view': HERO_VIEW,
        'addon_videos': ADDON_VIDEOS, 'video_view': VIDEO_VIEW, 'addon_lists': ADDON_LISTS, 'extra_view': EXTRA_VIEW,
        'video_facts': video_facts(VIDEO_VIEW), 'extra_facts': video_facts(EXTRA_VIEW),
        'jump_arts': ''.join('        <value condition="Control.HasFocus(%d) + Control.IsVisible(%d)">'

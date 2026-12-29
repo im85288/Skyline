@@ -44,12 +44,23 @@ def prop(name):
     return P % name
 
 
-def items(kind, count, fields, empty=None, click=None, value=prop):
+# An empty list's OK while no team is chosen: the Your team button's own.
+CHOOSE = ('\n                    <onclick condition="!String.IsEmpty(%s)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=sports_team)</onclick>'
+          '\n                    <onclick condition="String.IsEmpty(%s)">noop</onclick>') % ((prop('none.pick'),) * 2)
+
+
+def nothing(name):
+    """What the team's list says while it's empty: why, from KodiConnectForSilo (sportshub.nothing_texts)."""
+    return '$INFO[%s]' % prop('none.' + name)
+
+
+def items(kind, count, fields, empty=None, click=None, value=prop, choose=False):
     """A list's static items from the published places, value('<kind>.N.<field>')
     (the hub's silokodi.hub.* unless told; the Sports page's and the match
     centre's too, build_sports.py), each while it has a value; with empty, a
     last one saying there are none: an empty list can't take focus (Left/Right
-    would leave nothing selected)."""
+    would leave nothing selected). choose: its OK chooses the team while none is
+    (KodiConnectForSilo's silokodi.hub.none.pick, and its words then say so)."""
     out = ''
     for n in range(1, count + 1):
         first = value('%s.%d.%s' % (kind, n, fields[0]))
@@ -67,9 +78,9 @@ def items(kind, count, fields, empty=None, click=None, value=prop):
         out += """
                 <item>
                     <label>%(empty)s</label>
-                    <property name="empty">1</property>
+                    <property name="empty">1</property>%(choose)s
                     <visible>String.IsEmpty(%(first)s)</visible>
-                </item>""" % {'empty': empty, 'first': value('%s.1.%s' % (kind, fields[0]))}
+                </item>""" % {'empty': empty, 'first': value('%s.1.%s' % (kind, fields[0])), 'choose': CHOOSE if choose else ''}
     return out
 
 
@@ -561,14 +572,14 @@ def build_hub():
                  live_layout, 'noop', FIXTURES_LIST)
         + list_xml(FIXTURES_LIST, 116, 104, items(
             'fx', FIXTURES, ('home', 'away', 'line', 'time', 'home_badge', 'away_badge', 'reminded', 'live'),
-            'No fixtures: add your teams in KodiConnectForSilo\'s Live TV settings', centre('fx')),
+            nothing('fx'), centre('fx'), choose=True),
             fixture_layout, LIVE_LIST, RESULTS_LIST)
         + list_xml(RESULTS_LIST, 116, 104, items(
             'result', RESULTS, ('home', 'away', 'date', 'competition', 'home_badge', 'away_badge', 'score', 'outcome'),
-            'No results: add your teams in KodiConnectForSilo\'s Live TV settings', centre('result')),
+            nothing('result'), centre('result'), choose=True),
             result_layout, FIXTURES_LIST, to_table())
         + list_xml(TABLE_LIST, 60, 56, items('table', TABLE, ('name', 'rank', 'badge', 'played', 'gd', 'points', 'mine'),
-                                         'No table for your team\'s league'),
+                                         nothing('table'), choose=True),
                    table_layout, RESULTS_LIST, HIGHLIGHTS_LIST)
         + list_xml(HIGHLIGHTS_LIST, 132, 120, items('hl', HIGHLIGHTS, ('title', 'sub', 'picture', 'percent'),
                                                'No highlights on BBC iPlayer yet', play('hl')),

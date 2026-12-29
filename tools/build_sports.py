@@ -34,7 +34,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_hub import DIM, FIXTURES, HIGHLIGHTS, HUB_ID, LIVE, OUTCOME, RESULTS, TABLE, items  # noqa: E402
+from build_hub import DIM, FIXTURES, HIGHLIGHTS, HUB_ID, LIVE, OUTCOME, RESULTS, TABLE, items, nothing  # noqa: E402
 from build_tv import LIVE_RED, UPCOMING_W, live_badge, sky_key, upcoming_badge  # noqa: E402
 from skyline_common import ROOT, SAFE_X, TEXT, clock, focus_sheen, focus_zoom, write_section  # noqa: E402
 
@@ -587,14 +587,14 @@ def page():
                      % (days, DAY_LIST, days, to_tabs))
         + row_list(FIXTURE_ROW, 3, items('fx', FIXTURES, (
             'home', 'away', 'top', 'foot', 'time', 'home_badge', 'away_badge', 'reminded', 'live'),
-            'No fixtures: add your teams in KodiConnectForSilo\'s Live TV settings', centre('fx'), value=n),
+            nothing('fx'), centre('fx'), value=n, choose=True),
             match_card('time', fixture_corner, 'top', 'foot'), row_moves)
         + row_list(RESULT_ROW, 4, items('result', RESULTS, (
             'home', 'away', 'line', 'score', 'home_badge', 'away_badge', 'outcome'),
-            'No results: add your teams in KodiConnectForSilo\'s Live TV settings', centre('result'), value=n),
+            nothing('result'), centre('result'), value=n, choose=True),
             match_card('score', result_corner), row_moves)
         + row_list(TABLE_ROW, 5, items('table', TABLE, ('name', 'rank', 'badge', 'played', 'gd', 'points', 'mine'),
-                                       'No table for your team\'s league', value=n),
+                                       nothing('table'), value=n, choose=True),
                    table_row, '<onup>%s</onup><onleft>noop</onleft><onright>noop</onright>' % to_tabs, 'vertical',
                    TABLE_W, 1000 - ROW_Y, (TABLE_W, 64))
         + row_list(HIGHLIGHT_ROW, 6, items('hl', HIGHLIGHTS, ('title', 'sub', 'picture', 'percent'),
@@ -622,7 +622,7 @@ def page():
             + sky_key('OK', 'Play', has(HIGHLIGHT_ROW) + ' + !' + item('empty'))
             + sky_key('Back', 'Close', 'true'))
     return PAGE_XML % {
-        'clock': clock(over_picture=False),
+        'nothing': n('none.team'), 'clock': clock(over_picture=False),
         'id': PAGE_ID, 'tabs_list': TABS_LIST, 'bg': BACKGROUND, 'x': SAFE_X, 'dim': DIM, 'text': TEXT,
         'known': known, 'days': days, 'day_list': DAY_LIST, 'first_day': n('day.first'),
         'home_colour': n('next.home_colour'), 'away_colour': n('next.away_colour'),
@@ -782,7 +782,7 @@ PAGE_XML = """<?xml version="1.0" encoding="UTF-8"?>
                 <left>%(x)d</left><top>200</top><width>900</width><height>140</height>
                 <font>silo_row</font>
                 <textcolor>%(dim)s</textcolor>
-                <label>Add your teams in KodiConnectForSilo's Live TV settings to see their next match, fixtures, results and table here.</label>
+                <label>$INFO[%(nothing)s]</label>
                 <visible>!%(known)s</visible>
             </control>
             <!-- The tabs, then the shown tab's cards. -->%(tabs)s

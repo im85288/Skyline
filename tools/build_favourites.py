@@ -80,7 +80,7 @@ def build():
         </control>
         <include content="SiloFrame">
             <param name="title">$LOCALIZE[1036]</param>
-            <param name="sub">$INFO[Container.NumItems,, items]</param>
+            <param name="sub">$VAR[SiloFavouritesCount]</param>
         </include>
         <control type="panel" id="%(list)d">
             <left>%(x)d</left><top>%(top)d</top><width>%(w)d</width><height>%(h)d</height>

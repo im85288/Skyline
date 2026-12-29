@@ -462,6 +462,14 @@
                 </control>
             </control>
         </control>
+        <control type="label">
+            <right>88</right><top>516</top><width>560</width><height>56</height>
+            <align>right</align><aligny>center</aligny>
+            <font>silo_detail</font>
+            <textcolor>99EDEDED</textcolor>
+            <label>$INFO[Window(Home).Property(silokodi.tv.stale)]</label>
+            <visible>String.IsEqual(Window(Home).Property(silo.page),tv)</visible>
+        </control>
         <!-- The TV page's Watch, Start over, Guide, Sports and Multiview (Up from its top row),
              shown (Multiview when the playlist server has it): 16 px under the description (424-500), 20 px above
              the row titles (592), where 540 left them touching. -->
@@ -7308,6 +7316,7 @@
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.list.collection,home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.list.genres,home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.genre,home)</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.recent,home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.list,$INFO[Window(Home).Property(silo.movies.collections)],home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.list.collections,$INFO[Window(Home).Property(silo.movies.collections)],home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.fresh,1,home)</onclick>
@@ -7323,6 +7332,7 @@
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.list.collection,home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.list.genres,home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.genre,home)</onclick>
+                    <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.recent,home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.title,$INFO[ListItem.Label],home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.list,$INFO[ListItem.FolderPath],home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.list.collection,$INFO[ListItem.FolderPath],home)</onclick>
@@ -7383,7 +7393,7 @@
                                 <left>230</left><top>180</top><width>184</width><height>30</height>
                                 <font>silo_badge</font>
                                 <textcolor>99EDEDED</textcolor>
-                                <label>[UPPERCASE]$INFO[ListItem.Property(silo.count),, titles][/UPPERCASE]</label>
+                                <label>[UPPERCASE]$VAR[SiloCardCount][/UPPERCASE]</label>
                             </control>
                         </control>
                         <control type="label">
@@ -7436,7 +7446,7 @@
                                 <left>230</left><top>180</top><width>184</width><height>30</height>
                                 <font>silo_badge</font>
                                 <textcolor>99EDEDED</textcolor>
-                                <label>[UPPERCASE]$INFO[ListItem.Property(silo.count),, titles][/UPPERCASE]</label>
+                                <label>[UPPERCASE]$VAR[SiloCardCount][/UPPERCASE]</label>
                             </control>
                         </control>
                         <control type="label">
@@ -7478,6 +7488,7 @@
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.list.collection,home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.list.genres,home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.genre,home)</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.recent,home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.list,$INFO[Window(Home).Property(silo.series.collections)],home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.list.collections,$INFO[Window(Home).Property(silo.series.collections)],home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.fresh,1,home)</onclick>
@@ -7493,6 +7504,7 @@
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.list.collection,home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.list.genres,home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.genre,home)</onclick>
+                    <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.recent,home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.title,$INFO[ListItem.Label],home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.list,$INFO[ListItem.FolderPath],home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.list.collection,$INFO[ListItem.FolderPath],home)</onclick>
@@ -7553,7 +7565,7 @@
                                 <left>230</left><top>180</top><width>184</width><height>30</height>
                                 <font>silo_badge</font>
                                 <textcolor>99EDEDED</textcolor>
-                                <label>[UPPERCASE]$INFO[ListItem.Property(silo.count),, titles][/UPPERCASE]</label>
+                                <label>[UPPERCASE]$VAR[SiloCardCount][/UPPERCASE]</label>
                             </control>
                         </control>
                         <control type="label">
@@ -7606,7 +7618,7 @@
                                 <left>230</left><top>180</top><width>184</width><height>30</height>
                                 <font>silo_badge</font>
                                 <textcolor>99EDEDED</textcolor>
-                                <label>[UPPERCASE]$INFO[ListItem.Property(silo.count),, titles][/UPPERCASE]</label>
+                                <label>[UPPERCASE]$VAR[SiloCardCount][/UPPERCASE]</label>
                             </control>
                         </control>
                         <control type="label">
@@ -7626,7 +7638,7 @@
         <!-- Before KodiConnectForSilo has published any rows: why, or a spinner while it loads. -->
         <control type="group">
             <left>88</left><top>592</top>
-            <visible>String.IsEmpty(Window(Home).Property(silo.home.count)) + [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) | String.IsEqual(Window(Home).Property(silokodi.signed_in),false)]</visible>
+            <visible>String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) | String.IsEqual(Window(Home).Property(silokodi.signed_in),false) | !String.IsEmpty(Window(Home).Property(silokodi.home.problem))]</visible>
             <control type="label">
                 <width>1600</width><height>44</height>
                 <align>left</align>
@@ -7641,6 +7653,47 @@
                 <textcolor>99EDEDED</textcolor>
                 <label>$VAR[SiloEmptyHomeHint]</label>
             </control>
+        </control>
+        <control type="group">
+            <left>88</left><top>704</top><width>200</width><height>56</height>
+            <visible>String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEqual(Window(Home).Property(silokodi.signed_in),false)</visible>
+                <control type="group">
+                    <width>200</width><height>56</height>
+                    <control type="button" id="9290">
+                        <width>200</width><height>56</height>
+                        <label />
+                        <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
+                        <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>
+                        <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=signin)</onclick>
+                        <onup>9002</onup><ondown>noop</ondown><onleft>noop</onleft><onright>noop</onright>
+                    </control>
+                    <control type="image">
+                        <left>26</left><top>15</top><width>26</width><height>26</height>
+                        <texture colordiffuse="SkylineFocusText">silo/menu_profile.png</texture>
+                        <visible>Control.HasFocus(9290)</visible>
+                    </control>
+                    <control type="image">
+                        <left>26</left><top>15</top><width>26</width><height>26</height>
+                        <texture colordiffuse="FFEDEDED">silo/menu_profile.png</texture>
+                        <visible>!Control.HasFocus(9290)</visible>
+                    </control>
+                    <control type="label">
+                        <left>66</left><width>120</width><height>56</height>
+                        <aligny>center</aligny>
+                        <font>silo_meta</font>
+                        <textcolor>SkylineFocusText</textcolor>
+                        <label>Sign in</label>
+                        <visible>Control.HasFocus(9290)</visible>
+                    </control>
+                    <control type="label">
+                        <left>66</left><width>120</width><height>56</height>
+                        <aligny>center</aligny>
+                        <font>silo_meta</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>Sign in</label>
+                        <visible>!Control.HasFocus(9290)</visible>
+                    </control>
+                </control>
         </control>
         <control type="group">
             <left>88</left><top>300</top>
@@ -7669,7 +7722,7 @@
             </control>
         </control>
         <control type="group">
-            <visible>String.IsEmpty(Window(Home).Property(silo.home.count)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEqual(Window(Home).Property(silokodi.signed_in),false)</visible>
+            <visible>String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEqual(Window(Home).Property(silokodi.signed_in),false) + String.IsEmpty(Window(Home).Property(silokodi.home.problem))</visible>
             <control type="image">
                 <left>928</left><top>720</top><width>64</width><height>64</height>
                 <texture colordiffuse="99EDEDED">silo/spinner_arc.png</texture>
@@ -7720,6 +7773,7 @@
             <!-- Centred however many custom items it holds. -->
             <align>center</align>
             <itemgap>8</itemgap>
+            <ondown condition="Control.IsVisible(9290)">9290</ondown>
             <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
             <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
             <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -7766,6 +7820,7 @@
                     <onclick>ActivateWindow(1190)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -7853,6 +7908,7 @@
                     <onclick>ClearProperty(silo.row,home)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -7942,6 +7998,7 @@
                     <onclick>ClearProperty(silo.row,home)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8022,6 +8079,7 @@
                     <onclick>ClearProperty(silo.row,home)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8110,6 +8168,7 @@
                     <onclick>ClearProperty(silo.row,home)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8198,6 +8257,7 @@
                     <onclick>ClearProperty(silo.row,home)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8278,6 +8338,7 @@
                     <onclick>ClearProperty(silo.row,home)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8358,6 +8419,7 @@
                     <onclick>RunPlugin(plugin://plugin.video.youtube/tv/)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8421,6 +8483,7 @@
                     <focusedcolor>SkylineFocusText</focusedcolor>
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus border="30" colordiffuse="$VAR[SiloCustomTab9031]">silo/pill.png</texturenofocus>
+                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8528,6 +8591,7 @@
                     <focusedcolor>SkylineFocusText</focusedcolor>
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus border="30" colordiffuse="$VAR[SiloCustomTab9032]">silo/pill.png</texturenofocus>
+                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8636,6 +8700,7 @@
                     <onclick>ActivateWindow(1185)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8712,6 +8777,7 @@
                     <onclick>ActivateWindow(1178)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8787,6 +8853,7 @@
                     <onclick>ActivateWindow(Settings)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -8862,6 +8929,7 @@
                     <onclick>ActivateWindow(ShutdownMenu)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <ondown condition="Control.IsVisible(9290)">9290</ondown>
                     <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                     <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                     <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
@@ -9020,6 +9088,7 @@
                         <onclick>ClearProperty(silo.browse.list.collection,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
                         <onclick>ClearProperty(silo.browse.genre,home)</onclick>
+                        <onclick>ClearProperty(silo.browse.recent,home)</onclick>
                         <onclick>SetProperty(silo.browse.path,videodb://movies/titles/,home)</onclick>
                         <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
@@ -9047,8 +9116,6 @@
                         <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                         <texturenofocus />
                         <onclick condition="VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv)">PlayerControl(Stop)</onclick>
-                        <onclick>Skin.SetString(silo.sort.movies,dateadded)</onclick>
-                        <onclick>Skin.SetBool(silo.sort.movies.desc)</onclick>
                         <onclick>SetProperty(silo.browse.type,movies,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.watchlist,home)</onclick>
@@ -9060,6 +9127,8 @@
                         <onclick>ClearProperty(silo.browse.list.collection,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
                         <onclick>ClearProperty(silo.browse.genre,home)</onclick>
+                        <onclick>ClearProperty(silo.browse.recent,home)</onclick>
+                        <onclick>SetProperty(silo.browse.recent,1,home)</onclick>
                         <onclick>SetProperty(silo.browse.path,videodb://movies/titles/,home)</onclick>
                         <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
@@ -9098,6 +9167,7 @@
                         <onclick>ClearProperty(silo.browse.list.collection,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
                         <onclick>ClearProperty(silo.browse.genre,home)</onclick>
+                        <onclick>ClearProperty(silo.browse.recent,home)</onclick>
                         <onclick>SetProperty(silo.browse.genrekind,movies,home)</onclick>
                         <onclick>SetProperty(silo.browse.list,videodb://movies/genres/,home)</onclick>
                         <onclick>SetProperty(silo.browse.list.genres,videodb://movies/genres/,home)</onclick>
@@ -9174,6 +9244,7 @@
                         <onclick>ClearProperty(silo.browse.list.collection,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
                         <onclick>ClearProperty(silo.browse.genre,home)</onclick>
+                        <onclick>ClearProperty(silo.browse.recent,home)</onclick>
                         <onclick>SetProperty(silo.browse.list,$INFO[Window(Home).Property(silo.movies.collections)],home)</onclick>
                         <onclick>SetProperty(silo.browse.list.collections,$INFO[Window(Home).Property(silo.movies.collections)],home)</onclick>
                         <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
@@ -9226,6 +9297,7 @@
                         <onclick>ClearProperty(silo.browse.list.collection,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
                         <onclick>ClearProperty(silo.browse.genre,home)</onclick>
+                        <onclick>ClearProperty(silo.browse.recent,home)</onclick>
                         <onclick>SetProperty(silo.browse.path,videodb://tvshows/titles/,home)</onclick>
                         <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
@@ -9253,8 +9325,6 @@
                         <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                         <texturenofocus />
                         <onclick condition="VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv)">PlayerControl(Stop)</onclick>
-                        <onclick>Skin.SetString(silo.sort.tvshows,dateadded)</onclick>
-                        <onclick>Skin.SetBool(silo.sort.tvshows.desc)</onclick>
                         <onclick>SetProperty(silo.browse.type,tvshows,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.watchlist,home)</onclick>
@@ -9266,6 +9336,8 @@
                         <onclick>ClearProperty(silo.browse.list.collection,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
                         <onclick>ClearProperty(silo.browse.genre,home)</onclick>
+                        <onclick>ClearProperty(silo.browse.recent,home)</onclick>
+                        <onclick>SetProperty(silo.browse.recent,1,home)</onclick>
                         <onclick>SetProperty(silo.browse.path,videodb://tvshows/titles/,home)</onclick>
                         <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
@@ -9304,6 +9376,7 @@
                         <onclick>ClearProperty(silo.browse.list.collection,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
                         <onclick>ClearProperty(silo.browse.genre,home)</onclick>
+                        <onclick>ClearProperty(silo.browse.recent,home)</onclick>
                         <onclick>SetProperty(silo.browse.genrekind,tvshows,home)</onclick>
                         <onclick>SetProperty(silo.browse.list,videodb://tvshows/genres/,home)</onclick>
                         <onclick>SetProperty(silo.browse.list.genres,videodb://tvshows/genres/,home)</onclick>
@@ -9380,6 +9453,7 @@
                         <onclick>ClearProperty(silo.browse.list.collection,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
                         <onclick>ClearProperty(silo.browse.genre,home)</onclick>
+                        <onclick>ClearProperty(silo.browse.recent,home)</onclick>
                         <onclick>SetProperty(silo.browse.list,$INFO[Window(Home).Property(silo.series.collections)],home)</onclick>
                         <onclick>SetProperty(silo.browse.list.collections,$INFO[Window(Home).Property(silo.series.collections)],home)</onclick>
                         <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
@@ -9469,6 +9543,7 @@
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
                     <onback condition="!String.IsEqual(Window(Home).Property(silo.drop.closed),9211)">SetProperty(silo.drop.closed,9211,home)</onback>
+                    <ondown condition="String.IsEqual(Window(Home).Property(silo.drop.closed),9211) + [Control.IsVisible(9290)]">9290</ondown>
                     <ondown condition="String.IsEqual(Window(Home).Property(silo.drop.closed),9211) + [$EXP[SiloRow5001]]">SetFocus(5001)</ondown>
                     <ondown condition="String.IsEqual(Window(Home).Property(silo.drop.closed),9211) + [$EXP[SiloRow5002] + !$EXP[SiloRow5001]]">SetFocus(5002)</ondown>
                     <ondown condition="String.IsEqual(Window(Home).Property(silo.drop.closed),9211) + [$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]]">SetFocus(5003)</ondown>
@@ -9631,6 +9706,7 @@
                 <onleft>noop</onleft><onright>noop</onright>
                 <!-- Down past the last entry: closed, and on to the page's rows. -->
                 <ondown>SetProperty(silo.drop.closed,9211,home)</ondown>
+                <ondown condition="Control.IsVisible(9290)">9290</ondown>
                 <ondown condition="$EXP[SiloRow5001]">SetFocus(5001)</ondown>
                 <ondown condition="$EXP[SiloRow5002] + !$EXP[SiloRow5001]">SetFocus(5002)</ondown>
                 <ondown condition="$EXP[SiloRow5003] + !$EXP[SiloRow5001] + !$EXP[SiloRow5002]">SetFocus(5003)</ondown>
