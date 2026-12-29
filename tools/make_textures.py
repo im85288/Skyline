@@ -121,7 +121,7 @@ def bar_shade(width=8, height=115):
 
 def chevron(width=80, height=48):
     """The sign over a tab that has a sub menu (build_home.chevron), drawn at twice its size; upside down
-    under the sub menu."""
+    under the sub menu; and one to the left, for Browse's side menu (build_library.py side_menu)."""
     arms = (((18, 34), (40, 14)), ((40, 14), (62, 34)))
 
     def near(x, y):
@@ -132,6 +132,7 @@ def chevron(width=80, height=48):
             return ((x - ax - t * (bx - ax)) ** 2 + (y - ay - t * (by - ay)) ** 2) ** 0.5
         return min(1.0, max(0.0, 4.5 - min(distance(a, b) for a, b in arms)))
     write_png('chevron_up.png', width, height, near)
+    write_png('chevron_left.png', height, width, lambda x, y: near(y, x))
 
 
 def guide_mask(width=160, height=90):

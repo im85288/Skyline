@@ -11,7 +11,8 @@ KodiConnectForSilo, as from Home), not Kodi's play-or-open. Right from the
 titles, Silo's A-Z, on the selected title's letter (nothing shows of it at
 rest; a small one comes up while the titles go by fast); a
 letter jumps to its first title (KodiConnectForSilo's jump.py), the list
-staying whole. Every list in title order has it: Browse, a genre's titles, a
+staying whole. Left from them, a side menu: Sort, Unwatched only, View and
+Shuffle (side_menu). Every list in title order has it: Browse, a genre's titles, a
 collection's and the box sets (letter_column, Kodi's own lists' too).
 
 The avatar card's Watchlist, Favorites and History open it too, with
@@ -19,14 +20,14 @@ silo.browse.type watchlist, favorites or history and silo.browse.list the
 add-on's row: their own grids keep Silo's order (newest first), with no A-Z.
 """
 import json
-import re
 import os
+import re
 import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import held, drift, HINT_DIM, LIST_PROBLEM, art_badge_variables, focus_sheen, focus_zoom, outlined_badge, rating_marks, title_art, title_name, watched_mark, BACKGROUND, CAST, CLOCK_X, PLOT, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, count_values, count_variable, empty_message, empty_or_problem, spinner, write_section  # noqa: E402
-from build_home import ART_H, ART_W, BADGES_TOP, LOGO_FOOT, LOGO_MORE, OPEN_LOGO_W, PLOT_ROOM, POSTER, bar_shade  # noqa: E402
+from skyline_common import held, drift, HINT_DIM, LIST_PROBLEM, art_badge_variables, focus_sheen, focus_zoom, outlined_badge, rating_marks, title_art, title_name, watched_mark, BACKGROUND, CAST, PLOT, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, count_values, count_variable, empty_message, empty_or_problem, spinner, write_section  # noqa: E402
+from build_home import ART_H, ART_W, BADGES_TOP, BAR_TEXT, CHEVRON_H, CHEVRON_W, LOGO_FOOT, LOGO_MORE, OPEN_LOGO_W, PLOT_ROOM, POSTER, bar_shade  # noqa: E402
 
 WINDOW_ID = 1191
 TYPE = 'Window(Home).Property(silo.browse.type)'
@@ -43,11 +44,7 @@ PERSONAL = {'watchlist': ('Watchlist', 51), 'favorites': ('Favorites', 52), 'his
 IS_PERSONAL = '!String.IsEmpty(%s)' % LIST
 COLS = 6
 GRID_X, GRID_TOP = SAFE_X - 6, 252
-# Browse's pills (Sort, Shuffle, Show, View) are on the header's line, left of the clock, and its titles start
-# below that line: as many as the screen has room for.
-SORT_TOP = 60
-PILLS_RIGHT = CLOCK_X - 16
-VIEW_PILL_W, SHOW_PILL_W, SHUFFLE_W, PILL_GAP = 212, 300, 56, 14
+# Browse's titles start right below the header's line: as many as the screen has room for.
 VIEWS_TOP = 152
 AZ_W = 96
 ITEM_W = (1920 - 2 * SAFE_X - AZ_W - 24) // COLS        # a card and its gap
@@ -64,7 +61,7 @@ LINGER = ('<animation effect="fade" start="0" end="100" time="160">Visible</anim
 # kinds it applies to, Silo's words for ascending and descending). Kept per
 # kind in Skin.String(silo.sort.<kind>) and
 # Skin.HasSetting(silo.sort.<kind>.desc); choosing the current one flips it.
-SORT_ID, SORT_LIST_ID = 70, 71
+SORT_LIST_ID = 71
 # The grid's sort: Kodi takes $INFO there, not $VAR, so the window sets these
 # from the skin strings when it opens and the Sort list when it changes them.
 SORT_BY = 'Window(Home).Property(silo.browse.sort)'
@@ -83,7 +80,9 @@ DESCENDING = 'String.IsEqual(%s,descending)' % SORT_ORDER
 # Title sorts by the library's sort title: "A Film" under F, as in Kodi's own lists
 # (Kodi's title sort sets only "The" aside).
 KODI_SORT = {'title': 'sorttitle'}
-SORT_W, SORT_ROW, SORT_HEAD = 440, 64, 58
+# The side menu (side_menu): its width, its rows, the headings over them and the gap after each part.
+MENU_ID, MENU_W, MENU_TOP = 70, 560, 76
+MENU_ROW_W, MENU_ROW, MENU_HEAD, MENU_GAP = MENU_W - SAFE_X + 24 - 32, 60, 44, 20
 
 # Browse's views, per kind in Skin.String(silo.view.<kind>): a wall of posters
 # (none chosen), to find a title; a hero, as the Movies and Shows pages, to
@@ -92,10 +91,10 @@ SORT_W, SORT_ROW, SORT_HEAD = 440, 64, 58
 # set only while it shows (silo.browse.vpath.<view>): Kodi loads a hidden
 # container's path too, and each would hold the whole library.
 HERO_ID, LIST_VIEW_ID = 57, 58
-VIEW_ID, VIEW_LIST_ID = 72, 73
-# Infuse's Unwatched filter: a pill left of View, kept for every Browse list.
-UNWATCHED_ID = 74
-# Shuffle (KodiConnectForSilo's mode=shuffle): a round button left of Show, for films and series.
+VIEW_LIST_ID = 73
+# Infuse's Unwatched filter, kept for every Browse list; and the empty page's button, when it leaves none (browse_empty).
+UNWATCHED_ID, SHOW_ALL_ID = 74, 72
+# Shuffle (KodiConnectForSilo's mode=shuffle), for films and series.
 SHUFFLE_ID = 75
 SHUFFLE_SHOWN = ('[String.IsEqual(%s,movies) | String.IsEqual(%s,tvshows)] + String.IsEmpty(%s) + '
                  'System.AddonIsEnabled(plugin.video.kodiconnectforsilo)')
@@ -167,13 +166,6 @@ def show_view(path=None):
 def focus_view(action='SetFocus(%d)'):
     """[(condition, action)] focusing the open view's control."""
     return [(view_is(view), action % control) for _, view, control in VIEWS]
-
-
-def down_to_titles():
-    """Down from the pills above the titles. None there: it stays, as Kodi
-    leaves nothing focused when it's asked to focus an empty list."""
-    return ''.join('            <ondown condition="%s + Integer.IsGreater(Container(%d).NumItems,0)">SetFocus(%d)</ondown>\n'
-                   % (view_is(view), control, control) for _, view, control in VIEWS)
 
 
 def box_set_marks(width, height, indent=16, visible=None, tag=None):
@@ -460,7 +452,7 @@ def library_letters():
         '\n            <animation effect="slide" end="0,%d" time="0" condition="!%s">Conditional</animation>' % (VIEWS_TOP - GRID_TOP, IS_PERSONAL))
 
 
-def panel(control_id, content, right, visible, up='noop', view=None, left='<onleft>noop</onleft>'):
+def panel(control_id, content, right, visible, up='noop', view=None, left='            <onleft>noop</onleft>\n'):
     """A poster grid, or Browse's wall ('grid') or its hero view's posters
     ('hero') as view: content is its <content> element."""
     place = {'gx': GRID_X, 'gy': GRID_TOP, 'gw': COLS * ITEM_W, 'gh': 1080 - GRID_TOP, 'iw': ITEM_W, 'ih': ITEM_H}
@@ -478,8 +470,7 @@ def panel(control_id, content, right, visible, up='noop', view=None, left='<onle
             <orientation>vertical</orientation>
             <visible>%(visible)s</visible>
             <onright>%(right)s</onright>
-            %(left)s
-            <onup>%(up)s</onup>
+%(left)s            <onup>%(up)s</onup>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <!-- Details, not Kodi's play or open (KodiConnectForSilo's info page, else Kodi's). -->
             <!-- A box set's card opens the box set (KodiConnectForSilo's page for Kodi's movie set). -->
@@ -500,11 +491,20 @@ def sort_current(value):
     return 'String.IsEqual(%s,%s)' % (SORT_BY, KODI_SORT.get(value, value))
 
 
-def sort_controls():
-    """Silo's Sort button above the grid and its list, which OK opens (Down
-    goes to the titles). Choosing a sort applies it and goes back to the
-    grid's top."""
-    items = ''
+def onclicks(clicks, indent=20):
+    """<onclick>s for [(condition or None, action)]."""
+    return ''.join('\n%s<onclick%s>%s</onclick>' % (' ' * indent, ' condition="%s"' % c if c else '', a) for c, a in clicks)
+
+
+def moves(tag, actions, indent=20):
+    """<tag>s (onleft, onback...) for [(condition or None, action or a control's id)]."""
+    return ''.join('%s<%s%s>%s</%s>\n' % (' ' * indent, tag, ' condition="%s"' % c if c else '', a, tag) for c, a in actions)
+
+
+def sort_items():
+    """[(label, properties, clicks, visible)] for the menu's sorts. Choosing a sort applies it and goes back to the
+    view's top; the same one again flips it."""
+    items = []
     for label, value, desc, kinds, _ in SORTS:
         clicks = []
         for kind in kinds:
@@ -522,143 +522,186 @@ def sort_controls():
                        (other, 'SetProperty(silo.browse.sort,%s,home)' % KODI_SORT.get(value, value)),
                        (this, 'Skin.SetString(silo.sort.%s,%s)' % (kind, value))]
         clicks.append((None, 'ClearProperty(silo.browse.recent,home)'))  # a sort chosen: plain Browse from here
-        # Back to the grid's top, and again once the re-sorted list is in
+        # Back to the view's top, and again once the re-sorted list is in
         # (the silo_sort_top timer): Kodi reselects the title that was selected.
         clicks += focus_view('SetFocus(%d,0,absolute)')
         clicks.append((None, 'SetProperty(silo.browse.resort,1,home)'))
-        items += '''
-                <item>
+        items.append((label, {'sort': KODI_SORT.get(value, value)}, clicks,
+                      ' | '.join('String.IsEqual(%s,%s)' % (TYPE, kind) for kind in kinds)))
+    return items
+
+
+def view_items():
+    """[(label, properties, clicks, visible)] for the menu's views."""
+    items = []
+    for label, view, _ in VIEWS:
+        clicks = [(None, 'ClearProperty(silo.browse.vpath.%s,home)' % v) for _, v, _ in VIEWS if v != view]
+        clicks.append((None, 'SetProperty(silo.browse.vpath.%s,$INFO[%s],home)' % (view, PATH)))
+        for kind in KINDS:
+            this = 'String.IsEqual(%s,%s)' % (TYPE, kind)
+            clicks.append((this, 'Skin.Reset(silo.view.%s)' % kind if view == 'grid' else 'Skin.SetString(silo.view.%s,%s)' % (kind, view)))
+        # Focus once its titles are in (silo_browse_view_focus).
+        clicks.append((None, 'SetProperty(silo.browse.focusview,view,home)'))
+        items.append((label, {'view': view}, clicks, None))
+    return items
+
+
+def menu_list(control_id, top, items, chosen='', value='', arrow=False, up=(), down=(), visible=''):
+    """One part of the side menu: a list of its choices, the chosen one ticked (chosen: a condition), a value on the
+    right (of the chosen one, if any has a tick) and, arrow, the sort's direction. Right and Back go to the titles."""
+    lit = 'Control.HasFocus(%d)' % control_id
+    def parts(colour, dim, when):
+        def shown(*conditions):
+            out = ' + '.join(c for c in conditions + (when,) if c)
+            return '\n                            <visible>%s</visible>' % out if out else ''
+        out = """
+                        <control type="label">
+                            <left>62</left><width>%d</width><height>%d</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>%s</textcolor>
+                            <label>$INFO[ListItem.Label]</label>%s
+                        </control>""" % (MENU_ROW_W - (240 if value else 86), MENU_ROW, colour, shown())
+        if chosen:
+            out += """
+                        <control type="image">
+                            <left>24</left><top>%d</top><width>26</width><height>26</height>
+                            <texture colordiffuse="%s">silo/check.png</texture>%s
+                        </control>""" % ((MENU_ROW - 26) // 2, colour, shown(chosen))
+        if value:
+            out += """
+                        <control type="label">
+                            <right>%d</right><width>140</width><height>%d</height>
+                            <align>right</align><aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>%s</textcolor>
+                            <label>%s</label>%s
+                        </control>""" % (58 if arrow else 26, MENU_ROW, dim, value, shown(chosen))
+        if arrow:
+            out += """
+                        <control type="image">
+                            <right>24</right><top>%d</top><width>22</width><height>22</height>
+                            <texture colordiffuse="%s">$VAR[SiloSortArrowIcon]</texture>%s
+                        </control>""" % ((MENU_ROW - 22) // 2, colour, shown(chosen))
+        return out
+    # The row in focus is black on the white pill, and drawn as the others while the list hasn't focus.
+    focused = """
+                        <control type="image">
+                            <top>2</top><width>%d</width><height>56</height>
+                            <texture border="28" colordiffuse="%s">silo/pill_28.png</texture>
+                            <visible>%s</visible>
+                        </control>""" % (MENU_ROW_W, TEXT, lit) + parts('FF000000', '8C000000', lit) + parts(TEXT, HINT_DIM, '!' + lit)
+    return """
+                <control type="list" id="%(id)d">
+                    <left>%(x)d</left><top>%(top)d</top><width>%(w)d</width><height>%(h)d</height>
+                    <orientation>vertical</orientation>%(visible)s
+%(moves)s                    <itemlayout width="%(w)d" height="%(row)d">%(normal)s
+                    </itemlayout>
+                    <focusedlayout width="%(w)d" height="%(row)d">%(focused)s
+                    </focusedlayout>
+                    <content>%(items)s
+                    </content>
+                </control>""" % {
+        'id': control_id, 'x': SAFE_X - 24, 'top': top, 'w': MENU_ROW_W, 'h': MENU_ROW * len(items), 'row': MENU_ROW,
+        'visible': '\n                    <visible>%s</visible>' % visible if visible else '',
+        'moves': (moves('onup', up or [(None, 'noop')]) + moves('ondown', down or [(None, 'noop')])
+                  + moves('onleft', [(None, 'noop')]) + moves('onright', to_titles()) + moves('onback', to_titles())),
+        'normal': parts(TEXT, HINT_DIM, ''), 'focused': focused,
+        'items': ''.join("""
+                        <item>
+                            <label>%s</label>%s%s%s
+                        </item>""" % (label, ''.join('\n                            <property name="%s">%s</property>' % p for p in properties.items()),
+                                      onclicks(clicks, 28), '\n                            <visible>%s</visible>' % shown if shown else '')
+                         for label, properties, clicks, shown in items)}
+
+
+def side_menu():
+    """Sort, Unwatched only, View and Shuffle, in a panel from the left (Left from the titles: open_menu), as Kodi's
+    own lists' (build_browse.py side_menu). It waits off screen, and slides in over the page, dimmed, while it has
+    focus. Before 2026-12-29 these were pills on the header's line, reached only from the first row."""
+    def head(text, top):
+        return """
+                <control type="label">
+                    <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
+                    <aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>%s</textcolor>
                     <label>%s</label>
-                    <property name="sort">%s</property>%s
-                    <visible>%s</visible>
-                </item>''' % (label, KODI_SORT.get(value, value), ''.join(
-            '\n                    <onclick%s>%s</onclick>' % (' condition="%s"' % c if c else '', a) for c, a in clicks),
-            ' | '.join('String.IsEqual(%s,%s)' % (TYPE, kind) for kind in kinds))
-    def row(focused):
-        # The chosen sort's row has Silo's tick, and its direction (a word and
-        # an arrow) on the right. A condition compares with another info label as it is.
-        chosen = 'String.IsEqual(ListItem.Property(sort),%s)' % SORT_BY
-        # The focused row is black on the white pill only while the list has
-        # focus: with the Sort button focused it is drawn as the others.
-        lit = 'Control.HasFocus(%d)' % SORT_LIST_ID
-        def parts(colour, dim, visible):
-            both = lambda c: '<visible>%s</visible>' % ' + '.join(x for x in (c, visible) if x)
-            return '''
-                    <control type="image">
-                        <left>22</left><top>%(iy)d</top><width>26</width><height>26</height>
-                        <texture colordiffuse="%(colour)s">silo/check.png</texture>
-                        %(v_chosen)s
-                    </control>
-                    <control type="label">
-                        <left>62</left><width>%(lw)d</width><height>%(row)d</height>
-                        <aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>%(colour)s</textcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        %(v)s
-                    </control>
-                    <control type="label">
-                        <right>56</right><width>140</width><height>%(row)d</height>
-                        <align>right</align><aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>%(dim)s</textcolor>
-                        <label>$VAR[SiloSortDirection]</label>
-                        %(v_chosen)s
-                    </control>
-                    <control type="image">
-                        <right>22</right><top>%(ay)d</top><width>22</width><height>22</height>
-                        <texture colordiffuse="%(colour)s">$VAR[SiloSortArrowIcon]</texture>
-                        %(v_chosen)s
-                    </control>''' % {'iy': (SORT_ROW - 26) // 2, 'ay': (SORT_ROW - 22) // 2, 'lw': SORT_W - 260,
-                                     'row': SORT_ROW, 'colour': colour, 'dim': dim, 'v': both(''),
-                                     'v_chosen': both(chosen)}
-        if not focused:
-            return parts(TEXT, HINT_DIM, '')
-        return '''
-                    <control type="image">
-                        <left>4</left><top>4</top><width>%(w)d</width><height>%(h)d</height>
-                        <texture border="%(r)d" colordiffuse="%(text)s">silo/pill_%(r)d.png</texture>
-                        <visible>%(lit)s</visible>
-                    </control>''' % {'w': SORT_W - 40, 'h': SORT_ROW - 8, 'r': (SORT_ROW - 8) // 2, 'text': TEXT, 'lit': lit} \
-            + parts('FF000000', '8C000000', lit) + parts(TEXT, HINT_DIM, '!' + lit)
-    # OK opens the list on the current sort (its place among the sorts the
-    # kind offers).
-    open_list = ''
-    for kind in ('movies', 'tvshows'):
-        offered = [value for _, value, _, kinds, _ in SORTS if kind in kinds]
-        for index, value in enumerate(offered):
-            condition = 'String.IsEqual(%s,%s) + %s' % (TYPE, kind, sort_current(value))
-            open_list += '            <onclick condition="%s">SetFocus(%d,%d,absolute)</onclick>\n' % (condition, SORT_LIST_ID, index)
-    open_list += down_to_titles()
-    # The card fits the kind's sorts (Series has fewer than Movies).
-    frames = ''.join('''
-            <control type="image">
-                <width>%(w)d</width><height>%(h)d</height>
-                <texture border="24" colordiffuse="F21C1F24">silo/card_landscape_mask.png</texture>
-                <visible>String.IsEqual(%(type)s,%(kind)s)</visible>
-            </control>''' % {'w': SORT_W, 'type': TYPE, 'kind': kind,
-                            'h': SORT_HEAD + 16 + SORT_ROW * len([1 for *_, kinds, _ in SORTS if kind in kinds])}
-                     for kind in KINDS)
-    # Silo's Sort button, "Sort · Title" and the direction, dimmed: as wide as
-    # its words, ending where Shuffle begins.
-    right = PILLS_RIGHT - VIEW_PILL_W - SHOW_PILL_W - SHUFFLE_W - 3 * PILL_GAP
-    return '''        <!-- PILLS -->
-        <!-- Silo's Sort: a pill above the titles, its list below it. -->
-        <control type="grouplist">
-            <left>%(px)d</left><top>%(top)d</top><width>520</width><height>56</height>
-            <orientation>horizontal</orientation>
-            <align>right</align>
-            <!-- Here, not on the button: Kodi takes a group list's sideways moves from the list. -->
-            <onleft>noop</onleft>
-            <onright condition="Control.IsVisible(%(shuffle)d)">%(shuffle)d</onright>
-            <onright condition="!Control.IsVisible(%(shuffle)d)">%(unwatched)d</onright>
-            <visible>!%(personal)s</visible>
-        <control type="button" id="%(pill)d">
-            <width>auto</width><height>56</height>
-            <label>Sort · $VAR[SiloSortLabel]$VAR[SiloSortPillDirection]</label>
-            <font>silo_meta</font>
-            <textoffsetx>28</textoffsetx>
-            <aligny>center</aligny>
-            <textcolor>%(text)s</textcolor>
-            <focusedcolor>FF000000</focusedcolor>
-            <texturefocus border="28" colordiffuse="%(text)s">silo/pill_28.png</texturefocus>
-            <texturenofocus border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texturenofocus>
-            <visible>!%(personal)s</visible>
-%(open_list)s            <onup>noop</onup>
-        </control>
-        </control>
-        <!-- END PILLS -->
-        <!-- DROPDOWN -->
+                </control>""" % (SAFE_X, top, MENU_ROW_W - 48, MENU_HEAD, HINT_DIM, text)
+    part = lambda top, rows: top + MENU_HEAD + rows * MENU_ROW + MENU_GAP  # where the next one starts
+    show = part(MENU_TOP, len(SORTS))
+    view = part(show, 1)
+    shuffle = part(view, len(VIEWS))
+    ticked = '[%s]' % ' | '.join('[String.IsEqual(ListItem.Property(view),%s) + %s]' % (v, view_is(v)) for _, v, _ in VIEWS)
+    scope = 'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=shuffle&amp;scope=%s)'
+    last_sort = [('String.IsEqual(%s,%s)' % (TYPE, kind), 'SetFocus(%d,%d,absolute)' % (SORT_LIST_ID, sorts_of(kind) - 1)) for kind in KINDS]
+    shuffles = 'Control.IsVisible(%d)' % SHUFFLE_ID
+    lower = (head('SHOW', show)
+             + menu_list(UNWATCHED_ID, show + MENU_HEAD, [('Unwatched only', {}, [(None, 'Skin.ToggleSetting(silo.unwatched)')], None)],
+                         value='$VAR[SiloBrowseUnwatchedOnly]', up=last_sort, down=[(None, 'SetFocus(%d,0,absolute)' % VIEW_LIST_ID)])
+             + head('VIEW', view)
+             + menu_list(VIEW_LIST_ID, view + MENU_HEAD, view_items(), chosen=ticked, up=[(None, 'SetFocus(%d)' % UNWATCHED_ID)],
+                         down=[(shuffles, 'SetFocus(%d)' % SHUFFLE_ID), ('!' + shuffles, 'noop')])
+             # As Netflix's "Play something": a random film not yet watched, or a random show's next episode.
+             + menu_list(SHUFFLE_ID, shuffle, [('Shuffle', {}, [('String.IsEqual(%s,%s)' % (TYPE, kind), scope % kind) for kind in KINDS], None)],
+                         up=[(None, 'SetFocus(%d,%d,absolute)' % (VIEW_LIST_ID, len(VIEWS) - 1))], visible=SHUFFLE_SHOWN % (TYPE, TYPE, LIST)))
+    # Shows have fewer sorts than films: the rest moves up under them.
+    fewer = (sorts_of('movies') - sorts_of('tvshows')) * MENU_ROW
+    return """        <!-- SIDE MENU -->
+        <!-- Sort, Unwatched only, View and Shuffle, from the left (Left from the titles). -->
         <control type="group">
-            <left>%(x)d</left><top>%(ly)d</top>
-            <visible>Control.HasFocus(%(pill)d) | Control.HasFocus(%(list)d)</visible>
-            <!-- There, but not drawn, while the pill has focus: Kodi can't focus a hidden list. -->
-            <animation effect="fade" start="100" end="0" time="140" condition="!Control.HasFocus(%(list)d)">Conditional</animation>%(frames)s
-            <control type="label">
-                <left>28</left><top>16</top><width>%(lw)d</width><height>40</height>
-                <aligny>center</aligny>
-                <font>silo_badge</font>
-                <textcolor>%(hint)s</textcolor>
-                <label>SORT BY</label>
+            <visible>!%(personal)s</visible>
+            <control type="image">
+                <left>%(cx)d</left><top>%(cy)d</top><width>%(cw)d</width><height>%(ch)d</height>
+                <texture colordiffuse="%(bar)s">silo/chevron_left.png</texture>
+                <visible>%(titles)s</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
             </control>
-            <control type="list" id="%(list)d">
-                <left>16</left><top>%(head)d</top><width>%(lw)d</width><height>%(lh)d</height>
-                <orientation>vertical</orientation>
-                <onup>%(pill)d</onup><onback>%(pill)d</onback>
-                <onleft>noop</onleft><onright>noop</onright><ondown>noop</ondown>
-                <itemlayout width="%(lw)d" height="%(row)d">%(normal)s
-                </itemlayout>
-                <focusedlayout width="%(lw)d" height="%(row)d">%(focused)s
-                </focusedlayout>
-                <content>%(items)s
-                </content>
+            <control type="image">
+                <width>1920</width><height>1080</height>
+                <texture colordiffuse="%(shade)s">colors/white.png</texture>
+                <visible>%(open)s</visible>
+                <animation effect="fade" start="0" end="100" time="220">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="180">Hidden</animation>
+            </control>
+            <control type="group" id="%(id)d">
+                <left>-%(w)d</left>
+                <animation effect="slide" end="%(w)d,0" time="220" tween="cubic" easing="out" condition="%(open)s">Conditional</animation>
+                <control type="image">
+                    <width>%(w)d</width><height>1080</height>
+                    <texture colordiffuse="FF1C1F24">colors/white.png</texture>
+                </control>%(sort_head)s%(sorts)s
+                <control type="group">
+                    <animation effect="slide" end="0,-%(fewer)d" time="0" condition="String.IsEqual(%(type)s,tvshows)">Conditional</animation>%(lower)s
+                </control>
             </control>
         </control>
-        <!-- END DROPDOWN -->
-''' % {'hint': HINT_DIM, 'shuffle': SHUFFLE_ID, 'pill': SORT_ID, 'list': SORT_LIST_ID, 'x': right - SORT_W, 'px': right - 520, 'top': SORT_TOP, 'text': TEXT,
-       'personal': IS_PERSONAL, 'ly': SORT_TOP + 68, 'frames': frames, 'head': SORT_HEAD,
-       'lw': SORT_W - 32, 'lh': len(SORTS) * SORT_ROW, 'row': SORT_ROW, 'normal': row(False), 'focused': row(True),
-       'items': items, 'open_list': open_list, 'unwatched': UNWATCHED_ID}
+        <!-- END SIDE MENU -->
+""" % {'personal': IS_PERSONAL, 'cx': (SAFE_X - CHEVRON_H) // 2, 'cy': 540 - CHEVRON_W // 2, 'cw': CHEVRON_H, 'ch': CHEVRON_W, 'bar': BAR_TEXT,
+       'titles': ' | '.join('Control.HasFocus(%d)' % i for i in [c for _, _, c in VIEWS] + [SHOW_ALL_ID]), 'shade': '6E' + BACKGROUND[2:],
+       'open': MENU_OPEN, 'id': MENU_ID, 'w': MENU_W, 'sort_head': head('SORT', MENU_TOP),
+       'sorts': menu_list(SORT_LIST_ID, MENU_TOP + MENU_HEAD, sort_items(), 'String.IsEqual(ListItem.Property(sort),%s)' % SORT_BY,
+                          '$VAR[SiloSortDirection]', True, down=[(None, 'SetFocus(%d)' % UNWATCHED_ID)]),
+       'fewer': fewer, 'type': TYPE, 'lower': lower}
+
+
+def sorts_of(kind):
+    """How many sorts a kind has."""
+    return len([1 for *_, kinds, _ in SORTS if kind in kinds])
+
+
+def open_menu():
+    """[(condition, action)] opening the side menu, on the current sort (its place among the kind's sorts)."""
+    return [('String.IsEqual(%s,%s) + %s' % (TYPE, kind, sort_current(value)), 'SetFocus(%d,%d,absolute)' % (SORT_LIST_ID, index))
+            for kind in KINDS for index, value in enumerate(v for _, v, _, kinds, _ in SORTS if kind in kinds)]
+
+
+def to_titles():
+    """[(condition, control)] from the side menu to the titles, or to the empty page's button (Kodi leaves nothing
+    focused when it's asked to focus an empty list). A control, not a SetFocus: Kodi closes the page after an onback
+    that only runs actions."""
+    return [('%s + Integer.IsGreater(Container(%d).NumItems,0)' % (view_is(v), c), c) for _, v, c in VIEWS] + [
+        ('Control.IsVisible(%d)' % SHOW_ALL_ID, SHOW_ALL_ID)]
 
 
 def box_set_line(item):
@@ -823,152 +866,13 @@ def list_details():
 
 
 def view_controls():
-    """The View pill (the last on the header's line), its list, the Show and
-    Shuffle pills left of it, and the views' artwork and details."""
-    pick = ''
-    for label, view, control in VIEWS:
-        clicks = [(c, a) for c, a in [(None, 'ClearProperty(silo.browse.vpath.%s,home)' % v) for _, v, _ in VIEWS if v != view]]
-        clicks.append((None, 'SetProperty(silo.browse.vpath.%s,$INFO[%s],home)' % (view, PATH)))
-        for kind in KINDS:
-            this = 'String.IsEqual(%s,%s)' % (TYPE, kind)
-            clicks.append((this, 'Skin.Reset(silo.view.%s)' % kind if view == 'grid' else 'Skin.SetString(silo.view.%s,%s)' % (kind, view)))
-        # Focus once its titles are in (silo_browse_view_focus).
-        clicks.append((None, 'SetProperty(silo.browse.focusview,1,home)'))
-        pick += """
-                <item>
-                    <label>%s</label>
-                    <property name="view">%s</property>%s
-                </item>""" % (label, view, ''.join('\n                    <onclick%s>%s</onclick>' % (
-                    ' condition="%s"' % c if c else '', a) for c, a in clicks))
-    chosen = '[%s]' % ' | '.join('[String.IsEqual(ListItem.Property(view),%s) + %s]' % (v, view_is(v)) for _, v, _ in VIEWS)
-    lit = 'Control.HasFocus(%d)' % VIEW_LIST_ID
-    def row(focused):
-        def parts(colour, visible):
-            v = ' + '.join(x for x in (visible,) if x)
-            return """
-                    <control type="image">
-                        <left>22</left><top>%(iy)d</top><width>26</width><height>26</height>
-                        <texture colordiffuse="%(c)s">silo/check.png</texture>
-                        <visible>%(chosen)s%(v2)s</visible>
-                    </control>
-                    <control type="label">
-                        <left>62</left><width>200</width><height>%(row)d</height>
-                        <aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>%(c)s</textcolor>
-                        <label>$INFO[ListItem.Label]</label>%(v1)s
-                    </control>""" % {'iy': (SORT_ROW - 26) // 2, 'c': colour, 'chosen': chosen, 'row': SORT_ROW,
-                                     'v2': ' + ' + v if v else '', 'v1': '\n                        <visible>%s</visible>' % v if v else ''}
-        if not focused:
-            return parts(TEXT, '')
-        return """
-                    <control type="image">
-                        <left>4</left><top>4</top><width>%(w)d</width><height>%(h)d</height>
-                        <texture border="28" colordiffuse="%(text)s">silo/pill_28.png</texture>
-                        <visible>%(lit)s</visible>
-                    </control>""" % {'w': VIEW_W - 40, 'h': SORT_ROW - 8, 'text': TEXT, 'lit': lit} \
-            + parts('FF000000', lit) + parts(TEXT, '!' + lit)
-    # The pills from the right: View, Show, Shuffle (then Sort, sort_controls).
-    view_x = 1920 - PILLS_RIGHT
-    show_x = view_x + VIEW_PILL_W + PILL_GAP
-    shuffle_x = show_x + SHOW_PILL_W + PILL_GAP
-    # OK on the pill opens the list on the current view.
-    open_list = ''.join('            <onclick condition="%s">SetFocus(%d,%d,absolute)</onclick>\n' % (view_is(v), VIEW_LIST_ID, n)
-                        for n, (_, v, _) in enumerate(VIEWS)) + down_to_titles()
-    return """        <!-- PILLS -->
-        <!-- Browse's views: a View pill on Sort's line, at its end, and its
-             list below it, as Sort's. -->
-        <control type="button" id="%(pill)d">
-            <right>%(px)d</right><top>%(top)d</top>
-            <width>%(pw)d</width><height>56</height>
-            <label>View · $VAR[SiloBrowseViewLabel]</label>
-            <font>silo_meta</font>
-            <align>center</align><aligny>center</aligny>
-            <textcolor>%(text)s</textcolor>
-            <focusedcolor>FF000000</focusedcolor>
-            <texturefocus border="28" colordiffuse="%(text)s">silo/pill_28.png</texturefocus>
-            <texturenofocus border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texturenofocus>
-            <visible>!%(personal)s</visible>
-%(open_list)s            <onleft>%(unwatched)d</onleft><onright>noop</onright><onup>noop</onup>
-        </control>
-        <!-- Unwatched only (Infuse): a toggle left of View; Down goes to the titles. -->
-        <control type="button" id="%(unwatched)d">
-            <right>%(ux)d</right><top>%(top)d</top>
-            <width>%(uw)d</width><height>56</height>
-            <label>Show · $VAR[SiloBrowseShowLabel]</label>
-            <font>silo_meta</font>
-            <align>center</align><aligny>center</aligny>
-            <textcolor>%(text)s</textcolor>
-            <focusedcolor>FF000000</focusedcolor>
-            <texturefocus border="28" colordiffuse="%(text)s">silo/pill_28.png</texturefocus>
-            <texturenofocus border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texturenofocus>
-            <visible>!%(personal)s</visible>
-            <onclick>Skin.ToggleSetting(silo.unwatched)</onclick>
-%(unwatched_down)s            <onleft condition="Control.IsVisible(%(shuffle)d)">%(shuffle)d</onleft>
-            <onleft condition="!Control.IsVisible(%(shuffle)d)">%(sort)d</onleft>
-            <onright>%(pill)d</onright><onup>noop</onup>
-        </control>
-        <!-- Shuffle, as Netflix's "Play something": a random film not yet watched,
-             or a random show's next episode. -->
-        <control type="button" id="%(shuffle)d">
-            <right>%(shx)d</right><top>%(top)d</top>
-            <width>%(shw)d</width><height>56</height>
-            <label />
-            <texturefocus border="28" colordiffuse="%(text)s">silo/pill_28.png</texturefocus>
-            <texturenofocus border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texturenofocus>
-            <visible>%(shuffle_shown)s</visible>
-            <onclick condition="String.IsEqual(%(type)s,movies)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=shuffle&amp;scope=movies)</onclick>
-            <onclick condition="String.IsEqual(%(type)s,tvshows)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=shuffle&amp;scope=tvshows)</onclick>
-%(unwatched_down)s            <onleft>%(sort)d</onleft><onright>%(unwatched)d</onright><onup>noop</onup>
-        </control>
-        <control type="image">
-            <right>%(shxi)d</right><top>%(shiy)d</top><width>28</width><height>28</height>
-            <texture colordiffuse="FF000000">silo/icon_shuffle.png</texture>
-            <visible>%(shuffle_shown)s + Control.HasFocus(%(shuffle)d)</visible>
-        </control>
-        <control type="image">
-            <right>%(shxi)d</right><top>%(shiy)d</top><width>28</width><height>28</height>
-            <texture colordiffuse="%(text)s">silo/icon_shuffle.png</texture>
-            <visible>%(shuffle_shown)s + !Control.HasFocus(%(shuffle)d)</visible>
-        </control>
-        <!-- END PILLS -->
-        <!-- DROPDOWN -->
-        <control type="group">
-            <right>%(px)d</right><top>%(ly)d</top><width>%(vw)d</width>
-            <visible>Control.HasFocus(%(pill)d) | Control.HasFocus(%(list)d)</visible>
-            <!-- There, but not drawn, while the pill has focus: Kodi can't focus a hidden list. -->
-            <animation effect="fade" start="100" end="0" time="140" condition="!Control.HasFocus(%(list)d)">Conditional</animation>
-            <control type="image">
-                <width>%(vw)d</width><height>%(fh)d</height>
-                <texture border="24" colordiffuse="F21C1F24">silo/card_landscape_mask.png</texture>
-            </control>
-            <control type="label">
-                <left>28</left><top>16</top><width>%(lw)d</width><height>40</height>
-                <aligny>center</aligny>
-                <font>silo_badge</font>
-                <textcolor>%(hint)s</textcolor>
-                <label>VIEW</label>
-            </control>
-            <control type="list" id="%(list)d">
-                <left>16</left><top>%(head)d</top><width>%(lw)d</width><height>%(lh)d</height>
-                <orientation>vertical</orientation>
-                <onup>%(pill)d</onup><onback>%(pill)d</onback>
-                <onleft>noop</onleft><onright>noop</onright><ondown>noop</ondown>
-                <itemlayout width="%(lw)d" height="%(row)d">%(normal)s
-                </itemlayout>
-                <focusedlayout width="%(lw)d" height="%(row)d">%(focused)s
-                </focusedlayout>
-                <content>%(items)s
-                </content>
-            </control>
-        </control>
-        <!-- END DROPDOWN -->
-%(backdrops)s%(details)s        <control type="list" id="%(lv)d">
+    """The views' artwork and details, and the list view's rows."""
+    return """%(backdrops)s%(details)s        <control type="list" id="%(lv)d">
             <left>%(lx)d</left><top>%(gy)d</top><width>%(lvw)d</width><height>%(gh)d</height>
             <orientation>vertical</orientation>
             <visible>!%(personal)s + %(is_list)s</visible>
-            <onup>%(sort)d</onup><onright>%(az)s</onright><onleft>noop</onleft>
-            <scrolltime tween="cubic" easing="out">200</scrolltime>
+            <onup>noop</onup><onright>%(az)s</onright>
+%(left)s            <scrolltime tween="cubic" easing="out">200</scrolltime>
             <!-- A box set's card opens the box set (KodiConnectForSilo's page for Kodi's movie set). -->
             <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + %(box)s">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
             <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !%(box)s">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
@@ -979,21 +883,11 @@ def view_controls():
             </focusedlayout>
             <content target="videos" sortby="$INFO[%(sort_by)s]" sortorder="$INFO[%(sort_order)s]">$INFO[%(vpath_list)s]$VAR[SiloBrowseFilter_list]</content>
         </control>
-""" % {'hint': HINT_DIM, 'box': BOX_SET, 'list': VIEW_LIST_ID, 'pill': VIEW_ID, 'px': view_x, 'pw': VIEW_PILL_W, 'top': SORT_TOP,
-       'unwatched': UNWATCHED_ID, 'ux': show_x, 'uw': SHOW_PILL_W,
-       'shuffle': SHUFFLE_ID, 'shuffle_shown': SHUFFLE_SHOWN % (TYPE, TYPE, LIST), 'type': TYPE,
-       'shw': SHUFFLE_W, 'shx': shuffle_x, 'shxi': shuffle_x + 14, 'shiy': SORT_TOP + 14,
-       'unwatched_down': down_to_titles(),
-       'ly': SORT_TOP + 68, 'open_list': open_list, 'fh': SORT_HEAD + 16 + SORT_ROW * len(VIEWS), 'head': SORT_HEAD,
-       'text': TEXT, 'personal': IS_PERSONAL, 'sort': SORT_ID, 'vw': VIEW_W, 'lw': VIEW_W - 32,
-       'lh': SORT_ROW * len(VIEWS), 'row': SORT_ROW, 'normal': row(False), 'focused': row(True), 'items': pick,
+""" % {'box': BOX_SET, 'personal': IS_PERSONAL, 'left': moves('onleft', open_menu(), 12),
        'backdrops': view_backdrops(), 'details': wall_details() + hero_details() + list_details(), 'is_list': view_is('list'),
        'lv': LIST_VIEW_ID, 'lx': SAFE_X - 6, 'gy': VIEWS_TOP, 'lvw': LIST_W, 'gh': LIST_ROWS * LIST_ROW, 'az': to_letters(AZ_ID, LETTER_AT),
        'lrow': LIST_ROW, 'lrow_normal': list_row(False), 'lrow_focused': list_row(True),
        'sort_by': SORT_BY, 'sort_order': SORT_ORDER, 'vpath_list': VPATH % 'list'}
-
-
-VIEW_W = 300  # the View list's card
 
 
 def list_row(focused):
@@ -1078,13 +972,28 @@ def silo_list_empty():
 
 
 def browse_empty():
-    """Shown when Browse's open view has no titles: Unwatched left none, or
-    the library has none yet."""
-    empty = ' | '.join('[%s + !Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)]'
-                       % (view_is(view), list_id, list_id) for _, view, list_id in VIEWS)
+    """Shown when Browse's open view has no titles: the library has none yet, or Unwatched only left none, with a
+    button that shows them all (it has focus: the titles can't)."""
+    empty = '!%s + [%s]' % (IS_PERSONAL, ' | '.join('[%s + !Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)]'
+                                                    % (view_is(view), list_id, list_id) for _, view, list_id in VIEWS))
     return empty_message(SAFE_X, GRID_TOP + 20, 1920 - 2 * SAFE_X - AZ_W - 24, '$VAR[SiloBrowseEmpty]',
-                         '$VAR[SiloBrowseEmptyHint]', '!%s + [%s]' % (IS_PERSONAL, empty)) + '\n'
-
+                         '$VAR[SiloBrowseEmptyHint]', empty) + """
+        <control type="button" id="%(id)d">
+            <left>%(x)d</left><top>%(y)d</top><width>260</width><height>56</height>
+            <label>Show everything</label>
+            <font>silo_meta</font>
+            <align>center</align><aligny>center</aligny>
+            <textcolor>%(text)s</textcolor>
+            <focusedcolor>FF000000</focusedcolor>
+            <texturefocus border="28" colordiffuse="%(text)s">silo/pill_28.png</texturefocus>
+            <texturenofocus border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texturenofocus>
+            <visible>%(unwatched)s + %(empty)s</visible>
+            <onclick>Skin.Reset(silo.unwatched)</onclick>
+            <onclick>SetProperty(silo.browse.focusview,top,home)</onclick>
+%(left)s            <onright>noop</onright><onup>noop</onup><ondown>noop</ondown>
+        </control>
+""" % {'id': SHOW_ALL_ID, 'x': SAFE_X, 'y': GRID_TOP + 20 + 116, 'text': TEXT, 'unwatched': UNWATCHED, 'empty': empty,
+       'left': moves('onleft', open_menu(), 12)}
 
 
 # Silo's collections, here rather than in Kodi's library window (where OK
@@ -1282,18 +1191,21 @@ def collection_controls():
 
 
 def arrange(text):
-    """The window with the hero's backdrop behind everything, the Sort and View pills above the letters' shade, and
-    their lists above everything (Kodi draws controls in order)."""
-    backdrops = re.findall(r'        <!-- HERO BACKDROP -->\n(.*?)        <!-- END HERO BACKDROP -->\n', text, re.S)
-    dropdowns = re.findall(r'        <!-- DROPDOWN -->\n(.*?)        <!-- END DROPDOWN -->\n', text, re.S)
-    text = re.sub(r'        <!-- (HERO BACKDROP|DROPDOWN) -->\n.*?        <!-- END \1 -->\n', '', text, flags=re.S)
-    pills = re.findall(r'        <!-- PILLS -->\n(.*?)        <!-- END PILLS -->\n', text, re.S)
-    text = re.sub(r'        <!-- PILLS -->\n.*?        <!-- END PILLS -->\n', '', text, flags=re.S)
-    frame, start = "        <!-- The page's name and the clock", '        <!-- PANELS -->\n'
-    assert len(pills) == 2 and text.count(frame) == 1 and text.count(start) == 1
-    text = text.replace(start, ''.join(backdrops), 1).replace(frame, ''.join(pills) + frame, 1)
-    spinner = '        <!-- A list from KodiConnectForSilo still loading. -->'
-    return text.replace(spinner, ''.join(dropdowns) + spinner, 1)
+    """The window with the views' backdrop behind everything and the side menu above everything (Kodi draws controls
+    in order)."""
+    def cut(name, count):
+        """The count parts marked name, taken out of text."""
+        nonlocal text
+        part = r'        <!-- %s -->\n(.*?)        <!-- END %s -->\n' % (name, name)
+        found = re.findall(part, text, re.S)
+        assert len(found) == count, (name, len(found))
+        text = re.sub(part, '', text, flags=re.S)
+        return ''.join(found)
+    # Browse's and a collection's.
+    backdrops, menu = cut('HERO BACKDROP', 2), cut('SIDE MENU', 1)
+    start, spinner = '        <!-- PANELS -->\n', '        <!-- A list from KodiConnectForSilo still loading. -->'
+    assert text.count(start) == 1 and text.count(spinner) == 1
+    return text.replace(start, backdrops).replace(spinner, menu + spinner)
 
 
 def build():
@@ -1363,11 +1275,11 @@ def build():
                  '    <onload>ClearProperty(silo.browse.fresh,home)</onload>\n' % (IS_PERSONAL, IS_PERSONAL, FRESH),
        'panels': panel(GRID_ID, '<content target="videos" sortby="$INFO[%s]" sortorder="$INFO[%s]">'
                        '$INFO[%s]$VAR[SiloBrowseFilter_grid]</content>' % (SORT_BY, SORT_ORDER, VPATH % 'grid'), to_letters(AZ_ID, LETTER_AT),
-                       '!%s + %s' % (IS_PERSONAL, view_is('grid')), str(SORT_ID), view='grid')
+                       '!%s + %s' % (IS_PERSONAL, view_is('grid')), view='grid', left=moves('onleft', open_menu(), 12))
                  + panel(HERO_ID, '<content target="videos" sortby="$INFO[%s]" sortorder="$INFO[%s]">'
                          '$INFO[%s]$VAR[SiloBrowseFilter_hero]</content>' % (SORT_BY, SORT_ORDER, VPATH % 'hero'), to_letters(AZ_ID, LETTER_AT),
-                         '!%s + %s' % (IS_PERSONAL, view_is('hero')), str(SORT_ID), view='hero')
-                 + sort_controls() + view_controls()
+                         '!%s + %s' % (IS_PERSONAL, view_is('hero')), view='hero', left=moves('onleft', open_menu(), 12))
+                 + view_controls() + side_menu()
                  # Each grid has its own path (only the open list's is set: Kodi
                  # loads a grid's path even while it is hidden).
                  + ''.join(panel(list_id, '<content target="videos"%s>$INFO[Window(Home).Property(silo.browse.list.%s)]'
@@ -1375,6 +1287,11 @@ def build():
                                  to_letters(AZ_ID, LETTER_AT) if key == 'boxsets' else 'noop', is_list(key))
                            + empty_note(key, list_id) for key, (_, list_id) in PERSONAL.items())
                  + browse_empty() + silo_list_empty() + collection_controls()})
+
+
+def browse_count(control_id, condition=''):
+    """SiloLibrarySub's values for a view: "1146 titles · Title A–Z"."""
+    return count_values('Container(%d).NumItems' % control_id, 'title', condition).replace('</value>', '$VAR[SiloBrowseSet]</value>')
 
 
 VARIABLES = '''
@@ -1393,17 +1310,18 @@ VARIABLES = '''
 %(subs)s        <value condition="String.IsEqual(%(type)s,collections) + !String.IsEmpty(%(problem)s) + Integer.IsEqual(Container(%(fans)d).NumItems,0)"></value>
 %(collections_sub)s%(genres_sub)s        <value condition="String.IsEqual(%(type)s,collection)"></value>
 %(view_subs)s    </variable>
-%(collection_count)s    <variable name="SiloSortLabel">
-%(label_values)s        <value>Title</value>
+%(collection_count)s    <!-- After Browse's count: what the side menu has set. Recently Added's name says its sort. -->
+    <variable name="SiloBrowseSet">
+        <value condition="%(unwatched)s + !String.IsEmpty(%(recent)s)"> · Unwatched only</value>
+        <value condition="!String.IsEmpty(%(recent)s)"></value>
+        <value condition="%(unwatched)s"> · Unwatched only · $VAR[SiloSortedBy]</value>
+        <value> · $VAR[SiloSortedBy]</value>
+    </variable>
+    <variable name="SiloSortedBy">
+%(sorted_values)s        <value>Title A–Z</value>
     </variable>
     <variable name="SiloSortDirection">
 %(direction_values)s        <value>A–Z</value>
-    </variable>
-    <!-- Not on Recently Added: its own name says so, and takes the pill's room. -->
-    <variable name="SiloSortPillDirection">
-        <value condition="!String.IsEmpty(%(recent)s)"></value>
-        <value condition="Control.HasFocus(%(pill)d)">  [COLOR 8C000000]$VAR[SiloSortDirection][/COLOR]</value>
-        <value>  [COLOR %(hint)s]$VAR[SiloSortDirection][/COLOR]</value>
     </variable>
     <variable name="SiloSortArrowIcon">
 %(arrow_values)s        <value>silo/arrow_up.png</value>
@@ -1415,23 +1333,16 @@ VARIABLES = '''
         <value condition="String.IsEqual(%(type)s,collection)">$INFO[Container(55).ListItem.Art(fanart)]</value>
 %(view_fanarts)s        <value>$INFO[Container(%(grid)d).ListItem.Art(fanart)]</value>
     </variable>
-    <variable name="SiloBrowseViewLabel">
-%(view_labels)s        <value>%(first_view)s</value>
-    </variable>
     <!-- end Silo Skyline library -->
-''' % {'hint': HINT_DIM, 'type': TYPE, 'grid': GRID_ID, 'genre': GENRE, 'in': COLLECTION_IN,
+''' % {'type': TYPE, 'grid': GRID_ID, 'genre': GENRE, 'in': COLLECTION_IN,
        'recent': RECENT,
        'problem': LIST_PROBLEM, 'fans': FANS_ID,
        'collections_sub': count_values('Container(%d).NumItems' % FANS_ID, 'collection', 'String.IsEqual(%s,collections) + Integer.IsGreater(Container(%d).NumItems,0)' % (TYPE, FANS_ID)) + '        <value condition="String.IsEqual(%s,collections)"></value>\n' % TYPE,
        'genres_sub': count_values('Container(%d).NumItems' % GENRES_ID, 'genre', 'String.IsEqual(%s,genres)' % TYPE),
        'collection_count': count_variable('SiloCollectionCount', 'Container(%d).NumItems' % COLLECTION_ID, 'title'),
        'view_subs': ''.join('        <value condition="%s + Integer.IsEqual(Container(%d).NumItems,0)"></value>\n' % (view_is(v), ctrl) for _, v, ctrl in VIEWS)
-       + ''.join(count_values('Container(%d).NumItems' % ctrl, 'title', view_is(v)) for _, v, ctrl in VIEWS[1:])
-       + count_values('Container(%d).NumItems' % GRID_ID, 'title'),
+       + ''.join(browse_count(ctrl, view_is(v)) for _, v, ctrl in VIEWS[1:]) + browse_count(GRID_ID),
        # The hero and list views draw the backdrop themselves.
-       'first_view': VIEWS[0][0],
-       'view_labels': ''.join('        <value condition="%s">%s</value>\n' % (view_is(v), label)
-                              for label, v, _ in VIEWS[1:]),
        'view_fanarts': ''.join('        <value condition="%s"></value>\n' % view_is(v) for _, v, _ in VIEWS[1:]),
        'personal': ''.join('        <value condition="%s">%s</value>\n' % (is_list(key), title)
                            for key, (title, _) in PERSONAL.items()),
@@ -1439,19 +1350,22 @@ VARIABLES = '''
                                     '%s + Integer.IsGreater(Container(%d).NumItems,0)' % (is_list(key), list_id))
                        + '        <value condition="%s"></value>\n' % is_list(key)
                        for key, (_, list_id) in PERSONAL.items()),
-       'label_values': ''.join('        <value condition="%s">%s</value>\n' % (sort_current(value), label)
-                               for label, value, _, _, _ in SORTS if value != 'title'),
+       'unwatched': UNWATCHED,
+       # "Title A–Z", "Date Added, newest first".
+       'sorted_values': ''.join('        <value condition="%s + %s%s">%s</value>\n' % (
+           sort_current(value), '' if down else '!', DESCENDING,
+           '%s %s' % (label, words[down]) if value == 'title' else '%s, %s first' % (label, words[down].lower()))
+                                for label, value, _, _, words in SORTS for down in (0, 1)),
        'arrow_values': '        <value condition="%s">silo/arrow_down.png</value>\n' % DESCENDING,
        'direction_values': ''.join('        <value condition="%s + %s%s">%s</value>\n'
                                    % (sort_current(value), '' if down else '!', DESCENDING, words[down])
                                    for _, value, _, _, words in SORTS for down in (0, 1)),
-       'pill': SORT_ID,
        'fanarts': ''.join('        <value condition="%s">$INFO[Container(%d).ListItem.Art(fanart)]</value>\n'
                           % (is_list(key), list_id) for key, (_, list_id) in PERSONAL.items())}
 
 
 def filter_variables():
-    """The Show pill's label, and each view's filter for its list path while
+    """The page's smaller labels, and each view's filter for its list path while
     Unwatched is on, and for the films browse (GROUPED: its box sets' other
     films left out): Kodi's filter option, '&' when the path has a query."""
     out = '''    <!-- A grid card's line under its title: its own (Coming Soon's date and
@@ -1490,12 +1404,12 @@ def filter_variables():
         <value>No titles here</value>
     </variable>
     <variable name="SiloBrowseEmptyHint">
-        <value condition="%(unwatched)s">Set Show to All to see everything.</value>
+        <value condition="%(unwatched)s">Unwatched only is on.</value>
         <value>Titles appear here once Silo adds them to this library.</value>
     </variable>
-    <variable name="SiloBrowseShowLabel">
-        <value condition="%(unwatched)s">Unwatched</value>
-        <value>All</value>
+    <variable name="SiloBrowseUnwatchedOnly">
+        <value condition="%(unwatched)s">On</value>
+        <value>Off</value>
     </variable>
 ''' % {'unwatched': UNWATCHED, 'box': BOX_SET, 'hero_id': HERO_ID, 'list_id': LIST_VIEW_ID,
        'hero_box': BOX_SET.replace('ListItem.', 'Container(%d).ListItem.' % HERO_ID),
@@ -1535,31 +1449,50 @@ TIMER_START, TIMER_END = '    <!-- Silo Skyline library (tools/build_library.py)
 # stopped updating (a big library takes longer), not a fixed wait.
 # Browse, or its copy for a collection's or a genre's titles.
 BROWSE_ACTIVE = '[Window.IsActive(%d) | Window.IsActive(%d)]' % (WINDOW_ID, COLLECTION_WINDOW)
+# Neither of the two timers below takes focus from the side menu: it waits until that has closed, as asked both when it
+# starts and when it ends (the menu can open in between). A view chosen in the menu does close it.
+MENU_OPEN = 'ControlGroup(%d).HasFocus' % MENU_ID
+MENU_FREE = '[!%s | String.IsEqual(Window(Home).Property(silo.browse.focusview),view)]' % MENU_OPEN
 TIMERS = '''    <timer>
         <name>silo_sort_top</name>
-        <start reset="true">String.IsEqual(Window(Home).Property(silo.browse.resort),1)</start>
-        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(silo_sort_top),1) + !Container(%(grid)d).IsUpdating + !Container(%(hero)d).IsUpdating + !Container(%(list)d).IsUpdating | !%(window)s</stop>
-%(tops)s        <onstop>ClearProperty(silo.browse.jump,home)</onstop>
-        <onstop>ClearProperty(silo.browse.resort,home)</onstop>
+        <start reset="true">String.IsEqual(Window(Home).Property(silo.browse.resort),1) + !%(menu)s</start>
+        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(silo_sort_top),1) + !Container(%(grid)d).IsUpdating + !Container(%(hero)d).IsUpdating + !Container(%(list)d).IsUpdating | %(menu)s | !%(window)s</stop>
+%(tops)s        <onstop condition="!%(menu)s">ClearProperty(silo.browse.jump,home)</onstop>
+        <onstop condition="!%(menu)s">ClearProperty(silo.browse.resort,home)</onstop>
     </timer>
     <timer>
         <name>silo_browse_view_focus</name>
         <description>Browse's view takes focus once its titles are in, after opening or choosing it (Kodi can't focus an empty list)</description>
-        <start reset="true">%(window)s + !String.IsEmpty(Window(Home).Property(silo.browse.focusview)) + [[%(is_grid)s + Integer.IsGreater(Container(%(grid)d).NumItems,0)] | [%(is_hero)s + Integer.IsGreater(Container(%(hero)d).NumItems,0)] | [%(is_list)s + Integer.IsGreater(Container(%(list)d).NumItems,0)]]</start>
+        <start reset="true">%(window)s + !String.IsEmpty(Window(Home).Property(silo.browse.focusview)) + %(free)s + [%(ready)s]</start>
         <stop>true</stop>
-%(focus)s        <onstop>ClearProperty(silo.browse.focusview,home)</onstop>
+%(focus)s        <onstop condition="%(free)s">ClearProperty(silo.browse.focusview,home)</onstop>
     </timer>
-''' % {'grid': GRID_ID, 'hero': HERO_ID, 'list': LIST_VIEW_ID, 'window': BROWSE_ACTIVE,
-       'is_grid': view_is('grid'), 'is_hero': view_is('hero'), 'is_list': view_is('list'),
+    <timer>
+        <name>silo_browse_empty_focus</name>
+        <description>No titles to focus for a second (not still loading): the empty page's button</description>
+        <start reset="true">%(window)s + !String.IsEmpty(Window(Home).Property(silo.browse.focusview)) + Control.IsVisible(%(all)d)</start>
+        <stop>!%(window)s | !Control.IsVisible(%(all)d) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(silo_browse_empty_focus),1)</stop>
+        <onstop condition="%(window)s + Control.IsVisible(%(all)d)">SetFocus(%(all)d)</onstop>
+        <onstop condition="%(window)s + Control.IsVisible(%(all)d)">ClearProperty(silo.browse.focusview,home)</onstop>
+    </timer>
+''' % {'all': SHOW_ALL_ID, 'menu': MENU_OPEN, 'free': MENU_FREE, 'grid': GRID_ID, 'hero': HERO_ID, 'list': LIST_VIEW_ID, 'window': BROWSE_ACTIVE,
+       'ready': ' | '.join('[%s + Integer.IsGreater(Container(%d).NumItems,0) + !Container(%d).IsUpdating]' % (view_is(v), c, c)
+                           for _, v, c in VIEWS),
        # A letter chosen in another sort: to its first title instead.
-       'tops': ''.join('        <onstop condition="%s + %s + %sString.IsEmpty(%s)">%s</onstop>\n' % (BROWSE_ACTIVE, c, no, JUMP, a)
+       'tops': ''.join('        <onstop condition="%s + !%s + %s + %sString.IsEmpty(%s)">%s</onstop>\n' % (BROWSE_ACTIVE, MENU_OPEN, c, no, JUMP, a)
                        for no, action in (('', 'SetFocus(%d,0,absolute)'),
                                           ('!', 'NotifyAll(silokodi,jump.%%d.$INFO[%s])' % JUMP))
                        for c, a in focus_view(action)),
        # Not when it has it already (opened with its titles still there): it may have been moved in since.
-       'focus': ''.join('        <onstop condition="%s + %s + !Control.HasFocus(%d) + %sString.IsEqual(%s,top)">%s</onstop>\n'
-                        % (BROWSE_ACTIVE, view_is(view), control, no, 'Window(Home).Property(silo.browse.focusview)', action % control)
-                        for no, action in (('!', 'SetFocus(%d)'), ('', 'SetFocus(%d,0,absolute)')) for _, view, control in VIEWS)}
+       'focus': ''.join('        <onstop condition="%s + %s + %s + !Control.HasFocus(%d) + %sString.IsEqual(%s,top)">%s</onstop>\n'
+                        % (BROWSE_ACTIVE, MENU_FREE, view_is(view), control, no, 'Window(Home).Property(silo.browse.focusview)', action % control)
+                        for no, action in (('!', 'SetFocus(%d)'), ('', 'SetFocus(%d,0,absolute)')) for _, view, control in VIEWS)
+       # But Kodi takes a list opened again in another sort to the title it had last, wherever that is now (Recently
+       # Added at its oldest): further down than anyone moves in that moment, it goes to its top.
+       + ''.join('        <onstop condition="%s + %s + %s + String.IsEqual(%s,top) + Integer.IsGreater(Container(%d).CurrentItem,%d)">'
+                 'SetFocus(%d,0,absolute)</onstop>\n' % (BROWSE_ACTIVE, MENU_FREE, view_is(view), 'Window(Home).Property(silo.browse.focusview)',
+                                                        control, on_screen, control)
+                 for (_, view, control), on_screen in zip(VIEWS, (WALL_ROWS * VIEW_COLS['grid'][0], 2 * VIEW_COLS['hero'][0], LIST_ROWS)))}
 # A list from KodiConnectForSilo can still be loading as the window opens, and
 # Kodi can't focus an empty list (its onload SetFocus fails and focus is
 # lost): focus each one once it has items, unless something of it has focus.

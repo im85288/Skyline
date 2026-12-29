@@ -72,8 +72,17 @@
             <ondown>noop</ondown>
             <visible>String.IsEmpty(Window(Home).Property(silo.browse.list)) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]</visible>
             <onright>SetFocus(60,$VAR[SiloBrowseLetterAt],absolute)</onright>
-            <onleft>noop</onleft>
-            <onup>70</onup>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetFocus(71,0,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetFocus(71,1,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetFocus(71,2,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetFocus(71,3,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),runtime)">SetFocus(71,4,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution)">SetFocus(71,5,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetFocus(71,0,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetFocus(71,1,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetFocus(71,2,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetFocus(71,3,absolute)</onleft>
+            <onup>noop</onup>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <!-- Details, not Kodi's play or open (KodiConnectForSilo's info page, else Kodi's). -->
             <!-- A box set's card opens the box set (KodiConnectForSilo's page for Kodi's movie set). -->
@@ -480,8 +489,17 @@
             <ondown>noop</ondown>
             <visible>String.IsEmpty(Window(Home).Property(silo.browse.list)) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]</visible>
             <onright>SetFocus(60,$VAR[SiloBrowseLetterAt],absolute)</onright>
-            <onleft>noop</onleft>
-            <onup>70</onup>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetFocus(71,0,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetFocus(71,1,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetFocus(71,2,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetFocus(71,3,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),runtime)">SetFocus(71,4,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution)">SetFocus(71,5,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetFocus(71,0,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetFocus(71,1,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetFocus(71,2,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetFocus(71,3,absolute)</onleft>
+            <onup>noop</onup>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <!-- Details, not Kodi's play or open (KodiConnectForSilo's info page, else Kodi's). -->
             <!-- A box set's card opens the box set (KodiConnectForSilo's page for Kodi's movie set). -->
@@ -1320,7 +1338,17 @@
             <orientation>vertical</orientation>
             <ondown>noop</ondown>
             <visible>String.IsEmpty(Window(Home).Property(silo.browse.list)) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]</visible>
-            <onup>70</onup><onright>SetFocus(60,$VAR[SiloBrowseLetterAt],absolute)</onright><onleft>noop</onleft>
+            <onup>noop</onup><onright>SetFocus(60,$VAR[SiloBrowseLetterAt],absolute)</onright>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetFocus(71,0,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetFocus(71,1,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetFocus(71,2,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetFocus(71,3,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),runtime)">SetFocus(71,4,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution)">SetFocus(71,5,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetFocus(71,0,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetFocus(71,1,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetFocus(71,2,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetFocus(71,3,absolute)</onleft>
             <scrolltime tween="cubic" easing="out">200</scrolltime>
             <!-- A box set's card opens the box set (KodiConnectForSilo's page for Kodi's movie set). -->
             <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + [Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
@@ -3813,6 +3841,30 @@
                 <label>$VAR[SiloBrowseEmptyHint]</label>
             </control>
         </control>
+        <control type="button" id="72">
+            <left>88</left><top>388</top><width>260</width><height>56</height>
+            <label>Show everything</label>
+            <font>silo_meta</font>
+            <align>center</align><aligny>center</aligny>
+            <textcolor>FFEDEDED</textcolor>
+            <focusedcolor>SkylineFocusText</focusedcolor>
+            <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
+            <texturenofocus border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texturenofocus>
+            <visible>Skin.HasSetting(silo.unwatched) + String.IsEmpty(Window(Home).Property(silo.browse.list)) + [[[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]] + !Container(50).IsUpdating + Integer.IsEqual(Container(50).NumItems,0)] | [[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + !Container(57).IsUpdating + Integer.IsEqual(Container(57).NumItems,0)] | [[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + !Container(58).IsUpdating + Integer.IsEqual(Container(58).NumItems,0)]]</visible>
+            <onclick>Skin.Reset(silo.unwatched)</onclick>
+            <onclick>SetProperty(silo.browse.focusview,top,home)</onclick>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetFocus(71,0,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetFocus(71,1,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetFocus(71,2,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetFocus(71,3,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),runtime)">SetFocus(71,4,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution)">SetFocus(71,5,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetFocus(71,0,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetFocus(71,1,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetFocus(71,2,absolute)</onleft>
+            <onleft condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetFocus(71,3,absolute)</onleft>
+            <onright>noop</onright><onup>noop</onup><ondown>noop</ondown>
+        </control>
 
         <control type="group">
             <left>88</left><top>272</top>
@@ -4739,473 +4791,528 @@
                 </content>
             </control>
         </control>
-        <!-- Silo's Sort: a pill above the titles, its list below it. -->
-        <control type="grouplist">
-            <left>526</left><top>60</top><width>520</width><height>56</height>
-            <orientation>horizontal</orientation>
-            <align>right</align>
-            <!-- Here, not on the button: Kodi takes a group list's sideways moves from the list. -->
-            <onleft>noop</onleft>
-            <onright condition="Control.IsVisible(75)">75</onright>
-            <onright condition="!Control.IsVisible(75)">74</onright>
-            <visible>String.IsEmpty(Window(Home).Property(silo.browse.list))</visible>
-        <control type="button" id="70">
-            <width>auto</width><height>56</height>
-            <label>Sort · $VAR[SiloSortLabel]$VAR[SiloSortPillDirection]</label>
-            <font>silo_meta</font>
-            <textoffsetx>28</textoffsetx>
-            <aligny>center</aligny>
-            <textcolor>FFEDEDED</textcolor>
-            <focusedcolor>SkylineFocusText</focusedcolor>
-            <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
-            <texturenofocus border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texturenofocus>
-            <visible>String.IsEmpty(Window(Home).Property(silo.browse.list))</visible>
-            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetFocus(71,0,absolute)</onclick>
-            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetFocus(71,1,absolute)</onclick>
-            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetFocus(71,2,absolute)</onclick>
-            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetFocus(71,3,absolute)</onclick>
-            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),runtime)">SetFocus(71,4,absolute)</onclick>
-            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution)">SetFocus(71,5,absolute)</onclick>
-            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetFocus(71,0,absolute)</onclick>
-            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetFocus(71,1,absolute)</onclick>
-            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetFocus(71,2,absolute)</onclick>
-            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetFocus(71,3,absolute)</onclick>
-            <ondown condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]] + Integer.IsGreater(Container(50).NumItems,0)">SetFocus(50)</ondown>
-            <ondown condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + Integer.IsGreater(Container(57).NumItems,0)">SetFocus(57)</ondown>
-            <ondown condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + Integer.IsGreater(Container(58).NumItems,0)">SetFocus(58)</ondown>
-            <onup>noop</onup>
-        </control>
-        </control>
-        <!-- Browse's views: a View pill on Sort's line, at its end, and its
-             list below it, as Sort's. -->
-        <control type="button" id="72">
-            <right>264</right><top>60</top>
-            <width>212</width><height>56</height>
-            <label>View · $VAR[SiloBrowseViewLabel]</label>
-            <font>silo_meta</font>
-            <align>center</align><aligny>center</aligny>
-            <textcolor>FFEDEDED</textcolor>
-            <focusedcolor>SkylineFocusText</focusedcolor>
-            <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
-            <texturenofocus border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texturenofocus>
-            <visible>String.IsEmpty(Window(Home).Property(silo.browse.list))</visible>
-            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]">SetFocus(73,0,absolute)</onclick>
-            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]">SetFocus(73,1,absolute)</onclick>
-            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]">SetFocus(73,2,absolute)</onclick>
-            <ondown condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]] + Integer.IsGreater(Container(50).NumItems,0)">SetFocus(50)</ondown>
-            <ondown condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + Integer.IsGreater(Container(57).NumItems,0)">SetFocus(57)</ondown>
-            <ondown condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + Integer.IsGreater(Container(58).NumItems,0)">SetFocus(58)</ondown>
-            <onleft>74</onleft><onright>noop</onright><onup>noop</onup>
-        </control>
-        <!-- Unwatched only (Infuse): a toggle left of View; Down goes to the titles. -->
-        <control type="button" id="74">
-            <right>490</right><top>60</top>
-            <width>300</width><height>56</height>
-            <label>Show · $VAR[SiloBrowseShowLabel]</label>
-            <font>silo_meta</font>
-            <align>center</align><aligny>center</aligny>
-            <textcolor>FFEDEDED</textcolor>
-            <focusedcolor>SkylineFocusText</focusedcolor>
-            <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
-            <texturenofocus border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texturenofocus>
-            <visible>String.IsEmpty(Window(Home).Property(silo.browse.list))</visible>
-            <onclick>Skin.ToggleSetting(silo.unwatched)</onclick>
-            <ondown condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]] + Integer.IsGreater(Container(50).NumItems,0)">SetFocus(50)</ondown>
-            <ondown condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + Integer.IsGreater(Container(57).NumItems,0)">SetFocus(57)</ondown>
-            <ondown condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + Integer.IsGreater(Container(58).NumItems,0)">SetFocus(58)</ondown>
-            <onleft condition="Control.IsVisible(75)">75</onleft>
-            <onleft condition="!Control.IsVisible(75)">70</onleft>
-            <onright>72</onright><onup>noop</onup>
-        </control>
-        <!-- Shuffle, as Netflix's "Play something": a random film not yet watched,
-             or a random show's next episode. -->
-        <control type="button" id="75">
-            <right>804</right><top>60</top>
-            <width>56</width><height>56</height>
-            <label />
-            <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
-            <texturenofocus border="28" colordiffuse="26FFFFFF">silo/pill_28.png</texturenofocus>
-            <visible>[String.IsEqual(Window(Home).Property(silo.browse.type),movies) | String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)] + String.IsEmpty(Window(Home).Property(silo.browse.list)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo)</visible>
-            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=shuffle&amp;scope=movies)</onclick>
-            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=shuffle&amp;scope=tvshows)</onclick>
-            <ondown condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]] + Integer.IsGreater(Container(50).NumItems,0)">SetFocus(50)</ondown>
-            <ondown condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + Integer.IsGreater(Container(57).NumItems,0)">SetFocus(57)</ondown>
-            <ondown condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + Integer.IsGreater(Container(58).NumItems,0)">SetFocus(58)</ondown>
-            <onleft>70</onleft><onright>74</onright><onup>noop</onup>
-        </control>
-        <control type="image">
-            <right>818</right><top>74</top><width>28</width><height>28</height>
-            <texture colordiffuse="SkylineFocusText">silo/icon_shuffle.png</texture>
-            <visible>[String.IsEqual(Window(Home).Property(silo.browse.type),movies) | String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)] + String.IsEmpty(Window(Home).Property(silo.browse.list)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + Control.HasFocus(75)</visible>
-        </control>
-        <control type="image">
-            <right>818</right><top>74</top><width>28</width><height>28</height>
-            <texture colordiffuse="FFEDEDED">silo/icon_shuffle.png</texture>
-            <visible>[String.IsEqual(Window(Home).Property(silo.browse.type),movies) | String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)] + String.IsEmpty(Window(Home).Property(silo.browse.list)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !Control.HasFocus(75)</visible>
-        </control>
         <!-- The page's name and the clock, over the views' artwork and the letters' shade. -->
         <include content="SiloFrame">
             <param name="title">$VAR[SiloLibraryTitle]</param>
             <param name="sub">$VAR[SiloLibrarySub]</param>
         </include>
+        <!-- Sort, Unwatched only, View and Shuffle, from the left (Left from the titles). -->
         <control type="group">
-            <left>606</left><top>128</top>
-            <visible>Control.HasFocus(70) | Control.HasFocus(71)</visible>
-            <!-- There, but not drawn, while the pill has focus: Kodi can't focus a hidden list. -->
-            <animation effect="fade" start="100" end="0" time="140" condition="!Control.HasFocus(71)">Conditional</animation>
+            <visible>String.IsEmpty(Window(Home).Property(silo.browse.list))</visible>
             <control type="image">
-                <width>440</width><height>458</height>
-                <texture border="24" colordiffuse="SkylinePanel">silo/card_landscape_mask.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.browse.type),movies)</visible>
+                <left>32</left><top>520</top><width>24</width><height>40</height>
+                <texture colordiffuse="EBEDEDED">silo/chevron_left.png</texture>
+                <visible>Control.HasFocus(50) | Control.HasFocus(57) | Control.HasFocus(58) | Control.HasFocus(72)</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
             </control>
             <control type="image">
-                <width>440</width><height>330</height>
-                <texture border="24" colordiffuse="SkylinePanel">silo/card_landscape_mask.png</texture>
-                <visible>String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)</visible>
+                <width>1920</width><height>1080</height>
+                <texture colordiffuse="6E0D0F12">colors/white.png</texture>
+                <visible>ControlGroup(70).HasFocus</visible>
+                <animation effect="fade" start="0" end="100" time="220">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="180">Hidden</animation>
             </control>
-            <control type="label">
-                <left>28</left><top>16</top><width>408</width><height>40</height>
-                <aligny>center</aligny>
-                <font>silo_badge</font>
-                <textcolor>99EDEDED</textcolor>
-                <label>SORT BY</label>
-            </control>
-            <control type="list" id="71">
-                <left>16</left><top>58</top><width>408</width><height>384</height>
-                <orientation>vertical</orientation>
-                <onup>70</onup><onback>70</onback>
-                <onleft>noop</onleft><onright>noop</onright><ondown>noop</ondown>
-                <itemlayout width="408" height="64">
-                    <control type="image">
-                        <left>22</left><top>19</top><width>26</width><height>26</height>
-                        <texture colordiffuse="FFEDEDED">silo/check.png</texture>
-                        <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort))</visible>
-                    </control>
-                    <control type="label">
-                        <left>62</left><width>180</width><height>64</height>
-                        <aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>FFEDEDED</textcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible></visible>
-                    </control>
-                    <control type="label">
-                        <right>56</right><width>140</width><height>64</height>
-                        <align>right</align><aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>99EDEDED</textcolor>
-                        <label>$VAR[SiloSortDirection]</label>
-                        <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort))</visible>
-                    </control>
-                    <control type="image">
-                        <right>22</right><top>21</top><width>22</width><height>22</height>
-                        <texture colordiffuse="FFEDEDED">$VAR[SiloSortArrowIcon]</texture>
-                        <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort))</visible>
-                    </control>
-                </itemlayout>
-                <focusedlayout width="408" height="64">
-                    <control type="image">
-                        <left>4</left><top>4</top><width>400</width><height>56</height>
-                        <texture border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texture>
-                        <visible>Control.HasFocus(71)</visible>
-                    </control>
-                    <control type="image">
-                        <left>22</left><top>19</top><width>26</width><height>26</height>
-                        <texture colordiffuse="SkylineFocusText">silo/check.png</texture>
-                        <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort)) + Control.HasFocus(71)</visible>
-                    </control>
-                    <control type="label">
-                        <left>62</left><width>180</width><height>64</height>
-                        <aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>SkylineFocusText</textcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible>Control.HasFocus(71)</visible>
-                    </control>
-                    <control type="label">
-                        <right>56</right><width>140</width><height>64</height>
-                        <align>right</align><aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>SkylineFocusTextDim</textcolor>
-                        <label>$VAR[SiloSortDirection]</label>
-                        <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort)) + Control.HasFocus(71)</visible>
-                    </control>
-                    <control type="image">
-                        <right>22</right><top>21</top><width>22</width><height>22</height>
-                        <texture colordiffuse="SkylineFocusText">$VAR[SiloSortArrowIcon]</texture>
-                        <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort)) + Control.HasFocus(71)</visible>
-                    </control>
-                    <control type="image">
-                        <left>22</left><top>19</top><width>26</width><height>26</height>
-                        <texture colordiffuse="FFEDEDED">silo/check.png</texture>
-                        <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort)) + !Control.HasFocus(71)</visible>
-                    </control>
-                    <control type="label">
-                        <left>62</left><width>180</width><height>64</height>
-                        <aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>FFEDEDED</textcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible>!Control.HasFocus(71)</visible>
-                    </control>
-                    <control type="label">
-                        <right>56</right><width>140</width><height>64</height>
-                        <align>right</align><aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>99EDEDED</textcolor>
-                        <label>$VAR[SiloSortDirection]</label>
-                        <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort)) + !Control.HasFocus(71)</visible>
-                    </control>
-                    <control type="image">
-                        <right>22</right><top>21</top><width>22</width><height>22</height>
-                        <texture colordiffuse="FFEDEDED">$VAR[SiloSortArrowIcon]</texture>
-                        <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort)) + !Control.HasFocus(71)</visible>
-                    </control>
-                </focusedlayout>
-                <content>
-                <item>
-                    <label>Title</label>
-                    <property name="sort">sorttitle</property>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">Skin.Reset(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetProperty(silo.browse.order,ascending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetProperty(silo.browse.sort,sorttitle,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.SetString(silo.sort.movies,title)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.tvshows.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.tvshows.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">Skin.Reset(silo.sort.tvshows.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetProperty(silo.browse.order,ascending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetProperty(silo.browse.sort,sorttitle,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Skin.SetString(silo.sort.tvshows,title)</onclick>
-                    <onclick>ClearProperty(silo.browse.recent,home)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]">SetFocus(50,0,absolute)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]">SetFocus(57,0,absolute)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]">SetFocus(58,0,absolute)</onclick>
-                    <onclick>SetProperty(silo.browse.resort,1,home)</onclick>
-                    <visible>String.IsEqual(Window(Home).Property(silo.browse.type),movies) | String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)</visible>
-                </item>
-                <item>
-                    <label>Date Added</label>
-                    <property name="sort">dateadded</property>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">Skin.SetBool(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetProperty(silo.browse.sort,dateadded,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.SetString(silo.sort.movies,dateadded)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.tvshows.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.tvshows.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">Skin.SetBool(silo.sort.tvshows.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetProperty(silo.browse.sort,dateadded,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Skin.SetString(silo.sort.tvshows,dateadded)</onclick>
-                    <onclick>ClearProperty(silo.browse.recent,home)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]">SetFocus(50,0,absolute)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]">SetFocus(57,0,absolute)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]">SetFocus(58,0,absolute)</onclick>
-                    <onclick>SetProperty(silo.browse.resort,1,home)</onclick>
-                    <visible>String.IsEqual(Window(Home).Property(silo.browse.type),movies) | String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)</visible>
-                </item>
-                <item>
-                    <label>Year</label>
-                    <property name="sort">year</property>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),year) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),year) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),year) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),year) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),year)">Skin.SetBool(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetProperty(silo.browse.sort,year,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.SetString(silo.sort.movies,year)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),year) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.tvshows.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),year) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.tvshows.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),year) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),year) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),year)">Skin.SetBool(silo.sort.tvshows.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetProperty(silo.browse.sort,year,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Skin.SetString(silo.sort.tvshows,year)</onclick>
-                    <onclick>ClearProperty(silo.browse.recent,home)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]">SetFocus(50,0,absolute)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]">SetFocus(57,0,absolute)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]">SetFocus(58,0,absolute)</onclick>
-                    <onclick>SetProperty(silo.browse.resort,1,home)</onclick>
-                    <visible>String.IsEqual(Window(Home).Property(silo.browse.type),movies) | String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)</visible>
-                </item>
-                <item>
-                    <label>Rating</label>
-                    <property name="sort">rating</property>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">Skin.SetBool(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetProperty(silo.browse.sort,rating,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.SetString(silo.sort.movies,rating)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.tvshows.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.tvshows.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">Skin.SetBool(silo.sort.tvshows.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetProperty(silo.browse.sort,rating,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Skin.SetString(silo.sort.tvshows,rating)</onclick>
-                    <onclick>ClearProperty(silo.browse.recent,home)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]">SetFocus(50,0,absolute)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]">SetFocus(57,0,absolute)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]">SetFocus(58,0,absolute)</onclick>
-                    <onclick>SetProperty(silo.browse.resort,1,home)</onclick>
-                    <visible>String.IsEqual(Window(Home).Property(silo.browse.type),movies) | String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)</visible>
-                </item>
-                <item>
-                    <label>Runtime</label>
-                    <property name="sort">runtime</property>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),runtime) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),runtime) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),runtime) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),runtime) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),runtime)">Skin.SetBool(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),runtime)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),runtime)">SetProperty(silo.browse.sort,runtime,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.SetString(silo.sort.movies,runtime)</onclick>
-                    <onclick>ClearProperty(silo.browse.recent,home)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]">SetFocus(50,0,absolute)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]">SetFocus(57,0,absolute)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]">SetFocus(58,0,absolute)</onclick>
-                    <onclick>SetProperty(silo.browse.resort,1,home)</onclick>
-                    <visible>String.IsEqual(Window(Home).Property(silo.browse.type),movies)</visible>
-                </item>
-                <item>
-                    <label>Resolution</label>
-                    <property name="sort">videoresolution</property>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution)">Skin.SetBool(silo.sort.movies.desc)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution)">SetProperty(silo.browse.order,descending,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution)">SetProperty(silo.browse.sort,videoresolution,home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.SetString(silo.sort.movies,videoresolution)</onclick>
-                    <onclick>ClearProperty(silo.browse.recent,home)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]">SetFocus(50,0,absolute)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]">SetFocus(57,0,absolute)</onclick>
-                    <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]">SetFocus(58,0,absolute)</onclick>
-                    <onclick>SetProperty(silo.browse.resort,1,home)</onclick>
-                    <visible>String.IsEqual(Window(Home).Property(silo.browse.type),movies)</visible>
-                </item>
-                </content>
-            </control>
-        </control>
-        <control type="group">
-            <right>264</right><top>128</top><width>300</width>
-            <visible>Control.HasFocus(72) | Control.HasFocus(73)</visible>
-            <!-- There, but not drawn, while the pill has focus: Kodi can't focus a hidden list. -->
-            <animation effect="fade" start="100" end="0" time="140" condition="!Control.HasFocus(73)">Conditional</animation>
-            <control type="image">
-                <width>300</width><height>266</height>
-                <texture border="24" colordiffuse="SkylinePanel">silo/card_landscape_mask.png</texture>
-            </control>
-            <control type="label">
-                <left>28</left><top>16</top><width>268</width><height>40</height>
-                <aligny>center</aligny>
-                <font>silo_badge</font>
-                <textcolor>99EDEDED</textcolor>
-                <label>VIEW</label>
-            </control>
-            <control type="list" id="73">
-                <left>16</left><top>58</top><width>268</width><height>192</height>
-                <orientation>vertical</orientation>
-                <onup>72</onup><onback>72</onback>
-                <onleft>noop</onleft><onright>noop</onright><ondown>noop</ondown>
-                <itemlayout width="268" height="64">
-                    <control type="image">
-                        <left>22</left><top>19</top><width>26</width><height>26</height>
-                        <texture colordiffuse="FFEDEDED">silo/check.png</texture>
-                        <visible>[[String.IsEqual(ListItem.Property(view),grid) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]] | [String.IsEqual(ListItem.Property(view),hero) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]] | [String.IsEqual(ListItem.Property(view),list) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]]]</visible>
-                    </control>
-                    <control type="label">
-                        <left>62</left><width>200</width><height>64</height>
-                        <aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>FFEDEDED</textcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                    </control>
-                </itemlayout>
-                <focusedlayout width="268" height="64">
-                    <control type="image">
-                        <left>4</left><top>4</top><width>260</width><height>56</height>
-                        <texture border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texture>
-                        <visible>Control.HasFocus(73)</visible>
-                    </control>
-                    <control type="image">
-                        <left>22</left><top>19</top><width>26</width><height>26</height>
-                        <texture colordiffuse="SkylineFocusText">silo/check.png</texture>
-                        <visible>[[String.IsEqual(ListItem.Property(view),grid) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]] | [String.IsEqual(ListItem.Property(view),hero) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]] | [String.IsEqual(ListItem.Property(view),list) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]]] + Control.HasFocus(73)</visible>
-                    </control>
-                    <control type="label">
-                        <left>62</left><width>200</width><height>64</height>
-                        <aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>SkylineFocusText</textcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible>Control.HasFocus(73)</visible>
-                    </control>
-                    <control type="image">
-                        <left>22</left><top>19</top><width>26</width><height>26</height>
-                        <texture colordiffuse="FFEDEDED">silo/check.png</texture>
-                        <visible>[[String.IsEqual(ListItem.Property(view),grid) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]] | [String.IsEqual(ListItem.Property(view),hero) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]] | [String.IsEqual(ListItem.Property(view),list) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]]] + !Control.HasFocus(73)</visible>
-                    </control>
-                    <control type="label">
-                        <left>62</left><width>200</width><height>64</height>
-                        <aligny>center</aligny>
-                        <font>silo_meta</font>
-                        <textcolor>FFEDEDED</textcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible>!Control.HasFocus(73)</visible>
-                    </control>
-                </focusedlayout>
-                <content>
-                <item>
-                    <label>Wall</label>
-                    <property name="view">grid</property>
-                    <onclick>ClearProperty(silo.browse.vpath.hero,home)</onclick>
-                    <onclick>ClearProperty(silo.browse.vpath.list,home)</onclick>
-                    <onclick>SetProperty(silo.browse.vpath.grid,$INFO[Window(Home).Property(silo.browse.path)],home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.Reset(silo.view.movies)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Skin.Reset(silo.view.tvshows)</onclick>
-                    <onclick>SetProperty(silo.browse.focusview,1,home)</onclick>
-                </item>
-                <item>
-                    <label>Hero</label>
-                    <property name="view">hero</property>
-                    <onclick>ClearProperty(silo.browse.vpath.grid,home)</onclick>
-                    <onclick>ClearProperty(silo.browse.vpath.list,home)</onclick>
-                    <onclick>SetProperty(silo.browse.vpath.hero,$INFO[Window(Home).Property(silo.browse.path)],home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.SetString(silo.view.movies,hero)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Skin.SetString(silo.view.tvshows,hero)</onclick>
-                    <onclick>SetProperty(silo.browse.focusview,1,home)</onclick>
-                </item>
-                <item>
-                    <label>List</label>
-                    <property name="view">list</property>
-                    <onclick>ClearProperty(silo.browse.vpath.grid,home)</onclick>
-                    <onclick>ClearProperty(silo.browse.vpath.hero,home)</onclick>
-                    <onclick>SetProperty(silo.browse.vpath.list,$INFO[Window(Home).Property(silo.browse.path)],home)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.SetString(silo.view.movies,list)</onclick>
-                    <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Skin.SetString(silo.view.tvshows,list)</onclick>
-                    <onclick>SetProperty(silo.browse.focusview,1,home)</onclick>
-                </item>
-                </content>
+            <control type="group" id="70">
+                <left>-560</left>
+                <animation effect="slide" end="560,0" time="220" tween="cubic" easing="out" condition="ControlGroup(70).HasFocus">Conditional</animation>
+                <control type="image">
+                    <width>560</width><height>1080</height>
+                    <texture colordiffuse="FF1C1F24">colors/white.png</texture>
+                </control>
+                <control type="label">
+                    <left>88</left><top>76</top><width>416</width><height>44</height>
+                    <aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>99EDEDED</textcolor>
+                    <label>SORT</label>
+                </control>
+                <control type="list" id="71">
+                    <left>64</left><top>120</top><width>464</width><height>360</height>
+                    <orientation>vertical</orientation>
+                    <onup>noop</onup>
+                    <ondown>SetFocus(74)</ondown>
+                    <onleft>noop</onleft>
+                    <onright condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]] + Integer.IsGreater(Container(50).NumItems,0)">50</onright>
+                    <onright condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + Integer.IsGreater(Container(57).NumItems,0)">57</onright>
+                    <onright condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + Integer.IsGreater(Container(58).NumItems,0)">58</onright>
+                    <onright condition="Control.IsVisible(72)">72</onright>
+                    <onback condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]] + Integer.IsGreater(Container(50).NumItems,0)">50</onback>
+                    <onback condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + Integer.IsGreater(Container(57).NumItems,0)">57</onback>
+                    <onback condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + Integer.IsGreater(Container(58).NumItems,0)">58</onback>
+                    <onback condition="Control.IsVisible(72)">72</onback>
+                    <itemlayout width="464" height="60">
+                        <control type="label">
+                            <left>62</left><width>224</width><height>60</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>FFEDEDED</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                        <control type="image">
+                            <left>24</left><top>17</top><width>26</width><height>26</height>
+                            <texture colordiffuse="FFEDEDED">silo/check.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort))</visible>
+                        </control>
+                        <control type="label">
+                            <right>58</right><width>140</width><height>60</height>
+                            <align>right</align><aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>99EDEDED</textcolor>
+                            <label>$VAR[SiloSortDirection]</label>
+                            <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort))</visible>
+                        </control>
+                        <control type="image">
+                            <right>24</right><top>19</top><width>22</width><height>22</height>
+                            <texture colordiffuse="FFEDEDED">$VAR[SiloSortArrowIcon]</texture>
+                            <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort))</visible>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="464" height="60">
+                        <control type="image">
+                            <top>2</top><width>464</width><height>56</height>
+                            <texture border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texture>
+                            <visible>Control.HasFocus(71)</visible>
+                        </control>
+                        <control type="label">
+                            <left>62</left><width>224</width><height>60</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>SkylineFocusText</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>Control.HasFocus(71)</visible>
+                        </control>
+                        <control type="image">
+                            <left>24</left><top>17</top><width>26</width><height>26</height>
+                            <texture colordiffuse="SkylineFocusText">silo/check.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort)) + Control.HasFocus(71)</visible>
+                        </control>
+                        <control type="label">
+                            <right>58</right><width>140</width><height>60</height>
+                            <align>right</align><aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>SkylineFocusTextDim</textcolor>
+                            <label>$VAR[SiloSortDirection]</label>
+                            <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort)) + Control.HasFocus(71)</visible>
+                        </control>
+                        <control type="image">
+                            <right>24</right><top>19</top><width>22</width><height>22</height>
+                            <texture colordiffuse="SkylineFocusText">$VAR[SiloSortArrowIcon]</texture>
+                            <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort)) + Control.HasFocus(71)</visible>
+                        </control>
+                        <control type="label">
+                            <left>62</left><width>224</width><height>60</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>FFEDEDED</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>!Control.HasFocus(71)</visible>
+                        </control>
+                        <control type="image">
+                            <left>24</left><top>17</top><width>26</width><height>26</height>
+                            <texture colordiffuse="FFEDEDED">silo/check.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort)) + !Control.HasFocus(71)</visible>
+                        </control>
+                        <control type="label">
+                            <right>58</right><width>140</width><height>60</height>
+                            <align>right</align><aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>99EDEDED</textcolor>
+                            <label>$VAR[SiloSortDirection]</label>
+                            <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort)) + !Control.HasFocus(71)</visible>
+                        </control>
+                        <control type="image">
+                            <right>24</right><top>19</top><width>22</width><height>22</height>
+                            <texture colordiffuse="FFEDEDED">$VAR[SiloSortArrowIcon]</texture>
+                            <visible>String.IsEqual(ListItem.Property(sort),Window(Home).Property(silo.browse.sort)) + !Control.HasFocus(71)</visible>
+                        </control>
+                    </focusedlayout>
+                    <content>
+                        <item>
+                            <label>Title</label>
+                            <property name="sort">sorttitle</property>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">Skin.Reset(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetProperty(silo.browse.order,ascending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetProperty(silo.browse.sort,sorttitle,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.SetString(silo.sort.movies,title)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.tvshows.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.tvshows.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">Skin.Reset(silo.sort.tvshows.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetProperty(silo.browse.order,ascending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),sorttitle)">SetProperty(silo.browse.sort,sorttitle,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Skin.SetString(silo.sort.tvshows,title)</onclick>
+                            <onclick>ClearProperty(silo.browse.recent,home)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]">SetFocus(50,0,absolute)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]">SetFocus(57,0,absolute)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]">SetFocus(58,0,absolute)</onclick>
+                            <onclick>SetProperty(silo.browse.resort,1,home)</onclick>
+                            <visible>String.IsEqual(Window(Home).Property(silo.browse.type),movies) | String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)</visible>
+                        </item>
+                        <item>
+                            <label>Date Added</label>
+                            <property name="sort">dateadded</property>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">Skin.SetBool(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetProperty(silo.browse.sort,dateadded,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.SetString(silo.sort.movies,dateadded)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.tvshows.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.tvshows.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">Skin.SetBool(silo.sort.tvshows.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),dateadded)">SetProperty(silo.browse.sort,dateadded,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Skin.SetString(silo.sort.tvshows,dateadded)</onclick>
+                            <onclick>ClearProperty(silo.browse.recent,home)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]">SetFocus(50,0,absolute)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]">SetFocus(57,0,absolute)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]">SetFocus(58,0,absolute)</onclick>
+                            <onclick>SetProperty(silo.browse.resort,1,home)</onclick>
+                            <visible>String.IsEqual(Window(Home).Property(silo.browse.type),movies) | String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)</visible>
+                        </item>
+                        <item>
+                            <label>Year</label>
+                            <property name="sort">year</property>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),year) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),year) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),year) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),year) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),year)">Skin.SetBool(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetProperty(silo.browse.sort,year,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.SetString(silo.sort.movies,year)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),year) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.tvshows.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),year) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.tvshows.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),year) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),year) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),year)">Skin.SetBool(silo.sort.tvshows.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),year)">SetProperty(silo.browse.sort,year,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Skin.SetString(silo.sort.tvshows,year)</onclick>
+                            <onclick>ClearProperty(silo.browse.recent,home)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]">SetFocus(50,0,absolute)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]">SetFocus(57,0,absolute)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]">SetFocus(58,0,absolute)</onclick>
+                            <onclick>SetProperty(silo.browse.resort,1,home)</onclick>
+                            <visible>String.IsEqual(Window(Home).Property(silo.browse.type),movies) | String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)</visible>
+                        </item>
+                        <item>
+                            <label>Rating</label>
+                            <property name="sort">rating</property>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">Skin.SetBool(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetProperty(silo.browse.sort,rating,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.SetString(silo.sort.movies,rating)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.tvshows.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.tvshows.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Window(Home).Property(silo.browse.sort),rating) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">Skin.SetBool(silo.sort.tvshows.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + !String.IsEqual(Window(Home).Property(silo.browse.sort),rating)">SetProperty(silo.browse.sort,rating,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Skin.SetString(silo.sort.tvshows,rating)</onclick>
+                            <onclick>ClearProperty(silo.browse.recent,home)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]">SetFocus(50,0,absolute)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]">SetFocus(57,0,absolute)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]">SetFocus(58,0,absolute)</onclick>
+                            <onclick>SetProperty(silo.browse.resort,1,home)</onclick>
+                            <visible>String.IsEqual(Window(Home).Property(silo.browse.type),movies) | String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)</visible>
+                        </item>
+                        <item>
+                            <label>Runtime</label>
+                            <property name="sort">runtime</property>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),runtime) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),runtime) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),runtime) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),runtime) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),runtime)">Skin.SetBool(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),runtime)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),runtime)">SetProperty(silo.browse.sort,runtime,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.SetString(silo.sort.movies,runtime)</onclick>
+                            <onclick>ClearProperty(silo.browse.recent,home)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]">SetFocus(50,0,absolute)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]">SetFocus(57,0,absolute)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]">SetFocus(58,0,absolute)</onclick>
+                            <onclick>SetProperty(silo.browse.resort,1,home)</onclick>
+                            <visible>String.IsEqual(Window(Home).Property(silo.browse.type),movies)</visible>
+                        </item>
+                        <item>
+                            <label>Resolution</label>
+                            <property name="sort">videoresolution</property>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.Reset(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">Skin.SetBool(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution) + String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,ascending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution) + !String.IsEqual(Window(Home).Property(silo.browse.order),descending)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution)">Skin.SetBool(silo.sort.movies.desc)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution)">SetProperty(silo.browse.order,descending,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies) + !String.IsEqual(Window(Home).Property(silo.browse.sort),videoresolution)">SetProperty(silo.browse.sort,videoresolution,home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.SetString(silo.sort.movies,videoresolution)</onclick>
+                            <onclick>ClearProperty(silo.browse.recent,home)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]">SetFocus(50,0,absolute)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]">SetFocus(57,0,absolute)</onclick>
+                            <onclick condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]">SetFocus(58,0,absolute)</onclick>
+                            <onclick>SetProperty(silo.browse.resort,1,home)</onclick>
+                            <visible>String.IsEqual(Window(Home).Property(silo.browse.type),movies)</visible>
+                        </item>
+                    </content>
+                </control>
+                <control type="group">
+                    <animation effect="slide" end="0,-120" time="0" condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Conditional</animation>
+                <control type="label">
+                    <left>88</left><top>500</top><width>416</width><height>44</height>
+                    <aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>99EDEDED</textcolor>
+                    <label>SHOW</label>
+                </control>
+                <control type="list" id="74">
+                    <left>64</left><top>544</top><width>464</width><height>60</height>
+                    <orientation>vertical</orientation>
+                    <onup condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">SetFocus(71,5,absolute)</onup>
+                    <onup condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">SetFocus(71,3,absolute)</onup>
+                    <ondown>SetFocus(73,0,absolute)</ondown>
+                    <onleft>noop</onleft>
+                    <onright condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]] + Integer.IsGreater(Container(50).NumItems,0)">50</onright>
+                    <onright condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + Integer.IsGreater(Container(57).NumItems,0)">57</onright>
+                    <onright condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + Integer.IsGreater(Container(58).NumItems,0)">58</onright>
+                    <onright condition="Control.IsVisible(72)">72</onright>
+                    <onback condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]] + Integer.IsGreater(Container(50).NumItems,0)">50</onback>
+                    <onback condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + Integer.IsGreater(Container(57).NumItems,0)">57</onback>
+                    <onback condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + Integer.IsGreater(Container(58).NumItems,0)">58</onback>
+                    <onback condition="Control.IsVisible(72)">72</onback>
+                    <itemlayout width="464" height="60">
+                        <control type="label">
+                            <left>62</left><width>224</width><height>60</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>FFEDEDED</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                        <control type="label">
+                            <right>26</right><width>140</width><height>60</height>
+                            <align>right</align><aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>99EDEDED</textcolor>
+                            <label>$VAR[SiloBrowseUnwatchedOnly]</label>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="464" height="60">
+                        <control type="image">
+                            <top>2</top><width>464</width><height>56</height>
+                            <texture border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texture>
+                            <visible>Control.HasFocus(74)</visible>
+                        </control>
+                        <control type="label">
+                            <left>62</left><width>224</width><height>60</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>SkylineFocusText</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>Control.HasFocus(74)</visible>
+                        </control>
+                        <control type="label">
+                            <right>26</right><width>140</width><height>60</height>
+                            <align>right</align><aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>SkylineFocusTextDim</textcolor>
+                            <label>$VAR[SiloBrowseUnwatchedOnly]</label>
+                            <visible>Control.HasFocus(74)</visible>
+                        </control>
+                        <control type="label">
+                            <left>62</left><width>224</width><height>60</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>FFEDEDED</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>!Control.HasFocus(74)</visible>
+                        </control>
+                        <control type="label">
+                            <right>26</right><width>140</width><height>60</height>
+                            <align>right</align><aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>99EDEDED</textcolor>
+                            <label>$VAR[SiloBrowseUnwatchedOnly]</label>
+                            <visible>!Control.HasFocus(74)</visible>
+                        </control>
+                    </focusedlayout>
+                    <content>
+                        <item>
+                            <label>Unwatched only</label>
+                            <onclick>Skin.ToggleSetting(silo.unwatched)</onclick>
+                        </item>
+                    </content>
+                </control>
+                <control type="label">
+                    <left>88</left><top>624</top><width>416</width><height>44</height>
+                    <aligny>center</aligny>
+                    <font>silo_badge</font>
+                    <textcolor>99EDEDED</textcolor>
+                    <label>VIEW</label>
+                </control>
+                <control type="list" id="73">
+                    <left>64</left><top>668</top><width>464</width><height>180</height>
+                    <orientation>vertical</orientation>
+                    <onup>SetFocus(74)</onup>
+                    <ondown condition="Control.IsVisible(75)">SetFocus(75)</ondown>
+                    <ondown condition="!Control.IsVisible(75)">noop</ondown>
+                    <onleft>noop</onleft>
+                    <onright condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]] + Integer.IsGreater(Container(50).NumItems,0)">50</onright>
+                    <onright condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + Integer.IsGreater(Container(57).NumItems,0)">57</onright>
+                    <onright condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + Integer.IsGreater(Container(58).NumItems,0)">58</onright>
+                    <onright condition="Control.IsVisible(72)">72</onright>
+                    <onback condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]] + Integer.IsGreater(Container(50).NumItems,0)">50</onback>
+                    <onback condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + Integer.IsGreater(Container(57).NumItems,0)">57</onback>
+                    <onback condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + Integer.IsGreater(Container(58).NumItems,0)">58</onback>
+                    <onback condition="Control.IsVisible(72)">72</onback>
+                    <itemlayout width="464" height="60">
+                        <control type="label">
+                            <left>62</left><width>378</width><height>60</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>FFEDEDED</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                        <control type="image">
+                            <left>24</left><top>17</top><width>26</width><height>26</height>
+                            <texture colordiffuse="FFEDEDED">silo/check.png</texture>
+                            <visible>[[String.IsEqual(ListItem.Property(view),grid) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]] | [String.IsEqual(ListItem.Property(view),hero) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]] | [String.IsEqual(ListItem.Property(view),list) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]]]</visible>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="464" height="60">
+                        <control type="image">
+                            <top>2</top><width>464</width><height>56</height>
+                            <texture border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texture>
+                            <visible>Control.HasFocus(73)</visible>
+                        </control>
+                        <control type="label">
+                            <left>62</left><width>378</width><height>60</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>SkylineFocusText</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>Control.HasFocus(73)</visible>
+                        </control>
+                        <control type="image">
+                            <left>24</left><top>17</top><width>26</width><height>26</height>
+                            <texture colordiffuse="SkylineFocusText">silo/check.png</texture>
+                            <visible>[[String.IsEqual(ListItem.Property(view),grid) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]] | [String.IsEqual(ListItem.Property(view),hero) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]] | [String.IsEqual(ListItem.Property(view),list) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]]] + Control.HasFocus(73)</visible>
+                        </control>
+                        <control type="label">
+                            <left>62</left><width>378</width><height>60</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>FFEDEDED</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>!Control.HasFocus(73)</visible>
+                        </control>
+                        <control type="image">
+                            <left>24</left><top>17</top><width>26</width><height>26</height>
+                            <texture colordiffuse="FFEDEDED">silo/check.png</texture>
+                            <visible>[[String.IsEqual(ListItem.Property(view),grid) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]]] | [String.IsEqual(ListItem.Property(view),hero) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]]] | [String.IsEqual(ListItem.Property(view),list) + [[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]]]] + !Control.HasFocus(73)</visible>
+                        </control>
+                    </focusedlayout>
+                    <content>
+                        <item>
+                            <label>Wall</label>
+                            <property name="view">grid</property>
+                            <onclick>ClearProperty(silo.browse.vpath.hero,home)</onclick>
+                            <onclick>ClearProperty(silo.browse.vpath.list,home)</onclick>
+                            <onclick>SetProperty(silo.browse.vpath.grid,$INFO[Window(Home).Property(silo.browse.path)],home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.Reset(silo.view.movies)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Skin.Reset(silo.view.tvshows)</onclick>
+                            <onclick>SetProperty(silo.browse.focusview,view,home)</onclick>
+                        </item>
+                        <item>
+                            <label>Hero</label>
+                            <property name="view">hero</property>
+                            <onclick>ClearProperty(silo.browse.vpath.grid,home)</onclick>
+                            <onclick>ClearProperty(silo.browse.vpath.list,home)</onclick>
+                            <onclick>SetProperty(silo.browse.vpath.hero,$INFO[Window(Home).Property(silo.browse.path)],home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.SetString(silo.view.movies,hero)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Skin.SetString(silo.view.tvshows,hero)</onclick>
+                            <onclick>SetProperty(silo.browse.focusview,view,home)</onclick>
+                        </item>
+                        <item>
+                            <label>List</label>
+                            <property name="view">list</property>
+                            <onclick>ClearProperty(silo.browse.vpath.grid,home)</onclick>
+                            <onclick>ClearProperty(silo.browse.vpath.hero,home)</onclick>
+                            <onclick>SetProperty(silo.browse.vpath.list,$INFO[Window(Home).Property(silo.browse.path)],home)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">Skin.SetString(silo.view.movies,list)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">Skin.SetString(silo.view.tvshows,list)</onclick>
+                            <onclick>SetProperty(silo.browse.focusview,view,home)</onclick>
+                        </item>
+                    </content>
+                </control>
+                <control type="list" id="75">
+                    <left>64</left><top>868</top><width>464</width><height>60</height>
+                    <orientation>vertical</orientation>
+                    <visible>[String.IsEqual(Window(Home).Property(silo.browse.type),movies) | String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)] + String.IsEmpty(Window(Home).Property(silo.browse.list)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo)</visible>
+                    <onup>SetFocus(73,2,absolute)</onup>
+                    <ondown>noop</ondown>
+                    <onleft>noop</onleft>
+                    <onright condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]] + Integer.IsGreater(Container(50).NumItems,0)">50</onright>
+                    <onright condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + Integer.IsGreater(Container(57).NumItems,0)">57</onright>
+                    <onright condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + Integer.IsGreater(Container(58).NumItems,0)">58</onright>
+                    <onright condition="Control.IsVisible(72)">72</onright>
+                    <onback condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEmpty(Skin.String(silo.view.movies))] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEmpty(Skin.String(silo.view.tvshows))]] + Integer.IsGreater(Container(50).NumItems,0)">50</onback>
+                    <onback condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + Integer.IsGreater(Container(57).NumItems,0)">57</onback>
+                    <onback condition="[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + Integer.IsGreater(Container(58).NumItems,0)">58</onback>
+                    <onback condition="Control.IsVisible(72)">72</onback>
+                    <itemlayout width="464" height="60">
+                        <control type="label">
+                            <left>62</left><width>378</width><height>60</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>FFEDEDED</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="464" height="60">
+                        <control type="image">
+                            <top>2</top><width>464</width><height>56</height>
+                            <texture border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texture>
+                            <visible>Control.HasFocus(75)</visible>
+                        </control>
+                        <control type="label">
+                            <left>62</left><width>378</width><height>60</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>SkylineFocusText</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>Control.HasFocus(75)</visible>
+                        </control>
+                        <control type="label">
+                            <left>62</left><width>378</width><height>60</height>
+                            <aligny>center</aligny>
+                            <font>silo_meta</font>
+                            <textcolor>FFEDEDED</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>!Control.HasFocus(75)</visible>
+                        </control>
+                    </focusedlayout>
+                    <content>
+                        <item>
+                            <label>Shuffle</label>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),movies)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=shuffle&amp;scope=movies)</onclick>
+                            <onclick condition="String.IsEqual(Window(Home).Property(silo.browse.type),tvshows)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=shuffle&amp;scope=tvshows)</onclick>
+                        </item>
+                    </content>
+                </control>
+                </control>
             </control>
         </control>
         <!-- A list from KodiConnectForSilo still loading. -->
