@@ -1311,6 +1311,8 @@ DROP_ICON = '''    <variable name="SiloDropIcon">
 
 
 COLLECTION_KEYS = ('collections', 'collection', 'genres')
+# Browse opened from a menu starts at its list's top, not where it was left (build_library.py's fresh_start).
+BROWSE_FRESH = 'SetProperty(silo.browse.fresh,1,home)'
 
 
 def browse_clear():
@@ -1320,16 +1322,16 @@ def browse_clear():
 
 
 def collections_actions(path):
-    return (['SetProperty(silo.browse.type,collections,home)', 'ClearProperty(silo.browse.letter,home)'] + browse_clear()
+    return (['SetProperty(silo.browse.type,collections,home)'] + browse_clear()
             + ['SetProperty(silo.browse.list,%s,home)' % path, 'SetProperty(silo.browse.list.collections,%s,home)' % path,
-               'ActivateWindow(1191)'])
+               BROWSE_FRESH, 'ActivateWindow(1191)'])
 
 
 def collection_actions(path, title):
     """One collection in Browse: Back closes the window (it wasn't opened from the cards)."""
     return (['SetProperty(silo.browse.type,collection,home)', 'ClearProperty(silo.browse.from,home)'] + browse_clear()
             + ['SetProperty(silo.browse.title,%s,home)' % title, 'SetProperty(silo.browse.list,%s,home)' % path,
-               'SetProperty(silo.browse.list.collection,%s,home)' % path, 'ActivateWindow(1191)'])
+               'SetProperty(silo.browse.list.collection,%s,home)' % path, BROWSE_FRESH, 'ActivateWindow(1191)'])
 
 
 def section_actions(page, label, path):
@@ -1341,10 +1343,9 @@ def section_actions(page, label, path):
         kind = 'movies' if page == 'movies' else 'tvshows'
         newest = (['Skin.SetString(silo.sort.%s,dateadded)' % kind, 'Skin.SetBool(silo.sort.%s.desc)' % kind]
                   if label == 'Recently Added' else [])
-        return newest + (['SetProperty(silo.browse.type,%s,home)' % kind, 'ClearProperty(silo.browse.letter,home)',
-                          'ClearProperty(silo.browse.list,home)']
+        return newest + (['SetProperty(silo.browse.type,%s,home)' % kind, 'ClearProperty(silo.browse.list,home)']
                          + browse_clear()
-                         + ['SetProperty(silo.browse.path,videodb://%s/titles/,home)' % kind, 'ActivateWindow(1191)'])
+                         + ['SetProperty(silo.browse.path,videodb://%s/titles/,home)' % kind, BROWSE_FRESH, 'ActivateWindow(1191)'])
     if label == 'Collections':
         # Silo's collections in Skyline's Browse window (OK opens details).
         return collections_actions(path)
@@ -1352,28 +1353,27 @@ def section_actions(page, label, path):
         # The library's genres as Silo's chips in Skyline's Browse window; one
         # opens its titles there too (tools/build_library.py), not in Kodi's.
         kind = 'movies' if page == 'movies' else 'tvshows'
-        return (['SetProperty(silo.browse.type,genres,home)', 'ClearProperty(silo.browse.from,home)',
-                 'ClearProperty(silo.browse.letter,home)'] + browse_clear()
+        return (['SetProperty(silo.browse.type,genres,home)', 'ClearProperty(silo.browse.from,home)'] + browse_clear()
                 + ['SetProperty(silo.browse.genrekind,%s,home)' % kind, 'SetProperty(silo.browse.list,%s,home)' % path,
-                   'SetProperty(silo.browse.list.genres,%s,home)' % path, 'ActivateWindow(1191)'])
+                   'SetProperty(silo.browse.list.genres,%s,home)' % path, BROWSE_FRESH, 'ActivateWindow(1191)'])
     if label == 'Coming Soon':
         # Silo's calendar, as Apple TV's Upcoming: each show you've started
         # with its next episode's date, in Skyline's Browse window.
         path = '%s?mode=widget&amp;section=comingsoon' % PLUGIN_URL
         return (['SetProperty(silo.browse.type,comingsoon,home)', 'ClearProperty(silo.browse.from,home)',
-                 'ClearProperty(silo.browse.letter,home)', 'SetProperty(silo.browse.list,%s,home)' % path,
+                 'SetProperty(silo.browse.list,%s,home)' % path,
                  'SetProperty(silo.browse.list.comingsoon,%s,home)' % path]
                 + ['ClearProperty(silo.browse.list.%s,home)' % other for other in PERSONAL_KEYS + COLLECTION_KEYS
                    if other != 'comingsoon']
-                + ['ActivateWindow(1191)'])
+                + [BROWSE_FRESH, 'ActivateWindow(1191)'])
     if label == 'Box Sets':
         # The movie sets in Skyline's Browse window, as a grid of their own.
         return (['SetProperty(silo.browse.type,boxsets,home)', 'ClearProperty(silo.browse.from,home)',
-                 'ClearProperty(silo.browse.letter,home)', 'SetProperty(silo.browse.list,%s,home)' % path,
+                 'SetProperty(silo.browse.list,%s,home)' % path,
                  'SetProperty(silo.browse.list.boxsets,%s,home)' % path]
                 + ['ClearProperty(silo.browse.list.%s,home)' % other for other in PERSONAL_KEYS + COLLECTION_KEYS
                    if other != 'boxsets']
-                + ['ActivateWindow(1191)'])
+                + [BROWSE_FRESH, 'ActivateWindow(1191)'])
 
 
 # A tab's sections as its sub menu: a chevron over the focused tab says there is one, Up puts it in the bar's
@@ -1647,11 +1647,11 @@ def avatar_menu():
     has profiles, else KodiConnectForSilo's switch of the Silo profile."""
     def personal(key):
         path = '%s?mode=widget&amp;section=%s' % (PLUGIN_URL, key)
-        return (['SetProperty(silo.browse.type,%s,home)' % key, 'ClearProperty(silo.browse.letter,home)',
+        return (['SetProperty(silo.browse.type,%s,home)' % key,
                  'SetProperty(silo.browse.list,%s,home)' % path, 'SetProperty(silo.browse.list.%s,%s,home)' % (key, path)]
                 + ['ClearProperty(silo.browse.list.%s,home)' % other for other in PERSONAL_KEYS + COLLECTION_KEYS
                    if other != key]
-                + ['ActivateWindow(1191)'])
+                + [BROWSE_FRESH, 'ActivateWindow(1191)'])
     entries = [
         ('Switch Profile', 'profile', [('Integer.IsGreater(System.ProfileCount,1)', 'System.LogOff'),
                                        ('!Integer.IsGreater(System.ProfileCount,1)', 'RunPlugin(%s?mode=profile)' % PLUGIN_URL)]),

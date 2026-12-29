@@ -7299,7 +7299,6 @@
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
 
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.type,collections,home)</onclick>
-                    <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.letter,home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.list.watchlist,home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.list.favorites,home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.list.history,home)</onclick>
@@ -7311,6 +7310,7 @@
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.genre,home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.list,$INFO[Window(Home).Property(silo.movies.collections)],home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.list.collections,$INFO[Window(Home).Property(silo.movies.collections)],home)</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.fresh,1,home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ActivateWindow(1191)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.type,collection,home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.from,home)</onclick>
@@ -7326,6 +7326,7 @@
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.title,$INFO[ListItem.Label],home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.list,$INFO[ListItem.FolderPath],home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.list.collection,$INFO[ListItem.FolderPath],home)</onclick>
+                    <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.fresh,1,home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">ActivateWindow(1191)</onclick>
                     <onfocus>SetProperty(silo.row,5149,home)</onfocus>
                     <onup condition="$EXP[SiloRow5108]">SetFocus(5108)</onup>
@@ -7464,7 +7465,6 @@
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
 
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.type,collections,home)</onclick>
-                    <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.letter,home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.list.watchlist,home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.list.favorites,home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.list.history,home)</onclick>
@@ -7476,6 +7476,7 @@
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.genre,home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.list,$INFO[Window(Home).Property(silo.series.collections)],home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.list.collections,$INFO[Window(Home).Property(silo.series.collections)],home)</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.fresh,1,home)</onclick>
                     <onclick condition="String.IsEqual(ListItem.Property(silo.see_all),true)">ActivateWindow(1191)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.type,collection,home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">ClearProperty(silo.browse.from,home)</onclick>
@@ -7491,6 +7492,7 @@
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.title,$INFO[ListItem.Label],home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.list,$INFO[ListItem.FolderPath],home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.list.collection,$INFO[ListItem.FolderPath],home)</onclick>
+                    <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">SetProperty(silo.browse.fresh,1,home)</onclick>
                     <onclick condition="!String.IsEqual(ListItem.Property(silo.see_all),true)">ActivateWindow(1191)</onclick>
                     <onfocus>SetProperty(silo.row,5249,home)</onfocus>
                     <onup condition="$EXP[SiloRow5208]">SetFocus(5208)</onup>
@@ -9000,7 +9002,6 @@
                         <texturenofocus />
                         <onclick condition="VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv)">PlayerControl(Stop)</onclick>
                         <onclick>SetProperty(silo.browse.type,movies,home)</onclick>
-                        <onclick>ClearProperty(silo.browse.letter,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.watchlist,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.favorites,home)</onclick>
@@ -9012,6 +9013,7 @@
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
                         <onclick>ClearProperty(silo.browse.genre,home)</onclick>
                         <onclick>SetProperty(silo.browse.path,videodb://movies/titles/,home)</onclick>
+                        <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
                         <onleft>noop</onleft><onright>SetFocus(46011)</onright>
                         <ondown>SetFocus(9003)</ondown>
@@ -9040,7 +9042,6 @@
                         <onclick>Skin.SetString(silo.sort.movies,dateadded)</onclick>
                         <onclick>Skin.SetBool(silo.sort.movies.desc)</onclick>
                         <onclick>SetProperty(silo.browse.type,movies,home)</onclick>
-                        <onclick>ClearProperty(silo.browse.letter,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.watchlist,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.favorites,home)</onclick>
@@ -9052,6 +9053,7 @@
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
                         <onclick>ClearProperty(silo.browse.genre,home)</onclick>
                         <onclick>SetProperty(silo.browse.path,videodb://movies/titles/,home)</onclick>
+                        <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
                         <onleft>SetFocus(46010)</onleft><onright>SetFocus(46012)</onright>
                         <ondown>SetFocus(9003)</ondown>
@@ -9079,7 +9081,6 @@
                         <onclick condition="VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv)">PlayerControl(Stop)</onclick>
                         <onclick>SetProperty(silo.browse.type,genres,home)</onclick>
                         <onclick>ClearProperty(silo.browse.from,home)</onclick>
-                        <onclick>ClearProperty(silo.browse.letter,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.watchlist,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.favorites,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.history,home)</onclick>
@@ -9092,6 +9093,7 @@
                         <onclick>SetProperty(silo.browse.genrekind,movies,home)</onclick>
                         <onclick>SetProperty(silo.browse.list,videodb://movies/genres/,home)</onclick>
                         <onclick>SetProperty(silo.browse.list.genres,videodb://movies/genres/,home)</onclick>
+                        <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
                         <onleft>SetFocus(46011)</onleft><onright>SetFocus(46013)</onright>
                         <ondown>SetFocus(9003)</ondown>
@@ -9119,7 +9121,6 @@
                         <onclick condition="VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv)">PlayerControl(Stop)</onclick>
                         <onclick>SetProperty(silo.browse.type,boxsets,home)</onclick>
                         <onclick>ClearProperty(silo.browse.from,home)</onclick>
-                        <onclick>ClearProperty(silo.browse.letter,home)</onclick>
                         <onclick>SetProperty(silo.browse.list,videodb://movies/sets/,home)</onclick>
                         <onclick>SetProperty(silo.browse.list.boxsets,videodb://movies/sets/,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.watchlist,home)</onclick>
@@ -9129,6 +9130,7 @@
                         <onclick>ClearProperty(silo.browse.list.collections,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.collection,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
+                        <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
                         <onleft>SetFocus(46012)</onleft><onright>SetFocus(46014)</onright>
                         <ondown>SetFocus(9003)</ondown>
@@ -9155,7 +9157,6 @@
                         <texturenofocus />
                         <onclick condition="VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv)">PlayerControl(Stop)</onclick>
                         <onclick>SetProperty(silo.browse.type,collections,home)</onclick>
-                        <onclick>ClearProperty(silo.browse.letter,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.watchlist,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.favorites,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.history,home)</onclick>
@@ -9167,6 +9168,7 @@
                         <onclick>ClearProperty(silo.browse.genre,home)</onclick>
                         <onclick>SetProperty(silo.browse.list,$INFO[Window(Home).Property(silo.movies.collections)],home)</onclick>
                         <onclick>SetProperty(silo.browse.list.collections,$INFO[Window(Home).Property(silo.movies.collections)],home)</onclick>
+                        <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
                         <onleft>SetFocus(46013)</onleft><onright>noop</onright>
                         <ondown>SetFocus(9003)</ondown>
@@ -9206,7 +9208,6 @@
                         <texturenofocus />
                         <onclick condition="VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv)">PlayerControl(Stop)</onclick>
                         <onclick>SetProperty(silo.browse.type,tvshows,home)</onclick>
-                        <onclick>ClearProperty(silo.browse.letter,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.watchlist,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.favorites,home)</onclick>
@@ -9218,6 +9219,7 @@
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
                         <onclick>ClearProperty(silo.browse.genre,home)</onclick>
                         <onclick>SetProperty(silo.browse.path,videodb://tvshows/titles/,home)</onclick>
+                        <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
                         <onleft>noop</onleft><onright>SetFocus(46021)</onright>
                         <ondown>SetFocus(9004)</ondown>
@@ -9246,7 +9248,6 @@
                         <onclick>Skin.SetString(silo.sort.tvshows,dateadded)</onclick>
                         <onclick>Skin.SetBool(silo.sort.tvshows.desc)</onclick>
                         <onclick>SetProperty(silo.browse.type,tvshows,home)</onclick>
-                        <onclick>ClearProperty(silo.browse.letter,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.watchlist,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.favorites,home)</onclick>
@@ -9258,6 +9259,7 @@
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
                         <onclick>ClearProperty(silo.browse.genre,home)</onclick>
                         <onclick>SetProperty(silo.browse.path,videodb://tvshows/titles/,home)</onclick>
+                        <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
                         <onleft>SetFocus(46020)</onleft><onright>SetFocus(46022)</onright>
                         <ondown>SetFocus(9004)</ondown>
@@ -9285,7 +9287,6 @@
                         <onclick condition="VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv)">PlayerControl(Stop)</onclick>
                         <onclick>SetProperty(silo.browse.type,genres,home)</onclick>
                         <onclick>ClearProperty(silo.browse.from,home)</onclick>
-                        <onclick>ClearProperty(silo.browse.letter,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.watchlist,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.favorites,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.history,home)</onclick>
@@ -9298,6 +9299,7 @@
                         <onclick>SetProperty(silo.browse.genrekind,tvshows,home)</onclick>
                         <onclick>SetProperty(silo.browse.list,videodb://tvshows/genres/,home)</onclick>
                         <onclick>SetProperty(silo.browse.list.genres,videodb://tvshows/genres/,home)</onclick>
+                        <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
                         <onleft>SetFocus(46021)</onleft><onright>SetFocus(46023)</onright>
                         <ondown>SetFocus(9004)</ondown>
@@ -9325,7 +9327,6 @@
                         <onclick condition="VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv)">PlayerControl(Stop)</onclick>
                         <onclick>SetProperty(silo.browse.type,comingsoon,home)</onclick>
                         <onclick>ClearProperty(silo.browse.from,home)</onclick>
-                        <onclick>ClearProperty(silo.browse.letter,home)</onclick>
                         <onclick>SetProperty(silo.browse.list,plugin://plugin.video.kodiconnectforsilo/?mode=widget&amp;section=comingsoon,home)</onclick>
                         <onclick>SetProperty(silo.browse.list.comingsoon,plugin://plugin.video.kodiconnectforsilo/?mode=widget&amp;section=comingsoon,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.watchlist,home)</onclick>
@@ -9335,6 +9336,7 @@
                         <onclick>ClearProperty(silo.browse.list.collections,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.collection,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
+                        <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
                         <onleft>SetFocus(46022)</onleft><onright>SetFocus(46024)</onright>
                         <ondown>SetFocus(9004)</ondown>
@@ -9361,7 +9363,6 @@
                         <texturenofocus />
                         <onclick condition="VideoPlayer.Content(LiveTV) + String.IsEqual(Window(Home).Property(silo.page),tv)">PlayerControl(Stop)</onclick>
                         <onclick>SetProperty(silo.browse.type,collections,home)</onclick>
-                        <onclick>ClearProperty(silo.browse.letter,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.watchlist,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.favorites,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.history,home)</onclick>
@@ -9373,6 +9374,7 @@
                         <onclick>ClearProperty(silo.browse.genre,home)</onclick>
                         <onclick>SetProperty(silo.browse.list,$INFO[Window(Home).Property(silo.series.collections)],home)</onclick>
                         <onclick>SetProperty(silo.browse.list.collections,$INFO[Window(Home).Property(silo.series.collections)],home)</onclick>
+                        <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
                         <onleft>SetFocus(46023)</onleft><onright>noop</onright>
                         <ondown>SetFocus(9004)</ondown>
@@ -9713,7 +9715,6 @@
                         <label>Watchlist</label>
                         <icon>silo/menu_watchlist.png</icon>
                         <onclick>SetProperty(silo.browse.type,watchlist,home)</onclick>
-                        <onclick>ClearProperty(silo.browse.letter,home)</onclick>
                         <onclick>SetProperty(silo.browse.list,plugin://plugin.video.kodiconnectforsilo/?mode=widget&amp;section=watchlist,home)</onclick>
                         <onclick>SetProperty(silo.browse.list.watchlist,plugin://plugin.video.kodiconnectforsilo/?mode=widget&amp;section=watchlist,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.favorites,home)</onclick>
@@ -9723,13 +9724,13 @@
                         <onclick>ClearProperty(silo.browse.list.collections,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.collection,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
+                        <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
                     </item>
                     <item>
                         <label>Favorites</label>
                         <icon>silo/menu_favorites.png</icon>
                         <onclick>SetProperty(silo.browse.type,favorites,home)</onclick>
-                        <onclick>ClearProperty(silo.browse.letter,home)</onclick>
                         <onclick>SetProperty(silo.browse.list,plugin://plugin.video.kodiconnectforsilo/?mode=widget&amp;section=favorites,home)</onclick>
                         <onclick>SetProperty(silo.browse.list.favorites,plugin://plugin.video.kodiconnectforsilo/?mode=widget&amp;section=favorites,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.watchlist,home)</onclick>
@@ -9739,13 +9740,13 @@
                         <onclick>ClearProperty(silo.browse.list.collections,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.collection,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
+                        <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
                     </item>
                     <item>
                         <label>History</label>
                         <icon>silo/menu_history.png</icon>
                         <onclick>SetProperty(silo.browse.type,history,home)</onclick>
-                        <onclick>ClearProperty(silo.browse.letter,home)</onclick>
                         <onclick>SetProperty(silo.browse.list,plugin://plugin.video.kodiconnectforsilo/?mode=widget&amp;section=history,home)</onclick>
                         <onclick>SetProperty(silo.browse.list.history,plugin://plugin.video.kodiconnectforsilo/?mode=widget&amp;section=history,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.watchlist,home)</onclick>
@@ -9755,6 +9756,7 @@
                         <onclick>ClearProperty(silo.browse.list.collections,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.collection,home)</onclick>
                         <onclick>ClearProperty(silo.browse.list.genres,home)</onclick>
+                        <onclick>SetProperty(silo.browse.fresh,1,home)</onclick>
                         <onclick>ActivateWindow(1191)</onclick>
                     </item>
                     <item>

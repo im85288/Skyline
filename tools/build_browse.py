@@ -42,10 +42,12 @@ POSTER_ITEM_H = POSTER_H + 12 + 76 + 24
 # A-Z bar right of the poster grid, for films and shows: a letter asks
 # KodiConnectForSilo (NotifyAll) to jump the grid to the first title from it.
 JUMP_ID = 60
-LETTERS = ['#'] + [chr(c) for c in range(ord('A'), ord('Z') + 1)]
-# The library's own films and shows only: an add-on's lists are seldom in title order.
-JUMP_BAR = ('[Container.Content(movies) | Container.Content(tvshows)] + Integer.IsGreater(Container.NumItems,20)'
-            ' + String.StartsWith(Container.FolderPath,videodb://)')
+JUMP_AT = 'SiloJumpLetterAt'
+# The library's own films and shows only (not its recently added ones, which have no title
+# order to go to): an add-on's lists are seldom in title order.
+JUMP_BAR = ('[Container.Content(movies) | Container.Content(tvshows)] + Integer.IsGreater(Container.NumItems,0)'
+            ' + [String.StartsWith(Container.FolderPath,videodb://movies/) | String.StartsWith(Container.FolderPath,videodb://tvshows/)]')
+TITLE_SORT = 29  # Kodi's sort by title, for Container.SortMethod
 # Episode list: a 16:9 still, then the episode's details beside it.
 STILL_W, STILL_H = 360, 202
 WATCHED = ('Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(TotalEpisodes),0)'
@@ -501,32 +503,13 @@ def to_view(tag, indent):
 
 
 def jump_bar():
-    """The A-Z column (Browse's, tools/build_library.py): the selected title's
-    letter lit; a letter jumps the grid to it (KodiConnectForSilo's jump.py)."""
-    from build_library import AZ_W, letter_layouts
-    current = '[%s]' % ' | '.join('[Control.IsVisible(%d) + String.IsEqual(ListItem.Label,Container(%d).ListItem.SortLetter)]'
-                                  % (view, view) for view in TITLE_VIEWS)
-    items = ''.join('''
-                <item>
-                    <label>%s</label>%s
-                </item>''' % (letter, ''.join('''
-                    <onclick condition="Control.IsVisible(%d)">NotifyAll(silokodi,jump.%d.%s)</onclick>'''
-                                              % (view, view, letter) for view in TITLE_VIEWS)) for letter in LETTERS)
-    return '''
-        <!-- A-Z: jump the poster grid to a letter (KodiConnectForSilo's jump.py). -->
-        <control type="list" id="%(id)d">
-            <left>%(x)d</left><top>%(top)d</top>
-            <width>%(w)d</width><height>%(h)d</height>
-            <orientation>vertical</orientation>
-%(back)s            <onright>noop</onright>
-            <scrolltime tween="cubic" easing="out">200</scrolltime>
-            <visible>$EXP[SiloBrowseGrid] + %(bar)s</visible>%(layouts)s
-            <content>%(items)s
-            </content>
-        </control>''' % {'id': JUMP_ID, 'x': 1920 - SAFE_X - AZ_W, 'top': VIEWS_TOP, 'w': AZ_W,
-                         'h': 1080 - VIEWS_TOP, 'bar': JUMP_BAR,
-                         'layouts': letter_layouts(JUMP_ID, current), 'items': items,
-                         'back': to_view('onleft', '            ')}
+    """The A-Z column (Browse's, tools/build_library.py): a letter jumps the
+    view to it, sorted by title first if it wasn't."""
+    from build_library import letter_column
+    clicks = [('!Container.SortMethod(%d)' % TITLE_SORT, 'Container.SetSortMethod(%d)' % TITLE_SORT)] + [
+        ('Control.IsVisible(%d)' % view, 'NotifyAll(silokodi,jump.%d.$INFO[ListItem.Label])' % view) for view in TITLE_VIEWS]
+    return ('\n        <!-- A-Z: jump the list to a letter (KodiConnectForSilo\'s jump.py). -->\n'
+            + letter_column(JUMP_ID, TITLE_VIEWS, clicks, '$EXP[SiloBrowseGrid] + ' + JUMP_BAR, VIEWS_TOP, JUMP_AT).rstrip('\n'))
 
 
 # The hero view: eight smaller posters to a row, two rows under the hero.
@@ -634,6 +617,7 @@ def facts_line(left, top, width, indent='                ', marks=True):
 
 def title_views():
     """The hero and list views, and what each draws of the focused title."""
+    from build_library import to_letters
     return '''
         <!-- Films and shows, as a hero: the focused title over two rows of posters. -->
         <control type="group">
@@ -659,7 +643,7 @@ def title_views():
             <viewtype label="Hero">bigwide</viewtype>
             <visible>$EXP[SiloBrowseTitles]</visible>
             <onleft>%(menu)d</onleft>
-            <onright condition="%(bar)s">%(jump)d</onright>%(click)s
+            <onright condition="%(bar)s">%(jump)s</onright>%(click)s
             <itemlayout width="%(hiw)d" height="%(hih)d">%(hero_card)s
             </itemlayout>
             <focusedlayout width="%(hiw)d" height="%(hih)d">%(hero_card_focused)s
@@ -716,7 +700,7 @@ def title_views():
             <visible>$EXP[SiloBrowseTitles]</visible>
             <pagecontrol>%(detail_bar)d</pagecontrol>
             <onleft>%(menu)d</onleft>
-            <onright condition="%(bar)s">%(jump)d</onright>
+            <onright condition="%(bar)s">%(jump)s</onright>
             <onright condition="![%(bar)s]">%(detail_bar)d</onright>%(click)s
             <itemlayout width="%(lw)d" height="%(row)d">%(row_normal)s
             </itemlayout>
@@ -734,7 +718,7 @@ def title_views():
        'hero_title': title_art('ListItem', SAFE_X, 206, 820, 130), 'hero_facts': facts_line(SAFE_X, 344, 1200),
        'plot_y': 394, 'gx': SAFE_X - 6, 'hero_top': HERO_TOP, 'hw': 8 * HERO_ITEM_W + 12, 'hh': 1080 - HERO_TOP,
        'hiw': HERO_ITEM_W, 'hih': HERO_ITEM_H, 'hero_card': hero_poster(False, HERO_VIEW),
-       'hero_card_focused': hero_poster(True, HERO_VIEW), 'bar': JUMP_BAR, 'jump': JUMP_ID, 'click': INFO_CLICK,
+       'hero_card_focused': hero_poster(True, HERO_VIEW), 'bar': JUMP_BAR, 'jump': to_letters(JUMP_ID, JUMP_AT), 'click': INFO_CLICK,
        'no_poster': NO_POSTER, 'dx': DETAIL_X, 'top': VIEWS_TOP, 'ix': DETAIL_INFO_X, 'iw': DETAIL_INFO_W, 'dw': DETAIL_W,
        'detail_title': title_art('ListItem', DETAIL_INFO_X, VIEWS_TOP, DETAIL_INFO_W, 120),
        'detail_facts': facts_line(DETAIL_INFO_X, VIEWS_TOP + 136, DETAIL_INFO_W, marks=False),
@@ -899,6 +883,7 @@ def pill_row(focused, view_id):
 
 
 def build():
+    from build_library import to_letters
     poster_item_w = POSTER_W + POSTER_GAP
     return '''<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated by tools/build_browse.py: edit that, not this. -->
@@ -984,7 +969,7 @@ def build():
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <viewtype label="Posters">poster</viewtype>
             <onleft condition="$EXP[SiloBrowseTitles]">%(menu)d</onleft>
-            <onright condition="%(bar)s">%(jump)d</onright>%(click)s
+            <onright condition="%(bar)s">%(jump)s</onright>%(click)s
             <visible>$EXP[SiloBrowseGrid]</visible>
             <itemlayout width="%(pw)d" height="%(ph)d">%(poster)s
             </itemlayout>
@@ -1047,7 +1032,7 @@ def build():
        'row': pill_row(False, 50), 'row_h': ROW_H, 'row_focused': pill_row(True, 50),
        'poster': poster(False, 51), 'poster_focused': poster(True, 51),
        'episode': episode(False, 52), 'episode_focused': episode(True, 52),
-       'bar': JUMP_BAR, 'jump': JUMP_ID, 'jump_bar': jump_bar(),
+       'bar': JUMP_BAR, 'jump': to_letters(JUMP_ID, JUMP_AT), 'jump_bar': jump_bar(),
        'cw': CHIP_W + CHIP_GAP, 'ch': CHIP_H + CHIP_GAP, 'chip': chip(False, 54), 'chip_focused': chip(True, 54),
        'fw': FAN_W + FAN_GAP, 'fh': FAN_H + FAN_GAP, 'fan': fan_card(False, 53), 'fan_focused': fan_card(True, 53),
        'hero_view': HERO_VIEW, 'detail_view': DETAIL_VIEW, 'menu': MENU_ID, 'click': INFO_CLICK,
@@ -1208,11 +1193,12 @@ VARIABLES = '''
 
 
 def add_variables():
+    from build_library import letter_variable
     start, end = '    <!-- Silo Skyline browse (tools/build_browse.py) -->', '    <!-- end Silo Skyline browse -->'
     # A title's stored badges, with Dolby Vision's profile when the skin says (art_badge_values).
     badges = art_badge_variables('SiloBrowseBadge', 'ListItem')
     write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), start, end,
-                  VARIABLES.replace(start + '\n', start + '\n' + badges, 1), '</includes>')
+                  VARIABLES.replace(start + '\n', start + '\n' + badges + letter_variable(JUMP_AT, TITLE_VIEWS), 1), '</includes>')
 
 
 def with_scrollbars(xml):
