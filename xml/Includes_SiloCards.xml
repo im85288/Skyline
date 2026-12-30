@@ -2018,4 +2018,14 @@
                     </control>
         </definition>
     </include>
+    <!-- Stand-ins for what Skin Shortcuts hasn't written (script-skinshortcuts-includes.xml comes first). -->
+    <include name="skinshortcuts-mainmenu">
+        <item><label></label><visible>false</visible></item>
+    </include>
+    <include name="skinshortcuts-submenu">
+        <item><label></label><visible>false</visible></item>
+    </include>
+    <include name="skinshortcuts-mainmenu-submenu">
+        <item><label></label><visible>false</visible></item>
+    </include>
 </includes>

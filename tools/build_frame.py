@@ -1578,8 +1578,7 @@ RECOMMENDED = [
      'github.com/im85288/KodiConnectForSilo/releases'),
     ('service.upnext', 'Up Next', 'The next episode prompt, and Skip intro and Skip recap', ''),
     ('plugin.video.youtube', 'YouTube', 'Trailers (sign in to it for smooth playback)', ''),
-    ('script.skinshortcuts', 'Skin Shortcuts', 'Your own items in the menu bar, with widgets',
-     'github.com/mikesilvo164/script.skinshortcuts'),
+    ('script.skinshortcuts', 'Skin Shortcuts', 'Your own items in the menu bar, with widgets', ''),
     ('inputstream.adaptive', 'InputStream Adaptive', 'Streams Silo transcodes, and YouTube\'s', ''),
 ]
 ADDONS_WINDOW = 1192

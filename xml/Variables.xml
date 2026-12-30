@@ -11278,11 +11278,20 @@
     <!-- end Silo Up Next variables -->
     <!-- Silo Skyline menu editor (tools/build_shortcuts.py) -->
     <variable name="SiloShortcutDetail">
-        <value condition="String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)">Hidden$INFO[ListItem.Property(widgetName), · ,]</value>
-        <value condition="!String.IsEmpty(ListItem.Property(widgetPath))">$INFO[ListItem.Property(widgetName)]$INFO[ListItem.Property(widgetName.2), · ,]$INFO[ListItem.Property(widgetName.3), · ,]</value>
-        <value condition="!String.IsEmpty(ListItem.Property(widgetPath.2))">$INFO[ListItem.Property(widgetName.2)]$INFO[ListItem.Property(widgetName.3), · ,]</value>
-        <value condition="!String.IsEmpty(ListItem.Property(widgetPath.3))">$INFO[ListItem.Property(widgetName.3)]</value>
+        <value condition="String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)">Hidden$INFO[ListItem.Property(widgetName), · ,]$INFO[ListItem.Property(widgetLabel), · ,]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(widgetPath))">$INFO[ListItem.Property(widgetName)]$INFO[ListItem.Property(widgetLabel)]$INFO[ListItem.Property(widgetName.2), · ,]$INFO[ListItem.Property(widgetLabel.2), · ,]$INFO[ListItem.Property(widgetName.3), · ,]$INFO[ListItem.Property(widgetLabel.3), · ,]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(widgetPath.2))">$INFO[ListItem.Property(widgetName.2)]$INFO[ListItem.Property(widgetLabel.2)]$INFO[ListItem.Property(widgetName.3), · ,]$INFO[ListItem.Property(widgetLabel.3), · ,]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(widgetPath.3))">$INFO[ListItem.Property(widgetName.3)]$INFO[ListItem.Property(widgetLabel.3)]</value>
+        <!-- Version 3 says what the item runs, 2 what kind of thing it is. -->
+        <value condition="String.IsEmpty(ListItem.Label2) | String.IsEqual(ListItem.Property(action),noop)">Choose what it opens</value>
+        <value condition="!String.IsEmpty(ListItem.Property(action))">$INFO[ListItem.Property(path)]</value>
         <value>$INFO[ListItem.Label2]</value>
+    </variable>
+    <!-- What OK on the item runs: in version 3 path is only the address in it. -->
+    <variable name="SiloShortcutAction">
+        <value condition="String.IsEqual(Container(211).ListItem.Property(action),noop)">None</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(action))">$INFO[Container(211).ListItem.Property(action)]</value>
+        <value>$INFO[Container(211).ListItem.Property(path)]</value>
     </variable>
     <variable name="SiloShortcutStatus">
         <value condition="String.IsEqual(Container(211).ListItem.Property(skinshortcuts-disabled),True)">Hidden</value>
@@ -11301,7 +11310,7 @@
         <value>Default</value>
     </variable>
     <variable name="SiloShortcutWidget1">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath))">$INFO[Container(211).ListItem.Property(widgetName)]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath))">$INFO[Container(211).ListItem.Property(widgetName)]$INFO[Container(211).ListItem.Property(widgetLabel)]</value>
         <value>None</value>
     </variable>
     <variable name="SiloShortcutStyle1">
@@ -11310,7 +11319,7 @@
         <value>Auto</value>
     </variable>
     <variable name="SiloShortcutWidget2">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath.2))">$INFO[Container(211).ListItem.Property(widgetName.2)]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath.2))">$INFO[Container(211).ListItem.Property(widgetName.2)]$INFO[Container(211).ListItem.Property(widgetLabel.2)]</value>
         <value>None</value>
     </variable>
     <variable name="SiloShortcutStyle2">
@@ -11319,7 +11328,7 @@
         <value>Auto</value>
     </variable>
     <variable name="SiloShortcutWidget3">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath.3))">$INFO[Container(211).ListItem.Property(widgetName.3)]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath.3))">$INFO[Container(211).ListItem.Property(widgetName.3)]$INFO[Container(211).ListItem.Property(widgetLabel.3)]</value>
         <value>None</value>
     </variable>
     <variable name="SiloShortcutStyle3">
@@ -11328,7 +11337,7 @@
         <value>Auto</value>
     </variable>
     <variable name="SiloShortcutWidget4">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath.4))">$INFO[Container(211).ListItem.Property(widgetName.4)]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath.4))">$INFO[Container(211).ListItem.Property(widgetName.4)]$INFO[Container(211).ListItem.Property(widgetLabel.4)]</value>
         <value>None</value>
     </variable>
     <variable name="SiloShortcutStyle4">
@@ -11337,7 +11346,7 @@
         <value>Auto</value>
     </variable>
     <variable name="SiloShortcutWidget5">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath.5))">$INFO[Container(211).ListItem.Property(widgetName.5)]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath.5))">$INFO[Container(211).ListItem.Property(widgetName.5)]$INFO[Container(211).ListItem.Property(widgetLabel.5)]</value>
         <value>None</value>
     </variable>
     <variable name="SiloShortcutStyle5">
@@ -11346,7 +11355,7 @@
         <value>Auto</value>
     </variable>
     <variable name="SiloShortcutWidget6">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath.6))">$INFO[Container(211).ListItem.Property(widgetName.6)]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath.6))">$INFO[Container(211).ListItem.Property(widgetName.6)]$INFO[Container(211).ListItem.Property(widgetLabel.6)]</value>
         <value>None</value>
     </variable>
     <variable name="SiloShortcutStyle6">

@@ -106,7 +106,7 @@
 	<variable name="SkylineAddonState3">
 		<value condition="System.AddonIsEnabled(script.skinshortcuts)">Installed  ·  OK for settings</value>
 		<value condition="System.HasAddon(script.skinshortcuts)">Turned off  ·  OK turns it on</value>
-		<value>Get it from github.com/mikesilvo164/script.skinshortcuts</value>
+		<value>Not installed  ·  OK installs</value>
 	</variable>
 	<variable name="SkylineAddonState4">
 		<value condition="System.AddonIsEnabled(inputstream.adaptive)">Installed  ·  OK for settings</value>

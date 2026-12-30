@@ -52,11 +52,14 @@ Community project: not made or endorsed by the Silo team.
 
 ## Your own menu items
 
-With [Skin Shortcuts](https://github.com/mikesilvo164/script.skinshortcuts) installed, **Settings -> Customise
+With [Skin Shortcuts](https://github.com/MikeSiLVO/script.skinshortcuts) installed, **Settings -> Customise
 menu** adds up to two items of your own to the menu bar (what fits beside the Silo tabs; a long name ends in
 "..."): any add-on, library node, playlist or other shortcut, renamed and in your order. Give an item up to six
 widgets and it opens them as rows on its own page, like Home's; an item without widgets runs its action. Up on
 an item with a submenu opens it in the bar's place, as on Movies and Shows.
+
+It works on Kodi 21 and 22, each with the Skin Shortcuts from its own repository. Kodi 22's is a new version that
+can't read a menu made with the old one, so after moving to Kodi 22 add your items again.
 
 ## Colours
 

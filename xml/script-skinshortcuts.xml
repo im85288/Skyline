@@ -127,7 +127,7 @@
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus border="30" colordiffuse="14FFFFFF">silo/pill.png</texturenofocus>
                     <label>Add an item</label>
-                    <visible>![String.IsEqual(Window.Property(groupname),mainmenu) + Integer.IsGreaterOrEqual(Container(211).NumItems,2)]</visible>
+                    <visible>![[String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)] + Integer.IsGreaterOrEqual(Container(211).NumItems,2)] + ![String.IsEmpty(Window.Property(groupname)) + String.IsEmpty(Container(211).ListItem.Property(action)) + String.IsEmpty(Container(211).ListItem.Property(widgetPath)) + String.IsEmpty(Container(211).ListItem.Property(widgetPath.2)) + String.IsEmpty(Container(211).ListItem.Property(widgetPath.3)) + String.IsEmpty(Container(211).ListItem.Property(widgetPath.4)) + String.IsEmpty(Container(211).ListItem.Property(widgetPath.5)) + String.IsEmpty(Container(211).ListItem.Property(widgetPath.6))]</visible>
                 </control>
                 <control type="button" id="303">
                     <width>560</width><height>68</height>
@@ -163,7 +163,7 @@
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus border="30" colordiffuse="14FFFFFF">silo/pill.png</texturenofocus>
                     <label>Delete</label>
-                    <visible>Integer.IsGreater(Container(211).NumItems,0)</visible>
+                    <visible>Integer.IsGreater(Container(211).NumItems,0) + ![String.IsEmpty(Window.Property(groupname)) + String.IsEmpty(Container(211).ListItem.Property(action)) + String.IsEmpty(Container(211).ListItem.Property(widgetPath)) + String.IsEmpty(Container(211).ListItem.Property(widgetPath.2)) + String.IsEmpty(Container(211).ListItem.Property(widgetPath.3)) + String.IsEmpty(Container(211).ListItem.Property(widgetPath.4)) + String.IsEmpty(Container(211).ListItem.Property(widgetPath.5)) + String.IsEmpty(Container(211).ListItem.Property(widgetPath.6))]</visible>
                 </control>
                 <control type="label">
                     <width>560</width><height>68</height>
@@ -172,7 +172,7 @@
                     <font>silo_detail</font>
                     <textcolor>BFEDEDED</textcolor>
                     <label>The menu bar has room for 2 items</label>
-                    <visible>[String.IsEqual(Window.Property(groupname),mainmenu) + Integer.IsGreaterOrEqual(Container(211).NumItems,2)]</visible>
+                    <visible>[[String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)] + Integer.IsGreaterOrEqual(Container(211).NumItems,2)]</visible>
                 </control>
             </control>
 
@@ -271,7 +271,7 @@
                         <top>0</top>
                         <include>SiloShortcutButton</include>
                         <label>Action</label>
-                        <label2>$INFO[Container(211).ListItem.Property(path)]</label2>
+                        <label2>$VAR[SiloShortcutAction]</label2>
                         <textoffsetx>32</textoffsetx>
                         <onleft>211</onleft>
                         <ondown condition="Control.IsVisible(20305)">SetFocus(305)</ondown>
@@ -330,7 +330,7 @@
                 </control>
                 <control type="group" id="29451">
                     <width>1060</width><height>120</height>
-                    <visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible>
+                    <visible>[String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)]</visible>
                     <control type="label">
                         <left>32</left><width>1000</width><height>44</height>
                         <aligny>bottom</aligny>
@@ -344,8 +344,8 @@
                         <label>Widget 1</label>
                         <label2>$VAR[SiloShortcutWidget1]</label2>
                         <textoffsetx>32</textoffsetx>
-                    <onclick>ClearProperty(widgetID)</onclick>
-                    <onclick>SendClick(312)</onclick>
+                    <onclick condition="!String.IsEmpty(Window.Property(groupname))">ClearProperty(widgetID)</onclick>
+                    <onclick condition="!String.IsEmpty(Window.Property(groupname))">SendClick(312)</onclick>
                         <onleft>211</onleft>
                         <ondown condition="Control.IsVisible(29471)">SetFocus(9471)</ondown>
                         <ondown condition="Control.IsVisible(29452) + !Control.IsVisible(29471)">SetFocus(9452)</ondown>
@@ -368,7 +368,7 @@
                 </control>
                 <control type="group" id="29471">
                     <width>1060</width><height>70</height>
-                    <visible>String.IsEqual(Window.Property(groupname),mainmenu) + !String.IsEmpty(Container(211).ListItem.Property(widgetPath))</visible>
+                    <visible>[String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)] + !String.IsEmpty(Container(211).ListItem.Property(widgetPath))</visible>
                     <control type="label">
                         <left>32</left><width>1000</width><height>44</height>
                         <aligny>bottom</aligny>
@@ -404,7 +404,7 @@
                 </control>
                 <control type="group" id="29452">
                     <width>1060</width><height>70</height>
-                    <visible>String.IsEqual(Window.Property(groupname),mainmenu) + [!String.IsEmpty(Container(211).ListItem.Property(widgetPath)) | !String.IsEmpty(Container(211).ListItem.Property(widgetPath.2))]</visible>
+                    <visible>[String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)] + [!String.IsEmpty(Container(211).ListItem.Property(widgetPath)) | !String.IsEmpty(Container(211).ListItem.Property(widgetPath.2))]</visible>
                     <control type="label">
                         <left>32</left><width>1000</width><height>44</height>
                         <aligny>bottom</aligny>
@@ -418,8 +418,8 @@
                         <label>Widget 2</label>
                         <label2>$VAR[SiloShortcutWidget2]</label2>
                         <textoffsetx>32</textoffsetx>
-                    <onclick>SetProperty(widgetID,2)</onclick>
-                    <onclick>SendClick(312)</onclick>
+                    <onclick condition="!String.IsEmpty(Window.Property(groupname))">SetProperty(widgetID,2)</onclick>
+                    <onclick condition="!String.IsEmpty(Window.Property(groupname))">SendClick(312)</onclick>
                         <onleft>211</onleft>
                         <ondown condition="Control.IsVisible(29472)">SetFocus(9472)</ondown>
                         <ondown condition="Control.IsVisible(29453) + !Control.IsVisible(29472)">SetFocus(9453)</ondown>
@@ -442,7 +442,7 @@
                 </control>
                 <control type="group" id="29472">
                     <width>1060</width><height>70</height>
-                    <visible>String.IsEqual(Window.Property(groupname),mainmenu) + !String.IsEmpty(Container(211).ListItem.Property(widgetPath.2))</visible>
+                    <visible>[String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)] + !String.IsEmpty(Container(211).ListItem.Property(widgetPath.2))</visible>
                     <control type="label">
                         <left>32</left><width>1000</width><height>44</height>
                         <aligny>bottom</aligny>
@@ -478,7 +478,7 @@
                 </control>
                 <control type="group" id="29453">
                     <width>1060</width><height>70</height>
-                    <visible>String.IsEqual(Window.Property(groupname),mainmenu) + [!String.IsEmpty(Container(211).ListItem.Property(widgetPath.2)) | !String.IsEmpty(Container(211).ListItem.Property(widgetPath.3))]</visible>
+                    <visible>[String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)] + [!String.IsEmpty(Container(211).ListItem.Property(widgetPath.2)) | !String.IsEmpty(Container(211).ListItem.Property(widgetPath.3))]</visible>
                     <control type="label">
                         <left>32</left><width>1000</width><height>44</height>
                         <aligny>bottom</aligny>
@@ -492,8 +492,8 @@
                         <label>Widget 3</label>
                         <label2>$VAR[SiloShortcutWidget3]</label2>
                         <textoffsetx>32</textoffsetx>
-                    <onclick>SetProperty(widgetID,3)</onclick>
-                    <onclick>SendClick(312)</onclick>
+                    <onclick condition="!String.IsEmpty(Window.Property(groupname))">SetProperty(widgetID,3)</onclick>
+                    <onclick condition="!String.IsEmpty(Window.Property(groupname))">SendClick(312)</onclick>
                         <onleft>211</onleft>
                         <ondown condition="Control.IsVisible(29473)">SetFocus(9473)</ondown>
                         <ondown condition="Control.IsVisible(29454) + !Control.IsVisible(29473)">SetFocus(9454)</ondown>
@@ -516,7 +516,7 @@
                 </control>
                 <control type="group" id="29473">
                     <width>1060</width><height>70</height>
-                    <visible>String.IsEqual(Window.Property(groupname),mainmenu) + !String.IsEmpty(Container(211).ListItem.Property(widgetPath.3))</visible>
+                    <visible>[String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)] + !String.IsEmpty(Container(211).ListItem.Property(widgetPath.3))</visible>
                     <control type="label">
                         <left>32</left><width>1000</width><height>44</height>
                         <aligny>bottom</aligny>
@@ -552,7 +552,7 @@
                 </control>
                 <control type="group" id="29454">
                     <width>1060</width><height>70</height>
-                    <visible>String.IsEqual(Window.Property(groupname),mainmenu) + [!String.IsEmpty(Container(211).ListItem.Property(widgetPath.3)) | !String.IsEmpty(Container(211).ListItem.Property(widgetPath.4))]</visible>
+                    <visible>[String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)] + [!String.IsEmpty(Container(211).ListItem.Property(widgetPath.3)) | !String.IsEmpty(Container(211).ListItem.Property(widgetPath.4))]</visible>
                     <control type="label">
                         <left>32</left><width>1000</width><height>44</height>
                         <aligny>bottom</aligny>
@@ -566,8 +566,8 @@
                         <label>Widget 4</label>
                         <label2>$VAR[SiloShortcutWidget4]</label2>
                         <textoffsetx>32</textoffsetx>
-                    <onclick>SetProperty(widgetID,4)</onclick>
-                    <onclick>SendClick(312)</onclick>
+                    <onclick condition="!String.IsEmpty(Window.Property(groupname))">SetProperty(widgetID,4)</onclick>
+                    <onclick condition="!String.IsEmpty(Window.Property(groupname))">SendClick(312)</onclick>
                         <onleft>211</onleft>
                         <ondown condition="Control.IsVisible(29474)">SetFocus(9474)</ondown>
                         <ondown condition="Control.IsVisible(29455) + !Control.IsVisible(29474)">SetFocus(9455)</ondown>
@@ -590,7 +590,7 @@
                 </control>
                 <control type="group" id="29474">
                     <width>1060</width><height>70</height>
-                    <visible>String.IsEqual(Window.Property(groupname),mainmenu) + !String.IsEmpty(Container(211).ListItem.Property(widgetPath.4))</visible>
+                    <visible>[String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)] + !String.IsEmpty(Container(211).ListItem.Property(widgetPath.4))</visible>
                     <control type="label">
                         <left>32</left><width>1000</width><height>44</height>
                         <aligny>bottom</aligny>
@@ -626,7 +626,7 @@
                 </control>
                 <control type="group" id="29455">
                     <width>1060</width><height>70</height>
-                    <visible>String.IsEqual(Window.Property(groupname),mainmenu) + [!String.IsEmpty(Container(211).ListItem.Property(widgetPath.4)) | !String.IsEmpty(Container(211).ListItem.Property(widgetPath.5))]</visible>
+                    <visible>[String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)] + [!String.IsEmpty(Container(211).ListItem.Property(widgetPath.4)) | !String.IsEmpty(Container(211).ListItem.Property(widgetPath.5))]</visible>
                     <control type="label">
                         <left>32</left><width>1000</width><height>44</height>
                         <aligny>bottom</aligny>
@@ -640,8 +640,8 @@
                         <label>Widget 5</label>
                         <label2>$VAR[SiloShortcutWidget5]</label2>
                         <textoffsetx>32</textoffsetx>
-                    <onclick>SetProperty(widgetID,5)</onclick>
-                    <onclick>SendClick(312)</onclick>
+                    <onclick condition="!String.IsEmpty(Window.Property(groupname))">SetProperty(widgetID,5)</onclick>
+                    <onclick condition="!String.IsEmpty(Window.Property(groupname))">SendClick(312)</onclick>
                         <onleft>211</onleft>
                         <ondown condition="Control.IsVisible(29475)">SetFocus(9475)</ondown>
                         <ondown condition="Control.IsVisible(29456) + !Control.IsVisible(29475)">SetFocus(9456)</ondown>
@@ -664,7 +664,7 @@
                 </control>
                 <control type="group" id="29475">
                     <width>1060</width><height>70</height>
-                    <visible>String.IsEqual(Window.Property(groupname),mainmenu) + !String.IsEmpty(Container(211).ListItem.Property(widgetPath.5))</visible>
+                    <visible>[String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)] + !String.IsEmpty(Container(211).ListItem.Property(widgetPath.5))</visible>
                     <control type="label">
                         <left>32</left><width>1000</width><height>44</height>
                         <aligny>bottom</aligny>
@@ -700,7 +700,7 @@
                 </control>
                 <control type="group" id="29456">
                     <width>1060</width><height>70</height>
-                    <visible>String.IsEqual(Window.Property(groupname),mainmenu) + [!String.IsEmpty(Container(211).ListItem.Property(widgetPath.5)) | !String.IsEmpty(Container(211).ListItem.Property(widgetPath.6))]</visible>
+                    <visible>[String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)] + [!String.IsEmpty(Container(211).ListItem.Property(widgetPath.5)) | !String.IsEmpty(Container(211).ListItem.Property(widgetPath.6))]</visible>
                     <control type="label">
                         <left>32</left><width>1000</width><height>44</height>
                         <aligny>bottom</aligny>
@@ -714,8 +714,8 @@
                         <label>Widget 6</label>
                         <label2>$VAR[SiloShortcutWidget6]</label2>
                         <textoffsetx>32</textoffsetx>
-                    <onclick>SetProperty(widgetID,6)</onclick>
-                    <onclick>SendClick(312)</onclick>
+                    <onclick condition="!String.IsEmpty(Window.Property(groupname))">SetProperty(widgetID,6)</onclick>
+                    <onclick condition="!String.IsEmpty(Window.Property(groupname))">SendClick(312)</onclick>
                         <onleft>211</onleft>
                         <ondown condition="Control.IsVisible(29476)">SetFocus(9476)</ondown>
                         <ondown condition="Control.IsVisible(20405) + !Control.IsVisible(29476)">SetFocus(405)</ondown>
@@ -738,7 +738,7 @@
                 </control>
                 <control type="group" id="29476">
                     <width>1060</width><height>70</height>
-                    <visible>String.IsEqual(Window.Property(groupname),mainmenu) + !String.IsEmpty(Container(211).ListItem.Property(widgetPath.6))</visible>
+                    <visible>[String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)] + !String.IsEmpty(Container(211).ListItem.Property(widgetPath.6))</visible>
                     <control type="label">
                         <left>32</left><width>1000</width><height>44</height>
                         <aligny>bottom</aligny>
@@ -774,7 +774,7 @@
                 </control>
                 <control type="group" id="20405">
                     <width>1060</width><height>120</height>
-                    <visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible>
+                    <visible>[String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)]</visible>
                     <control type="label">
                         <left>32</left><width>1000</width><height>44</height>
                         <aligny>bottom</aligny>
@@ -810,7 +810,7 @@
                 </control>
                 <control type="group" id="29480">
                     <width>1060</width><height>120</height>
-                    <visible>!String.IsEqual(Window.Property(groupname),mainmenu)</visible>
+                    <visible>![String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)]</visible>
                     <control type="label">
                         <left>32</left><width>1000</width><height>44</height>
                         <aligny>bottom</aligny>
@@ -853,7 +853,7 @@
                 <onfocus condition="Integer.IsGreater(Container(211).NumItems,0)">SetFocus(211)</onfocus>
                 <onfocus condition="!Integer.IsGreater(Container(211).NumItems,0)">SetFocus(301)</onfocus>
             </control>
-            <!-- Skin Shortcuts' widget chooser, clicked by the Widget buttons. -->
+            <!-- Version 2's widget chooser, clicked by the Widget buttons. -->
             <control type="button" id="312">
                 <left>-3000</left><top>0</top><width>10</width><height>10</height>
                 <texturefocus /><texturenofocus />
