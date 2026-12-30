@@ -78,6 +78,22 @@ def hero_mask(width=160, height=100):
     write_png('hero_mask.png', width, height, alpha)
 
 
+def info_shade(width=160, height=90):
+    """The page's colour over a title's full-screen artwork (its page's first view): up from the foot, where the
+    text is, and in from the left behind it. The top right stays clear. Dark enough that the plot reads (4.5 to 1)
+    over a white picture."""
+    def ease(t):
+        t = min(1.0, max(0.0, t))
+        return t * t * (3 - 2 * t)
+
+    def alpha(x, y):
+        x, y = x / width, y / height
+        foot = 0.94 * ease((y - 0.30) / 0.66)
+        side = 0.76 * ease((0.97 - x) / 0.60) * ease((y - 0.18) / 0.42)
+        return 1 - (1 - foot) * (1 - side)
+    write_png('info_shade.png', width, height, alpha)
+
+
 def home_mask(width=160, height=90):
     """Home's larger artwork (build_home.py: 1600x900 from the top right
     corner) on the pages with a plot. Above it the picture comes in to solid
@@ -586,6 +602,7 @@ if __name__ == '__main__':
     # The Cameras page's focus: 6 px outside the tile's rounded corners, stretched with border="32".
     focus_ring('camera_ring.png', 96, 96, 30, 5)
     hero_mask()
+    info_shade()
     home_mask()
     home_open_mask()
     browse_list_mask()

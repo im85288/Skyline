@@ -34,7 +34,8 @@ Community project: not made or endorsed by the Silo team.
 - **Detail, person and Requests pages** as Silo's Apple TV app: Play / Resume, trailers, watchlist, season
   pills and episode rails, More Like This, cast to their person pages with a More with row (what else of yours the
   highlighted person is in), and Silo's Requests: yours on
-  the way, Silo's Discover rows, then yours you can watch. A title's page says when it came out, how long it runs and
+  the way, Silo's Discover rows, then yours you can watch. A title's page opens on its artwork, full screen, with the
+  main details at its foot; Down brings the episodes, cast and other rows. It says when the title came out, how long it runs and
   when it would end if you played it now, and a show's whether it is Returning, Ended or Upcoming.
   A Rate button gives a title one to five stars, and a show's theme tune plays while its page is open.
   Shows and box sets have Shuffle, and Resume shows how much is left.

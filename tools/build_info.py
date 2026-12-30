@@ -2,10 +2,13 @@
 
     python3 tools/build_info.py
 
-Silo's detail page (Skyline): the title's artwork crisp in the top right,
-fading into the page; top left the clear logo, a facts line, a three-line
-synopsis, a credit line, quality badges and an action row (a Play/Resume
-pill, then round buttons); the cast below.
+Silo's detail page (Skyline): the clear logo, a facts line, the tagline, a
+three-line synopsis, a credit line, quality badges and an action row (a
+Play/Resume pill, then round buttons). The page opens with these at the foot
+of the title's artwork, which fills the screen (REST). Down from the actions
+brings the rest: the artwork goes to the top right, fading into the page, the
+text to the top left, and a show's episodes, the cast and the other rows come
+in below. Up to the actions goes back.
 
 Kodi drives this window through fixed control ids, kept here: 8 Play (Browse
 for a show), 11 Trailer, 14 Versions, 50 the cast list Kodi fills. Text comes
@@ -19,11 +22,55 @@ import xml.etree.ElementTree as ElementTree
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_home import POSTER, card_layout  # noqa: E402
+from build_home import CHEVRON_H, CHEVRON_W, POSTER, card_layout, chevron  # noqa: E402
 from skyline_common import arrives, has_tagline, length_variable, outlined_badge, HINT_DIM, dv_variable, property_badge_variables, DV_PROFILE, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, opened_by, write_section  # noqa: E402
 
 # Silo's detail hero: 100 px down (tvOS 100pt on a 1080pt canvas).
 TOP = 100
+
+# The page's first view: its actions have the focus (7001 is the lower column's empty top), and it has artwork to
+# fill the screen with. The text is REST_DROP lower then, its actions ending 70 px off the foot of the screen.
+REST = ('![ControlGroup(7000).HasFocus + !Control.HasFocus(7001)] + '
+        'String.IsEmpty(Window(movieinformation).Property(silo.page_plain))')
+REST_DROP = 376
+ART = ('fanart', 'tvshow.fanart', 'landscape')  # what SiloDetailArt has to show, first to last
+
+
+def rest_move(effect, start, end, easing='inout', away=False):
+    """An animation on the way to the first view, played backwards as it's left (away: the other way round). All
+    take the same time. With easing out, one that fades something out does it at once, and brings it back late."""
+    return ('<animation effect="%s" start="%s" end="%s"%s time="360" tween="cubic" easing="%s" condition="%s">Conditional</animation>'
+            % (effect, start, end, ' center="1920,0"' if effect == 'zoom' else '', easing, '![%s]' % REST if away else REST))
+
+
+def rest_view():
+    """The first view's artwork: the whole screen, under the page's own colours where the text is (info_shade). As
+    the view is left for the rows, it shrinks into its place at the top right (70% of the screen) and goes: the
+    page's own artwork, under it, moves in step, so its soft edges take over."""
+    def shade(colour, visible=''):
+        return """
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                <texture colordiffuse="%s">silo/info_shade.png</texture>%s
+            </control>""" % (colour, visible)
+    tint = 'Window(movieinformation).Property(silo.tint.base)'
+    return """
+        <!-- The first view (REST): the artwork over the whole screen. -->
+        <control type="group">
+            %(fade)s
+            <visible>String.IsEmpty(Window(movieinformation).Property(silo.page_plain))</visible>
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                %(shrinks)s
+                <aspectratio>scale</aspectratio>
+                <fadetime>240</fadetime>
+                <texture background="true">$VAR[SiloDetailArt]</texture>
+            </control>%(shades)s%(chevron)s
+        </control>""" % {
+            'fade': rest_move('fade', 100, 0, 'out', away=True), 'shrinks': rest_move('zoom', 100, 70, away=True),
+            'shades': shade(BACKGROUND) + shade('$INFO[%s]' % tint, '\n                <visible>!String.IsEmpty(%s)</visible>' % tint),
+            # Only with something below: the rows load while they're faded out.
+            'chevron': chevron(960 - CHEVRON_W // 2, 1080 - 18 - CHEVRON_H, ' | '.join((SHOW, BOX_ROW, HAS_SEASON, HAS_CAST, HAS_VIDEOS, HAS_SIMILAR, HAS_ALSO, HAS_FACTS)), up=False)}
 
 
 def badge(label, condition, font='silo_badge', height=36):
@@ -171,6 +218,9 @@ def build():
     <!-- KodiConnectForSilo's token for this page: Back (window 1194) goes back along
          its trail of pages only from the page that token names (infotrail.py). -->
     <onload>SetProperty(silo.page_token,$INFO[ListItem.Property(silo.page_token)],movieinformation)</onload>
+    <!-- No artwork: the page opens as it is with its rows (REST). -->
+    <onload>ClearProperty(silo.page_plain,movieinformation)</onload>
+    <onload condition="%(plain)s">SetProperty(silo.page_plain,1,movieinformation)</onload>
     <onload>SetProperty(silo.page_type,$INFO[ListItem.DBType],movieinformation)</onload>
     <onload>SetProperty(silo.page_dbid,$INFO[ListItem.DBID],movieinformation)</onload>
     <onload>SetProperty(silo.page_fanart,$INFO[ListItem.Art(fanart)],movieinformation)</onload>
@@ -239,11 +289,14 @@ def build():
             <width>1344</width><height>756</height>
             <aspectratio>stretch</aspectratio>
             <fadetime>240</fadetime>
+            <!-- As big as the first view's while that is shown over it. -->
+            %(rest_art)s
             <texture background="true" diffuse="silo/hero_mask.png">$VAR[SiloDetailArt]</texture>
-        </control>
+        </control>%(rest_view)s
 
         <control type="group">
             <left>%(x)d</left><top>%(top)d</top>
+            %(rest_text)s
             <!-- A show's seasons and episodes, the box set, Trailers &amp; More, More Like This
                  and Also In fill the screen to its edge: the page slides up so a focused
                  card's title and year stay on screen. -->
@@ -349,7 +402,7 @@ def build():
                 <top>232</top>
                 <width>1200</width><height>40</height>
                 <aligny>center</aligny>
-                <font>silo_plot</font>
+                <font>silo_tab</font>
                 <textcolor>%(text)s</textcolor>
                 <label>$VAR[SiloDetailTagline]</label>
                 <visible>%(has_tagline)s</visible>
@@ -578,6 +631,9 @@ def build():
              the column scrolls to whichever has focus. -->
         <control type="grouplist" id="7000">
             <top>%(lower_top)d</top>
+            <!-- Not in the first view: faded, not hidden, so that the rows are in by the time they're asked for. -->
+            %(rest_rows_fade)s
+            %(rest_rows)s
             <!-- A show's seasons and episodes, the box set, Trailers &amp; More, More Like This
                  and Also In fill the screen to its edge: the page slides up so a focused
                  card's title and year stay on screen. -->
@@ -965,7 +1021,10 @@ def build():
         </control>
     </controls>
 </window>
-''' % {'background': BACKGROUND, 'x': SAFE_X, 'top': TOP, 'text': TEXT, 'dim': TEXT_DIM, 'has_logo': has_logo, 'opens': arrives().lstrip('\n'),
+''' % {'background': BACKGROUND, 'x': SAFE_X, 'top': TOP, 'text': TEXT, 'rest_view': rest_view(),
+       # The text and the rows move together, as one page.
+       'rest_text': rest_move('slide', '0,0', '0,%d' % REST_DROP), 'rest_rows': rest_move('slide', '0,0', '0,%d' % REST_DROP),
+       'rest_rows_fade': rest_move('fade', 100, 0, 'out'), 'rest_art': rest_move('zoom', 100, '142.857'), 'plain': ' + '.join('String.IsEmpty(ListItem.Art(%s))' % art for art in ART), 'dim': TEXT_DIM, 'has_logo': has_logo, 'opens': arrives().lstrip('\n'),
        'rt_marks': rt_marks(), 'facts_dot': FACTS_DOT, 'imdb_shown': split_ratings(VARIABLES)[1], 'tmdb_shown': split_ratings(VARIABLES)[2], 'other_season': OTHER_SEASON, 'play_first': play_first(),
        'mpaa': badge('$VAR[SiloDetailMpaa]', '[!String.IsEmpty(ListItem.Mpaa) | '
                      '!String.IsEmpty(ListItem.Property(silo.mpaa))]', 'silo_badge', 34).replace(
@@ -1571,6 +1630,7 @@ VARIABLES = '''
         <value condition="!String.IsEmpty(ListItem.Property(silo.also_file))">$INFO[ListItem.Property(silo.also_file)]</value>
         <value>plugin://plugin.video.kodiconnectforsilo/?mode=also_in&amp;id=$INFO[Window(movieinformation).Property(silo.content_id)]</value>
     </variable>
+    <!-- ART, in its order. -->
     <variable name="SiloDetailArt">
         <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>

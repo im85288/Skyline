@@ -32,6 +32,9 @@
     <!-- KodiConnectForSilo's token for this page: Back (window 1194) goes back along
          its trail of pages only from the page that token names (infotrail.py). -->
     <onload>SetProperty(silo.page_token,$INFO[ListItem.Property(silo.page_token)],movieinformation)</onload>
+    <!-- No artwork: the page opens as it is with its rows (REST). -->
+    <onload>ClearProperty(silo.page_plain,movieinformation)</onload>
+    <onload condition="String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(tvshow.fanart)) + String.IsEmpty(ListItem.Art(landscape))">SetProperty(silo.page_plain,1,movieinformation)</onload>
     <onload>SetProperty(silo.page_type,$INFO[ListItem.DBType],movieinformation)</onload>
     <onload>SetProperty(silo.page_dbid,$INFO[ListItem.DBID],movieinformation)</onload>
     <onload>SetProperty(silo.page_fanart,$INFO[ListItem.Art(fanart)],movieinformation)</onload>
@@ -335,11 +338,42 @@
             <width>1344</width><height>756</height>
             <aspectratio>stretch</aspectratio>
             <fadetime>240</fadetime>
+            <!-- As big as the first view's while that is shown over it. -->
+            <animation effect="zoom" start="100" end="142.857" center="1920,0" time="360" tween="cubic" easing="inout" condition="![ControlGroup(7000).HasFocus + !Control.HasFocus(7001)] + String.IsEmpty(Window(movieinformation).Property(silo.page_plain))">Conditional</animation>
             <texture background="true" diffuse="silo/hero_mask.png">$VAR[SiloDetailArt]</texture>
+        </control>
+        <!-- The first view (REST): the artwork over the whole screen. -->
+        <control type="group">
+            <animation effect="fade" start="100" end="0" time="360" tween="cubic" easing="out" condition="![![ControlGroup(7000).HasFocus + !Control.HasFocus(7001)] + String.IsEmpty(Window(movieinformation).Property(silo.page_plain))]">Conditional</animation>
+            <visible>String.IsEmpty(Window(movieinformation).Property(silo.page_plain))</visible>
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                <animation effect="zoom" start="100" end="70" center="1920,0" time="360" tween="cubic" easing="inout" condition="![![ControlGroup(7000).HasFocus + !Control.HasFocus(7001)] + String.IsEmpty(Window(movieinformation).Property(silo.page_plain))]">Conditional</animation>
+                <aspectratio>scale</aspectratio>
+                <fadetime>240</fadetime>
+                <texture background="true">$VAR[SiloDetailArt]</texture>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                <texture colordiffuse="SkylineBackground">silo/info_shade.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                <texture colordiffuse="$INFO[Window(movieinformation).Property(silo.tint.base)]">silo/info_shade.png</texture>
+                <visible>!String.IsEmpty(Window(movieinformation).Property(silo.tint.base))</visible>
+            </control>
+                <control type="image">
+                    <left>940</left><top>1038</top>
+                    <width>40</width><height>24</height>
+                    <texture flipy="true" colordiffuse="EBEDEDED">silo/chevron_up.png</texture>
+                    <visible>[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] | !String.IsEmpty(ListItem.Property(silo.set_id)) | Integer.IsGreater(Container(64).NumItems,0) | Integer.IsGreater(Container(70).NumItems,0) | Integer.IsGreater(Container(71).NumItems,0) | Integer.IsGreater(Container(63).NumItems,0) | Integer.IsGreater(Container(72).NumItems,0) | !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))</visible>
+                    <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                </control>
         </control>
 
         <control type="group">
             <left>88</left><top>100</top>
+            <animation effect="slide" start="0,0" end="0,376" time="360" tween="cubic" easing="inout" condition="![ControlGroup(7000).HasFocus + !Control.HasFocus(7001)] + String.IsEmpty(Window(movieinformation).Property(silo.page_plain))">Conditional</animation>
             <!-- A show's seasons and episodes, the box set, Trailers &amp; More, More Like This
                  and Also In fill the screen to its edge: the page slides up so a focused
                  card's title and year stay on screen. -->
@@ -495,7 +529,7 @@
                 <top>232</top>
                 <width>1200</width><height>40</height>
                 <aligny>center</aligny>
-                <font>silo_plot</font>
+                <font>silo_tab</font>
                 <textcolor>FFEDEDED</textcolor>
                 <label>$VAR[SiloDetailTagline]</label>
                 <visible>!String.IsEqual(ListItem.DBType,episode) + ![Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65)] + [!String.IsEmpty(ListItem.Tagline) | !String.IsEmpty(ListItem.Art(silotagline))]</visible>
@@ -1639,6 +1673,9 @@
              the column scrolls to whichever has focus. -->
         <control type="grouplist" id="7000">
             <top>676</top>
+            <!-- Not in the first view: faded, not hidden, so that the rows are in by the time they're asked for. -->
+            <animation effect="fade" start="100" end="0" time="360" tween="cubic" easing="out" condition="![ControlGroup(7000).HasFocus + !Control.HasFocus(7001)] + String.IsEmpty(Window(movieinformation).Property(silo.page_plain))">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,376" time="360" tween="cubic" easing="inout" condition="![ControlGroup(7000).HasFocus + !Control.HasFocus(7001)] + String.IsEmpty(Window(movieinformation).Property(silo.page_plain))">Conditional</animation>
             <!-- A show's seasons and episodes, the box set, Trailers &amp; More, More Like This
                  and Also In fill the screen to its edge: the page slides up so a focused
                  card's title and year stay on screen. -->
