@@ -2,6 +2,7 @@
 <window>
 	<onload condition="!Player.PauseEnabled">SetFocus(603)</onload>
 	<onunload>ClearProperty(silo.osd.episodes,home)</onunload>
+	<onunload>ClearProperty(silo.osd.cast,home)</onunload>
 	<defaultcontrol always="true">602</defaultcontrol>
 	<depth>DepthOSD</depth>
 	<controls>
@@ -36,6 +37,8 @@
 			</control>
 			<control type="group" id="200">
 				<include>Animation_BottomSlide</include>
+				<!-- Under the Episodes or Cast strip: gone from sight, there to go back to. -->
+				<animation effect="fade" start="100" end="0" time="150" condition="!String.IsEmpty(Window(Home).Property(silo.osd.episodes)) | !String.IsEmpty(Window(Home).Property(silo.osd.cast))">Conditional</animation>
 				<control type="grouplist" id="201">
 					<left>20</left>
 					<top>90</top>
@@ -275,8 +278,9 @@
 					<itemgap>10</itemgap>
 					<scrolltime tween="sine">200</scrolltime>
 					<orientation>horizontal</orientation>
-					<onup condition="String.IsEmpty(Window(Home).Property(silo.osd.episodes))">87</onup>
+					<onup condition="String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast))">87</onup>
 					<onup condition="!String.IsEmpty(Window(Home).Property(silo.osd.episodes))">7100</onup>
+					<onup condition="!String.IsEmpty(Window(Home).Property(silo.osd.cast))">7110</onup>
 					<onleft condition="!$EXP[SiloVideoPlayer]">608</onleft>
 					<onleft condition="$EXP[SiloVideoPlayer]">610</onleft>
 					<onright condition="!$EXP[SiloVideoPlayer]">600</onright>
@@ -349,6 +353,17 @@
 						<onclick condition="String.IsEmpty(Window(Home).Property(silo.osd.episodes))">SetFocus(7100,$INFO[Window(Home).Property(silokodi.playing.episode_index)],absolute)</onclick>
 						<onclick condition="!String.IsEmpty(Window(Home).Property(silo.osd.episodes))">ClearProperty(silo.osd.episodes,home)</onclick>
 						<visible>$EXP[SiloVideoPlayer] + !String.IsEmpty(Window(Home).Property(silokodi.playing.season_path))</visible>
+					</control>
+					<!-- Cast: who's in it, in a strip as Episodes'. -->
+					<control type="radiobutton" id="70053">
+						<visible>!$EXP[ShowcaseOSD]</visible>
+						<include content="OSDButton">
+							<param name="texture" value="silo/osd_cast.png"/>
+						</include>
+						<onclick condition="String.IsEmpty(Window(Home).Property(silo.osd.cast))">SetProperty(silo.osd.cast,1,home)</onclick>
+						<onclick condition="String.IsEmpty(Window(Home).Property(silo.osd.cast))">SetFocus(7110)</onclick>
+						<onclick condition="!String.IsEmpty(Window(Home).Property(silo.osd.cast))">ClearProperty(silo.osd.cast,home)</onclick>
+						<visible>$EXP[SiloVideoPlayer] + !String.IsEmpty(Window(Home).Property(silokodi.playing.cast_file))</visible>
 					</control>
 					<!-- Next Episode: the playlist's next, else the library's
 					     (silokodi.playing.next, as Up Next would play). -->
@@ -520,6 +535,31 @@
 						<pulseonselect>false</pulseonselect>
 						<onclick>ActivateWindow(osdsubtitlesettings)</onclick>
 						<visible>$EXP[ShowcaseOSD]</visible>
+					</control>
+					<!-- Cast: who's in it, over the buttons (KodiConnectForSilo's
+					     silokodi.playing.cast_file; an episode's is its show's). -->
+					<control type="radiobutton" id="70060">
+						<width>164</width><height>60</height>
+						<label>Cast</label>
+						<font>silo_card_title</font>
+						<textcolor>FFEDEDED</textcolor>
+						<focusedcolor>SkylineFocusText</focusedcolor>
+						<textoffsetx>72</textoffsetx>
+						<textwidth>78</textwidth>
+						<aligny>center</aligny>
+						<texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+						<texturenofocus border="30" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+						<textureradioonfocus colordiffuse="SkylineFocusText">silo/osd_cast.png</textureradioonfocus>
+						<textureradioofffocus colordiffuse="SkylineFocusText">silo/osd_cast.png</textureradioofffocus>
+						<textureradioonnofocus>silo/osd_cast.png</textureradioonnofocus>
+						<textureradiooffnofocus>silo/osd_cast.png</textureradiooffnofocus>
+						<radioposx>14</radioposx><radioposy>2</radioposy>
+						<radiowidth>56</radiowidth><radioheight>56</radioheight>
+						<pulseonselect>false</pulseonselect>
+						<onclick condition="String.IsEmpty(Window(Home).Property(silo.osd.cast))">SetProperty(silo.osd.cast,1,home)</onclick>
+						<onclick condition="String.IsEmpty(Window(Home).Property(silo.osd.cast))">SetFocus(7110)</onclick>
+						<onclick condition="!String.IsEmpty(Window(Home).Property(silo.osd.cast))">ClearProperty(silo.osd.cast,home)</onclick>
+						<visible>$EXP[ShowcaseOSD] + !String.IsEmpty(Window(Home).Property(silokodi.playing.cast_file))</visible>
 					</control>
 					<!-- A YouTube video's comments, or a live stream's chat (the YouTube add-on's overlay), as 70052. -->
 					<control type="radiobutton" id="70065">
@@ -698,7 +738,7 @@
 				<animation type="WindowClose" condition="Window.IsVisible(fullscreeninfo)" reversible="False">
 					<effect type="fade" start="100" end="0" time="300"/>
 				</animation>
-				<visible>Player.SeekEnabled + String.IsEmpty(Window(Home).Property(silo.osd.episodes))</visible>
+				<visible>Player.SeekEnabled + String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast))</visible>
 				<control type="button" id="87">
 					<include>HiddenObject</include>
 					<onup>200</onup>
@@ -781,7 +821,7 @@
 			<font>silo_detail</font>
 			<textcolor>D9EDEDED</textcolor>
 			<label>$VAR[SiloOSDRightName]</label>
-			<visible>$EXP[SiloVideoPlayer] + [Control.HasFocus(70051) | Control.HasFocus(70050) | Control.HasFocus(70046) | Control.HasFocus(70052) | Control.HasFocus(70066) | Control.HasFocus(70067) | Control.HasFocus(70048) | Control.HasFocus(70049) | Control.HasFocus(804) | Control.HasFocus(70042) | Control.HasFocus(70045) | Control.HasFocus(70047)]</visible>
+			<visible>$EXP[SiloVideoPlayer] + [Control.HasFocus(70051) | Control.HasFocus(70053) | Control.HasFocus(70050) | Control.HasFocus(70046) | Control.HasFocus(70052) | Control.HasFocus(70066) | Control.HasFocus(70067) | Control.HasFocus(70048) | Control.HasFocus(70049) | Control.HasFocus(804) | Control.HasFocus(70042) | Control.HasFocus(70045) | Control.HasFocus(70047)]</visible>
 		</control>
 		<!-- Silo Skyline: Episodes, the playing season over the buttons; OK plays
 		     one, Down or Back goes back to the buttons. Its list loads only
@@ -949,6 +989,90 @@
 						<selectedcolor>99EDEDED</selectedcolor>
 						<label>$INFO[ListItem.Duration(mins),, min]</label>
 					</control>
+					</control>
+				</focusedlayout>
+			</control>
+		</control>
+		<!-- Silo Skyline: Cast, who's in it over the buttons, and what else of yours the
+		     highlighted one is in (named beside the heading). OK opens their
+		     page (window 1195), the film waiting; Down goes back to the buttons, Back to the film. -->
+		<control type="group">
+			<visible>$EXP[SiloVideoPlayer] + !String.IsEmpty(Window(Home).Property(silo.osd.cast))</visible>
+			<animation effect="fade" start="0" end="100" time="200">Visible</animation>
+			<animation effect="slide" start="0,60" end="0,0" time="200" tween="cubic" easing="out">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+			<control type="image">
+				<left>0</left><top>420</top><width>1920</width><height>660</height>
+				<texture>silo/scrim_bottom.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left><top>600</top><width>1920</width><height>480</height>
+				<texture>silo/scrim_bottom.png</texture>
+			</control>
+			<control type="label">
+				<left>96</left><top>560</top><width>200</width><height>50</height>
+				<font>silo_row</font>
+				<textcolor>FFEDEDED</textcolor>
+				<label>Cast</label>
+			</control>
+			<!-- What else of yours the highlighted one is in. -->
+			<control type="label">
+				<left>196</left><top>564</top><width>1628</width><height>42</height>
+				<font>silo_meta</font>
+				<textcolor>D9EDEDED</textcolor>
+				<label>$INFO[Container(7110).ListItem.Property(silo.with.names),[COLOR 99EDEDED]Also in[/COLOR]  ,]</label>
+			</control>
+			<control type="list" id="7110">
+				<left>90</left><top>620</top><width>1830</width><height>280</height>
+				<orientation>horizontal</orientation>
+				<scrolltime tween="cubic" easing="out">280</scrolltime>
+				<ondown>ClearProperty(silo.osd.cast,home)</ondown>
+				<ondown condition="!$EXP[ShowcaseOSD]">SetFocus(70053)</ondown>
+				<ondown condition="$EXP[ShowcaseOSD]">SetFocus(70060)</ondown>
+				<onup>noop</onup>
+				<onclick>RunPlugin($INFO[ListItem.FileNameAndPath])</onclick>
+				<content>$INFO[Window(Home).Property(silokodi.playing.cast_file)]</content>
+				<itemlayout width="220" height="280">
+					<control type="image">
+						<left>20</left><top>6</top><width>172</width><height>172</height>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<texture background="true" diffuse="silo/person_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Property(silo.thumb)]</texture>
+					</control>
+					<control type="label">
+						<left>0</left><top>196</top><width>212</width><height>34</height>
+						<align>center</align>
+						<font>silo_card_title</font>
+						<textcolor>FFEDEDED</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<left>0</left><top>230</top><width>212</width><height>32</height>
+						<align>center</align>
+						<font>silo_card_sub</font>
+						<textcolor>99EDEDED</textcolor>
+						<label>$INFO[ListItem.Property(silo.role)]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout width="220" height="280">
+					<control type="image">
+						<left>20</left><top>6</top><width>172</width><height>172</height>
+						<animation effect="zoom" start="100" end="112" time="180" tween="sine" easing="out" center="106,92" condition="Control.HasFocus(7110)">Conditional</animation>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<texture background="true" diffuse="silo/person_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Property(silo.thumb)]</texture>
+					</control>
+					<control type="label">
+						<left>0</left><top>196</top><width>212</width><height>34</height>
+						<align>center</align>
+						<font>silo_card_title</font>
+						<textcolor>FFEDEDED</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<left>0</left><top>230</top><width>212</width><height>32</height>
+						<align>center</align>
+						<font>silo_card_sub</font>
+						<textcolor>99EDEDED</textcolor>
+						<label>$INFO[ListItem.Property(silo.role)]</label>
 					</control>
 				</focusedlayout>
 			</control>

@@ -4,7 +4,8 @@
         <name>autoclosevideoosd</name>
         <description>Timer to auto close the video OSD (if enabled in the skin settings)</description>
         <start reset="true">Window.IsActive(videoosd) + Skin.HasSetting(OSDAutoClose) + !String.IsEqual(window(home).Property(settingslist_content),osd) + !Window.IsActive(osdsubtitlesettings) + !Window.IsActive(osdaudiosettings) + !Window.IsActive(osdvideosettings) + !Window.IsActive(OSDCMSSettings)</start>
-        <reset>Window.IsActive(videoosd) + !System.IdleTime(1) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd), 1) | String.IsEqual(window(home).Property(settingslist_content),osd) | Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdvideosettings) | Window.IsActive(OSDCMSSettings)</reset>
+        <!-- Silo Skyline: the Episodes and Cast strips take reading, so they stay twenty seconds longer; a person's page over them, as long as it's open. -->
+        <reset>Window.IsActive(videoosd) + !System.IdleTime(1) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd), 1) | [!String.IsEmpty(Window(Home).Property(silo.osd.episodes)) | !String.IsEmpty(Window(Home).Property(silo.osd.cast))] + !System.IdleTime(20) | Window.IsVisible(1195) | String.IsEqual(window(home).Property(settingslist_content),osd) | Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdvideosettings) | Window.IsActive(OSDCMSSettings)</reset>
         <stop>!Window.IsActive(videoosd) | String.IsEmpty(Skin.String(OSDAutoCloseTime)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd), 4) | !String.IsEmpty(Skin.String(OSDAutoCloseTime)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd),Skin.Numeric(OSDAutoCloseTime))</stop>
         <onstop>Dialog.Close(videoosd)</onstop>
     </timer>
@@ -701,7 +702,7 @@
     <timer>
         <name>silo_pause_screen</name>
         <description>Showcase's pause screen: ten seconds paused with no key pressed closes the OSD so it can show (tools/build_showcase.py)</description>
-        <start>!Skin.HasSetting(SkylineSiloOSD) + Player.Paused + System.IdleTime(10) + Window.IsActive(videoosd) + !Window.IsActive(1180)</start>
+        <start>!Skin.HasSetting(SkylineSiloOSD) + Player.Paused + System.IdleTime(10) + Window.IsActive(videoosd) + !Window.IsActive(1180) + !Window.IsVisible(1195) + !Window.IsVisible(movieinformation) + [String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast)) | System.IdleTime(30)]</start>
         <onstart>Dialog.Close(videoosd)</onstart>
         <stop>!Window.IsActive(videoosd) | !Player.Paused</stop>
     </timer>

@@ -248,7 +248,7 @@ def build():
                  and Also In fill the screen to its edge: the page slides up so a focused
                  card's title and year stay on screen. -->
 %(opens)s
-            <animation effect="slide" end="0,-%(lift)d" time="300" tween="cubic" easing="out" condition="Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72)">Conditional</animation>
+            <animation effect="slide" end="0,-%(lift)d" time="300" tween="cubic" easing="out" condition="Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72) | Control.HasFocus(73)">Conditional</animation>
             <!-- Logo, or the title in text. -->
             <control type="image">
                 <width>820</width><height>160</height>
@@ -582,7 +582,7 @@ def build():
                  and Also In fill the screen to its edge: the page slides up so a focused
                  card's title and year stay on screen. -->
 %(opens)s
-            <animation effect="slide" end="0,-%(lift)d" time="300" tween="cubic" easing="out" condition="Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72)">Conditional</animation>
+            <animation effect="slide" end="0,-%(lift)d" time="300" tween="cubic" easing="out" condition="Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72) | Control.HasFocus(73)">Conditional</animation>
             <width>1920</width><height>%(lower_h)d</height>
             <orientation>vertical</orientation>
             <itemgap>0</itemgap>
@@ -741,12 +741,34 @@ def build():
                 <!-- From the title's own cast, not list 50's items: Kodi doesn't
                      refresh a list inside a hidden group. -->
                 <visible>Integer.IsGreater(Container(70).NumItems,0) | !String.IsEmpty(ListItem.Cast)</visible>
-                <control type="label">
+                <control type="grouplist">
                     <left>%(x)d</left>
-                    <width>1000</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>%(text)s</textcolor>
-                    <label>Cast &amp; Crew</label>
+                    <width>1700</width><height>46</height>
+                    <orientation>horizontal</orientation>
+                    <itemgap>28</itemgap>
+                    <control type="label">
+                        <width max="1000">auto</width><height>46</height>
+                        <font>silo_row</font>
+                        <textcolor>%(text)s</textcolor>
+                        <label>Cast &amp; Crew</label>
+                    </control>
+                    <!-- What Down shows: the highlighted one's other titles. -->
+                    <control type="group">
+                        <width>900</width><height>46</height>
+                        <visible>Control.HasFocus(70) + %(has_with)s</visible>
+                        <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                        <control type="image">
+                            <left>0</left><top>16</top><width>20</width><height>20</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture colordiffuse="%(dim)s">silo/arrow_down.png</texture>
+                        </control>
+                        <control type="label">
+                            <left>30</left><top>4</top><width>860</width><height>42</height>
+                            <font>silo_meta</font>
+                            <textcolor>%(dim)s</textcolor>
+                            <label>$INFO[Container(70).ListItem.Property(silo.with.count)]$INFO[Container(70).ListItem.Label, with ,]</label>
+                        </control>
+                    </control>
                 </control>
                 <control type="list" id="70">
                     <!-- Not Kodi's cast list (control 50), which searches the library for a
@@ -763,6 +785,39 @@ def build():
                     <itemlayout width="220" height="280">%(person)s
                     </itemlayout>
                     <focusedlayout width="220" height="280">%(person_focused)s
+                    </focusedlayout>
+                </control>
+            </control>
+            <!-- More with the cast member highlighted above: what else in the library they're
+                 in, newest first (KodiConnectForSilo's silo.with.file, a list for each written as
+                 the page opens). It follows the highlight, so it's there when Down is pressed. -->
+            <control type="group">
+                <height>%(similar_h)d</height>
+                <visible>%(has_with)s</visible>
+                <control type="label">
+                    <left>%(x)d</left>
+                    <width>1500</width><height>46</height>
+                    <font>silo_row</font>
+                    <textcolor>%(text)s</textcolor>
+                    <label>More with $INFO[Container(70).ListItem.Label]</label>
+                </control>
+                <control type="list" id="73">
+                    <left>%(lx)d</left><top>56</top>
+                    <width>%(lw)d</width><height>%(similar_item_h)d</height>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">280</scrolltime>
+%(up_73)s
+%(down_73)s
+                    <!-- As More Like This: this page closes and the chosen title's opens; Back
+                         comes here again, on this title of the same person's. -->
+                    <onclick>SetProperty(silo.from_rail,1,home)</onclick>
+                    <onclick>SetProperty(silo.trail.from,$INFO[Window(movieinformation).Property(silo.page_token)]|73|$INFO[Container(73).CurrentItem]|$INFO[Container(70).CurrentItem],home)</onclick>
+                    <onclick>Dialog.Close(movieinformation)</onclick>
+                    <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.Property(home.type)]&amp;dbid=$INFO[ListItem.Property(home.dbid)])</onclick>
+                    <content target="videos">$INFO[Container(70).ListItem.Property(silo.with.file)]</content>
+                    <itemlayout width="%(similar_item_w)d" height="%(similar_item_h)d">%(also_card)s
+                    </itemlayout>
+                    <focusedlayout width="%(similar_item_w)d" height="%(similar_item_h)d">%(with_card_focused)s
                     </focusedlayout>
                 </control>
             </control>
@@ -998,13 +1053,14 @@ def build():
        'has_facts': HAS_FACTS, 'details_h': SECTION_H, 'details_rows': details_rows(),
        'details_x': SAFE_X - 28, 'details_w': DETAILS_W + 56, 'details_rows_h': DETAILS_TOP - 64 + FACT_H * MAX_FACTS + 14,
        'details_up': up_from(7090), 'page_copies': page_copies(), 'row_places': row_places(), 'down_own': down_from(61),
-       **{'%s_%d' % (move, row): moves(row) for row in (70, 71, 63, 72) for move, moves in (('up', up_from), ('down', down_from))},
+       **{'%s_%d' % (move, row): moves(row) for row in (70, 73, 71, 63, 72) for move, moves in (('up', up_from), ('down', down_from))},
        'lift': LIFT, 'has_videos': HAS_VIDEOS, 'videos_h': SECTION_H, 'video_play': video_play(),
        'video_item_w': VIDEO_W + 40, 'video_item_h': VIDEO_H + 12 + 84,
        'video_card': video_card(False), 'video_card_focused': video_card(True),
        'similar_item_w': POSTER['width'] + POSTER['gap'], 'similar_item_h': POSTER['height'] + 12 + 76,
        'similar_card': card_layout(POSTER, False), 'similar_card_focused': card_layout(POSTER, True, 63),
        'also_card': card_layout(POSTER, False), 'also_card_focused': card_layout(POSTER, True, 72),
+       'with_card_focused': card_layout(POSTER, True, 73), 'has_with': HAS_WITH,
        'has_also': HAS_ALSO,
        'show_play_face': play_face(300, '$VAR[SiloDetailNextLabel]').replace('%(text)s', TEXT),
        'box_card': box_card(False), 'box_card_focused': box_card(True), 'box_set': BOX_SET, 'box_row': BOX_ROW,
@@ -1175,6 +1231,8 @@ def details_rows():
 # the title's type. Then the rows any title can have, each shown while it
 # has items, and Details last. Up and Down go to the nearest row that shows.
 HAS_CAST = 'Integer.IsGreater(Container(70).NumItems,0)'
+# The cast member highlighted (70) is in others of your titles.
+HAS_WITH = '!String.IsEmpty(Container(70).ListItem.Property(silo.with.file))'
 HAS_SIMILAR = 'Integer.IsGreater(Container(63).NumItems,0)'
 HAS_ALSO = 'Integer.IsGreater(Container(72).NumItems,0)'
 EPISODE = 'String.IsEqual(ListItem.DBType,episode)'
@@ -1184,7 +1242,7 @@ OWN_ROWS = ((61, SHOW), (64, '%s + %s' % (EPISODE, HAS_SEASON)), (66, BOX_ROW))
 
 def lower_rows():
     """The rows under the title's own, top to bottom: (id, shown)."""
-    return ((70, HAS_CAST), (71, HAS_VIDEOS), (63, HAS_SIMILAR), (72, HAS_ALSO), (7090, HAS_FACTS))
+    return ((70, HAS_CAST), (73, HAS_WITH), (71, HAS_VIDEOS), (63, HAS_SIMILAR), (72, HAS_ALSO), (7090, HAS_FACTS))
 
 
 def negated(condition):
@@ -1548,17 +1606,17 @@ VARIABLES = '''
         <value condition="String.IsEqual(ListItem.DBType,set)">Box set$INFO[ListItem.Property(silo.boxset.count), · ,]$INFO[ListItem.Property(silo.boxset.years), · ,]</value>
         <value condition="Control.HasFocus(64) | [Control.HasFocus(65) + Integer.IsGreater(Container(64).NumItems,0)]">$INFO[Container(64).ListItem.Art(siloaired)]$VAR[SiloLength64, · ,]$VAR[SiloEnds64, · Ends ,]$INFO[Container(64).ListItem.Rating(imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]$INFO[Container(64).ListItem.Rating(themoviedb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$INFO[Container(64).ListItem.Season, · S,]$INFO[Container(64).ListItem.Episode, E,]</value>
         <value condition="Control.HasFocus(61) | [Control.HasFocus(60) + Integer.IsGreater(Container(61).NumItems,0)]">$INFO[Container(61).ListItem.Art(siloaired)]$VAR[SiloLength61, · ,]$VAR[SiloEnds61, · Ends ,]$INFO[Container(61).ListItem.Rating(imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]$INFO[Container(61).ListItem.Rating(themoviedb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$INFO[Container(61).ListItem.Season, · S,]$INFO[Container(61).ListItem.Episode, E,]</value>
-        <value condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb)) + !String.IsEmpty(ListItem.Property(silo.request.seasons))">$INFO[ListItem.Year]$VAR[SiloDetailSeasons]$INFO[ListItem.Property(silo.rating.tmdb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$VAR[SiloDetailGenres]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb)) + !String.IsEmpty(ListItem.Property(silo.request.seasons))">$INFO[ListItem.Year]$VAR[SiloDetailSeasons]$INFO[ListItem.Property(silo.status), · ,]$INFO[ListItem.Property(silo.rating.tmdb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$VAR[SiloDetailGenres]</value>
         <value condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb))">$INFO[ListItem.Year]$VAR[SiloLength, · ,]$INFO[ListItem.Property(silo.rating.tmdb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$VAR[SiloDetailGenres]</value>
         <!-- Silo's order: date · runtime · IMDb · TMDB · season and episode (S2 E4, short so Rotten Tomatoes' score fits). -->
         <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Property(silo.air_date))">$INFO[ListItem.Property(silo.air_date)]$VAR[SiloLength, · ,]$VAR[SiloEnds, · Ends ,]$INFO[ListItem.Property(silo.rating.imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]$INFO[ListItem.Property(silo.rating.tmdb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$INFO[ListItem.Season, · S,]$INFO[ListItem.Episode, E,]</value>
         <value condition="String.IsEqual(ListItem.DBType,movie) + [!String.IsEmpty(ListItem.Property(silo.rating.imdb)) | !String.IsEmpty(ListItem.Property(silo.rating.tmdb))]">$VAR[SiloDetailDate]$VAR[SiloLength, · ,]$VAR[SiloEnds, · Ends ,]$INFO[ListItem.Property(silo.rating.imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]$INFO[ListItem.Property(silo.rating.tmdb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$VAR[SiloDetailGenres]</value>
-        <value condition="String.IsEqual(ListItem.DBType,tvshow) + [!String.IsEmpty(ListItem.Property(silo.rating.imdb)) | !String.IsEmpty(ListItem.Property(silo.rating.tmdb))]">$INFO[ListItem.Year]$VAR[SiloDetailSeasons]$INFO[ListItem.Property(silo.rating.imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]$INFO[ListItem.Property(silo.rating.tmdb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$VAR[SiloDetailGenres]</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow) + [!String.IsEmpty(ListItem.Property(silo.rating.imdb)) | !String.IsEmpty(ListItem.Property(silo.rating.tmdb))]">$INFO[ListItem.Year]$VAR[SiloDetailSeasons]$INFO[ListItem.Property(silo.status), · ,]$INFO[ListItem.Property(silo.rating.imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]$INFO[ListItem.Property(silo.rating.tmdb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$VAR[SiloDetailGenres]</value>
         <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Property(silo.code))">$INFO[ListItem.Property(silo.code)]$INFO[ListItem.Title, · ,]$INFO[ListItem.Property(silo.aired), · ,]$VAR[SiloLength, · ,]$VAR[SiloEnds, · Ends ,]</value>
         <value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,S,]$INFO[ListItem.Episode, E,]$INFO[ListItem.Title, · ,]$INFO[ListItem.Art(siloaired), · ,]$VAR[SiloLength, · ,]$VAR[SiloEnds, · Ends ,]</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Property(silo.genre))">$INFO[ListItem.Year]$INFO[ListItem.Property(silo.genre), · ,]$INFO[ListItem.Property(silo.rating), · ,]$INFO[ListItem.Property(TotalEpisodes), · , episodes]</value>
         <value condition="!String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Property(silo.genre))">$VAR[SiloDetailDate]$VAR[SiloLength, · ,]$VAR[SiloEnds, · Ends ,]$INFO[ListItem.Property(silo.genre), · ,]$INFO[ListItem.Property(silo.rating), · ,]</value>
-        <value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Year]$INFO[ListItem.Genre, · ,]$VAR[SiloDetailRating]$VAR[SiloDetailSeasons]</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Year]$INFO[ListItem.Genre, · ,]$VAR[SiloDetailRating]$VAR[SiloDetailSeasons]$INFO[ListItem.Property(silo.status), · ,]</value>
         <value>$INFO[ListItem.Year]$VAR[SiloLength, · ,]$VAR[SiloEnds, · Ends ,]$INFO[ListItem.Genre, · ,]$VAR[SiloDetailRating]</value>
     </variable>
     <variable name="SiloDetailPlot">

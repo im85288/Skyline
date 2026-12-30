@@ -5,6 +5,7 @@
 Kodi multiplies an image's alpha by its <diffuse> texture, stretched to the
 control's size, so masks are drawn at the size the skin uses them.
 """
+import math
 import os
 import struct
 import zlib
@@ -481,7 +482,6 @@ def osd_thumbs(size=96):
 def rotten_tomatoes_marks():
     """Rotten Tomatoes' critics' marks, 64 px: the Fresh tomato (60% and up)
     or the Rotten splat."""
-    import math
     red, green, leaf = (0xFA, 0x32, 0x0A), (0x0A, 0xB4, 0x5A), (0x17, 0x8A, 0x2E)
 
     def circle(cx, cy, r):
@@ -834,6 +834,24 @@ if __name__ == '__main__':
 
     # Watched, for the info page's toggle: a tick in a ring (not watched),
     # or knocked out of a filled disc (watched), as Rate's star and Watchlist's bookmark.
+    # Cast: a head and shoulders, with another's behind on the right.
+    def cast(x, y, size=96.0, stroke=5.0):
+        half = stroke / 2 / size
+        hits = 0
+        for sy in range(SUB):
+            for sx in range(SUB):
+                px = (x - 0.5 + (sx + 0.5) / SUB) / size
+                py = (y - 0.5 + (sy + 0.5) / SUB) / size
+                head = abs(math.hypot(px - 0.44, py - 0.40) - 0.075) <= half
+                shoulders = (abs(math.hypot(px - 0.44, py - 0.69) - 0.145) <= half and py <= 0.69 + half
+                             or abs(py - 0.69) <= half and abs(px - 0.44) <= 0.145)
+                behind = px >= 0.54 and abs(math.hypot(px - 0.57, py - 0.40) - 0.075) <= half and px > 0.57
+                back = px > 0.62 and py <= 0.69 + half and (abs(math.hypot(px - 0.57, py - 0.69) - 0.145) <= half
+                                                            or abs(py - 0.69) <= half and px <= 0.715)
+                hits += head or shoulders or behind or back
+        return hits / float(SUB * SUB)
+    write_png('osd_cast.png', 96, 96, cast)
+
     def watched(x, y, filled, size=96.0, stroke=6.0):
         import math
         c, r = size / 2.0, size * 0.40
@@ -987,7 +1005,6 @@ if __name__ == '__main__':
     write_png('menu_collections.png', 48, 48, stack)
 
     # The avatar card's icons (Silo's profile menu), drawn as shapes on a 48 px grid.
-    import math
     def shape(inside):
         def alpha(x, y):
             hits = 0

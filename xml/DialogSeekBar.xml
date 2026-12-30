@@ -916,7 +916,7 @@
 		     app at 1080p: buttons (VideoOSD) from 950, the clock row, the bar with a
 		     round handle, the title and an uppercase eyebrow, over a gradient. -->
 		<control type="group">
-			<visible>$EXP[SiloVideoPlayer] + !$EXP[SiloPauseScreen] + String.IsEmpty(Window(Home).Property(silo.osd.episodes))</visible>
+			<visible>$EXP[SiloVideoPlayer] + !$EXP[SiloPauseScreen] + String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast))</visible>
 			<animation effect="fade" start="0" end="100" time="200">Visible</animation>
 			<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
 			<!-- From under the logo down, so the picture above stays bright, as Netflix's. -->

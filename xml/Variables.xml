@@ -11591,16 +11591,16 @@
         <value condition="String.IsEqual(ListItem.DBType,set)">Box set$INFO[ListItem.Property(silo.boxset.count),  [COLOR 80EDEDED]·[/COLOR]  ,]$INFO[ListItem.Property(silo.boxset.years),  [COLOR 80EDEDED]·[/COLOR]  ,]</value>
         <value condition="Control.HasFocus(64) | [Control.HasFocus(65) + Integer.IsGreater(Container(64).NumItems,0)]">$INFO[Container(64).ListItem.Art(siloaired)]$VAR[SiloLength64,  [COLOR 80EDEDED]·[/COLOR]  ,]$VAR[SiloEnds64,  [COLOR 80EDEDED]·[/COLOR]  Ends ,]</value>
         <value condition="Control.HasFocus(61) | [Control.HasFocus(60) + Integer.IsGreater(Container(61).NumItems,0)]">$INFO[Container(61).ListItem.Art(siloaired)]$VAR[SiloLength61,  [COLOR 80EDEDED]·[/COLOR]  ,]$VAR[SiloEnds61,  [COLOR 80EDEDED]·[/COLOR]  Ends ,]</value>
-        <value condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb)) + !String.IsEmpty(ListItem.Property(silo.request.seasons))">$INFO[ListItem.Year]$VAR[SiloDetailSeasons]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb)) + !String.IsEmpty(ListItem.Property(silo.request.seasons))">$INFO[ListItem.Year]$VAR[SiloDetailSeasons]$INFO[ListItem.Property(silo.status),  [COLOR 80EDEDED]·[/COLOR]  ,]</value>
         <value condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb))">$INFO[ListItem.Year]$VAR[SiloLength,  [COLOR 80EDEDED]·[/COLOR]  ,]</value>
         <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Property(silo.air_date))">$INFO[ListItem.Property(silo.air_date)]$VAR[SiloLength,  [COLOR 80EDEDED]·[/COLOR]  ,]$VAR[SiloEnds,  [COLOR 80EDEDED]·[/COLOR]  Ends ,]</value>
         <value condition="String.IsEqual(ListItem.DBType,movie) + [!String.IsEmpty(ListItem.Property(silo.rating.imdb)) | !String.IsEmpty(ListItem.Property(silo.rating.tmdb))]">$VAR[SiloDetailDate]$VAR[SiloLength,  [COLOR 80EDEDED]·[/COLOR]  ,]$VAR[SiloEnds,  [COLOR 80EDEDED]·[/COLOR]  Ends ,]</value>
-        <value condition="String.IsEqual(ListItem.DBType,tvshow) + [!String.IsEmpty(ListItem.Property(silo.rating.imdb)) | !String.IsEmpty(ListItem.Property(silo.rating.tmdb))]">$INFO[ListItem.Year]$VAR[SiloDetailSeasons]</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow) + [!String.IsEmpty(ListItem.Property(silo.rating.imdb)) | !String.IsEmpty(ListItem.Property(silo.rating.tmdb))]">$INFO[ListItem.Year]$VAR[SiloDetailSeasons]$INFO[ListItem.Property(silo.status),  [COLOR 80EDEDED]·[/COLOR]  ,]</value>
         <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Property(silo.code))">$INFO[ListItem.Property(silo.code)]$INFO[ListItem.Title,  [COLOR 80EDEDED]·[/COLOR]  ,]$INFO[ListItem.Property(silo.aired),  [COLOR 80EDEDED]·[/COLOR]  ,]$VAR[SiloLength,  [COLOR 80EDEDED]·[/COLOR]  ,]$VAR[SiloEnds,  [COLOR 80EDEDED]·[/COLOR]  Ends ,]</value>
         <value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,S,]$INFO[ListItem.Episode, E,]$INFO[ListItem.Title,  [COLOR 80EDEDED]·[/COLOR]  ,]$INFO[ListItem.Art(siloaired),  [COLOR 80EDEDED]·[/COLOR]  ,]$VAR[SiloLength,  [COLOR 80EDEDED]·[/COLOR]  ,]$VAR[SiloEnds,  [COLOR 80EDEDED]·[/COLOR]  Ends ,]</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Property(silo.genre))">$INFO[ListItem.Year]$INFO[ListItem.Property(silo.genre),  [COLOR 80EDEDED]·[/COLOR]  ,]$INFO[ListItem.Property(silo.rating),  [COLOR 80EDEDED]·[/COLOR]  ,]$INFO[ListItem.Property(TotalEpisodes),  [COLOR 80EDEDED]·[/COLOR]  , episodes]</value>
         <value condition="!String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Property(silo.genre))">$VAR[SiloDetailDate]$VAR[SiloLength,  [COLOR 80EDEDED]·[/COLOR]  ,]$VAR[SiloEnds,  [COLOR 80EDEDED]·[/COLOR]  Ends ,]$INFO[ListItem.Property(silo.genre),  [COLOR 80EDEDED]·[/COLOR]  ,]$INFO[ListItem.Property(silo.rating),  [COLOR 80EDEDED]·[/COLOR]  ,]</value>
-        <value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Year]$INFO[ListItem.Genre,  [COLOR 80EDEDED]·[/COLOR]  ,]$VAR[SiloDetailRating]$VAR[SiloDetailSeasons]</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Year]$INFO[ListItem.Genre,  [COLOR 80EDEDED]·[/COLOR]  ,]$VAR[SiloDetailRating]$VAR[SiloDetailSeasons]$INFO[ListItem.Property(silo.status),  [COLOR 80EDEDED]·[/COLOR]  ,]</value>
         <value>$INFO[ListItem.Year]$VAR[SiloLength,  [COLOR 80EDEDED]·[/COLOR]  ,]$VAR[SiloEnds,  [COLOR 80EDEDED]·[/COLOR]  Ends ,]$INFO[ListItem.Genre,  [COLOR 80EDEDED]·[/COLOR]  ,]$VAR[SiloDetailRating]</value>
     </variable>
     <variable name="SiloDetailFactsImdb">
@@ -12873,6 +12873,8 @@
     <variable name="SiloOSDRightName">
         <value condition="Control.HasFocus(70051) + !String.IsEmpty(Window(Home).Property(silo.osd.episodes))">Hide episodes</value>
         <value condition="Control.HasFocus(70051)">Episodes</value>
+        <value condition="Control.HasFocus(70053) + !String.IsEmpty(Window(Home).Property(silo.osd.cast))">Hide cast</value>
+        <value condition="Control.HasFocus(70053)">Cast</value>
         <value condition="Control.HasFocus(70050) + !String.IsEmpty(Window(Home).Property(silokodi.playing.next_label))">Next episode  ·  $INFO[Window(Home).Property(silokodi.playing.next_label)]</value>
         <value condition="Control.HasFocus(70050)">Next episode</value>
         <value condition="Control.HasFocus(70046)">Subtitles</value>

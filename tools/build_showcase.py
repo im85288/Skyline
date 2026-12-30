@@ -151,6 +151,8 @@ def variables():
     out += variable('SiloOSDRightName', [
         ('Control.HasFocus(70051) + !String.IsEmpty(Window(Home).Property(silo.osd.episodes))', 'Hide episodes'),
         ('Control.HasFocus(70051)', 'Episodes'),
+        ('Control.HasFocus(70053) + !String.IsEmpty(Window(Home).Property(silo.osd.cast))', 'Hide cast'),
+        ('Control.HasFocus(70053)', 'Cast'),
         ('Control.HasFocus(70050) + !String.IsEmpty(%s)' % PLAYING % 'next_label',
          'Next episode  ·  $INFO[%s]' % PLAYING % 'next_label'),
         ('Control.HasFocus(70050)', 'Next episode'),
@@ -523,7 +525,7 @@ TIMER = '''
     <timer>
         <name>silo_pause_screen</name>
         <description>Showcase's pause screen: ten seconds paused with no key pressed closes the OSD so it can show (tools/build_showcase.py)</description>
-        <start>%s + Player.Paused + System.IdleTime(%d) + Window.IsActive(videoosd) + !Window.IsActive(1180)</start>
+        <start>%s + Player.Paused + System.IdleTime(%d) + Window.IsActive(videoosd) + !Window.IsActive(1180) + !Window.IsVisible(1195) + !Window.IsVisible(movieinformation) + [String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast)) | System.IdleTime(30)]</start>
         <onstart>Dialog.Close(videoosd)</onstart>
         <stop>!Window.IsActive(videoosd) | !Player.Paused</stop>
     </timer>
@@ -609,8 +611,8 @@ def main():
         chrome = '<visible>$EXP[SiloVideoPlayer]</visible>\n\t\t\t<animation effect="fade" start="0" end="100" time="200">Visible</animation>'
         if '!$EXP[SiloPauseScreen]' not in text:
             text = text.replace(chrome, chrome.replace('</visible>', ' + !$EXP[SiloPauseScreen]</visible>', 1), 1)
-        # The chrome steps aside while the OSD's Episodes strip is open (VideoOSD.xml).
-        episodes = ' + String.IsEmpty(Window(Home).Property(silo.osd.episodes))'
+        # The chrome steps aside while the OSD's Episodes or Cast strip is open (VideoOSD.xml).
+        episodes = ''.join(' + String.IsEmpty(Window(Home).Property(silo.osd.%s))' % strip for strip in ('episodes', 'cast'))
         paused = chrome.replace('</visible>', ' + !$EXP[SiloPauseScreen]</visible>', 1)
         if episodes not in text:
             text = text.replace(paused, paused.replace('</visible>', episodes + '</visible>', 1), 1)

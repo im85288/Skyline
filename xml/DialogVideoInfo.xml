@@ -347,7 +347,7 @@
                 <effect type="fade" start="0" end="100" time="200" />
                 <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
             </animation>
-            <animation effect="slide" end="0,-64" time="300" tween="cubic" easing="out" condition="Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72)">Conditional</animation>
+            <animation effect="slide" end="0,-64" time="300" tween="cubic" easing="out" condition="Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72) | Control.HasFocus(73)">Conditional</animation>
             <!-- Logo, or the title in text. -->
             <control type="image">
                 <width>820</width><height>160</height>
@@ -1646,7 +1646,7 @@
                 <effect type="fade" start="0" end="100" time="200" />
                 <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
             </animation>
-            <animation effect="slide" end="0,-64" time="300" tween="cubic" easing="out" condition="Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72)">Conditional</animation>
+            <animation effect="slide" end="0,-64" time="300" tween="cubic" easing="out" condition="Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72) | Control.HasFocus(73)">Conditional</animation>
             <width>1920</width><height>468</height>
             <orientation>vertical</orientation>
             <itemgap>0</itemgap>
@@ -1734,10 +1734,11 @@
                     <animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(61).ListItem.TVShowTitle,ListItem.Title) | [Control.HasFocus(300) + String.IsEmpty(Window(movieinformation).Property(silo.jump_row)) + Integer.IsGreater(Container(62).NumItems,0) + !Container(62).IsUpdating + String.IsEqual(Container(62).ListItem.TVShowTitle,Window(movieinformation).Property(silo.page_show)) + Integer.IsGreater(Container(61).NumItems,0) + !Container(61).IsUpdating + String.IsEqual(Container(61).ListItem.TVShowTitle,Window(movieinformation).Property(silo.page_show)) + String.IsEqual(Container(61).ListItemAbsolute(0).Season,Container(62).ListItem.Season) + !String.IsEqual(Container(61).ListItemPosition(0).DBID,Container(62).ListItem.DBID) + !String.IsEqual(Container(61).ListItemPosition(1).DBID,Container(62).ListItem.DBID) + !String.IsEqual(Container(61).ListItemPosition(2).DBID,Container(62).ListItem.DBID)]">Conditional</animation>
                     <onup>60</onup>
                     <ondown condition="Integer.IsGreater(Container(70).NumItems,0)">70</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + Integer.IsGreater(Container(71).NumItems,0)">71</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(Container(70).ListItem.Property(silo.with.file))">73</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + Integer.IsGreater(Container(71).NumItems,0)">71</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <!-- As the Play button: resume where it was left, else from the start
                          (a bare PlayMedia raised Kodi's Resume from... / Play from beginning). -->
@@ -2122,10 +2123,11 @@
                     <onup condition="[Integer.IsGreater(Container(65).NumItems,1) | Container(65).IsUpdating]">65</onup>
                     <onup condition="![Integer.IsGreater(Container(65).NumItems,1) | Container(65).IsUpdating]">5000</onup>
                     <ondown condition="Integer.IsGreater(Container(70).NumItems,0)">70</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + Integer.IsGreater(Container(71).NumItems,0)">71</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(Container(70).ListItem.Property(silo.with.file))">73</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + Integer.IsGreater(Container(71).NumItems,0)">71</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <!-- As the Play button: resume where it was left, else from the start
                          (a bare PlayMedia raised Kodi's Resume from... / Play from beginning). -->
@@ -2425,10 +2427,11 @@
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <onup>5000</onup>
                     <ondown condition="Integer.IsGreater(Container(70).NumItems,0)">70</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + Integer.IsGreater(Container(71).NumItems,0)">71</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(Container(70).ListItem.Property(silo.with.file))">73</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + Integer.IsGreater(Container(71).NumItems,0)">71</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(70).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
                     <!-- Another film: this page closes and KodiConnectForSilo opens its page. -->
                     <onclick condition="!String.IsEqual(ListItem.DBID,Window(movieinformation).Property(silo.page_dbid)) | String.IsEqual(Window(movieinformation).Property(silo.page_type),set)">SetProperty(silo.from_rail,1,home)</onclick>
                     <!-- Where it was picked, for Back from its page (KodiConnectForSilo's infotrail). -->
@@ -2461,12 +2464,34 @@
                 <!-- From the title's own cast, not list 50's items: Kodi doesn't
                      refresh a list inside a hidden group. -->
                 <visible>Integer.IsGreater(Container(70).NumItems,0) | !String.IsEmpty(ListItem.Cast)</visible>
-                <control type="label">
+                <control type="grouplist">
                     <left>88</left>
-                    <width>1000</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>Cast &amp; Crew</label>
+                    <width>1700</width><height>46</height>
+                    <orientation>horizontal</orientation>
+                    <itemgap>28</itemgap>
+                    <control type="label">
+                        <width max="1000">auto</width><height>46</height>
+                        <font>silo_row</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>Cast &amp; Crew</label>
+                    </control>
+                    <!-- What Down shows: the highlighted one's other titles. -->
+                    <control type="group">
+                        <width>900</width><height>46</height>
+                        <visible>Control.HasFocus(70) + !String.IsEmpty(Container(70).ListItem.Property(silo.with.file))</visible>
+                        <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+                        <control type="image">
+                            <left>0</left><top>16</top><width>20</width><height>20</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture colordiffuse="BFEDEDED">silo/arrow_down.png</texture>
+                        </control>
+                        <control type="label">
+                            <left>30</left><top>4</top><width>860</width><height>42</height>
+                            <font>silo_meta</font>
+                            <textcolor>BFEDEDED</textcolor>
+                            <label>$INFO[Container(70).ListItem.Property(silo.with.count)]$INFO[Container(70).ListItem.Label, with ,]</label>
+                        </control>
+                    </control>
                 </control>
                 <control type="list" id="70">
                     <!-- Not Kodi's cast list (control 50), which searches the library for a
@@ -2482,10 +2507,11 @@
                     <!-- A cast member's page (KodiConnectForSilo: Silo's person, their titles here). -->
                     <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=person&amp;id=$INFO[Window(movieinformation).Property(silo.content_id)]&amp;name=$INFO[ListItem.Label])</onclick>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
-                    <ondown condition="Integer.IsGreater(Container(71).NumItems,0)">71</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
-                    <ondown condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
+                    <ondown condition="!String.IsEmpty(Container(70).ListItem.Property(silo.with.file))">73</ondown>
+                    <ondown condition="String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + Integer.IsGreater(Container(71).NumItems,0)">71</ondown>
+                    <ondown condition="String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
+                    <ondown condition="String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
+                    <ondown condition="String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
                     <itemlayout width="220" height="280">
                     <control type="image">
                         <left>20</left><top>6</top>
@@ -2541,6 +2567,48 @@
                     </focusedlayout>
                 </control>
             </control>
+            <!-- More with the cast member highlighted above: what else in the library they're
+                 in, newest first (KodiConnectForSilo's silo.with.file, a list for each written as
+                 the page opens). It follows the highlight, so it's there when Down is pressed. -->
+            <control type="group">
+                <height>468</height>
+                <visible>!String.IsEmpty(Container(70).ListItem.Property(silo.with.file))</visible>
+                <control type="label">
+                    <left>88</left>
+                    <width>1500</width><height>46</height>
+                    <font>silo_row</font>
+                    <textcolor>FFEDEDED</textcolor>
+                    <label>More with $INFO[Container(70).ListItem.Label]</label>
+                </control>
+                <control type="list" id="73">
+                    <left>82</left><top>56</top>
+                    <width>1838</width><height>352</height>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">280</scrolltime>
+                    <onup condition="Integer.IsGreater(Container(70).NumItems,0)">70</onup>
+                    <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + [String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">61</onup>
+                    <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)">64</onup>
+                    <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(ListItem.Property(silo.set_id))">66</onup>
+                    <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + ![String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
+                    <ondown condition="Integer.IsGreater(Container(71).NumItems,0)">71</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
+                    <!-- As More Like This: this page closes and the chosen title's opens; Back
+                         comes here again, on this title of the same person's. -->
+                    <onclick>SetProperty(silo.from_rail,1,home)</onclick>
+                    <onclick>SetProperty(silo.trail.from,$INFO[Window(movieinformation).Property(silo.page_token)]|73|$INFO[Container(73).CurrentItem]|$INFO[Container(70).CurrentItem],home)</onclick>
+                    <onclick>Dialog.Close(movieinformation)</onclick>
+                    <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.Property(home.type)]&amp;dbid=$INFO[ListItem.Property(home.dbid)])</onclick>
+                    <content target="videos">$INFO[Container(70).ListItem.Property(silo.with.file)]</content>
+                    <itemlayout width="216" height="352">
+                    <include>SiloCardPoster</include>
+                    </itemlayout>
+                    <focusedlayout width="216" height="352">
+                    <include content="SiloCardFocusedPoster"><param name="id" value="73" /></include>
+                    </focusedlayout>
+                </control>
+            </control>
             <!-- Trailers & More: the title's YouTube videos from Silo (KodiConnectForSilo),
                  as Silo's Apple TV app; one plays as the Trailer button's does. -->
             <control type="group">
@@ -2559,11 +2627,12 @@
                     <width>1838</width><height>348</height>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
-                    <onup condition="Integer.IsGreater(Container(70).NumItems,0)">70</onup>
-                    <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + [String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">61</onup>
-                    <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)">64</onup>
-                    <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(ListItem.Property(silo.set_id))">66</onup>
-                    <onup condition="!Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + ![String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
+                    <onup condition="!String.IsEmpty(Container(70).ListItem.Property(silo.with.file))">73</onup>
+                    <onup condition="String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + Integer.IsGreater(Container(70).NumItems,0)">70</onup>
+                    <onup condition="String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(70).NumItems,0) + [String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">61</onup>
+                    <onup condition="String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(70).NumItems,0) + String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)">64</onup>
+                    <onup condition="String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(ListItem.Property(silo.set_id))">66</onup>
+                    <onup condition="String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + ![String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
                     <ondown condition="Integer.IsGreater(Container(63).NumItems,0)">63</ondown>
                     <ondown condition="!Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
                     <ondown condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
@@ -2672,11 +2741,12 @@
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <onup condition="Integer.IsGreater(Container(71).NumItems,0)">71</onup>
-                    <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(70).NumItems,0)">70</onup>
-                    <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + [String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">61</onup>
-                    <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)">64</onup>
-                    <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(ListItem.Property(silo.set_id))">66</onup>
-                    <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + ![String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
+                    <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + !String.IsEmpty(Container(70).ListItem.Property(silo.with.file))">73</onup>
+                    <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + Integer.IsGreater(Container(70).NumItems,0)">70</onup>
+                    <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(70).NumItems,0) + [String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">61</onup>
+                    <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(70).NumItems,0) + String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)">64</onup>
+                    <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(ListItem.Property(silo.set_id))">66</onup>
+                    <onup condition="!Integer.IsGreater(Container(71).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + ![String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
                     <ondown condition="Integer.IsGreater(Container(72).NumItems,0)">72</ondown>
                     <ondown condition="!Integer.IsGreater(Container(72).NumItems,0) + !String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
                     <!-- Kodi can't open an info page from inside one: close this one and
@@ -2719,11 +2789,12 @@
                     <scrolltime tween="cubic" easing="out">280</scrolltime>
                     <onup condition="Integer.IsGreater(Container(63).NumItems,0)">63</onup>
                     <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(71).NumItems,0)">71</onup>
-                    <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(70).NumItems,0)">70</onup>
-                    <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + [String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">61</onup>
-                    <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)">64</onup>
-                    <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(ListItem.Property(silo.set_id))">66</onup>
-                    <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + ![String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
+                    <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !String.IsEmpty(Container(70).ListItem.Property(silo.with.file))">73</onup>
+                    <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + Integer.IsGreater(Container(70).NumItems,0)">70</onup>
+                    <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(70).NumItems,0) + [String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">61</onup>
+                    <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(70).NumItems,0) + String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)">64</onup>
+                    <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(ListItem.Property(silo.set_id))">66</onup>
+                    <onup condition="!Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + ![String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
                     <ondown condition="!String.IsEmpty(Window(movieinformation).Property(silo.fact.1.label))">7090</ondown>
                     <onclick>Dialog.Close(movieinformation)</onclick>
                     <!-- From the add-on's file (silo.also_file) a card names its collection (silo.open). -->
@@ -2760,11 +2831,12 @@
                     <onup condition="Integer.IsGreater(Container(72).NumItems,0)">72</onup>
                     <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + Integer.IsGreater(Container(63).NumItems,0)">63</onup>
                     <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + Integer.IsGreater(Container(71).NumItems,0)">71</onup>
-                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + Integer.IsGreater(Container(70).NumItems,0)">70</onup>
-                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + [String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">61</onup>
-                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)">64</onup>
-                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(ListItem.Property(silo.set_id))">66</onup>
-                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + ![String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
+                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + !String.IsEmpty(Container(70).ListItem.Property(silo.with.file))">73</onup>
+                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + Integer.IsGreater(Container(70).NumItems,0)">70</onup>
+                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(70).NumItems,0) + [String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">61</onup>
+                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(70).NumItems,0) + String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)">64</onup>
+                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(70).NumItems,0) + !String.IsEmpty(ListItem.Property(silo.set_id))">66</onup>
+                    <onup condition="!Integer.IsGreater(Container(72).NumItems,0) + !Integer.IsGreater(Container(63).NumItems,0) + !Integer.IsGreater(Container(71).NumItems,0) + String.IsEmpty(Container(70).ListItem.Property(silo.with.file)) + !Integer.IsGreater(Container(70).NumItems,0) + ![String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] + ![String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(64).NumItems,0)] + String.IsEmpty(ListItem.Property(silo.set_id))">5000</onup>
                 </control>
                 <control type="image">
                     <left>60</left><top>64</top>
