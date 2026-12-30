@@ -1,3 +1,12 @@
+[B]0.84.0[/B]
+• Search has its keys on the left and the titles beside them, so the page stays in view. Titles come up with each letter, small spelling mistakes are forgiven, and Right goes into them
+• Your last searches sit under the keys. A phone or a USB keyboard types there too, and the keyboard is as before everywhere else
+• The player has a Cast button: who's in what you're watching, what else of yours each of them is in, and their page over the paused picture
+• A title's page has a More with row under its cast: what else of yours the highlighted person is in
+• A show's page says Returning, Ended or Upcoming
+• Pages, lists and pop-ups move into place as they open. Use slide animations, in the skin's settings, turns the slides off
+• Needs KodiConnectForSilo 0.91.0
+
 [B]0.83.0[/B]
 • Customise menu is one page that shows Home's bar as it will look: switch its tabs on and off, add up to two items of your own, and give each its rows, submenu, icon and place
 • Skin Shortcuts is no longer needed. A menu made with it is brought over, and you can uninstall it unless another skin uses it

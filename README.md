@@ -27,17 +27,20 @@ Community project: not made or endorsed by the Silo team.
 - **Browse.** Films and series in Wall, Hero or List view, with A-Z on the right of them, a menu on the left (Sort,
   Unwatched only, View and Shuffle), genre chips and collections, all in Silo's own windows. Silo's box sets (Harry Potter's eight films, say) show as one card,
   with BOX SET and the film count, and open a box set page: its films in release order and a Play button for
-  the next one to watch. Movies > Box sets lists them all; a film's page has its box set's row; search
-  lists box sets first.
+  the next one to watch. Movies > Box sets lists them all; a film's page has its box set's row.
+- **Search** with the keys on the left and the titles beside them: films, shows and box sets as each letter is typed, small
+  spelling mistakes forgiven, then titles to request. Recent searches sit under the keys, and a phone or a USB keyboard
+  types there too.
 - **Detail, person and Requests pages** as Silo's Apple TV app: Play / Resume, trailers, watchlist, season
-  pills and episode rails, More Like This, cast to their person pages, and Silo's Requests: yours on
+  pills and episode rails, More Like This, cast to their person pages with a More with row (what else of yours the
+  highlighted person is in), and Silo's Requests: yours on
   the way, Silo's Discover rows, then yours you can watch. A title's page says when it came out, how long it runs and
-  when it would end if you played it now.
+  when it would end if you played it now, and a show's whether it is Returning, Ended or Upcoming.
   A Rate button gives a title one to five stars, and a show's theme tune plays while its page is open.
   Shows and box sets have Shuffle, and Resume shows how much is left.
 - **Coming Soon** on Series: each show you've started with its next episode's date, from Silo's calendar.
 - **Showcase player** (the default): a richer overlay with Episodes (the season over the buttons) and Next
-  Episode, the focused button's name, a Netflix-style pause screen after 10 seconds, and Up Next to match. Silo's own player style is the other choice.
+  Episode, Cast (who's in it, and what else of yours they're in), the focused button's name, a Netflix-style pause screen after 10 seconds, and Up Next to match. Silo's own player style is the other choice.
 - **Live TV** in Silo's look, after Sky Stream's: the TV guide (the playing channel marked ▶, Restart what's on now), the banner (Left/Right step through a channel's programmes), the OK screen (what's on, with the playback buttons), catch-up, and Left/Right with no banner for the recent channels, the one watched before selected.
 - **TV page** (with Live TV channels): On now, Live sport now and My teams as rows, with the channel you last
   watched playing behind the page and following the card you rest on; Watch and Guide where Play sits.
