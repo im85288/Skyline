@@ -1,3 +1,13 @@
+[B]0.83.0[/B]
+• Customise menu is one page that shows Home's bar as it will look: switch its tabs on and off, add up to two items of your own, and give each its rows, submenu, icon and place
+• Skin Shortcuts is no longer needed. A menu made with it is brought over, and you can uninstall it unless another skin uses it
+• The power menu can be changed too: switch its entries off, move them, or add your own. Hold OK on the power button to get there
+• A title's tagline shows on Home, Movies, Shows and Recents, in place of its cast. An episode has its show's
+• How long a film runs is in hours and minutes. A title's page also says when it would end if you played it now, its whole release date and its tagline, and Recents says when a part-watched title would end
+• A person's page: Not on server no longer needs TMDb Helper
+• The artwork, logo and details stay behind the power menu and other pop-ups. On every page but Home they went away
+• Needs KodiConnectForSilo 0.89.0
+
 [B]0.82.0[/B]
 • When a film has a scene during or after its credits, a note says so for ten seconds as they start, where Skip intro shows
 • Needs KodiConnectForSilo 0.88.0
