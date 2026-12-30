@@ -1,3 +1,10 @@
+[B]0.85.0[/B]
+• A title's page opens on its artwork, full screen, with the logo, plot and buttons at the foot. Down brings the episodes, cast and other rows, and Up goes back
+• Its tagline is bolder, and the text stays easy to read over a bright picture
+• Box Sets is a row of your box sets with the highlighted one's movies in a row under it. Down goes into them
+• Material, a fourth colour theme: indigo pages with a pink highlight. Choose it in Settings, Interface, Skin, Colours
+• Needs KodiConnectForSilo 0.91.0
+
 [B]0.84.0[/B]
 • Search has its keys on the left and the titles beside them, so the page stays in view. Titles come up with each letter, small spelling mistakes are forgiven, and Right goes into them
 • Your last searches sit under the keys. A phone or a USB keyboard types there too, and the keyboard is as before everywhere else
