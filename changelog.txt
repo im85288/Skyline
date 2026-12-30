@@ -1,3 +1,7 @@
+[B]0.82.0[/B]
+• When a film has a scene during or after its credits, a note says so for ten seconds as they start, where Skip intro shows
+• Needs KodiConnectForSilo 0.88.0
+
 [B]0.81.0[/B]
 • Browse has three new views: Wall, 27 posters at once; Hero, laid out as the Movies page is; and List, the titles down the left with the selected one's artwork, details and plot beside them
 • Browse: Left opens a menu with Sort, Unwatched only, View and Shuffle, from anywhere in the list (in Wall and Hero, from the first column). It takes the place of the buttons at the top, and what's set is under the page's name
