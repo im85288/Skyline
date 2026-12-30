@@ -16,7 +16,7 @@ import re
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
-from skyline_common import (held, drift, BACKGROUND, BADGE_OUTLINE, CAST, CLOCK_W, HERO_META, HINT_DIM, PAGE_CLOCK_Y, PLOT, clock, RATING_SHOWN, ROOT, RT_MARKS,
+from skyline_common import (has_tagline, length_values, held, drift, BACKGROUND, BADGE_OUTLINE, CAST, CLOCK_W, HERO_META, HINT_DIM, PAGE_CLOCK_Y, PLOT, clock, RATING_SHOWN, ROOT, RT_MARKS,
                             SAFE_X, SUB_DIM, TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values,
                             empty_message, episodes_left, focus_sheen, focus_zoom, outlined_badge, spinner, watched_disc,
                             watched_veil, write_section,
@@ -83,7 +83,7 @@ PAGE_CARDS = {'home': HOME_CARDS, 'movies': HOME_CARDS, 'series': HOME_CARDS}
 OTHER_CARDS = 12
 HOME_CARD_FIELDS = ('type', 'dbid', 'card.title', 'card.sub', 'card.wide_sub', 'hero.title', 'hero.meta',
                     'hero.facts', 'rating.imdb', 'rating.tmdb', 'rating.rtcritic',
-                    'hero.detail', 'plot', 'mpaa', 'badge1', 'badge2', 'badge3', 'dv', 'tint', 'percent', 'playcount',
+                    'hero.detail', 'hero.tagline', 'plot', 'mpaa', 'badge1', 'badge2', 'badge3', 'dv', 'tint', 'percent', 'playcount',
                     'episodes_left', 'new', 'left', 'dismiss', 'rank', 'place', 'art.poster', 'art.landscape', 'art.still', 'art.fanart', 'art.clearlogo', 'request.type', 'request.tmdb',
                     'status.tint',
                     'request.library', 'request.state', 'request.more', 'request.logo', 'request.from', 'request.to',
@@ -100,7 +100,7 @@ PAGE_FIELDS = {
     'movies': tuple(f for f in HOME_CARD_FIELDS if not f.startswith(('request.', 'status.') + TV_ONLY)
                     and f not in ('rank', 'place')),
     'requests': tuple(f for f in HOME_CARD_FIELDS if not f.startswith(TV_ONLY)
-                      and f not in ('card.wide_sub', 'art.landscape', 'art.still', 'episodes_left', 'new', 'left',
+                      and f not in ('card.wide_sub', 'hero.tagline', 'art.landscape', 'art.still', 'episodes_left', 'new', 'left',
                                     'dismiss', 'rank', 'place')),
     # The TV page's cards (KodiConnectForSilo's tvrows.py): a match or a
     # channel, what OK does (tv.play), how far through it is, and its
@@ -118,11 +118,12 @@ PAGE_FIELDS['series'] = PAGE_FIELDS['movies']
 # title's type, dbid and dismiss (for its card menu), and the hero's buttons:
 # the first's label (Resume, Watch, Open; tv.play is what it does), From the
 # beginning's action and Remove's. A Silo title's hero is Home's: its logo,
-# age rating, detail line (when it aired, who's in it), quality badges and
-# ratings; the others' detail line says when they were last watched or opened.
+# age rating, tagline or detail line (when it aired, who's in it), quality badges
+# and ratings; the others' detail line says when they were last watched or opened.
+# hero.ends: when it would end, resumed now (OK plays it from here).
 PAGE_FIELDS['recents'] = ('type', 'dbid', 'dismiss', 'card.title', 'card.sub', 'card.wide_sub', 'hero.title',
-                          'hero.facts', 'hero.detail', 'plot', 'percent', 'left', 'tint', 'art.landscape', 'art.fanart',
-                          'art.clearlogo', 'mpaa', 'badge1', 'badge2', 'badge3', 'dv', 'rating.imdb', 'rating.tmdb',
+                          'hero.facts', 'hero.ends', 'hero.detail', 'hero.tagline', 'plot', 'percent', 'left', 'tint',
+                          'art.landscape', 'art.fanart', 'art.clearlogo', 'mpaa', 'badge1', 'badge2', 'badge3', 'dv', 'rating.imdb', 'rating.tmdb',
                           'rating.rtcritic', 'tv.play', 'tv.logo', 'tv.recent', 'tv.tag', 'tv.icon', 'recents.verb',
                           'recents.start', 'recents.remove',
                           # A place's own preview (recents.py place_preview, place_previews here), and
@@ -2248,13 +2249,16 @@ def recents_empty():
 
 def recents_variables():
     """Recents' first hero button's label (the card's Resume, Watch or
-    Open), and whether its From the beginning shows."""
+    Open), when it would end, and whether its From the beginning shows."""
     return ('    <variable name="SiloRecentsVerb">\n%s    </variable>\n'
+            '    <variable name="SiloHeroEnds">\n%s    </variable>\n'
             '    <expression name="HasSiloRecentsStart">%s</expression>\n'
             '    <expression name="IsSiloRecentsTitle">%s + [%s]</expression>\n'
             '    <expression name="IsSiloHouseHero">%s + [%s]</expression>\n' % (
                 ''.join('        <value condition="%s">$INFO[%s]</value>\n' % (c, info)
                         for c, info in recents_card('recents.verb')),
+                ''.join('        <value condition="%s">$INFO[%s]</value>\n' % (c, info)
+                        for c, info in recents_card('hero.ends')),
                 ' | '.join('[%s]' % c for c, _ in recents_card('recents.start')),
                 RECENTS_PAGE, ' | '.join('[%s]' % c for c, _ in recents_card('dbid')),
                 RECENTS_PAGE, ' | '.join('[%s + String.IsEqual(%s,house)]' % (c, info)
@@ -2804,7 +2808,7 @@ def build():
             <!-- Age rating badge, then the info line. -->
             <control type="grouplist">
                 <top>376</top>
-                <width>1100</width><height>40</height>
+                <width>1300</width><height>40</height>
                 <orientation>horizontal</orientation>
                 <itemgap>14</itemgap>
                 <usecontrolcoords>true</usecontrolcoords>%(mpaa_badge)s
@@ -2898,6 +2902,16 @@ def build():
                  Guide and Sports buttons sit here (516); its info line names
                  the first channel. Recents' cards have it (its buttons come up
                  in the badges' place): when one was last watched. -->
+            <!-- A film's or show's tagline, where its cast would be (most have one). -->
+            <control type="label">
+                <top>501</top>
+                <width>1200</width><height>40</height>
+                <aligny>center</aligny>
+                <font>silo_plot</font>
+                <textcolor>%(text)s</textcolor>
+                <label>$VAR[SiloHeroTagline]</label>
+                <visible>!%(tv_only)s</visible>
+            </control>
             <control type="grouplist">
                 <top>504</top>
                 <width>1000</width><height>34</height>
@@ -2932,6 +2946,15 @@ def build():
                         <textcolor>%(text)s</textcolor>
                         <label>TOP 10</label>
                     </control>
+                </control>
+                <!-- When it would end: on Recents, where OK plays it (a title's own page says it elsewhere). -->
+                <control type="label">
+                    <width>auto</width><height>36</height>
+                    <aligny>center</aligny>
+                    <font>silo_detail</font>
+                    <textcolor>%(cast)s</textcolor>
+                    <label>$VAR[SiloHeroEnds]</label>
+                    <visible>%(recents_page)s</visible>
                 </control>
                 <control type="label">
                     <width>auto</width><height>36</height>
@@ -3003,7 +3026,7 @@ def build():
        'splash': splash(), 'mpaa_badge': hero_badge('$VAR[SiloMpaa]', 34).replace(
            '<width>auto</width><height>34</height>', '<top>3</top><width>auto</width><height>34</height>', 1),
        'hero_buttons': HERO_BUTTONS, 'hero_buttons_xml': hero_buttons(), 'tv_hero': tv_hero() + recents_hero(),
-       'tv_playing': TV_PLAYING, 'tv_page': TV_LOOK, 'tv_only': TV_PAGE, 'recents_buttons': RECENTS_BUTTONS,
+       'tv_playing': TV_PLAYING, 'tv_page': TV_LOOK, 'tv_only': TV_PAGE, 'recents_page': RECENTS_PAGE, 'recents_buttons': RECENTS_BUTTONS,
        'quality_badges': ''.join(hero_badge('$VAR[SiloBadge%d]' % n, 36) for n in (1, 2, 3))}
 
 
@@ -3019,7 +3042,7 @@ HERO_TITLE_TERM = '[!String.IsEmpty(Container(%(r)d).ListItem.Property(home.dbid
 HERO_DV = {'SiloBadge%d' % n: ('badge%d' % n, 'dv') for n in (1, 2, 3)}
 
 
-HERO_STATIC = {'SiloHeroType': 'home.type', 'SiloHeroDbid': 'home.dbid', 'SiloHeroArt': 'home.art.fanart', 'SiloLogoArt': 'home.art.clearlogo', 'SiloTitle': 'home.hero.title', 'SiloHeroFacts': 'home.hero.facts', 'SiloHeroImdb': 'home.rating.imdb', 'SiloHeroTmdb': 'home.rating.tmdb', 'SiloHeroRtCritic': 'home.rating.rtcritic', 'SiloPlot': 'home.plot', 'SiloDetail': 'home.hero.detail', 'SiloMpaa': 'home.mpaa', 'SiloHeroTint': 'home.tint', 'SiloBadge1': 'home.badge1', 'SiloBadge2': 'home.badge2', 'SiloBadge3': 'home.badge3'}
+HERO_STATIC = {'SiloHeroType': 'home.type', 'SiloHeroDbid': 'home.dbid', 'SiloHeroArt': 'home.art.fanart', 'SiloLogoArt': 'home.art.clearlogo', 'SiloTitle': 'home.hero.title', 'SiloHeroFacts': 'home.hero.facts', 'SiloHeroImdb': 'home.rating.imdb', 'SiloHeroTmdb': 'home.rating.tmdb', 'SiloHeroRtCritic': 'home.rating.rtcritic', 'SiloPlot': 'home.plot', 'SiloDetail': 'home.hero.detail', 'SiloHeroTagline': 'home.hero.tagline', 'SiloMpaa': 'home.mpaa', 'SiloHeroTint': 'home.tint', 'SiloBadge1': 'home.badge1', 'SiloBadge2': 'home.badge2', 'SiloBadge3': 'home.badge3'}
 
 # Which rows each hero variable has entries for. The hero follows silo.row,
 # which only a row's own focus sets and every page switch clears, so a row's
@@ -3074,8 +3097,10 @@ HERO = [
     # The info line in parts, with the ratings' marks between them (IMDb's badge,
     # TMDB's wordmark, as the info page): an episode's has no ratings.
     ('SiloHeroFacts', [('String.IsEqual(LI.DBType,episode)', '$INFO[LI.Property(silo.code)]$INFO[LI.Title, · ,]'),
-                       ('!String.IsEmpty(LI.Property(silo.genre))', '$INFO[LI.Year]$INFO[LI.Property(silo.genre), · ,]'),
-                       (None, '$INFO[LI.Year]$INFO[LI.Art(silogenre), · ,]')]),
+                       ('!String.IsEmpty(LI.Property(silo.genre))',
+                        '$INFO[LI.Year]$INFO[LI.Property(silo.length), · ,]$INFO[LI.Property(silo.genre), · ,]')]
+     + length_values('LI', '$INFO[LI.Year] · ', '$INFO[LI.Art(silogenre), · ,]')
+     + [(None, '$INFO[LI.Year]$INFO[LI.Art(silogenre), · ,]')]),
     ('SiloHeroImdb', [('String.IsEqual(LI.DBType,episode)', ''),
                       ('!String.IsEmpty(LI.Property(silo.rating.imdb))', '$INFO[LI.Property(silo.rating.imdb)]'),
                       (None, '$INFO[LI.Rating(imdb)]')]),
@@ -3095,6 +3120,9 @@ HERO = [
                      '$INFO[LI.Property(silo.cast), · ,]'),
                     ('!String.IsEmpty(LI.Property(silo.cast))', '$INFO[LI.Property(silo.cast)]'),
                     (None, '$INFO[LI.Art(silocast)]')]),
+    # A film's or show's tagline, in its cast's place.
+    ('SiloHeroTagline', [('!String.IsEmpty(LI.Tagline)', '$INFO[LI.Tagline]'),
+                         (None, '$INFO[LI.Art(silotagline)]')]),
     ('SiloMpaa', [('!String.IsEmpty(LI.Property(silo.mpaa))', '$INFO[LI.Property(silo.mpaa)]'),
                   (None, '$INFO[LI.Mpaa]')]),
     # A request's dot before its phrase.
@@ -3306,6 +3334,17 @@ def rt_marks(rows, waiting):
     return out
 
 
+def page_of(row_id):
+    return PAGES[row_id // 100 - 50]
+
+
+def tagline_first(name, page):
+    """The detail line's first value: nothing, where the title's tagline has its place."""
+    if name != 'SiloDetail' or page in ('requests', 'tv'):
+        return []
+    return [('!String.IsEmpty(LI.Property(home.hero.tagline)) | ' + has_tagline('LI')[1:-1], '')]
+
+
 def variables():
     rows = [list_id(index, slot, landscape) for index, page in enumerate(PAGES)
             for slot in range(1, rows_of(page) + 1) for landscape in styles(page)]
@@ -3384,6 +3423,10 @@ def variables():
                        dv_values('LI.Property(home.%s)' % badge, 'LI.Property(home.%s)' % dv)] + entries
         elif name in HERO_STATIC:
             entries = [(HOME_CARD, '$INFO[LI.Property(%s)]' % HERO_STATIC[name])] + entries
+        elif name == 'SiloHeroTagline':  # a Requests card has none: its state has the line
+            requests = page_rows(PAGES.index('requests'), range(1, rows_of('requests') + 1))
+            name_rows = [row_id for row_id in name_rows if row_id not in requests]
+            name_waiting = [(condition, row_id) for condition, row_id in name_waiting if row_id not in requests]
         out += '    <variable name="%s">\n' % name
         if name in TV_HERO:  # the TV page: what's playing, till a card has focus
             out += '        <value condition="%s">%s</value>\n' % (TV_HERO_PLAYING, TV_HERO[name])
@@ -3392,7 +3435,7 @@ def variables():
         for row_id in name_rows:
             item = 'Container(%d).ListItem' % row_id
             mine = 'String.IsEqual(%s,%d)' % (prop('silo.row'), row_id)
-            for condition, value in entries:
+            for condition, value in tagline_first(name, page_of(row_id)) + entries:
                 full = mine + (' + [%s]' % condition.replace('LI', item) if condition else '')
                 out += '        <value condition="%s">%s</value>\n' % (full, value.replace('LI', item))
         # Switching to Home clears the remembered row until the first row takes
@@ -3408,12 +3451,15 @@ def variables():
         elif name in HERO_STATIC and name not in HERO_BUTTON_VARIABLES:
             field = HERO_STATIC[name][len('home.'):]
             for row in (1, 2):
+                if name == 'SiloDetail':
+                    out += '        <value condition="%s + !String.IsEmpty(%s)"></value>\n' % (
+                        home_waiting(row), prop('silo.home.%d.1.hero.tagline' % row))
                 out += '        <value condition="%s">$INFO[%s]</value>\n' % (
                     home_waiting(row), prop('silo.home.%d.1.%s' % (row, field)))
         # Another page before a row has focus: its first loaded row's item.
         for shown_first, row_id in name_waiting:
             item = 'Container(%d).ListItem' % row_id
-            for condition, value in entries:
+            for condition, value in tagline_first(name, page_of(row_id)) + entries:
                 full = shown_first + (' + [%s]' % condition.replace('LI', item) if condition else '')
                 out += '        <value condition="%s">%s</value>\n' % (full, value.replace('LI', item))
         out += '    </variable>\n'

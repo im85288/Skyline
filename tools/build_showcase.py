@@ -25,7 +25,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import CLOCK_W, clock, outlined_badge, HERO_META, property_badge_variables, RATING_SHOWN, ROOT, TEXT, TEXT_DIM, edit_file, put_section  # noqa: E402
+from skyline_common import length_variable, CLOCK_W, clock, outlined_badge, HERO_META, property_badge_variables, RATING_SHOWN, ROOT, TEXT, TEXT_DIM, edit_file, put_section  # noqa: E402
 
 # Showcase is the default: the setting (off until chosen) picks Silo's player.
 SETTING = 'SkylineSiloOSD'
@@ -125,14 +125,15 @@ def variables():
         (None, '[UPPERCASE]$INFO[VideoPlayer.AudioCodec][/UPPERCASE]')])
     out += variable('SiloShowcaseMpaa', [
         ('!String.IsEmpty(%s)' % PLAYING % 'mpaa', '$INFO[%s]' % PLAYING % 'mpaa'), (None, '$INFO[VideoPlayer.mpaa]')])
-    # The pause screen's facts: "Jul 19, 2026 · 60 min" (a film: its year).
+    out += length_variable('SiloPlayerLength', 'VideoPlayer')
+    # The pause screen's facts: "19 Jul 2026 · 1 h" (a film: its year).
     out += variable('SiloShowcaseFacts', [
         ('PVR.IsPlayingEpgTag', 'Catch up$INFO[VideoPlayer.ChannelName, · ,]$INFO[VideoPlayer.StartTime, · ,]'
-         '$INFO[VideoPlayer.EndTime, – ,]$INFO[VideoPlayer.Duration(mins), · , min]'),
+         '$INFO[VideoPlayer.EndTime, – ,]$VAR[SiloPlayerLength, · ,]'),
         ('!String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(%s)' % PLAYING % 'air_date',
-         '$INFO[%s]$INFO[VideoPlayer.Duration(mins), · , min]' % PLAYING % 'air_date'),
-        ('!String.IsEmpty(VideoPlayer.TVShowTitle)', '$INFO[Player.Art(siloaired)]$INFO[VideoPlayer.Duration(mins), · , min]'),
-        (None, '$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Duration(mins), · , min]')])
+         '$INFO[%s]$VAR[SiloPlayerLength, · ,]' % PLAYING % 'air_date'),
+        ('!String.IsEmpty(VideoPlayer.TVShowTitle)', '$INFO[Player.Art(siloaired)]$VAR[SiloPlayerLength, · ,]'),
+        (None, '$INFO[VideoPlayer.Year]$VAR[SiloPlayerLength, · ,]')])
     # The player's Play/Pause in Skyline's line (Kodi's Estuary icon elsewhere).
     out += variable('SiloOSDPlayIcon', [('Player.Playing', 'silo/osd_pause.png'), (None, 'silo/osd_play.png')])
     # Fast forward or rewind's speed, in the bar's play button, and its name beside it.

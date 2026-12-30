@@ -1116,7 +1116,7 @@
                     <aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Container(50).ListItem.Mpaa,,  ·  ]$INFO[Container(50).ListItem.Year]$INFO[Container(50).ListItem.Duration(mins),  ·  , min]$INFO[Container(50).ListItem.Art(silogenre),  ·  ,]   </label>
+                    <label>$INFO[Container(50).ListItem.Mpaa,,  ·  ]$INFO[Container(50).ListItem.Year]$VAR[SiloLibraryLength_grid,  ·  ,]$INFO[Container(50).ListItem.Art(silogenre),  ·  ,]   </label>
                 </control>
                 <control type="image">
                     <top>6</top><width>60</width><height>28</height>
@@ -1264,7 +1264,7 @@
                     <aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[Container(57).ListItem.Mpaa,,  ·  ]$INFO[Container(57).ListItem.Year]$INFO[Container(57).ListItem.Duration(mins),  ·  , min]$INFO[Container(57).ListItem.Art(silogenre),  ·  ,]   </label>
+                    <label>$INFO[Container(57).ListItem.Mpaa,,  ·  ]$INFO[Container(57).ListItem.Year]$VAR[SiloLibraryLength_hero,  ·  ,]$INFO[Container(57).ListItem.Art(silogenre),  ·  ,]   </label>
                 </control>
                 <control type="image">
                     <top>6</top><width>60</width><height>28</height>
@@ -1312,12 +1312,20 @@
                 </control>
             </control>
             <control type="label">
-                <left>88</left><top>464</top><width>1000</width><height>34</height>
+                <left>88</left><top>461</top><width>1200</width><height>40</height>
+                <aligny>center</aligny>
+                <font>silo_plot</font>
+                <textcolor>FFEDEDED</textcolor>
+                <label>$VAR[SiloLibraryTagline_hero]</label>
+                <visible>![Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [!String.IsEmpty(Container(57).ListItem.Tagline) | !String.IsEmpty(Container(57).ListItem.Art(silotagline))]</visible>
+            </control>
+            <control type="label">
+                <left>88</left><top>464</top><width>1200</width><height>34</height>
                 <aligny>center</aligny>
                 <font>silo_detail</font>
                 <textcolor>B3EDEDED</textcolor>
                 <label>$INFO[Container(57).ListItem.Art(silocast)]</label>
-                <visible>![Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]</visible>
+                <visible>![Integer.IsGreater(Container(57).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + ![!String.IsEmpty(Container(57).ListItem.Tagline) | !String.IsEmpty(Container(57).ListItem.Art(silotagline))]</visible>
             </control>
             <control type="grouplist">
                 <left>88</left><top>506</top><width>1000</width><height>40</height>
@@ -1392,7 +1400,7 @@
                 <aligny>center</aligny>
                 <font>silo_meta</font>
                 <textcolor>BFEDEDED</textcolor>
-                <label>$INFO[Container(58).ListItem.Mpaa,,  ·  ]$INFO[Container(58).ListItem.Year]$INFO[Container(58).ListItem.Duration(mins),  ·  , min]$INFO[Container(58).ListItem.Art(silogenre),  ·  ,]</label>
+                <label>$INFO[Container(58).ListItem.Mpaa,,  ·  ]$INFO[Container(58).ListItem.Year]$VAR[SiloLibraryLength_list,  ·  ,]$INFO[Container(58).ListItem.Art(silogenre),  ·  ,]</label>
                 <visible>![Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]</visible>
             </control>
             <control type="label">
@@ -1490,12 +1498,20 @@
                 </control>
             </control>
             <control type="label">
+                <left>844</left><top>703</top><width>880</width><height>40</height>
+                <aligny>center</aligny>
+                <font>silo_plot</font>
+                <textcolor>FFEDEDED</textcolor>
+                <label>$VAR[SiloLibraryTagline_list]</label>
+                <visible>![Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + [!String.IsEmpty(Container(58).ListItem.Tagline) | !String.IsEmpty(Container(58).ListItem.Art(silotagline))]</visible>
+            </control>
+            <control type="label">
                 <left>844</left><top>706</top><width>880</width><height>34</height>
                 <aligny>center</aligny>
                 <font>silo_detail</font>
                 <textcolor>B3EDEDED</textcolor>
                 <label>$INFO[Container(58).ListItem.Art(silocast)]</label>
-                <visible>![Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]]</visible>
+                <visible>![Integer.IsGreater(Container(58).ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] + ![!String.IsEmpty(Container(58).ListItem.Tagline) | !String.IsEmpty(Container(58).ListItem.Art(silotagline))]</visible>
             </control>
             <control type="textbox">
                 <left>844</left><top>754</top><width>880</width><height>294</height>

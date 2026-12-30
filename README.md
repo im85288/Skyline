@@ -12,8 +12,9 @@ Community project: not made or endorsed by the Silo team.
 ## What it does
 
 - **Silo's home layout.** The focused title's artwork sits crisp in the top right, drifting slowly, and fades
-  into the page; its clear logo, facts (age rating, year or episode, genre, IMDb, TMDB and Rotten Tomatoes ratings),
-  cast and quality badges (4K, Dolby Vision or HDR10, audio) sit at the left; rows of titles run underneath.
+  into the page; its clear logo, facts (age rating, year or episode, runtime, genre, IMDb, TMDB and Rotten Tomatoes
+  ratings), tagline (or, without one, its cast) and quality badges (4K, Dolby Vision or HDR10, audio) sit at the left;
+  rows of titles run underneath.
 - **Sub menus out of the way.** A small chevron over Movies or Shows says there is more: Up brings Browse,
   Recently Added, Genres and the rest in the menu bar's place, and Down brings the bar back.
 - **Pages from Silo.** Home, Movies and Series with the rows Silo shows for each, in Silo's order:
@@ -30,7 +31,8 @@ Community project: not made or endorsed by the Silo team.
   lists box sets first.
 - **Detail, person and Requests pages** as Silo's Apple TV app: Play / Resume, trailers, watchlist, season
   pills and episode rails, More Like This, cast to their person pages, and Silo's Requests: yours on
-  the way, Silo's Discover rows, then yours you can watch.
+  the way, Silo's Discover rows, then yours you can watch. A title's page says when it came out, how long it runs and
+  when it would end if you played it now.
   A Rate button gives a title one to five stars, and a show's theme tune plays while its page is open.
   Shows and box sets have Shuffle, and Resume shows how much is left.
 - **Coming Soon** on Series: each show you've started with its next episode's date, from Silo's calendar.

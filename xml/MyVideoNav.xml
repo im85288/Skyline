@@ -737,7 +737,7 @@
                     <aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[ListItem.Year]$INFO[ListItem.Duration(mins),  ·  , min]$VAR[SiloViewGenre]</label>
+                    <label>$INFO[ListItem.Year]$VAR[SiloLength,  ·  ,]$VAR[SiloViewGenre]</label>
                 </control>
                 <control type="image">
                     <top>6</top><width>60</width><height>28</height>
@@ -1178,7 +1178,7 @@
                     <aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>BFEDEDED</textcolor>
-                    <label>$INFO[ListItem.Year]$INFO[ListItem.Duration(mins),  ·  , min]$VAR[SiloViewGenre]</label>
+                    <label>$INFO[ListItem.Year]$VAR[SiloLength,  ·  ,]$VAR[SiloViewGenre]</label>
                 </control>
             </control>
             <!-- The ratings on their own line: the column is too narrow for them beside the facts. -->
@@ -2071,7 +2071,7 @@
                         <width>1100</width><height>32</height>
                         <font>silo_detail</font>
                         <textcolor>BFEDEDED</textcolor>
-                        <label>$INFO[ListItem.Duration(mins),, min]$INFO[ListItem.Art(siloaired), · ,]</label>
+                        <label>$VAR[SiloLength]$INFO[ListItem.Art(siloaired), · ,]</label>
                         <visible>[!String.IsEmpty(ListItem.Duration) | !String.IsEmpty(ListItem.Art(siloaired))]</visible>
                     </control>
                     <control type="textbox">
@@ -2162,7 +2162,7 @@
                         <width>1100</width><height>32</height>
                         <font>silo_detail</font>
                         <textcolor>BFEDEDED</textcolor>
-                        <label>$INFO[ListItem.Duration(mins),, min]$INFO[ListItem.Art(siloaired), · ,]</label>
+                        <label>$VAR[SiloLength]$INFO[ListItem.Art(siloaired), · ,]</label>
                         <visible>[!String.IsEmpty(ListItem.Duration) | !String.IsEmpty(ListItem.Art(siloaired))]</visible>
                     </control>
                     <control type="textbox">

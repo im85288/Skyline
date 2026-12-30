@@ -26,7 +26,7 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import held, drift, HINT_DIM, LIST_PROBLEM, art_badge_variables, focus_sheen, focus_zoom, outlined_badge, rating_marks, title_art, title_name, watched_mark, BACKGROUND, CAST, PLOT, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, count_values, count_variable, empty_message, empty_or_problem, spinner, write_section  # noqa: E402
+from skyline_common import has_tagline, length_variable, held, drift, HINT_DIM, LIST_PROBLEM, art_badge_variables, focus_sheen, focus_zoom, outlined_badge, rating_marks, title_art, title_name, watched_mark, BACKGROUND, CAST, PLOT, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, count_values, count_variable, empty_message, empty_or_problem, spinner, write_section  # noqa: E402
 from build_home import ART_H, ART_W, BADGES_TOP, BAR_TEXT, CHEVRON_H, CHEVRON_W, LOGO_FOOT, LOGO_MORE, OPEN_LOGO_W, PLOT_ROOM, POSTER, bar_shade  # noqa: E402
 
 WINDOW_ID = 1191
@@ -731,8 +731,8 @@ def box_set_line(item):
 # A title's facts as the hero's: year, runtime (a film), genre (KodiConnectForSilo's
 # first, kept in the library as silogenre), and its age rating.
 def facts(item):
-    return ('$INFO[%(i)s.Mpaa,,  ·  ]$INFO[%(i)s.Year]$INFO[%(i)s.Duration(mins),  ·  , min]'
-            '$INFO[%(i)s.Art(silogenre),  ·  ,]' % {'i': item})
+    return ('$INFO[%(i)s.Mpaa,,  ·  ]$INFO[%(i)s.Year]$VAR[%(length)s,  ·  ,]'
+            '$INFO[%(i)s.Art(silogenre),  ·  ,]' % {'i': item, 'length': LENGTH % VIEW_OF[item]})
 
 
 # Each view's focused title: its container's, whether that's a box set, and its quality badges' variables
@@ -740,6 +740,25 @@ def facts(item):
 FOCUSED = {view: 'Container(%d).ListItem' % control for _, view, control in VIEWS}
 FOCUSED_SET = {view: BOX_SET.replace('ListItem.', item + '.') for view, item in FOCUSED.items()}
 BADGES = 'SiloLibraryBadge%s'
+VIEW_OF = {item: view for view, item in FOCUSED.items()}
+LENGTH, TAGLINE = 'SiloLibraryLength_%s', 'SiloLibraryTagline_%s'
+
+
+def focused_variables():
+    """Each view's focused title: how long it runs, and its tagline."""
+    return ''.join(length_variable(LENGTH % view, item) + '''    <variable name="%s">
+        <value condition="!String.IsEmpty(%s.Tagline)">$INFO[%s.Tagline]</value>
+        <value>$INFO[%s.Art(silotagline)]</value>
+    </variable>
+''' % (TAGLINE % view, item, item, item) for view, item in FOCUSED.items())
+
+
+def tagline_or_cast(view, left, top, width):
+    """The focused title's tagline, as Home's hero; without one, who's in it."""
+    item, shown = FOCUSED[view], '!%s + ' % FOCUSED_SET[view]
+    return (text_line('$VAR[%s]' % (TAGLINE % view), left, top - 3, width, 40, 'silo_plot', TEXT, shown + has_tagline(item))
+            + text_line('$INFO[%s.Art(silocast)]' % item, left, top, width, 34, 'silo_detail', CAST,
+                        shown + '!' + has_tagline(item)))
 
 
 def view_shown(view):
@@ -851,7 +870,7 @@ def hero_details():
        title_name('$INFO[%s.Set]' % item, SAFE_X, foot, shown=box, **name),
        text_line(box_set_line(item), SAFE_X, foot + 16, 1100, visible=box),
        view_line(SAFE_X, foot + 16, 1300, facts_label(item) + rating_marks(item, ' ' * 16), '!' + box),
-       text_line('$INFO[%s.Art(silocast)]' % item, SAFE_X, 504 - up, 1000, 34, 'silo_detail', CAST, '!' + box),
+       tagline_or_cast('hero', SAFE_X, 504 - up, 1200),
        view_line(SAFE_X, BADGES_TOP - up - 2, 1000, view_badges('hero'), '!' + box))
 
 
@@ -879,7 +898,7 @@ def list_details():
        title_name('$INFO[%s.Set]' % item, x, foot, w, box),
        text_line(facts(item), x, foot + 16, w, visible='!' + box), text_line(box_set_line(item), x, foot + 16, w, visible=box),
        view_line(x, foot + 62, w, rating_marks(item, ' ' * 16) + view_badges('list', True), '!' + box),
-       text_line('$INFO[%s.Art(silocast)]' % item, x, foot + 118, w, 34, 'silo_detail', CAST, '!' + box),
+       tagline_or_cast('list', x, foot + 118, w),
        words('$INFO[%s.Plot]' % item, foot + 166, PLOT, '!' + box),
        words('$INFO[%s.Art(set.silooverview)]' % item, foot + 74, PLOT, box))
 
@@ -1458,7 +1477,8 @@ def add_variables():
     write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), start, end,
                   VARIABLES.replace(start + '\n', start + '\n' + filter_variables()
                                     + letter_variable(LETTER_AT, [c for _, _, c in VIEWS] + [COLLECTION_ID, PERSONAL['boxsets'][1]])
-                                    + ''.join(art_badge_variables(BADGES % view, item) for view, item in FOCUSED.items()), 1),
+                                    + ''.join(art_badge_variables(BADGES % view, item) for view, item in FOCUSED.items())
+                                    + focused_variables(), 1),
                   '</includes>')
 
 

@@ -236,7 +236,7 @@ def episode(focused, view_id):
                         <width>1100</width><height>32</height>
                         <font>silo_detail</font>
                         <textcolor>%(dim)s</textcolor>
-                        <label>$INFO[ListItem.Duration(mins),, min]$INFO[ListItem.Art(siloaired), · ,]</label>
+                        <label>$VAR[SiloLength]$INFO[ListItem.Art(siloaired), · ,]</label>
                         <visible>%(facts)s</visible>
                     </control>
                     <control type="textbox">
@@ -609,7 +609,7 @@ def facts_line(left, top, width, indent='                ', marks=True):
                     <aligny>center</aligny>
                     <font>silo_meta</font>
                     <textcolor>%(dim)s</textcolor>
-                    <label>$INFO[ListItem.Year]$INFO[ListItem.Duration(mins),  ·  , min]$VAR[SiloViewGenre]</label>
+                    <label>$INFO[ListItem.Year]$VAR[SiloLength,  ·  ,]$VAR[SiloViewGenre]</label>
                 </control>%(marks)s
             </control>''' % {'x': left, 'y': top, 'w': width, 'dim': TEXT_DIM, 'mpaa': mpaa_badge(indent),
                              'marks': rating_marks('ListItem', indent) if marks else ''}

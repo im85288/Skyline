@@ -53,6 +53,27 @@ def clock(left=CLOCK_X, top=CLOCK_Y, over_picture=True, indent=12, align='right'
                'align': '' if align == 'right' else '<param name="align">%s</param>' % align})
 
 
+def length_values(item, before='', after=''):
+    """[(condition, text)] for a variable: how long item runs, worded as KodiConnectForSilo words a length and the time
+    left (2 h 9 min, 45 min, 2 h), between before and after. item: ListItem, Container(5301).ListItem, VideoPlayer."""
+    hours, minutes = '%s.Duration(h)' % item, '%s.Duration(m)' % item
+    has_hours, has_minutes = ('Integer.IsGreater(%s,0)' % part for part in (hours, minutes))
+    return [('%s + %s' % (has_hours, has_minutes), '%s$INFO[%s] h $INFO[%s] min%s' % (before, hours, minutes, after)),
+            (has_hours, '%s$INFO[%s] h%s' % (before, hours, after)),
+            (has_minutes, '%s$INFO[%s] min%s' % (before, minutes, after))]
+
+
+def length_variable(name, item):
+    """How long item runs as a variable, empty for none: $VAR[name, · ,]."""
+    return '    <variable name="%s">\n%s    </variable>\n' % (name, ''.join(
+        '        <value condition="%s">%s</value>\n' % value for value in length_values(item)))
+
+
+def has_tagline(item):
+    """Whether a film or show has a tagline: Kodi's own (a film's), or KodiConnectForSilo's (Kodi keeps none for a show)."""
+    return '[!String.IsEmpty(%(i)s.Tagline) | !String.IsEmpty(%(i)s.Art(silotagline))]' % {'i': item}
+
+
 # Focus as Silo's Apple TV app shows it: the card grows, with no ring.
 FOCUS_ZOOM = 110
 

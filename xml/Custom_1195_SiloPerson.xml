@@ -201,7 +201,7 @@
                 </control>
                 <control type="group" id="5323">
                     <width>190</width><height>52</height>
-                    <visible>System.HasAddon(plugin.video.themoviedb.helper) + !String.IsEmpty(Window(Home).Property(silo.person.tmdb))</visible>
+                    <visible>!String.IsEmpty(Window(Home).Property(silo.person.missing))</visible>
                     <control type="image">
                         <width>190</width><height>52</height>
                         <texture border="26" colordiffuse="2EFFFFFF">silo/pill_26.png</texture>

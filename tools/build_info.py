@@ -20,7 +20,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import POSTER, card_layout  # noqa: E402
-from skyline_common import outlined_badge, HINT_DIM, dv_variable, property_badge_variables, DV_PROFILE, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, opened_by, write_section  # noqa: E402
+from skyline_common import has_tagline, length_variable, outlined_badge, HINT_DIM, dv_variable, property_badge_variables, DV_PROFILE, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, opened_by, write_section  # noqa: E402
 
 # Silo's detail hero: 100 px down (tvOS 100pt on a 1080pt canvas).
 TOP = 100
@@ -339,9 +339,19 @@ def build():
             <control type="textbox">
                 <top>236</top>
                 <width>1080</width><height>106</height>
+                <animation effect="slide" end="0,40" time="0" condition="%(has_tagline)s">Conditional</animation>
                 <font>silo_plot</font>
                 <textcolor>%(dim)s</textcolor>
                 <label>$VAR[SiloDetailPlot]</label>
+            </control>
+            <control type="label">
+                <top>232</top>
+                <width>1200</width><height>40</height>
+                <aligny>center</aligny>
+                <font>silo_plot</font>
+                <textcolor>%(text)s</textcolor>
+                <label>$VAR[SiloDetailTagline]</label>
+                <visible>%(has_tagline)s</visible>
             </control>
             <control type="label">
                 <top>362</top>
@@ -353,7 +363,7 @@ def build():
             <!-- Silo's Version / Audio / Subtitles line, else the quality badges. -->
             <control type="label">
                 <top>400</top>
-                <width>1300</width><height>40</height>
+                <width>%(tech_w)d</width><height>40</height>
                 <aligny>center</aligny>
                 <font>silo_detail</font>
                 <textcolor>E6EDEDED</textcolor>
@@ -365,6 +375,13 @@ def build():
                 <width>1000</width><height>36</height>
                 <orientation>horizontal</orientation>
                 <itemgap>12</itemgap>%(badges)s
+                <control type="label">
+                    <width>auto</width><height>36</height>
+                    <aligny>center</aligny>
+                    <font>silo_detail</font>
+                    <textcolor>B3EDEDED</textcolor>
+                    <label>$VAR[SiloInfoDirector,Directed by ,]</label>
+                </control>
                 <visible>!%(has_tech)s</visible>
             </control>
             <!-- Actions: Play (or Resume / Browse), then round buttons. -->
@@ -897,6 +914,7 @@ def build():
                      '!String.IsEmpty(ListItem.Property(silo.mpaa))]', 'silo_badge', 34).replace(
                          '<height>34</height>', '<top>3</top><height>34</height>', 1),
        'badges': badges, 'pills_x': SAFE_X - 6 + PILL_ITEM_W - 50, 'pill_item': PILL_ITEM_W, 'show_pill': show_pill(),
+       'has_tagline': HAS_TAGLINE, 'tech_w': 1920 - 2 * SAFE_X,
        'has_tech': '[!String.IsEmpty(ListItem.Property(silo.version)) | !String.IsEmpty(ListItem.Property(silo.audio)) | %s]' % 'Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(61) | Control.HasFocus(60)',
        # Play from the beginning, when Play would resume (Silo's More menu has it;
        # here it's a button, as there's no other way to it).
@@ -1373,7 +1391,7 @@ def episode_card(focused, list_id=61, current='String.IsEqual(ListItem.DBID,Cont
                             <width>%(w)d</width><height>30</height>
                             <font>silo_detail</font>
                             <textcolor>%(hint)s</textcolor>
-                            <label>$INFO[ListItem.Art(siloaired)]$INFO[ListItem.Duration(mins), · , min]</label>
+                            <label>$INFO[ListItem.Art(siloaired)]$VAR[SiloLength, · ,]</label>
                         </control>
                     </control>''' % {'hint': HINT_DIM, 'zoom': zoom, 'sheen': sheen, 'text': TEXT, 
                                          'w': EPISODE_W, 'h': EPISODE_STILL_H, 'bar_top': EPISODE_STILL_H - 10,
@@ -1519,22 +1537,27 @@ VARIABLES = '''
         <value condition="String.IsEqual(ListItem.DBType,set)">Movies</value>
         <value>$INFO[ListItem.Property(silo.set_title)]</value>
     </variable>
-    <variable name="SiloDetailFacts">
+    <!-- When it came out: the day, else the year (KodiConnectForSilo's silo.premiered). -->
+    <variable name="SiloDetailDate">
+        <value condition="!String.IsEmpty(ListItem.Property(silo.premiered))">$INFO[ListItem.Property(silo.premiered)]</value>
+        <value>$INFO[ListItem.Year]</value>
+    </variable>
+%(lengths)s    <variable name="SiloDetailFacts">
         <value condition="String.IsEqual(ListItem.DBType,set)">Box set$INFO[ListItem.Property(silo.boxset.count), · ,]$INFO[ListItem.Property(silo.boxset.years), · ,]</value>
-        <value condition="Control.HasFocus(64) | [Control.HasFocus(65) + Integer.IsGreater(Container(64).NumItems,0)]">$INFO[Container(64).ListItem.Art(siloaired)]$INFO[Container(64).ListItem.Duration(mins), · , min]$INFO[Container(64).ListItem.Rating(imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]$INFO[Container(64).ListItem.Rating(themoviedb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$INFO[Container(64).ListItem.Season, · S,]$INFO[Container(64).ListItem.Episode, E,]</value>
-        <value condition="Control.HasFocus(61) | [Control.HasFocus(60) + Integer.IsGreater(Container(61).NumItems,0)]">$INFO[Container(61).ListItem.Art(siloaired)]$INFO[Container(61).ListItem.Duration(mins), · , min]$INFO[Container(61).ListItem.Rating(imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]$INFO[Container(61).ListItem.Rating(themoviedb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$INFO[Container(61).ListItem.Season, · S,]$INFO[Container(61).ListItem.Episode, E,]</value>
+        <value condition="Control.HasFocus(64) | [Control.HasFocus(65) + Integer.IsGreater(Container(64).NumItems,0)]">$INFO[Container(64).ListItem.Art(siloaired)]$VAR[SiloLength64, · ,]$VAR[SiloEnds64, · Ends ,]$INFO[Container(64).ListItem.Rating(imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]$INFO[Container(64).ListItem.Rating(themoviedb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$INFO[Container(64).ListItem.Season, · S,]$INFO[Container(64).ListItem.Episode, E,]</value>
+        <value condition="Control.HasFocus(61) | [Control.HasFocus(60) + Integer.IsGreater(Container(61).NumItems,0)]">$INFO[Container(61).ListItem.Art(siloaired)]$VAR[SiloLength61, · ,]$VAR[SiloEnds61, · Ends ,]$INFO[Container(61).ListItem.Rating(imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]$INFO[Container(61).ListItem.Rating(themoviedb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$INFO[Container(61).ListItem.Season, · S,]$INFO[Container(61).ListItem.Episode, E,]</value>
         <value condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb)) + !String.IsEmpty(ListItem.Property(silo.request.seasons))">$INFO[ListItem.Year]$VAR[SiloDetailSeasons]$INFO[ListItem.Property(silo.rating.tmdb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$VAR[SiloDetailGenres]</value>
-        <value condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb))">$INFO[ListItem.Year]$INFO[ListItem.Duration(mins), · , min]$INFO[ListItem.Property(silo.rating.tmdb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$VAR[SiloDetailGenres]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb))">$INFO[ListItem.Year]$VAR[SiloLength, · ,]$INFO[ListItem.Property(silo.rating.tmdb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$VAR[SiloDetailGenres]</value>
         <!-- Silo's order: date · runtime · IMDb · TMDB · season and episode (S2 E4, short so Rotten Tomatoes' score fits). -->
-        <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Property(silo.air_date))">$INFO[ListItem.Property(silo.air_date)]$INFO[ListItem.Duration(mins), · , min]$INFO[ListItem.Property(silo.rating.imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]$INFO[ListItem.Property(silo.rating.tmdb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$INFO[ListItem.Season, · S,]$INFO[ListItem.Episode, E,]</value>
-        <value condition="String.IsEqual(ListItem.DBType,movie) + [!String.IsEmpty(ListItem.Property(silo.rating.imdb)) | !String.IsEmpty(ListItem.Property(silo.rating.tmdb))]">$INFO[ListItem.Year]$INFO[ListItem.Duration(mins), · , min]$INFO[ListItem.Property(silo.rating.imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]$INFO[ListItem.Property(silo.rating.tmdb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$VAR[SiloDetailGenres]</value>
+        <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Property(silo.air_date))">$INFO[ListItem.Property(silo.air_date)]$VAR[SiloLength, · ,]$VAR[SiloEnds, · Ends ,]$INFO[ListItem.Property(silo.rating.imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]$INFO[ListItem.Property(silo.rating.tmdb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$INFO[ListItem.Season, · S,]$INFO[ListItem.Episode, E,]</value>
+        <value condition="String.IsEqual(ListItem.DBType,movie) + [!String.IsEmpty(ListItem.Property(silo.rating.imdb)) | !String.IsEmpty(ListItem.Property(silo.rating.tmdb))]">$VAR[SiloDetailDate]$VAR[SiloLength, · ,]$VAR[SiloEnds, · Ends ,]$INFO[ListItem.Property(silo.rating.imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]$INFO[ListItem.Property(silo.rating.tmdb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$VAR[SiloDetailGenres]</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow) + [!String.IsEmpty(ListItem.Property(silo.rating.imdb)) | !String.IsEmpty(ListItem.Property(silo.rating.tmdb))]">$INFO[ListItem.Year]$VAR[SiloDetailSeasons]$INFO[ListItem.Property(silo.rating.imdb), · [COLOR BFEDEDED]IMDb[/COLOR] [B],[/B]]$INFO[ListItem.Property(silo.rating.tmdb), · [COLOR BFEDEDED]TMDB[/COLOR] [B],[/B]]$VAR[SiloDetailGenres]</value>
-        <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Property(silo.code))">$INFO[ListItem.Property(silo.code)]$INFO[ListItem.Title, · ,]$INFO[ListItem.Property(silo.aired), · ,]$INFO[ListItem.Duration(mins), · , min]</value>
-        <value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,S,]$INFO[ListItem.Episode, E,]$INFO[ListItem.Title, · ,]$INFO[ListItem.Art(siloaired), · ,]$INFO[ListItem.Duration(mins), · , min]</value>
+        <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Property(silo.code))">$INFO[ListItem.Property(silo.code)]$INFO[ListItem.Title, · ,]$INFO[ListItem.Property(silo.aired), · ,]$VAR[SiloLength, · ,]$VAR[SiloEnds, · Ends ,]</value>
+        <value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,S,]$INFO[ListItem.Episode, E,]$INFO[ListItem.Title, · ,]$INFO[ListItem.Art(siloaired), · ,]$VAR[SiloLength, · ,]$VAR[SiloEnds, · Ends ,]</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Property(silo.genre))">$INFO[ListItem.Year]$INFO[ListItem.Property(silo.genre), · ,]$INFO[ListItem.Property(silo.rating), · ,]$INFO[ListItem.Property(TotalEpisodes), · , episodes]</value>
-        <value condition="!String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Property(silo.genre))">$INFO[ListItem.Year]$INFO[ListItem.Property(silo.genre), · ,]$INFO[ListItem.Property(silo.rating), · ,]$INFO[ListItem.Duration(mins), · , min]</value>
+        <value condition="!String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Property(silo.genre))">$VAR[SiloDetailDate]$VAR[SiloLength, · ,]$VAR[SiloEnds, · Ends ,]$INFO[ListItem.Property(silo.genre), · ,]$INFO[ListItem.Property(silo.rating), · ,]</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Year]$INFO[ListItem.Genre, · ,]$VAR[SiloDetailRating]$VAR[SiloDetailSeasons]</value>
-        <value>$INFO[ListItem.Year]$INFO[ListItem.Genre, · ,]$VAR[SiloDetailRating]$INFO[ListItem.Duration(mins), · , min]</value>
+        <value>$INFO[ListItem.Year]$VAR[SiloLength, · ,]$VAR[SiloEnds, · Ends ,]$INFO[ListItem.Genre, · ,]$VAR[SiloDetailRating]</value>
     </variable>
     <variable name="SiloDetailPlot">
         <value condition="Control.HasFocus(64) | [Control.HasFocus(65) + Integer.IsGreater(Container(64).NumItems,0)]">$INFO[Container(64).ListItem.Title]$INFO[Container(64).ListItem.Plot, · ,]</value>
@@ -1545,9 +1568,9 @@ VARIABLES = '''
     <variable name="SiloDetailTech">
         <!-- A missing or upcoming episode's card: no file, so nothing. -->
         <value condition="[Control.HasFocus(64) + !String.IsEmpty(Container(64).ListItem.Property(silo.gap))] | [Control.HasFocus(61) + !String.IsEmpty(Container(61).ListItem.Property(silo.gap))]"></value>
-        <value condition="Control.HasFocus(64) | [Control.HasFocus(65) + Integer.IsGreater(Container(64).NumItems,0)]">$INFO[Container(64).ListItem.VideoResolution,[COLOR 8CEDEDED]VERSION[/COLOR]  ,]$VAR[SiloFocusHdr]          [COLOR 8CEDEDED]AUDIO[/COLOR]  $VAR[SiloFocusAudio]</value>
-        <value condition="Control.HasFocus(61) | [Control.HasFocus(60) + Integer.IsGreater(Container(61).NumItems,0)]">$INFO[Container(61).ListItem.VideoResolution,[COLOR 8CEDEDED]VERSION[/COLOR]  ,]$VAR[SiloFocusHdr61]          [COLOR 8CEDEDED]AUDIO[/COLOR]  $VAR[SiloFocusAudio61]</value>
-        <value>$VAR[SiloInfoVersion,[COLOR 8CEDEDED]VERSION[/COLOR]  ,          ]$VAR[SiloInfoAudio,[COLOR 8CEDEDED]AUDIO[/COLOR]  ,          ]$VAR[SiloInfoSubtitles,[COLOR 8CEDEDED]SUBTITLES[/COLOR]  ,]</value>
+        <value condition="Control.HasFocus(64) | [Control.HasFocus(65) + Integer.IsGreater(Container(64).NumItems,0)]">$INFO[Container(64).ListItem.VideoResolution,[COLOR 8CEDEDED]VERSION[/COLOR]  ,]$VAR[SiloFocusHdr]       [COLOR 8CEDEDED]AUDIO[/COLOR]  $VAR[SiloFocusAudio]</value>
+        <value condition="Control.HasFocus(61) | [Control.HasFocus(60) + Integer.IsGreater(Container(61).NumItems,0)]">$INFO[Container(61).ListItem.VideoResolution,[COLOR 8CEDEDED]VERSION[/COLOR]  ,]$VAR[SiloFocusHdr61]       [COLOR 8CEDEDED]AUDIO[/COLOR]  $VAR[SiloFocusAudio61]</value>
+        <value>$VAR[SiloInfoDirector,[COLOR 8CEDEDED]DIRECTOR[/COLOR]  ,       ]$VAR[SiloInfoVersion,[COLOR 8CEDEDED]VERSION[/COLOR]  ,       ]$VAR[SiloInfoAudio,[COLOR 8CEDEDED]AUDIO[/COLOR]  ,       ]$VAR[SiloInfoSubtitles,[COLOR 8CEDEDED]SUBTITLES[/COLOR]  ,]</value>
     </variable>
     <!-- The tech line's Audio and Subtitles: a track chosen with the Audio or
          Subtitles button (KodiConnectForSilo: silo.<kind>.now as just chosen on
@@ -1603,7 +1626,18 @@ VARIABLES = '''
         <value condition="Integer.IsEqual(Container(61).ListItem.AudioChannels,8)"> · 7.1</value>
         <value>$INFO[Container(61).ListItem.AudioChannels, · , ch]</value>
     </variable>
+    <!-- A film's or show's tagline, over its plot. The rails' and pills' episode has the plot's place whole. -->
+    <variable name="SiloDetailTagline">
+        <value condition="!String.IsEmpty(ListItem.Tagline)">$INFO[ListItem.Tagline]</value>
+        <value>$INFO[ListItem.Art(silotagline)]</value>
+    </variable>
+    <!-- Its director moves beside the formats, first (a long line cuts the subtitles' end): the tagline takes the
+         credit's line. -->
+    <variable name="SiloInfoDirector">
+        <value condition="%(tagline)s">$INFO[ListItem.Director]</value>
+    </variable>
     <variable name="SiloDetailCredit">
+        <value condition="%(has_tagline)s"></value>
         <value condition="!String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.Property(silo.cast))">Starring $INFO[ListItem.Property(silo.cast)]</value>
         <value condition="!String.IsEmpty(ListItem.Director)">Directed by $INFO[ListItem.Director]</value>
         <value condition="!String.IsEmpty(ListItem.Property(silo.cast))">Starring $INFO[ListItem.Property(silo.cast)]</value>
@@ -1743,6 +1777,22 @@ IMDB_MARK, TMDB_MARK = rating_mark('IMDb'), rating_mark('TMDB')
 ON_RAILS = 'Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65)'
 
 
+# The tagline shows: the title has one, and the page isn't on the rails or pills, which show their episode's facts.
+HAS_TAGLINE = '!String.IsEqual(ListItem.DBType,episode) + ![%s] + %s' % (ON_RAILS, has_tagline('ListItem'))
+
+
+def lengths():
+    """How long the page's title and its rails' focused episodes run, and when each would end if played now (Kodi's own:
+    from where it was left). A missing or upcoming episode has no file to play."""
+    out = ''
+    for suffix, item in (('', 'ListItem'), ('61', 'Container(61).ListItem'), ('64', 'Container(64).ListItem')):
+        out += length_variable('SiloLength' + suffix, item)
+        out += ('    <variable name="SiloEnds%s">\n        <value condition="!String.IsEmpty(%s.Duration) + '
+                'String.IsEmpty(%s.Property(silo.gap))">$INFO[%s.EndTimeResume]</value>\n    </variable>\n'
+                % (suffix, item, item, item))
+    return out
+
+
 def rt_marks():
     """Rotten Tomatoes' critics' mark after TMDB's: the Fresh tomato (60%
     and up) or Rotten splat, then the percentage. KodiConnectForSilo's property
@@ -1859,7 +1909,9 @@ def add_variables():
     end = '    <!-- end Silo Skyline detail -->'
     assert VARIABLES.count(end) == 1
     write_section(os.path.join(ROOT, 'xml', 'Variables.xml'), '<!-- Silo Skyline detail (tools/build_info.py) -->', '<!-- end Silo Skyline detail -->',
-                  split_ratings(VARIABLES.replace('%(first_labels)s', first_labels()).replace(end, folder_variables() + end))[0], '</includes>')
+                  split_ratings(VARIABLES.replace('%(first_labels)s', first_labels())
+                                .replace('%(lengths)s', lengths()).replace('%(has_tagline)s', HAS_TAGLINE)
+                                .replace('%(tagline)s', has_tagline('ListItem')).replace(end, folder_variables() + end))[0], '</includes>')
 
 
 JUMP = 'Window(movieinformation).Property(silo.jump)'          # the season pills are on the page's season

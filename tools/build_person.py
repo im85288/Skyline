@@ -29,8 +29,8 @@ LIFT = FILMOGRAPHY_TOP - 50
 BIO = 'A6EDEDED'                # the biography: grey, as Silo's
 FILTERS = (('', 'All'), ('movie', 'Movies'), ('series', 'Shows'), ('missing', 'Not on server'))
 MISSING = 'String.IsEqual(%s,missing)' % KIND
-# Not on server: from TMDb Helper, by the person's TMDB id (KodiConnectForSilo's credits.py).
-CAN_LIST_MISSING = 'System.HasAddon(plugin.video.themoviedb.helper) + !String.IsEmpty(%s)' % (PERSON % 'tmdb')
+# Not on server: from TMDB, by the person's id there. KodiConnectForSilo says whether it can list them (credits.py).
+CAN_LIST_MISSING = '!String.IsEmpty(%s)' % (PERSON % 'missing')
 
 
 def chip(fact):
