@@ -114,10 +114,9 @@
 				<visible>Container(9000).HasFocus(2)</visible>
 				<control type="button" id="782">
 					<label>Customise menu</label>
-					<label2>Menu items, rows and sub-menus</label2>
+					<label2>Tabs, and items of your own</label2>
 					<include>DefaultSettingButton</include>
-					<onclick>RunScript(script.skinshortcuts,type=manage&amp;group=mainmenu)</onclick>
-					<visible>System.HasAddon(script.skinshortcuts)</visible>
+					<onclick>ActivateWindow(1174)</onclick>
 				</control>
 				<control type="button" id="794">
 					<label>Top 10 rows</label>
@@ -126,29 +125,8 @@
 					<onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=top10)</onclick>
 					<visible>System.HasAddon(plugin.video.kodiconnectforsilo)</visible>
 				</control>
-				<control type="radiobutton" id="772">
-					<label>Recents tab</label>
-					<include>DefaultSettingButton</include>
-					<selected>!Skin.HasSetting(SkylineHideRecentsTab)</selected>
-					<onclick>Skin.ToggleSetting(SkylineHideRecentsTab)</onclick>
-					<visible>!String.IsEmpty(Window(Home).Property(silo.recents.1.path))</visible>
-				</control>
-				<control type="radiobutton" id="780">
-					<label>Requests tab</label>
-					<include>DefaultSettingButton</include>
-					<selected>!Skin.HasSetting(SkylineHideRequestsTab)</selected>
-					<onclick>Skin.ToggleSetting(SkylineHideRequestsTab)</onclick>
-					<visible>System.HasAddon(plugin.video.kodiconnectforsilo)</visible>
-				</control>
-				<control type="radiobutton" id="781">
-					<label>TV tab</label>
-					<include>DefaultSettingButton</include>
-					<selected>!Skin.HasSetting(SkylineHideTvTab)</selected>
-					<onclick>Skin.ToggleSetting(SkylineHideTvTab)</onclick>
-					<visible>PVR.HasTVChannels</visible>
-				</control>
 				<control type="button" id="773">
-					<label>- My teams</label>
+					<label>TV page: my teams</label>
 					<label2>$INFO[Skin.String(SkylineTvTeams)]</label2>
 					<include>DefaultSettingButton</include>
 					<onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=skin_choice&amp;name=tv_teams)</onclick>
@@ -156,19 +134,12 @@
 					<visible>PVR.HasTVChannels + System.HasAddon(plugin.video.kodiconnectforsilo)</visible>
 				</control>
 				<control type="button" id="774">
-					<label>- Plays on opening</label>
+					<label>TV page: plays on opening</label>
 					<label2>$VAR[SkylineTvAutoplay]</label2>
 					<include>DefaultSettingButton</include>
 					<onclick>Skin.SelectBool(31900,31901|SkylineTvAutoplayLast,31902|SkylineTvAutoplayWatch,31903|SkylineTvAutoplayOff)</onclick>
 					<enable>!Skin.HasSetting(SkylineHideTvTab)</enable>
 					<visible>PVR.HasTVChannels + System.HasAddon(plugin.video.kodiconnectforsilo)</visible>
-				</control>
-				<control type="radiobutton" id="775">
-					<label>YouTube tab</label>
-					<include>DefaultSettingButton</include>
-					<selected>!Skin.HasSetting(SkylineHideYouTubeTab)</selected>
-					<onclick>Skin.ToggleSetting(SkylineHideYouTubeTab)</onclick>
-					<visible>System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)</visible>
 				</control>
 				<control type="radiobutton" id="786">
 					<label>Episode pictures on Home</label>

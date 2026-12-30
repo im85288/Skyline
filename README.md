@@ -52,14 +52,21 @@ Community project: not made or endorsed by the Silo team.
 
 ## Your own menu items
 
-With [Skin Shortcuts](https://github.com/MikeSiLVO/script.skinshortcuts) installed, **Settings -> Customise
-menu** adds up to two items of your own to the menu bar (what fits beside the Silo tabs; a long name ends in
-"..."): any add-on, library node, playlist or other shortcut, renamed and in your order. Give an item up to six
-widgets and it opens them as rows on its own page, like Home's; an item without widgets runs its action. Up on
-an item with a submenu opens it in the bar's place, as on Movies and Shows.
+**Settings -> Interface -> Skin -> Configure skin -> Home -> Customise menu** shows Home's bar as it will look, and
+changes it: which of Skyline's tabs it has (Recents, Requests, TV, YouTube), and up to two items of your own beside
+them, each shown by its name or by an icon. While every tab is in the bar a long name is cut short; two icons fit.
 
-It works on Kodi 21 and 22, each with the Skin Shortcuts from its own repository. Kodi 22's is a new version that
-can't read a menu made with the old one, so after moving to Kodi 22 add your items again.
+- **What an item opens:** a page of Kodi's, an add-on or any folder in it, a playlist, a channel, a favourite, a
+  setting. Rename it, move it, hide it or delete it with the arrows and switches on the page.
+- **Rows:** give an item up to six and it opens them as a page of its own, like Home's. Each row's cards are posters,
+  wide or square, or chosen for you.
+- **A submenu:** Up on the item opens it in the bar's place, as on Movies and Shows.
+- **From anywhere in Kodi:** hold OK on a folder or an add-on and choose **Add to Skyline's menu**: as an item, a row
+  or a submenu entry. Hold OK on an item in the bar to change it.
+
+Changes show at once. KodiConnectForSilo keeps the menu, the same one for Kodi 21 and 22, and brings over the menu you
+made with the Skin Shortcuts add-on the first time it starts. Skyline no longer uses that add-on: uninstall it unless
+another skin needs it.
 
 ## Colours
 
@@ -76,10 +83,9 @@ Each setting explains itself in the line under the tab's name when it has focus.
 - **Look:** Colours; Recommended add-ons (Up Next, YouTube and more, with what each adds); Use slide animations;
   Clock; Silo screensaver (KodiConnectForSilo's backdrops as Kodi's screensaver, in one press), its
   Clear logo and the delay before it starts; Sharp pictures for 4K menus; Reset Skyline's options.
-- **Home:** Customise menu (Skin Shortcuts: menu items, their rows and sub-menus); **Top 10 rows**, which
-  opens KodiConnectForSilo's choice of Home rows to number; the Recents, Requests and TV tabs (with Live TV's sport
-  groups and My teams); Episode pictures on Home
-  (an episode's own picture instead of its show's artwork).
+- **Home:** Customise menu (the bar's tabs and your own items, above); **Top 10 rows**, which opens
+  KodiConnectForSilo's choice of Home rows to number; Episode pictures on Home (an episode's own picture instead of
+  its show's artwork); the TV page's teams, and whether it plays on opening.
 - **Titles:** IMDb, TMDB and Rotten Tomatoes ratings, each shown or hidden everywhere (all on by default);
   Dolby Vision profile on badges (DOLBY VISION 7.6, on by default); Theme music on show pages and its volume; Hide spoilers for
   unwatched episodes (Kodi's own setting, switched through KodiConnectForSilo).
@@ -121,11 +127,12 @@ python3 tools/build_all.py
 - `build_showcase.py`, `build_options.py`, `build_upnext.py`: the player's styles, its Options sheet and Up
   Next's windows.
 - `build_tv.py`: Live TV's guide and programme information.
-- `build_shortcuts.py`: the menu editor for your own menu items. Skin Shortcuts writes
-  `xml/script-skinshortcuts-includes.xml` on the device, over the placeholder here.
+- `build_menu.py`: the Customise menu page (`xml/Custom_1174_SiloMenu.xml`); KodiConnectForSilo's `menu.py` keeps
+  the menu and publishes it as Home's properties.
 - `build_colours.py` runs last: it turns the colours a theme changes into the names `colors/defaults.xml`,
   `Zephyr.xml` and `OLED.xml` define.
-- `make_textures.py` draws the masks, focus rings, pills and badges in `media/silo/`.
+- `make_textures.py` draws the masks, focus rings, pills and badges in `media/silo/`; `make_bar_icons.py` the icons an
+  item of your own can have.
 
 Kodi reads a `$VAR` in a list's content path only once, when the window opens, so content paths stay `$INFO`;
 and it keeps a list item's layout once picked, so marks follow item properties, not layouts. Check changes

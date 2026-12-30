@@ -24,7 +24,7 @@ import xml.etree.ElementTree as ElementTree
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
-BUILDERS = ('build_home', 'build_info', 'build_browse', 'build_search', 'build_upnext', 'build_shortcuts',
+BUILDERS = ('build_home', 'build_info', 'build_browse', 'build_search', 'build_upnext', 'build_menu',
             'build_options', 'build_glass', 'build_frame', 'build_working', 'build_library', 'build_person', 'build_favourites', 'build_tv', 'build_hub', 'build_sports', 'build_requests', 'build_showcase', 'build_addons', 'build_playback', 'build_coreelec', 'build_youtube', 'build_cameras', 'build_multiview', 'build_house', 'build_catchmeup', 'build_credits',
             'build_colours', 'scroll_gaps', 'list_ends', 'tidy_conditions')
 

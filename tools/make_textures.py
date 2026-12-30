@@ -622,6 +622,9 @@ if __name__ == '__main__':
     focus_ring('pill_ring.png', 96, 96, 48, 4)
     # Silo's season pills: a 2 px outline at the pills' own size, border="28".
     focus_ring('season_ring.png', 56, 56, 28, 2)
+    # The Customise menu page's chips (build_menu.py), 40 high: the outline and, with focus, the filled one. border="20".
+    focus_ring('chip_ring.png', 44, 40, 20, 2)
+    card_mask('chip.png', 44, 40, 20)
     pill()
     pills()
     switches()

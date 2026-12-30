@@ -22,7 +22,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import (BACKGROUND, CLOCK_W, CLOCK_X, PAGE_CLOCK_Y, ROOT, SAFE_X, TEXT, TEXT_DIM, YOUTUBE_TV,  # noqa: E402
+from skyline_common import (BACKGROUND, CLOCK_W, CLOCK_X, PAGE_CLOCK_Y, ROOT, SAFE_X, TEXT, TEXT_DIM,  # noqa: E402
                             empty_message)
 
 CARD = 'F21C1F24'
@@ -662,7 +662,7 @@ def skin_settings(text):
 # top bar), touch mode (Skyline's windows are for remotes), media flags,
 # rating circles and auto-scrolling (Estuary's music and add-on views only),
 # and the profile label (Skyline shows the avatar). Estuary's Main menu items
-# (Skyline's menu is Skin Shortcuts') and Artwork (Estuary's backgrounds) tabs
+# (Skyline's bar has its own page, build_menu.py) and Artwork (Estuary's backgrounds) tabs
 # are replaced whole by Skyline's Home and Titles.
 UNUSED_OPTIONS = (702, 703, 704, 705, 706, 707)
 # (category item, its grouplist, its name): Estuary's four tabs, renamed.
@@ -713,33 +713,21 @@ LOOK_SETTINGS = (
     # Every Skyline option back to its default, after a question (KodiConnectForSilo asks it).
     + setting('button', 770, "Reset Skyline's options", 'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=skin_reset)',
               visible=SILO))
-# Home: its menu (Skin Shortcuts; it was in Kodi's Settings screen), the
-# numbered rows and the bar's tabs, each offered only where it can show:
-# hiding a tab gives its room to the custom items.
+# Home: the page for its bar (build_menu.py: the tabs to show, and the viewer's own items), the numbered rows and
+# the TV page's own options.
 HOME_SETTINGS = (
-    setting('button', 782, 'Customise menu', 'RunScript(script.skinshortcuts,type=manage&amp;group=mainmenu)',
-            label2='Menu items, rows and sub-menus', visible='System.HasAddon(script.skinshortcuts)')
+    setting('button', 782, 'Customise menu', 'ActivateWindow(1174)', label2='Tabs, and items of your own')
     + setting('button', 794, 'Top 10 rows', 'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=top10)',
               label2='Numbered Home rows', visible=SILO)
-    # Recents shows once KodiConnectForSilo has the page (build_home.py RECENTS_SHOWN).
-    + setting('radiobutton', 772, 'Recents tab', 'Skin.ToggleSetting(SkylineHideRecentsTab)',
-              selected='!Skin.HasSetting(SkylineHideRecentsTab)',
-              visible='!String.IsEmpty(Window(Home).Property(silo.recents.1.path))')
-    + setting('radiobutton', 780, 'Requests tab', 'Skin.ToggleSetting(SkylineHideRequestsTab)',
-              selected='!Skin.HasSetting(SkylineHideRequestsTab)', visible=SILO)
-    + setting('radiobutton', 781, 'TV tab', 'Skin.ToggleSetting(SkylineHideTvTab)',
-              selected='!Skin.HasSetting(SkylineHideTvTab)', visible='PVR.HasTVChannels')
-    + setting('button', 773, '- My teams', SILO_CHOICE % 'tv_teams', label2='$INFO[Skin.String(SkylineTvTeams)]',
+    + setting('button', 773, 'TV page: my teams', SILO_CHOICE % 'tv_teams', label2='$INFO[Skin.String(SkylineTvTeams)]',
               enable='!Skin.HasSetting(SkylineHideTvTab)', visible=TV)
     # As Sky's "Default to live TV": what the TV tab plays as it opens.
-    + setting('button', 774, '- Plays on opening',
+    + setting('button', 774, 'TV page: plays on opening',
               # Kodi reads SelectBool's heading and labels as string ids (text
               # became string 0, "Programs"): Skyline's strings 31900-31903.
               'Skin.SelectBool(31900,31901|SkylineTvAutoplayLast,'
               '31902|SkylineTvAutoplayWatch,31903|SkylineTvAutoplayOff)',
               label2='$VAR[SkylineTvAutoplay]', enable='!Skin.HasSetting(SkylineHideTvTab)', visible=TV)
-    + setting('radiobutton', 775, 'YouTube tab', 'Skin.ToggleSetting(SkylineHideYouTubeTab)',
-              selected='!Skin.HasSetting(SkylineHideYouTubeTab)', visible=YOUTUBE_TV)
     + setting('radiobutton', 786, 'Episode pictures on Home', 'Skin.ToggleSetting(SkylineEpisodeStills)',
               selected='Skin.HasSetting(SkylineEpisodeStills)', visible=SILO))
 # Titles: what a film's or show's badges and ratings say, and its page's theme tune.
@@ -777,10 +765,8 @@ SETTING_HELP = (
     (784, "Show each title's logo over its backdrop in the screensaver. Off: the backdrops alone."),
     (787, "With 4K menus, Kodi keeps posters and backgrounds smaller than it draws them, so they look soft. "
           "Raises the sizes (or puts them back). Kodi restarts to use them."),
-    (782, "Choose Home's menu items, the rows each one shows and their sub-menus."),
+    (782, "Which tabs Home's bar shows, and items of your own beside them: what each opens, its rows and its submenu."),
     (794, 'Choose which Home rows show big numbers beside their first ten posters, as a chart does.'),
-    (780, "Show the Requests tab in Home's bar, to find and request movies and shows through Silo."),
-    (781, "Show the TV tab in Home's bar, with live channels and the guide."),
     (773, "Teams whose matches the TV tab's My teams row looks for, in any group. Several: separate them with commas."),
     (774, "What the TV tab plays behind its rows as it opens: the last channel you watched, nothing until Watch has focus, or nothing at all (a channel then plays only when you choose one)."),
     (786, "Episodes in the rows on Home, Movies and Shows, such as Continue Watching, show their own picture instead of their show's artwork."),
@@ -796,7 +782,7 @@ SETTING_HELP = (
     (624, "How many seconds the player's controls stay up before they hide."),
     (625, "After a pause of more than a few seconds, a Silo title picks up this much earlier, so you don't lose the thread."),
 )
-TAB_HELP = ((1, 'Colours, movement and the screensaver.'), (2, 'What Home shows: its menu, numbered rows and tabs.'),
+TAB_HELP = ((1, 'Colours, movement and the screensaver.'), (2, 'What Home shows: its bar, its numbered rows and the TV page.'),
             (3, 'What badges, ratings and plots show for each movie and show.'), (4, 'How the player looks while you watch.'))
 
 
@@ -1578,7 +1564,6 @@ RECOMMENDED = [
      'github.com/im85288/KodiConnectForSilo/releases'),
     ('service.upnext', 'Up Next', 'The next episode prompt, and Skip intro and Skip recap', ''),
     ('plugin.video.youtube', 'YouTube', 'Trailers (sign in to it for smooth playback)', ''),
-    ('script.skinshortcuts', 'Skin Shortcuts', 'Your own items in the menu bar, with widgets', ''),
     ('inputstream.adaptive', 'InputStream Adaptive', 'Streams Silo transcodes, and YouTube\'s', ''),
 ]
 ADDONS_WINDOW = 1192

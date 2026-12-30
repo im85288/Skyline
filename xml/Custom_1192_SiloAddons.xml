@@ -137,17 +137,8 @@
 					<onclick condition="System.AddonIsEnabled(plugin.video.youtube)">Addon.OpenSettings(plugin.video.youtube)</onclick>
 				</item>
 				<item>
-					<label>Skin Shortcuts</label>
-					<label2>$VAR[SkylineAddonState3]</label2>
-					<icon>$INFO[System.AddonIcon(script.skinshortcuts)]</icon>
-					<property name="about">Your own items in the menu bar, with widgets</property>
-					<onclick condition="!System.HasAddon(script.skinshortcuts)">InstallAddon(script.skinshortcuts)</onclick>
-					<onclick condition="System.HasAddon(script.skinshortcuts) + !System.AddonIsEnabled(script.skinshortcuts)">EnableAddon(script.skinshortcuts)</onclick>
-					<onclick condition="System.AddonIsEnabled(script.skinshortcuts)">Addon.OpenSettings(script.skinshortcuts)</onclick>
-				</item>
-				<item>
 					<label>InputStream Adaptive</label>
-					<label2>$VAR[SkylineAddonState4]</label2>
+					<label2>$VAR[SkylineAddonState3]</label2>
 					<icon>$INFO[System.AddonIcon(inputstream.adaptive)]</icon>
 					<property name="about">Streams Silo transcodes, and YouTube's</property>
 					<onclick condition="!System.HasAddon(inputstream.adaptive)">InstallAddon(inputstream.adaptive)</onclick>

@@ -214,7 +214,17 @@
 			<height>72</height>
 			<texture>$VAR[InfoWallThumbVar]</texture>
 			<aspectratio>keep</aspectratio>
-			<visible>!String.IsEmpty(ListItem.Icon) + !ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer)</visible>
+			<visible>!String.IsEmpty(ListItem.Icon) + !ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer) + ![[String.StartsWith(ListItem.Icon,Default) | String.StartsWith(ListItem.Icon,icons/) | String.StartsWith(ListItem.Icon,silo/)] + !String.StartsWith(ListItem.Icon,DefaultVideo.png)]</visible>
+		</control>
+		<!-- Kodi's and Skyline's own white symbols: in the text's colour, so dark on the focused row. -->
+		<control type="image">
+			<left>24</left>
+			<top>24</top>
+			<width>56</width>
+			<height>56</height>
+			<texture colordiffuse="$PARAM[title_color]">$INFO[ListItem.Icon]</texture>
+			<aspectratio>keep</aspectratio>
+			<visible>[String.StartsWith(ListItem.Icon,Default) | String.StartsWith(ListItem.Icon,icons/) | String.StartsWith(ListItem.Icon,silo/)] + !String.StartsWith(ListItem.Icon,DefaultVideo.png)</visible>
 		</control>
 		<control type="image">
 			<left>28</left>
@@ -305,6 +315,22 @@
 				<textcolor>$PARAM[title_color]</textcolor>
 				<selectedcolor>$PARAM[selected_color]</selectedcolor>
 				<label>$INFO[ListItem.Label]</label>
+				<visible>![String.IsEmpty(ListItem.Label2) | String.IsEqual(ListItem.Label2,folder)]</visible>
+			</control>
+			<!-- With nothing under it, in the middle of its row. -->
+			<control type="label">
+				<left>0</left>
+				<top>32</top>
+				<width>$PARAM[width]</width>
+				<height>40</height>
+				<font>silo_meta</font>
+				<aligny>center</aligny>
+				<scroll>$PARAM[scroll]</scroll>
+				<scrollsuffix>     ·     </scrollsuffix>
+				<textcolor>$PARAM[title_color]</textcolor>
+				<selectedcolor>$PARAM[selected_color]</selectedcolor>
+				<label>$INFO[ListItem.Label]</label>
+				<visible>String.IsEmpty(ListItem.Label2) | String.IsEqual(ListItem.Label2,folder)</visible>
 			</control>
 			<control type="label">
 				<left>0</left>

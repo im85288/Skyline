@@ -104,18 +104,13 @@
 		<value>Not installed  ·  OK installs</value>
 	</variable>
 	<variable name="SkylineAddonState3">
-		<value condition="System.AddonIsEnabled(script.skinshortcuts)">Installed  ·  OK for settings</value>
-		<value condition="System.HasAddon(script.skinshortcuts)">Turned off  ·  OK turns it on</value>
-		<value>Not installed  ·  OK installs</value>
-	</variable>
-	<variable name="SkylineAddonState4">
 		<value condition="System.AddonIsEnabled(inputstream.adaptive)">Installed  ·  OK for settings</value>
 		<value condition="System.HasAddon(inputstream.adaptive)">Turned off  ·  OK turns it on</value>
 		<value>Not installed  ·  OK installs</value>
 	</variable>
 	<variable name="SkylineAddonsMissing">
-		<value condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + System.AddonIsEnabled(service.upnext) + System.AddonIsEnabled(plugin.video.youtube) + System.AddonIsEnabled(script.skinshortcuts) + System.AddonIsEnabled(inputstream.adaptive)">All installed</value>
-		<value>Missing$VAR[SkylineAddonMissing0, · ,]$VAR[SkylineAddonMissing1, · ,]$VAR[SkylineAddonMissing2, · ,]$VAR[SkylineAddonMissing3, · ,]$VAR[SkylineAddonMissing4, · ,]</value>
+		<value condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + System.AddonIsEnabled(service.upnext) + System.AddonIsEnabled(plugin.video.youtube) + System.AddonIsEnabled(inputstream.adaptive)">All installed</value>
+		<value>Missing$VAR[SkylineAddonMissing0, · ,]$VAR[SkylineAddonMissing1, · ,]$VAR[SkylineAddonMissing2, · ,]$VAR[SkylineAddonMissing3, · ,]</value>
 	</variable>
 	<variable name="SkylineAddonMissing0">
 		<value condition="!System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">KodiConnectForSilo</value>
@@ -127,9 +122,6 @@
 		<value condition="!System.AddonIsEnabled(plugin.video.youtube)">YouTube</value>
 	</variable>
 	<variable name="SkylineAddonMissing3">
-		<value condition="!System.AddonIsEnabled(script.skinshortcuts)">Skin Shortcuts</value>
-	</variable>
-	<variable name="SkylineAddonMissing4">
 		<value condition="!System.AddonIsEnabled(inputstream.adaptive)">InputStream Adaptive</value>
 	</variable>
 	<!-- How large Kodi draws its menus, beside Sharp pictures for 4K menus. -->

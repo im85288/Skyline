@@ -259,10 +259,8 @@
 		<value condition="Control.HasFocus(783)">Use KodiConnectForSilo's screensaver: your movies' and shows' backdrops, one after another. Off: the one you had before.</value>
 		<value condition="Control.HasFocus(784)">Show each title's logo over its backdrop in the screensaver. Off: the backdrops alone.</value>
 		<value condition="Control.HasFocus(787)">With 4K menus, Kodi keeps posters and backgrounds smaller than it draws them, so they look soft. Raises the sizes (or puts them back). Kodi restarts to use them.</value>
-		<value condition="Control.HasFocus(782)">Choose Home's menu items, the rows each one shows and their sub-menus.</value>
+		<value condition="Control.HasFocus(782)">Which tabs Home's bar shows, and items of your own beside them: what each opens, its rows and its submenu.</value>
 		<value condition="Control.HasFocus(794)">Choose which Home rows show big numbers beside their first ten posters, as a chart does.</value>
-		<value condition="Control.HasFocus(780)">Show the Requests tab in Home's bar, to find and request movies and shows through Silo.</value>
-		<value condition="Control.HasFocus(781)">Show the TV tab in Home's bar, with live channels and the guide.</value>
 		<value condition="Control.HasFocus(773)">Teams whose matches the TV tab's My teams row looks for, in any group. Several: separate them with commas.</value>
 		<value condition="Control.HasFocus(774)">What the TV tab plays behind its rows as it opens: the last channel you watched, nothing until Watch has focus, or nothing at all (a channel then plays only when you choose one).</value>
 		<value condition="Control.HasFocus(786)">Episodes in the rows on Home, Movies and Shows, such as Continue Watching, show their own picture instead of their show's artwork.</value>
@@ -278,7 +276,7 @@
 		<value condition="Control.HasFocus(624)">How many seconds the player's controls stay up before they hide.</value>
 		<value condition="Control.HasFocus(625)">After a pause of more than a few seconds, a Silo title picks up this much earlier, so you don't lose the thread.</value>
 		<value condition="Container(9000).HasFocus(1)">Colours, movement and the screensaver.</value>
-		<value condition="Container(9000).HasFocus(2)">What Home shows: its menu, numbered rows and tabs.</value>
+		<value condition="Container(9000).HasFocus(2)">What Home shows: its bar, its numbered rows and the TV page.</value>
 		<value condition="Container(9000).HasFocus(3)">What badges, ratings and plots show for each movie and show.</value>
 		<value condition="Container(9000).HasFocus(4)">How the player looks while you watch.</value>
 	</variable>
@@ -710,9 +708,17 @@
         <value condition="!String.StartsWith(ListItem.Art(icon),Default)">$INFO[ListItem.Art(icon)]</value>
         <value>$INFO[ListItem.Art(fanart)]</value>
     </variable>
+    <variable name="SiloCustomName9031">
+        <value condition="String.Contains(Window(Home).Property(silo.pages),requests) + !Skin.HasSetting(SkylineHideRequestsTab) + System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.) + !Skin.HasSetting(SkylineHideYouTubeTab) + !String.IsEmpty(Window(Home).Property(silokodi.menu.1.short))">$INFO[Window(Home).Property(silokodi.menu.1.short)]</value>
+        <value>$INFO[Window(Home).Property(silokodi.menu.1.name)]</value>
+    </variable>
     <variable name="SiloCustomTab9031">
         <value condition="String.IsEqual(Window(Home).Property(silo.page),custom) + String.IsEqual(Window(Home).Property(silo.custom.button),9031)">40FFFFFF</value>
         <value>00FFFFFF</value>
+    </variable>
+    <variable name="SiloCustomName9032">
+        <value condition="String.Contains(Window(Home).Property(silo.pages),requests) + !Skin.HasSetting(SkylineHideRequestsTab) + System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.) + !Skin.HasSetting(SkylineHideYouTubeTab) + !String.IsEmpty(Window(Home).Property(silokodi.menu.2.short))">$INFO[Window(Home).Property(silokodi.menu.2.short)]</value>
+        <value>$INFO[Window(Home).Property(silokodi.menu.2.name)]</value>
     </variable>
     <variable name="SiloCustomTab9032">
         <value condition="String.IsEqual(Window(Home).Property(silo.page),custom) + String.IsEqual(Window(Home).Property(silo.custom.button),9032)">40FFFFFF</value>
@@ -11276,94 +11282,6 @@
         <value condition="Skin.HasSetting(SkylineSiloOSD) + !String.IsEmpty(Window.Property(tvshowtitle))">plugin://plugin.video.kodiconnectforsilo/?mode=widget&amp;section=continue_watching&amp;refresh=$INFO[Window(Home).Property(silokodi.library_updated)]&amp;exclude_show=$INFO[Window.Property(tvshowtitle)]</value>
     </variable>
     <!-- end Silo Up Next variables -->
-    <!-- Silo Skyline menu editor (tools/build_shortcuts.py) -->
-    <variable name="SiloShortcutDetail">
-        <value condition="String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)">Hidden$INFO[ListItem.Property(widgetName), · ,]$INFO[ListItem.Property(widgetLabel), · ,]</value>
-        <value condition="!String.IsEmpty(ListItem.Property(widgetPath))">$INFO[ListItem.Property(widgetName)]$INFO[ListItem.Property(widgetLabel)]$INFO[ListItem.Property(widgetName.2), · ,]$INFO[ListItem.Property(widgetLabel.2), · ,]$INFO[ListItem.Property(widgetName.3), · ,]$INFO[ListItem.Property(widgetLabel.3), · ,]</value>
-        <value condition="!String.IsEmpty(ListItem.Property(widgetPath.2))">$INFO[ListItem.Property(widgetName.2)]$INFO[ListItem.Property(widgetLabel.2)]$INFO[ListItem.Property(widgetName.3), · ,]$INFO[ListItem.Property(widgetLabel.3), · ,]</value>
-        <value condition="!String.IsEmpty(ListItem.Property(widgetPath.3))">$INFO[ListItem.Property(widgetName.3)]$INFO[ListItem.Property(widgetLabel.3)]</value>
-        <!-- Version 3 says what the item runs, 2 what kind of thing it is. -->
-        <value condition="String.IsEmpty(ListItem.Label2) | String.IsEqual(ListItem.Property(action),noop)">Choose what it opens</value>
-        <value condition="!String.IsEmpty(ListItem.Property(action))">$INFO[ListItem.Property(path)]</value>
-        <value>$INFO[ListItem.Label2]</value>
-    </variable>
-    <!-- What OK on the item runs: in version 3 path is only the address in it. -->
-    <variable name="SiloShortcutAction">
-        <value condition="String.IsEqual(Container(211).ListItem.Property(action),noop)">None</value>
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(action))">$INFO[Container(211).ListItem.Property(action)]</value>
-        <value>$INFO[Container(211).ListItem.Property(path)]</value>
-    </variable>
-    <variable name="SiloShortcutStatus">
-        <value condition="String.IsEqual(Container(211).ListItem.Property(skinshortcuts-disabled),True)">Hidden</value>
-        <value>Shown</value>
-    </variable>
-    <variable name="SiloShortcutIcon">
-        <value condition="String.IsEqual(Container(211).ListItem.Property(siloIcon),silo/menu_default.png)">List</value>
-        <value condition="String.IsEqual(Container(211).ListItem.Property(siloIcon),silo/menu_recommended.png)">Sparkle</value>
-        <value condition="String.IsEqual(Container(211).ListItem.Property(siloIcon),silo/menu_browse.png)">Grid</value>
-        <value condition="String.IsEqual(Container(211).ListItem.Property(siloIcon),silo/menu_collections.png)">Collection</value>
-        <value condition="String.IsEqual(Container(211).ListItem.Property(siloIcon),silo/play_circle.png)">Play</value>
-        <value condition="String.IsEqual(Container(211).ListItem.Property(siloIcon),icons/search.png)">Search</value>
-        <value condition="String.IsEqual(Container(211).ListItem.Property(siloIcon),icons/sidemenu/movies.png)">Movie</value>
-        <value condition="String.IsEqual(Container(211).ListItem.Property(siloIcon),icons/sidemenu/tv.png)">TV</value>
-        <value condition="String.IsEqual(Container(211).ListItem.Property(siloIcon),icons/sidemenu/favourites.png)">Star</value>
-        <value>Default</value>
-    </variable>
-    <variable name="SiloShortcutWidget1">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath))">$INFO[Container(211).ListItem.Property(widgetName)]$INFO[Container(211).ListItem.Property(widgetLabel)]</value>
-        <value>None</value>
-    </variable>
-    <variable name="SiloShortcutStyle1">
-        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle),poster)">Poster</value>
-        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle),landscape)">Landscape</value>
-        <value>Auto</value>
-    </variable>
-    <variable name="SiloShortcutWidget2">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath.2))">$INFO[Container(211).ListItem.Property(widgetName.2)]$INFO[Container(211).ListItem.Property(widgetLabel.2)]</value>
-        <value>None</value>
-    </variable>
-    <variable name="SiloShortcutStyle2">
-        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.2),poster)">Poster</value>
-        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.2),landscape)">Landscape</value>
-        <value>Auto</value>
-    </variable>
-    <variable name="SiloShortcutWidget3">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath.3))">$INFO[Container(211).ListItem.Property(widgetName.3)]$INFO[Container(211).ListItem.Property(widgetLabel.3)]</value>
-        <value>None</value>
-    </variable>
-    <variable name="SiloShortcutStyle3">
-        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.3),poster)">Poster</value>
-        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.3),landscape)">Landscape</value>
-        <value>Auto</value>
-    </variable>
-    <variable name="SiloShortcutWidget4">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath.4))">$INFO[Container(211).ListItem.Property(widgetName.4)]$INFO[Container(211).ListItem.Property(widgetLabel.4)]</value>
-        <value>None</value>
-    </variable>
-    <variable name="SiloShortcutStyle4">
-        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.4),poster)">Poster</value>
-        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.4),landscape)">Landscape</value>
-        <value>Auto</value>
-    </variable>
-    <variable name="SiloShortcutWidget5">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath.5))">$INFO[Container(211).ListItem.Property(widgetName.5)]$INFO[Container(211).ListItem.Property(widgetLabel.5)]</value>
-        <value>None</value>
-    </variable>
-    <variable name="SiloShortcutStyle5">
-        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.5),poster)">Poster</value>
-        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.5),landscape)">Landscape</value>
-        <value>Auto</value>
-    </variable>
-    <variable name="SiloShortcutWidget6">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetPath.6))">$INFO[Container(211).ListItem.Property(widgetName.6)]$INFO[Container(211).ListItem.Property(widgetLabel.6)]</value>
-        <value>None</value>
-    </variable>
-    <variable name="SiloShortcutStyle6">
-        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.6),poster)">Poster</value>
-        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.6),landscape)">Landscape</value>
-        <value>Auto</value>
-    </variable>
-    <!-- end Silo Skyline menu editor -->
 
     <!-- Silo Skyline options (tools/build_options.py) -->
     <variable name="SiloOptionsSubtitles">
@@ -12252,4 +12170,83 @@
         <value>silo/house/night.png</value>
     </variable>
     <!-- end Silo Skyline Home page -->
+    <!-- Silo Skyline menu editor (tools/build_menu.py) -->
+    <variable name="SiloMenuHelp">
+        <value condition="Container(11700).HasNext">The bar is too full, so it scrolls. An icon needs less room than a name. Hiding a tab helps too.</value>
+        <value condition="Control.HasFocus(11731)">What you were watching, your channels and the places you opened.</value>
+        <value condition="Control.HasFocus(11732)">Find and request movies and shows through Silo.</value>
+        <value condition="Control.HasFocus(11733)">Live channels, the guide and catch-up.</value>
+        <value condition="Control.HasFocus(11734)">Opens the YouTube add-on's own TV screen.</value>
+        <value condition="Control.HasFocus(11749)">A page, an add-on, a folder, a playlist, a channel: anything Kodi can open.</value>
+        <value condition="[Control.HasFocus(11741) | Control.HasFocus(11742)] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">OK changes it. Right moves it along the bar.</value>
+        <value condition="[Control.HasFocus(11741) | Control.HasFocus(11742)]">OK changes it.</value>
+        <value condition="[Control.HasFocus(11751) | Control.HasFocus(11752)]">OK moves it along the bar.</value>
+        <value condition="[Control.HasFocus(10501) | Control.HasFocus(20501)]">What OK on it opens. With rows of its own or a submenu, it opens those instead.</value>
+        <value condition="[Control.HasFocus(10502) | Control.HasFocus(20502)]">A longer name than the bar has room for ends in dots.</value>
+        <value condition="[Control.HasFocus(10503) | Control.HasFocus(20503)]">As its name, or as an icon: two icons fit beside every tab.</value>
+        <value condition="[Control.HasFocus(10504) | Control.HasFocus(20504)]">Off: it stays here with its rows and submenu, out of the bar.</value>
+        <value condition="[Control.HasFocus(10010) | Control.HasFocus(10020) | Control.HasFocus(10030) | Control.HasFocus(10040) | Control.HasFocus(10050) | Control.HasFocus(10060) | Control.HasFocus(20010) | Control.HasFocus(20020) | Control.HasFocus(20030) | Control.HasFocus(20040) | Control.HasFocus(20050) | Control.HasFocus(20060)]">OK gives it another name or something else to list. Right: how its cards look, its place, and taking it out.</value>
+        <value condition="[Control.HasFocus(10011) | Control.HasFocus(10021) | Control.HasFocus(10031) | Control.HasFocus(10041) | Control.HasFocus(10051) | Control.HasFocus(10061) | Control.HasFocus(20011) | Control.HasFocus(20021) | Control.HasFocus(20031) | Control.HasFocus(20041) | Control.HasFocus(20051) | Control.HasFocus(20061)]">OK changes how its cards look. Automatic: wide for episodes, posters for the rest.</value>
+        <value condition="[Control.HasFocus(10012) | Control.HasFocus(10013) | Control.HasFocus(10022) | Control.HasFocus(10023) | Control.HasFocus(10032) | Control.HasFocus(10033) | Control.HasFocus(10042) | Control.HasFocus(10043) | Control.HasFocus(10052) | Control.HasFocus(10053) | Control.HasFocus(10062) | Control.HasFocus(10063) | Control.HasFocus(11012) | Control.HasFocus(11013) | Control.HasFocus(11022) | Control.HasFocus(11023) | Control.HasFocus(11032) | Control.HasFocus(11033) | Control.HasFocus(11042) | Control.HasFocus(11043) | Control.HasFocus(11052) | Control.HasFocus(11053) | Control.HasFocus(11062) | Control.HasFocus(11063) | Control.HasFocus(11072) | Control.HasFocus(11073) | Control.HasFocus(11082) | Control.HasFocus(11083) | Control.HasFocus(20012) | Control.HasFocus(20013) | Control.HasFocus(20022) | Control.HasFocus(20023) | Control.HasFocus(20032) | Control.HasFocus(20033) | Control.HasFocus(20042) | Control.HasFocus(20043) | Control.HasFocus(20052) | Control.HasFocus(20053) | Control.HasFocus(20062) | Control.HasFocus(20063) | Control.HasFocus(21012) | Control.HasFocus(21013) | Control.HasFocus(21022) | Control.HasFocus(21023) | Control.HasFocus(21032) | Control.HasFocus(21033) | Control.HasFocus(21042) | Control.HasFocus(21043) | Control.HasFocus(21052) | Control.HasFocus(21053) | Control.HasFocus(21062) | Control.HasFocus(21063) | Control.HasFocus(21072) | Control.HasFocus(21073) | Control.HasFocus(21082) | Control.HasFocus(21083)]">OK moves it.</value>
+        <value condition="[Control.HasFocus(10014) | Control.HasFocus(10024) | Control.HasFocus(10034) | Control.HasFocus(10044) | Control.HasFocus(10054) | Control.HasFocus(10064) | Control.HasFocus(11014) | Control.HasFocus(11024) | Control.HasFocus(11034) | Control.HasFocus(11044) | Control.HasFocus(11054) | Control.HasFocus(11064) | Control.HasFocus(11074) | Control.HasFocus(11084) | Control.HasFocus(20014) | Control.HasFocus(20024) | Control.HasFocus(20034) | Control.HasFocus(20044) | Control.HasFocus(20054) | Control.HasFocus(20064) | Control.HasFocus(21014) | Control.HasFocus(21024) | Control.HasFocus(21034) | Control.HasFocus(21044) | Control.HasFocus(21054) | Control.HasFocus(21064) | Control.HasFocus(21074) | Control.HasFocus(21084)]">OK takes it out.</value>
+        <value condition="[Control.HasFocus(10090) | Control.HasFocus(20090)]">With rows, the item opens a page of its own, as Movies does.</value>
+        <value condition="[Control.HasFocus(10505) | Control.HasFocus(20505)]">What shows in place of the bar when you press Up on it.</value>
+        <value condition="[Control.HasFocus(10506) | Control.HasFocus(20506)]">Asks first. Its rows and submenu go with it.</value>
+        <value condition="[Control.HasFocus(11010) | Control.HasFocus(11020) | Control.HasFocus(11030) | Control.HasFocus(11040) | Control.HasFocus(11050) | Control.HasFocus(11060) | Control.HasFocus(11070) | Control.HasFocus(11080) | Control.HasFocus(21010) | Control.HasFocus(21020) | Control.HasFocus(21030) | Control.HasFocus(21040) | Control.HasFocus(21050) | Control.HasFocus(21060) | Control.HasFocus(21070) | Control.HasFocus(21080)]">OK gives it another name or something else to open. Back returns to the item.</value>
+        <value condition="[Control.HasFocus(11090) | Control.HasFocus(21090)]">Up to eight. Back returns to the item.</value>
+        <value>Home changes as you press.</value>
+    </variable>
+    <variable name="SiloMenuName1">
+        <value condition="[ControlGroup(11841).HasFocus() | ControlGroup(10999).HasFocus() | ControlGroup(11999).HasFocus()]">FF000000</value>
+        <value>EBEDEDED</value>
+    </variable>
+    <variable name="SiloMenuPill1">
+        <value condition="[ControlGroup(11841).HasFocus() | ControlGroup(10999).HasFocus() | ControlGroup(11999).HasFocus()]">FFEDEDED</value>
+        <value>00FFFFFF</value>
+    </variable>
+    <variable name="SiloMenuItem1">
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.menu.1.hidden))">Hidden</value>
+        <value condition="String.IsEqual(Window(Home).Property(silokodi.menu.1.rows),1)">1 row</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.menu.1.rows))">$INFO[Window(Home).Property(silokodi.menu.1.rows)] rows</value>
+        <value />
+    </variable>
+    <variable name="SiloMenuOpens1">
+        <value condition="String.IsEqual(Window(Home).Property(silokodi.menu.1.rows),1)">A page with its row</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.menu.1.rows))">A page with its $INFO[Window(Home).Property(silokodi.menu.1.rows)] rows</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.menu.1.entries))">Its submenu</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.menu.1.opens))">$INFO[Window(Home).Property(silokodi.menu.1.opens)]</value>
+        <value>Nothing yet</value>
+    </variable>
+    <variable name="SiloMenuEntries1">
+        <value condition="String.IsEqual(Window(Home).Property(silokodi.menu.1.entries),1)">1 entry</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.menu.1.entries))">$INFO[Window(Home).Property(silokodi.menu.1.entries)] entries</value>
+        <value>None</value>
+    </variable>
+    <variable name="SiloMenuName2">
+        <value condition="[ControlGroup(11842).HasFocus() | ControlGroup(20999).HasFocus() | ControlGroup(21999).HasFocus()]">FF000000</value>
+        <value>EBEDEDED</value>
+    </variable>
+    <variable name="SiloMenuPill2">
+        <value condition="[ControlGroup(11842).HasFocus() | ControlGroup(20999).HasFocus() | ControlGroup(21999).HasFocus()]">FFEDEDED</value>
+        <value>00FFFFFF</value>
+    </variable>
+    <variable name="SiloMenuItem2">
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.menu.2.hidden))">Hidden</value>
+        <value condition="String.IsEqual(Window(Home).Property(silokodi.menu.2.rows),1)">1 row</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.menu.2.rows))">$INFO[Window(Home).Property(silokodi.menu.2.rows)] rows</value>
+        <value />
+    </variable>
+    <variable name="SiloMenuOpens2">
+        <value condition="String.IsEqual(Window(Home).Property(silokodi.menu.2.rows),1)">A page with its row</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.menu.2.rows))">A page with its $INFO[Window(Home).Property(silokodi.menu.2.rows)] rows</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.menu.2.entries))">Its submenu</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.menu.2.opens))">$INFO[Window(Home).Property(silokodi.menu.2.opens)]</value>
+        <value>Nothing yet</value>
+    </variable>
+    <variable name="SiloMenuEntries2">
+        <value condition="String.IsEqual(Window(Home).Property(silokodi.menu.2.entries),1)">1 entry</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.menu.2.entries))">$INFO[Window(Home).Property(silokodi.menu.2.entries)] entries</value>
+        <value>None</value>
+    </variable>
+    <!-- end Silo Skyline menu editor -->
 </includes>
