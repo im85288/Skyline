@@ -3,8 +3,6 @@
 	<!-- Silo Skyline: the search page (1190) lays the keys out on its left, with the titles found beside them
 	     (tools/build_search.py); everywhere else they take the bottom of the screen. Kodi loads this window again
 	     when the one it needs isn't the one it has. -->
-	<include file="Includes_Keyboard.xml" />
-	<include file="Includes_SiloSearch.xml" />
 	<!-- Start on a letter (q), ready to type, not on OK. -->
 	<defaultcontrol always="true">120</defaultcontrol>
 	<!-- The words are the page's again only once they are taken (Right, OK, a phone's Done): Back leaves none. -->
