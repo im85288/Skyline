@@ -12123,9 +12123,13 @@
     <!-- end Silo Skyline browse -->
 
     <!-- Silo Skyline search (tools/build_search.py) -->
-    <variable name="SiloSearchPill">
-        <value condition="String.IsEmpty(Skin.String(silo.search))">Search movies and shows</value>
-        <value>$INFO[Skin.String(silo.search)]</value>
+    <variable name="SiloSearchMovies">
+        <value condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">$INFO[Window(Home).Property(silokodi.search.movies)]</value>
+        <value condition="!String.IsEmpty(Skin.String(silo.search))">videodb://movies/titles/?xsp=%7B%22type%22%3A%22movies%22%2C%22order%22%3A%7B%22method%22%3A%22sorttitle%22%2C%22direction%22%3A%22ascending%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(silo.search)]%22%5D%7D%5D%7D%7D</value>
+    </variable>
+    <variable name="SiloSearchShows">
+        <value condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">$INFO[Window(Home).Property(silokodi.search.shows)]</value>
+        <value condition="!String.IsEmpty(Skin.String(silo.search))">videodb://tvshows/titles/?xsp=%7B%22type%22%3A%22tvshows%22%2C%22order%22%3A%7B%22method%22%3A%22sorttitle%22%2C%22direction%22%3A%22ascending%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(silo.search)]%22%5D%7D%5D%7D%7D</value>
     </variable>
     <!-- end Silo Skyline search -->
     <!-- Silo Up Next variables (tools/build_upnext.py) -->

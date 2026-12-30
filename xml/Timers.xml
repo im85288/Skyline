@@ -735,4 +735,17 @@
         <onstop condition="Window.IsActive(videobookmarks)">SetFocus(11)</onstop>
     </timer>
     <!-- end Silo Skyline playback -->
+    <!-- Silo Skyline search (tools/build_search.py) -->
+    <timer>
+        <name>silo_search_rows</name>
+        <description>Focus the first title found once the search has answered (tools/build_search.py)</description>
+        <start reset="true">Window.IsActive(1190) + Control.HasFocus(110) + !String.IsEmpty(Skin.String(silo.search))</start>
+        <stop>!Control.HasFocus(110) | String.IsEqual(Window(Home).Property(silokodi.search.words),Skin.String(silo.search)) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(silo_search_rows),2)</stop>
+        <onstop condition="Control.HasFocus(110) + [!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">SetFocus(201)</onstop>
+        <onstop condition="Control.HasFocus(110) + [!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + ![!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">SetFocus(202)</onstop>
+        <onstop condition="Control.HasFocus(110) + !String.IsEmpty(Window(Home).Property(silokodi.search.sets)) + ![!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + ![!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">SetFocus(204)</onstop>
+        <onstop condition="Control.HasFocus(110) + !String.IsEmpty(Window(Home).Property(silokodi.search.requests)) + ![!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + ![!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + String.IsEmpty(Window(Home).Property(silokodi.search.sets))">SetFocus(203)</onstop>
+        <onstop condition="Control.HasFocus(110) + ![[!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] | [!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] | !String.IsEmpty(Window(Home).Property(silokodi.search.sets)) | !String.IsEmpty(Window(Home).Property(silokodi.search.requests))]">SetFocus(100)</onstop>
+    </timer>
+    <!-- end Silo Skyline search -->
 </timers>

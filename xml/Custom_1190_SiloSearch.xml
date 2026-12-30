@@ -7,9 +7,22 @@
          these pages cover the screen and there's no way back to it. Kodi saves
          where it stopped; the TV guide keeps Live TV playing in its preview. -->
     <onload condition="Player.HasVideo">PlayerControl(Stop)</onload>
-    <defaultcontrol always="true">100</defaultcontrol>
+    <!-- KodiConnectForSilo's finder.py follows the words for as long as the page is open. -->
+    <onload>NotifyAll(silokodi,search.open)</onload>
+    <!-- Opened from Home, a new search; come back to (a title played from here has ended), the same one. -->
+    <onload condition="[String.IsEmpty(Skin.String(silo.search)) | Window.Previous(home)]">Skin.Reset(silo.search)</onload>
+    <onload condition="[String.IsEmpty(Skin.String(silo.search)) | Window.Previous(home)]">ClearProperty(silokodi.search.words,home)</onload>
+    <onload condition="[String.IsEmpty(Skin.String(silo.search)) | Window.Previous(home)]">ClearProperty(silokodi.search.settled,home)</onload>
+    <onload condition="[String.IsEmpty(Skin.String(silo.search)) | Window.Previous(home)]">ClearProperty(silokodi.search.movies,home)</onload>
+    <onload condition="[String.IsEmpty(Skin.String(silo.search)) | Window.Previous(home)]">ClearProperty(silokodi.search.shows,home)</onload>
+    <onload condition="[String.IsEmpty(Skin.String(silo.search)) | Window.Previous(home)]">ClearProperty(silokodi.search.sets,home)</onload>
+    <onload condition="[String.IsEmpty(Skin.String(silo.search)) | Window.Previous(home)]">ClearProperty(silokodi.search.requests,home)</onload>
+    <onload condition="[String.IsEmpty(Skin.String(silo.search)) | Window.Previous(home)]">Skin.SetString(silo.search)</onload>
+    <onload>SetFocus(110)</onload>
+    <!-- Left for Home: opened from anywhere, the next search is a new one. -->
+    <onunload condition="Window.Next(home)">Skin.Reset(silo.search)</onunload>
+    <defaultcontrol always="true">111</defaultcontrol>
     <backgroundcolor>SkylineBackground</backgroundcolor>
-    <onload condition="String.IsEmpty(Skin.String(silo.search))">Skin.SetString(silo.search)</onload>
     <controls>
         <control type="image">
             <left>0</left><top>0</top><width>1920</width><height>1080</height>
@@ -23,7 +36,7 @@
             <width>1344</width><height>756</height>
             <aspectratio>stretch</aspectratio>
             <fadetime>240</fadetime>
-            <texture background="true" colordiffuse="40FFFFFF" diffuse="silo/hero_mask.png">$INFO[Container.ListItem.Art(fanart)]</texture>
+            <texture background="true" colordiffuse="40FFFFFF" diffuse="silo/hero_mask.png">$INFO[Container.ListItem.Property(home.art.fanart)]$INFO[Container.ListItem.Art(fanart)]</texture>
             <visible>!Container.Scrolling</visible>
             <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
             <animation effect="fade" start="0" end="100" time="320">Visible</animation>
@@ -33,24 +46,44 @@
             <param name="title">Search</param>
         </include>
 
-        <!-- The search words, in a pill that asks for them again. -->
+        <!-- Where the focus waits while the keys have it. -->
+        <control type="button" id="111">
+            <left>-10</left><width>1</width><height>1</height>
+            <texturefocus /><texturenofocus />
+        </control>
+        <!-- The keys have gone: into the first row, onto the words when they found nothing, or away
+             when there are none (Back on the keys). A phone sends its words and Done at once, before
+             the rows are there: the focus stays until they are (Timers.xml, silo_search_rows). -->
+        <control type="button" id="110">
+            <left>-10</left><width>1</width><height>1</height>
+            <texturefocus /><texturenofocus />
+            <onfocus condition="String.IsEmpty(Skin.String(silo.search))">Action(Back)</onfocus>
+            <onfocus condition="!String.IsEmpty(Skin.String(silo.search)) + [String.IsEqual(Window(Home).Property(silokodi.search.words),Skin.String(silo.search)) | !System.AddonIsEnabled(plugin.video.kodiconnectforsilo)] + [!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">SetFocus(201)</onfocus>
+            <onfocus condition="!String.IsEmpty(Skin.String(silo.search)) + [String.IsEqual(Window(Home).Property(silokodi.search.words),Skin.String(silo.search)) | !System.AddonIsEnabled(plugin.video.kodiconnectforsilo)] + [!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + ![!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">SetFocus(202)</onfocus>
+            <onfocus condition="!String.IsEmpty(Skin.String(silo.search)) + [String.IsEqual(Window(Home).Property(silokodi.search.words),Skin.String(silo.search)) | !System.AddonIsEnabled(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silokodi.search.sets)) + ![!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + ![!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">SetFocus(204)</onfocus>
+            <onfocus condition="!String.IsEmpty(Skin.String(silo.search)) + [String.IsEqual(Window(Home).Property(silokodi.search.words),Skin.String(silo.search)) | !System.AddonIsEnabled(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silokodi.search.requests)) + ![!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + ![!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + String.IsEmpty(Window(Home).Property(silokodi.search.sets))">SetFocus(203)</onfocus>
+            <onfocus condition="!String.IsEmpty(Skin.String(silo.search)) + [String.IsEqual(Window(Home).Property(silokodi.search.words),Skin.String(silo.search)) | !System.AddonIsEnabled(plugin.video.kodiconnectforsilo)] + ![[!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] | [!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] | !String.IsEmpty(Window(Home).Property(silokodi.search.sets)) | !String.IsEmpty(Window(Home).Property(silokodi.search.requests))]">SetFocus(100)</onfocus>
+        </control>
+
+        <!-- The words, with the keys away: OK brings those back. -->
         <control type="group">
             <left>88</left><top>158</top>
+            <visible>!Window.IsActive(virtualkeyboard) + !String.IsEmpty(Skin.String(silo.search))</visible>
             <control type="button" id="100">
-                <width>900</width><height>64</height>
+                <width>640</width><height>64</height>
                 <label />
                 <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                 <texturenofocus border="30" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
+                <onclick>SetFocus(111)</onclick>
                 <onclick>Skin.SetString(silo.search)</onclick>
-                <!-- Kodi never loads a hidden list whose path changed: a row with
-                     no titles for the last words would stay hidden and empty, so
-                     every row shows while the new words load. -->
-                <onclick>SetProperty(silo.search.loading,1,home)</onclick>
-                <onclick>AlarmClock(silosearch,ClearProperty(silo.search.loading,home),00:04,silent)</onclick>
-                <ondown condition="Integer.IsGreater(Container(204).NumItems,0)">SetFocus(204)</ondown>
-                <ondown condition="Integer.IsGreater(Container(201).NumItems,0) + !Integer.IsGreater(Container(204).NumItems,0)">SetFocus(201)</ondown>
-                <ondown condition="Integer.IsGreater(Container(202).NumItems,0) + !Integer.IsGreater(Container(204).NumItems,0) + !Integer.IsGreater(Container(201).NumItems,0)">SetFocus(202)</ondown>
-                <ondown condition="Integer.IsGreater(Container(203).NumItems,0) + !Integer.IsGreater(Container(204).NumItems,0) + !Integer.IsGreater(Container(201).NumItems,0) + !Integer.IsGreater(Container(202).NumItems,0)">SetFocus(203)</ondown>
+                <onclick>SetFocus(110)</onclick>
+                <onleft>SetFocus(111)</onleft>
+                <onleft>Skin.SetString(silo.search)</onleft>
+                <onleft>SetFocus(110)</onleft>
+                <ondown condition="[!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">SetFocus(201)</ondown>
+                <ondown condition="[!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + ![!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">SetFocus(202)</ondown>
+                <ondown condition="!String.IsEmpty(Window(Home).Property(silokodi.search.sets)) + ![!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + ![!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">SetFocus(204)</ondown>
+                <ondown condition="!String.IsEmpty(Window(Home).Property(silokodi.search.requests)) + ![!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + ![!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + String.IsEmpty(Window(Home).Property(silokodi.search.sets))">SetFocus(203)</ondown>
             </control>
             <control type="image">
                 <left>24</left><top>16</top>
@@ -65,317 +98,239 @@
                 <visible>!Control.HasFocus(100)</visible>
             </control>
             <control type="label">
-                <left>76</left><width>800</width><height>64</height>
+                <left>82</left><width>534</width><height>64</height>
                 <aligny>center</aligny>
                 <font>silo_meta</font>
                 <textcolor>SkylineFocusText</textcolor>
-                <label>$VAR[SiloSearchPill]</label>
+                <label>$INFO[Skin.String(silo.search)]</label>
                 <visible>Control.HasFocus(100)</visible>
             </control>
             <control type="label">
-                <left>76</left><width>800</width><height>64</height>
+                <left>82</left><width>534</width><height>64</height>
                 <aligny>center</aligny>
                 <font>silo_meta</font>
                 <textcolor>FFEDEDED</textcolor>
-                <label>$VAR[SiloSearchPill]</label>
+                <label>$INFO[Skin.String(silo.search)]</label>
                 <visible>!Control.HasFocus(100)</visible>
             </control>
         </control>
 
-
+        <!-- What it found: beside the keys, then across the page. -->
         <control type="group">
-            <left>88</left><top>236</top>
-            <visible>!String.IsEmpty(Skin.String(silo.search)) + !Integer.IsGreater(Container(204).NumItems,0) + !Container(204).IsUpdating + !Integer.IsGreater(Container(201).NumItems,0) + !Container(201).IsUpdating + !Integer.IsGreater(Container(202).NumItems,0) + !Container(202).IsUpdating + !Integer.IsGreater(Container(203).NumItems,0) + !Container(203).IsUpdating + !String.IsEqual(Window(Home).Property(silo.search.loading),1)</visible>
-            <animation effect="fade" start="0" end="100" delay="400" time="200">WindowOpen</animation>
-            <animation effect="fade" start="0" end="100" delay="400" time="200">Visible</animation>
-            <control type="label">
-                <width>1500</width><height>44</height>
-                <align>left</align>
-                <font>silo_meta</font>
-                <textcolor>FFEDEDED</textcolor>
-                <label>No titles match "$INFO[Skin.String(silo.search)]"</label>
-            </control>
-            <control type="label">
-                <top>50</top><width>1500</width><height>40</height>
-                <align>left</align>
-                <font>silo_detail</font>
-                <textcolor>99EDEDED</textcolor>
-                <label>Try fewer words, or check the spelling.</label>
-            </control>
-        </control>
-        <control type="group">
-            <visible>!String.IsEmpty(Skin.String(silo.search)) + !Integer.IsGreater(Container(204).NumItems,0) + !Integer.IsGreater(Container(201).NumItems,0) + !Integer.IsGreater(Container(202).NumItems,0) + !Integer.IsGreater(Container(203).NumItems,0) + [Container(204).IsUpdating | Container(201).IsUpdating | Container(202).IsUpdating | Container(203).IsUpdating | String.IsEqual(Window(Home).Property(silo.search.loading),1)]</visible>
-            <control type="image">
-                <left>928</left><top>364</top><width>64</width><height>64</height>
-                <texture colordiffuse="99EDEDED">silo/spinner_arc.png</texture>
-                <animation effect="rotate" start="0" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
-            </control>
-        </control>
-        <control type="grouplist">
-            <top>236</top>
-            <width>1920</width><height>844</height>
-            <orientation>vertical</orientation>
-            <itemgap>0</itemgap>
-            <scrolltime tween="cubic" easing="out">300</scrolltime>
-            <visible>!String.IsEmpty(Skin.String(silo.search))</visible>
-            <animation type="WindowOpen" reversible="false" condition="!Skin.HasSetting(no_slide_animations)">
-                <effect type="fade" start="0" end="100" time="200" />
-                <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
-            </animation>
+            <animation effect="slide" start="0,0" end="712,0" time="260" tween="cubic" easing="out" condition="Window.IsActive(virtualkeyboard)">Conditional</animation>
             <control type="group">
-                <height>422</height>
-                <visible>Integer.IsGreater(Container(204).NumItems,0) | Container(204).IsUpdating | String.IsEqual(Window(Home).Property(silo.search.loading),1)</visible>
+                <left>88</left><top>230</top>
+                <visible>Window.IsActive(virtualkeyboard) + String.IsEmpty(Window(Home).Property(silokodi.search.words)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo)</visible>
+                <animation effect="fade" start="0" end="100" delay="400" time="200">WindowOpen</animation>
+                <animation effect="fade" start="0" end="100" delay="400" time="200">Visible</animation>
                 <control type="label">
-                    <left>88</left>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
+                    <width>1000</width><height>44</height>
+                    <align>left</align>
+                    <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
-                    <label>Box Sets$INFO[Container(204).NumItems,  ·  ,]</label>
-                    <visible>Integer.IsGreater(Container(204).NumItems,0) | Container(204).IsUpdating</visible>
+                    <label>Type a few letters</label>
                 </control>
-                <control type="list" id="204">
-                    <!-- The list's own condition lets Kodi load it while it is hidden:
-                         it doesn't process a list inside a hidden group. -->
-                    <visible>Integer.IsGreater(Container(204).NumItems,0) | Container(204).IsUpdating | String.IsEqual(Window(Home).Property(silo.search.loading),1)</visible>
-                    <left>82</left><top>56</top>
-                    <width>1838</width><height>352</height>
-                    <orientation>horizontal</orientation>
-                    <scrolltime tween="cubic" easing="out">280</scrolltime>
-                    <!-- Through KodiConnectForSilo, when it is there, so the page has
-                         Silo's details and More Like This, as from Home. -->
-                    <onclick condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=request_info&amp;type=$INFO[ListItem.Property(silo.request.type)]&amp;tmdb=$INFO[ListItem.Property(silo.request.tmdb)])</onclick>
-                    <onclick condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb)) + !System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
-                    <onclick condition="String.IsEmpty(ListItem.Property(silo.request.tmdb)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=set&amp;dbid=$INFO[ListItem.SetId])</onclick>
-                    <onclick condition="String.IsEmpty(ListItem.Property(silo.request.tmdb)) + !System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
-                    <ondown condition="Integer.IsGreater(Container(201).NumItems,0)">SetFocus(201)</ondown>
-                    <ondown condition="Integer.IsGreater(Container(202).NumItems,0) + !Integer.IsGreater(Container(201).NumItems,0)">SetFocus(202)</ondown>
-                    <ondown condition="Integer.IsGreater(Container(203).NumItems,0) + !Integer.IsGreater(Container(201).NumItems,0) + !Integer.IsGreater(Container(202).NumItems,0)">SetFocus(203)</ondown>
-                    <onup>SetFocus(100)</onup>
-                    <content target="videos">videodb://movies/titles/?xsp=%7B%22type%22%3A%22movies%22%2C%22order%22%3A%7B%22method%22%3A%22sorttitle%22%2C%22direction%22%3A%22ascending%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22set%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(silo.search)]%22%5D%7D%2C%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22Silo%20box%20set%20member%22%5D%7D%5D%7D%7D</content>
-                    <itemlayout width="216" height="352">
-                    <control type="group">
-                    <control type="image">
-                        <left>6</left><top>6</top><width>176</width><height>264</height>
-                        <aspectratio>scale</aspectratio>
-                        <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Art(set.poster)]</texture>
-                    </control>
-                    <control type="group">
-                        <left>6</left><top>6</top>
-                        <visible>true | String.IsEqual(ListItem.DBType,set)</visible>
-                        <control type="image">
-                            <left>14</left><top>14</top><width>132</width><height>40</height>
-                            <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
-                        </control>
-                        <control type="label">
-                            <left>14</left><top>14</top><width>132</width><height>40</height>
-                            <align>center</align><aligny>center</aligny>
-                            <font>silo_badge</font>
-                            <textcolor>FFEDEDED</textcolor>
-                            <label>BOX SET</label>
-                        </control>
-                        <control type="image">
-                            <left>36</left><top>212</top><width>126</width><height>40</height>
-                            <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
-                            <visible>!String.IsEmpty(ListItem.Art(set.silocount)) | !String.IsEmpty(ListItem.Art(silocount))</visible>
-                        </control>
-                        <control type="label">
-                            <left>36</left><top>212</top><width>126</width><height>40</height>
-                            <align>center</align><aligny>center</aligny>
-                            <font>silo_badge</font>
-                            <textcolor>FFEDEDED</textcolor>
-                            <label>$INFO[ListItem.Art(set.silocount)]$INFO[ListItem.Art(silocount)]</label>
-                        </control>
-                    </control>
-                    <control type="label">
-                        <left>6</left><top>280</top><width>176</width><height>40</height>
-                        <font>silo_card_title</font>
-                        <textcolor>99EDEDED</textcolor>
-                        <label>$INFO[ListItem.Set]</label>
-                    </control>
-                    <control type="label">
-                        <left>6</left><top>316</top><width>176</width><height>32</height>
-                        <font>silo_detail</font>
-                        <textcolor>80EDEDED</textcolor>
-                        <label>$INFO[ListItem.Art(set.siloyears)]</label>
-                    </control>
-                    </control>
-                    </itemlayout>
-                    <focusedlayout width="216" height="352">
-                    <control type="group">
-                    <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus(204)">Conditional</animation>
-                    <control type="image">
-                        <left>6</left><top>6</top><width>176</width><height>264</height>
-                        <aspectratio>scale</aspectratio>
-                        <texture background="true" diffuse="silo/card_poster_mask.png" fallback="silo/card_empty.png">$INFO[ListItem.Art(set.poster)]</texture>
-                    </control>
-                    <control type="group">
-                        <left>6</left><top>6</top>
-                        <visible>Control.HasFocus(204)</visible>
-                        <control type="image">
-                            <width>176</width><height>264</height>
-                            <texture diffuse="silo/card_poster_mask.png" colordiffuse="0FFFFFFF">colors/white.png</texture>
-                        </control>
-                        <control type="image">
-                            <width>176</width><height>264</height>
-                            <texture colordiffuse="33FFFFFF">silo/card_poster_rim.png</texture>
-                        </control>
-                    </control>
-                    <control type="group">
-                        <left>6</left><top>6</top>
-                        <visible>true | String.IsEqual(ListItem.DBType,set)</visible>
-                        <control type="image">
-                            <left>14</left><top>14</top><width>132</width><height>40</height>
-                            <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
-                        </control>
-                        <control type="label">
-                            <left>14</left><top>14</top><width>132</width><height>40</height>
-                            <align>center</align><aligny>center</aligny>
-                            <font>silo_badge</font>
-                            <textcolor>FFEDEDED</textcolor>
-                            <label>BOX SET</label>
-                        </control>
-                        <control type="image">
-                            <left>36</left><top>212</top><width>126</width><height>40</height>
-                            <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
-                            <visible>!String.IsEmpty(ListItem.Art(set.silocount)) | !String.IsEmpty(ListItem.Art(silocount))</visible>
-                        </control>
-                        <control type="label">
-                            <left>36</left><top>212</top><width>126</width><height>40</height>
-                            <align>center</align><aligny>center</aligny>
-                            <font>silo_badge</font>
-                            <textcolor>FFEDEDED</textcolor>
-                            <label>$INFO[ListItem.Art(set.silocount)]$INFO[ListItem.Art(silocount)]</label>
-                        </control>
-                    </control>
-                    <control type="label">
-                        <left>6</left><top>280</top><width>176</width><height>40</height>
-                        <font>silo_card_title</font>
-                        <textcolor>FFEDEDED</textcolor>
-                        <label>$INFO[ListItem.Set]</label>
-                        <scroll>true</scroll><scrollsuffix>     ·     </scrollsuffix>
-                    </control>
-                    <control type="label">
-                        <left>6</left><top>316</top><width>176</width><height>32</height>
-                        <font>silo_detail</font>
-                        <textcolor>FFEDEDED</textcolor>
-                        <label>$INFO[ListItem.Art(set.siloyears)]</label>
-                    </control>
-                    </control>
-                    </focusedlayout>
+                <control type="label">
+                    <top>50</top><width>1000</width><height>40</height>
+                    <align>left</align>
+                    <font>silo_detail</font>
+                    <textcolor>99EDEDED</textcolor>
+                    <label>Titles show here as you type. Small spelling mistakes are fine.</label>
                 </control>
             </control>
             <control type="group">
-                <height>422</height>
-                <visible>Integer.IsGreater(Container(201).NumItems,0) | Container(201).IsUpdating | String.IsEqual(Window(Home).Property(silo.search.loading),1)</visible>
+                <left>88</left><top>230</top>
+                <visible>![[!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] | [!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] | !String.IsEmpty(Window(Home).Property(silokodi.search.sets)) | !String.IsEmpty(Window(Home).Property(silokodi.search.requests))] + !String.IsEmpty(Window(Home).Property(silokodi.search.words)) + !String.IsEmpty(Window(Home).Property(silokodi.search.settled))</visible>
+                <animation effect="fade" start="0" end="100" delay="400" time="200">WindowOpen</animation>
+                <animation effect="fade" start="0" end="100" delay="400" time="200">Visible</animation>
                 <control type="label">
-                    <left>88</left>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
+                    <width>1000</width><height>44</height>
+                    <align>left</align>
+                    <font>silo_meta</font>
                     <textcolor>FFEDEDED</textcolor>
-                    <label>Movies$INFO[Container(201).NumItems,  ·  ,]</label>
-                    <visible>Integer.IsGreater(Container(201).NumItems,0) | Container(201).IsUpdating</visible>
+                    <label>No titles match "$INFO[Window(Home).Property(silokodi.search.words)]"</label>
                 </control>
-                <control type="list" id="201">
-                    <!-- The list's own condition lets Kodi load it while it is hidden:
-                         it doesn't process a list inside a hidden group. -->
-                    <visible>Integer.IsGreater(Container(201).NumItems,0) | Container(201).IsUpdating | String.IsEqual(Window(Home).Property(silo.search.loading),1)</visible>
-                    <left>82</left><top>56</top>
-                    <width>1838</width><height>352</height>
-                    <orientation>horizontal</orientation>
-                    <scrolltime tween="cubic" easing="out">280</scrolltime>
-                    <!-- Through KodiConnectForSilo, when it is there, so the page has
-                         Silo's details and More Like This, as from Home. -->
-                    <onclick condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=request_info&amp;type=$INFO[ListItem.Property(silo.request.type)]&amp;tmdb=$INFO[ListItem.Property(silo.request.tmdb)])</onclick>
-                    <onclick condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb)) + !System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
-                    <onclick condition="String.IsEmpty(ListItem.Property(silo.request.tmdb)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
-                    <onclick condition="String.IsEmpty(ListItem.Property(silo.request.tmdb)) + !System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
-                    <onup condition="Integer.IsGreater(Container(204).NumItems,0)">SetFocus(204)</onup>
-                    <ondown condition="Integer.IsGreater(Container(202).NumItems,0)">SetFocus(202)</ondown>
-                    <ondown condition="Integer.IsGreater(Container(203).NumItems,0) + !Integer.IsGreater(Container(202).NumItems,0)">SetFocus(203)</ondown>
-                    <onup condition="!Integer.IsGreater(Container(204).NumItems,0)">SetFocus(100)</onup>
-                    <content target="videos">videodb://movies/titles/?xsp=%7B%22type%22%3A%22movies%22%2C%22order%22%3A%7B%22method%22%3A%22sorttitle%22%2C%22direction%22%3A%22ascending%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(silo.search)]%22%5D%7D%5D%7D%7D</content>
-                    <itemlayout width="216" height="352">
+                <control type="label">
+                    <top>50</top><width>1000</width><height>40</height>
+                    <align>left</align>
+                    <font>silo_detail</font>
+                    <textcolor>99EDEDED</textcolor>
+                    <label>Try fewer words, or check the spelling.</label>
+                </control>
+            </control>
+            <control type="group">
+                <visible>![[!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] | [!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] | !String.IsEmpty(Window(Home).Property(silokodi.search.sets)) | !String.IsEmpty(Window(Home).Property(silokodi.search.requests))] + !String.IsEmpty(Window(Home).Property(silokodi.search.words)) + String.IsEmpty(Window(Home).Property(silokodi.search.settled))</visible>
+                <control type="image">
+                    <left>556</left><top>358</top><width>64</width><height>64</height>
+                    <texture colordiffuse="99EDEDED">silo/spinner_arc.png</texture>
+                    <animation effect="rotate" start="0" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
+                </control>
+            </control>
+            <control type="grouplist">
+                <top>230</top>
+                <width>1920</width><height>848</height>
+                <orientation>vertical</orientation>
+                <itemgap>0</itemgap>
+                <scrolltime tween="cubic" easing="out">300</scrolltime>
+                <animation type="WindowOpen" reversible="false" condition="!Skin.HasSetting(no_slide_animations)">
+                    <effect type="fade" start="0" end="100" time="200" />
+                    <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+                </animation>
+                <control type="group">
+                    <height>420</height>
+                    <visible>[!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]</visible>
+                    <control type="label">
+                        <left>88</left>
+                        <width>1000</width><height>46</height>
+                        <font>silo_row</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>Movies$INFO[Container(201).NumItems,  ·  ,]</label>
+                        <visible>Integer.IsGreater(Container(201).NumItems,0)</visible>
+                    </control>
+                    <control type="list" id="201">
+                        <!-- Its own condition as well: Kodi doesn't load a list it finds in a hidden group. -->
+                        <visible>[!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]</visible>
+                        <left>82</left><top>56</top>
+                        <width>1838</width><height>352</height>
+                        <orientation>horizontal</orientation>
+                        <scrolltime tween="cubic" easing="out">280</scrolltime>
+                        <onleft>SetFocus(111)</onleft>
+                        <onleft>Skin.SetString(silo.search)</onleft>
+                        <onleft>SetFocus(110)</onleft>
+                        <onclick condition="!String.IsEmpty(ListItem.Property(home.type))">NotifyAll(silokodi,search.picked.$INFO[ListItem.Property(home.type)].$INFO[ListItem.Property(home.dbid)])</onclick>
+                        <!-- Through KodiConnectForSilo, so the page has Silo's details and More Like This, as from Home. -->
+                        <onclick condition="!String.IsEmpty(ListItem.Property(home.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=request_info&amp;type=$INFO[ListItem.Property(home.request.type)]&amp;tmdb=$INFO[ListItem.Property(home.request.tmdb)])</onclick>
+                        <onclick condition="!String.IsEmpty(ListItem.Property(home.type)) + String.IsEmpty(ListItem.Property(home.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.Property(home.type)]&amp;dbid=$INFO[ListItem.Property(home.dbid)])</onclick>
+                        <onclick condition="String.IsEmpty(ListItem.Property(home.type))">Action(Info)</onclick>
+                        <ondown condition="[!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">SetFocus(202)</ondown>
+                        <ondown condition="!String.IsEmpty(Window(Home).Property(silokodi.search.sets)) + ![!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">SetFocus(204)</ondown>
+                        <ondown condition="!String.IsEmpty(Window(Home).Property(silokodi.search.requests)) + ![!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + String.IsEmpty(Window(Home).Property(silokodi.search.sets))">SetFocus(203)</ondown>
+                        <onup>100</onup>
+                        <content target="videos">$VAR[SiloSearchMovies]</content>
+                        <itemlayout width="216" height="352">
                     <include>SiloCardPoster</include>
-                    </itemlayout>
-                    <focusedlayout width="216" height="352">
+                        </itemlayout>
+                        <focusedlayout width="216" height="352">
                     <include content="SiloCardFocusedPoster"><param name="id" value="201" /></include>
-                    </focusedlayout>
+                        </focusedlayout>
+                    </control>
                 </control>
-            </control>
-            <control type="group">
-                <height>422</height>
-                <visible>Integer.IsGreater(Container(202).NumItems,0) | Container(202).IsUpdating | String.IsEqual(Window(Home).Property(silo.search.loading),1)</visible>
-                <control type="label">
-                    <left>88</left>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>Shows$INFO[Container(202).NumItems,  ·  ,]</label>
-                    <visible>Integer.IsGreater(Container(202).NumItems,0) | Container(202).IsUpdating</visible>
-                </control>
-                <control type="list" id="202">
-                    <!-- The list's own condition lets Kodi load it while it is hidden:
-                         it doesn't process a list inside a hidden group. -->
-                    <visible>Integer.IsGreater(Container(202).NumItems,0) | Container(202).IsUpdating | String.IsEqual(Window(Home).Property(silo.search.loading),1)</visible>
-                    <left>82</left><top>56</top>
-                    <width>1838</width><height>352</height>
-                    <orientation>horizontal</orientation>
-                    <scrolltime tween="cubic" easing="out">280</scrolltime>
-                    <!-- Through KodiConnectForSilo, when it is there, so the page has
-                         Silo's details and More Like This, as from Home. -->
-                    <onclick condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=request_info&amp;type=$INFO[ListItem.Property(silo.request.type)]&amp;tmdb=$INFO[ListItem.Property(silo.request.tmdb)])</onclick>
-                    <onclick condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb)) + !System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
-                    <onclick condition="String.IsEmpty(ListItem.Property(silo.request.tmdb)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
-                    <onclick condition="String.IsEmpty(ListItem.Property(silo.request.tmdb)) + !System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
-                    <onup condition="Integer.IsGreater(Container(201).NumItems,0)">SetFocus(201)</onup>
-                    <onup condition="Integer.IsGreater(Container(204).NumItems,0) + !Integer.IsGreater(Container(201).NumItems,0)">SetFocus(204)</onup>
-                    <ondown condition="Integer.IsGreater(Container(203).NumItems,0)">SetFocus(203)</ondown>
-                    <onup condition="!Integer.IsGreater(Container(201).NumItems,0) + !Integer.IsGreater(Container(204).NumItems,0)">SetFocus(100)</onup>
-                    <content target="videos">videodb://tvshows/titles/?xsp=%7B%22type%22%3A%22tvshows%22%2C%22order%22%3A%7B%22method%22%3A%22sorttitle%22%2C%22direction%22%3A%22ascending%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(silo.search)]%22%5D%7D%5D%7D%7D</content>
-                    <itemlayout width="216" height="352">
+                <control type="group">
+                    <height>420</height>
+                    <visible>[!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]</visible>
+                    <control type="label">
+                        <left>88</left>
+                        <width>1000</width><height>46</height>
+                        <font>silo_row</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>Shows$INFO[Container(202).NumItems,  ·  ,]</label>
+                        <visible>Integer.IsGreater(Container(202).NumItems,0)</visible>
+                    </control>
+                    <control type="list" id="202">
+                        <!-- Its own condition as well: Kodi doesn't load a list it finds in a hidden group. -->
+                        <visible>[!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]</visible>
+                        <left>82</left><top>56</top>
+                        <width>1838</width><height>352</height>
+                        <orientation>horizontal</orientation>
+                        <scrolltime tween="cubic" easing="out">280</scrolltime>
+                        <onleft>SetFocus(111)</onleft>
+                        <onleft>Skin.SetString(silo.search)</onleft>
+                        <onleft>SetFocus(110)</onleft>
+                        <onclick condition="!String.IsEmpty(ListItem.Property(home.type))">NotifyAll(silokodi,search.picked.$INFO[ListItem.Property(home.type)].$INFO[ListItem.Property(home.dbid)])</onclick>
+                        <!-- Through KodiConnectForSilo, so the page has Silo's details and More Like This, as from Home. -->
+                        <onclick condition="!String.IsEmpty(ListItem.Property(home.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=request_info&amp;type=$INFO[ListItem.Property(home.request.type)]&amp;tmdb=$INFO[ListItem.Property(home.request.tmdb)])</onclick>
+                        <onclick condition="!String.IsEmpty(ListItem.Property(home.type)) + String.IsEmpty(ListItem.Property(home.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.Property(home.type)]&amp;dbid=$INFO[ListItem.Property(home.dbid)])</onclick>
+                        <onclick condition="String.IsEmpty(ListItem.Property(home.type))">Action(Info)</onclick>
+                        <onup condition="[!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">SetFocus(201)</onup>
+                        <ondown condition="!String.IsEmpty(Window(Home).Property(silokodi.search.sets))">SetFocus(204)</ondown>
+                        <ondown condition="!String.IsEmpty(Window(Home).Property(silokodi.search.requests)) + String.IsEmpty(Window(Home).Property(silokodi.search.sets))">SetFocus(203)</ondown>
+                        <onup condition="![!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">100</onup>
+                        <content target="videos">$VAR[SiloSearchShows]</content>
+                        <itemlayout width="216" height="352">
                     <include>SiloCardPoster</include>
-                    </itemlayout>
-                    <focusedlayout width="216" height="352">
+                        </itemlayout>
+                        <focusedlayout width="216" height="352">
                     <include content="SiloCardFocusedPoster"><param name="id" value="202" /></include>
-                    </focusedlayout>
+                        </focusedlayout>
+                    </control>
                 </control>
-            </control>
-            <control type="group">
-                <height>422</height>
-                <visible>Integer.IsGreater(Container(203).NumItems,0) | Container(203).IsUpdating | String.IsEqual(Window(Home).Property(silo.search.loading),1)</visible>
-                <control type="label">
-                    <left>88</left>
-                    <width>1500</width><height>46</height>
-                    <font>silo_row</font>
-                    <textcolor>FFEDEDED</textcolor>
-                    <label>Request$INFO[Container(203).NumItems,  ·  ,]</label>
-                    <visible>Integer.IsGreater(Container(203).NumItems,0) | Container(203).IsUpdating</visible>
-                </control>
-                <control type="list" id="203">
-                    <!-- The list's own condition lets Kodi load it while it is hidden:
-                         it doesn't process a list inside a hidden group. -->
-                    <visible>Integer.IsGreater(Container(203).NumItems,0) | Container(203).IsUpdating | String.IsEqual(Window(Home).Property(silo.search.loading),1)</visible>
-                    <left>82</left><top>56</top>
-                    <width>1838</width><height>352</height>
-                    <orientation>horizontal</orientation>
-                    <scrolltime tween="cubic" easing="out">280</scrolltime>
-                    <!-- Through KodiConnectForSilo, when it is there, so the page has
-                         Silo's details and More Like This, as from Home. -->
-                    <onclick condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=request_info&amp;type=$INFO[ListItem.Property(silo.request.type)]&amp;tmdb=$INFO[ListItem.Property(silo.request.tmdb)])</onclick>
-                    <onclick condition="!String.IsEmpty(ListItem.Property(silo.request.tmdb)) + !System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
-                    <onclick condition="String.IsEmpty(ListItem.Property(silo.request.tmdb)) + System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.DBType]&amp;dbid=$INFO[ListItem.DBID])</onclick>
-                    <onclick condition="String.IsEmpty(ListItem.Property(silo.request.tmdb)) + !System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
-                    <onup condition="Integer.IsGreater(Container(202).NumItems,0)">SetFocus(202)</onup>
-                    <onup condition="Integer.IsGreater(Container(201).NumItems,0) + !Integer.IsGreater(Container(202).NumItems,0)">SetFocus(201)</onup>
-                    <onup condition="Integer.IsGreater(Container(204).NumItems,0) + !Integer.IsGreater(Container(202).NumItems,0) + !Integer.IsGreater(Container(201).NumItems,0)">SetFocus(204)</onup>
-                    <onup condition="!Integer.IsGreater(Container(202).NumItems,0) + !Integer.IsGreater(Container(201).NumItems,0) + !Integer.IsGreater(Container(204).NumItems,0)">SetFocus(100)</onup>
-                    <content target="videos">plugin://plugin.video.kodiconnectforsilo/?mode=requests&amp;search=$INFO[Skin.String(silo.search)]&amp;refresh=$INFO[Window(Home).Property(silokodi.library_updated)]</content>
-                    <itemlayout width="216" height="352">
+                <control type="group">
+                    <height>420</height>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.search.sets))</visible>
+                    <control type="label">
+                        <left>88</left>
+                        <width>1000</width><height>46</height>
+                        <font>silo_row</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>Box Sets$INFO[Container(204).NumItems,  ·  ,]</label>
+                        <visible>Integer.IsGreater(Container(204).NumItems,0)</visible>
+                    </control>
+                    <control type="list" id="204">
+                        <!-- Its own condition as well: Kodi doesn't load a list it finds in a hidden group. -->
+                        <visible>!String.IsEmpty(Window(Home).Property(silokodi.search.sets))</visible>
+                        <left>82</left><top>56</top>
+                        <width>1838</width><height>352</height>
+                        <orientation>horizontal</orientation>
+                        <scrolltime tween="cubic" easing="out">280</scrolltime>
+                        <onleft>SetFocus(111)</onleft>
+                        <onleft>Skin.SetString(silo.search)</onleft>
+                        <onleft>SetFocus(110)</onleft>
+                        <onclick condition="!String.IsEmpty(ListItem.Property(home.type))">NotifyAll(silokodi,search.picked.$INFO[ListItem.Property(home.type)].$INFO[ListItem.Property(home.dbid)])</onclick>
+                        <!-- Through KodiConnectForSilo, so the page has Silo's details and More Like This, as from Home. -->
+                        <onclick condition="!String.IsEmpty(ListItem.Property(home.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=request_info&amp;type=$INFO[ListItem.Property(home.request.type)]&amp;tmdb=$INFO[ListItem.Property(home.request.tmdb)])</onclick>
+                        <onclick condition="!String.IsEmpty(ListItem.Property(home.type)) + String.IsEmpty(ListItem.Property(home.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.Property(home.type)]&amp;dbid=$INFO[ListItem.Property(home.dbid)])</onclick>
+                        <onclick condition="String.IsEmpty(ListItem.Property(home.type))">Action(Info)</onclick>
+                        <onup condition="[!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">SetFocus(202)</onup>
+                        <onup condition="[!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + ![!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">SetFocus(201)</onup>
+                        <ondown condition="!String.IsEmpty(Window(Home).Property(silokodi.search.requests))">SetFocus(203)</ondown>
+                        <onup condition="![!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + ![!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">100</onup>
+                        <content target="videos">$INFO[Window(Home).Property(silokodi.search.sets)]</content>
+                        <itemlayout width="216" height="352">
                     <include>SiloCardPoster</include>
-                    </itemlayout>
-                    <focusedlayout width="216" height="352">
+                        </itemlayout>
+                        <focusedlayout width="216" height="352">
+                    <include content="SiloCardFocusedPoster"><param name="id" value="204" /></include>
+                        </focusedlayout>
+                    </control>
+                </control>
+                <control type="group">
+                    <height>420</height>
+                    <visible>!String.IsEmpty(Window(Home).Property(silokodi.search.requests))</visible>
+                    <control type="label">
+                        <left>88</left>
+                        <width>1000</width><height>46</height>
+                        <font>silo_row</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>Request$INFO[Container(203).NumItems,  ·  ,]</label>
+                        <visible>Integer.IsGreater(Container(203).NumItems,0)</visible>
+                    </control>
+                    <control type="list" id="203">
+                        <!-- Its own condition as well: Kodi doesn't load a list it finds in a hidden group. -->
+                        <visible>!String.IsEmpty(Window(Home).Property(silokodi.search.requests))</visible>
+                        <left>82</left><top>56</top>
+                        <width>1838</width><height>352</height>
+                        <orientation>horizontal</orientation>
+                        <scrolltime tween="cubic" easing="out">280</scrolltime>
+                        <onleft>SetFocus(111)</onleft>
+                        <onleft>Skin.SetString(silo.search)</onleft>
+                        <onleft>SetFocus(110)</onleft>
+                        <onclick condition="!String.IsEmpty(ListItem.Property(home.type))">NotifyAll(silokodi,search.picked.$INFO[ListItem.Property(home.type)].$INFO[ListItem.Property(home.dbid)])</onclick>
+                        <!-- Through KodiConnectForSilo, so the page has Silo's details and More Like This, as from Home. -->
+                        <onclick condition="!String.IsEmpty(ListItem.Property(home.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=request_info&amp;type=$INFO[ListItem.Property(home.request.type)]&amp;tmdb=$INFO[ListItem.Property(home.request.tmdb)])</onclick>
+                        <onclick condition="!String.IsEmpty(ListItem.Property(home.type)) + String.IsEmpty(ListItem.Property(home.request.tmdb))">RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$INFO[ListItem.Property(home.type)]&amp;dbid=$INFO[ListItem.Property(home.dbid)])</onclick>
+                        <onclick condition="String.IsEmpty(ListItem.Property(home.type))">Action(Info)</onclick>
+                        <onup condition="!String.IsEmpty(Window(Home).Property(silokodi.search.sets))">SetFocus(204)</onup>
+                        <onup condition="[!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + String.IsEmpty(Window(Home).Property(silokodi.search.sets))">SetFocus(202)</onup>
+                        <onup condition="[!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + String.IsEmpty(Window(Home).Property(silokodi.search.sets)) + ![!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">SetFocus(201)</onup>
+                        <onup condition="String.IsEmpty(Window(Home).Property(silokodi.search.sets)) + ![!String.IsEmpty(Window(Home).Property(silokodi.search.shows)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]] + ![!String.IsEmpty(Window(Home).Property(silokodi.search.movies)) | [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !String.IsEmpty(Skin.String(silo.search))]]">100</onup>
+                        <content target="videos">$INFO[Window(Home).Property(silokodi.search.requests)]</content>
+                        <itemlayout width="216" height="352">
+                    <include>SiloCardPoster</include>
+                        </itemlayout>
+                        <focusedlayout width="216" height="352">
                     <include content="SiloCardFocusedPoster"><param name="id" value="203" /></include>
-                    </focusedlayout>
+                        </focusedlayout>
+                    </control>
                 </control>
             </control>
         </control>
