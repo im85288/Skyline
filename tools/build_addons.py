@@ -22,7 +22,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, empty_message, write_section  # noqa: E402
+from skyline_common import list_arrives, HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, empty_message, write_section  # noqa: E402
 
 LIST_ID = 50
 MENU_ID, MENU_W = 9000, 560
@@ -244,7 +244,7 @@ def build():
             <left>%(x)d</left><top>%(top)d</top><width>%(w)d</width><height>%(h)d</height>
             <orientation>vertical</orientation>
             <scrolltime tween="cubic" easing="out">240</scrolltime>
-            <onleft>%(menu)d</onleft><onright>noop</onright>
+            <onleft>%(menu)d</onleft><onright>noop</onright>%(arrives)s
             <itemlayout width="%(w)d" height="%(rh)d">%(row)s
             </itemlayout>
             <focusedlayout width="%(w)d" height="%(rh)d">%(row_focused)s
@@ -254,7 +254,7 @@ def build():
     </controls>
 </window>
 ''' % {'empty': empty_message(SAFE_X, TOP, LIST_W, 'No add-ons here', '', 'Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating'),
-       'list': LIST_ID, 'background': BACKGROUND, 'x': SAFE_X, 'top': TOP, 'w': LIST_W, 'h': 1080 - TOP,
+       'list': LIST_ID, 'arrives': list_arrives(LIST_ID), 'background': BACKGROUND, 'x': SAFE_X, 'top': TOP, 'w': LIST_W, 'h': 1080 - TOP,
        'rh': ROW_H, 'menu': MENU_ID, 'row': row(False), 'row_focused': row(True),
        'details': details(), 'menu_xml': side_menu()}
 

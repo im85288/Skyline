@@ -86,6 +86,8 @@
         <control type="group">
             <left>88</left><top>236</top>
             <visible>!String.IsEmpty(Skin.String(silo.search)) + !Integer.IsGreater(Container(204).NumItems,0) + !Container(204).IsUpdating + !Integer.IsGreater(Container(201).NumItems,0) + !Container(201).IsUpdating + !Integer.IsGreater(Container(202).NumItems,0) + !Container(202).IsUpdating + !Integer.IsGreater(Container(203).NumItems,0) + !Container(203).IsUpdating + !String.IsEqual(Window(Home).Property(silo.search.loading),1)</visible>
+            <animation effect="fade" start="0" end="100" delay="400" time="200">WindowOpen</animation>
+            <animation effect="fade" start="0" end="100" delay="400" time="200">Visible</animation>
             <control type="label">
                 <width>1500</width><height>44</height>
                 <align>left</align>
@@ -116,6 +118,10 @@
             <itemgap>0</itemgap>
             <scrolltime tween="cubic" easing="out">300</scrolltime>
             <visible>!String.IsEmpty(Skin.String(silo.search))</visible>
+            <animation type="WindowOpen" reversible="false" condition="!Skin.HasSetting(no_slide_animations)">
+                <effect type="fade" start="0" end="100" time="200" />
+                <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+            </animation>
             <control type="group">
                 <height>422</height>
                 <visible>Integer.IsGreater(Container(204).NumItems,0) | Container(204).IsUpdating | String.IsEqual(Window(Home).Property(silo.search.loading),1)</visible>
@@ -196,7 +202,7 @@
                     </itemlayout>
                     <focusedlayout width="216" height="352">
                     <control type="group">
-                    <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(204)">Conditional</animation>
+                    <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus(204)">Conditional</animation>
                     <control type="image">
                         <left>6</left><top>6</top><width>176</width><height>264</height>
                         <aspectratio>scale</aspectratio>

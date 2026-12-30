@@ -14,7 +14,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import BACKGROUND, ROOT, SAFE_X, TEXT, TITLE_DIM, empty_message, focus_sheen, focus_zoom  # noqa: E402
+from skyline_common import list_arrives, BACKGROUND, ROOT, SAFE_X, TEXT, TITLE_DIM, empty_message, focus_sheen, focus_zoom  # noqa: E402
 from build_browse import VIDEO_GAP, VIDEO_H, VIDEO_W  # noqa: E402
 
 LIST_ID = 50
@@ -86,7 +86,7 @@ def build():
             <left>%(x)d</left><top>%(top)d</top><width>%(w)d</width><height>%(h)d</height>
             <orientation>vertical</orientation>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
-            <onleft>noop</onleft><onright>noop</onright>
+            <onleft>noop</onleft><onright>noop</onright>%(arrives)s
             <itemlayout width="%(iw)d" height="%(ih)d">%(normal)s
             </itemlayout>
             <focusedlayout width="%(iw)d" height="%(ih)d">%(focus)s
@@ -96,7 +96,7 @@ def build():
     </controls>
 </window>
 ''' % {'empty': empty_message(SAFE_X, TOP, 1400, 'No favorites yet', 'Press Menu on a title in Browse or on its page, choose More options, then $LOCALIZE[14076].', 'Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating'),
-       'list': LIST_ID, 'background': BACKGROUND, 'x': SAFE_X - 6, 'top': TOP, 'w': 1920 - 2 * (SAFE_X - 6),
+       'list': LIST_ID, 'arrives': list_arrives(LIST_ID), 'background': BACKGROUND, 'x': SAFE_X - 6, 'top': TOP, 'w': 1920 - 2 * (SAFE_X - 6),
        'h': 1080 - TOP, 'iw': ITEM_W, 'ih': ITEM_H, 'normal': card(False), 'focus': card(True)}
 
 

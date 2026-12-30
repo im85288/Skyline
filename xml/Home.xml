@@ -935,6 +935,35 @@
             <orientation>vertical</orientation>
             <itemgap>-54</itemgap>
             <scrolltime tween="cubic" easing="out">300</scrolltime>
+            <!-- A page's rows move in as it is chosen. -->
+            <animation type="Conditional" reversible="false" condition="[[String.IsEmpty(Window(Home).Property(silo.page)) | String.IsEqual(Window(Home).Property(silo.page),home)]] + !Skin.HasSetting(no_slide_animations)">
+                <effect type="fade" start="0" end="100" time="200" />
+                <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+            </animation>
+            <animation type="Conditional" reversible="false" condition="String.IsEqual(Window(Home).Property(silo.page),movies) + !Skin.HasSetting(no_slide_animations)">
+                <effect type="fade" start="0" end="100" time="200" />
+                <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+            </animation>
+            <animation type="Conditional" reversible="false" condition="String.IsEqual(Window(Home).Property(silo.page),series) + !Skin.HasSetting(no_slide_animations)">
+                <effect type="fade" start="0" end="100" time="200" />
+                <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+            </animation>
+            <animation type="Conditional" reversible="false" condition="String.IsEqual(Window(Home).Property(silo.page),requests) + !Skin.HasSetting(no_slide_animations)">
+                <effect type="fade" start="0" end="100" time="200" />
+                <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+            </animation>
+            <animation type="Conditional" reversible="false" condition="String.IsEqual(Window(Home).Property(silo.page),tv) + !Skin.HasSetting(no_slide_animations)">
+                <effect type="fade" start="0" end="100" time="200" />
+                <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+            </animation>
+            <animation type="Conditional" reversible="false" condition="String.IsEqual(Window(Home).Property(silo.page),recents) + !Skin.HasSetting(no_slide_animations)">
+                <effect type="fade" start="0" end="100" time="200" />
+                <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+            </animation>
+            <animation type="Conditional" reversible="false" condition="String.IsEqual(Window(Home).Property(silo.page),custom) + !Skin.HasSetting(no_slide_animations)">
+                <effect type="fade" start="0" end="100" time="200" />
+                <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+            </animation>
             <!-- Room for Recents' buttons while they have focus, under a card's plot. -->
             <animation effect="slide" end="0,80" time="300" tween="cubic" easing="out" condition="ControlGroup(4830).HasFocus() + !$EXP[IsSiloRecentsTitle]">Conditional</animation>
             <onup>9000</onup>
@@ -7423,7 +7452,7 @@
                     </itemlayout>
                     <focusedlayout width="470" height="270">
                     <control type="group">
-                    <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(5149)">Conditional</animation>
+                    <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus(5149)">Conditional</animation>
                         <control type="image">
                             <left>6</left><top>6</top><width>430</width><height>234</height>
                             <texture border="24" colordiffuse="FF1E2024">silo/card_landscape_mask.png</texture>
@@ -7595,7 +7624,7 @@
                     </itemlayout>
                     <focusedlayout width="470" height="270">
                     <control type="group">
-                    <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(5249)">Conditional</animation>
+                    <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus(5249)">Conditional</animation>
                         <control type="image">
                             <left>6</left><top>6</top><width>430</width><height>234</height>
                             <texture border="24" colordiffuse="FF1E2024">silo/card_landscape_mask.png</texture>
@@ -7654,6 +7683,8 @@
         <control type="group">
             <left>88</left><top>592</top>
             <visible>String.IsEmpty(Window(Home).Property(silo.home.count)) + !String.IsEqual(Window(Home).Property(silo.page),tv) + !String.IsEqual(Window(Home).Property(silo.page),recents) + !String.IsEqual(Window(Home).Property(silo.page),custom) + [!System.AddonIsEnabled(plugin.video.kodiconnectforsilo) | String.IsEqual(Window(Home).Property(silokodi.signed_in),false) | !String.IsEmpty(Window(Home).Property(silokodi.home.problem))]</visible>
+            <animation effect="fade" start="0" end="100" delay="400" time="200">WindowOpen</animation>
+            <animation effect="fade" start="0" end="100" delay="400" time="200">Visible</animation>
             <control type="label">
                 <width>1600</width><height>44</height>
                 <align>left</align>
@@ -7713,6 +7744,8 @@
         <control type="group">
             <left>88</left><top>300</top>
             <visible>String.IsEqual(Window(Home).Property(silo.page),recents) + String.IsEqual(Window(Home).Property(silo.recents.1.cards),0) + String.IsEqual(Window(Home).Property(silo.recents.2.cards),0) + String.IsEqual(Window(Home).Property(silo.recents.3.cards),0)</visible>
+            <animation effect="fade" start="0" end="100" delay="400" time="200">WindowOpen</animation>
+            <animation effect="fade" start="0" end="100" delay="400" time="200">Visible</animation>
             <control type="label">
                 <width>1300</width><height>44</height>
                 <align>left</align>

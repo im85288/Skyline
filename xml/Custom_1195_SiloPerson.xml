@@ -17,7 +17,11 @@
         </control>
         <include>SiloClock</include>
         <control type="group">
-            <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+            <animation type="WindowOpen" reversible="false" condition="!Skin.HasSetting(no_slide_animations)">
+                <effect type="fade" start="0" end="100" time="200" />
+                <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+            </animation>
+            <animation effect="fade" start="0" end="100" time="200" condition="Skin.HasSetting(no_slide_animations)">WindowOpen</animation>
             <animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
             <animation effect="slide" end="0,-550" time="300" tween="cubic" easing="out" condition="Control.HasFocus(5301)">Conditional</animation>
             <control type="image">
@@ -443,7 +447,7 @@
                 </itemlayout>
                 <focusedlayout width="270" height="485">
                 <control type="group">
-                    <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(5301)">Conditional</animation>
+                    <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus(5301)">Conditional</animation>
                 <control type="image">
                     <left>6</left><top>6</top><width>246</width><height>369</height>
                     <aspectratio>scale</aspectratio>
@@ -689,6 +693,8 @@
             <control type="group">
                 <left>88</left><top>760</top>
                 <visible>String.IsEqual(Window(Home).Property(silo.person.type),missing) + !Container(5301).IsUpdating + Integer.IsEqual(Container(5301).NumItems,0)</visible>
+                <animation effect="fade" start="0" end="100" delay="400" time="200">WindowOpen</animation>
+                <animation effect="fade" start="0" end="100" delay="400" time="200">Visible</animation>
                 <control type="label">
                     <width>1600</width><height>44</height>
                     <align>left</align>
@@ -707,6 +713,8 @@
             <control type="group">
                 <left>88</left><top>760</top>
                 <visible>[!String.IsEqual(Window(Home).Property(silo.person.type),missing) + !Container(5301).IsUpdating + Integer.IsEqual(Container(5301).NumItems,0)] + String.IsEmpty(Window(Home).Property(silokodi.list.problem))</visible>
+                <animation effect="fade" start="0" end="100" delay="400" time="200">WindowOpen</animation>
+                <animation effect="fade" start="0" end="100" delay="400" time="200">Visible</animation>
                 <control type="label">
                     <width>1600</width><height>44</height>
                     <align>left</align>
@@ -725,6 +733,8 @@
             <control type="group">
                 <left>88</left><top>760</top>
                 <visible>[!String.IsEqual(Window(Home).Property(silo.person.type),missing) + !Container(5301).IsUpdating + Integer.IsEqual(Container(5301).NumItems,0)] + !String.IsEmpty(Window(Home).Property(silokodi.list.problem))</visible>
+                <animation effect="fade" start="0" end="100" delay="400" time="200">WindowOpen</animation>
+                <animation effect="fade" start="0" end="100" delay="400" time="200">Visible</animation>
                 <control type="label">
                     <width>1600</width><height>44</height>
                     <align>left</align>

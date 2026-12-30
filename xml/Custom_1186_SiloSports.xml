@@ -761,7 +761,7 @@
                     <control type="group">
                         <visible>Control.HasFocus(5721)</visible>
                     <control type="group">
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="true">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="true">Conditional</animation>
                         <visible>String.IsEmpty(ListItem.Property(empty))</visible>
                 <control type="image">
                     <left>0</left><top>0</top><width>432</width><height>243</height>
@@ -3341,7 +3341,7 @@
                         <visible>String.IsEmpty(ListItem.Property(empty))</visible>
                         <control type="group">
                             <width>371</width><height>190</height>
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="true">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="true">Conditional</animation>
                 <control type="image">
                     <left>20</left><top>10</top><width>331</width><height>170</height>
                     <texture border="18" colordiffuse="FF6B7488">silo/pill_18.png</texture>
@@ -4000,7 +4000,7 @@
                     <control type="group">
                         <visible>Control.HasFocus(5722)</visible>
                     <control type="group">
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="true">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="true">Conditional</animation>
                         <visible>String.IsEmpty(ListItem.Property(empty))</visible>
                 <control type="image">
                     <left>0</left><top>0</top><width>432</width><height>243</height>
@@ -5041,7 +5041,7 @@
                     <control type="group">
                         <visible>Control.HasFocus(5723)</visible>
                     <control type="group">
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="true">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="true">Conditional</animation>
                         <visible>String.IsEmpty(ListItem.Property(empty))</visible>
                 <control type="image">
                     <left>0</left><top>0</top><width>432</width><height>243</height>
@@ -5883,7 +5883,7 @@
                     <control type="group">
                         <visible>Control.HasFocus(5725)</visible>
                     <control type="group">
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="true">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="true">Conditional</animation>
                         <visible>String.IsEmpty(ListItem.Property(empty))</visible>
                 <control type="image">
                     <left>0</left><top>0</top><width>432</width><height>243</height>

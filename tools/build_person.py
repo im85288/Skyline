@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_library import card, COLS, ITEM_H, ITEM_W  # noqa: E402
-from skyline_common import HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, count_variable, empty_message, empty_or_problem, spinner, write_section  # noqa: E402
+from skyline_common import arrives, HINT_DIM, BACKGROUND, ROOT, SAFE_X, TEXT, count_variable, empty_message, empty_or_problem, spinner, write_section  # noqa: E402
 
 WINDOW_ID = 1195
 PILLS_ID, GRID_ID = 5300, 5301
@@ -141,8 +141,8 @@ def build():
             </include>
         </control>
         <include>SiloClock</include>
-        <control type="group">
-            <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+        <control type="group">%(arrives)s
+            <animation effect="fade" start="0" end="100" time="200" condition="Skin.HasSetting(no_slide_animations)">WindowOpen</animation>
             <animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
             <animation effect="slide" end="0,-%(lift)d" time="300" tween="cubic" easing="out" condition="Control.HasFocus(%(grid)d)">Conditional</animation>
             <control type="image">
@@ -221,7 +221,7 @@ def build():
         </control>
     </controls>
 </window>
-''' % {'hint': HINT_DIM, 'window': WINDOW_ID, 'pills': PILLS_ID, 'first_pill': PILLS_ID + 10, 'grid': GRID_ID, 'background': BACKGROUND, 'lift': LIFT,
+''' % {'hint': HINT_DIM, 'arrives': arrives(), 'window': WINDOW_ID, 'pills': PILLS_ID, 'first_pill': PILLS_ID + 10, 'grid': GRID_ID, 'background': BACKGROUND, 'lift': LIFT,
        'x': X, 'tx': TEXT_X, 'tw': 1920 - TEXT_X - X, 'text': TEXT, 'bio': BIO,
        'photo': PERSON % 'photo', 'name': PERSON % 'name', 'bio_text': PERSON % 'bio',
        'chips': ''.join(chip(fact) for fact in ('born', 'died', 'age', 'place')),

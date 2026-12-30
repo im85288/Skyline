@@ -256,7 +256,7 @@
         <param name="near" default="true" />
         <definition>
                     <control type="group">
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
                         <control type="image">
                             <left>6</left><top>6</top>
                             <width>176</width><height>264</height>
@@ -635,7 +635,7 @@
         <param name="near" default="true" />
         <definition>
                     <control type="group">
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
                         <control type="image">
                             <left>6</left><top>6</top>
                             <width>360</width><height>202</height>
@@ -1049,7 +1049,7 @@
         <param name="near" default="true" />
         <definition>
                     <control type="group">
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
                         <control type="image">
                             <left>6</left><top>6</top>
                             <width>360</width><height>202</height>
@@ -1658,7 +1658,7 @@
         <param name="near" default="true" />
         <definition>
                     <control type="group">
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
                         <control type="image">
                             <left>6</left><top>6</top>
                             <width>256</width><height>384</height>
@@ -1968,7 +1968,7 @@
         <param name="id" />
         <definition>
                     <control type="group">
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
                         <control type="image">
                             <left>6</left><top>6</top>
                             <width>360</width><height>180</height>

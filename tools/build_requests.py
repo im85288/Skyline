@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import GRID_POSTER, REQUEST_BROWSE  # noqa: E402
-from skyline_common import held, ROOT, TEXT, TAB_DIM, GRID_BACKDROP, count_variable, empty_or_problem, spinner, write_section  # noqa: E402
+from skyline_common import list_arrives, held, ROOT, TEXT, TAB_DIM, GRID_BACKDROP, count_variable, empty_or_problem, spinner, write_section  # noqa: E402
 
 GRID = 50
 MOVIES, SERIES = 70, 71
@@ -104,7 +104,7 @@ def build():
         </control>
         <control type="panel" id="%(grid)d">
             <left>76</left><top>252</top>
-            <width>1780</width><height>828</height>
+            <width>1780</width><height>828</height>%(arrives)s
             <orientation>vertical</orientation>
             <onup condition="%(genre)s">%(movies)d</onup>
             <onleft>noop</onleft><onright>noop</onright>
@@ -116,7 +116,7 @@ def build():
 ''' % {'loading': spinner('Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)' % (GRID, GRID), cy=560),
        'empty': empty_or_problem(82, 272, 1600, 'Nothing to show here', "Silo found no titles for this one: try again later.",
                               '!Container(%d).IsUpdating + Integer.IsEqual(Container(%d).NumItems,0)' % (GRID, GRID)),
-       'backdrop': GRID_BACKDROP, 'held': held(12), 'window': REQUEST_BROWSE, 'grid': GRID, 'genre': GENRE, 'movies': MOVIES, 
+       'backdrop': GRID_BACKDROP, 'held': held(12), 'window': REQUEST_BROWSE, 'grid': GRID, 'arrives': list_arrives(GRID), 'genre': GENRE, 'movies': MOVIES, 
        'path': PATH, 'clicks': CLICKS, 'cards': cards(GRID, item[0], item[1]),
        'pills': pill(MOVIES, 'Movies', 'movie', 'noop', SERIES) + pill(SERIES, 'Shows', 'series', MOVIES, 'noop')}
 

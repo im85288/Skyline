@@ -343,6 +343,10 @@
             <!-- A show's seasons and episodes, the box set, Trailers &amp; More, More Like This
                  and Also In fill the screen to its edge: the page slides up so a focused
                  card's title and year stay on screen. -->
+            <animation type="WindowOpen" reversible="false" condition="!Skin.HasSetting(no_slide_animations)">
+                <effect type="fade" start="0" end="100" time="200" />
+                <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+            </animation>
             <animation effect="slide" end="0,-64" time="300" tween="cubic" easing="out" condition="Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72)">Conditional</animation>
             <!-- Logo, or the title in text. -->
             <control type="image">
@@ -899,7 +903,7 @@
                     </control>
                     <control type="group">
                         <visible>Control.HasFocus(304)</visible>
-                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="240" tween="back" easing="out">Visible</animation>
                         <control type="image">
                             <width>254</width><height>64</height>
                             <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
@@ -928,7 +932,7 @@
                 <control type="group" id="1302">
                     <width>64</width><height>64</height>
                     <visible>String.IsEqual(ListItem.DBType,episode)</visible>
-                    <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
+                    <animation effect="slide" end="190,0" time="240" tween="back" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
                     <control type="button" id="302">
                     <ondown condition="[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">60</ondown>
                     <ondown condition="String.IsEqual(ListItem.DBType,episode) + [Integer.IsGreater(Container(65).NumItems,1) | Container(65).IsUpdating]">65</ondown>
@@ -957,7 +961,7 @@
                     </control>
                     <control type="group">
                         <visible>Control.HasFocus(302)</visible>
-                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="240" tween="back" easing="out">Visible</animation>
                         <control type="image">
                             <width>222</width><height>64</height>
                             <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
@@ -986,8 +990,8 @@
                 <control type="group" id="1305">
                     <width>64</width><height>64</height>
                     <visible>[[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))] | String.IsEqual(ListItem.DBType,set)] + System.AddonIsEnabled(plugin.video.kodiconnectforsilo)</visible>
-                    <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
-                    <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
+                    <animation effect="slide" end="190,0" time="240" tween="back" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
+                    <animation effect="slide" end="158,0" time="240" tween="back" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
                     <control type="button" id="305">
                     <ondown condition="[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">60</ondown>
                     <ondown condition="String.IsEqual(ListItem.DBType,episode) + [Integer.IsGreater(Container(65).NumItems,1) | Container(65).IsUpdating]">65</ondown>
@@ -1018,7 +1022,7 @@
                     </control>
                     <control type="group">
                         <visible>Control.HasFocus(305)</visible>
-                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="240" tween="back" easing="out">Visible</animation>
                         <control type="image">
                             <width>206</width><height>64</height>
                             <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
@@ -1047,9 +1051,9 @@
                 <control type="group" id="1011">
                     <width>64</width><height>64</height>
                     <visible>!String.IsEmpty(ListItem.Trailer) + ![!String.IsEmpty(ListItem.Property(silo.trailer)) | !String.IsEmpty(Window(movieinformation).Property(silo.late.trailer))]</visible>
-                    <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
-                    <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
+                    <animation effect="slide" end="190,0" time="240" tween="back" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
+                    <animation effect="slide" end="158,0" time="240" tween="back" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
                     <control type="button" id="11">
                     <ondown condition="[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">60</ondown>
                     <ondown condition="String.IsEqual(ListItem.DBType,episode) + [Integer.IsGreater(Container(65).NumItems,1) | Container(65).IsUpdating]">65</ondown>
@@ -1077,7 +1081,7 @@
                     </control>
                     <control type="group">
                         <visible>Control.HasFocus(11)</visible>
-                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="240" tween="back" easing="out">Visible</animation>
                         <control type="image">
                             <width>206</width><height>64</height>
                             <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
@@ -1106,10 +1110,10 @@
                 <control type="group" id="1351">
                     <width>64</width><height>64</height>
                     <visible>[!String.IsEmpty(ListItem.Property(silo.trailer)) | !String.IsEmpty(Window(movieinformation).Property(silo.late.trailer))]</visible>
-                    <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
-                    <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(11)">Conditional</animation>
+                    <animation effect="slide" end="190,0" time="240" tween="back" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
+                    <animation effect="slide" end="158,0" time="240" tween="back" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(11)">Conditional</animation>
                     <control type="button" id="351">
                     <ondown condition="[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">60</ondown>
                     <ondown condition="String.IsEqual(ListItem.DBType,episode) + [Integer.IsGreater(Container(65).NumItems,1) | Container(65).IsUpdating]">65</ondown>
@@ -1145,7 +1149,7 @@
                     </control>
                     <control type="group">
                         <visible>Control.HasFocus(351)</visible>
-                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="240" tween="back" easing="out">Visible</animation>
                         <control type="image">
                             <width>206</width><height>64</height>
                             <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
@@ -1174,11 +1178,11 @@
                 <control type="group" id="1352">
                     <width>64</width><height>64</height>
                     <visible>[!String.IsEmpty(ListItem.Property(silo.watchlist)) | !String.IsEmpty(Window(movieinformation).Property(silo.late.watchlist))]</visible>
-                    <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
-                    <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(11)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(351)">Conditional</animation>
+                    <animation effect="slide" end="190,0" time="240" tween="back" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
+                    <animation effect="slide" end="158,0" time="240" tween="back" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(11)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(351)">Conditional</animation>
                     <control type="button" id="352">
                     <ondown condition="[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">60</ondown>
                     <ondown condition="String.IsEqual(ListItem.DBType,episode) + [Integer.IsGreater(Container(65).NumItems,1) | Container(65).IsUpdating]">65</ondown>
@@ -1209,7 +1213,7 @@
                     </control>
                     <control type="group">
                         <visible>Control.HasFocus(352) + [$EXP[SiloOnWatchlist]]</visible>
-                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="240" tween="back" easing="out">Visible</animation>
                         <control type="image">
                             <width>430</width><height>64</height>
                             <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
@@ -1224,7 +1228,7 @@
                     </control>
                     <control type="group">
                         <visible>Control.HasFocus(352) + [![$EXP[SiloOnWatchlist]]]</visible>
-                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="240" tween="back" easing="out">Visible</animation>
                         <control type="image">
                             <width>350</width><height>64</height>
                             <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
@@ -1253,13 +1257,13 @@
                 <control type="group" id="1353">
                     <width>64</width><height>64</height>
                     <visible>[!String.IsEmpty(ListItem.Property(silo.myrating)) | !String.IsEmpty(Window(movieinformation).Property(silo.late.myrating))]</visible>
-                    <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
-                    <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(11)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(351)">Conditional</animation>
-                    <animation effect="slide" end="366,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [$EXP[SiloOnWatchlist]]">Conditional</animation>
-                    <animation effect="slide" end="286,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [![$EXP[SiloOnWatchlist]]]">Conditional</animation>
+                    <animation effect="slide" end="190,0" time="240" tween="back" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
+                    <animation effect="slide" end="158,0" time="240" tween="back" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(11)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(351)">Conditional</animation>
+                    <animation effect="slide" end="366,0" time="240" tween="back" easing="out" condition="Control.HasFocus(352) + [$EXP[SiloOnWatchlist]]">Conditional</animation>
+                    <animation effect="slide" end="286,0" time="240" tween="back" easing="out" condition="Control.HasFocus(352) + [![$EXP[SiloOnWatchlist]]]">Conditional</animation>
                     <control type="button" id="353">
                     <ondown condition="[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">60</ondown>
                     <ondown condition="String.IsEqual(ListItem.DBType,episode) + [Integer.IsGreater(Container(65).NumItems,1) | Container(65).IsUpdating]">65</ondown>
@@ -1288,7 +1292,7 @@
                     </control>
                     <control type="group">
                         <visible>Control.HasFocus(353)</visible>
-                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="240" tween="back" easing="out">Visible</animation>
                         <control type="image">
                             <width>158</width><height>64</height>
                             <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
@@ -1317,14 +1321,14 @@
                 <control type="group" id="1354">
                     <width>64</width><height>64</height>
                     <visible>!String.IsEmpty(ListItem.Property(silo.content_id)) + String.IsEmpty(ListItem.Property(silo.request.tmdb)) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode)]</visible>
-                    <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
-                    <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(11)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(351)">Conditional</animation>
-                    <animation effect="slide" end="366,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [$EXP[SiloOnWatchlist]]">Conditional</animation>
-                    <animation effect="slide" end="286,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [![$EXP[SiloOnWatchlist]]]">Conditional</animation>
-                    <animation effect="slide" end="94,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(353)">Conditional</animation>
+                    <animation effect="slide" end="190,0" time="240" tween="back" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
+                    <animation effect="slide" end="158,0" time="240" tween="back" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(11)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(351)">Conditional</animation>
+                    <animation effect="slide" end="366,0" time="240" tween="back" easing="out" condition="Control.HasFocus(352) + [$EXP[SiloOnWatchlist]]">Conditional</animation>
+                    <animation effect="slide" end="286,0" time="240" tween="back" easing="out" condition="Control.HasFocus(352) + [![$EXP[SiloOnWatchlist]]]">Conditional</animation>
+                    <animation effect="slide" end="94,0" time="240" tween="back" easing="out" condition="Control.HasFocus(353)">Conditional</animation>
                     <control type="button" id="354">
                     <ondown condition="[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">60</ondown>
                     <ondown condition="String.IsEqual(ListItem.DBType,episode) + [Integer.IsGreater(Container(65).NumItems,1) | Container(65).IsUpdating]">65</ondown>
@@ -1353,7 +1357,7 @@
                     </control>
                     <control type="group">
                         <visible>Control.HasFocus(354)</visible>
-                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="240" tween="back" easing="out">Visible</animation>
                         <control type="image">
                             <width>174</width><height>64</height>
                             <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
@@ -1382,15 +1386,15 @@
                 <control type="group" id="1355">
                     <width>64</width><height>64</height>
                     <visible>!String.IsEmpty(ListItem.Property(silo.content_id)) + String.IsEmpty(ListItem.Property(silo.request.tmdb)) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode)]</visible>
-                    <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
-                    <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(11)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(351)">Conditional</animation>
-                    <animation effect="slide" end="366,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [$EXP[SiloOnWatchlist]]">Conditional</animation>
-                    <animation effect="slide" end="286,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [![$EXP[SiloOnWatchlist]]]">Conditional</animation>
-                    <animation effect="slide" end="94,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(353)">Conditional</animation>
-                    <animation effect="slide" end="110,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(354)">Conditional</animation>
+                    <animation effect="slide" end="190,0" time="240" tween="back" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
+                    <animation effect="slide" end="158,0" time="240" tween="back" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(11)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(351)">Conditional</animation>
+                    <animation effect="slide" end="366,0" time="240" tween="back" easing="out" condition="Control.HasFocus(352) + [$EXP[SiloOnWatchlist]]">Conditional</animation>
+                    <animation effect="slide" end="286,0" time="240" tween="back" easing="out" condition="Control.HasFocus(352) + [![$EXP[SiloOnWatchlist]]]">Conditional</animation>
+                    <animation effect="slide" end="94,0" time="240" tween="back" easing="out" condition="Control.HasFocus(353)">Conditional</animation>
+                    <animation effect="slide" end="110,0" time="240" tween="back" easing="out" condition="Control.HasFocus(354)">Conditional</animation>
                     <control type="button" id="355">
                     <ondown condition="[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">60</ondown>
                     <ondown condition="String.IsEqual(ListItem.DBType,episode) + [Integer.IsGreater(Container(65).NumItems,1) | Container(65).IsUpdating]">65</ondown>
@@ -1419,7 +1423,7 @@
                     </control>
                     <control type="group">
                         <visible>Control.HasFocus(355)</visible>
-                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="240" tween="back" easing="out">Visible</animation>
                         <control type="image">
                             <width>238</width><height>64</height>
                             <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
@@ -1448,16 +1452,16 @@
                 <control type="group" id="1014">
                     <width>64</width><height>64</height>
                     <visible>String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.VideoVersionsCount,1)</visible>
-                    <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
-                    <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(11)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(351)">Conditional</animation>
-                    <animation effect="slide" end="366,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [$EXP[SiloOnWatchlist]]">Conditional</animation>
-                    <animation effect="slide" end="286,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [![$EXP[SiloOnWatchlist]]]">Conditional</animation>
-                    <animation effect="slide" end="94,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(353)">Conditional</animation>
-                    <animation effect="slide" end="110,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(354)">Conditional</animation>
-                    <animation effect="slide" end="174,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(355)">Conditional</animation>
+                    <animation effect="slide" end="190,0" time="240" tween="back" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
+                    <animation effect="slide" end="158,0" time="240" tween="back" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(11)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(351)">Conditional</animation>
+                    <animation effect="slide" end="366,0" time="240" tween="back" easing="out" condition="Control.HasFocus(352) + [$EXP[SiloOnWatchlist]]">Conditional</animation>
+                    <animation effect="slide" end="286,0" time="240" tween="back" easing="out" condition="Control.HasFocus(352) + [![$EXP[SiloOnWatchlist]]]">Conditional</animation>
+                    <animation effect="slide" end="94,0" time="240" tween="back" easing="out" condition="Control.HasFocus(353)">Conditional</animation>
+                    <animation effect="slide" end="110,0" time="240" tween="back" easing="out" condition="Control.HasFocus(354)">Conditional</animation>
+                    <animation effect="slide" end="174,0" time="240" tween="back" easing="out" condition="Control.HasFocus(355)">Conditional</animation>
                     <control type="button" id="14">
                     <ondown condition="[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">60</ondown>
                     <ondown condition="String.IsEqual(ListItem.DBType,episode) + [Integer.IsGreater(Container(65).NumItems,1) | Container(65).IsUpdating]">65</ondown>
@@ -1485,7 +1489,7 @@
                     </control>
                     <control type="group">
                         <visible>Control.HasFocus(14)</visible>
-                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="240" tween="back" easing="out">Visible</animation>
                         <control type="image">
                             <width>222</width><height>64</height>
                             <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
@@ -1514,17 +1518,17 @@
                 <control type="group" id="1303">
                     <width>64</width><height>64</height>
                     <visible>[String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + String.IsEmpty(ListItem.Property(silo.request.tmdb))</visible>
-                    <animation effect="slide" end="190,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
-                    <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(11)">Conditional</animation>
-                    <animation effect="slide" end="142,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(351)">Conditional</animation>
-                    <animation effect="slide" end="366,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [$EXP[SiloOnWatchlist]]">Conditional</animation>
-                    <animation effect="slide" end="286,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(352) + [![$EXP[SiloOnWatchlist]]]">Conditional</animation>
-                    <animation effect="slide" end="94,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(353)">Conditional</animation>
-                    <animation effect="slide" end="110,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(354)">Conditional</animation>
-                    <animation effect="slide" end="174,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(355)">Conditional</animation>
-                    <animation effect="slide" end="158,0" time="180" tween="sine" easing="out" condition="Control.HasFocus(14)">Conditional</animation>
+                    <animation effect="slide" end="190,0" time="240" tween="back" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
+                    <animation effect="slide" end="158,0" time="240" tween="back" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(11)">Conditional</animation>
+                    <animation effect="slide" end="142,0" time="240" tween="back" easing="out" condition="Control.HasFocus(351)">Conditional</animation>
+                    <animation effect="slide" end="366,0" time="240" tween="back" easing="out" condition="Control.HasFocus(352) + [$EXP[SiloOnWatchlist]]">Conditional</animation>
+                    <animation effect="slide" end="286,0" time="240" tween="back" easing="out" condition="Control.HasFocus(352) + [![$EXP[SiloOnWatchlist]]]">Conditional</animation>
+                    <animation effect="slide" end="94,0" time="240" tween="back" easing="out" condition="Control.HasFocus(353)">Conditional</animation>
+                    <animation effect="slide" end="110,0" time="240" tween="back" easing="out" condition="Control.HasFocus(354)">Conditional</animation>
+                    <animation effect="slide" end="174,0" time="240" tween="back" easing="out" condition="Control.HasFocus(355)">Conditional</animation>
+                    <animation effect="slide" end="158,0" time="240" tween="back" easing="out" condition="Control.HasFocus(14)">Conditional</animation>
                     <control type="button" id="303">
                     <ondown condition="[String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(silo.request.tmdb))]">60</ondown>
                     <ondown condition="String.IsEqual(ListItem.DBType,episode) + [Integer.IsGreater(Container(65).NumItems,1) | Container(65).IsUpdating]">65</ondown>
@@ -1555,7 +1559,7 @@
                     </control>
                     <control type="group">
                         <visible>Control.HasFocus(303) + [[String.IsEqual(Window(movieinformation).Property(silo.marked),watched) | [String.IsEmpty(Window(movieinformation).Property(silo.marked)) + [Integer.IsGreater(ListItem.PlayCount,0) | [String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]]]</visible>
-                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="240" tween="back" easing="out">Visible</animation>
                         <control type="image">
                             <width>318</width><height>64</height>
                             <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
@@ -1570,7 +1574,7 @@
                     </control>
                     <control type="group">
                         <visible>Control.HasFocus(303) + [![[String.IsEqual(Window(movieinformation).Property(silo.marked),watched) | [String.IsEmpty(Window(movieinformation).Property(silo.marked)) + [Integer.IsGreater(ListItem.PlayCount,0) | [String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]]]]]]</visible>
-                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="240" tween="back" easing="out">Visible</animation>
                         <control type="image">
                             <width>286</width><height>64</height>
                             <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
@@ -1638,6 +1642,10 @@
             <!-- A show's seasons and episodes, the box set, Trailers &amp; More, More Like This
                  and Also In fill the screen to its edge: the page slides up so a focused
                  card's title and year stay on screen. -->
+            <animation type="WindowOpen" reversible="false" condition="!Skin.HasSetting(no_slide_animations)">
+                <effect type="fade" start="0" end="100" time="200" />
+                <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+            </animation>
             <animation effect="slide" end="0,-64" time="300" tween="cubic" easing="out" condition="Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72)">Conditional</animation>
             <width>1920</width><height>468</height>
             <orientation>vertical</orientation>
@@ -1846,7 +1854,7 @@
                     </itemlayout>
                     <focusedlayout width="534" height="358">
                     <control type="group">
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(61)">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus(61)">Conditional</animation>
                         <control type="image">
                             <left>6</left><top>6</top>
                             <width>480</width><height>270</height>
@@ -2235,7 +2243,7 @@
                     </itemlayout>
                     <focusedlayout width="534" height="358">
                     <control type="group">
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(64)">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus(64)">Conditional</animation>
                         <control type="image">
                             <left>6</left><top>6</top>
                             <width>480</width><height>270</height>
@@ -2512,7 +2520,7 @@
                              mask on the control instead of stretching it with the photo. -->
                         <aspectratio scalediffuse="false">scale</aspectratio>
                         <texture background="true" diffuse="silo/person_mask.png" fallback="silo/person_placeholder.png">$INFO[ListItem.Property(silo.thumb)]</texture>
-                    <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(70)">Conditional</animation>
+                    <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus(70)">Conditional</animation>
                     </control>
                     <control type="label">
                         <left>0</left><top>196</top>
@@ -2598,7 +2606,7 @@
                     </itemlayout>
                     <focusedlayout width="488" height="348">
                     <control type="group">
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(71)">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus(71)">Conditional</animation>
                         <control type="image">
                             <left>6</left><top>6</top><width>448</width><height>252</height>
                             <!-- YouTube's thumbnails are 4:3: cropped to the card, the mask

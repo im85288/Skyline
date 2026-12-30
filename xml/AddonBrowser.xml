@@ -20,6 +20,14 @@
             <ondown>noop</ondown>
             <scrolltime tween="cubic" easing="out">240</scrolltime>
             <onleft>9000</onleft><onright>noop</onright>
+            <animation type="WindowOpen" reversible="false" condition="!Skin.HasSetting(no_slide_animations)">
+                <effect type="fade" start="0" end="100" time="200" />
+                <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+            </animation>
+            <animation type="Conditional" reversible="false" condition="Integer.IsGreater(Container(50).NumItems,0) + !Skin.HasSetting(no_slide_animations)">
+                <effect type="fade" start="0" end="100" time="200" />
+                <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+            </animation>
             <itemlayout width="940" height="104">
                     <control type="image">
                         <width>940</width><height>92</height>
@@ -127,6 +135,8 @@
         <control type="group">
             <left>88</left><top>200</top>
             <visible>Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating</visible>
+            <animation effect="fade" start="0" end="100" delay="400" time="200">WindowOpen</animation>
+            <animation effect="fade" start="0" end="100" delay="400" time="200">Visible</animation>
             <control type="label">
                 <width>940</width><height>44</height>
                 <align>left</align>

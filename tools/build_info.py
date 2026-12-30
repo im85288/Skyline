@@ -20,7 +20,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import POSTER, card_layout  # noqa: E402
-from skyline_common import has_tagline, length_variable, outlined_badge, HINT_DIM, dv_variable, property_badge_variables, DV_PROFILE, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, opened_by, write_section  # noqa: E402
+from skyline_common import arrives, has_tagline, length_variable, outlined_badge, HINT_DIM, dv_variable, property_badge_variables, DV_PROFILE, RATING_SHOWN, focus_sheen, focus_zoom, watched_mark, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, opened_by, write_section  # noqa: E402
 
 # Silo's detail hero: 100 px down (tvOS 100pt on a 1080pt canvas).
 TOP = 100
@@ -91,14 +91,14 @@ def round_button(control_id, icon, visible, onclick=''):
     action = '\n                    <onclick>%s</onclick>' % onclick if onclick else ''
     lit = 'Control.HasFocus(%d)' % control_id
     earlier = [other for other, _ in ROUND_BUTTONS[:[i for i, _ in ROUND_BUTTONS].index(control_id)]]
-    slides = ''.join('\n                    <animation effect="slide" end="%d,0" time="180" tween="sine" easing="out" '
+    slides = ''.join('\n                    <animation effect="slide" end="%d,0" time="240" tween="back" easing="out" '
                      'condition="Control.HasFocus(%d)%s">Conditional</animation>'
                      % (opened_by(name), other, ' + [%s]' % condition if condition else '')
                      for other in earlier for condition, name in round_names(other))
     pills = ''.join('''
                     <control type="group">
                         <visible>%(lit)s%(when)s</visible>
-                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="180" tween="sine" easing="out">Visible</animation>
+                        <animation effect="zoom" start="40,100" end="100,100" center="0,32" time="240" tween="back" easing="out">Visible</animation>
                         <control type="image">
                             <width>%(open_w)d</width><height>64</height>
                             <texture border="30" colordiffuse="%(text)s">silo/pill.png</texture>
@@ -247,6 +247,7 @@ def build():
             <!-- A show's seasons and episodes, the box set, Trailers &amp; More, More Like This
                  and Also In fill the screen to its edge: the page slides up so a focused
                  card's title and year stay on screen. -->
+%(opens)s
             <animation effect="slide" end="0,-%(lift)d" time="300" tween="cubic" easing="out" condition="Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72)">Conditional</animation>
             <!-- Logo, or the title in text. -->
             <control type="image">
@@ -580,6 +581,7 @@ def build():
             <!-- A show's seasons and episodes, the box set, Trailers &amp; More, More Like This
                  and Also In fill the screen to its edge: the page slides up so a focused
                  card's title and year stay on screen. -->
+%(opens)s
             <animation effect="slide" end="0,-%(lift)d" time="300" tween="cubic" easing="out" condition="Control.HasFocus(60) | Control.HasFocus(61) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(63) | Control.HasFocus(66) | Control.HasFocus(71) | Control.HasFocus(72)">Conditional</animation>
             <width>1920</width><height>%(lower_h)d</height>
             <orientation>vertical</orientation>
@@ -908,7 +910,7 @@ def build():
         </control>
     </controls>
 </window>
-''' % {'background': BACKGROUND, 'x': SAFE_X, 'top': TOP, 'text': TEXT, 'dim': TEXT_DIM, 'has_logo': has_logo,
+''' % {'background': BACKGROUND, 'x': SAFE_X, 'top': TOP, 'text': TEXT, 'dim': TEXT_DIM, 'has_logo': has_logo, 'opens': arrives().lstrip('\n'),
        'rt_marks': rt_marks(), 'facts_dot': FACTS_DOT, 'imdb_shown': split_ratings(VARIABLES)[1], 'tmdb_shown': split_ratings(VARIABLES)[2], 'other_season': OTHER_SEASON, 'play_first': play_first(),
        'mpaa': badge('$VAR[SiloDetailMpaa]', '[!String.IsEmpty(ListItem.Mpaa) | '
                      '!String.IsEmpty(ListItem.Property(silo.mpaa))]', 'silo_badge', 34).replace(

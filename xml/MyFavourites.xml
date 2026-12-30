@@ -21,6 +21,14 @@
             <ondown>noop</ondown>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <onleft>noop</onleft><onright>noop</onright>
+            <animation type="WindowOpen" reversible="false" condition="!Skin.HasSetting(no_slide_animations)">
+                <effect type="fade" start="0" end="100" time="200" />
+                <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+            </animation>
+            <animation type="Conditional" reversible="false" condition="Integer.IsGreater(Container(50).NumItems,0) + !Skin.HasSetting(no_slide_animations)">
+                <effect type="fade" start="0" end="100" time="200" />
+                <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+            </animation>
             <itemlayout width="348" height="262">
                 <control type="group">
                     <width>336</width><height>194</height>
@@ -54,7 +62,7 @@
             <focusedlayout width="348" height="262">
                 <control type="group">
                     <width>336</width><height>194</height>
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(50)">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus(50)">Conditional</animation>
                     <visible>!ListItem.IsParentFolder</visible>
                     <control type="image">
                         <left>6</left><top>6</top><width>324</width><height>182</height>
@@ -101,6 +109,8 @@
         <control type="group">
             <left>88</left><top>200</top>
             <visible>Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating</visible>
+            <animation effect="fade" start="0" end="100" delay="400" time="200">WindowOpen</animation>
+            <animation effect="fade" start="0" end="100" delay="400" time="200">Visible</animation>
             <control type="label">
                 <width>1400</width><height>44</height>
                 <align>left</align>

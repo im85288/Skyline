@@ -17,7 +17,7 @@ from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home import POSTER, card_layout  # noqa: E402
 from build_library import box_set_marks, BOX_SET_MEMBER  # noqa: E402
-from skyline_common import held, empty_message, spinner, focus_sheen, focus_zoom, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
+from skyline_common import arrives, held, empty_message, spinner, focus_sheen, focus_zoom, BACKGROUND, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, write_section  # noqa: E402
 
 WINDOW_ID = 1190
 QUERY = 'Skin.String(silo.search)'
@@ -297,7 +297,7 @@ def build():
             <orientation>vertical</orientation>
             <itemgap>0</itemgap>
             <scrolltime tween="cubic" easing="out">300</scrolltime>
-            <visible>!String.IsEmpty(%(query)s)</visible>%(rows)s
+            <visible>!String.IsEmpty(%(query)s)</visible>%(arrives)s%(rows)s
         </control>
         <!-- A trailer from an info page: its cover (Includes_SiloFrame.xml). -->
         <include>SiloTrailerCover</include>
@@ -310,7 +310,7 @@ def build():
            QUERY, ' + '.join('!' + has_items(k) for k in lists),
            ' | '.join(['Container(%d).IsUpdating' % k for k in lists]
                       + ['String.IsEqual(Window(Home).Property(%s),1)' % LOADING])), cy=ROWS_TOP + 160),
-       'pill_down': pill_down, 'rows_top': ROWS_TOP, 'rows_h': 1080 - ROWS_TOP, 'query': QUERY,
+       'pill_down': pill_down, 'rows_top': ROWS_TOP, 'rows_h': 1080 - ROWS_TOP, 'query': QUERY, 'arrives': arrives(),
        'rows': ''.join(row(i, *r) for i, r in enumerate(ROWS)), 'loading': LOADING}
 
 

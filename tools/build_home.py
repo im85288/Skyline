@@ -16,7 +16,7 @@ import re
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
-from skyline_common import (has_tagline, length_values, held, drift, BACKGROUND, BADGE_OUTLINE, CAST, CLOCK_W, HERO_META, HINT_DIM, PAGE_CLOCK_Y, PLOT, clock, RATING_SHOWN, ROOT, RT_MARKS,
+from skyline_common import (arrives, has_tagline, length_values, held, drift, BACKGROUND, BADGE_OUTLINE, CAST, CLOCK_W, HERO_META, HINT_DIM, PAGE_CLOCK_Y, PLOT, clock, RATING_SHOWN, ROOT, RT_MARKS,
                             SAFE_X, SUB_DIM, TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values,
                             empty_message, episodes_left, focus_sheen, focus_zoom, outlined_badge, spinner, watched_disc,
                             watched_veil, write_section,
@@ -2975,6 +2975,7 @@ def build():
             <orientation>vertical</orientation>
             <itemgap>%(row_overlap)d</itemgap>
             <scrolltime tween="cubic" easing="out">300</scrolltime>
+            <!-- A page's rows move in as it is chosen. -->%(page_moves)s
             <!-- Room for Recents' buttons while they have focus, under a card's plot. -->
             <animation effect="slide" end="0,%(hero_room)d" time="300" tween="cubic" easing="out" condition="ControlGroup(%(recents_buttons)d).HasFocus() + !$EXP[IsSiloRecentsTitle]">Conditional</animation>
             <onup>9000</onup>%(rows)s
@@ -3015,7 +3016,7 @@ def build():
                                    '%s + [%s | %s | %s]' % (no_rows, NO_ADDON, SIGNED_OUT, HOME_PROBLEM)) + sign_in() + recents_empty(),
        'loading_home': spinner('%s + !%s + !%s + !%s' % (no_rows, NO_ADDON, SIGNED_OUT, HOME_PROBLEM), cy=ROWS_TOP + 160,
                                caption='Loading Silo…'),
-       'rows': rows, 'tabs_top': BAR_TOP + 2 - CHEVRON_ROOM, 'tabs_h': 60 + CHEVRON_ROOM, 'tabs': tabs,
+       'page_moves': ''.join(arrives(page_visible(page)) for page in PAGES), 'rows': rows, 'tabs_top': BAR_TOP + 2 - CHEVRON_ROOM, 'tabs_h': 60 + CHEVRON_ROOM, 'tabs': tabs,
        'sub_open': SUB_OPEN, 'sub_slide': SUB_SLIDE, 'sub_menus': sub_menus(),
        'custom_chevron': custom_chevron(tabs),
        'youtube_return': youtube_return(), 'menu_return': menu_onload(),

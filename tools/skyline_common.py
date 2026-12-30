@@ -74,12 +74,35 @@ def has_tagline(item):
     return '[!String.IsEmpty(%(i)s.Tagline) | !String.IsEmpty(%(i)s.Art(silotagline))]' % {'i': item}
 
 
-# Focus as Silo's Apple TV app shows it: the card grows, with no ring.
+# Short moves, none longer than half a second, so nothing keeps the screen drawing at rest.
+# Off with Skyline's Use slide animations.
+MOVES = '!Skin.HasSetting(no_slide_animations)'
+
+
+def arrives(when=None, start='0,40', indent=12):
+    """A page's content fades in as it moves the last few pixels to its place: as its window opens, or each time
+    the condition when starts to hold (a list's titles are there, another page was chosen). Kodi leaves a
+    condition that already holds as the window opens at the end of its move, so coming back plays nothing."""
+    kind = 'Conditional' if when else 'WindowOpen'
+    return '''
+%(p)s<animation type="%(kind)s" reversible="false" condition="%(when)s">
+%(p)s    <effect type="fade" start="0" end="100" time="200" />
+%(p)s    <effect type="slide" start="%(start)s" end="0,0" time="300" tween="cubic" easing="out" />
+%(p)s</animation>''' % {'p': ' ' * indent, 'kind': kind, 'start': start,
+                        'when': ' + '.join('[%s]' % c if '|' in c else c for c in (when, MOVES) if c)}
+
+
+def list_arrives(list_id, indent=12):
+    """arrives() for a list: as its window opens, and when its titles come in after that."""
+    return arrives(indent=indent) + arrives('Integer.IsGreater(Container(%d).NumItems,0)' % list_id, indent=indent)
+
+
+# Focus as Silo's Apple TV app shows it: the card grows, with no ring. It goes a hair past its size and settles.
 FOCUS_ZOOM = 110
 
 
 def focus_zoom(condition, indent=24):
-    return ('\n%s<animation effect="zoom" start="100" end="%d" time="180" tween="sine" easing="out" '
+    return ('\n%s<animation effect="zoom" start="100" end="%d" time="240" tween="back" easing="out" '
             'center="auto" condition="%s">Conditional</animation>' % (' ' * indent, FOCUS_ZOOM, condition))
 
 
@@ -197,6 +220,9 @@ def empty_message(x, y, width, heading, hint, visible, indent=8, align='left'):
     out = ('\n%(p)s<control type="group">\n'
            '%(p)s    <left>%(x)d</left><top>%(y)d</top>\n'
            '%(p)s    <visible>%(visible)s</visible>\n'
+           # A list that has only just been asked for says nothing yet: without the wait it flashed as a page opened.
+           '%(p)s    <animation effect="fade" start="0" end="100" delay="400" time="200">WindowOpen</animation>\n'
+           '%(p)s    <animation effect="fade" start="0" end="100" delay="400" time="200">Visible</animation>\n'
            '%(p)s    <control type="label">\n'
            '%(p)s        <width>%(w)d</width><height>44</height>\n'
            '%(p)s        <align>%(align)s</align>\n'

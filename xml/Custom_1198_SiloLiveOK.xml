@@ -1257,7 +1257,7 @@
                 </itemlayout>
                 <focusedlayout width="588" height="359">
                 <control type="group">
-                <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(5600)">Conditional</animation>
+                <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus(5600)">Conditional</animation>
                     <control type="image">
                         <width>552</width><height>310</height>
                         <texture diffuse="silo/card_landscape_mask.png" colordiffuse="SkylineLiveCard">colors/white.png</texture>

@@ -482,7 +482,7 @@
             </itemlayout>
             <focusedlayout width="270" height="481">
                 <control type="group">
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(51)">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus(51)">Conditional</animation>
                     <control type="image">
                         <left>6</left><top>6</top>
                         <width>246</width><height>369</height>
@@ -960,7 +960,7 @@
             </itemlayout>
             <focusedlayout width="203" height="292">
                 <control type="group">
-                    <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(55)">Conditional</animation>
+                    <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus(55)">Conditional</animation>
                 <control type="image">
                     <left>6</left><top>6</top><width>179</width><height>268</height>
                     <aspectratio>scale</aspectratio>
@@ -1429,7 +1429,7 @@
             </itemlayout>
             <focusedlayout width="348" height="276">
                 <control type="group">
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(57)">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus(57)">Conditional</animation>
                     <control type="image">
                         <left>6</left><top>6</top>
                         <width>324</width><height>182</height>
@@ -1959,7 +1959,7 @@
             </itemlayout>
             <focusedlayout width="576" height="308">
                 <control type="group">
-                    <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(53)">Conditional</animation>
+                    <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus(53)">Conditional</animation>
                     <control type="image">
                         <left>6</left><top>6</top><width>548</width><height>280</height>
                         <texture border="24" colordiffuse="FF1E2024">silo/card_landscape_mask.png</texture>
@@ -2096,7 +2096,7 @@
                      without a size it's the whole row, so the still slid to the screen's edge. -->
                 <control type="group">
                     <width>372</width><height>214</height>
-                        <animation effect="zoom" start="100" end="110" time="180" tween="sine" easing="out" center="auto" condition="Control.HasFocus(52)">Conditional</animation>
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus(52)">Conditional</animation>
                     <control type="image">
                         <left>6</left><top>6</top>
                         <width>360</width><height>202</height>

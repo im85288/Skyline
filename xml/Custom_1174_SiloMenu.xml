@@ -12991,6 +12991,8 @@
         <control type="group">
             <left>720</left><top>514</top>
             <visible>System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + !Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1) + !String.IsEqual(Window(Home).Property(silokodi.menu.item),power)</visible>
+            <animation effect="fade" start="0" end="100" delay="400" time="200">WindowOpen</animation>
+            <animation effect="fade" start="0" end="100" delay="400" time="200">Visible</animation>
             <control type="label">
                 <width>1060</width><height>44</height>
                 <align>center</align>
