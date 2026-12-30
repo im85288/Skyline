@@ -8,7 +8,9 @@ At the top, the bar as Home draws it, with whatever is being changed lit. At
 the left, Skyline's own tabs that can be hidden and the viewer's items, which
 Right moves; at the right, the chosen item: what it opens, its name, its icon,
 the rows on its page (each renamed, restyled, moved or taken out where it is)
-and its submenu, which opens in the same place.
+and its submenu, which opens in the same place. Under them, what the power
+button opens (build_power.py): its entries at the right, each switched on or
+off and moved, with the viewer's own among them.
 
 The tabs are skin settings, so they work without KodiConnectForSilo. The items
 are its: it keeps the menu, hands it over as Home properties (silokodi.menu.*,
@@ -24,6 +26,7 @@ from build_home import (BAR_GAP, BAR_LEFT, BAR_RIGHT, BAR_TABS, BAR_TEXT, CAMERA
                         CUSTOM_SUB_MAX, HIDE_RECENTS, HIDE_REQUESTS, HIDE_TV, HIDE_YOUTUBE, HOUSE_SHOWN, MENU_BACK, TAB_ICONS,
                         TAB_LABELS, WIDGETS, YOUTUBE_LABEL, YOUTUBE_SHOWN, YOUTUBE_WIDTH, custom_label, custom_prop,
                         custom_shown, custom_width, prop, tab_shown, tab_width)
+from build_power import SLOTS, is_entry, power_prop, there as entry_there  # noqa: E402
 from skyline_common import (HINT_DIM, ROOT, SAFE_X, TEXT, TEXT_DIM, YOUTUBE_TV, empty_message,  # noqa: E402
                             write_section)
 
@@ -51,6 +54,9 @@ TAB_LINES = 11730  # +1 to 4
 ITEM_LINES, ADD_ITEM = 11740, 11749  # +1 to 2 (menu.EDITOR * 10)
 ITEM_ARROWS = 11750  # +1 and 2: the first item's Down, the second's Up
 WAY_BACK = 11770  # +1 and 2 (way_back)
+POWER_LINE, POWER_PANE = 11760, 30999
+POWER = 'power'  # CHOSEN's value for the power button's menu
+POWER_THERE = '!String.IsEmpty(%s)' % prop('silokodi.power.on')
 
 
 def pane_id(place, sub=False):
@@ -65,6 +71,15 @@ def setting_id(place, n):
 def line_id(place, sub, n, part=0):
     """A row's line (or a submenu entry's): 0 itself, 1 its cards, 2 up, 3 down, 4 take out. n 9: the line that adds one."""
     return place * 10000 + (1000 if sub else 0) + n * 10 + part
+
+
+def power_id(n, part=0):
+    """A line of the power menu's: 0 itself, 2 up, 3 down, 4 take out (powermenu.PANE). The two after the last: add one,
+    and put it back."""
+    return 30000 + n * 10 + part
+
+
+ADD_ENTRY, PUT_BACK = power_id(SLOTS + 1), power_id(SLOTS + 2)
 
 
 def run(do, place=None, **more):
@@ -230,7 +245,8 @@ def preview():
                 </control>''' % (custom_shown(slot), icon, custom_width(), custom_label(slot), slot + 1, slot + 1)
     out += piece(60, picture(60, 'silo/camera_icon.png'), CAMERAS_SHOWN, None)
     out += piece(60, picture(60, 'silo/house_icon.png'), HOUSE_SHOWN, None)
-    out += piece(60, picture(60, 'icons/settings.png'), None, None) + piece(60, picture(60, 'icons/power.png'), None, None)
+    when = '[%s | %s]' % (lit(POWER_LINE + 100), lit(POWER_PANE))
+    out += piece(60, picture(60, 'icons/settings.png'), None, None) + piece(60, picture(60, 'icons/power.png', when), None, when)
     return '''
         <!-- Home's bar as it will look: its own room and widths, so one too full for it is cut off here as it scrolls there. -->
         <control type="grouplist" id="%d">
@@ -260,7 +276,7 @@ ROOM = '%s + String.IsEmpty(%s)' % (SILO, prop('silokodi.menu.full'))
 def left_lines():
     """[(button id, when it shows)] of the left side, top to bottom."""
     return ([(TAB_LINES + n, shown) for n, (_, _, _, _, shown) in enumerate(TABS, 1)]
-            + [(ITEM_LINES + place, item_there(place)) for place in range(1, CUSTOM_SLOTS + 1)] + [(ADD_ITEM, ROOM)])
+            + [(ITEM_LINES + place, item_there(place)) for place in range(1, CUSTOM_SLOTS + 1)] + [(ADD_ITEM, ROOM), (POWER_LINE, POWER_THERE)])
 
 
 def up_down(control_id):
@@ -270,8 +286,8 @@ def up_down(control_id):
 
 
 def to_item():
-    """Right: the chosen item's settings, or its submenu while that shows."""
-    out = ''
+    """Right: the chosen item's settings, or its submenu while that shows; the power menu's entries while they do."""
+    out = tags('onright', [('String.IsEqual(%s,%s)' % (prop(CHOSEN), POWER), 'SetFocus(%d)' % POWER_PANE)])
     for place in range(1, CUSTOM_SLOTS + 1):
         here = 'String.IsEqual(%s,%d) + %s' % (prop(CHOSEN), place, item_there(place))
         out += tags('onright', [(here, 'SetFocus(%d)' % setting_id(place, 1))])
@@ -346,7 +362,7 @@ def left_side():
                 </control>''' % (LEFT_W, PAD, HINT_DIM, label, when)
     yours = '''
                 <control type="label">
-                    <width>%d</width><height>52</height>
+                    <width>%d</width><height>48</height>
                     <textoffsetx>%d</textoffsetx>
                     <aligny>center</aligny>
                     <font>silo_badge</font>
@@ -357,10 +373,25 @@ def left_side():
         <control type="grouplist" id="%d">
             <left>%d</left><top>%d</top><width>%d</width><height>%d</height>
             <orientation>vertical</orientation>
-            <itemgap>%d</itemgap>%s%s%s%s%s
+            <itemgap>%d</itemgap>%s%s%s%s%s%s
         </control>''' % (TABS_LIST, LEFT_X, y, LEFT_W, MAIN_Y + MAIN_H - 20 - y, PITCH - LINE_H, body, yours, items,
                          note('Your two places are used.', '%s + %s' % (SILO, FULL)),
-                         note('Your own items need KodiConnectForSilo.', '!' + SILO))
+                         note('Your own items need KodiConnectForSilo.', '!' + SILO), power_button())
+
+
+def power_button():
+    """The power menu's line, under the items, with its own caption."""
+    focused = 'Control.HasFocus(%d)' % POWER_LINE
+    chosen = 'String.IsEqual(%s,%s) + %s' % (prop(CHOSEN), POWER, lit(POWER_PANE))
+    body = caption('The power button', LEFT_W) + pill(LEFT_W, CAPTION_H, focused, chosen)
+    body += both(lambda c, when: image(PAD, CAPTION_H + 14, 32, 32, (c, 'icons/power.png'), when)
+                 + text(PAD + 52, CAPTION_H, 270, 'Power menu', c, when), focused)
+    body += text(LEFT_W - PAD - 150, CAPTION_H, 150, '$INFO[%s] shown' % prop('silokodi.power.shown'), HINT_DIM, '!' + focused,
+                 'silo_detail', 'right')
+    moves = up_down(POWER_LINE) + tags('onright', 'SetFocus(%d)' % POWER_PANE)
+    moves += tags('onfocus', ['SetProperty(%s,%s,home)' % (CHOSEN, POWER), 'ClearProperty(%s,home)' % VIEW])
+    body += button(POWER_LINE, 0, CAPTION_H, LEFT_W, LINE_H, 'SetFocus(%d)' % POWER_PANE, moves)
+    return group(POWER_LINE + 100, LEFT_W, body, POWER_THERE, h=LINE_H + CAPTION_H)
 
 
 # ----- the right: the chosen item -----
@@ -468,6 +499,29 @@ def add_line(place, sub, count, above, below):
             + pane_line(place, control_id, RIGHT_W, body, moves, clicks, visible='%s + %s' % (some, room)))
 
 
+def pane(control_id, body, visible):
+    more = 'Container(%d).HasNext' % control_id
+    return '''
+        <control type="group">
+            <visible>%(visible)s</visible>
+            <animation effect="fade" start="0" end="100" time="160">Visible</animation>
+            <control type="grouplist" id="%(id)d">
+                <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
+                <orientation>vertical</orientation>
+                <scrolltime tween="cubic" easing="out">240</scrolltime>
+                <itemgap>%(gap)d</itemgap>%(body)s
+            </control>
+            <!-- More below. -->
+            <control type="image">
+                <left>%(cx)d</left><top>%(cy)d</top><width>32</width><height>19</height>
+                <texture flipy="true" colordiffuse="%(dim)s">silo/chevron_up.png</texture>
+                <visible>%(more)s</visible>
+            </control>
+        </control>''' % {'visible': visible, 'id': control_id, 'x': RIGHT_X, 'y': MAIN_Y + 20, 'w': RIGHT_W, 'h': MAIN_H - 48,
+                     'gap': PITCH - LINE_H, 'body': body, 'cx': RIGHT_X + RIGHT_W // 2 - 16, 'cy': MAIN_Y + MAIN_H - 24,
+                     'dim': HINT_DIM, 'more': more}
+
+
 def right_side(place):
     slot = place - 1
     here = 'String.IsEqual(%s,%d) + %s' % (prop(CHOSEN), place, item_there(place))
@@ -533,31 +587,71 @@ def right_side(place):
         at = n - 1
         sub += listed_line(place, True, n, CUSTOM_SUB_MAX, to_first('onup', entries[:at][::-1]), to_first('ondown', entries[at + 1:]))
     sub += add_line(place, True, CUSTOM_SUB_MAX, to_first('onup', entry_lines[::-1]), '')
-
-    def pane(control_id, body, visible):
-        more = 'Container(%d).HasNext' % control_id
-        return '''
-        <control type="group">
-            <visible>%(visible)s</visible>
-            <animation effect="fade" start="0" end="100" time="160">Visible</animation>
-            <control type="grouplist" id="%(id)d">
-                <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
-                <orientation>vertical</orientation>
-                <scrolltime tween="cubic" easing="out">240</scrolltime>
-                <itemgap>%(gap)d</itemgap>%(body)s
-            </control>
-            <!-- More below. -->
-            <control type="image">
-                <left>%(cx)d</left><top>%(cy)d</top><width>32</width><height>19</height>
-                <texture flipy="true" colordiffuse="%(dim)s">silo/chevron_up.png</texture>
-                <visible>%(more)s</visible>
-            </control>
-        </control>''' % {'visible': visible, 'id': control_id, 'x': RIGHT_X, 'y': MAIN_Y + 20, 'w': RIGHT_W, 'h': MAIN_H - 48,
-                         'gap': PITCH - LINE_H, 'body': body, 'cx': RIGHT_X + RIGHT_W // 2 - 16, 'cy': MAIN_Y + MAIN_H - 24,
-                         'dim': HINT_DIM, 'more': more}
     showing_sub = 'String.IsEqual(%s,sub)' % prop(VIEW)
     return (pane(pane_id(place), lines, '%s + !%s' % (here, showing_sub))
             + pane(pane_id(place, True), sub, '%s + %s' % (here, showing_sub)) + way_back(place))
+
+
+# ----- the right: the power menu -----
+
+def entry_line(n):
+    """An entry of the power menu: OK switches one of Skyline's on or off, or changes one of the viewer's own; Right to
+    its arrows and, on their own, the cross."""
+    main, up, down, cross = (power_id(n, part) for part in (0, 2, 3, 4))
+    title = 'What it opens' if n == 1 else ''
+    top = CAPTION_H if title else 0
+    own, focused = is_entry(n, 'own'), lit(power_id(n, 9))
+    can_up, can_down = ('!String.IsEmpty(%s)' % power_prop(n, way) for way in ('up', 'down'))
+    # The nearest that applies each way: of a run of entries only three can be missing (build_power.COMES_AND_GOES).
+    before = [(power_id(k), entry_there(k)) for k in range(n - 1, max(0, n - 5), -1)]
+    after = [(power_id(k), entry_there(k)) for k in range(n + 1, min(SLOTS, n + 4) + 1)]
+    after += [(ADD_ENTRY, ENTRY_ROOM), (PUT_BACK, CHANGED)]
+    vertical = to_first('onup', before) + to_first('ondown', after)
+    moves = {
+        main: tags('onleft', 'SetFocus(%d)' % POWER_LINE) + to_first('onright', [(up, can_up), (down, can_down), (cross, own)]),
+        up: tags('onleft', 'SetFocus(%d)' % main) + to_first('onright', [(down, can_down), (cross, own)]),
+        down: to_first('onleft', [(up, can_up), (main, None)]) + to_first('onright', [(cross, own)]),
+        cross: to_first('onleft', [(down, can_down), (up, can_up), (main, None)]) + tags('onright', 'noop')}
+    moves = {key: found + vertical for key, found in moves.items()}
+    x_end = RIGHT_W - PAD - 58  # a switch's place; the cross goes in the middle of it
+    x_down, x_up = x_end - 8 - PART, x_end - 8 - 2 * PART
+    icon, name, opens = ('$INFO[%s]' % power_prop(n, field) for field in ('icon', 'name', 'opens'))
+    out = (caption(title, RIGHT_W) if title else '') + pill(RIGHT_W, top, focused)
+    out += both(lambda c, when: image(PAD, top + 14, 32, 32, (c, icon), when) + text(PAD + 52, top, 460, name, c, when), focused)
+    out += ''.join(text(x - 440, top, 440, opens, c, when, 'silo_detail', 'right')
+                   for c, when, x in (('99000000', focused, x_up - 16), (HINT_DIM, '!' + focused, RIGHT_W - PAD)))
+    out += '''
+                    <control type="group">
+                        <visible>!%s</visible>%s
+                    </control>''' % (own, dark_switch(x_end, top + 15, 'String.IsEmpty(%s)' % power_prop(n, 'hidden'), focused))
+    out += button(main, 0, top, RIGHT_W, LINE_H, [('!' + own, run('power_toggle', n=n)), (own, run('power_change', n=n))], moves[main])
+    for control_id, x, picture, possible, action in (
+            (up, x_up, 'silo/arrow_up.png', can_up, run('power_move', n=n, by='up')),
+            (down, x_down, 'silo/arrow_down.png', can_down, run('power_move', n=n, by='down')),
+            (cross, x_end + 9, 'silo/close.png', own, run('power_remove', n=n))):
+        out += mark(control_id, x, top + 10, picture, focused, possible, action, moves[control_id], faint=control_id != cross)
+    return group(power_id(n, 9), RIGHT_W, out, entry_there(n), h=LINE_H + top)
+
+
+ENTRY_ROOM = 'String.IsEmpty(%s)' % prop('silokodi.power.full')
+CHANGED = '!String.IsEmpty(%s)' % prop('silokodi.power.changed')
+
+
+def power_side():
+    lines = [(power_id(n), entry_there(n)) for n in range(1, SLOTS + 1)]
+    out = ''.join(entry_line(n) for n in range(1, SLOTS + 1))
+    left = tags('onleft', 'SetFocus(%d)' % POWER_LINE) + tags('onright', 'noop')
+    for control_id, icon, label, shown, clicks, moves in (
+            (ADD_ENTRY, 'silo/bar_star.png', 'Add an entry', ENTRY_ROOM, run('power_add'),
+             to_first('onup', lines[::-1]) + to_first('ondown', [(PUT_BACK, CHANGED)])),
+            (PUT_BACK, 'icons/infodialogs/update.png', 'Put it back as it was', CHANGED, run('power_reset'),
+             to_first('onup', [(ADD_ENTRY, ENTRY_ROOM)] + lines[::-1]))):
+        def body(top, focused, icon=icon, label=label):
+            sign = (lambda c, when: text(PAD, top, 32, '+', c, when, align='center')) if control_id == ADD_ENTRY else \
+                (lambda c, when: image(PAD, top + 14, 32, 32, (c, icon), when))
+            return both(lambda c, when: sign(c, when) + text(PAD + 52, top, 600, label, c, when), focused)
+        out += pane_line(POWER, control_id, RIGHT_W, body, left + moves, clicks, visible=shown)
+    return pane(POWER_PANE, out, 'String.IsEqual(%s,%s) + %s' % (prop(CHOSEN), POWER, POWER_THERE))
 
 
 # ----- the line at the bottom -----
@@ -594,7 +688,15 @@ def help_values():
         (has(*[setting_id(p, 5) for p in places]), 'What shows in place of the bar when you press Up on it.'),
         (has(*[setting_id(p, 6) for p in places]), 'Asks first. Its rows and submenu go with it.'),
         (has(*entries), 'OK gives it another name or something else to open. Back returns to the item.'),
-        (has(*every(lambda p: [line_id(p, True, 9)])), 'Up to eight. Back returns to the item.')]
+        (has(*every(lambda p: [line_id(p, True, 9)])), 'Up to eight. Back returns to the item.'),
+        (has(POWER_LINE), 'What the power button opens, in your order, with entries of your own.'),
+        (has(ADD_ENTRY), 'A page, an add-on, a folder, a channel or a command, at the top of the menu. Up to eight.'),
+        (has(PUT_BACK), 'Asks first. Your own entries go with it.'),
+        ('[%s]' % ' | '.join('[%s + %s]' % (has(power_id(n)), is_entry(n, 'own')) for n in range(1, SLOTS + 1)),
+         'OK gives it another name or icon, or something else to open. Right moves it or takes it out.'),
+        (has(*[power_id(n) for n in range(1, SLOTS + 1)]), 'OK puts it in the menu or leaves it out. Right moves it.'),
+        (has(*[power_id(n, part) for n in range(1, SLOTS + 1) for part in (2, 3)]), 'OK moves it.'),
+        (has(*[power_id(n, 4) for n in range(1, SLOTS + 1)]), 'OK takes it out.')]
 
 
 def variables():
@@ -633,7 +735,7 @@ def build():
         </control>''' % (PANEL_X, BAR_PANEL_Y, PANEL_W, BAR_PANEL_H, PANEL_X, MAIN_Y, PANEL_W, MAIN_H, SPLIT, MAIN_Y + 30, MAIN_H - 60)
     none_yet = empty_message(RIGHT_X + PAD, MAIN_Y + 230, RIGHT_W - 2 * PAD, 'Nothing of your own in the bar yet',
                              'Choose Add an item, or hold OK on a folder or an add-on anywhere in Kodi.',
-                             '%s + !%s' % (SILO, item_there(1)), align='center')
+                             '%s + !%s + !String.IsEqual(%s,%s)' % (SILO, item_there(1), prop(CHOSEN), POWER), align='center')
     chosen_gone = 'String.IsEqual(%s,2) + !%s' % (prop(CHOSEN), item_there(2))
     return '''<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated by tools/build_menu.py: edit that, not this. -->
@@ -650,7 +752,7 @@ def build():
         <include>SiloPage</include>
         <include content="SiloFrame">
             <param name="title">Customise menu</param>
-            <param name="sub">What Home's bar shows, and what your own items open.</param>
+            <param name="sub">What Home's bar and its power button show, and items of your own.</param>
         </include>%(panels)s%(preview)s%(left)s%(right)s%(none)s
         <control type="group">
             <left>%(x)d</left><top>%(help_y)d</top>
@@ -671,9 +773,10 @@ def build():
 ''' % {'window': WINDOW, 'default': TABS_LIST, 'view': VIEW, 'chosen': prop(CHOSEN), 'from_bar': 'silokodi.menu.from', 'back': MENU_BACK, 'chosen_info': 'Window(Home).Property(%s)' % CHOSEN, 'chosen_name': CHOSEN, 'gone': chosen_gone,
        # The item it was opened for, else the first line there is.
        'focus': ''.join('\n    <onload condition="String.IsEqual(%s,%d) + %s">SetFocus(%d)</onload>' % (
-           prop(CHOSEN), place, item_there(place), ITEM_LINES + place) for place in range(1, CUSTOM_SLOTS + 1)),
+           prop(CHOSEN), place, item_there(place), ITEM_LINES + place) for place in range(1, CUSTOM_SLOTS + 1))
+       + '\n    <onload condition="String.IsEqual(%s,%s) + %s">SetFocus(%d)</onload>' % (prop(CHOSEN), POWER, POWER_THERE, POWER_LINE),
        'panels': panels, 'preview': preview(), 'left': left_side(),
-       'right': ''.join(right_side(place) for place in range(1, CUSTOM_SLOTS + 1)), 'none': none_yet,
+       'right': ''.join(right_side(place) for place in range(1, CUSTOM_SLOTS + 1)) + power_side(), 'none': none_yet,
        'x': PANEL_X + 28, 'help_y': MAIN_Y + MAIN_H + 22, 'dim': TEXT_DIM}
 
 

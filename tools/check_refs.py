@@ -19,10 +19,13 @@ check_moves.py does for moves. Each of these fails silently on the TV:
 - a variable inside a variable shares no test of a window's own lists and
   controls with a texture's colour or a timer: Kodi keeps one answer a frame
   for each test's text there, and those two ask for the window on top. Under
-  a menu, Home's artwork, logo and details went (build_home.py own_answers).
+  a menu, Home's artwork, logo and details went (build_home.py own_answers);
+- a variable or an expression is defined once. Written outside its section's
+  end marker, it is added again by each build, which never comes out the same.
 
     python3 tools/check_refs.py
 """
+import collections
 import glob
 import os
 import re
@@ -80,6 +83,14 @@ def definitions():
         expressions |= {e.get('name') for e in root.iter('expression') if e.get('name')}
         named |= {i.get('name') for i in root.iter('include') if i.get('name')}
     return variables, expressions, named
+
+
+def defined_twice():
+    """A message for each variable or expression with more than one definition."""
+    seen = collections.Counter((kind, item.get('name')) for path in xml_files()
+                               for kind in ('variable', 'expression')
+                               for item in ElementTree.parse(path).getroot().iter(kind))
+    return ['%s %s is defined %d times' % (kind, name, count) for (kind, name), count in sorted(seen.items()) if count > 1]
 
 
 def names(root, defined_fonts, variables, expressions, named):
@@ -219,11 +230,11 @@ def main():
         if '<window' in raw:
             found += list(control_ids(path, raw, defs))
         problems += ['%s: %s' % (name, message) for _, message in found]
-    problems += ['Variables.xml: %s' % message for message in shared_answers()]
+    problems += ['Variables.xml: %s' % message for message in shared_answers() + defined_twice()]
     if problems:
         sys.stderr.write('\n'.join(problems) + '\n')
         return 1
-    print('Every condition, font, variable, include and list item property names something that exists.')
+    print('Every condition, font, variable, include and list item property names something that exists, once.')
     return 0
 
 

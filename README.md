@@ -61,8 +61,10 @@ them, each shown by its name or by an icon. While every tab is in the bar a long
 - **Rows:** give an item up to six and it opens them as a page of its own, like Home's. Each row's cards are posters,
   wide or square, or chosen for you.
 - **A submenu:** Up on the item opens it in the bar's place, as on Movies and Shows.
-- **From anywhere in Kodi:** hold OK on a folder or an add-on and choose **Add to Skyline's menu**: as an item, a row
-  or a submenu entry. Hold OK on an item in the bar to change it.
+- **The power menu:** what the power button opens, too: each entry switched on or off and moved, and up to eight of
+  your own (Favorites, a channel, an add-on...).
+- **From anywhere in Kodi:** hold OK on a folder or an add-on and choose **Add to Skyline's menu**: as an item, a row,
+  a submenu entry or an entry in the power menu. Hold OK on an item in the bar, or on the power button, to change it.
 
 Changes show at once. KodiConnectForSilo keeps the menu, the same one for Kodi 21 and 22, and brings over the menu you
 made with the Skin Shortcuts add-on the first time it starts. Skyline no longer uses that add-on: uninstall it unless
@@ -83,7 +85,7 @@ Each setting explains itself in the line under the tab's name when it has focus.
 - **Look:** Colours; Recommended add-ons (Up Next, YouTube and more, with what each adds); Use slide animations;
   Clock; Silo screensaver (KodiConnectForSilo's backdrops as Kodi's screensaver, in one press), its
   Clear logo and the delay before it starts; Sharp pictures for 4K menus; Reset Skyline's options.
-- **Home:** Customise menu (the bar's tabs and your own items, above); **Top 10 rows**, which opens
+- **Home:** Customise menu (the bar's tabs, the power menu and your own items, above); **Top 10 rows**, which opens
   KodiConnectForSilo's choice of Home rows to number; Episode pictures on Home (an episode's own picture instead of
   its show's artwork); the TV page's teams, and whether it plays on opening.
 - **Titles:** IMDb, TMDB and Rotten Tomatoes ratings, each shown or hidden everywhere (all on by default);
@@ -127,6 +129,7 @@ python3 tools/build_all.py
 - `build_showcase.py`, `build_options.py`, `build_upnext.py`: the player's styles, its Options sheet and Up
   Next's windows.
 - `build_tv.py`: Live TV's guide and programme information.
+- `build_power.py`: the power menu (`xml/DialogButtonMenu.xml`); KodiConnectForSilo's `powermenu.py` keeps what's in it.
 - `build_menu.py`: the Customise menu page (`xml/Custom_1174_SiloMenu.xml`); KodiConnectForSilo's `menu.py` keeps
   the menu and publishes it as Home's properties.
 - `build_colours.py` runs last: it turns the colours a theme changes into the names `colors/defaults.xml`,

@@ -716,7 +716,7 @@ LOOK_SETTINGS = (
 # Home: the page for its bar (build_menu.py: the tabs to show, and the viewer's own items), the numbered rows and
 # the TV page's own options.
 HOME_SETTINGS = (
-    setting('button', 782, 'Customise menu', 'ActivateWindow(1174)', label2='Tabs, and items of your own')
+    setting('button', 782, 'Customise menu', 'ActivateWindow(1174)', label2='Tabs, the power menu, your own items')
     + setting('button', 794, 'Top 10 rows', 'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=top10)',
               label2='Numbered Home rows', visible=SILO)
     + setting('button', 773, 'TV page: my teams', SILO_CHOICE % 'tv_teams', label2='$INFO[Skin.String(SkylineTvTeams)]',

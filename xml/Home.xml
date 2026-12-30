@@ -44,6 +44,7 @@
     <onload condition="!String.IsEmpty(Window(Home).Property(silo.youtube.leave))">ClearProperty(silo.youtube.leave,home)</onload>
     <onload condition="String.IsEqual(Window(Home).Property(silo.menu.back),1) + !String.IsEmpty(Window(Home).Property(silokodi.menu.1.name)) + String.IsEmpty(Window(Home).Property(silokodi.menu.1.hidden))">SetFocus(9031)</onload>
     <onload condition="String.IsEqual(Window(Home).Property(silo.menu.back),2) + !String.IsEmpty(Window(Home).Property(silokodi.menu.2.name)) + String.IsEmpty(Window(Home).Property(silokodi.menu.2.hidden))">SetFocus(9032)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(silo.menu.back),power)">SetFocus(9010)</onload>
     <onload>ClearProperty(silo.menu.back,home)</onload>
     <backgroundcolor>SkylineBackground</backgroundcolor>
     <controls>

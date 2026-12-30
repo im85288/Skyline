@@ -1825,7 +1825,8 @@ def youtube_tab():
 # took the Select for a skin reload and opened the window again.)
 # Home, shown again, presses the button.
 YOUTUBE_LEAVE = 'silo.youtube.leave'
-# The item (its place, from 1) whose settings were opened from the bar, on Back from them (build_menu.py).
+# The item (its place, from 1; 'power' for the power button) whose settings were opened from the bar, on Back from
+# them (build_menu.py).
 MENU_BACK = 'silo.menu.back'
 # Back in the add-on's menu goes up to the bar, as on Skyline's pages: the menu's <onback> sets this and focuses
 # the bar; the add-on, seeing Back away from its menu, focuses its menu again, whose <onfocus> then goes on to
@@ -1898,6 +1899,7 @@ def menu_onload():
     deleted or hidden one leaves the focus where Home puts it."""
     return ''.join('    <onload condition="String.IsEqual(%s,%d) + %s">SetFocus(%d)</onload>\n'
                    % (prop(MENU_BACK), slot + 1, custom_shown(slot), control_id) for slot, control_id in enumerate(CUSTOM_IDS)) \
+        + '    <onload condition="String.IsEqual(%s,power)">SetFocus(9010)</onload>\n' % prop(MENU_BACK) \
         + '    <onload>ClearProperty(%s,home)</onload>\n' % MENU_BACK
 
 
@@ -3507,7 +3509,10 @@ def by_page(xml):
             first.append(pick('String.StartsWith(%s,%s)' % (prop('silo.row'), key) if key else empty, part))
         return out + '    <variable name="%s">\n%s    </variable>\n' % (name, ''.join(first))
     out = re.sub(r'    <variable name="(\w+)">\n(.*?)    </variable>\n', split, xml, flags=re.S)
-    return out + ''.join('    <expression name="%s">%s</expression>\n' % copy for copy in sorted(copies.items()))
+    # Inside the section: what's after its end marker, the next build doesn't replace.
+    end = out.rindex('    <!-- end Silo Skyline -->')
+    return out[:end] + ''.join('    <expression name="%s">%s</expression>\n' % copy
+                               for copy in sorted(copies.items())) + out[end:]
 
 
 def add_variables():

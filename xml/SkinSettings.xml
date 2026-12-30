@@ -114,7 +114,7 @@
 				<visible>Container(9000).HasFocus(2)</visible>
 				<control type="button" id="782">
 					<label>Customise menu</label>
-					<label2>Tabs, and items of your own</label2>
+					<label2>Tabs, the power menu, your own items</label2>
 					<include>DefaultSettingButton</include>
 					<onclick>ActivateWindow(1174)</onclick>
 				</control>
