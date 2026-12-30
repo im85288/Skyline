@@ -3430,6 +3430,30 @@ def add_fonts():
 
 SHORT_LIST = 24  # entries: a variable no longer than this stays whole
 ROW_IS = re.compile(r'String\.IsEqual\(%s,((\d\d)\d\d)\)' % re.escape(prop('silo.row')))
+# The colours by_page splits: a texture's colour, which Kodi asks for on behalf of the window on top.
+COLOURS = ('SiloHeroTint',)
+
+
+OWN_LIST = (re.compile(r'\bContainer\((?=[1-9])'), 'Container(0')
+
+
+def own_answers(line, expressions, copies):
+    """A value of a variable inside a variable, its conditions' list numbers written with a leading zero (the same
+    list to Kodi). Kodi ties a variable's conditions to its window, but not those of a variable inside it: it keeps
+    one answer a frame for each condition's text, whoever asks. With a menu over Home, the wash's colour and the
+    first-row timer ask for the menu, which has no rows, and the hero took their answer: its artwork, logo and
+    details went. Written its own way, the hero's is asked for Home alone (check_refs.py checks). An expression
+    that names a list gets a copy written so (`copies`: its name and text)."""
+    def expression(match):
+        name = match.group(1)
+        if not OWN_LIST[0].search(expressions.get(name, '')):
+            return match.group(0)
+        copies[name + 'Own'] = OWN_LIST[0].sub(OWN_LIST[1], expressions[name])
+        return '$EXP[%sOwn]' % name
+
+    def own(match):
+        return OWN_LIST[0].sub(OWN_LIST[1], re.sub(r'\$EXP\[(\w+)\]', expression, match.group(0)))
+    return re.sub(r'(?<=condition=")[^"]*', own, line)
 
 
 def by_page(xml):
@@ -3439,6 +3463,9 @@ def by_page(xml):
     every frame, wherever in it the answer is: with all pages' rows in each (740 values for the artwork) that was a
     good part of what Home cost a TV box at rest. A value goes with its row's number (silo.row's first two digits
     are its page's), so none can stand in for another's."""
+    expressions = dict(re.findall(r'<expression name="(\w+)">([^<]*)</expression>', xml))
+    copies = {}
+
     def variable(name, lines):
         assert '"%s"' % name not in xml, name
         return '    <variable name="%s">\n%s    </variable>\n' % (name, ''.join(lines))
@@ -3462,7 +3489,9 @@ def by_page(xml):
                 assert not groups, (name, condition)
                 first.append(line)
             else:
-                groups.setdefault(key, []).append((row and row.group(1), line))
+                groups.setdefault(key, []).append((row and row.group(1),
+                                                   line if name in COLOURS
+                                                   else own_answers(line, expressions, copies)))
         out = ''
         for key, own in groups.items():
             part = name + (PAGES[int(key) - 50].capitalize() if key else 'First')
@@ -3477,7 +3506,8 @@ def by_page(xml):
             out += variable(part, lines)
             first.append(pick('String.StartsWith(%s,%s)' % (prop('silo.row'), key) if key else empty, part))
         return out + '    <variable name="%s">\n%s    </variable>\n' % (name, ''.join(first))
-    return re.sub(r'    <variable name="(\w+)">\n(.*?)    </variable>\n', split, xml, flags=re.S)
+    out = re.sub(r'    <variable name="(\w+)">\n(.*?)    </variable>\n', split, xml, flags=re.S)
+    return out + ''.join('    <expression name="%s">%s</expression>\n' % copy for copy in sorted(copies.items()))
 
 
 def add_variables():

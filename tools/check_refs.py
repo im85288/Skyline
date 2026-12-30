@@ -15,7 +15,11 @@ check_moves.py does for moves. Each of these fails silently on the TV:
   a hint keyed on it never changes;
 - no condition names something Kodi doesn't have (NOT_KODIS): it reads
   false, with nothing in the log. System.HasModalDialog did, so a guard
-  "not under a dialog" never held back the guide's focus timer.
+  "not under a dialog" never held back the guide's focus timer;
+- a variable inside a variable shares no test of a window's own lists and
+  controls with a texture's colour or a timer: Kodi keeps one answer a frame
+  for each test's text there, and those two ask for the window on top. Under
+  a menu, Home's artwork, logo and details went (build_home.py own_answers).
 
     python3 tools/check_refs.py
 """
@@ -36,6 +40,8 @@ EXP_USE = re.compile(r'\$EXP\[([^\]$]+)\]')
 ITEM_PROPERTY = re.compile(r'(?<![\w.])ListItem\.Property\(([^)$]+)\)', re.IGNORECASE)
 LIST_PROPERTY = re.compile(r'Container\((\d+)\)\.ListItem(?:\(-?\d+\)|Absolute\(\d+\)|NoWrap\(-?\d+\))?'
                            r'\.Property\(([^)$]+)\)', re.IGNORECASE)
+# What a test asks of the window it is read for.
+OWN_TEST = re.compile(r'\b(?:Container|ListItem|Control|ControlGroup)\b', re.IGNORECASE)
 # Names Kodi doesn't have (each reads false, unlogged), with what to use instead.
 NOT_KODIS = {'System.HasModalDialog': 'System.HasActiveModalDialog (or System.HasVisibleModalDialog)'}
 
@@ -125,6 +131,7 @@ def item_properties(root):
     # A given list's item, anywhere.
     text = ElementTree.tostring(root, encoding='unicode')
     for list_id, read in LIST_PROPERTY.findall(text):
+        list_id = list_id.lstrip('0')
         if list_id in lists:
             check([list_id], read, 'by its id')
     # The list's own layouts' conditions.
@@ -143,6 +150,62 @@ def item_properties(root):
     return sorted(problems)
 
 
+def tests(condition, expressions):
+    """The parts of a condition that ask about the window's own lists and controls, as Kodi keeps them."""
+    while EXP_USE.search(condition):
+        condition = EXP_USE.sub(lambda m: '[%s]' % expressions.get(m.group(1), ''), condition)
+    parts, depth, part = [], 0, ''
+    for letter in condition:
+        depth += (letter == '(') - (letter == ')')
+        if not depth and letter in '[]|+!':
+            parts.append(part)
+            part = ''
+        else:
+            part += letter
+    return {p.strip().lower() for p in parts + [part] if OWN_TEST.search(p)}
+
+
+def shared_answers():
+    """A message for each colour or timer that shares tests with variables inside variables."""
+    variables, expressions, inside, colours = {}, {}, set(), set()
+    for path in xml_files():
+        raw = open(path, encoding='utf-8').read()
+        colours |= set(re.findall(r'colordiffuse="\$VAR\[(\w+)', raw))
+        root = ElementTree.fromstring(raw.encode('utf-8'))
+        expressions.update((e.get('name'), e.text or '') for e in root.iter('expression'))
+        for variable in root.iter('variable'):
+            values = [(v.get('condition') or '', VAR_USE.findall(v.text or '')) for v in variable.findall('value')]
+            variables[variable.get('name')] = values
+            inside.update(name for _, names_in in values for name in names_in)
+    asked = {}
+    for colour in colours:
+        waiting, seen = [colour], set()
+        while waiting:
+            name = waiting.pop()
+            if name in seen:
+                continue
+            seen.add(name)
+            for condition, names_in in variables.get(name, ()):
+                waiting += names_in
+                for test in tests(condition, expressions):
+                    asked.setdefault(test, 'the colour %s' % colour)
+        inside -= seen  # a colour's own are asked by it alone
+    for timer in ElementTree.parse(os.path.join(ROOT, 'xml', 'Timers.xml')).getroot().iter('timer'):
+        for part in timer:
+            condition = part.get('condition') or '' if part.tag in ('onstart', 'onstop') else part.text or ''
+            if part.tag in ('start', 'stop', 'onstart', 'onstop'):
+                for test in tests(condition, expressions):
+                    asked.setdefault(test, 'the timer %s' % timer.findtext('name'))
+    shared = {}
+    for name in sorted(inside):
+        for condition, _ in variables.get(name, ()):
+            for test in tests(condition, expressions):
+                if test in asked:
+                    shared.setdefault(asked[test], []).append((name, test))
+    return ['%d tests of variables inside variables are shared with %s, so under a menu they read the menu\'s answer: '
+            '$VAR[%s]\'s %s, say' % (len(set(found)), who, *found[0]) for who, found in sorted(shared.items())]
+
+
 def main():
     defs = includes()
     defined_fonts = fonts()
@@ -156,6 +219,7 @@ def main():
         if '<window' in raw:
             found += list(control_ids(path, raw, defs))
         problems += ['%s: %s' % (name, message) for _, message in found]
+    problems += ['Variables.xml: %s' % message for message in shared_answers()]
     if problems:
         sys.stderr.write('\n'.join(problems) + '\n')
         return 1
