@@ -534,6 +534,18 @@ def multiview_icon(name='multiview.png', size=64):
     write_png(name, size, size, alpha)
 
 
+def film_icon(name='film.png', size=64):
+    """The note of a scene in a film's credits: a frame of film, filled, with
+    its perforations down both sides and the picture cut out."""
+    cut = [(20.0, 14.0, 24.0, 15.0, 3), (20.0, 35.0, 24.0, 15.0, 3)] \
+        + [(x, y, 7.0, 7.0, 2) for x in (7.0, 50.0) for y in (13.0, 28.5, 44.0)]
+
+    def alpha(x, y):
+        frame = rounded_rect_coverage(x, y - 5, size, size - 10, 9)
+        return max(0.0, frame - sum(rounded_rect_coverage(x - cx, y - cy, w, h, r) for cx, cy, w, h, r in cut))
+    write_png(name, size, size, alpha)
+
+
 def youtube_mark(name='youtube_mark.png', width=128, height=90):
     """Recents' card for the YouTube screen (KodiConnectForSilo's recents.py):
     a rounded screen with a play triangle cut out, white as the other icons."""
@@ -570,6 +582,7 @@ if __name__ == '__main__':
     camera_icon()
     multiview_icon()
     youtube_mark()
+    film_icon()
     # The Cameras page's focus: 6 px outside the tile's rounded corners, stretched with border="32".
     focus_ring('camera_ring.png', 96, 96, 30, 5)
     hero_mask()
