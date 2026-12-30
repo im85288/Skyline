@@ -84,7 +84,7 @@ def build():
     <onunload>ClearProperty(silo.rbrowse.media,home)</onunload>
     <backgroundcolor>SkylineBackground</backgroundcolor>
     <controls>
-        <include>SiloPage</include>
+        <include>SiloPageColour</include>
         <!-- The focused title's artwork, faint behind the grid. -->
         <control type="image">
             <left>576</left><top>0</top><width>1344</width><height>756</height>

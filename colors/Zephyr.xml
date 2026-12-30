@@ -8,6 +8,9 @@
 	<color name="SkylineGlass">FF575960</color>
 	<color name="SkylineCard">FF2A2B2E</color>
 	<color name="SkylineCardEmpty">FF333438</color>
+	<color name="SkylineShade">F21A1B1D</color>
+	<color name="SkylineShade82">D21A1B1D</color>
+	<color name="SkylineShade43">6E1A1B1D</color>
 	<color name="SkylineFocus">FF0385B5</color>
 	<color name="SkylineFocusText">FFFFFFFF</color>
 	<color name="SkylineFocusTextDim">B3FFFFFF</color>

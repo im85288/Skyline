@@ -526,9 +526,9 @@
     </timer>
     <timer>
         <name>silo_focus_boxsets</name>
-        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(62).NumItems,0) + !Control.HasFocus(62) + !Control.HasFocus(60)</start>
+        <start reset="true">[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(62).NumItems,0) + !Control.HasFocus(62) + !Control.HasFocus(60) + !Control.HasFocus(63)</start>
         <stop>true</stop>
-        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(62)">SetFocus(62)</onstop>
+        <onstop condition="[Window.IsActive(1191) | Window.IsActive(1193)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(62) + !Control.HasFocus(63)">SetFocus(62)</onstop>
     </timer>
     <!-- end Silo Skyline library -->
     <!-- Silo Skyline TV (tools/build_tv.py) -->

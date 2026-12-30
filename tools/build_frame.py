@@ -174,11 +174,21 @@ def includes():
 		<value condition="Integer.IsEqual(Container(50).NumItems,1)">1 event</value>
 		<value>$INFO[Container(50).NumItems,, events]</value>
 	</variable>
-	<!-- Silo's page colour behind a screen. -->
-	<include name="SiloPage">
+	<!-- Silo's page colour behind a screen that has artwork of its own. -->
+	<include name="SiloPageColour">
 		<control type="image">
 			<left>0</left><top>0</top><width>1920</width><height>1080</height>
 			<texture colordiffuse="%(bg)s">colors/white.png</texture>
+		</control>
+	</include>
+	<!-- And behind one without (settings, search, the menu editor): the Material theme has a picture there
+	     (tools/make_theme_page.py). Not on the titles' pages, which take their colours from the artwork. -->
+	<include name="SiloPage">
+		<include>SiloPageColour</include>
+		<control type="image">
+			<left>0</left><top>0</top><width>1920</width><height>1080</height>
+			<texture background="true">silo/page_material.jpg</texture>
+			<visible>String.IsEqual(Skin.CurrentColourTheme,Material)</visible>
 		</control>
 	</include>
 </includes>

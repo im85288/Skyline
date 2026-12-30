@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<colors>
+	<!-- Material: indigo-tinted dark surfaces with a pink accent for focus (white
+	     text on it). Its pages without artwork have a picture behind them
+	     (SiloPage, tools/make_theme_page.py). Overrides colors/defaults.xml. -->
+	<color name="SkylineBackground">FF1D1E2B</color>
+	<color name="SkylinePanel">F2282A3C</color>
+	<color name="SkylineDialog">FF232536</color>
+	<color name="SkylineGlass">FF4C5074</color>
+	<color name="SkylineCard">FF2A2C3F</color>
+	<color name="SkylineCardEmpty">FF35384F</color>
+	<color name="SkylineShade">F21D1E2B</color>
+	<color name="SkylineShade82">D21D1E2B</color>
+	<color name="SkylineShade43">6E1D1E2B</color>
+	<color name="SkylineAccent">FFFF4081</color>
+	<color name="SkylineAccent25">40FF4081</color>
+	<color name="SkylineFocus">FFFF4081</color>
+	<color name="SkylineFocusText">FFFFFFFF</color>
+	<color name="SkylineFocusTextDim">D9FFFFFF</color>
+	<!-- Live TV's panels (tools/build_colours.py). -->
+	<color name="SkylineLivePanel">F2282A3C</color>
+	<color name="SkylineLiveCard">E6282A3C</color>
+	<color name="SkylineLiveVeil">CC282A3C</color>
+	<color name="SkylineLiveBar">FF3A3D57</color>
+	<!-- Live TV's glass and guide, the Sports pages (tools/build_colours.py). -->
+	<color name="SkylineLiveGlass10">1A5A5E8C</color>
+	<color name="SkylineLiveGlass">805A5E8C</color>
+	<color name="SkylineLiveGlassText">B35A5E8C</color>
+	<color name="SkylineLiveGlass90">E65A5E8C</color>
+	<color name="SkylineLiveGlass95">F25A5E8C</color>
+	<color name="SkylineLiveGuide">FF2B2E47</color>
+	<color name="SkylineLiveGuide50">802B2E47</color>
+	<color name="SkylineSportsBackground">FF171826</color>
+	<color name="SkylineSportsTile">FF282A42</color>
+	<!-- The screens still Estuary's. -->
+	<color name="primary_background">FF282A3C</color>
+	<color name="dialog_tint">FF232536</color>
+	<color name="background">FF1D1E2B</color>
+	<color name="button_focus">FFFF4081</color>
+	<color name="button_alt_focus">80FF4081</color>
+</colors>

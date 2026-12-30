@@ -24,13 +24,18 @@
 	<color name="selected">FFF3D3A0</color>
 	<color name="invalid">FFFF0000</color>
 	<!-- Skyline's own (tools/build_colours.py), as Silo: the default theme.
-	     Zephyr.xml and OLED.xml override these. -->
+	     Zephyr.xml, OLED.xml and Material.xml override these. -->
 	<color name="SkylineBackground">FF0D0F12</color>
 	<color name="SkylinePanel">F21C1F24</color>
 	<color name="SkylineDialog">FF131417</color>
 	<color name="SkylineGlass">FF464B56</color>
 	<color name="SkylineCard">FF1A1D27</color>
 	<color name="SkylineCardEmpty">FF262A31</color>
+	<color name="SkylineShade">F20D0F12</color>
+	<color name="SkylineShade82">D20D0F12</color>
+	<color name="SkylineShade43">6E0D0F12</color>
+	<color name="SkylineAccent">FF3A9DFF</color>
+	<color name="SkylineAccent25">403A9DFF</color>
 	<color name="SkylineFocus">FFEDEDED</color>
 	<color name="SkylineFocusText">FF000000</color>
 	<color name="SkylineFocusTextDim">8C000000</color>

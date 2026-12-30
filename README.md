@@ -27,7 +27,7 @@ Community project: not made or endorsed by the Silo team.
 - **Browse.** Films and series in Wall, Hero or List view, with A-Z on the right of them, a menu on the left (Sort,
   Unwatched only, View and Shuffle), genre chips and collections, all in Silo's own windows. Silo's box sets (Harry Potter's eight films, say) show as one card,
   with BOX SET and the film count, and open a box set page: its films in release order and a Play button for
-  the next one to watch. Movies > Box sets lists them all; a film's page has its box set's row.
+  the next one to watch. Movies > Box sets has them all in a row, with the highlighted one's films in a row under it; a film's page has its box set's row.
 - **Search** with the keys on the left and the titles beside them: films, shows and box sets as each letter is typed, small
   spelling mistakes forgiven, then titles to request. Recent searches sit under the keys, and a phone or a USB keyboard
   types there too.
@@ -77,10 +77,11 @@ another skin needs it.
 
 ## Colours
 
-**Settings -> Interface -> Skin -> Colours** (or Skyline's skin settings) offers three colour themes:
+**Settings -> Interface -> Skin -> Colours** (or Skyline's skin settings) offers four colour themes:
 
 - **Silo** (the default): Silo's near-black pages and white focus.
 - **Zephyr**: a flatter dark grey with a blue focus, as Arctic Zephyr.
+- **Material**: dark indigo pages with a pink focus, and a purple and teal picture behind the pages without artwork.
 - **OLED**: true black pages and near-black panels.
 
 ## Skin settings
@@ -138,7 +139,7 @@ python3 tools/build_all.py
 - `build_menu.py`: the Customise menu page (`xml/Custom_1174_SiloMenu.xml`); KodiConnectForSilo's `menu.py` keeps
   the menu and publishes it as Home's properties.
 - `build_colours.py` runs last: it turns the colours a theme changes into the names `colors/defaults.xml`,
-  `Zephyr.xml` and `OLED.xml` define.
+  `Zephyr.xml`, `OLED.xml` and `Material.xml` define. `make_theme_page.py` draws Material's page.
 - `make_textures.py` draws the masks, focus rings, pills and badges in `media/silo/`; `make_bar_icons.py` the icons an
   item of your own can have.
 

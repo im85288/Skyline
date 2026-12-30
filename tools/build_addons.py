@@ -231,10 +231,7 @@ def build():
     <backgroundcolor>%(background)s</backgroundcolor>
     <views>%(list)d</views>
     <controls>
-        <control type="image">
-            <left>0</left><top>0</top><width>1920</width><height>1080</height>
-            <texture colordiffuse="%(background)s">colors/white.png</texture>
-        </control>
+        <include>SiloPage</include>
         <!-- The shared frame (tools/build_frame.py): where you are and the clock. -->
         <include content="SiloFrame">
             <param name="title">$LOCALIZE[24001]$INFO[Container.FolderName,  ·  ,]</param>

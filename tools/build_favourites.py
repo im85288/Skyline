@@ -74,10 +74,7 @@ def build():
     <backgroundcolor>%(background)s</backgroundcolor>
     <views>%(list)d</views>
     <controls>
-        <control type="image">
-            <left>0</left><top>0</top><width>1920</width><height>1080</height>
-            <texture colordiffuse="%(background)s">colors/white.png</texture>
-        </control>
+        <include>SiloPage</include>
         <include content="SiloFrame">
             <param name="title">Kodi Favorites</param>
             <param name="sub">$VAR[SiloFavouritesCount]</param>

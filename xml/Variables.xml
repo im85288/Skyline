@@ -12360,6 +12360,18 @@
         <value condition="!Skin.HasSetting(SkylineHideDVProfile) + String.IsEqual(Container(58).ListItem.Art(silobadge3),DOLBY VISION) + !String.IsEmpty(Container(58).ListItem.Art(silodv))">$INFO[Container(58).ListItem.Art(silobadge3)] $INFO[Container(58).ListItem.Art(silodv)]</value>
         <value>$INFO[Container(58).ListItem.Art(silobadge3)]</value>
     </variable>
+    <variable name="SiloLibraryBadgefilms1">
+        <value condition="!Skin.HasSetting(SkylineHideDVProfile) + String.IsEqual(Container(63).ListItem.Art(silobadge1),DOLBY VISION) + !String.IsEmpty(Container(63).ListItem.Art(silodv))">$INFO[Container(63).ListItem.Art(silobadge1)] $INFO[Container(63).ListItem.Art(silodv)]</value>
+        <value>$INFO[Container(63).ListItem.Art(silobadge1)]</value>
+    </variable>
+    <variable name="SiloLibraryBadgefilms2">
+        <value condition="!Skin.HasSetting(SkylineHideDVProfile) + String.IsEqual(Container(63).ListItem.Art(silobadge2),DOLBY VISION) + !String.IsEmpty(Container(63).ListItem.Art(silodv))">$INFO[Container(63).ListItem.Art(silobadge2)] $INFO[Container(63).ListItem.Art(silodv)]</value>
+        <value>$INFO[Container(63).ListItem.Art(silobadge2)]</value>
+    </variable>
+    <variable name="SiloLibraryBadgefilms3">
+        <value condition="!Skin.HasSetting(SkylineHideDVProfile) + String.IsEqual(Container(63).ListItem.Art(silobadge3),DOLBY VISION) + !String.IsEmpty(Container(63).ListItem.Art(silodv))">$INFO[Container(63).ListItem.Art(silobadge3)] $INFO[Container(63).ListItem.Art(silodv)]</value>
+        <value>$INFO[Container(63).ListItem.Art(silobadge3)]</value>
+    </variable>
     <variable name="SiloLibraryLength_grid">
         <value condition="Integer.IsGreater(Container(50).ListItem.Duration(h),0) + Integer.IsGreater(Container(50).ListItem.Duration(m),0)">$INFO[Container(50).ListItem.Duration(h)] h $INFO[Container(50).ListItem.Duration(m)] min</value>
         <value condition="Integer.IsGreater(Container(50).ListItem.Duration(h),0)">$INFO[Container(50).ListItem.Duration(h)] h</value>
@@ -12386,6 +12398,15 @@
     <variable name="SiloLibraryTagline_list">
         <value condition="!String.IsEmpty(Container(58).ListItem.Tagline)">$INFO[Container(58).ListItem.Tagline]</value>
         <value>$INFO[Container(58).ListItem.Art(silotagline)]</value>
+    </variable>
+    <variable name="SiloLibraryLength_films">
+        <value condition="Integer.IsGreater(Container(63).ListItem.Duration(h),0) + Integer.IsGreater(Container(63).ListItem.Duration(m),0)">$INFO[Container(63).ListItem.Duration(h)] h $INFO[Container(63).ListItem.Duration(m)] min</value>
+        <value condition="Integer.IsGreater(Container(63).ListItem.Duration(h),0)">$INFO[Container(63).ListItem.Duration(h)] h</value>
+        <value condition="Integer.IsGreater(Container(63).ListItem.Duration(m),0)">$INFO[Container(63).ListItem.Duration(m)] min</value>
+    </variable>
+    <variable name="SiloLibraryTagline_films">
+        <value condition="!String.IsEmpty(Container(63).ListItem.Tagline)">$INFO[Container(63).ListItem.Tagline]</value>
+        <value>$INFO[Container(63).ListItem.Art(silotagline)]</value>
     </variable>
     <variable name="SiloLibraryTitle">
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),watchlist) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">Watchlist</value>
@@ -12480,12 +12501,17 @@
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.order),descending)">silo/arrow_down.png</value>
         <value>silo/arrow_up.png</value>
     </variable>
+    <!-- The Box Sets page's films: none while the box sets go by, so that Kodi looks up only the one stopped at. -->
+    <variable name="SiloBoxSetFilms">
+        <value condition="Container(62).Scrolling"></value>
+        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),boxsets)">$INFO[Container(62).ListItem.DBID,videodb://movies/sets/,/]</value>
+    </variable>
     <variable name="SiloLibraryFanart">
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),watchlist) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">$INFO[Container(51).ListItem.Art(fanart)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),favorites) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">$INFO[Container(52).ListItem.Art(fanart)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),history) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">$INFO[Container(53).ListItem.Art(fanart)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),comingsoon) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">$INFO[Container(54).ListItem.Art(fanart)]</value>
-        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list))">$INFO[Container(62).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list))"></value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),genres)"></value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collections)">$INFO[Container(56).ListItem.Art(fanart)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silo.browse.type),collection) + !String.IsEqual(Container(55).ListItemAbsolute(0).Property(silo.collection.path),Window(Home).Property(silo.browse.list.collection))"></value>

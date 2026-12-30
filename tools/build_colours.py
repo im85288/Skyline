@@ -4,8 +4,8 @@
 
 The builders write colours as values. This rewrites the ones a theme changes
 into the names colors/defaults.xml defines (Silo's values) and the theme
-files override (colors/Zephyr.xml, colors/OLED.xml; Kodi's Settings ->
-Interface -> Skin -> Colours):
+files override (colors/Zephyr.xml, colors/OLED.xml, colors/Material.xml;
+Kodi's Settings -> Interface -> Skin -> Colours):
 
 - SkylineBackground, SkylinePanel, SkylineDialog, SkylineCard,
   SkylineCardEmpty: the page, panels and dropdowns, dialogs and cards;
@@ -14,6 +14,9 @@ Interface -> Skin -> Colours):
 - SkylineGlass: the glass the dialogs and menus sit on (silo/menu_panel.png,
   silo/glass_pill.png), drawn in greys so the panel shows 56% of it and its
   rim all of it;
+- SkylineShade, SkylineShade43, SkylineShade82: the page's colour over artwork
+  and titles (behind the A-Z, the side menu, the Sports pages);
+- SkylineAccent, SkylineAccent25: what's on now in Live TV, the viewer's own;
 - SkylineFocus: the focus pill, focus cards and rings (Silo's white);
 - SkylineFocusText, SkylineFocusTextDim: text and icons drawn on it (black).
 
@@ -29,6 +32,11 @@ from skyline_common import ROOT  # noqa: E402
 
 THEMED = {
     'FF0D0F12': 'SkylineBackground',
+    'F20D0F12': 'SkylineShade',
+    'D20D0F12': 'SkylineShade82',
+    '6E0D0F12': 'SkylineShade43',
+    'FF3A9DFF': 'SkylineAccent',
+    '403A9DFF': 'SkylineAccent25',
     'F21C1F24': 'SkylinePanel',
     'FF131417': 'SkylineDialog',
     'FF1A1D27': 'SkylineCard',
@@ -68,6 +76,7 @@ def themed(text):
     for value, name in THEMED.items():
         text = text.replace('colordiffuse="%s"' % value, 'colordiffuse="%s"' % name)
         text = re.sub(r'<(textcolor|backgroundcolor)>%s<' % value, r'<\1>%s<' % name, text)
+        text = text.replace('[COLOR %s]' % value, '[COLOR %s]' % name)
     # The glass: every dialog's panel in the theme's colour.
     text = re.sub(r'<(texture\w*)((?: (?!colordiffuse)\w+="[^"]*")*)>(%s)<' % '|'.join(map(re.escape, GLASS_TEXTURES)),
                   r'<\1\2 colordiffuse="SkylineGlass">\3<', text)

@@ -414,12 +414,10 @@
                     <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
-                        <visible>![String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list))]</visible>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
                     </control>
                     <control type="label">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
-                        <visible>![String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list))]</visible>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_badge</font>
                         <textcolor>FFEDEDED</textcolor>
@@ -631,12 +629,10 @@
                     <visible>[Integer.IsGreater(ListItem.SetId,0) + [String.StartsWith(Window(Home).Property(silo.browse.path),videodb://movies/titles/) + String.IsEmpty(Window(Home).Property(silo.browse.recent))]] | String.IsEqual(ListItem.DBType,set)</visible>
                     <control type="image">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
-                        <visible>![String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list))]</visible>
                         <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
                     </control>
                     <control type="label">
                         <left>14</left><top>14</top><width>132</width><height>40</height>
-                        <visible>![String.IsEqual(Window(Home).Property(silo.browse.type),boxsets) + !String.IsEmpty(Window(Home).Property(silo.browse.list))]</visible>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_badge</font>
                         <textcolor>FFEDEDED</textcolor>

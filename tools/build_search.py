@@ -406,10 +406,7 @@ def build():
     <defaultcontrol always="true">%(rest)d</defaultcontrol>
     <backgroundcolor>%(background)s</backgroundcolor>
     <controls>
-        <control type="image">
-            <left>0</left><top>0</top><width>1920</width><height>1080</height>
-            <texture colordiffuse="%(background)s">colors/white.png</texture>
-        </control>
+        <include>SiloPage</include>
         <!-- The focused title's artwork, faint in the top right. -->
         <control type="image">
             <!-- 16:9 like the artwork, so Kodi draws it whole: cropped to fit,

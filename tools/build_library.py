@@ -12,7 +12,8 @@ titles, Silo's A-Z, on the selected title's letter (nothing shows of it at
 rest; a small one comes up while the titles go by fast); a
 letter jumps to its first title (KodiConnectForSilo's jump.py), the list
 staying whole. Left from them, a side menu: Sort, Unwatched only, View and
-Shuffle (side_menu). Every list in title order has it: Browse, a genre's titles, a
+Shuffle (side_menu). The box sets are a row, with the highlighted one's films in a
+row under it (box_sets_page). Every list in title order has it: Browse, a genre's titles, a
 collection's and the box sets (letter_column, Kodi's own lists' too).
 
 The avatar card's Watchlist, Favorites and History open it too, with
@@ -39,7 +40,7 @@ GRID_ID, AZ_ID = 50, 60
 PERSONAL = {'watchlist': ('Watchlist', 51), 'favorites': ('Favorites', 52), 'history': ('History', 53),
             # Silo's calendar: each started show's next episode (KodiConnectForSilo).
             'comingsoon': ('Coming Soon', 54),
-            # Silo's box sets (Kodi's movie sets): OK opens a box set's page.
+            # Silo's box sets (Kodi's movie sets): their own page (box_sets_page), OK opening a box set's.
             'boxsets': ('Box Sets', 62)}
 IS_PERSONAL = '!String.IsEmpty(%s)' % LIST
 COLS = 6
@@ -168,21 +169,20 @@ def focus_view(action='SetFocus(%d)'):
     return [(view_is(view), action % control) for _, view, control in VIEWS]
 
 
-def box_set_marks(width, height, indent=16, visible=None, tag=None):
+def box_set_marks(width, height, indent=16, visible=None):
     """A box set card's marks, as Silo's: BOX SET top left, the film count
-    bottom right (KodiConnectForSilo's set art 'silocount'). tag: when BOX SET
-    shows, if not always (not on the Box Sets page, where every card is one)."""
+    bottom right (KodiConnectForSilo's set art 'silocount')."""
     pad = ' ' * indent
     return '''
 %(p)s<control type="group">
 %(p)s    <left>6</left><top>6</top>
 %(p)s    <visible>%(box)s | String.IsEqual(ListItem.DBType,set)</visible>
 %(p)s    <control type="image">
-%(p)s        <left>14</left><top>14</top><width>132</width><height>40</height>%(tag)s
+%(p)s        <left>14</left><top>14</top><width>132</width><height>40</height>
 %(p)s        <texture border="10" colordiffuse="CC000000">silo/badge_solid.png</texture>
 %(p)s    </control>
 %(p)s    <control type="label">
-%(p)s        <left>14</left><top>14</top><width>132</width><height>40</height>%(tag)s
+%(p)s        <left>14</left><top>14</top><width>132</width><height>40</height>
 %(p)s        <align>center</align><aligny>center</aligny>
 %(p)s        <font>silo_badge</font>
 %(p)s        <textcolor>%(text)s</textcolor>
@@ -200,7 +200,7 @@ def box_set_marks(width, height, indent=16, visible=None, tag=None):
 %(p)s        <textcolor>%(text)s</textcolor>
 %(p)s        <label>$INFO[ListItem.Art(set.silocount)]$INFO[ListItem.Art(silocount)]</label>
 %(p)s    </control>
-%(p)s</control>''' % {'p': pad, 'box': visible or BOX_SET, 'text': TEXT, 'tag': '\n%s        <visible>%s</visible>' % (pad, tag) if tag else '', 'cw': 126,
+%(p)s</control>''' % {'p': pad, 'box': visible or BOX_SET, 'text': TEXT, 'cw': 126,
                        'cl': width - 14 - 126, 'count_y': height - 52}
 
 
@@ -259,7 +259,7 @@ def card(focused, control_id=GRID_ID):
                                                          lit if focused else '', 16, left=True),
                                  'resume': resume_bar(POSTER_H, POSTER_W),
                                  'yy': POSTER_H + 58, 'w': POSTER_W, 'dim': TEXT if focused else SUB_DIM,
-                                 'box': box_set_marks(POSTER_W, POSTER_H, tag='![%s]' % is_list('boxsets'))}
+                                 'box': box_set_marks(POSTER_W, POSTER_H)}
 
 
 def view_card(focused, control_id, named, kind):
@@ -735,11 +735,15 @@ def facts(item):
             '$INFO[%(i)s.Art(silogenre),  ·  ,]' % {'i': item, 'length': LENGTH % VIEW_OF[item]})
 
 
+# The Box Sets page's films (box_sets_page): the highlighted box set's, by the path in a label of their own.
+SETS_ID, SET_FILMS_ID, SET_FILMS_PATH = PERSONAL['boxsets'][1], 63, 6263
+
 # Each view's focused title: its container's, whether that's a box set, and its quality badges' variables
 # (SiloLibraryBadge<view>1-3).
 FOCUSED = {view: 'Container(%d).ListItem' % control for _, view, control in VIEWS}
 FOCUSED_SET = {view: BOX_SET.replace('ListItem.', item + '.') for view, item in FOCUSED.items()}
 BADGES = 'SiloLibraryBadge%s'
+FOCUSED['films'] = 'Container(%d).ListItem' % SET_FILMS_ID  # a film of the Box Sets page's: in no view, and never a box set
 VIEW_OF = {item: view for view, item in FOCUSED.items()}
 LENGTH, TAGLINE = 'SiloLibraryLength_%s', 'SiloLibraryTagline_%s'
 
@@ -1228,6 +1232,157 @@ def collection_controls():
        'collection_window': COLLECTION_WINDOW}
 
 
+# The Box Sets page, down the screen: the focused one's name and facts, the box sets, then the highlighted one's
+# films, a little smaller, each row with its titles' names. A film's name (its logo) ends higher than a view's.
+SETS_TOP, FILMS_TOP, FILM_W, FILM_H = 398, 776, 152, 228
+SET_NAME_FOOT, FILM_NAME_FOOT = 250, 284
+
+
+def set_card(focused, control_id, width, height):
+    """A poster in one of the Box Sets page's rows, with its name under it: a box set, or a film with its marks. The
+    highlighted box set keeps an outline while its films have focus."""
+    film, lit = control_id == SET_FILMS_ID, 'Control.HasFocus(%d)' % control_id
+    mask, marks = 'silo/card_poster_mask.png', ''
+    if focused:
+        marks = focus_sheen(width, height, mask, 'silo/card_poster_rim.png', lit, 16)
+    if film:
+        marks += (resume_bar(height, width).replace(RESUMABLE, 'Integer.IsGreater(ListItem.PercentPlayed,0)')
+                  + watched_mark(width, height, mask, 'Integer.IsGreater(ListItem.PlayCount,0)', lit if focused else '', 16))
+    elif focused:
+        marks += """
+                <control type="image">
+                    <left>6</left><top>6</top><width>%d</width><height>%d</height>
+                    <texture colordiffuse="%s">silo/card_poster_rim.png</texture>
+                    <visible>Control.HasFocus(%d)</visible>
+                </control>""" % (width, height, TEXT, SET_FILMS_ID)
+    def name(colour, more=''):
+        return """
+                <control type="label">
+                    <left>%d</left><top>%d</top><width>%d</width><height>44</height>
+                    <font>silo_card_title</font>
+                    <textcolor>%s</textcolor>
+                    <label>$INFO[ListItem.Label]</label>%s
+                </control>""" % (CARD_X, CARD_Y + height + 14, set_step(width) - 14, colour, more)
+    # A long name runs only in the row with the focus.
+    shown = '\n                    <visible>%s</visible>'
+    names = name(TITLE_DIM) if not focused else (name(TEXT, '\n                    <scroll>true</scroll>' + shown % lit)
+                                                 + name(TITLE_DIM if film else TEXT, shown % ('!' + lit)))
+    return """
+                <control type="group">
+                <left>%(x)d</left><top>%(y)d</top><width>%(gw)d</width><height>%(gh)d</height>%(zoom)s
+                <control type="image">
+                    <left>6</left><top>6</top><width>%(w)d</width><height>%(h)d</height>
+                    <aspectratio>scale</aspectratio>
+                    <texture background="true" diffuse="%(mask)s" fallback="silo/card_empty.png">$INFO[ListItem.Art(poster)]</texture>
+                </control>%(marks)s
+                </control>
+%(names)s""" % {
+                    'x': CARD_X - 6, 'y': CARD_Y - 6, 'gw': width + 12, 'gh': height + 12, 'w': width, 'h': height, 'mask': mask,
+                    'marks': marks, 'zoom': focus_zoom(lit, 20) if focused else '', 'names': names}
+
+
+def set_step(width):
+    """From one poster of width to the next in the Box Sets page's rows: spaced as the hero view's."""
+    return width + VIEW_COLS['hero'][1] - VIEW_POSTER_W
+
+
+def box_sets_page():
+    """The Box Sets page: the box sets in a row, by name, and under it the highlighted one's films in release order.
+    Down goes to the films, OK opening one's page as it does a box set's. Up, or Right from the last, goes to the
+    letters. The top of the page is the focused one's: a box set's name, how many films and from when, and what it's
+    about; a film's logo, facts and tagline, as in the hero view."""
+    here, films, item = is_list('boxsets'), 'Control.HasFocus(%d)' % SET_FILMS_ID, FOCUSED['films']
+    chosen = 'Container(%d).ListItem' % SETS_ID
+    wide, info = 1920 - 2 * SAFE_X, 'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=%s&amp;dbid=$INFO[ListItem.DBID])'
+    on_set, on_film = '!' + films, films
+    def art(source, shown):
+        return """
+            <control type="image">
+                <left>%d</left><top>0</top><width>%d</width><height>%d</height>
+                <aspectratio>stretch</aspectratio>
+                <fadetime>240</fadetime>
+                <texture background="true" diffuse="silo/home_open_mask.png">$INFO[%s.Art(fanart)]</texture>
+%s%s            </control>""" % (1920 - ART_W, ART_W, ART_H, source, held(16, shown), drift(16, source.replace('.ListItem', '.CurrentItem')))
+    def row(control_id, top, width, height, content, clicks, moves):
+        return """        <control type="list" id="%(id)d">
+            <left>%(x)d</left><top>%(top)d</top><width>%(w)d</width><height>%(h)d</height>
+            <orientation>horizontal</orientation>
+            <visible>%(here)s</visible>
+%(moves)s
+            <scrolltime tween="cubic" easing="out">280</scrolltime>
+%(clicks)s
+            <onclick condition="!System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">Action(Info)</onclick>
+            <itemlayout width="%(step)d" height="%(h)d">%(card)s
+            </itemlayout>
+            <focusedlayout width="%(step)d" height="%(h)d">%(lit)s
+            </focusedlayout>
+            %(content)s
+        </control>
+""" % {'id': control_id, 'x': SAFE_X - CARD_X, 'top': top - CARD_Y, 'w': 1920 - SAFE_X + CARD_X, 'h': height + 76, 'here': here,
+       'moves': moves, 'clicks': clicks, 'step': set_step(width), 'content': content,
+       'card': set_card(False, control_id, width, height), 'lit': set_card(True, control_id, width, height)}
+    letters = to_letters(AZ_ID, LETTER_AT)
+    open_page = '            <onclick condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo)">%s</onclick>'
+    # The films there are another box set's until the highlighted one's are in. Faded, not hidden: Kodi doesn't load a hidden list.
+    stale = '!String.IsEqual(Container(%d).ListItemAbsolute(0).SetId,%s.DBID)' % (SET_FILMS_ID, chosen)
+    fade = '<animation effect="fade" start="100" end="0" time="0" condition="%s">Conditional</animation>' % stale
+    return """        <!-- HERO BACKDROP -->
+        <control type="group">
+            <visible>%(here)s</visible>%(set_art)s%(film_art)s%(shade)s
+        </control>
+        <!-- END HERO BACKDROP -->
+        <!-- The Box Sets page: the focused box set or film, over the two rows. -->
+        <control type="group">
+            <visible>%(here)s + Integer.IsGreater(Container(%(sets)d).NumItems,0)</visible>%(set_name)s%(set_facts)s
+            <control type="textbox">
+                <left>%(x)d</left><top>%(plot_y)d</top><width>900</width><height>66</height>
+                <font>silo_detail</font>
+                <textcolor>%(plot)s</textcolor>
+                <label>$INFO[%(chosen)s.Art(silooverview)]</label>
+                <!-- More than two lines scroll, once there's been time to read them. -->
+                <autoscroll delay="8000" time="3000" repeat="8000">true</autoscroll>
+                <visible>%(on_set)s</visible>
+            </control>%(film_name)s%(film_facts)s%(film_tagline)s%(film_cast)s
+            <control type="label">
+                <left>%(x)d</left><top>%(row_y)d</top><width>600</width><height>40</height>
+                <aligny>center</aligny>
+                <font>silo_row</font>
+                <textcolor>%(text)s</textcolor>
+                <label>Movies</label>
+            </control>
+            <!-- The highlighted box set's films (in a label: Kodi reads a $VAR in a content path only as the window opens). -->
+            <control type="label" id="%(path)d">
+                <left>-3000</left><top>0</top><width>10</width><height>10</height>
+                <label>$VAR[SiloBoxSetFilms]</label>
+            </control>
+        </control>
+%(set_row)s%(film_row)s""" % {
+        'here': here, 'sets': SETS_ID, 'chosen': chosen, 'x': SAFE_X, 'plot': PLOT, 'text': TEXT, 'on_set': on_set, 'path': SET_FILMS_PATH,
+        'set_art': art(chosen, on_set), 'film_art': art(item, on_film), 'shade': bar_shade().replace('\n', '\n    '),
+        'set_name': title_name('$INFO[%s.Label]' % chosen, SAFE_X, SET_NAME_FOOT, 1500, on_set, 98, 'silo_title'),
+        'set_facts': text_line('$INFO[%(i)s.Art(silocount)]$INFO[%(i)s.Art(siloyears),  ·  ,]' % {'i': chosen}, SAFE_X, SET_NAME_FOOT + 10, 1100,
+                               visible=on_set),
+        'plot_y': SET_NAME_FOOT + 56, 'row_y': FILMS_TOP - 54,
+        'film_name': title_art(item, SAFE_X, FILM_NAME_FOOT - 124, OPEN_LOGO_W, 124, '!' + on_film, name={'width': 1500, 'line': 98, 'font': 'silo_title'}),
+        'film_facts': view_line(SAFE_X, FILM_NAME_FOOT + 10, wide, facts_label(item) + rating_marks(item, ' ' * 16) + view_badges('films', True), on_film),
+        'film_tagline': text_line('$VAR[%s]' % (TAGLINE % 'films'), SAFE_X, FILM_NAME_FOOT + 53, 1200, 40, 'silo_plot', TEXT, on_film + ' + ' + has_tagline(item)),
+        'film_cast': text_line('$INFO[%s.Art(silocast)]' % item, SAFE_X, FILM_NAME_FOOT + 56, 1200, 34, 'silo_detail', CAST, on_film + ' + !' + has_tagline(item)),
+        'set_row': row(SETS_ID, SETS_TOP, VIEW_POSTER_W, VIEW_POSTER_H,
+                       '<content target="videos"%s>$INFO[Window(Home).Property(silo.browse.list.boxsets)]</content>' % BY_TITLE,
+                       open_page % (info % 'set'), """            <onleft>noop</onleft>
+            <onright>%s</onright>
+            <onup>%s</onup>
+            <!-- The first film, whichever of another box set's was left. -->
+            <ondown condition="Integer.IsGreater(Container(%d).NumItems,0)">SetFocus(%d,0,absolute)</ondown>""" % (letters, letters, SET_FILMS_ID, SET_FILMS_ID)),
+        'film_row': row(SET_FILMS_ID, FILMS_TOP, FILM_W, FILM_H,
+                        '<content target="videos" sortby="year" sortorder="ascending">$INFO[Control.GetLabel(%d)]</content>' % SET_FILMS_PATH,
+                        open_page % (info % 'movie'), """            %s
+            <onleft>noop</onleft><onright>noop</onright><ondown>noop</ondown>
+            <!-- Back at its first film, for the next time. -->
+            <onup>SetFocus(%d,0,absolute)</onup>
+            <onup>%d</onup>""" % (fade, SET_FILMS_ID, SETS_ID))}
+
+
 def arrange(text):
     """The window with the views' backdrop behind everything and the side menu above everything (Kodi draws controls
     in order)."""
@@ -1239,8 +1394,8 @@ def arrange(text):
         assert len(found) == count, (name, len(found))
         text = re.sub(part, '', text, flags=re.S)
         return ''.join(found)
-    # Browse's and a collection's.
-    backdrops, menu = cut('HERO BACKDROP', 2), cut('SIDE MENU', 1)
+    # Browse's, a collection's and the box sets'.
+    backdrops, menu = cut('HERO BACKDROP', 3), cut('SIDE MENU', 1)
     start, spinner = '        <!-- PANELS -->\n', '        <!-- A list from KodiConnectForSilo still loading. -->'
     assert text.count(start) == 1 and text.count(spinner) == 1
     return text.replace(start, backdrops).replace(spinner, menu + spinner)
@@ -1260,7 +1415,7 @@ def build():
 %(onload)s
     <backgroundcolor>%(background)s</backgroundcolor>
     <controls>
-        <include>SiloPage</include>
+        <include>SiloPageColour</include>
         <!-- The focused title's artwork, faint behind the grid. -->
         <control type="image">
             <left>576</left><top>0</top><width>1344</width><height>756</height>
@@ -1320,9 +1475,8 @@ def build():
                  + view_controls() + side_menu()
                  # Each grid has its own path (only the open list's is set: Kodi
                  # loads a grid's path even while it is hidden).
-                 + ''.join(panel(list_id, '<content target="videos"%s>$INFO[Window(Home).Property(silo.browse.list.%s)]'
-                                 '</content>' % (BY_TITLE if key == 'boxsets' else '', key),
-                                 to_letters(AZ_ID, LETTER_AT) if key == 'boxsets' else 'noop', is_list(key))
+                 + ''.join((box_sets_page() if key == 'boxsets' else panel(
+                     list_id, '<content target="videos">$INFO[Window(Home).Property(silo.browse.list.%s)]</content>' % key, 'noop', is_list(key)))
                            + empty_note(key, list_id) for key, (_, list_id) in PERSONAL.items())
                  + browse_empty() + silo_list_empty() + collection_controls()})
 
@@ -1364,6 +1518,11 @@ VARIABLES = '''
     <variable name="SiloSortArrowIcon">
 %(arrow_values)s        <value>silo/arrow_up.png</value>
     </variable>
+    <!-- The Box Sets page's films: none while the box sets go by, so that Kodi looks up only the one stopped at. -->
+    <variable name="SiloBoxSetFilms">
+        <value condition="Container(%(sets)d).Scrolling"></value>
+        <value condition="String.IsEqual(%(type)s,boxsets)">$INFO[Container(%(sets)d).ListItem.DBID,videodb://movies/sets/,/]</value>
+    </variable>
     <variable name="SiloLibraryFanart">
 %(fanarts)s        <value condition="String.IsEqual(%(type)s,genres)"></value>
         <value condition="String.IsEqual(%(type)s,collections)">$INFO[Container(56).ListItem.Art(fanart)]</value>
@@ -1372,7 +1531,7 @@ VARIABLES = '''
 %(view_fanarts)s        <value>$INFO[Container(%(grid)d).ListItem.Art(fanart)]</value>
     </variable>
     <!-- end Silo Skyline library -->
-''' % {'type': TYPE, 'grid': GRID_ID, 'genre': GENRE, 'in': COLLECTION_IN,
+''' % {'type': TYPE, 'grid': GRID_ID, 'genre': GENRE, 'in': COLLECTION_IN, 'sets': SETS_ID,
        'recent': RECENT,
        'problem': LIST_PROBLEM, 'fans': FANS_ID,
        'collections_sub': count_values('Container(%d).NumItems' % FANS_ID, 'collection', 'String.IsEqual(%s,collections) + Integer.IsGreater(Container(%d).NumItems,0)' % (TYPE, FANS_ID)) + '        <value condition="String.IsEqual(%s,collections)"></value>\n' % TYPE,
@@ -1399,7 +1558,8 @@ VARIABLES = '''
                                    % (sort_current(value), '' if down else '!', DESCENDING, words[down])
                                    for _, value, _, _, words in SORTS for down in (0, 1)),
        'fanarts': ''.join('        <value condition="%s">$INFO[Container(%d).ListItem.Art(fanart)]</value>\n'
-                          % (is_list(key), list_id) for key, (_, list_id) in PERSONAL.items())}
+                          % (is_list(key), list_id) for key, (_, list_id) in PERSONAL.items() if key != 'boxsets')
+       + '        <value condition="%s"></value>\n' % is_list('boxsets')}
 
 
 def filter_variables():
@@ -1539,13 +1699,15 @@ FOCUS_WHEN_LOADED = ([('collections', 56), ('collection', 55), ('genres', GENRES
                      + [(key, list_id) for key, (_, list_id) in PERSONAL.items()])
 TIMERS += ''.join('''    <timer>
         <name>silo_focus_%(key)s</name>
-        <start reset="true">[Window.IsActive(%(window)d) | Window.IsActive(%(other)d)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),%(key)s) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(%(id)d).NumItems,0) + !Control.HasFocus(%(id)d) + !Control.HasFocus(%(az)d)%(also)s</start>
+        <start reset="true">[Window.IsActive(%(window)d) | Window.IsActive(%(other)d)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(silo.browse.type),%(key)s) + !String.IsEmpty(Window(Home).Property(silo.browse.list)) + Integer.IsGreater(Container(%(id)d).NumItems,0) + !Control.HasFocus(%(id)d) + !Control.HasFocus(%(az)d)%(films)s%(also)s</start>
         <stop>true</stop>
-        <onstop condition="[Window.IsActive(%(window)d) | Window.IsActive(%(other)d)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(%(id)d)%(also)s">SetFocus(%(id)d)</onstop>
+        <onstop condition="[Window.IsActive(%(window)d) | Window.IsActive(%(other)d)] + !System.HasActiveModalDialog + !Window.IsActive(movieinformation) + !Control.HasFocus(%(id)d)%(also)s%(films)s">SetFocus(%(id)d)</onstop>
     </timer>
 ''' % {'key': key, 'id': list_id, 'window': WINDOW_ID, 'other': COLLECTION_WINDOW, 'az': AZ_ID,
        # A collection's hero has its Shuffle, which keeps the focus it's given.
-       'also': ' + !Control.HasFocus(%d)' % COLLECTION_SHUFFLE_ID if key == 'collection' else ''}
+       'also': ' + !Control.HasFocus(%d)' % COLLECTION_SHUFFLE_ID if key == 'collection' else '',
+       # A box set's films, under the box sets.
+       'films': ' + !Control.HasFocus(%d)' % SET_FILMS_ID if key == 'boxsets' else ''}
                   for key, list_id in FOCUS_WHEN_LOADED)
 
 
