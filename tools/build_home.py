@@ -3120,9 +3120,10 @@ HERO = [
                      '$INFO[LI.Property(silo.cast), · ,]'),
                     ('!String.IsEmpty(LI.Property(silo.cast))', '$INFO[LI.Property(silo.cast)]'),
                     (None, '$INFO[LI.Art(silocast)]')]),
-    # A film's or show's tagline, in its cast's place.
+    # A film's or show's tagline (an episode's is its show's), in its cast's place.
     ('SiloHeroTagline', [('!String.IsEmpty(LI.Tagline)', '$INFO[LI.Tagline]'),
-                         (None, '$INFO[LI.Art(silotagline)]')]),
+                         ('!String.IsEmpty(LI.Art(silotagline))', '$INFO[LI.Art(silotagline)]'),
+                         (None, '$INFO[LI.Art(tvshow.silotagline)]')]),
     ('SiloMpaa', [('!String.IsEmpty(LI.Property(silo.mpaa))', '$INFO[LI.Property(silo.mpaa)]'),
                   (None, '$INFO[LI.Mpaa]')]),
     # A request's dot before its phrase.
@@ -3342,7 +3343,8 @@ def tagline_first(name, page):
     """The detail line's first value: nothing, where the title's tagline has its place."""
     if name != 'SiloDetail' or page in ('requests', 'tv'):
         return []
-    return [('!String.IsEmpty(LI.Property(home.hero.tagline)) | ' + has_tagline('LI')[1:-1], '')]
+    return [('!String.IsEmpty(LI.Property(home.hero.tagline)) | ' + has_tagline('LI')[1:-1]
+             + ' | !String.IsEmpty(LI.Art(tvshow.silotagline))', '')]
 
 
 def variables():

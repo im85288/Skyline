@@ -13,7 +13,7 @@ Community project: not made or endorsed by the Silo team.
 
 - **Silo's home layout.** The focused title's artwork sits crisp in the top right, drifting slowly, and fades
   into the page; its clear logo, facts (age rating, year or episode, runtime, genre, IMDb, TMDB and Rotten Tomatoes
-  ratings), tagline (or, without one, its cast) and quality badges (4K, Dolby Vision or HDR10, audio) sit at the left;
+  ratings), tagline (an episode's is its show's; without one, the cast) and quality badges (4K, Dolby Vision or HDR10, audio) sit at the left;
   rows of titles run underneath.
 - **Sub menus out of the way.** A small chevron over Movies or Shows says there is more: Up brings Browse,
   Recently Added, Genres and the rest in the menu bar's place, and Down brings the bar back.
