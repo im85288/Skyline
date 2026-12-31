@@ -16,7 +16,7 @@ import re
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
-from build_music import IS_PLAYING, NOW, NOW_CARD, now_playing
+from build_music import IS_PLAYING, NOW, now_playing
 from skyline_common import (FULL_DROP, FULL_LATE, FULL_LATE_WAIT, FULL_TIME, arrives, has_tagline, length_values, held, BACKGROUND, BADGE_OUTLINE, CAST, CLOCK_W, HERO_META, HINT_DIM, PAGE_CLOCK_Y, PLOT, clock, RATING_SHOWN, ROOT, RT_MARKS,
                             SAFE_X, SUB_DIM, TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values,
                             empty_message, episodes_left, focus_sheen, focus_zoom, outlined_badge, spinner, watched_disc,
@@ -988,7 +988,7 @@ def moves(page_index, slot):
         # Resume, From the beginning and Remove (recents_hero), then the tab.
         ups = [(above, '%d' % RECENTS_PLAY)]
     elif PAGES[page_index] == 'music':
-        # What's playing (playing_card), then the tab above it.
+        # What's playing (playing_pill), then the tab above it.
         ups = [(' + '.join(c for c in (above, IS_PLAYING) if c), '%d' % NOW),
                (' + '.join(c for c in (above, '![%s]' % IS_PLAYING) if c), target)]
     else:
@@ -2374,7 +2374,7 @@ def music_empty():
     return spinner('%s + !Integer.IsGreater(%s,0)' % (page_visible('music'), prop('silo.music.1.cards')), cy=ROWS_TOP + 160)
 
 
-def playing_card():
+def playing_pill():
     """What's playing, under the avatar: Right from the avatar, or on Music's page Up from its top row."""
     on_music = page_visible('music')
     moves = ''.join('\n                <%s%s>%s</%s>' % move for move in [
@@ -2382,7 +2382,7 @@ def playing_card():
         for key in ('onup', 'onback') for no, target in (('', MUSIC_TAB), ('!', 9011))])
     return ('\n        <!-- What is playing (build_music.py). -->' + now_playing(
         1920 - SAFE_X, BAR_TOP + 88, NOW, moves + bar_down('                '), [(on_music, MUSIC_TAB), ('!' + on_music, 9011)],
-        'Control.HasFocus(9011) | Control.HasFocus(%d)' % AVATAR_MENU, NOW_CARD))
+        'Control.HasFocus(9011) | Control.HasFocus(%d)' % AVATAR_MENU))
 
 
 def recents_variables():
@@ -3238,7 +3238,7 @@ def build():
        'sub_open': SUB_OPEN, 'sub_slide': SUB_SLIDE, 'sub_menus': sub_menus(),
        'custom_chevron': custom_chevron(tabs),
        'youtube_return': youtube_return(), 'menu_return': menu_onload(),
-       'bar_down': bar_down(), 'avatar': playing_card() + avatar(), 'preload': preload(),
+       'bar_down': bar_down(), 'avatar': playing_pill() + avatar(), 'preload': preload(),
        'bar_left': BAR_LEFT, 'bar_w': BAR_RIGHT - BAR_LEFT, 'sections': sections, 'drop_dim': dropdown_dim(),
        'music_page': page_visible('music'), 'row_prop': prop('silo.row'), 'wordmark': wordmark(SAFE_X, BAR_TOP), 'waiting': ' | '.join('[%s]' % c for c, _ in waiting_rows()), 'background': BACKGROUND, 'splash_max': SPLASH_MAX,
        # The age rating as Silo draws it: the quality badges' size, centred on the info line.

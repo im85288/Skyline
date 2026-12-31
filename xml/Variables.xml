@@ -13506,11 +13506,6 @@
         <value condition="!String.IsEmpty(Window(Home).Property(silokodi.music.song)) + String.IsEqual(Window(Home).Property(silokodi.music.song),MusicPlayer.Title)">$INFO[Window(Home).Property(silokodi.music.name)]</value>
         <value>$VAR[SiloMusicTitle]</value>
     </variable>
-    <variable name="SiloMusicNow">
-        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.music.song)) + String.IsEqual(Window(Home).Property(silokodi.music.song),MusicPlayer.Title) + !String.IsEmpty(Window(Home).Property(silokodi.music.by)) + Control.HasFocus(9015)">$INFO[Window(Home).Property(silokodi.music.name)][CR][COLOR SkylineFocusTextDim]$INFO[Window(Home).Property(silokodi.music.by)][/COLOR]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.music.song)) + String.IsEqual(Window(Home).Property(silokodi.music.song),MusicPlayer.Title) + !String.IsEmpty(Window(Home).Property(silokodi.music.by))">$INFO[Window(Home).Property(silokodi.music.name)][CR][COLOR BFEDEDED]$INFO[Window(Home).Property(silokodi.music.by)][/COLOR]</value>
-        <value>$VAR[SiloMusicName]</value>
-    </variable>
     <variable name="SiloMusicArtist">
         <value condition="!String.IsEmpty(Window(Home).Property(silokodi.music.song)) + String.IsEqual(Window(Home).Property(silokodi.music.song),MusicPlayer.Title) + !String.IsEmpty(MusicPlayer.Artist) + !String.IsEmpty(Window(Home).Property(silokodi.music.album))">$INFO[MusicPlayer.Artist]  ·  $INFO[Window(Home).Property(silokodi.music.album)]</value>
         <value condition="!String.IsEmpty(MusicPlayer.Artist)">$INFO[MusicPlayer.Artist]</value>

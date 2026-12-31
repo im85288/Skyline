@@ -382,26 +382,21 @@ def controls():
 
 NOW = 9015  # Home's and the music window's, which can be chosen
 NOW_COVER = 1000  # its cover's id, after its own
-# Its two shapes: a slim pill level with the clock, the name alone; and on Home, under the avatar, a card with the artist too.
-# (height, the cover's part, the widest it may be: music.py cuts the names to that, the cover's place, size and mask, the
-# name's margin, the halves' texture and their borders, the label)
-NOW_PILL = (56, 60, 420, 8, 40, 'avatar_mask', 12, 'pill', (28, 0), 'SiloMusicName')
-NOW_CARD = (72, 68, 432, 8, 56, 'cover_small_mask', 14, 'now', (14, 14), 'SiloMusicNow')
+NOW_H, NOW_START, NOW_W = 56, 60, 420  # its height, the cover's part, the widest it may be (music.py cuts the name to that)
 IS_PLAYING = '!String.IsEmpty(%s) + Player.HasAudio' % prop('on')
-NOW_Y = PAGE_CLOCK_Y + 24 - NOW_PILL[0] // 2  # level with the clock
-NOW_BACK = 'A6202329'  # dark, so its names read over a picture too
+NOW_Y = PAGE_CLOCK_Y + 24 - NOW_H // 2  # level with the clock
+NOW_BACK = 'A6202329'  # dark, so its name reads over a picture too
 
 
-def now_playing(right, top, control_id=0, moves='', lefts=(), gone='', shape=NOW_PILL, indent=8):
-    """The playing song at the page's top right: its cover and names in one of the two shapes, which ends at right and is as wide as the names.
+def now_playing(right, top, control_id=0, moves='', lefts=(), gone='', indent=8):
+    """The playing song at the page's top right: its cover and name in a pill that ends at right, as wide as the name.
     With a control_id it takes focus, and OK opens the playing view; lefts: [(condition, control)] for Left, which its
     grouplist keeps for the control before it: one unseen on the cover, which hands on. gone: faded while that holds."""
-    height, start_w, widest, inset, size, mask, margin, texture, (corner, edge), names = shape
     pad = ' ' * indent
     lit = 'Control.HasFocus(%d)' % control_id if control_id else ''
-    start = ''.join(image(0, 0, start_w, height, 'silo/%s_start.png' % texture, ' border="%d,%d,4,%d"' % (corner, edge, edge), colour, when, indent=indent + 8)
+    start = ''.join(image(0, 0, NOW_START, NOW_H, 'silo/pill_start.png', ' border="28,0,4,0"', colour, when, indent=indent + 8)
                     for colour, when in ([(NOW_BACK, '!' + lit), ('SkylineFocus', lit)] if lit else [(NOW_BACK, '')]))
-    cover = image(inset, inset, size, size, '$INFO[MusicPlayer.Cover]', ' background="true" diffuse="silo/%s.png" fallback="DefaultAlbumCover.png"' % mask,
+    cover = image(8, 8, 40, 40, '$INFO[MusicPlayer.Cover]', ' background="true" diffuse="silo/avatar_mask.png" fallback="DefaultAlbumCover.png"',
                   aspect='>scale', indent=indent + 8)
     return '''
 %(p)s<control type="grouplist">
@@ -415,16 +410,15 @@ def now_playing(right, top, control_id=0, moves='', lefts=(), gone='', shape=NOW
 %(p)s    </control>
 %(p)s    <control type="button"%(id)s>
 %(p)s        <width max="%(name_w)d">auto</width><height>%(h)d</height>
-%(p)s        <label>$VAR[%(names)s]</label>
-%(p)s        <font>silo_detail</font><aligny>center</aligny><textoffsetx>%(margin)d</textoffsetx>
+%(p)s        <label>$VAR[SiloMusicName]</label>
+%(p)s        <font>silo_detail</font><aligny>center</aligny><textoffsetx>12</textoffsetx>
 %(p)s        <textcolor>%(text)s</textcolor><focusedcolor>SkylineFocusText</focusedcolor><disabledcolor>%(text)s</disabledcolor>
-%(p)s        <texturefocus border="%(end)s" colordiffuse="SkylineFocus">silo/%(texture)s_end.png</texturefocus>
-%(p)s        <texturenofocus border="%(end)s" colordiffuse="%(back)s">silo/%(texture)s_end.png</texturenofocus>
+%(p)s        <texturefocus border="4,0,28,0" colordiffuse="SkylineFocus">silo/pill_end.png</texturefocus>
+%(p)s        <texturenofocus border="4,0,28,0" colordiffuse="%(back)s">silo/pill_end.png</texturenofocus>
 %(p)s        %(use)s
 %(p)s    </control>
-%(p)s</control>''' % {'p': pad, 'x': right - widest, 'y': top, 'w': widest, 'h': height, 'on': IS_PLAYING, 'start_w': start_w,
-                      'names': names, 'margin': margin, 'texture': texture, 'end': '4,%d,%d,%d' % (edge, corner, edge),
-                      'start': start, 'cover': cover, 'name_w': widest - start_w, 'text': TEXT, 'back': NOW_BACK,
+%(p)s</control>''' % {'p': pad, 'x': right - NOW_W, 'y': top, 'w': NOW_W, 'h': NOW_H, 'on': IS_PLAYING, 'start_w': NOW_START,
+                      'start': start, 'cover': cover, 'name_w': NOW_W - NOW_START, 'text': TEXT, 'back': NOW_BACK,
                       'id': ' id="%d"' % control_id if control_id else '',
                       'cover_id': ' id="%d"' % (control_id + NOW_COVER) if control_id else '',
                       'gone': '\n%s    <animation effect="fade" start="100" end="0" time="150" condition="%s">Conditional</animation>' % (pad, gone) if gone else '',
@@ -677,11 +671,6 @@ VARIABLES = '''
         <value condition="%(named)s">$INFO[%(name)s]</value>
         <value>$VAR[SiloMusicTitle]</value>
     </variable>
-    <variable name="SiloMusicNow">
-        <value condition="%(named)s + !String.IsEmpty(%(by)s) + Control.HasFocus(%(now)d)">$INFO[%(name)s][CR][COLOR SkylineFocusTextDim]$INFO[%(by)s][/COLOR]</value>
-        <value condition="%(named)s + !String.IsEmpty(%(by)s)">$INFO[%(name)s][CR][COLOR %(dim)s]$INFO[%(by)s][/COLOR]</value>
-        <value>$VAR[SiloMusicName]</value>
-    </variable>
     <variable name="SiloMusicArtist">
         <value condition="%(named)s + !String.IsEmpty(MusicPlayer.Artist) + !String.IsEmpty(%(album)s)">$INFO[MusicPlayer.Artist]  ·  $INFO[%(album)s]</value>
         <value condition="!String.IsEmpty(MusicPlayer.Artist)">$INFO[MusicPlayer.Artist]</value>
@@ -712,7 +701,7 @@ VARIABLES = '''
         <value condition="Integer.IsGreater(MusicPlayer.PlaylistLength,1)">$INFO[MusicPlayer.PlaylistPosition] of $INFO[MusicPlayer.PlaylistLength]</value>
     </variable>
 ''' % {'named': '!String.IsEmpty(%s) + String.IsEqual(%s,MusicPlayer.Title)' % (prop('song'), prop('song')), 'two_lines': prop('title'), 'name': prop('name'),
-       'by': prop('by'), 'album': prop('album'), 'now': NOW, 'dim': 'BFEDEDED', 'page_name': prop('page.name'), 'page_named': prop('page.named'), 'known': PAGE_KNOWN, 'title': prop('page.title'), 'art': prop('page.art'), 'songs': SONGS}
+       'album': prop('album'), 'page_name': prop('page.name'), 'page_named': prop('page.named'), 'known': PAGE_KNOWN, 'title': prop('page.title'), 'art': prop('page.art'), 'songs': SONGS}
 
 TIMERS = '''
     <timer>
