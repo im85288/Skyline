@@ -1,3 +1,7 @@
+[B]0.90.1[/B]
+• With Up Next 1.7.0 set to show a note before it skips an intro or a recap, the button fills up as the time runs out, so you can see how long you have to press Back
+• Needs KodiConnectForSilo 0.94.0
+
 [B]0.90.0[/B]
 • Home's bar can be in any order. Customise menu lists every button from left to right: Right on one reaches its arrows, and the bar at the top of the page follows as you move it. Search stays first, and Settings and Power last
 • Movies and Shows can be hidden, as the other tabs could
