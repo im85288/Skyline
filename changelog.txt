@@ -1,3 +1,9 @@
+[B]0.86.0[/B]
+• Up from the first row on Home, Movies and Shows fills the screen with the title's artwork, with Play and More info under its logo. Left and Right go through the row's titles, and Down brings the rows back
+• A title's page grows out of the artwork you opened it from, in the same colour, with no dark flash
+• The artwork behind Home and the library stays still. Its slow zoom is gone, and so is Background drift in the skin's settings
+• Needs KodiConnectForSilo 0.91.1
+
 [B]0.85.0[/B]
 • A title's page opens on its artwork, full screen, with the logo, plot and buttons at the foot. Down brings the episodes, cast and other rows, and Up goes back
 • Its tagline is bolder, and the text stays easy to read over a bright picture
