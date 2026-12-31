@@ -1,3 +1,12 @@
+[B]0.87.0[/B]
+• The Showcase player has a new pause screen: the title glides up from the controls over the stopped picture, which has a light shade of the title's own colour behind the text and stays clear to the right
+• A skip shows only the bar, with the time you'll land on and how far you've gone
+• The controls come up in turn. Episodes and Cast take their place instead of mixing with them, and Back returns to the controls
+• Audio and subtitles are one panel over the picture, and OK switches at once
+• The player's text stays easy to read over bright scenes
+• A film or episode you're watching again shows its progress and offers Resume
+• Needs KodiConnectForSilo 0.92.0
+
 [B]0.86.1[/B]
 • Fixes a rare Kodi crash as a show's or an episode's page opened
 • Needs KodiConnectForSilo 0.91.2
