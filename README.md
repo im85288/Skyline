@@ -18,7 +18,7 @@ Community project: not made or endorsed by the Silo team.
   More info; Down brings the rows back.
 - **Sub menus out of the way.** A small chevron over Movies or Shows says there is more: Up brings Browse,
   Recently Added, Genres and the rest in the menu bar's place, and Down brings the bar back.
-- **Pages from Silo.** Home, Movies and Series with the rows Silo shows for each, in Silo's order:
+- **Pages from Silo.** Home, Movies and Shows with the rows Silo shows for each, in Silo's order:
   KodiConnectForSilo publishes Home's first rows as ready-made cards, so they draw at once, and the rest load as
   you reach them. Rows far from the one you're on drop their artwork to save memory.
 - **Netflix touches.** Continue Watching cards in Silo's three lines with the time left; Remove from Continue
@@ -40,7 +40,7 @@ Community project: not made or endorsed by the Silo team.
   when it would end if you played it now, and a show's whether it is Returning, Ended or Upcoming.
   A Rate button gives a title one to five stars, and a show's theme tune plays while its page is open.
   Shows and box sets have Shuffle, and Resume shows how much is left.
-- **Coming Soon** on Series: each show you've started with its next episode's date, from Silo's calendar.
+- **Coming Soon** on Shows: each show you've started with its next episode's date, from Silo's calendar.
 - **Showcase player** (the default): a richer overlay with Episodes (the season over the buttons) and Next
   Episode, Cast (who's in it, and what else of yours they're in), the focused button's name, a Netflix-style pause screen after 10 seconds, and Up Next to match. Silo's own player style is the other choice.
 - **Live TV** in Silo's look, after Sky Stream's: the TV guide (the playing channel marked ▶, Restart what's on now), the banner (Left/Right step through a channel's programmes), the OK screen (what's on, with the playback buttons), catch-up, and Left/Right with no banner for the recent channels, the one watched before selected.
@@ -56,9 +56,11 @@ Community project: not made or endorsed by the Silo team.
   Music add-on, a Music page (the headphones in the bar) has its mixes, your playlists and what you played lately as rows.
 - Silo-style menus, dialogs, keyboard, notifications and settings; **Inter** throughout, as the Silo apps use.
 
-| Movies | Series | Film |
-|---|---|---|
-| ![Movies](resources/screenshot-02.jpg) | ![Series](resources/screenshot-03.jpg) | ![Film](resources/screenshot-04.jpg) |
+| ![Movies](resources/screenshot-02.jpg) | ![Shows](resources/screenshot-03.jpg) |
+|:---:|:---:|
+| Movies | Shows |
+| ![Film](resources/screenshot-04.jpg) | ![Music](resources/screenshot-05.jpg) |
+| A film's page | Music, with the Apple Music add-on |
 
 ## Your own menu items
 
