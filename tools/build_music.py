@@ -49,7 +49,9 @@ MARK, MARK_TITLE, MARK_FOCUS = 'FF5DCAA5', 'FF9FE1CB', 'FF0F6E56'
 
 LEFT, COVER_Y, COVER = 134, 130, 556
 RIGHT = 1920 - LEFT
-TITLE_Y, ARTIST_Y = COVER_Y + COVER + 24, COVER_Y + COVER + 82
+TITLE_Y = COVER_Y + COVER + 18
+TITLE_LINES = 124  # the most a name's height may be: over two lines of silo_song (songnames.py cuts it to them, by these widths) with their tails
+TITLE_W = 720
 BAR_Y, BAR_H = 872, 6
 WORDS_X = 883
 WORDS_W = RIGHT - WORDS_X
@@ -69,13 +71,28 @@ def image(x, y, w, h, texture, attributes='', colour='', visible='', inside='', 
         'visible': '\n%s    <visible>%s</visible>' % (pad, visible) if visible else '', 'inside': inside}
 
 
-def label(x, y, w, h, font, colour, text, visible='', align='', scroll=False, shadow=False, inside='', indent=8):
+def label(x, y, w, h, font, colour, text, visible='', align='', shadow=False, inside='', indent=8):
     pad = ' ' * indent
-    return '\n%(p)s<control type="label">\n%(p)s    <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>%(align)s<aligny>center</aligny>\n%(p)s    <font>%(font)s</font><textcolor>%(colour)s</textcolor><selectedcolor>%(colour)s</selectedcolor>%(shadow)s%(scroll)s\n%(p)s    <label>%(text)s</label>%(visible)s%(inside)s\n%(p)s</control>' % {
+    return '\n%(p)s<control type="label">\n%(p)s    <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>%(align)s<aligny>center</aligny>\n%(p)s    <font>%(font)s</font><textcolor>%(colour)s</textcolor><selectedcolor>%(colour)s</selectedcolor>%(shadow)s\n%(p)s    <label>%(text)s</label>%(visible)s%(inside)s\n%(p)s</control>' % {
         'p': pad, 'x': x, 'y': y, 'w': w, 'h': h, 'font': font, 'colour': colour, 'text': text,
-        'align': '<align>%s</align>' % align if align else '', 'scroll': '<scroll>true</scroll>' if scroll else '',
+        'align': '<align>%s</align>' % align if align else '',
         'shadow': '<shadowcolor>66000000</shadowcolor>' if shadow else '',
         'visible': '\n%s    <visible>%s</visible>' % (pad, visible) if visible else '', 'inside': inside}
+
+
+def name_block(x, y, w, h, name, rest, indent=12):
+    """A name on one line or two, never sliding, and what's under it closing up to it. rest: grouplist children."""
+    pad = ' ' * indent
+    return '''
+%(p)s<control type="grouplist">
+%(p)s    <left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
+%(p)s    <orientation>vertical</orientation><itemgap>2</itemgap>
+%(p)s    <control type="textbox">
+%(p)s        <width>%(w)d</width><height max="%(lines)d">auto</height>
+%(p)s        <font>silo_song</font><textcolor>%(text)s</textcolor>
+%(p)s        <label>%(name)s</label>
+%(p)s    </control>%(rest)s
+%(p)s</control>''' % {'p': pad, 'x': x, 'y': y, 'w': w, 'h': h, 'lines': TITLE_LINES, 'text': TEXT, 'name': name, 'rest': rest}
 
 
 def group(inside, visible='', animations='', place='', indent=8):
@@ -130,8 +147,8 @@ def song():
                   aspect='>scale', fade=400, indent=12,
                   inside='\n                <animation effect="zoom" start="100" end="92" center="auto" time="300" tween="cubic" easing="out" condition="Player.Paused + %s">Conditional</animation>' % MOVES)
     return group(cover, animations=comes_in(0, rise=30)) + group(
-        label(LEFT, TITLE_Y, COVER + 120, 60, 'silo_osd_title', TEXT, '$VAR[SiloMusicTitle]', scroll=True, indent=12)
-        + label(LEFT, ARTIST_Y, COVER + 120, 40, 'silo_plot', 'BFEDEDED', '$VAR[SiloMusicArtist]', scroll=True, indent=12),
+        name_block(LEFT, TITLE_Y, TITLE_W, BAR_Y - TITLE_Y - 8, '$VAR[SiloMusicTitle]',
+                   label(0, 0, TITLE_W, 40, 'silo_plot', 'BFEDEDED', '$VAR[SiloMusicArtist]', indent=16)),
         animations=comes_in(1, rise=30))
 
 
@@ -219,7 +236,7 @@ def playing_view():
 # ----- the controls -----
 
 BUTTON, GAP, BUTTONS_Y = 76, 28, 940
-SHUFFLE, PREVIOUS, PLAY, NEXT, REPEAT, QUEUE_BUTTON = 611, 600, 602, 604, 612, 613
+STOP, SHUFFLE, PREVIOUS, PLAY, NEXT, REPEAT, QUEUE_BUTTON = 603, 611, 600, 602, 604, 612, 613
 QUEUE_LIST = 9600
 ICONS = 'osd/fullscreen/buttons/%s.png'
 TOGGLE_QUEUE = (('<onclick condition="String.IsEmpty(%s)">SetProperty(silo.music.queue,1,home)</onclick>' % QUEUE)
@@ -230,7 +247,8 @@ LEAVE = '<onback>Dialog.Close(musicosd,true)</onback><onback>Action(Fullscreen)<
 
 def buttons():
     """[(id, clicks, [(icon, when it's the one, dim when it isn't on, a dot under it)])], left to right."""
-    return [(SHUFFLE, '<onclick>PlayerControl(Random)</onclick>', [('random-on', '', 'Playlist.IsRandom')]),
+    return [(STOP, '<onclick>PlayerControl(Stop)</onclick>', [('stop', '', '')]),  # not every remote has the key
+            (SHUFFLE, '<onclick>PlayerControl(Random)</onclick>', [('random-on', '', 'Playlist.IsRandom')]),
             (PREVIOUS, '<onclick>PlayerControl(Previous)</onclick>', [('previous', '', '')]),
             (PLAY, '<onclick>PlayerControl(Play)</onclick>', [('play', 'Player.Paused', ''), ('pause', '!Player.Paused', '')]),
             (NEXT, '<onclick>PlayerControl(Next)</onclick>', [('next', '', '')]),
@@ -362,22 +380,28 @@ def controls():
 
 # ----- what's playing, on every page -----
 
-PILL = 9015  # Home's and the music window's, which can be chosen
-PILL_COVER = 1000  # its cover's id, after its own
-PILL_H, PILL_START, PILL_W = 56, 60, 560  # its height, the cover's part, the widest it may be
+NOW = 9015  # Home's and the music window's, which can be chosen
+NOW_COVER = 1000  # its cover's id, after its own
+# Its two shapes: a slim pill level with the clock, the name alone; and on Home, under the avatar, a card with the artist too.
+# (height, the cover's part, the widest it may be: music.py cuts the names to that, the cover's place, size and mask, the
+# name's margin, the halves' texture and their borders, the label)
+NOW_PILL = (56, 60, 420, 8, 40, 'avatar_mask', 12, 'pill', (28, 0), 'SiloMusicName')
+NOW_CARD = (72, 68, 432, 8, 56, 'cover_small_mask', 14, 'now', (14, 14), 'SiloMusicNow')
 IS_PLAYING = '!String.IsEmpty(%s) + Player.HasAudio' % prop('on')
-PILL_BACK = 'A6202329'  # dark, so its name reads over a picture too
+NOW_Y = PAGE_CLOCK_Y + 24 - NOW_PILL[0] // 2  # level with the clock
+NOW_BACK = 'A6202329'  # dark, so its names read over a picture too
 
 
-def now_playing(right, top, control_id=0, moves='', lefts=(), gone='', indent=8):
-    """The playing song at the page's top right: its cover and name in a pill that ends at right, as wide as the name.
+def now_playing(right, top, control_id=0, moves='', lefts=(), gone='', shape=NOW_PILL, indent=8):
+    """The playing song at the page's top right: its cover and names in one of the two shapes, which ends at right and is as wide as the names.
     With a control_id it takes focus, and OK opens the playing view; lefts: [(condition, control)] for Left, which its
     grouplist keeps for the control before it: one unseen on the cover, which hands on. gone: faded while that holds."""
+    height, start_w, widest, inset, size, mask, margin, texture, (corner, edge), names = shape
     pad = ' ' * indent
     lit = 'Control.HasFocus(%d)' % control_id if control_id else ''
-    start = ''.join(image(0, 0, PILL_START, PILL_H, 'silo/pill_start_28.png', ' border="28,0,4,0"', colour, when, indent=indent + 8)
-                    for colour, when in ([(PILL_BACK, '!' + lit), ('SkylineFocus', lit)] if lit else [(PILL_BACK, '')]))
-    cover = image(8, 8, 40, 40, '$INFO[MusicPlayer.Cover]', ' background="true" diffuse="silo/avatar_mask.png" fallback="DefaultAlbumCover.png"',
+    start = ''.join(image(0, 0, start_w, height, 'silo/%s_start.png' % texture, ' border="%d,%d,4,%d"' % (corner, edge, edge), colour, when, indent=indent + 8)
+                    for colour, when in ([(NOW_BACK, '!' + lit), ('SkylineFocus', lit)] if lit else [(NOW_BACK, '')]))
+    cover = image(inset, inset, size, size, '$INFO[MusicPlayer.Cover]', ' background="true" diffuse="silo/%s.png" fallback="DefaultAlbumCover.png"' % mask,
                   aspect='>scale', indent=indent + 8)
     return '''
 %(p)s<control type="grouplist">
@@ -391,20 +415,21 @@ def now_playing(right, top, control_id=0, moves='', lefts=(), gone='', indent=8)
 %(p)s    </control>
 %(p)s    <control type="button"%(id)s>
 %(p)s        <width max="%(name_w)d">auto</width><height>%(h)d</height>
-%(p)s        <label>$INFO[MusicPlayer.Title]</label>
-%(p)s        <font>silo_detail</font><aligny>center</aligny><textoffsetx>12</textoffsetx>
+%(p)s        <label>$VAR[%(names)s]</label>
+%(p)s        <font>silo_detail</font><aligny>center</aligny><textoffsetx>%(margin)d</textoffsetx>
 %(p)s        <textcolor>%(text)s</textcolor><focusedcolor>SkylineFocusText</focusedcolor><disabledcolor>%(text)s</disabledcolor>
-%(p)s        <texturefocus border="4,0,28,0" colordiffuse="SkylineFocus">silo/pill_end_28.png</texturefocus>
-%(p)s        <texturenofocus border="4,0,28,0" colordiffuse="%(back)s">silo/pill_end_28.png</texturenofocus>
+%(p)s        <texturefocus border="%(end)s" colordiffuse="SkylineFocus">silo/%(texture)s_end.png</texturefocus>
+%(p)s        <texturenofocus border="%(end)s" colordiffuse="%(back)s">silo/%(texture)s_end.png</texturenofocus>
 %(p)s        %(use)s
 %(p)s    </control>
-%(p)s</control>''' % {'p': pad, 'x': right - PILL_W, 'y': top, 'w': PILL_W, 'h': PILL_H, 'on': IS_PLAYING, 'start_w': PILL_START,
-                      'start': start, 'cover': cover, 'name_w': PILL_W - PILL_START, 'text': TEXT, 'back': PILL_BACK,
+%(p)s</control>''' % {'p': pad, 'x': right - widest, 'y': top, 'w': widest, 'h': height, 'on': IS_PLAYING, 'start_w': start_w,
+                      'names': names, 'margin': margin, 'texture': texture, 'end': '4,%d,%d,%d' % (edge, corner, edge),
+                      'start': start, 'cover': cover, 'name_w': widest - start_w, 'text': TEXT, 'back': NOW_BACK,
                       'id': ' id="%d"' % control_id if control_id else '',
-                      'cover_id': ' id="%d"' % (control_id + PILL_COVER) if control_id else '',
+                      'cover_id': ' id="%d"' % (control_id + NOW_COVER) if control_id else '',
                       'gone': '\n%s    <animation effect="fade" start="100" end="0" time="150" condition="%s">Conditional</animation>' % (pad, gone) if gone else '',
                       'hand_on': '\n%(p)s        <control type="button" id="%(id)d">\n%(p)s            <width>1</width><height>1</height><label /><texturefocus /><texturenofocus />%(to)s\n%(p)s        </control>' % {
-                          'p': pad, 'id': control_id + PILL_COVER + 1, 'to': ''.join(
+                          'p': pad, 'id': control_id + NOW_COVER + 1, 'to': ''.join(
                               '\n%s            <onfocus condition="%s">SetFocus(%d)</onfocus>' % (pad, when, target) for when, target in lefts)} if control_id else '',
                       'use': '<onclick>ActivateWindow(visualisation)</onclick>' + moves if control_id else '<enable>false</enable>'}
 
@@ -464,12 +489,12 @@ def page_side():
         visible='String.IsEmpty(Container.PluginName) + [String.IsEmpty(ListItem.Art(thumb)) | String.StartsWith(ListItem.Art(thumb),Default)]') + image(
         0, 0, PAGE_COVER, PAGE_COVER, '$VAR[SiloMusicPageArt]', ' background="true" diffuse="silo/cover_mask.png"', aspect='>scale', fade=200, indent=16)
     out = group(cover, place='<left>%d</left><top>%d</top><width>%d</width><height>%d</height>' % (x, PAGE_Y, PAGE_COVER, PAGE_COVER), indent=12)
-    out += label(x, PAGE_Y + PAGE_COVER + 24, PAGE_COVER, 60, 'silo_osd_title', TEXT, '$VAR[SiloMusicPage]', scroll=True, indent=12)
-    out += label(x, PAGE_Y + PAGE_COVER + 84, PAGE_COVER, 40, 'silo_plot', 'BFEDEDED', '$INFO[%s]' % prop('page.sub'), PAGE_KNOWN, indent=12)
+    facts = group(label(0, 0, PAGE_COVER, 40, 'silo_plot', 'BFEDEDED', '$INFO[%s]' % prop('page.sub'), PAGE_KNOWN, indent=20),
+                  place='<width>%d</width><height>62</height>' % PAGE_COVER, indent=16)  # and the gap over the buttons
     pills = pill(0, PLAY_ALL, 'Play', 'silo/icon_play.png', 'RunPlugin(%smusic_play)' % PLAYER) + pill(
         1, SHUFFLE_ALL, 'Shuffle', 'silo/icon_shuffle.png', 'RunPlugin(%smusic_play&amp;shuffle=1)' % PLAYER)
-    return out + group(pills, HAS_SONGS, place='<left>%d</left><top>%d</top><width>%d</width><height>56</height>' % (
-        x, PAGE_Y + PAGE_COVER + 148, PAGE_COVER), indent=12)
+    pills = group(pills, HAS_SONGS, place='<width>%d</width><height>56</height>' % PAGE_COVER, indent=16)
+    return out + name_block(x, PAGE_Y + PAGE_COVER + 24, PAGE_COVER, 280, '$VAR[SiloMusicPage]', facts + pills)
 
 
 def songs_view():
@@ -488,7 +513,7 @@ def songs_view():
                 <focusedlayout height="%(row)d" width="%(w)d">%(focused)s
                 </focusedlayout>
             </control>''' % {'id': SONGS, 'x': SONGS_X, 'y': PAGE_Y - 4, 'w': SONGS_W, 'h': SONG_ROWS * ROW_H - 6, 'row': ROW_H,
-                             'arrives': list_arrives(SONGS, 16), 'songs': HAS_SONGS, 'play': PLAY_ALL, 'menu': SIDE_MENU, 'bar': 60, 'covers': WALL_CONTENT, 'on': IS_PLAYING, 'pill': PILL,
+                             'arrives': list_arrives(SONGS, 16), 'songs': HAS_SONGS, 'play': PLAY_ALL, 'menu': SIDE_MENU, 'bar': 60, 'covers': WALL_CONTENT, 'on': IS_PLAYING, 'pill': NOW,
                              'rest': song_row(False, SONGS, SONGS_W, True), 'focused': song_row(True, SONGS, SONGS_W, True)}
     return group(page_side() + rows + scroll_bar(60, SONGS, PAGE_Y - 4, SONG_ROWS * ROW_H - 6), 'Control.IsVisible(%d)' % SONGS)
 
@@ -547,7 +572,7 @@ def covers_view():
                 <focusedlayout height="%(ch)d" width="%(step)d">%(focused)s
                 </focusedlayout>
             </control>''' % {'id': COVERS, 'x': SAFE_X - 6, 'y': top, 'w': CARD_COLS * step, 'h': 1080 - top, 'ch': CARD_H, 'step': step,
-                             'arrives': list_arrives(COVERS, 16), 'menu': SIDE_MENU, 'content': WALL_CONTENT, 'on': IS_PLAYING, 'pill': PILL,
+                             'arrives': list_arrives(COVERS, 16), 'menu': SIDE_MENU, 'content': WALL_CONTENT, 'on': IS_PLAYING, 'pill': NOW,
                              'rest': cover_card(False), 'focused': cover_card(True)}
     # The name goes as the wall moves up under it.
     header = '''
@@ -630,7 +655,7 @@ def music_window():
         </control>
     </controls>
 </window>
-''' % {'pill': now_playing(1920 - SAFE_X - 120, PAGE_CLOCK_Y - 4, PILL, ''.join('\n%s<%s>%s</%s>' % (' ' * 20, a, to, a) for a, to in (
+''' % {'pill': now_playing(1920 - SAFE_X - 120, NOW_Y, NOW, ''.join('\n%s<%s>%s</%s>' % (' ' * 20, a, to, a) for a, to in (
            ('ondown', 'SetFocus(%d)' % SONGS), ('ondown', 'SetFocus(%d)' % COVERS),
            ('onback', 'SetFocus(%d)' % SONGS), ('onback', 'SetFocus(%d)' % COVERS), ('onup', 'noop'))),
            [('![%s]' % WALL_CONTENT, SONGS), (WALL_CONTENT, COVERS)], indent=12),
@@ -641,11 +666,21 @@ def music_window():
 # ----- shared files -----
 
 VARIABLES = '''
-    <!-- What's playing: a radio station's name where it gives no title. -->
+    <!-- What's playing: a radio station's name where it gives no title. The song's names are cut to their places by music.py. -->
     <variable name="SiloMusicTitle">
+        <value condition="%(named)s">$INFO[%(two_lines)s]</value>
         <value condition="!String.IsEmpty(MusicPlayer.Title)">$INFO[MusicPlayer.Title]</value>
         <value condition="!String.IsEmpty(MusicPlayer.ChannelName)">$INFO[MusicPlayer.ChannelName]</value>
         <value>$INFO[Player.Title]</value>
+    </variable>
+    <variable name="SiloMusicName">
+        <value condition="%(named)s">$INFO[%(name)s]</value>
+        <value>$VAR[SiloMusicTitle]</value>
+    </variable>
+    <variable name="SiloMusicNow">
+        <value condition="%(named)s + !String.IsEmpty(%(by)s) + Control.HasFocus(%(now)d)">$INFO[%(name)s][CR][COLOR SkylineFocusTextDim]$INFO[%(by)s][/COLOR]</value>
+        <value condition="%(named)s + !String.IsEmpty(%(by)s)">$INFO[%(name)s][CR][COLOR %(dim)s]$INFO[%(by)s][/COLOR]</value>
+        <value>$VAR[SiloMusicName]</value>
     </variable>
     <variable name="SiloMusicArtist">
         <value condition="!String.IsEmpty(MusicPlayer.Artist) + !String.IsEmpty(MusicPlayer.Album) + !String.IsEqual(MusicPlayer.Album,MusicPlayer.Title)">$INFO[MusicPlayer.Artist]  ·  $INFO[MusicPlayer.Album]</value>
@@ -654,6 +689,7 @@ VARIABLES = '''
     </variable>
     <!-- The page open in the music window. -->
     <variable name="SiloMusicPage">
+        <value condition="%(known)s + !String.IsEmpty(%(title)s) + String.IsEqual(%(page_named)s,%(title)s)">$INFO[%(page_name)s]</value>
         <value condition="%(known)s + !String.IsEmpty(%(title)s)">$INFO[%(title)s]</value>
         <value condition="!String.IsEmpty(Container.FolderName)">$INFO[Container.FolderName]</value>
         <value>$LOCALIZE[2]</value>
@@ -675,7 +711,8 @@ VARIABLES = '''
     <variable name="SiloMusicPlace">
         <value condition="Integer.IsGreater(MusicPlayer.PlaylistLength,1)">$INFO[MusicPlayer.PlaylistPosition] of $INFO[MusicPlayer.PlaylistLength]</value>
     </variable>
-''' % {'known': PAGE_KNOWN, 'title': prop('page.title'), 'art': prop('page.art'), 'songs': SONGS}
+''' % {'named': '!String.IsEmpty(%s) + String.IsEqual(%s,MusicPlayer.Title)' % (prop('song'), prop('song')), 'two_lines': prop('title'), 'name': prop('name'),
+       'by': prop('by'), 'now': NOW, 'dim': 'BFEDEDED', 'page_name': prop('page.name'), 'page_named': prop('page.named'), 'known': PAGE_KNOWN, 'title': prop('page.title'), 'art': prop('page.art'), 'songs': SONGS}
 
 TIMERS = '''
     <timer>

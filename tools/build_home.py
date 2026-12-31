@@ -16,7 +16,7 @@ import re
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
-from build_music import IS_PLAYING, PILL, now_playing
+from build_music import IS_PLAYING, NOW, NOW_CARD, now_playing
 from skyline_common import (FULL_DROP, FULL_LATE, FULL_LATE_WAIT, FULL_TIME, arrives, has_tagline, length_values, held, BACKGROUND, BADGE_OUTLINE, CAST, CLOCK_W, HERO_META, HINT_DIM, PAGE_CLOCK_Y, PLOT, clock, RATING_SHOWN, ROOT, RT_MARKS,
                             SAFE_X, SUB_DIM, TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values,
                             empty_message, episodes_left, focus_sheen, focus_zoom, outlined_badge, spinner, watched_disc,
@@ -277,6 +277,7 @@ FONTS = [  # name, file, size, and line spacing when not Kodi's
     ('silo_row', 'Inter-Bold.ttf', 34),
     ('silo_title', 'Inter-Bold.ttf', 76),
     ('silo_osd_title', 'Inter-Bold.ttf', 46),  # the player's episode or film title
+    ('silo_song', 'Inter-Bold.ttf', 40),  # a song's, an album's or a playlist's name, on two lines (build_music.py)
     ('silo_tv_title', 'Inter-Bold.ttf', 60),  # the TV page's hero: a match's long title, on two lines
     # silo_tv_title in a textbox (YouTube's hero): a textbox draws only whole lines at the font's height,
     # which at Kodi's spacing cut the second line's descenders ("Biggest").
@@ -987,8 +988,8 @@ def moves(page_index, slot):
         # Resume, From the beginning and Remove (recents_hero), then the tab.
         ups = [(above, '%d' % RECENTS_PLAY)]
     elif PAGES[page_index] == 'music':
-        # What's playing (music_pill), then the tab above it.
-        ups = [(' + '.join(c for c in (above, IS_PLAYING) if c), '%d' % PILL),
+        # What's playing (playing_card), then the tab above it.
+        ups = [(' + '.join(c for c in (above, IS_PLAYING) if c), '%d' % NOW),
                (' + '.join(c for c in (above, '![%s]' % IS_PLAYING) if c), target)]
     else:
         ups = [(above, target)]
@@ -2373,15 +2374,15 @@ def music_empty():
     return spinner('%s + !Integer.IsGreater(%s,0)' % (page_visible('music'), prop('silo.music.1.cards')), cy=ROWS_TOP + 160)
 
 
-def music_pill():
+def playing_card():
     """What's playing, under the avatar: Right from the avatar, or on Music's page Up from its top row."""
     on_music = page_visible('music')
     moves = ''.join('\n                <%s%s>%s</%s>' % move for move in [
         (key, ' condition="%s%s"' % (no, on_music), 'SetFocus(%d)' % target, key)
         for key in ('onup', 'onback') for no, target in (('', MUSIC_TAB), ('!', 9011))])
     return ('\n        <!-- What is playing (build_music.py). -->' + now_playing(
-        1920 - SAFE_X, BAR_TOP + 76, PILL, moves + bar_down('                '), [(on_music, MUSIC_TAB), ('!' + on_music, 9011)],
-        'Control.HasFocus(9011) | Control.HasFocus(%d)' % AVATAR_MENU))
+        1920 - SAFE_X, BAR_TOP + 88, NOW, moves + bar_down('                '), [(on_music, MUSIC_TAB), ('!' + on_music, 9011)],
+        'Control.HasFocus(9011) | Control.HasFocus(%d)' % AVATAR_MENU, NOW_CARD))
 
 
 def recents_variables():
@@ -2595,7 +2596,7 @@ def avatar():
         </control>
         <!-- The time, left of the avatar (Skin settings' Look > Clock, on unless switched off). -->
         <control type="group">%(clock)s
-        </control>''' % {'playing': IS_PLAYING, 'pill': PILL, 'left': 1920 - SAFE_X - 64, 'top': BAR_TOP, 'name': prop('silo.profile_name'),
+        </control>''' % {'playing': IS_PLAYING, 'pill': NOW, 'left': 1920 - SAFE_X - 64, 'top': BAR_TOP, 'name': prop('silo.profile_name'),
                          'clock': clock(1920 - SAFE_X - 64 - 20 - CLOCK_W, PAGE_CLOCK_Y),
                          'moves': bar_moves(9011, 'SetFocus(%d,0,absolute)' % AVATAR_MENU, AVATAR_MENU), 'menu': AVATAR_MENU, 'has_picture': has_picture, 'text': TEXT,
                          'initial': prop('silo.profile_initial'), 'picture': prop('silo.avatar')}
@@ -3237,7 +3238,7 @@ def build():
        'sub_open': SUB_OPEN, 'sub_slide': SUB_SLIDE, 'sub_menus': sub_menus(),
        'custom_chevron': custom_chevron(tabs),
        'youtube_return': youtube_return(), 'menu_return': menu_onload(),
-       'bar_down': bar_down(), 'avatar': music_pill() + avatar(), 'preload': preload(),
+       'bar_down': bar_down(), 'avatar': playing_card() + avatar(), 'preload': preload(),
        'bar_left': BAR_LEFT, 'bar_w': BAR_RIGHT - BAR_LEFT, 'sections': sections, 'drop_dim': dropdown_dim(),
        'music_page': page_visible('music'), 'row_prop': prop('silo.row'), 'wordmark': wordmark(SAFE_X, BAR_TOP), 'waiting': ' | '.join('[%s]' % c for c, _ in waiting_rows()), 'background': BACKGROUND, 'splash_max': SPLASH_MAX,
        # The age rating as Silo draws it: the quality badges' size, centred on the info line.

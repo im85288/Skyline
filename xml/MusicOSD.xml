@@ -173,13 +173,35 @@
             <animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="200" /><effect type="slide" start="0,24" end="0,0" time="300" tween="cubic" easing="out" /></animation>
             <animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="160" /></animation>
             <control type="group">
-                <left>662</left><top>940</top><width>76</width><height>96</height>
+                <left>610</left><top>940</top><width>76</width><height>96</height>
+                <control type="button" id="603">
+                    <width>76</width><height>76</height>
+                    <label></label><font></font>
+                    <texturefocus colordiffuse="SkylineFocus">silo/avatar_mask.png</texturefocus>
+                    <texturenofocus />
+                    <onleft>613</onleft><onright>611</onright><onup>SetProperty(silo.music.queue,1,home)</onup><ondown>noop</ondown>
+                    <onback>Dialog.Close(musicosd,true)</onback><onback>Action(Fullscreen)</onback>
+                    <onclick>PlayerControl(Stop)</onclick>
+                </control>
+                <control type="image">
+                    <left>0</left><top>0</top><width>76</width><height>76</height>
+                    <texture>osd/fullscreen/buttons/stop.png</texture>
+                    <visible>!Control.HasFocus(603)</visible>
+                </control>
+                <control type="image">
+                    <left>0</left><top>0</top><width>76</width><height>76</height>
+                    <texture colordiffuse="SkylineFocusText">osd/fullscreen/buttons/stop.png</texture>
+                    <visible>Control.HasFocus(603)</visible>
+                </control>
+            </control>
+            <control type="group">
+                <left>714</left><top>940</top><width>76</width><height>96</height>
                 <control type="button" id="611">
                     <width>76</width><height>76</height>
                     <label></label><font></font>
                     <texturefocus colordiffuse="SkylineFocus">silo/avatar_mask.png</texturefocus>
                     <texturenofocus />
-                    <onleft>613</onleft><onright>600</onright><onup>SetProperty(silo.music.queue,1,home)</onup><ondown>noop</ondown>
+                    <onleft>603</onleft><onright>600</onright><onup>SetProperty(silo.music.queue,1,home)</onup><ondown>noop</ondown>
                     <onback>Dialog.Close(musicosd,true)</onback><onback>Action(Fullscreen)</onback>
                     <onclick>PlayerControl(Random)</onclick>
                 </control>
@@ -205,7 +227,7 @@
                 </control>
             </control>
             <control type="group">
-                <left>766</left><top>940</top><width>76</width><height>96</height>
+                <left>818</left><top>940</top><width>76</width><height>96</height>
                 <control type="button" id="600">
                     <width>76</width><height>76</height>
                     <label></label><font></font>
@@ -227,7 +249,7 @@
                 </control>
             </control>
             <control type="group">
-                <left>870</left><top>940</top><width>76</width><height>96</height>
+                <left>922</left><top>940</top><width>76</width><height>96</height>
                 <control type="button" id="602">
                     <width>76</width><height>76</height>
                     <label></label><font></font>
@@ -259,7 +281,7 @@
                 </control>
             </control>
             <control type="group">
-                <left>974</left><top>940</top><width>76</width><height>96</height>
+                <left>1026</left><top>940</top><width>76</width><height>96</height>
                 <control type="button" id="604">
                     <width>76</width><height>76</height>
                     <label></label><font></font>
@@ -281,7 +303,7 @@
                 </control>
             </control>
             <control type="group">
-                <left>1078</left><top>940</top><width>76</width><height>96</height>
+                <left>1130</left><top>940</top><width>76</width><height>96</height>
                 <control type="button" id="612">
                     <width>76</width><height>76</height>
                     <label></label><font></font>
@@ -328,13 +350,13 @@
                 </control>
             </control>
             <control type="group">
-                <left>1182</left><top>940</top><width>76</width><height>96</height>
+                <left>1234</left><top>940</top><width>76</width><height>96</height>
                 <control type="button" id="613">
                     <width>76</width><height>76</height>
                     <label></label><font></font>
                     <texturefocus colordiffuse="SkylineFocus">silo/avatar_mask.png</texturefocus>
                     <texturenofocus />
-                    <onleft>612</onleft><onright>611</onright><onup>SetProperty(silo.music.queue,1,home)</onup><ondown>noop</ondown>
+                    <onleft>612</onleft><onright>603</onright><onup>SetProperty(silo.music.queue,1,home)</onup><ondown>noop</ondown>
                     <onback>Dialog.Close(musicosd,true)</onback><onback>Action(Fullscreen)</onback>
                     <onclick condition="String.IsEmpty(Window(Home).Property(silo.music.queue))">SetProperty(silo.music.queue,1,home)</onclick><onclick condition="!String.IsEmpty(Window(Home).Property(silo.music.queue))">ClearProperty(silo.music.queue,home)</onclick>
                 </control>

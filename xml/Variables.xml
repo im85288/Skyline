@@ -13495,11 +13495,21 @@
 	</variable>
 	<!-- end Silo Skyline dialogs -->
     <!-- Silo Skyline music (tools/build_music.py) -->
-    <!-- What's playing: a radio station's name where it gives no title. -->
+    <!-- What's playing: a radio station's name where it gives no title. The song's names are cut to their places by music.py. -->
     <variable name="SiloMusicTitle">
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.music.song)) + String.IsEqual(Window(Home).Property(silokodi.music.song),MusicPlayer.Title)">$INFO[Window(Home).Property(silokodi.music.title)]</value>
         <value condition="!String.IsEmpty(MusicPlayer.Title)">$INFO[MusicPlayer.Title]</value>
         <value condition="!String.IsEmpty(MusicPlayer.ChannelName)">$INFO[MusicPlayer.ChannelName]</value>
         <value>$INFO[Player.Title]</value>
+    </variable>
+    <variable name="SiloMusicName">
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.music.song)) + String.IsEqual(Window(Home).Property(silokodi.music.song),MusicPlayer.Title)">$INFO[Window(Home).Property(silokodi.music.name)]</value>
+        <value>$VAR[SiloMusicTitle]</value>
+    </variable>
+    <variable name="SiloMusicNow">
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.music.song)) + String.IsEqual(Window(Home).Property(silokodi.music.song),MusicPlayer.Title) + !String.IsEmpty(Window(Home).Property(silokodi.music.by)) + Control.HasFocus(9015)">$INFO[Window(Home).Property(silokodi.music.name)][CR][COLOR SkylineFocusTextDim]$INFO[Window(Home).Property(silokodi.music.by)][/COLOR]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.music.song)) + String.IsEqual(Window(Home).Property(silokodi.music.song),MusicPlayer.Title) + !String.IsEmpty(Window(Home).Property(silokodi.music.by))">$INFO[Window(Home).Property(silokodi.music.name)][CR][COLOR BFEDEDED]$INFO[Window(Home).Property(silokodi.music.by)][/COLOR]</value>
+        <value>$VAR[SiloMusicName]</value>
     </variable>
     <variable name="SiloMusicArtist">
         <value condition="!String.IsEmpty(MusicPlayer.Artist) + !String.IsEmpty(MusicPlayer.Album) + !String.IsEqual(MusicPlayer.Album,MusicPlayer.Title)">$INFO[MusicPlayer.Artist]  ·  $INFO[MusicPlayer.Album]</value>
@@ -13508,6 +13518,7 @@
     </variable>
     <!-- The page open in the music window. -->
     <variable name="SiloMusicPage">
+        <value condition="String.IsEqual(Window(Home).Property(silokodi.music.page.path),Container.FolderPath) + !String.IsEmpty(Window(Home).Property(silokodi.music.page.title)) + String.IsEqual(Window(Home).Property(silokodi.music.page.named),Window(Home).Property(silokodi.music.page.title))">$INFO[Window(Home).Property(silokodi.music.page.name)]</value>
         <value condition="String.IsEqual(Window(Home).Property(silokodi.music.page.path),Container.FolderPath) + !String.IsEmpty(Window(Home).Property(silokodi.music.page.title))">$INFO[Window(Home).Property(silokodi.music.page.title)]</value>
         <value condition="!String.IsEmpty(Container.FolderName)">$INFO[Container.FolderName]</value>
         <value>$LOCALIZE[2]</value>

@@ -72,15 +72,19 @@
                 <effect type="fade" start="0" end="100" time="300" delay="120" />
                 <effect type="slide" start="0,30" end="0,0" time="380" delay="120" tween="cubic" easing="out" />
             </animation>
-            <control type="label">
-                <left>134</left><top>710</top><width>676</width><height>60</height><aligny>center</aligny>
-                <font>silo_osd_title</font><textcolor>FFEDEDED</textcolor><selectedcolor>FFEDEDED</selectedcolor><scroll>true</scroll><scrollsuffix>     ·     </scrollsuffix>
-                <label>$VAR[SiloMusicTitle]</label>
-            </control>
-            <control type="label">
-                <left>134</left><top>768</top><width>676</width><height>40</height><aligny>center</aligny>
-                <font>silo_plot</font><textcolor>BFEDEDED</textcolor><selectedcolor>BFEDEDED</selectedcolor><scroll>true</scroll><scrollsuffix>     ·     </scrollsuffix>
-                <label>$VAR[SiloMusicArtist]</label>
+            <control type="grouplist">
+                <left>134</left><top>704</top><width>720</width><height>160</height>
+                <orientation>vertical</orientation><itemgap>2</itemgap>
+                <control type="textbox">
+                    <width>720</width><height max="124">auto</height>
+                    <font>silo_song</font><textcolor>FFEDEDED</textcolor>
+                    <label>$VAR[SiloMusicTitle]</label>
+                </control>
+                <control type="label">
+                    <left>0</left><top>0</top><width>720</width><height>40</height><aligny>center</aligny>
+                    <font>silo_plot</font><textcolor>BFEDEDED</textcolor><selectedcolor>BFEDEDED</selectedcolor>
+                    <label>$VAR[SiloMusicArtist]</label>
+                </control>
             </control>
         </control>
         <control type="group">

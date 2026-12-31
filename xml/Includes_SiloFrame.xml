@@ -72,7 +72,7 @@
 			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
 			<include>SiloTime</include>
             <control type="grouplist">
-                <left>1152</left><top>60</top><width>560</width><height>56</height>
+                <left>1292</left><top>60</top><width>420</width><height>56</height>
                 <orientation>horizontal</orientation><align>right</align>
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.music.on)) + Player.HasAudio</visible>
                 <animation effect="fade" start="0" end="100" time="300">Visible</animation>
@@ -81,7 +81,7 @@
                     <width>60</width><height>56</height>
                     <control type="image">
                         <left>0</left><top>0</top><width>60</width><height>56</height>
-                        <texture border="28,0,4,0" colordiffuse="A6202329">silo/pill_start_28.png</texture>
+                        <texture border="28,0,4,0" colordiffuse="A6202329">silo/pill_start.png</texture>
                     </control>
                     <control type="image">
                         <left>8</left><top>8</top><width>40</width><height>40</height>
@@ -90,12 +90,12 @@
                     </control>
                 </control>
                 <control type="button">
-                    <width max="500">auto</width><height>56</height>
-                    <label>$INFO[MusicPlayer.Title]</label>
+                    <width max="360">auto</width><height>56</height>
+                    <label>$VAR[SiloMusicName]</label>
                     <font>silo_detail</font><aligny>center</aligny><textoffsetx>12</textoffsetx>
                     <textcolor>FFEDEDED</textcolor><focusedcolor>SkylineFocusText</focusedcolor><disabledcolor>FFEDEDED</disabledcolor>
-                    <texturefocus border="4,0,28,0" colordiffuse="SkylineFocus">silo/pill_end_28.png</texturefocus>
-                    <texturenofocus border="4,0,28,0" colordiffuse="A6202329">silo/pill_end_28.png</texturenofocus>
+                    <texturefocus border="4,0,28,0" colordiffuse="SkylineFocus">silo/pill_end.png</texturefocus>
+                    <texturenofocus border="4,0,28,0" colordiffuse="A6202329">silo/pill_end.png</texturenofocus>
                     <enable>false</enable>
                 </control>
             </control>

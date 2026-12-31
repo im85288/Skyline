@@ -24,7 +24,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from skyline_common import (BACKGROUND, CLOCK_W, CLOCK_X, PAGE_CLOCK_Y, ROOT, SAFE_X, TEXT, TEXT_DIM,  # noqa: E402
                             empty_message, write_section)
-from build_music import now_playing  # noqa: E402
+from build_music import NOW_Y, now_playing  # noqa: E402
 from glass import popup_panel, side_panel  # noqa: E402
 
 CARD = 'F21C1F24'
@@ -195,7 +195,7 @@ def includes():
 	</include>
 </includes>
 ''' % {'facts': FACTS, 'x': SAFE_X, 'tx': SAFE_X + 82, 'text': TEXT, 'dim': TEXT_DIM,
-       'playing': now_playing(1920 - SAFE_X - 120, PAGE_CLOCK_Y - 4, indent=12),
+       'playing': now_playing(1920 - SAFE_X - 120, NOW_Y, indent=12),
        'clock_x': CLOCK_X, 'clock_y': PAGE_CLOCK_Y, 'clock_w': CLOCK_W, 'px': PANEL_X, 'py': PANEL_Y,
        'pw': PANEL_W, 'ph': PANEL_H, 'card': CARD, 'bg': BACKGROUND, 'addon_states': addon_states()}
 

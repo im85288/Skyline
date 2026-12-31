@@ -10952,28 +10952,28 @@
 
         <!-- What is playing (build_music.py). -->
         <control type="grouplist">
-            <left>1272</left><top>132</top><width>560</width><height>56</height>
+            <left>1400</left><top>144</top><width>432</width><height>72</height>
             <orientation>horizontal</orientation><align>right</align>
             <visible>!String.IsEmpty(Window(Home).Property(silokodi.music.on)) + Player.HasAudio</visible>
             <animation effect="fade" start="0" end="100" time="300">Visible</animation>
             <animation effect="fade" start="100" end="0" time="200">Hidden</animation>
             <animation effect="fade" start="100" end="0" time="150" condition="Control.HasFocus(9011) | Control.HasFocus(9211)">Conditional</animation>
             <control type="group" id="10015">
-                <width>60</width><height>56</height>
+                <width>68</width><height>72</height>
                 <control type="image">
-                    <left>0</left><top>0</top><width>60</width><height>56</height>
-                    <texture border="28,0,4,0" colordiffuse="A6202329">silo/pill_start_28.png</texture>
+                    <left>0</left><top>0</top><width>68</width><height>72</height>
+                    <texture border="14,14,4,14" colordiffuse="A6202329">silo/now_start.png</texture>
                     <visible>!Control.HasFocus(9015)</visible>
                 </control>
                 <control type="image">
-                    <left>0</left><top>0</top><width>60</width><height>56</height>
-                    <texture border="28,0,4,0" colordiffuse="SkylineFocus">silo/pill_start_28.png</texture>
+                    <left>0</left><top>0</top><width>68</width><height>72</height>
+                    <texture border="14,14,4,14" colordiffuse="SkylineFocus">silo/now_start.png</texture>
                     <visible>Control.HasFocus(9015)</visible>
                 </control>
                 <control type="image">
-                    <left>8</left><top>8</top><width>40</width><height>40</height>
+                    <left>8</left><top>8</top><width>56</width><height>56</height>
                     <aspectratio>scale</aspectratio>
-                    <texture background="true" diffuse="silo/avatar_mask.png" fallback="DefaultAlbumCover.png">$INFO[MusicPlayer.Cover]</texture>
+                    <texture background="true" diffuse="silo/cover_small_mask.png" fallback="DefaultAlbumCover.png">$INFO[MusicPlayer.Cover]</texture>
                 </control>
                 <control type="button" id="10016">
                     <width>1</width><height>1</height><label /><texturefocus /><texturenofocus />
@@ -10982,12 +10982,12 @@
                 </control>
             </control>
             <control type="button" id="9015">
-                <width max="500">auto</width><height>56</height>
-                <label>$INFO[MusicPlayer.Title]</label>
-                <font>silo_detail</font><aligny>center</aligny><textoffsetx>12</textoffsetx>
+                <width max="364">auto</width><height>72</height>
+                <label>$VAR[SiloMusicNow]</label>
+                <font>silo_detail</font><aligny>center</aligny><textoffsetx>14</textoffsetx>
                 <textcolor>FFEDEDED</textcolor><focusedcolor>SkylineFocusText</focusedcolor><disabledcolor>FFEDEDED</disabledcolor>
-                <texturefocus border="4,0,28,0" colordiffuse="SkylineFocus">silo/pill_end_28.png</texturefocus>
-                <texturenofocus border="4,0,28,0" colordiffuse="A6202329">silo/pill_end_28.png</texturenofocus>
+                <texturefocus border="4,14,14,14" colordiffuse="SkylineFocus">silo/now_end.png</texturefocus>
+                <texturenofocus border="4,14,14,14" colordiffuse="A6202329">silo/now_end.png</texturenofocus>
                 <onclick>ActivateWindow(visualisation)</onclick>
                 <onup condition="String.IsEqual(Window(Home).Property(silo.page),music)">SetFocus(9008)</onup>
                 <onup condition="!String.IsEqual(Window(Home).Property(silo.page),music)">SetFocus(9011)</onup>

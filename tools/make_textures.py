@@ -310,12 +310,12 @@ def pill(size=60):
 PILL_SIZES = [18, 20, 24, 26, 28, 29, 32, 34, 36, 48]
 
 
-def pill_ends(radius=28, straight=8):
-    """A pill's two halves, round on one side only, for one as wide as its text with a picture at its start
-    (build_music.py's now_playing): the start's square at its right, the end's at its left."""
-    width, height = radius + straight, 2 * radius
-    for name, shift in (('start', 0), ('end', radius)):
-        write_png('pill_%s_%d.png' % (name, radius), width, height,
+def now_ends(name, radius, middle, straight=8):
+    """A pill's or a card's two halves, round on one side only, for one as wide as its text with a picture at its
+    start (build_music.py's now_playing): the start's square at its right, the end's at its left."""
+    width, height = radius + straight, 2 * radius + middle
+    for end, shift in (('start', 0), ('end', radius)):
+        write_png('%s_%s.png' % (name, end), width, height,
                   lambda x, y, s=shift: rounded_rect_coverage(x + s, y, width + radius, height, radius))
 
 
@@ -708,7 +708,8 @@ if __name__ == '__main__':
     card_mask('chip.png', 44, 40, 20)
     pill()
     pills()
-    pill_ends()
+    now_ends('pill', 28, 0)
+    now_ends('now', 14, 4)
     switches()
     settings_sliders()
     write_png('swatch.png', 40, 40, lambda x, y: rounded_rect_coverage(x, y, 40, 40, 14))  # the colour picker's

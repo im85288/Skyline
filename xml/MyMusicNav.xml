@@ -47,20 +47,26 @@
                     <texture background="true" diffuse="silo/cover_mask.png">$VAR[SiloMusicPageArt]</texture>
                 </control>
             </control>
-            <control type="label">
-                <left>88</left><top>720</top><width>556</width><height>60</height><aligny>center</aligny>
-                <font>silo_osd_title</font><textcolor>FFEDEDED</textcolor><selectedcolor>FFEDEDED</selectedcolor><scroll>true</scroll><scrollsuffix>     ·     </scrollsuffix>
-                <label>$VAR[SiloMusicPage]</label>
-            </control>
-            <control type="label">
-                <left>88</left><top>780</top><width>556</width><height>40</height><aligny>center</aligny>
-                <font>silo_plot</font><textcolor>BFEDEDED</textcolor><selectedcolor>BFEDEDED</selectedcolor>
-                <label>$INFO[Window(Home).Property(silokodi.music.page.sub)]</label>
-                <visible>String.IsEqual(Window(Home).Property(silokodi.music.page.path),Container.FolderPath)</visible>
-            </control>
-            <control type="group">
-                <left>88</left><top>844</top><width>556</width><height>56</height>
-                <visible>Container.Content(songs) + Integer.IsGreater(Container.NumItems,0)</visible>
+            <control type="grouplist">
+                <left>88</left><top>720</top><width>556</width><height>280</height>
+                <orientation>vertical</orientation><itemgap>2</itemgap>
+                <control type="textbox">
+                    <width>556</width><height max="124">auto</height>
+                    <font>silo_song</font><textcolor>FFEDEDED</textcolor>
+                    <label>$VAR[SiloMusicPage]</label>
+                </control>
+                <control type="group">
+                    <width>556</width><height>62</height>
+                    <control type="label">
+                        <left>0</left><top>0</top><width>556</width><height>40</height><aligny>center</aligny>
+                        <font>silo_plot</font><textcolor>BFEDEDED</textcolor><selectedcolor>BFEDEDED</selectedcolor>
+                        <label>$INFO[Window(Home).Property(silokodi.music.page.sub)]</label>
+                        <visible>String.IsEqual(Window(Home).Property(silokodi.music.page.path),Container.FolderPath)</visible>
+                    </control>
+                </control>
+                <control type="group">
+                    <width>556</width><height>56</height>
+                    <visible>Container.Content(songs) + Integer.IsGreater(Container.NumItems,0)</visible>
                 <control type="group">
                     <left>0</left><width>160</width><height>56</height>
                     <control type="button" id="701">
@@ -128,6 +134,7 @@
                         <label>Shuffle</label>
                         <visible>!Control.HasFocus(702)</visible>
                     </control>
+                </control>
                 </control>
             </control>
             <control type="list" id="50">
@@ -515,7 +522,7 @@
             </control>
             <include>SiloTime</include>
             <control type="grouplist">
-                <left>1152</left><top>60</top><width>560</width><height>56</height>
+                <left>1292</left><top>60</top><width>420</width><height>56</height>
                 <orientation>horizontal</orientation><align>right</align>
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.music.on)) + Player.HasAudio</visible>
                 <animation effect="fade" start="0" end="100" time="300">Visible</animation>
@@ -524,12 +531,12 @@
                     <width>60</width><height>56</height>
                     <control type="image">
                         <left>0</left><top>0</top><width>60</width><height>56</height>
-                        <texture border="28,0,4,0" colordiffuse="A6202329">silo/pill_start_28.png</texture>
+                        <texture border="28,0,4,0" colordiffuse="A6202329">silo/pill_start.png</texture>
                         <visible>!Control.HasFocus(9015)</visible>
                     </control>
                     <control type="image">
                         <left>0</left><top>0</top><width>60</width><height>56</height>
-                        <texture border="28,0,4,0" colordiffuse="SkylineFocus">silo/pill_start_28.png</texture>
+                        <texture border="28,0,4,0" colordiffuse="SkylineFocus">silo/pill_start.png</texture>
                         <visible>Control.HasFocus(9015)</visible>
                     </control>
                     <control type="image">
@@ -544,12 +551,12 @@
                     </control>
                 </control>
                 <control type="button" id="9015">
-                    <width max="500">auto</width><height>56</height>
-                    <label>$INFO[MusicPlayer.Title]</label>
+                    <width max="360">auto</width><height>56</height>
+                    <label>$VAR[SiloMusicName]</label>
                     <font>silo_detail</font><aligny>center</aligny><textoffsetx>12</textoffsetx>
                     <textcolor>FFEDEDED</textcolor><focusedcolor>SkylineFocusText</focusedcolor><disabledcolor>FFEDEDED</disabledcolor>
-                    <texturefocus border="4,0,28,0" colordiffuse="SkylineFocus">silo/pill_end_28.png</texturefocus>
-                    <texturenofocus border="4,0,28,0" colordiffuse="A6202329">silo/pill_end_28.png</texturenofocus>
+                    <texturefocus border="4,0,28,0" colordiffuse="SkylineFocus">silo/pill_end.png</texturefocus>
+                    <texturenofocus border="4,0,28,0" colordiffuse="A6202329">silo/pill_end.png</texturenofocus>
                     <onclick>ActivateWindow(visualisation)</onclick>
                     <ondown>SetFocus(50)</ondown>
                     <ondown>SetFocus(500)</ondown>
