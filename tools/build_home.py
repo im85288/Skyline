@@ -1223,6 +1223,12 @@ FULL_ART = 4806  # the label that holds the artwork's address: with none there's
 # Home's property telling a title's page that its artwork fills the screen already (More info).
 FROM_FULL_NAME = 'silo.from_full'
 FROM_FULL = 'Window(Home).Property(%s)' % FROM_FULL_NAME
+# The title's colour over the full-screen artwork's shade, as strong as on its own page (its silo.tint.base). Kodi
+# asks for a texture's colour on behalf of the window on top, and that page opens over this one: so it's kept in a
+# property, by the buttons, as they get focus and as they step to another title.
+FULL_TINT = 'silo.full_tint'
+SET_FULL_TINT = 'SetProperty(%s,$VAR[SiloHeroTint],home)' % FULL_TINT
+FULL_TINT_STRENGTH = 42  # %
 # The pages whose top row has them above it, and whose hero has no plot: the artwork speaks, and a title's page has
 # the rest. A film's or show's card on Recents has none either; its channels and places, with no page of their own,
 # do (IsSiloArtHero).
@@ -2219,17 +2225,19 @@ def recents_hero():
                                                        for other in counts if other != counts[slot]))
         for slot, row_id in enumerate(recents_rows()))
     clicks = lambda field: [(c, 'RunPlugin($INFO[%s])' % info) for c, info in recents_card(field)]
+    # As Home's buttons, the title's colour for its full-screen artwork.
+    moves = lambda left, right: (hero_pill_moves(RECENTS_TAB, 'recents', left, right, RECENTS_TAB)
+                                 + '\n                        <onfocus>%s</onfocus>' % SET_FULL_TINT)
     play = hero_pill(RECENTS_PLAY, '$VAR[SiloRecentsVerb]', 'silo/icon_play.png', clicks('tv.play'), 190,
-                     hero_pill_moves(RECENTS_TAB, 'recents', 'noop', 'noop', RECENTS_TAB) + (
+                     moves('noop', 'noop') + (
                          '\n                        <onright condition="%s">SetFocus(%d)</onright>'
                          '\n                        <onright condition="!%s">SetFocus(%d)</onright>'
                          % (start, RECENTS_START, start, RECENTS_REMOVE)))
     again = hero_pill(RECENTS_START, 'From the beginning', 'silo/start_over.png', clicks('recents.start'), 350,
-                      hero_pill_moves(RECENTS_TAB, 'recents', 'SetFocus(%d)' % RECENTS_PLAY,
-                                      'SetFocus(%d)' % RECENTS_REMOVE, RECENTS_TAB), visible=start)
+                      moves('SetFocus(%d)' % RECENTS_PLAY, 'SetFocus(%d)' % RECENTS_REMOVE), visible=start)
     remove = hero_pill(RECENTS_REMOVE, 'Remove', 'silo/close.png',
                        clicks('recents.remove') + [('[%s]' % last, 'SetFocus(%d)' % RECENTS_TAB)], 200,
-                       hero_pill_moves(RECENTS_TAB, 'recents', 'noop', 'noop', RECENTS_TAB) + (
+                       moves('noop', 'noop') + (
                            '\n                        <onleft condition="%s">SetFocus(%d)</onleft>'
                            '\n                        <onleft condition="!%s">SetFocus(%d)</onleft>'
                            % (start, RECENTS_START, start, RECENTS_PLAY)))
@@ -2327,8 +2335,10 @@ def hero_buttons():
                         <onclick>%(action)s</onclick>
 %(ups)s
                         <onleft>%(left)s</onleft><onright>%(right)s</onright>
+                        <%(steps)s>%(tint)s</%(steps)s>
                         <ondown>SetFocus(%(row)s)</ondown>
                         <onback>SetFocus(%(row)s)</onback>
+                        <onfocus>%(tint)s</onfocus>
                     </control>
                     <control type="image">
                         <left>26</left><top>15</top><width>26</width><height>26</height>
@@ -2358,7 +2368,8 @@ def hero_buttons():
                     </control>
                 </control>''' % {'group': control_id + 100, 'id': control_id, 'w': width, 'lw': width - 80, 'text': TEXT,
                                      'action': action, 'row': row, 'icon': icon, 'label': label, 'lit': lit,
-                                     'left': sides[control_id][0], 'right': sides[control_id][1], 'ups': ups}
+                                     'left': sides[control_id][0], 'right': sides[control_id][1], 'ups': ups,
+                                     'steps': 'onleft' if control_id == HERO_PLAY else 'onright', 'tint': SET_FULL_TINT}
     return '''
             <!-- The hero's Play and More info (Up from the top row of Home, Movies or Series), under the badges
                  (in their place for a title with no artwork: the rows stay then). -->
@@ -2750,12 +2761,21 @@ def hero_art():
                 <left>0</left><top>0</top><width>1920</width><height>1080</height>
                 <texture colordiffuse="%(background)s">silo/info_shade.png</texture>
             </control>
+            <!-- In the title's colour, as on its own page. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(%(tint)s))</visible>
+                <animation effect="fade" start="%(strength)d" end="%(strength)d" time="0" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                    <texture colordiffuse="$INFO[Window(Home).Property(%(tint)s)]">silo/info_shade.png</texture>
+                </control>
+            </control>
             <!-- More behind the bar's first names, over the picture now: at 60%%, the page's own reads at 3.8:1
                  or better over a white picture. -->
             <control type="group">
                 <animation effect="fade" start="60" end="60" time="0" condition="true">Conditional</animation>%(bar)s
             </control>%(chevron)s
-        </control>""" % {'bar': bar_shade(),
+        </control>""" % {'bar': bar_shade(), 'tint': FULL_TINT, 'strength': FULL_TINT_STRENGTH,
             'grows': full_move('zoom', 100, '%.3f' % (100 * 1920.0 / ART_W)), 'comes': '<animation effect="fade" start="0" end="100" %s condition="%s">Conditional</animation>' % (FULL_LATE % (FULL_WAIT + FULL_LATE_WAIT), FULL),
             'masked': ''.join(art(mask, shown, 12) for mask, shown in (('home_open_mask.png', '$EXP[IsSiloArtPage]'),
                                                                        ('home_mask.png', '!$EXP[IsSiloArtPage]'))),

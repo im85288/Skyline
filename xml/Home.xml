@@ -131,6 +131,15 @@
                 <left>0</left><top>0</top><width>1920</width><height>1080</height>
                 <texture colordiffuse="SkylineBackground">silo/info_shade.png</texture>
             </control>
+            <!-- In the title's colour, as on its own page. -->
+            <control type="group">
+                <visible>!String.IsEmpty(Window(Home).Property(silo.full_tint))</visible>
+                <animation effect="fade" start="42" end="42" time="0" condition="true">Conditional</animation>
+                <control type="image">
+                    <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                    <texture colordiffuse="$INFO[Window(Home).Property(silo.full_tint)]">silo/info_shade.png</texture>
+                </control>
+            </control>
             <!-- More behind the bar's first names, over the picture now: at 60%, the page's own reads at 3.8:1
                  or better over a white picture. -->
             <control type="group">
@@ -453,8 +462,10 @@
                         <onup condition="String.IsEqual(Window(Home).Property(silo.page),movies)">SetFocus(9003)</onup>
                         <onup condition="String.IsEqual(Window(Home).Property(silo.page),series)">SetFocus(9004)</onup>
                         <onleft>Control.Move($INFO[Window(Home).Property(silo.row)],-1)</onleft><onright>SetFocus(4802)</onright>
+                        <onleft>SetProperty(silo.full_tint,$VAR[SiloHeroTint],home)</onleft>
                         <ondown>SetFocus($INFO[Window(Home).Property(silo.row)])</ondown>
                         <onback>SetFocus($INFO[Window(Home).Property(silo.row)])</onback>
+                        <onfocus>SetProperty(silo.full_tint,$VAR[SiloHeroTint],home)</onfocus>
                     </control>
                     <control type="image">
                         <left>26</left><top>15</top><width>26</width><height>26</height>
@@ -496,8 +507,10 @@
                         <onup condition="String.IsEqual(Window(Home).Property(silo.page),movies)">SetFocus(9003)</onup>
                         <onup condition="String.IsEqual(Window(Home).Property(silo.page),series)">SetFocus(9004)</onup>
                         <onleft>SetFocus(4801)</onleft><onright>Control.Move($INFO[Window(Home).Property(silo.row)],1)</onright>
+                        <onright>SetProperty(silo.full_tint,$VAR[SiloHeroTint],home)</onright>
                         <ondown>SetFocus($INFO[Window(Home).Property(silo.row)])</ondown>
                         <onback>SetFocus($INFO[Window(Home).Property(silo.row)])</onback>
+                        <onfocus>SetProperty(silo.full_tint,$VAR[SiloHeroTint],home)</onfocus>
                     </control>
                     <control type="image">
                         <left>26</left><top>15</top><width>26</width><height>26</height>
@@ -857,6 +870,7 @@
                         <ondown condition="$EXP[SiloRow5503] + !$EXP[SiloRow5501] + !$EXP[SiloRow5502]">SetFocus(5503)</ondown>
                         <onleft>noop</onleft><onright>noop</onright>
                         <onback>SetFocus(9007)</onback>
+                        <onfocus>SetProperty(silo.full_tint,$VAR[SiloHeroTint],home)</onfocus>
                         <onright condition="$EXP[HasSiloRecentsStart]">SetFocus(4832)</onright>
                         <onright condition="!$EXP[HasSiloRecentsStart]">SetFocus(4833)</onright>
                     </control>
@@ -906,6 +920,7 @@
                         <ondown condition="$EXP[SiloRow5503] + !$EXP[SiloRow5501] + !$EXP[SiloRow5502]">SetFocus(5503)</ondown>
                         <onleft>SetFocus(4831)</onleft><onright>SetFocus(4833)</onright>
                         <onback>SetFocus(9007)</onback>
+                        <onfocus>SetProperty(silo.full_tint,$VAR[SiloHeroTint],home)</onfocus>
                     </control>
                     <control type="image">
                         <left>26</left><top>15</top><width>26</width><height>26</height>
@@ -953,6 +968,7 @@
                         <ondown condition="$EXP[SiloRow5503] + !$EXP[SiloRow5501] + !$EXP[SiloRow5502]">SetFocus(5503)</ondown>
                         <onleft>noop</onleft><onright>noop</onright>
                         <onback>SetFocus(9007)</onback>
+                        <onfocus>SetProperty(silo.full_tint,$VAR[SiloHeroTint],home)</onfocus>
                         <onleft condition="$EXP[HasSiloRecentsStart]">SetFocus(4832)</onleft>
                         <onleft condition="!$EXP[HasSiloRecentsStart]">SetFocus(4831)</onleft>
                     </control>
