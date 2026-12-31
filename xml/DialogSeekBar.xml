@@ -796,16 +796,12 @@
 				<animation effect="fade" start="100" end="0" time="180">Hidden</animation>
 				<control type="image">
 					<left>0</left><top>0</top><width>1920</width><height>1080</height>
-					<texture colordiffuse="SkylineBackground">colors/white.png</texture>
-					<animation effect="fade" start="40" end="40" time="0" condition="true">Conditional</animation>
-				</control>
-				<control type="image">
-					<left>0</left><top>0</top><width>1920</width><height>1080</height>
-					<texture colordiffuse="SkylineBackground">silo/scrim_side.png</texture>
+					<texture colordiffuse="SkylineBackground">silo/pause_shade.png</texture>
 				</control>
 				<control type="image">
 					<left>0</left><top>640</top><width>1920</width><height>440</height>
 					<texture colordiffuse="SkylineBackground">silo/scrim_bottom_white.png</texture>
+					<animation effect="fade" start="70" end="70" time="0" condition="true">Conditional</animation>
 				</control>
 			</control>
 			<control type="group">
@@ -815,16 +811,12 @@
 				<animation effect="fade" start="28" end="28" time="0" condition="true">Conditional</animation>
 				<control type="image">
 					<left>0</left><top>0</top><width>1920</width><height>1080</height>
-					<texture colordiffuse="$VAR[SiloPauseTint]">colors/white.png</texture>
-					<animation effect="fade" start="40" end="40" time="0" condition="true">Conditional</animation>
-				</control>
-				<control type="image">
-					<left>0</left><top>0</top><width>1920</width><height>1080</height>
-					<texture colordiffuse="$VAR[SiloPauseTint]">silo/scrim_side.png</texture>
+					<texture colordiffuse="$VAR[SiloPauseTint]">silo/pause_shade.png</texture>
 				</control>
 				<control type="image">
 					<left>0</left><top>640</top><width>1920</width><height>440</height>
 					<texture colordiffuse="$VAR[SiloPauseTint]">silo/scrim_bottom_white.png</texture>
+					<animation effect="fade" start="70" end="70" time="0" condition="true">Conditional</animation>
 				</control>
 			</control>
 			<control type="label">

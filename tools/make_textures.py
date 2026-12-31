@@ -374,6 +374,15 @@ def corner_shade(size=256):
     write_png('corner_shade.png', size, size, alpha, rgb=(0, 0, 0))
 
 
+def pause_shade(width=256):
+    """The pause screen's shade over the stopped picture: even behind the text (it ends at 1020 of 1920), then clearing
+    to the right. With the title's colour over it (build_showcase.PAUSE_TINT) 28% of the picture shows behind the text,
+    80% at the right edge."""
+    def alpha(x, y):
+        return 0.66 - (0.66 - 0.16) * smoothstep((x / float(width) - 0.5) / 0.4)
+    write_png('pause_shade.png', width, STRETCHED_W, alpha, rgb=(255, 255, 255))
+
+
 def card_scrim(height=256):
     """Silo's card scrim: clear over the top half, then darkening to 60% black
     at the bottom edge. Drawn with the card's mask as its diffuse."""
@@ -661,6 +670,7 @@ if __name__ == '__main__':
     switches()
     scrim()
     corner_shade()
+    pause_shade()
     # Cast photos: a round mask.
     card_mask('person_mask.png', 172, 172, 86)
     # A YouTube channel's round picture in a row (216 px; build_youtube.py): its focus ring, 6 px outside it.

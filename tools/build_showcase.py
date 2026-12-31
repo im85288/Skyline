@@ -621,14 +621,14 @@ def pause_screen():
                 '<effect type="slide" start="0,24" end="0,0" time="380" delay="%(wait)d" tween="cubic" easing="out" /></animation>' % {'wait': wait} + leaves)
 
     def shades(colour):
-        """Over the whole frame a little, from the left (the text's side) and the foot."""
+        """Over the whole frame, most behind the text (make_textures.pause_shade), and at the foot behind the bar."""
         return ''.join('''
 				<control type="image">
 					<left>0</left><top>%d</top><width>%d</width><height>%d</height>
 					<texture colordiffuse="%s">%s</texture>%s
 				</control>''' % (top, width, height, colour, texture, fade) for top, width, height, texture, fade in (
-            (0, 1920, 1080, 'colors/white.png', '\n\t\t\t\t\t<animation effect="fade" start="40" end="40" time="0" condition="true">Conditional</animation>'),
-            (0, 1920, 1080, 'silo/scrim_side.png', ''), (640, 1920, 440, 'silo/scrim_bottom_white.png', '')))
+            (0, 1920, 1080, 'silo/pause_shade.png', ''),
+            (640, 1920, 440, 'silo/scrim_bottom_white.png', '\n\t\t\t\t\t<animation effect="fade" start="70" end="70" time="0" condition="true">Conditional</animation>')))
     glide = 'time="620" tween="cubic" easing="inout"'
     logo_glides = ('\n\t\t\t\t<visible>$EXP[SiloPauseScreen]</visible>\n\t\t\t\t<animation type="Visible" reversible="false">'
                    '<effect type="zoom" start="%s" end="%s" %s /></animation>' % (
