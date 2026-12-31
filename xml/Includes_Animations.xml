@@ -63,6 +63,31 @@
 			<effect type="slide" start="0,0" end="0,-200" time="300" tween="cubic" easing="out" />
 		</animation>
 	</include>
+	<!-- Animation_BottomSlide, only while $PARAM[when]. -->
+	<include name="Animation_BottomSlideWhen">
+		<animation type="WindowOpen" reversible="False" condition="$PARAM[when]">
+			<effect type="fade" start="0" end="100" time="300"/>
+			<effect type="slide" start="0,200" end="0,0" time="300" tween="cubic" easing="out" />
+		</animation>
+		<animation type="WindowClose" reversible="False" condition="$PARAM[when]">
+			<effect type="fade" start="100" end="0" time="300"/>
+			<effect type="slide" start="0,0" end="0,200" time="300" tween="cubic" easing="out" />
+		</animation>
+	</include>
+	<!-- A strip over the player's buttons (VideoOSD.xml: Episodes, Cast, the tracks): it comes up as the bar and
+	     buttons leave, over a shade its heading reads on whatever the scene. -->
+	<include name="PlayerStrip">
+		<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="200" delay="40" /><effect type="slide" start="0,60" end="0,0" time="320" delay="40" tween="cubic" easing="out" /></animation>
+		<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+		<control type="image">
+			<left>0</left><top>240</top><width>1920</width><height>520</height>
+			<texture>silo/scrim_bottom.png</texture>
+		</control>
+		<control type="image">
+			<left>0</left><top>760</top><width>1920</width><height>320</height>
+			<texture colordiffuse="E6000000">colors/white.png</texture>
+		</control>
+	</include>
 	<include name="Animation_BottomSlide">
 		<animation type="WindowOpen" reversible="False">
 			<effect type="fade" start="0" end="100" time="300"/>

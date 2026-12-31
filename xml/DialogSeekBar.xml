@@ -3,7 +3,10 @@
 	<visible>Window.IsActive(fullscreenvideo) | Window.IsActive(visualisation)</visible>
 	<visible>![Window.IsActive(sliderdialog) | Window.IsActive(pvrosdchannels) | Window.IsActive(pvrchannelguide) | Window.IsActive(pvrguideinfo) | Window.IsActive(1110)]</visible>
 	<visible>Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching] | Player.Forwarding | Player.Rewinding | $EXP[SiloShowInfo] | Window.IsActive(fullscreeninfo) | Player.ShowTime | Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(playerprocessinfo) | !String.IsEmpty(Player.SeekNumeric) | !String.IsEmpty(PVR.ChannelNumberInput)</visible>
-	<include>Animation_BottomSlide</include>
+	<!-- Showcase's bar, title and shade each come in by themselves (tools/build_showcase.py). -->
+	<include content="Animation_BottomSlideWhen">
+		<param name="when" value="!$EXP[ShowcaseOSD]" />
+	</include>
 	<depth>DepthOSD</depth>
 	<zorder>0</zorder>
 	<controls>
@@ -785,41 +788,93 @@
 		</control>
 		<!-- Silo Skyline Showcase pause screen (tools/build_showcase.py) -->
 		<control type="group">
-			<visible>$EXP[SiloPauseScreen] + [[VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + ![String.StartsWith(Player.FilenameAndPath,plugin://plugin.video.youtube) | !String.IsEmpty(Window(Home).Property(plugin.video.youtube.video_id))]]</visible>
-			<animation effect="fade" start="0" end="100" time="400">Visible</animation>
-			<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
-			<control type="image">
-				<left>0</left><top>0</top><width>1920</width><height>1080</height>
-				<texture colordiffuse="B3000000">colors/white.png</texture>
+			<visible>[[VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + ![String.StartsWith(Player.FilenameAndPath,plugin://plugin.video.youtube) | !String.IsEmpty(Window(Home).Property(plugin.video.youtube.video_id))]]</visible>
+			<!-- The page's near-black, then the title's colour over it. -->
+			<control type="group">
+				<visible>$EXP[SiloPauseScreen]</visible>
+				<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="420" /></animation>
+				<animation effect="fade" start="100" end="0" time="180">Hidden</animation>
+				<control type="image">
+					<left>0</left><top>0</top><width>1920</width><height>1080</height>
+					<texture colordiffuse="SkylineBackground">colors/white.png</texture>
+					<animation effect="fade" start="40" end="40" time="0" condition="true">Conditional</animation>
+				</control>
+				<control type="image">
+					<left>0</left><top>0</top><width>1920</width><height>1080</height>
+					<texture colordiffuse="SkylineBackground">silo/scrim_side.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left><top>640</top><width>1920</width><height>440</height>
+					<texture colordiffuse="SkylineBackground">silo/scrim_bottom_white.png</texture>
+				</control>
+			</control>
+			<control type="group">
+				<visible>$EXP[SiloPauseScreen]</visible>
+				<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="420" /></animation>
+				<animation effect="fade" start="100" end="0" time="180">Hidden</animation>
+				<animation effect="fade" start="28" end="28" time="0" condition="true">Conditional</animation>
+				<control type="image">
+					<left>0</left><top>0</top><width>1920</width><height>1080</height>
+					<texture colordiffuse="$VAR[SiloPauseTint]">colors/white.png</texture>
+					<animation effect="fade" start="40" end="40" time="0" condition="true">Conditional</animation>
+				</control>
+				<control type="image">
+					<left>0</left><top>0</top><width>1920</width><height>1080</height>
+					<texture colordiffuse="$VAR[SiloPauseTint]">silo/scrim_side.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left><top>640</top><width>1920</width><height>440</height>
+					<texture colordiffuse="$VAR[SiloPauseTint]">silo/scrim_bottom_white.png</texture>
+				</control>
 			</control>
 			<control type="label">
+				<visible>$EXP[SiloPauseScreen]</visible>
+				<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="260" delay="440" /><effect type="slide" start="0,24" end="0,0" time="380" delay="440" tween="cubic" easing="out" /></animation>
+				<animation effect="fade" start="100" end="0" time="180">Hidden</animation>
 				<left>120</left><top>150</top><width>900</width><height>32</height>
 				<font>silo_badge</font>
 				<textcolor>BFEDEDED</textcolor>
 				<label>YOU'RE WATCHING</label>
 			</control>
 			<control type="image">
+				<visible>$EXP[SiloPauseScreen]</visible>
+				<animation type="Visible" reversible="false"><effect type="zoom" start="96,588,720,120" end="120,196,900,190" time="620" tween="cubic" easing="inout" /></animation>
+				<animation effect="fade" start="100" end="0" time="180">Hidden</animation>
 				<left>120</left><top>196</top><width>900</width><height>190</height>
 				<aspectratio align="left" aligny="bottom">keep</aspectratio>
 				<texture>$VAR[PlayerClearLogoVar]</texture>
 			</control>
-			<control type="label">
-				<left>120</left><top>196</top><width>900</width><height>190</height>
-				<aligny>bottom</aligny>
-				<wrapmultiline>true</wrapmultiline>
-				<font>silo_osd_title</font>
-				<textcolor>FFEDEDED</textcolor>
-				<label>$VAR[SiloShowcaseName]</label>
-				<shadowcolor>99000000</shadowcolor>
+			<!-- A list with one text box: a label can't be aligned to the bottom in Kodi 21. -->
+			<control type="grouplist">
+				<visible>$EXP[SiloPauseScreen]</visible>
+				<animation type="Visible" reversible="false"><effect type="slide" start="-24,322" end="0,0" time="620" tween="cubic" easing="inout" /></animation>
+				<animation effect="fade" start="100" end="0" time="180">Hidden</animation>
+				<left>120</left><top>196</top><width>1200</width><height>190</height>
+				<orientation>vertical</orientation>
+				<align>bottom</align>
+				<itemgap>0</itemgap>
 				<visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
+				<control type="textbox">
+					<width>1200</width><height min="20" max="190">auto</height>
+					<font>silo_osd_title</font>
+					<textcolor>FFEDEDED</textcolor>
+					<label>$VAR[SiloShowcaseName]</label>
+					<shadowcolor>99000000</shadowcolor>
+				</control>
 			</control>
 			<control type="label">
+				<visible>$EXP[SiloPauseScreen]</visible>
+				<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="260" delay="470" /><effect type="slide" start="0,24" end="0,0" time="380" delay="470" tween="cubic" easing="out" /></animation>
+				<animation effect="fade" start="100" end="0" time="180">Hidden</animation>
 				<left>120</left><top>404</top><width>900</width><height>50</height>
 				<font>silo_row</font>
 				<textcolor>FFEDEDED</textcolor>
-				<label>$VAR[SiloShowcaseLine]</label>
+				<label>$VAR[SiloPauseLine]</label>
 			</control>
 			<control type="grouplist">
+				<visible>$EXP[SiloPauseScreen]</visible>
+				<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="260" delay="510" /><effect type="slide" start="0,24" end="0,0" time="380" delay="510" tween="cubic" easing="out" /></animation>
+				<animation effect="fade" start="100" end="0" time="180">Hidden</animation>
 				<left>120</left><top>462</top><width>900</width><height>40</height>
 				<orientation>horizontal</orientation>
 				<usecontrolcoords>true</usecontrolcoords>
@@ -876,39 +931,42 @@
 				</control>
 			</control>
 			<control type="textbox">
+				<visible>$EXP[SiloPauseScreen]</visible>
+				<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="260" delay="550" /><effect type="slide" start="0,24" end="0,0" time="380" delay="550" tween="cubic" easing="out" /></animation>
+				<animation effect="fade" start="100" end="0" time="180">Hidden</animation>
 				<left>120</left><top>520</top><width>900</width><height>250</height>
 				<font>silo_detail</font>
 				<textcolor>BFEDEDED</textcolor>
 				<label>$INFO[VideoPlayer.Plot]</label>
 			</control>
-			<control type="image">
-				<left>1160</left><top>160</top><width>640</width><height>360</height>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="silo/card_landscape_mask.png">$VAR[SiloShowcaseStill]</texture>
-			</control>
 			<!-- Where playback is. -->
-			<control type="image">
-				<left>120</left><top>960</top><width>1680</width><height>6</height>
-				<texture colordiffuse="40FFFFFF">colors/white.png</texture>
-			</control>
-			<control type="progress">
-				<left>120</left><top>960</top><width>1680</width><height>6</height>
-				<info>Player.Progress</info>
-				<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
-				<midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
-			</control>
-			<control type="label">
-				<left>120</left><top>980</top><width>800</width><height>36</height>
-				<font>silo_detail</font>
-				<textcolor>BFEDEDED</textcolor>
-				<label>$INFO[Player.Time]$INFO[Player.Duration, / ,]</label>
-			</control>
-			<control type="label">
-				<left>1000</left><top>980</top><width>800</width><height>36</height>
-				<align>right</align>
-				<font>silo_detail</font>
-				<textcolor>BFEDEDED</textcolor>
-				<label>$INFO[Player.FinishTime,Ends ,]</label>
+			<control type="group">
+				<visible>$EXP[SiloPauseScreen]</visible>
+				<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="420" /></animation>
+				<animation effect="fade" start="100" end="0" time="180">Hidden</animation>
+				<control type="image">
+					<left>120</left><top>960</top><width>1680</width><height>6</height>
+					<texture colordiffuse="40FFFFFF">colors/white.png</texture>
+				</control>
+				<control type="progress">
+					<left>120</left><top>960</top><width>1680</width><height>6</height>
+					<info>Player.Progress</info>
+					<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
+					<midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+				</control>
+				<control type="label">
+					<left>120</left><top>980</top><width>800</width><height>36</height>
+					<font>silo_detail</font>
+					<textcolor>BFEDEDED</textcolor>
+					<label>$VAR[SiloPlayerLeft,, left]</label>
+				</control>
+				<control type="label">
+					<left>1000</left><top>980</top><width>800</width><height>36</height>
+					<align>right</align>
+					<font>silo_detail</font>
+					<textcolor>BFEDEDED</textcolor>
+					<label>$INFO[Player.FinishTime,Ends ,]</label>
+				</control>
 			</control>
 		</control>
 		<!-- end Silo Skyline Showcase pause screen -->
@@ -916,18 +974,21 @@
 		     app at 1080p: buttons (VideoOSD) from 950, the clock row, the bar with a
 		     round handle, the title and an uppercase eyebrow, over a gradient. -->
 		<control type="group">
-			<visible>$EXP[SiloVideoPlayer] + !$EXP[SiloPauseScreen] + String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast))</visible>
-			<animation effect="fade" start="0" end="100" time="200">Visible</animation>
-			<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
-			<!-- From under the logo down, so the picture above stays bright, as Netflix's. -->
-			<control type="image">
-				<left>0</left><top>520</top><width>1920</width><height>560</height>
-				<texture>silo/scrim_bottom.png</texture>
-			</control>
-			<!-- A second pass: the title stays readable over bright pictures. -->
-			<control type="image">
-				<left>0</left><top>640</top><width>1920</width><height>440</height>
-				<texture colordiffuse="B3FFFFFF">silo/scrim_bottom.png</texture>
+			<!-- Showcase's pieces show, move and leave by themselves (tools/build_showcase.py SHOWN). -->
+			<visible>$EXP[SiloVideoPlayer] + [!Skin.HasSetting(SkylineSiloOSD) | String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast)) + String.IsEmpty(Window(Home).Property(silo.osd.tracks))]</visible>
+			<animation effect="fade" start="0" end="100" time="200" condition="Skin.HasSetting(SkylineSiloOSD)">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="200" condition="Skin.HasSetting(SkylineSiloOSD)">Hidden</animation>
+			<!-- From under the title down, so the picture above stays bright; a second pass keeps the title readable. -->
+			<control type="group">
+				<visible>Skin.HasSetting(SkylineSiloOSD)</visible>
+				<control type="image">
+					<left>0</left><top>520</top><width>1920</width><height>560</height>
+					<texture>silo/scrim_bottom.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left><top>640</top><width>1920</width><height>440</height>
+					<texture colordiffuse="B3FFFFFF">silo/scrim_bottom.png</texture>
+				</control>
 			</control>
 			<control type="label">
 				<left>96</left><top>684</top><width>1600</width><height>28</height>
@@ -945,24 +1006,80 @@
 				<shadowcolor>99000000</shadowcolor>
 				<visible>Skin.HasSetting(SkylineSiloOSD)</visible>
 			</control>
+			<!-- Silo Skyline Showcase shade (tools/build_showcase.py) -->
+			<control type="group">
+				<visible>!Skin.HasSetting(SkylineSiloOSD) + !$EXP[SiloPauseScreen] + String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast)) + String.IsEmpty(Window(Home).Property(silo.osd.tracks)) + $EXP[SiloPlayerFull]</visible>
+				<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="220" delay="0" /></animation>
+				<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="220" delay="0" /></animation>
+				<animation effect="fade" start="100" end="0" time="70" condition="![String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast)) + String.IsEmpty(Window(Home).Property(silo.osd.tracks))]">Conditional</animation>
+				<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="160" /></animation>
+				<animation type="Hidden" reversible="false"><effect type="fade" start="100" end="0" time="160" /></animation>
+				<control type="image">
+					<left>0</left><top>440</top><width>1920</width><height>640</height>
+					<texture>silo/scrim_bottom.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left><top>640</top><width>1920</width><height>440</height>
+					<texture colordiffuse="B3FFFFFF">silo/scrim_bottom.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left><top>0</top><width>1920</width><height>1080</height>
+					<texture>silo/corner_shade.png</texture>
+				</control>
+				<control type="image">
+					<left>1240</left><top>0</top><width>680</width><height>380</height>
+					<texture flipx="true" flipy="true">silo/corner_shade.png</texture>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!Skin.HasSetting(SkylineSiloOSD) + !$EXP[SiloPauseScreen] + String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast)) + String.IsEmpty(Window(Home).Property(silo.osd.tracks)) + !$EXP[SiloPlayerFull] + [$EXP[SiloPlayerMoving] | Player.HasPerformedSeek(3)]</visible>
+				<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="220" delay="0" /></animation>
+				<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="220" delay="0" /></animation>
+				<animation effect="fade" start="100" end="0" time="70" condition="![String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast)) + String.IsEmpty(Window(Home).Property(silo.osd.tracks))]">Conditional</animation>
+				<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="160" /></animation>
+				<animation type="Hidden" reversible="false"><effect type="fade" start="100" end="0" time="160" /></animation>
+				<control type="image">
+					<left>0</left><top>540</top><width>1920</width><height>540</height>
+					<texture>silo/scrim_bottom.png</texture>
+				</control>
+			</control>
+			<!-- end Silo Skyline Showcase shade -->
 			<!-- Silo Skyline Showcase overlay (tools/build_showcase.py) -->
 			<control type="group">
-				<visible>!Skin.HasSetting(SkylineSiloOSD)</visible>
+				<visible>!Skin.HasSetting(SkylineSiloOSD) + !$EXP[SiloPauseScreen] + String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast)) + String.IsEmpty(Window(Home).Property(silo.osd.tracks)) + $EXP[SiloPlayerFull] + !$EXP[SiloPlayerMoving]</visible>
+				<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="240" delay="70" /><effect type="slide" start="0,26" end="0,0" time="340" delay="70" tween="cubic" easing="out" /></animation>
+				<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="240" delay="70" /><effect type="slide" start="0,26" end="0,0" time="340" delay="70" tween="cubic" easing="out" /></animation>
+				<animation effect="fade" start="100" end="0" time="70" condition="![String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast)) + String.IsEmpty(Window(Home).Property(silo.osd.tracks))]">Conditional</animation>
+				<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="160" /></animation>
+				<animation type="Hidden" reversible="false" condition="!$EXP[SiloPauseScreen]"><effect type="fade" start="100" end="0" time="160" /></animation>
 				<control type="image">
 					<left>96</left><top>588</top><width>720</width><height>120</height>
 					<aspectratio align="left" aligny="bottom">keep</aspectratio>
 					<texture>$VAR[PlayerClearLogoVar]</texture>
 				</control>
-				<control type="label">
+				<!-- A list with one text box: a label can't be aligned to the bottom in Kodi 21. -->
+				<control type="grouplist">
 					<left>96</left><top>588</top><width>1200</width><height>120</height>
-					<aligny>bottom</aligny>
-					<wrapmultiline>true</wrapmultiline>
-					<font>silo_osd_title</font>
-					<textcolor>FFEDEDED</textcolor>
-					<label>$VAR[SiloShowcaseName]</label>
-					<shadowcolor>99000000</shadowcolor>
+					<orientation>vertical</orientation>
+					<align>bottom</align>
+					<itemgap>0</itemgap>
 					<visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
+					<control type="textbox">
+						<width>1200</width><height min="20" max="120">auto</height>
+						<font>silo_osd_title</font>
+						<textcolor>FFEDEDED</textcolor>
+						<label>$VAR[SiloShowcaseName]</label>
+						<shadowcolor>99000000</shadowcolor>
+					</control>
 				</control>
+			</control>
+			<control type="group">
+				<visible>!Skin.HasSetting(SkylineSiloOSD) + !$EXP[SiloPauseScreen] + String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast)) + String.IsEmpty(Window(Home).Property(silo.osd.tracks)) + $EXP[SiloPlayerFull] + !$EXP[SiloPlayerMoving]</visible>
+				<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="240" delay="70" /><effect type="slide" start="0,26" end="0,0" time="340" delay="70" tween="cubic" easing="out" /></animation>
+				<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="240" delay="70" /><effect type="slide" start="0,26" end="0,0" time="340" delay="70" tween="cubic" easing="out" /></animation>
+				<animation effect="fade" start="100" end="0" time="70" condition="![String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast)) + String.IsEmpty(Window(Home).Property(silo.osd.tracks))]">Conditional</animation>
+				<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="160" /></animation>
+				<animation type="Hidden" reversible="false"><effect type="fade" start="100" end="0" time="160" /></animation>
 				<control type="label">
 					<left>96</left><top>720</top><width>1500</width><height>44</height>
 					<font>silo_meta</font>
@@ -1078,16 +1195,17 @@
 						<visible>String.IsEmpty(Window(Home).Property(silokodi.playing.badge1)) + !String.IsEmpty(VideoPlayer.AudioCodec)</visible>
 					</control>
 				</control>
-				<control type="group">
-					<!-- The window slides down as it closes (Animation_BottomSlide); the clock,
-					     at the top, stays put and is gone first: fading over the window's 300 ms,
-					     alone and unmoving, its shadow stayed after its light text had faded
-					     into a bright picture, a dark clock left on the screen. -->
-					<animation type="WindowOpen" reversible="False"><effect type="slide" start="0,-200" end="0,0" time="300" tween="cubic" easing="out" /></animation>
-					<animation type="WindowClose" reversible="False"><effect type="slide" start="0,0" end="0,-200" time="300" tween="cubic" easing="out" /><effect type="fade" start="100" end="0" time="120" /></animation>
-					<!-- Its right edge is the player's (the time left's below it), 8 px in from the other screens'. -->
-                    <include content="SiloTime"><param name="left">1664</param><param name="top">40</param><param name="colour">FFEDEDED</param><param name="shadow">99000000</param></include>
-				</control>
+			</control>
+			<!-- The clock doesn't move: it fades, faster than its shadow could be seen without it. -->
+			<control type="group">
+				<visible>!Skin.HasSetting(SkylineSiloOSD) + !$EXP[SiloPauseScreen] + String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast)) + String.IsEmpty(Window(Home).Property(silo.osd.tracks)) + $EXP[SiloPlayerFull]</visible>
+				<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="240" delay="70" /></animation>
+				<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="240" delay="70" /></animation>
+				<animation effect="fade" start="100" end="0" time="70" condition="![String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast)) + String.IsEmpty(Window(Home).Property(silo.osd.tracks))]">Conditional</animation>
+				<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="120" /></animation>
+				<animation type="Hidden" reversible="false"><effect type="fade" start="100" end="0" time="120" /></animation>
+				<!-- Its right edge is the player's (the time left's below it), 8 px in from the other screens'. -->
+                <include content="SiloTime"><param name="left">1664</param><param name="top">40</param><param name="colour">FFEDEDED</param><param name="shadow">99000000</param></include>
 			</control>
 			<!-- end Silo Skyline Showcase overlay -->
 			<!-- The bar: track, buffered, played. -->
@@ -1191,7 +1309,12 @@
 			<!-- Showcase's bar. -->
 			<!-- Silo Skyline Showcase bar (tools/build_showcase.py) -->
 			<control type="group">
-				<visible>!Skin.HasSetting(SkylineSiloOSD)</visible>
+				<visible>!Skin.HasSetting(SkylineSiloOSD) + !$EXP[SiloPauseScreen] + String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast)) + String.IsEmpty(Window(Home).Property(silo.osd.tracks)) + [$EXP[SiloPlayerFull] | !$EXP[SiloPlayerFull] + [$EXP[SiloPlayerMoving] | Player.HasPerformedSeek(3)]]</visible>
+				<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="180" delay="0" /><effect type="slide" start="0,34" end="0,0" time="300" delay="0" tween="cubic" easing="out" /></animation>
+				<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="180" delay="0" /><effect type="slide" start="0,34" end="0,0" time="300" delay="0" tween="cubic" easing="out" /></animation>
+				<animation effect="fade" start="100" end="0" time="70" condition="![String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast)) + String.IsEmpty(Window(Home).Property(silo.osd.tracks))]">Conditional</animation>
+				<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="160" /><effect type="slide" start="0,0" end="0,20" time="160" tween="cubic" easing="out" /></animation>
+				<animation type="Hidden" reversible="false"><effect type="fade" start="100" end="0" time="160" /><effect type="slide" start="0,0" end="0,20" time="160" tween="cubic" easing="out" /></animation>
 				<control type="image">
 					<left>198</left><top>896</top><width>1462</width><height>8</height>
 					<texture colordiffuse="33FFFFFF">colors/white.png</texture>
@@ -1270,18 +1393,8 @@
 					<align>right</align><aligny>center</aligny>
 					<font>silo_detail</font>
 					<textcolor>FFEDEDED</textcolor>
-					<label>$INFO[Player.TimeRemaining,−,]</label>
+					<label>$VAR[SiloPlayerLeft,−,]</label>
 					<shadowcolor>99000000</shadowcolor>
-					<visible>!Player.Seeking + String.IsEmpty(Player.SeekNumeric)</visible>
-				</control>
-				<control type="label">
-					<left>1684</left><top>882</top><width>140</width><height>36</height>
-					<align>right</align><aligny>center</aligny>
-					<font>silo_detail</font>
-					<textcolor>FFEDEDED</textcolor>
-					<label>$INFO[Player.SeekTime]</label>
-					<shadowcolor>99000000</shadowcolor>
-					<visible>Player.Seeking | !String.IsEmpty(Player.SeekNumeric)</visible>
 				</control>
 				<control type="label">
 					<left>1224</left><top>974</top><width>600</width><height>36</height>
@@ -1322,6 +1435,143 @@
 					<label>$VAR[SiloOSDSpeedName]</label>
 					<shadowcolor>99000000</shadowcolor>
 					<visible>[Player.Forwarding | Player.Rewinding] + !Window.IsVisible(videoosd)</visible>
+				</control>
+				<control type="group">
+					<left>98</left><top>810</top>
+					<visible>$EXP[SiloPlayerMoving]</visible>
+					<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="120" delay="0" /><effect type="slide" start="0,14" end="0,0" time="180" delay="0" tween="cubic" easing="out" /></animation>
+					<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="120" delay="0" /><effect type="slide" start="0,14" end="0,0" time="180" delay="0" tween="cubic" easing="out" /></animation>
+					<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="140" /><effect type="slide" start="0,0" end="0,8" time="140" tween="cubic" easing="out" /></animation>
+					<animation type="Hidden" reversible="false"><effect type="fade" start="100" end="0" time="140" /><effect type="slide" start="0,0" end="0,8" time="140" tween="cubic" easing="out" /></animation>
+					<control type="group">
+						<animation effect="slide" end="15,0" time="140" condition="Integer.IsEqual(Player.SeekBar,1)">Conditional</animation>
+						<animation effect="slide" end="29,0" time="140" condition="Integer.IsEqual(Player.SeekBar,2)">Conditional</animation>
+						<animation effect="slide" end="44,0" time="140" condition="Integer.IsEqual(Player.SeekBar,3)">Conditional</animation>
+						<animation effect="slide" end="58,0" time="140" condition="Integer.IsEqual(Player.SeekBar,4)">Conditional</animation>
+						<animation effect="slide" end="73,0" time="140" condition="Integer.IsEqual(Player.SeekBar,5)">Conditional</animation>
+						<animation effect="slide" end="88,0" time="140" condition="Integer.IsEqual(Player.SeekBar,6)">Conditional</animation>
+						<animation effect="slide" end="102,0" time="140" condition="Integer.IsEqual(Player.SeekBar,7)">Conditional</animation>
+						<animation effect="slide" end="117,0" time="140" condition="Integer.IsEqual(Player.SeekBar,8)">Conditional</animation>
+						<animation effect="slide" end="132,0" time="140" condition="Integer.IsEqual(Player.SeekBar,9)">Conditional</animation>
+						<animation effect="slide" end="146,0" time="140" condition="Integer.IsEqual(Player.SeekBar,10)">Conditional</animation>
+						<animation effect="slide" end="161,0" time="140" condition="Integer.IsEqual(Player.SeekBar,11)">Conditional</animation>
+						<animation effect="slide" end="175,0" time="140" condition="Integer.IsEqual(Player.SeekBar,12)">Conditional</animation>
+						<animation effect="slide" end="190,0" time="140" condition="Integer.IsEqual(Player.SeekBar,13)">Conditional</animation>
+						<animation effect="slide" end="205,0" time="140" condition="Integer.IsEqual(Player.SeekBar,14)">Conditional</animation>
+						<animation effect="slide" end="219,0" time="140" condition="Integer.IsEqual(Player.SeekBar,15)">Conditional</animation>
+						<animation effect="slide" end="234,0" time="140" condition="Integer.IsEqual(Player.SeekBar,16)">Conditional</animation>
+						<animation effect="slide" end="249,0" time="140" condition="Integer.IsEqual(Player.SeekBar,17)">Conditional</animation>
+						<animation effect="slide" end="263,0" time="140" condition="Integer.IsEqual(Player.SeekBar,18)">Conditional</animation>
+						<animation effect="slide" end="278,0" time="140" condition="Integer.IsEqual(Player.SeekBar,19)">Conditional</animation>
+						<animation effect="slide" end="292,0" time="140" condition="Integer.IsEqual(Player.SeekBar,20)">Conditional</animation>
+						<animation effect="slide" end="307,0" time="140" condition="Integer.IsEqual(Player.SeekBar,21)">Conditional</animation>
+						<animation effect="slide" end="322,0" time="140" condition="Integer.IsEqual(Player.SeekBar,22)">Conditional</animation>
+						<animation effect="slide" end="336,0" time="140" condition="Integer.IsEqual(Player.SeekBar,23)">Conditional</animation>
+						<animation effect="slide" end="351,0" time="140" condition="Integer.IsEqual(Player.SeekBar,24)">Conditional</animation>
+						<animation effect="slide" end="366,0" time="140" condition="Integer.IsEqual(Player.SeekBar,25)">Conditional</animation>
+						<animation effect="slide" end="380,0" time="140" condition="Integer.IsEqual(Player.SeekBar,26)">Conditional</animation>
+						<animation effect="slide" end="395,0" time="140" condition="Integer.IsEqual(Player.SeekBar,27)">Conditional</animation>
+						<animation effect="slide" end="409,0" time="140" condition="Integer.IsEqual(Player.SeekBar,28)">Conditional</animation>
+						<animation effect="slide" end="424,0" time="140" condition="Integer.IsEqual(Player.SeekBar,29)">Conditional</animation>
+						<animation effect="slide" end="439,0" time="140" condition="Integer.IsEqual(Player.SeekBar,30)">Conditional</animation>
+						<animation effect="slide" end="453,0" time="140" condition="Integer.IsEqual(Player.SeekBar,31)">Conditional</animation>
+						<animation effect="slide" end="468,0" time="140" condition="Integer.IsEqual(Player.SeekBar,32)">Conditional</animation>
+						<animation effect="slide" end="482,0" time="140" condition="Integer.IsEqual(Player.SeekBar,33)">Conditional</animation>
+						<animation effect="slide" end="497,0" time="140" condition="Integer.IsEqual(Player.SeekBar,34)">Conditional</animation>
+						<animation effect="slide" end="512,0" time="140" condition="Integer.IsEqual(Player.SeekBar,35)">Conditional</animation>
+						<animation effect="slide" end="526,0" time="140" condition="Integer.IsEqual(Player.SeekBar,36)">Conditional</animation>
+						<animation effect="slide" end="541,0" time="140" condition="Integer.IsEqual(Player.SeekBar,37)">Conditional</animation>
+						<animation effect="slide" end="556,0" time="140" condition="Integer.IsEqual(Player.SeekBar,38)">Conditional</animation>
+						<animation effect="slide" end="570,0" time="140" condition="Integer.IsEqual(Player.SeekBar,39)">Conditional</animation>
+						<animation effect="slide" end="585,0" time="140" condition="Integer.IsEqual(Player.SeekBar,40)">Conditional</animation>
+						<animation effect="slide" end="599,0" time="140" condition="Integer.IsEqual(Player.SeekBar,41)">Conditional</animation>
+						<animation effect="slide" end="614,0" time="140" condition="Integer.IsEqual(Player.SeekBar,42)">Conditional</animation>
+						<animation effect="slide" end="629,0" time="140" condition="Integer.IsEqual(Player.SeekBar,43)">Conditional</animation>
+						<animation effect="slide" end="643,0" time="140" condition="Integer.IsEqual(Player.SeekBar,44)">Conditional</animation>
+						<animation effect="slide" end="658,0" time="140" condition="Integer.IsEqual(Player.SeekBar,45)">Conditional</animation>
+						<animation effect="slide" end="673,0" time="140" condition="Integer.IsEqual(Player.SeekBar,46)">Conditional</animation>
+						<animation effect="slide" end="687,0" time="140" condition="Integer.IsEqual(Player.SeekBar,47)">Conditional</animation>
+						<animation effect="slide" end="702,0" time="140" condition="Integer.IsEqual(Player.SeekBar,48)">Conditional</animation>
+						<animation effect="slide" end="716,0" time="140" condition="Integer.IsEqual(Player.SeekBar,49)">Conditional</animation>
+						<animation effect="slide" end="731,0" time="140" condition="Integer.IsEqual(Player.SeekBar,50)">Conditional</animation>
+						<animation effect="slide" end="746,0" time="140" condition="Integer.IsEqual(Player.SeekBar,51)">Conditional</animation>
+						<animation effect="slide" end="760,0" time="140" condition="Integer.IsEqual(Player.SeekBar,52)">Conditional</animation>
+						<animation effect="slide" end="775,0" time="140" condition="Integer.IsEqual(Player.SeekBar,53)">Conditional</animation>
+						<animation effect="slide" end="789,0" time="140" condition="Integer.IsEqual(Player.SeekBar,54)">Conditional</animation>
+						<animation effect="slide" end="804,0" time="140" condition="Integer.IsEqual(Player.SeekBar,55)">Conditional</animation>
+						<animation effect="slide" end="819,0" time="140" condition="Integer.IsEqual(Player.SeekBar,56)">Conditional</animation>
+						<animation effect="slide" end="833,0" time="140" condition="Integer.IsEqual(Player.SeekBar,57)">Conditional</animation>
+						<animation effect="slide" end="848,0" time="140" condition="Integer.IsEqual(Player.SeekBar,58)">Conditional</animation>
+						<animation effect="slide" end="863,0" time="140" condition="Integer.IsEqual(Player.SeekBar,59)">Conditional</animation>
+						<animation effect="slide" end="877,0" time="140" condition="Integer.IsEqual(Player.SeekBar,60)">Conditional</animation>
+						<animation effect="slide" end="892,0" time="140" condition="Integer.IsEqual(Player.SeekBar,61)">Conditional</animation>
+						<animation effect="slide" end="906,0" time="140" condition="Integer.IsEqual(Player.SeekBar,62)">Conditional</animation>
+						<animation effect="slide" end="921,0" time="140" condition="Integer.IsEqual(Player.SeekBar,63)">Conditional</animation>
+						<animation effect="slide" end="936,0" time="140" condition="Integer.IsEqual(Player.SeekBar,64)">Conditional</animation>
+						<animation effect="slide" end="950,0" time="140" condition="Integer.IsEqual(Player.SeekBar,65)">Conditional</animation>
+						<animation effect="slide" end="965,0" time="140" condition="Integer.IsEqual(Player.SeekBar,66)">Conditional</animation>
+						<animation effect="slide" end="980,0" time="140" condition="Integer.IsEqual(Player.SeekBar,67)">Conditional</animation>
+						<animation effect="slide" end="994,0" time="140" condition="Integer.IsEqual(Player.SeekBar,68)">Conditional</animation>
+						<animation effect="slide" end="1009,0" time="140" condition="Integer.IsEqual(Player.SeekBar,69)">Conditional</animation>
+						<animation effect="slide" end="1023,0" time="140" condition="Integer.IsEqual(Player.SeekBar,70)">Conditional</animation>
+						<animation effect="slide" end="1038,0" time="140" condition="Integer.IsEqual(Player.SeekBar,71)">Conditional</animation>
+						<animation effect="slide" end="1053,0" time="140" condition="Integer.IsEqual(Player.SeekBar,72)">Conditional</animation>
+						<animation effect="slide" end="1067,0" time="140" condition="Integer.IsEqual(Player.SeekBar,73)">Conditional</animation>
+						<animation effect="slide" end="1082,0" time="140" condition="Integer.IsEqual(Player.SeekBar,74)">Conditional</animation>
+						<animation effect="slide" end="1096,0" time="140" condition="Integer.IsEqual(Player.SeekBar,75)">Conditional</animation>
+						<animation effect="slide" end="1111,0" time="140" condition="Integer.IsEqual(Player.SeekBar,76)">Conditional</animation>
+						<animation effect="slide" end="1126,0" time="140" condition="Integer.IsEqual(Player.SeekBar,77)">Conditional</animation>
+						<animation effect="slide" end="1140,0" time="140" condition="Integer.IsEqual(Player.SeekBar,78)">Conditional</animation>
+						<animation effect="slide" end="1155,0" time="140" condition="Integer.IsEqual(Player.SeekBar,79)">Conditional</animation>
+						<animation effect="slide" end="1170,0" time="140" condition="Integer.IsEqual(Player.SeekBar,80)">Conditional</animation>
+						<animation effect="slide" end="1184,0" time="140" condition="Integer.IsEqual(Player.SeekBar,81)">Conditional</animation>
+						<animation effect="slide" end="1199,0" time="140" condition="Integer.IsEqual(Player.SeekBar,82)">Conditional</animation>
+						<animation effect="slide" end="1213,0" time="140" condition="Integer.IsEqual(Player.SeekBar,83)">Conditional</animation>
+						<animation effect="slide" end="1228,0" time="140" condition="Integer.IsEqual(Player.SeekBar,84)">Conditional</animation>
+						<animation effect="slide" end="1243,0" time="140" condition="Integer.IsEqual(Player.SeekBar,85)">Conditional</animation>
+						<animation effect="slide" end="1257,0" time="140" condition="Integer.IsEqual(Player.SeekBar,86)">Conditional</animation>
+						<animation effect="slide" end="1272,0" time="140" condition="Integer.IsEqual(Player.SeekBar,87)">Conditional</animation>
+						<animation effect="slide" end="1287,0" time="140" condition="Integer.IsEqual(Player.SeekBar,88)">Conditional</animation>
+						<animation effect="slide" end="1301,0" time="140" condition="Integer.IsEqual(Player.SeekBar,89)">Conditional</animation>
+						<animation effect="slide" end="1316,0" time="140" condition="Integer.IsEqual(Player.SeekBar,90)">Conditional</animation>
+						<animation effect="slide" end="1330,0" time="140" condition="Integer.IsEqual(Player.SeekBar,91)">Conditional</animation>
+						<animation effect="slide" end="1345,0" time="140" condition="Integer.IsEqual(Player.SeekBar,92)">Conditional</animation>
+						<animation effect="slide" end="1360,0" time="140" condition="Integer.IsEqual(Player.SeekBar,93)">Conditional</animation>
+						<animation effect="slide" end="1374,0" time="140" condition="Integer.IsEqual(Player.SeekBar,94)">Conditional</animation>
+						<animation effect="slide" end="1389,0" time="140" condition="Integer.IsEqual(Player.SeekBar,95)">Conditional</animation>
+						<animation effect="slide" end="1404,0" time="140" condition="Integer.IsEqual(Player.SeekBar,96)">Conditional</animation>
+						<animation effect="slide" end="1418,0" time="140" condition="Integer.IsEqual(Player.SeekBar,97)">Conditional</animation>
+						<animation effect="slide" end="1433,0" time="140" condition="Integer.IsEqual(Player.SeekBar,98)">Conditional</animation>
+						<animation effect="slide" end="1447,0" time="140" condition="Integer.IsEqual(Player.SeekBar,99)">Conditional</animation>
+						<animation effect="slide" end="1462,0" time="140" condition="Integer.IsEqual(Player.SeekBar,100)">Conditional</animation>
+						<control type="image">
+							<width>200</width><height>58</height>
+							<texture border="29" colordiffuse="F2EDEDED">silo/pill_29.png</texture>
+						</control>
+						<control type="label">
+							<width>200</width><height>58</height>
+							<align>center</align><aligny>center</aligny>
+							<font>silo_card_title</font>
+							<textcolor>FF0F1114</textcolor>
+							<label>$VAR[SiloPlayerLanding]</label>
+						</control>
+						<control type="group">
+							<left>42</left><top>-46</top>
+							<!-- Not over YouTube's picture of the place (tools/build_youtube.py). -->
+							<visible>[Player.Seeking | Player.HasPerformedSeek(2) | Player.HasPerformedSeek(3) + !$EXP[SiloPlayerFull]] + [Player.Seeking + String.IsEmpty(Window(Home).Property(plugin.video.youtube.seek_preview)) | !Player.Seeking + !String.IsEmpty(Player.SeekOffset)]</visible>
+							<control type="image">
+								<width>116</width><height>36</height>
+								<texture border="18" colordiffuse="A6000000">silo/pill_18.png</texture>
+							</control>
+							<control type="label">
+								<width>116</width><height>36</height>
+								<align>center</align><aligny>center</aligny>
+								<font>silo_detail</font>
+								<textcolor>FFEDEDED</textcolor>
+								<label>$VAR[SiloPlayerSkip]</label>
+							</control>
+						</control>
+					</control>
 				</control>
 			</control>
 			<!-- end Silo Skyline Showcase bar -->
@@ -1584,7 +1834,7 @@
 			</control>
 			<!-- Over the Showcase style's bar. -->
 			<control type="group">
-				<left>88</left><top>656</top><width>384</width><height>216</height>
+				<left>88</left><top>580</top><width>384</width><height>216</height>
 				<visible>!Skin.HasSetting(SkylineSiloOSD) + Player.Seeking + !String.IsEmpty(Window(Home).Property(plugin.video.youtube.seek_preview))</visible>
 				<control type="group">
 					<animation effect="slide" end="27,0" time="0" condition="String.IsEqual(Window(Home).Property(plugin.video.youtube.seek_preview.at),3)">Conditional</animation>

@@ -20,6 +20,7 @@ follows it: check the contract against the add-on's own templates
 import os
 
 from build_home import YOUTUBE_LEAVE, YOUTUBE_LEAVING, YOUTUBE_TAB, YOUTUBE_TO_BAR, bar_shade, youtube_bar
+from build_showcase import BAR_W, BAR_X, BUBBLE_TOP
 from skyline_common import ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, HERO_META, HINT_DIM, PLOT, write_section
 
 # The add-on version these layouts were written against (checked by hand at each update).
@@ -798,11 +799,11 @@ def overlay_window():
 PREVIEW = 'Window(Home).Property(plugin.video.youtube.seek_preview%s)'
 PREVIEW_W, PREVIEW_H = 384, 216
 PREVIEW_STEPS = 40
-PREVIEW_GAP = 24  # between the preview and the bar
 PREVIEW_RIM = 3
-# Each player style's bar: (left, top, width) and the condition it shows by (DialogSeekBar.xml).
-PREVIEW_BARS = (('Skin.HasSetting(SkylineSiloOSD)', 96, 862, 1728),
-                ('!Skin.HasSetting(SkylineSiloOSD)', 198, 896, 1462))
+# Each player style's bar: its left and width, where the preview's foot goes (over the Silo style's bar, over
+# Showcase's bubble with the time) and the condition it shows by (DialogSeekBar.xml).
+PREVIEW_BARS = (('Skin.HasSetting(SkylineSiloOSD)', 96, 862 - 24, 1728),
+                ('!Skin.HasSetting(SkylineSiloOSD)', BAR_X, BUBBLE_TOP - 14, BAR_W))
 PREVIEW_START = '<!-- Silo Skyline YouTube seek preview (tools/build_youtube.py) -->'
 PREVIEW_END = '<!-- end Silo Skyline YouTube seek preview -->'
 
@@ -811,7 +812,7 @@ def seek_preview():
     """The previews over both player styles' bars, as a DialogSeekBar.xml section."""
     sheet = PREVIEW % ''
     parts = ['\t\t\t' + PREVIEW_START]
-    for style, bar_left, bar_top, bar_width in PREVIEW_BARS:
+    for style, bar_left, foot, bar_width in PREVIEW_BARS:
         lowest, highest = SAFE_X, 1920 - SAFE_X - PREVIEW_W
         lefts = [min(highest, max(lowest, int(bar_left + bar_width * step / float(PREVIEW_STEPS) - PREVIEW_W / 2)))
                  for step in range(PREVIEW_STEPS + 1)]
@@ -852,7 +853,7 @@ def seek_preview():
 					</control>
 				</control>
 			</control>""" % {'name': 'Silo' if style.startswith('Skin') else 'Showcase', 'left': lowest,
-                             'top': bar_top - PREVIEW_GAP - PREVIEW_H, 'w': PREVIEW_W, 'h': PREVIEW_H, 'style': style,
+                             'top': foot - PREVIEW_H, 'w': PREVIEW_W, 'h': PREVIEW_H, 'style': style,
                              'sheet': sheet, 'places': places, 'rim': PREVIEW_RIM, 'rim_w': PREVIEW_W + 2 * PREVIEW_RIM,
                              'rim_h': PREVIEW_H + 2 * PREVIEW_RIM, 'sheets': sheets})
     parts.append('\t\t\t' + PREVIEW_END)

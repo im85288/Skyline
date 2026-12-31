@@ -8,11 +8,14 @@ Silo's player chrome (DialogSeekBar.xml, hand-written) shows an eyebrow and
 the title over the bar. Showcase puts the title's logo there with the episode
 line and the hero's badges (age, resolution, HDR, audio: what's playing, as
 Netflix's and Apple's players lead with; the ratings wait for the pause
-screen), marks the bar's chapters with the current one's name under it and adds
-a clock; after ten seconds paused with no key pressed, the OSD closes and a
-pause screen ("You're watching") shows
-the logo, episode, facts, plot and still over the dimmed picture, as
-Netflix's and Apple's TV app do. It is in DialogSeekBar.xml too, which Kodi
+screen), marks the bar's chapters and adds a clock. The bar comes in first,
+the title after it, then the OSD's buttons (VideoOSD.xml). A skip brings up
+the bar alone, with where it lands and how far that is in a bubble over it.
+After ten seconds paused with no key pressed, the OSD closes and a pause
+screen ("You're watching") takes over: the title glides up from the controls
+to its place, over the frame the video stopped on, shaded in the title's
+colour. The OSD's Audio & subtitles button lists the video's tracks in a
+panel over the buttons (tracks_panel). It is in DialogSeekBar.xml too, which Kodi
 opens while paused: in VideoFullScreen.xml its pictures loaded as a 4K film
 started, and the SHIELD (2 GB) killed Kodi for memory.
 
@@ -25,7 +28,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import length_variable, CLOCK_W, clock, outlined_badge, HERO_META, property_badge_variables, RATING_SHOWN, ROOT, TEXT, TEXT_DIM, edit_file, put_section  # noqa: E402
+from skyline_common import length_variable, BACKGROUND, CLOCK_W, clock, outlined_badge, HERO_META, property_badge_variables, RATING_SHOWN, ROOT, TEXT, TEXT_DIM, edit_file, put_section  # noqa: E402
 
 # Showcase is the default: the setting (off until chosen) picks Silo's player.
 SETTING = 'SkylineSiloOSD'
@@ -55,6 +58,54 @@ PAUSE_DETAILS = '[[VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] 
 CLEAR_ON_BACK = ('[%s + Window.IsActive(fullscreenvideo) + !VideoPlayer.Content(LiveTV) + !Player.HasGame + Player.Paused + '
                  '!%s + !Skin.TimerIsRunning(silo_pause_clear)]' % (ON, PAUSE_DETAILS))
 VIDEO_PLAYER = 'Window.IsActive(fullscreenvideo) + !VideoPlayer.Content(LiveTV) + !Player.HasGame'  # SiloVideoPlayer
+# The strips over the OSD's buttons: Episodes, Cast, and the audio and subtitle tracks (VideoOSD.xml).
+STRIPS = ('episodes', 'cast', 'tracks')
+NO_STRIP = ' + '.join('String.IsEmpty(Window(Home).Property(silo.osd.%s))' % strip for strip in STRIPS)
+# Showcase's bar and title: not under a strip or the pause screen.
+SHOWN = '%s + !$EXP[SiloPauseScreen] + %s' % (ON, NO_STRIP)
+# What brings up the whole player. Everything else this dialog opens for (a skip, fast forward, a time being typed)
+# has the bar alone.
+FULL = ('[Window.IsVisible(videoosd) | Player.Paused | $EXP[SiloShowInfo] | Window.IsActive(fullscreeninfo) | '
+        'Player.ShowTime | Window.IsActive(playerprocessinfo)]')
+# Fast forward or rewind at any speed (the remote's keys; Kodi's 2x to 32x).
+WINDING = '[Player.Forwarding | Player.Rewinding]'
+SPEEDS = (2, 4, 8, 16, 32)
+# The bubble over the bar, two seconds more once the skip has landed (the bar alone closes a second after that, and
+# the bubble goes with it). With the controls open the title makes way for it.
+SKIPPED = '[Player.Seeking | Player.HasPerformedSeek(2) | Player.HasPerformedSeek(3) + !$EXP[SiloPlayerFull]]'
+MOVING = '[%s | %s | !String.IsEmpty(Player.SeekNumeric)]' % (SKIPPED, WINDING)
+# The bar with nothing else, until the dialog closes. Named, so it doesn't flash as Play on the pause screen closes it.
+ALONE = '!$EXP[SiloPlayerFull] + [$EXP[SiloPlayerMoving] | Player.HasPerformedSeek(3)]'
+
+
+# A piece of the player makes way for a strip quicker than it leaves otherwise, so the two don't mix.
+STRIP_LEAVE = 70
+
+
+def moves(fade, rise, time, wait=0, leave=160, drop=20, indent=4, hidden='', strips=True):
+    """A piece of the player comes up the last few pixels as it fades in, wait ms after the first, and leaves faster:
+    both as the dialog opens or closes and as the piece shows or goes while it's open. hidden: when it leaves so;
+    strips: whether it's one that makes way for them."""
+    pad = '\t' * indent
+    out = ''
+    for kind in ('WindowOpen', 'Visible'):
+        out += '\n%s<animation type="%s" reversible="false"><effect type="fade" start="0" end="100" time="%d" delay="%d" />' % (pad, kind, fade, wait)
+        if rise:
+            out += '<effect type="slide" start="0,%d" end="0,0" time="%d" delay="%d" tween="cubic" easing="out" />' % (rise, time, wait)
+        out += '</animation>'
+    if strips:
+        # Not a second Hidden: Kodi resets only the one whose condition holds as the piece comes back.
+        out += '\n%s<animation effect="fade" start="100" end="0" time="%d" condition="![%s]">Conditional</animation>' % (
+            pad, STRIP_LEAVE, NO_STRIP)
+    for kind in ('WindowClose', 'Hidden'):
+        out += '\n%s<animation type="%s" reversible="false"%s><effect type="fade" start="100" end="0" time="%d" />' % (
+            pad, kind, ' condition="%s"' % hidden if hidden and kind == 'Hidden' else '', leave)
+        if drop:
+            out += '<effect type="slide" start="0,0" end="0,%d" time="%d" tween="cubic" easing="out" />' % (drop, leave)
+        out += '</animation>'
+    return out
+
+
 # KodiConnectForSilo's details of what's playing, as its hero and info page show
 # them: an episode's series' ratings and age rating, Silo's badges (Atmos too)
 # and air date. Kodi's player has no rating source, Atmos or Silo's dates.
@@ -86,6 +137,10 @@ AUDIO = (('eac3_ddp_atmos', 'ATMOS'), ('truehd_atmos', 'ATMOS'), ('truehd', 'TRU
 CHANNELS = (('8', ' 7.1'), ('7', ' 6.1'), ('6', ' 5.1'), ('2', ' 2.0'), ('1', ' MONO'))
 
 
+# Kodi's skip steps (its Skip steps setting's choices), in seconds.
+SKIPS = tuple((n, '%d s' % n) for n in (10, 30)) + tuple((n * 60, '%d min' % n) for n in (1, 3, 5, 10, 30))
+
+
 # The YouTube add-on sets this Home property to 1 while a live stream plays.
 YOUTUBE_LIVE = 'String.IsEqual(Window(Home).Property(plugin.video.youtube.live),1)'
 
@@ -96,11 +151,6 @@ def variables():
             '        <value%s>%s</value>\n' % (' condition="%s"' % c if c else '', v) for c, v in values))
     # What's playing's badges, with Dolby Vision's profile when the skin setting says.
     out = property_badge_variables('SiloShowcaseBadge', PLAYING % 'badge%d', PLAYING % 'dv')
-    # The pause screen's picture: an episode's still, else the film's backdrop.
-    out += variable('SiloShowcaseStill', [
-        ('PVR.IsPlayingEpgTag', '$INFO[Player.Icon]'),  # catch-up: the programme's picture
-        ('!String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(Player.Art(thumb))', '$INFO[Player.Art(thumb)]'),
-        (None, '$INFO[Player.Art(fanart)]')])
     # Under the logo: "S3 E5 · Unbowed and Unbent", or a film's year and genres.
     # Catch-up (a programme from Live TV's archive): "Catch up · Sky Sports Main Event · 7:00 – 7:30";
     # Kodi's genre for it is the guide's (Live), and it has no year.
@@ -109,6 +159,26 @@ def variables():
         ('!String.IsEmpty(VideoPlayer.TVShowTitle)',
          '$INFO[VideoPlayer.Season,S,]$INFO[VideoPlayer.Episode, E,]$INFO[VideoPlayer.Title, · ,]'),
         (None, '$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Genre, · ,]')])
+    # The same on the pause screen, where a film's year is with its length below.
+    out += variable('SiloPauseLine', [
+        ('PVR.IsPlayingEpgTag | !String.IsEmpty(VideoPlayer.TVShowTitle)', '$VAR[SiloShowcaseLine]'),
+        (None, '$INFO[VideoPlayer.Genre]')])
+    # The pause screen's colour: the title's own (an episode's is its show's), as its page has.
+    out += variable('SiloPauseTint', [
+        ('!String.IsEmpty(%s)' % PLAYING % 'tint', '$INFO[%s]' % PLAYING % 'tint'), (None, BACKGROUND)])
+    # Times as they're said: 1:14:57, 14:57.
+    for name, info in (('SiloPlayerLeft', 'Player.TimeRemaining'), ('SiloPlayerLanding', 'Player.SeekTime')):
+        out += variable(name, ([('!String.IsEmpty(Player.SeekNumeric)', '$INFO[Player.SeekNumeric]')]
+                               if name == 'SiloPlayerLanding' else []) + [
+            ('Integer.IsGreater(%s(h),0)' % info, '$INFO[%s(h:mm:ss)]' % info),
+            ('!String.IsEmpty(%s)' % info, '$INFO[%s(mm:ss)]' % info)])
+    # How far the skip is: Kodi's own steps in words as they add up (+10 s, −1 min); a jump to a place (an intro
+    # skipped) as Kodi gives it once it has landed. By its text: Kodi's number tests can't read a leading plus.
+    step = 'Player.SeekStepSize'
+    out += variable('SiloPlayerSkip', [
+        ('Player.Seeking + %sString.StartsWith(%s,-) + String.EndsWith(%s,%02d:%02d)' % ((back, step, step) + divmod(size, 60)), sign + words)
+        for size, words in SKIPS for back, sign in (('!', '+'), ('', '−'))] + [
+        ('Player.Seeking', '$INFO[%s]' % step), (None, '$INFO[Player.SeekOffset]')])
     # The logo's stand-in: the show's or the film's name.
     out += variable('SiloShowcaseName', [
         ('!String.IsEmpty(VideoPlayer.TVShowTitle)', '$INFO[VideoPlayer.TVShowTitle]'),
@@ -128,12 +198,14 @@ def variables():
     out += length_variable('SiloPlayerLength', 'VideoPlayer')
     # The pause screen's facts: "19 Jul 2026 · 1 h" (a film: its year).
     out += variable('SiloShowcaseFacts', [
-        ('PVR.IsPlayingEpgTag', 'Catch up$INFO[VideoPlayer.ChannelName, · ,]$INFO[VideoPlayer.StartTime, · ,]'
-         '$INFO[VideoPlayer.EndTime, – ,]$VAR[SiloPlayerLength, · ,]'),
+        ('PVR.IsPlayingEpgTag', '$VAR[SiloPlayerLength]'),
         ('!String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(%s)' % PLAYING % 'air_date',
          '$INFO[%s]$VAR[SiloPlayerLength, · ,]' % PLAYING % 'air_date'),
-        ('!String.IsEmpty(VideoPlayer.TVShowTitle)', '$INFO[Player.Art(siloaired)]$VAR[SiloPlayerLength, · ,]'),
-        (None, '$INFO[VideoPlayer.Year]$VAR[SiloPlayerLength, · ,]')])
+        ('!String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(Player.Art(siloaired))',
+         '$INFO[Player.Art(siloaired)]$VAR[SiloPlayerLength, · ,]'),
+        ('String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(VideoPlayer.Year)',
+         '$INFO[VideoPlayer.Year]$VAR[SiloPlayerLength, · ,]'),
+        (None, '$VAR[SiloPlayerLength]')])
     # The player's Play/Pause in Skyline's line (Kodi's Estuary icon elsewhere).
     out += variable('SiloOSDPlayIcon', [('Player.Playing', 'silo/osd_pause.png'), (None, 'silo/osd_play.png')])
     # Fast forward or rewind's speed, in the bar's play button, and its name beside it.
@@ -156,7 +228,7 @@ def variables():
         ('Control.HasFocus(70050) + !String.IsEmpty(%s)' % PLAYING % 'next_label',
          'Next episode  ·  $INFO[%s]' % PLAYING % 'next_label'),
         ('Control.HasFocus(70050)', 'Next episode'),
-        ('Control.HasFocus(70046)', 'Subtitles'),
+        ('Control.HasFocus(70046)', 'Audio and subtitles'),
         ('Control.HasFocus(70052) + %s' % YOUTUBE_LIVE, 'Live chat'),
         ('Control.HasFocus(70052)', 'Comments'),
         ('Control.HasFocus(70066) + String.IsEqual(Window(Home).Property(plugin.video.youtube.like_status),LIKE)',
@@ -172,6 +244,8 @@ def variables():
         ('Control.HasFocus(70045)', 'Teletext'),
         ('Control.HasFocus(70047)', '3D')])
     out += '    <expression name="SiloPauseScreen">%s</expression>\n' % PAUSE_SCREEN
+    out += '    <expression name="SiloPlayerFull">%s</expression>\n' % FULL
+    out += '    <expression name="SiloPlayerMoving">%s</expression>\n' % MOVING
     # Kodi's info flag (Player.ShowInfo), not during catch-up: there it can only be
     # Live TV's left over (Info opens DialogFullScreenInfo instead), from a banner's
     # programme played from catch-up, and showed the player's info over it for 15 s.
@@ -228,27 +302,33 @@ def ratings(indent='\t\t\t\t\t'):
     return out
 
 
-def logo(left, top, width, height, font, name_width=None):
+def logo(left, top, width, height, font, name_width=None, logo_moves='', name_moves=''):
     """The clearlogo, or the name in its place: up to two lines, from the
     bottom up (a long catch-up programme's name was cut off on one), as wide
-    as name_width (the clearlogo's box keeps width)."""
+    as name_width (the clearlogo's box keeps width). Each may have its own
+    movement."""
     return '''
-			<control type="image">
+			<control type="image">%(logo_moves)s
 				<left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
 				<aspectratio align="left" aligny="bottom">keep</aspectratio>
 				<texture>$VAR[PlayerClearLogoVar]</texture>
 			</control>
-			<control type="label">
+			<!-- A list with one text box: a label can't be aligned to the bottom in Kodi 21. -->
+			<control type="grouplist">%(name_moves)s
 				<left>%(x)d</left><top>%(y)d</top><width>%(nw)d</width><height>%(h)d</height>
-				<aligny>bottom</aligny>
-				<wrapmultiline>true</wrapmultiline>
-				<font>%(font)s</font>
-				<textcolor>%(text)s</textcolor>
-				<label>$VAR[SiloShowcaseName]</label>
-				<shadowcolor>99000000</shadowcolor>
+				<orientation>vertical</orientation>
+				<align>bottom</align>
+				<itemgap>0</itemgap>
 				<visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
+				<control type="textbox">
+					<width>%(nw)d</width><height min="20" max="%(h)d">auto</height>
+					<font>%(font)s</font>
+					<textcolor>%(text)s</textcolor>
+					<label>$VAR[SiloShowcaseName]</label>
+					<shadowcolor>99000000</shadowcolor>
+				</control>
 			</control>''' % {'x': left, 'y': top, 'w': width, 'h': height, 'nw': name_width or width, 'font': font,
-                       'text': TEXT}
+                       'text': TEXT, 'logo_moves': logo_moves, 'name_moves': name_moves}
 
 
 # Catch-up's channel logo (KodiConnectForSilo publishes it while a programme
@@ -259,11 +339,46 @@ CATCHUP_LOGO = 'Window(Home).Property(silokodi.tv.catchup_logo)'
 CATCHUP_LINE_X = 96 + 340 + 20
 
 
-def overlay():
-    """Screen 1, over Silo's bar: logo, line and badges; a clock."""
+# The title's place over the bar (left, top, width, height), and on the pause screen, where it glides to.
+TITLE_PLACE = (96, 588, 720, 120)
+PAUSE_PLACE = (120, 196, 900, 190)
+
+
+def shade():
+    """The darkening under Showcase's text, only as much as what's shown needs: the whole player's from under the logo
+    down, with more in the title's corner and the clock's (over a white scene the title's line reads at 4.5 to 1); the
+    bar alone's under the bar."""
+    def image(left, top, width, height, texture, look=''):
+        return '''
+				<control type="image">
+					<left>%d</left><top>%d</top><width>%d</width><height>%d</height>
+					<texture%s>silo/%s</texture>
+				</control>''' % (left, top, width, height, look, texture)
     return '''
 			<control type="group">
-				<visible>%(on)s</visible>%(logo)s
+				<visible>%(full)s</visible>%(moves)s%(under)s
+			</control>
+			<control type="group">
+				<visible>%(alone)s</visible>%(moves)s%(bar)s
+			</control>''' % {
+        'full': SHOWN + ' + $EXP[SiloPlayerFull]', 'alone': '%s + %s' % (SHOWN, ALONE), 'moves': moves(220, 0, 0, drop=0),
+        'under': image(0, 440, 1920, 640, 'scrim_bottom.png')
+        # A second pass: the times stay readable over bright pictures.
+        + image(0, 640, 1920, 440, 'scrim_bottom.png', ' colordiffuse="B3FFFFFF"')
+        + image(0, 0, 1920, 1080, 'corner_shade.png')
+        + image(1240, 0, 680, 380, 'corner_shade.png', ' flipx="true" flipy="true"'),
+        'bar': image(0, 540, 1920, 540, 'scrim_bottom.png')}
+
+
+def overlay():
+    """Screen 1, over Silo's bar: logo, line and badges; a clock. The logo leaves at once for the pause screen, whose
+    own glides on from its place."""
+    return '''
+			<control type="group">
+				<visible>%(shown)s</visible>%(logo_moves)s%(logo)s
+			</control>
+			<control type="group">
+				<visible>%(shown)s</visible>%(moves)s
 				<control type="label">
 					<left>96</left><top>720</top><width>1500</width><height>44</height>
 					<font>silo_meta</font>
@@ -295,18 +410,17 @@ def overlay():
 					<itemgap>10</itemgap>
 					<usecontrolcoords>true</usecontrolcoords>%(badges)s
 				</control>
-				<control type="group">
-					<!-- The window slides down as it closes (Animation_BottomSlide); the clock,
-					     at the top, stays put and is gone first: fading over the window's 300 ms,
-					     alone and unmoving, its shadow stayed after its light text had faded
-					     into a bright picture, a dark clock left on the screen. -->
-					<animation type="WindowOpen" reversible="False"><effect type="slide" start="0,-200" end="0,0" time="300" tween="cubic" easing="out" /></animation>
-					<animation type="WindowClose" reversible="False"><effect type="slide" start="0,0" end="0,-200" time="300" tween="cubic" easing="out" /><effect type="fade" start="100" end="0" time="120" /></animation>
-					<!-- Its right edge is the player's (the time left's below it), 8 px in from the other screens'. -->%(clock)s
-				</control>
+			</control>
+			<!-- The clock doesn't move: it fades, faster than its shadow could be seen without it. -->
+			<control type="group">
+				<visible>%(clock_shown)s</visible>%(clock_moves)s
+				<!-- Its right edge is the player's (the time left's below it), 8 px in from the other screens'. -->%(clock)s
 			</control>''' % {
-        'on': ON, 'text': TEXT, 'clock': clock(1824 - CLOCK_W, indent=20), 'chlogo': CATCHUP_LOGO, 'after_logo': CATCHUP_LINE_X, 'after_logo_w': 1596 - CATCHUP_LINE_X,
-        'logo': logo(96, 588, 720, 120, 'silo_osd_title', 1200).replace('\n\t\t\t', '\n\t\t\t\t'),
+        'shown': '%s + $EXP[SiloPlayerFull] + !$EXP[SiloPlayerMoving]' % SHOWN, 'clock_shown': '%s + $EXP[SiloPlayerFull]' % SHOWN,
+        'logo_moves': moves(240, 26, 340, 70, drop=0, hidden='!$EXP[SiloPauseScreen]'), 'moves': moves(240, 26, 340, 70, drop=0),
+        'clock_moves': moves(240, 0, 0, 70, drop=0, leave=120),
+        'text': TEXT, 'clock': clock(1824 - CLOCK_W, indent=16), 'chlogo': CATCHUP_LOGO, 'after_logo': CATCHUP_LINE_X, 'after_logo_w': 1596 - CATCHUP_LINE_X,
+        'logo': logo(*TITLE_PLACE, font='silo_osd_title', name_width=1200).replace('\n\t\t\t', '\n\t\t\t\t'),
         # KodiConnectForSilo's badges for what's playing, else Kodi's player's own.
         'badges': badge('$VAR[SiloShowcaseMpaa]', '[!String.IsEmpty(%s) | !String.IsEmpty(VideoPlayer.mpaa)]' % PLAYING % 'mpaa')
         + ''.join(badge('$VAR[SiloShowcaseBadge%d]' % n, '!String.IsEmpty(%s)' % PLAYING % ('badge%d' % n))
@@ -328,23 +442,20 @@ BAR_W = 1824 - TIME_W - 24 - BAR_X
 # Silo's marker bands (KodiConnectForSilo): plain white over the track, as
 # the rest of Showcase's player; where a band sits says what it is. Silo's
 # player style keeps Silo's colours (DialogSeekBar.xml).
-# Fast forward or rewind at any speed (the remote's keys; Kodi's 2x to 32x).
-WINDING = '[Player.Forwarding | Player.Rewinding]'
-SPEEDS = (2, 4, 8, 16, 32)
 MARKERS = tuple((name, '99FFFFFF') for name in ('intro', 'recap', 'credits', 'preview'))
 
 
 def bar():
-    """Track, buffered, played, Silo's marker bands, chapter ticks, the handle and the times."""
+    """Track, buffered, played, Silo's marker bands, chapter ticks, the handle, the times, and the skip's bubble."""
     place = '<left>%d</left><top>%d</top><width>%d</width><height>%d</height>' % (BAR_X, BAR_TOP, BAR_W, BAR_H)
     middle = BAR_TOP + BAR_H // 2
     out = '''
 			<control type="group">
-				<visible>%(on)s</visible>
+				<visible>%(on)s</visible>%(moves)s
 				<control type="image">
 					%(place)s
 					<texture colordiffuse="33FFFFFF">colors/white.png</texture>
-				</control>''' % {'on': ON, 'place': place}
+				</control>''' % {'on': '%s + [$EXP[SiloPlayerFull] | %s]' % (SHOWN, ALONE), 'place': place, 'moves': moves(180, 34, 300)}
     for info, colour in (('Player.ProgressCache', '33FFFFFF'), ('Player.Progress', 'FFEDEDED')):
         out += '''
 				<control type="progress">
@@ -384,19 +495,15 @@ def bar():
 					<visible>%(shows)s</visible>
 				</control>''' % {'x': BAR_X - HANDLE // 2, 'y': middle - HANDLE // 2, 'w': BAR_W + HANDLE, 'h': HANDLE,
                                 'info': info, 'shows': shows}
-    for label, shows in (('$INFO[Player.TimeRemaining,−,]', '!Player.Seeking + String.IsEmpty(Player.SeekNumeric)'),
-                         ('$INFO[Player.SeekTime]', 'Player.Seeking | !String.IsEmpty(Player.SeekNumeric)')):
-        out += '''
+    out += '''
 				<control type="label">
 					<left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>36</height>
 					<align>right</align><aligny>center</aligny>
 					<font>silo_detail</font>
 					<textcolor>%(text)s</textcolor>
-					<label>%(label)s</label>
+					<label>$VAR[SiloPlayerLeft,−,]</label>
 					<shadowcolor>99000000</shadowcolor>
-					<visible>%(shows)s</visible>
-				</control>''' % {'x': 1824 - TIME_W, 'y': middle - 18, 'w': TIME_W, 'text': TEXT, 'label': label,
-                                 'shows': shows}
+				</control>''' % {'x': 1824 - TIME_W, 'y': middle - 18, 'w': TIME_W, 'text': TEXT}
     out += '''
 				<control type="label">
 					<left>1224</left><top>%(y)d</top><width>600</width><height>36</height>
@@ -439,37 +546,122 @@ def bar():
 					<label>$VAR[SiloOSDSpeedName]</label>
 					<shadowcolor>99000000</shadowcolor>
 					<visible>%(winding)s + !Window.IsVisible(videoosd)</visible>
-				</control>
+				</control>%(bubble)s
 			</control>
 			''' % {'x': PLAY_X, 'y': middle - PLAY_SIZE // 2, 's': PLAY_SIZE, 'winding': WINDING, 'bx': PLAY_X,
-                   'ends': ENDS_TOP, 'text': TEXT}
+                   'ends': ENDS_TOP, 'text': TEXT, 'bubble': bubble()}
     return out
 
 
+# The skip's bubble: over the bar, its middle on the handle.
+BUBBLE_W, BUBBLE_H, BUBBLE_GAP = 200, 58, 28
+BUBBLE_TOP = BAR_TOP - BUBBLE_GAP - BUBBLE_H
+# How far the skip is, in a small dark pill over the bubble (it reads over any picture).
+SKIP_W, SKIP_H, SKIP_GAP = 116, 36, 10
+
+
+def bubble():
+    """Where a skip lands, following the handle, and how far that is. A place per percent, each a short move, so the
+    bubble glides along the bar. The places go on a group inside: Kodi checks a control's animation conditions every
+    frame, shown or not."""
+    places = ''.join('\n\t\t\t\t\t\t<animation effect="slide" end="%d,0" time="140" condition="Integer.IsEqual(Player.SeekBar,%d)">'
+                     'Conditional</animation>' % (round(BAR_W * n / 100.0), n) for n in range(1, 101))
+    return '''
+				<control type="group">
+					<left>%(x)d</left><top>%(y)d</top>
+					<visible>$EXP[SiloPlayerMoving]</visible>%(moves)s
+					<control type="group">%(places)s
+						<control type="image">
+							<width>%(w)d</width><height>%(h)d</height>
+							<texture border="29" colordiffuse="F2EDEDED">silo/pill_29.png</texture>
+						</control>
+						<control type="label">
+							<width>%(w)d</width><height>%(h)d</height>
+							<align>center</align><aligny>center</aligny>
+							<font>silo_card_title</font>
+							<textcolor>FF0F1114</textcolor>
+							<label>$VAR[SiloPlayerLanding]</label>
+						</control>
+						<control type="group">
+							<left>%(skip_x)d</left><top>%(skip_y)d</top>
+							<!-- Not over YouTube's picture of the place (tools/build_youtube.py). -->
+							<visible>%(skipped)s + [Player.Seeking + String.IsEmpty(Window(Home).Property(plugin.video.youtube.seek_preview)) | !Player.Seeking + !String.IsEmpty(Player.SeekOffset)]</visible>
+							<control type="image">
+								<width>%(sw)d</width><height>%(sh)d</height>
+								<texture border="18" colordiffuse="A6000000">silo/pill_18.png</texture>
+							</control>
+							<control type="label">
+								<width>%(sw)d</width><height>%(sh)d</height>
+								<align>center</align><aligny>center</aligny>
+								<font>silo_detail</font>
+								<textcolor>%(text)s</textcolor>
+								<label>$VAR[SiloPlayerSkip]</label>
+							</control>
+						</control>
+					</control>
+				</control>''' % {'x': BAR_X - BUBBLE_W // 2, 'y': BUBBLE_TOP, 'w': BUBBLE_W, 'h': BUBBLE_H, 'moves': moves(120, 14, 180, leave=140, drop=8, indent=5, strips=False),
+                                 'places': places, 'skip_x': (BUBBLE_W - SKIP_W) // 2, 'skip_y': -SKIP_GAP - SKIP_H, 'sw': SKIP_W, 'sh': SKIP_H,
+                                 'skipped': SKIPPED, 'text': TEXT}
+
+
+# How much of the title's colour each of the pause screen's shades has over the page's near-black: together, behind
+# the text, about what its full-screen artwork on Home has (Kodi fades a group's pieces one by one, not as a whole).
+PAUSE_TINT = 28  # %
+
+
 def pause_screen():
-    """Screen 2: after ten idle seconds paused, what's playing over the dimmed picture."""
+    """Screen 2: after ten idle seconds paused, what's playing over the frame it stopped on. The title glides up from
+    the controls to its place; the rest comes in once it has passed. Each piece has the pause screen's condition
+    itself: Kodi plays a control's Visible and Hidden animations only for its own."""
+    leaves = '\n\t\t\t\t<animation effect="fade" start="100" end="0" time="180">Hidden</animation>'
+
+    def after(wait):
+        return ('\n\t\t\t\t<visible>$EXP[SiloPauseScreen]</visible>'
+                '\n\t\t\t\t<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="260" delay="%(wait)d" />'
+                '<effect type="slide" start="0,24" end="0,0" time="380" delay="%(wait)d" tween="cubic" easing="out" /></animation>' % {'wait': wait} + leaves)
+
+    def shades(colour):
+        """Over the whole frame a little, from the left (the text's side) and the foot."""
+        return ''.join('''
+				<control type="image">
+					<left>0</left><top>%d</top><width>%d</width><height>%d</height>
+					<texture colordiffuse="%s">%s</texture>%s
+				</control>''' % (top, width, height, colour, texture, fade) for top, width, height, texture, fade in (
+            (0, 1920, 1080, 'colors/white.png', '\n\t\t\t\t\t<animation effect="fade" start="40" end="40" time="0" condition="true">Conditional</animation>'),
+            (0, 1920, 1080, 'silo/scrim_side.png', ''), (640, 1920, 440, 'silo/scrim_bottom_white.png', '')))
+    glide = 'time="620" tween="cubic" easing="inout"'
+    logo_glides = ('\n\t\t\t\t<visible>$EXP[SiloPauseScreen]</visible>\n\t\t\t\t<animation type="Visible" reversible="false">'
+                   '<effect type="zoom" start="%s" end="%s" %s /></animation>' % (
+                       ','.join(map(str, TITLE_PLACE)), ','.join(map(str, PAUSE_PLACE)), glide)) + leaves
+    # A title with no logo keeps its size: from the bottom left of one place to the other's.
+    name_glides = '\n\t\t\t\t<visible>$EXP[SiloPauseScreen]</visible>\n\t\t\t\t<animation type="Visible" reversible="false"><effect type="slide" start="%d,%d" end="0,0" %s /></animation>' % (
+        TITLE_PLACE[0] - PAUSE_PLACE[0], TITLE_PLACE[1] + TITLE_PLACE[3] - PAUSE_PLACE[1] - PAUSE_PLACE[3], glide) + leaves
     return '''
 		<control type="group">
-			<visible>$EXP[SiloPauseScreen] + %(details)s</visible>
-			<animation effect="fade" start="0" end="100" time="400">Visible</animation>
-			<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
-			<control type="image">
-				<left>0</left><top>0</top><width>1920</width><height>1080</height>
-				<texture colordiffuse="B3000000">colors/white.png</texture>
+			<visible>%(details)s</visible>
+			<!-- The page's near-black, then the title's colour over it. -->
+			<control type="group">
+				<visible>$EXP[SiloPauseScreen]</visible>
+				<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="420" /></animation>%(leaves)s%(dark)s
 			</control>
-			<control type="label">
+			<control type="group">
+				<visible>$EXP[SiloPauseScreen]</visible>
+				<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="420" /></animation>%(leaves)s
+				<animation effect="fade" start="%(strength)d" end="%(strength)d" time="0" condition="true">Conditional</animation>%(tint)s
+			</control>
+			<control type="label">%(after_440)s
 				<left>120</left><top>150</top><width>900</width><height>32</height>
 				<font>silo_badge</font>
 				<textcolor>%(dim)s</textcolor>
 				<label>YOU'RE WATCHING</label>
 			</control>%(logo)s
-			<control type="label">
+			<control type="label">%(after_470)s
 				<left>120</left><top>404</top><width>900</width><height>50</height>
 				<font>silo_row</font>
 				<textcolor>%(text)s</textcolor>
-				<label>$VAR[SiloShowcaseLine]</label>
+				<label>$VAR[SiloPauseLine]</label>
 			</control>
-			<control type="grouplist">
+			<control type="grouplist">%(after_510)s
 				<left>120</left><top>462</top><width>900</width><height>40</height>
 				<orientation>horizontal</orientation>
 				<usecontrolcoords>true</usecontrolcoords>
@@ -481,51 +673,161 @@ def pause_screen():
 					<label>$VAR[SiloShowcaseFacts]  </label>
 				</control>%(ratings)s
 			</control>
-			<control type="textbox">
+			<control type="textbox">%(after_550)s
 				<left>120</left><top>520</top><width>900</width><height>250</height>
 				<font>silo_detail</font>
 				<textcolor>%(plot)s</textcolor>
 				<label>$INFO[VideoPlayer.Plot]</label>
 			</control>
-			<control type="image">
-				<left>1160</left><top>160</top><width>640</width><height>360</height>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="silo/card_landscape_mask.png">$VAR[SiloShowcaseStill]</texture>
-			</control>
 			<!-- Where playback is. -->
-			<control type="image">
-				<left>120</left><top>960</top><width>1680</width><height>6</height>
-				<texture colordiffuse="40FFFFFF">colors/white.png</texture>
-			</control>
-			<control type="progress">
-				<left>120</left><top>960</top><width>1680</width><height>6</height>
-				<info>Player.Progress</info>
-				<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
-				<midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
-			</control>
-			<control type="label">
-				<left>120</left><top>980</top><width>800</width><height>36</height>
-				<font>silo_detail</font>
-				<textcolor>%(dim)s</textcolor>
-				<label>$INFO[Player.Time]$INFO[Player.Duration, / ,]</label>
-			</control>
-			<control type="label">
-				<left>1000</left><top>980</top><width>800</width><height>36</height>
-				<align>right</align>
-				<font>silo_detail</font>
-				<textcolor>%(dim)s</textcolor>
-				<label>$INFO[Player.FinishTime,Ends ,]</label>
+			<control type="group">
+				<visible>$EXP[SiloPauseScreen]</visible>
+				<animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="420" /></animation>%(leaves)s
+				<control type="image">
+					<left>120</left><top>960</top><width>1680</width><height>6</height>
+					<texture colordiffuse="40FFFFFF">colors/white.png</texture>
+				</control>
+				<control type="progress">
+					<left>120</left><top>960</top><width>1680</width><height>6</height>
+					<info>Player.Progress</info>
+					<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
+					<midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+				</control>
+				<control type="label">
+					<left>120</left><top>980</top><width>800</width><height>36</height>
+					<font>silo_detail</font>
+					<textcolor>%(dim)s</textcolor>
+					<label>$VAR[SiloPlayerLeft,, left]</label>
+				</control>
+				<control type="label">
+					<left>1000</left><top>980</top><width>800</width><height>36</height>
+					<align>right</align>
+					<font>silo_detail</font>
+					<textcolor>%(dim)s</textcolor>
+					<label>$INFO[Player.FinishTime,Ends ,]</label>
+				</control>
 			</control>
 		</control>
-		''' % {'dim': HERO_META, 'text': TEXT, 'plot': TEXT_DIM, 'details': PAUSE_DETAILS, 'logo': logo(120, 196, 900, 190, 'silo_osd_title'),
-               'ratings': ratings('\t\t\t\t')}
+		''' % dict({'after_%d' % wait: after(wait) for wait in (440, 470, 510, 550)}, **{
+        'leaves': leaves, 'dim': HERO_META, 'text': TEXT, 'plot': TEXT_DIM, 'details': PAUSE_DETAILS, 'strength': PAUSE_TINT,
+        'dark': shades(BACKGROUND), 'tint': shades('$VAR[SiloPauseTint]'),
+        'logo': logo(*PAUSE_PLACE, font='silo_osd_title', name_width=1200, logo_moves=logo_glides, name_moves=name_glides), 'ratings': ratings('\t\t\t\t')})
+
+
+# ----- The OSD's audio and subtitle tracks (VideoOSD.xml), in a panel over its buttons as Episodes and Cast are:
+# KodiConnectForSilo lists them (its tracks.py). OK switches at once; Down past the last, or Back, goes back to the
+# button. Kodi's own settings for each (delay, volume, looking for subtitles) are its last row.
+AUDIO_LIST, SUBTITLE_LIST = 7120, 7121
+TRACKS_BUTTONS = (('!$EXP[ShowcaseOSD]', 70046), ('$EXP[ShowcaseOSD]', 70063))
+TRACK_W, TRACK_H, TRACK_ROWS, TRACK_GAP = 800, 56, 7, 60
+TRACKS_TOP = 624
+CLOSE_TRACKS = 'ClearProperty(silo.osd.tracks,home)'
+
+
+def track_list(list_id, left, heading, kind, count, settings, window, sideways):
+    """A column: its heading, then the tracks with the current one ticked."""
+    prop = 'Window(Home).Property(silo.tracks.%s.%%d.%%s)' % kind
+    place = 'Window(Home).Property(silo.tracks.%s.place)' % kind
+    items, row = '', 0
+
+    def item(label, detail, onclicks, visible=None):
+        # Its place ("row3"), to compare with the current track's: Kodi reads a fixed list's texts again only once
+        # a second, a condition every frame, so the tick moves as the track changes.
+        return '''
+					<item>
+						<label>%s</label>
+						<label2>%s</label2>
+						<property name="place">row%d</property>%s%s
+					</item>''' % (label, detail, row, ''.join('\n\t\t\t\t\t\t<onclick%s>%s</onclick>' % (' condition="%s"' % when if when else '', action) for when, action in onclicks),
+                             '\n\t\t\t\t\t\t<visible>%s</visible>' % visible if visible else '')
+    if kind == 'sub':
+        items += item('Off', '', [('', 'NotifyAll(silokodi,tracks.sub.off)')])
+        row += 1
+    for n in range(1, count + 1):
+        label, detail, index = ('$INFO[%s]' % prop % (n, field) for field in ('label', 'detail', 'index'))
+        items += item(label, detail, [('', 'NotifyAll(silokodi,tracks.%s.%s)' % (kind, index))], '!String.IsEmpty(%s)' % prop % (n, 'label'))
+        row += 1
+    row = 99
+    items += item(settings, '', [('', CLOSE_TRACKS)] + [(when, 'SetFocus(%d)' % button) for when, button in TRACKS_BUTTONS] + [('', 'ActivateWindow(%s)' % window)])
+    lit = 'Control.HasFocus(%d)' % list_id
+
+    def texts(colour, dim, visible):
+        return '''
+						<control type="image">
+							<left>22</left><top>14</top><width>28</width><height>28</height>
+							<texture colordiffuse="%(colour)s">OverlayWatched.png</texture>
+							<visible>String.IsEqual(ListItem.Property(place),%(place)s)%(and_visible)s</visible>
+						</control>
+						<control type="label">
+							<left>64</left><width>250</width><height>%(h)d</height>
+							<aligny>center</aligny>
+							<font>silo_card_title</font>
+							<textcolor>%(colour)s</textcolor>
+							<label>$INFO[ListItem.Label]</label>%(visible)s
+						</control>
+						<control type="label">
+							<left>324</left><width>%(dw)d</width><height>%(h)d</height>
+							<align>right</align><aligny>center</aligny>
+							<font>silo_detail</font>
+							<textcolor>%(dim)s</textcolor>
+							<label>$INFO[ListItem.Label2]</label>%(visible)s
+						</control>''' % {
+            'colour': colour, 'dim': dim, 'place': place, 'h': TRACK_H, 'dw': TRACK_W - 324 - 28,
+            'and_visible': ' + ' + visible if visible else '',
+            'visible': '\n\t\t\t\t\t\t\t<visible>%s</visible>' % visible if visible else ''}
+    back = ''.join('\n\t\t\t\t<onback condition="%s">%d</onback>' % button for button in TRACKS_BUTTONS)
+    down = ''.join('\n\t\t\t\t<ondown condition="%s">%d</ondown>' % button for button in TRACKS_BUTTONS)
+    return '''
+			<control type="label">
+				<left>%(hx)d</left><top>560</top><width>%(w)d</width><height>50</height>
+				<font>silo_row</font>
+				<textcolor>%(text)s</textcolor>
+				<label>%(heading)s</label>
+			</control>
+			<control type="list" id="%(id)d">
+				<left>%(x)d</left><top>%(top)d</top><width>%(w)d</width><height>%(lh)d</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				%(sideways)s
+				<onup>noop</onup>
+				<ondown>%(close)s</ondown>%(down)s
+				<onback>%(close)s</onback>%(back)s
+				<itemlayout width="%(w)d" height="%(h)d">%(rest)s
+				</itemlayout>
+				<focusedlayout width="%(w)d" height="%(h)d">
+						<control type="image">
+							<width>%(w)d</width><height>%(h)d</height>
+							<texture border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texture>
+							<visible>%(lit)s</visible>
+						</control>%(focused)s
+				</focusedlayout>
+				<content>%(items)s
+				</content>
+			</control>''' % {
+        'hx': left + 10, 'x': left, 'w': TRACK_W, 'h': TRACK_H, 'lh': TRACK_H * TRACK_ROWS, 'top': TRACKS_TOP, 'text': TEXT,
+        'heading': heading, 'id': list_id, 'sideways': sideways, 'close': CLOSE_TRACKS, 'back': back, 'down': down,
+        'lit': lit, 'rest': texts(TEXT, '99EDEDED', ''),
+        'focused': texts('SkylineFocusText', '99000000', lit) + texts(TEXT, '99EDEDED', '!' + lit), 'items': items}
+
+
+def tracks_panel():
+    return '''
+		<control type="group">
+			<visible>$EXP[SiloVideoPlayer] + !String.IsEmpty(Window(Home).Property(silo.osd.tracks))</visible>
+			<include>PlayerStrip</include>%s%s
+		</control>
+		''' % (
+        track_list(AUDIO_LIST, 86, 'Audio', 'audio', 10, 'Audio settings', 'osdaudiosettings',
+                   '<onleft>noop</onleft>\n\t\t\t\t<onright>%d</onright>' % SUBTITLE_LIST),
+        track_list(SUBTITLE_LIST, 86 + TRACK_W + TRACK_GAP, 'Subtitles', 'sub', 30, 'Subtitle settings', 'osdsubtitlesettings',
+                   '<onleft>%d</onleft>\n\t\t\t\t<onright>noop</onright>' % AUDIO_LIST))
 
 
 TIMER = '''
     <timer>
         <name>silo_pause_screen</name>
         <description>Showcase's pause screen: ten seconds paused with no key pressed closes the OSD so it can show (tools/build_showcase.py)</description>
-        <start>%s + Player.Paused + System.IdleTime(%d) + Window.IsActive(videoosd) + !Window.IsActive(1180) + !Window.IsVisible(1195) + !Window.IsVisible(movieinformation) + [String.IsEmpty(Window(Home).Property(silo.osd.episodes)) + String.IsEmpty(Window(Home).Property(silo.osd.cast)) | System.IdleTime(30)]</start>
+        <start>%s + Player.Paused + System.IdleTime(%d) + Window.IsActive(videoosd) + !Window.IsActive(1180) + !Window.IsVisible(1195) + !Window.IsVisible(movieinformation) + [%s | System.IdleTime(30)]</start>
         <onstart>Dialog.Close(videoosd)</onstart>
         <stop>!Window.IsActive(videoosd) | !Player.Paused</stop>
     </timer>
@@ -548,7 +850,7 @@ TIMER = '''
         <onstart>ClearProperty(silo.pause.clear,home)</onstart>
         <stop>String.IsEmpty(Window(Home).Property(silo.pause.clear))</stop>
     </timer>
-    ''' % (ON, PAUSE_IDLE, ON, VIDEO_PLAYER, PAUSE_DETAILS, PAUSE_IDLE, ON, VIDEO_PLAYER, PAUSE_DETAILS, PAUSE_IDLE, CLEARED, CLEARED)
+    ''' % (ON, PAUSE_IDLE, NO_STRIP, ON, VIDEO_PLAYER, PAUSE_DETAILS, PAUSE_IDLE, ON, VIDEO_PLAYER, PAUSE_DETAILS, PAUSE_IDLE, CLEARED, CLEARED)
 
 # A Live TV note showing (KodiConnectForSilo's Coming up next, Skyline's
 # window 1182): Back dismisses it, not the channel.
@@ -608,20 +910,16 @@ def main():
             # line an earlier build put after them goes).
             text = re.sub(re.escape(label) + r'(\n\t\t\t\t<visible>[^<]*</visible>)*',
                           lambda m: label + '\n\t\t\t\t<visible>Skin.HasSetting(%s)</visible>' % SETTING, text, count=1)
-        chrome = '<visible>$EXP[SiloVideoPlayer]</visible>\n\t\t\t<animation effect="fade" start="0" end="100" time="200">Visible</animation>'
-        if '!$EXP[SiloPauseScreen]' not in text:
-            text = text.replace(chrome, chrome.replace('</visible>', ' + !$EXP[SiloPauseScreen]</visible>', 1), 1)
-        # The chrome steps aside while the OSD's Episodes or Cast strip is open (VideoOSD.xml).
-        episodes = ''.join(' + String.IsEmpty(Window(Home).Property(silo.osd.%s))' % strip for strip in ('episodes', 'cast'))
-        paused = chrome.replace('</visible>', ' + !$EXP[SiloPauseScreen]</visible>', 1)
-        if episodes not in text:
-            text = text.replace(paused, paused.replace('</visible>', episodes + '</visible>', 1), 1)
+        # Before the bar's track; the shade first, under the rest.
         text = put(text, 'Showcase overlay', overlay() + '\n\t\t\t', '\t\t\t<!-- The bar: track, buffered, played. -->')
+        text = put(text, 'Showcase shade', shade() + '\n\t\t\t', '\t\t\t' + block('Showcase overlay')[0])
         return put(text, 'Showcase bar', bar(), "\t\t\t<!-- Showcase's bar. -->", before=False)
 
     edit('DialogSeekBar.xml', seekbar)
     edit('DialogSeekBar.xml', lambda text: put(text, 'Showcase pause screen', pause_screen(),
                                                "\t\t<!-- Silo Skyline: Silo's player chrome for video."))
+    edit('VideoOSD.xml', lambda text: put(text, 'tracks panel', tracks_panel(),
+                                          '\t\t<!-- Silo Skyline: Episodes, the playing season over the buttons; OK plays'))
     edit('Timers.xml', lambda text: put(text, 'Showcase timer', TIMER, '</timers>'))
     with open(os.path.join(ROOT, 'xml', 'Custom_%d_SiloPauseBack.xml' % PAUSE_BACK), 'w', encoding='utf-8') as handle:
         handle.write(PAUSE_BACK_WINDOW)
@@ -631,7 +929,7 @@ def main():
     # First in Player (build_frame.skyline_options), above the OSD's auto-close.
     edit('SkinSettings.xml', lambda text: put(text, 'player style', SETTING_BUTTON,
                                                '\t\t\t\t<control type="radiobutton" id="623">'))
-    print('Wrote the Showcase player style into DialogSeekBar.xml, Timers.xml, Variables.xml and SkinSettings.xml')
+    print('Wrote the Showcase player style into DialogSeekBar.xml, VideoOSD.xml, Timers.xml, Variables.xml and SkinSettings.xml')
 
 
 if __name__ == '__main__':

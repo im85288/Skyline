@@ -12750,15 +12750,45 @@
         <value condition="!Skin.HasSetting(SkylineHideDVProfile) + String.IsEqual(Window(Home).Property(silokodi.playing.badge3),DOLBY VISION) + !String.IsEmpty(Window(Home).Property(silokodi.playing.dv))">$INFO[Window(Home).Property(silokodi.playing.badge3)] $INFO[Window(Home).Property(silokodi.playing.dv)]</value>
         <value>$INFO[Window(Home).Property(silokodi.playing.badge3)]</value>
     </variable>
-    <variable name="SiloShowcaseStill">
-        <value condition="PVR.IsPlayingEpgTag">$INFO[Player.Icon]</value>
-        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(Player.Art(thumb))">$INFO[Player.Art(thumb)]</value>
-        <value>$INFO[Player.Art(fanart)]</value>
-    </variable>
     <variable name="SiloShowcaseLine">
         <value condition="PVR.IsPlayingEpgTag">Catch up$INFO[VideoPlayer.ChannelName, · ,]$INFO[VideoPlayer.StartTime, · ,]$INFO[VideoPlayer.EndTime, – ,]</value>
         <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.Season,S,]$INFO[VideoPlayer.Episode, E,]$INFO[VideoPlayer.Title, · ,]</value>
         <value>$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Genre, · ,]</value>
+    </variable>
+    <variable name="SiloPauseLine">
+        <value condition="PVR.IsPlayingEpgTag | !String.IsEmpty(VideoPlayer.TVShowTitle)">$VAR[SiloShowcaseLine]</value>
+        <value>$INFO[VideoPlayer.Genre]</value>
+    </variable>
+    <variable name="SiloPauseTint">
+        <value condition="!String.IsEmpty(Window(Home).Property(silokodi.playing.tint))">$INFO[Window(Home).Property(silokodi.playing.tint)]</value>
+        <value>FF0D0F12</value>
+    </variable>
+    <variable name="SiloPlayerLeft">
+        <value condition="Integer.IsGreater(Player.TimeRemaining(h),0)">$INFO[Player.TimeRemaining(h:mm:ss)]</value>
+        <value condition="!String.IsEmpty(Player.TimeRemaining)">$INFO[Player.TimeRemaining(mm:ss)]</value>
+    </variable>
+    <variable name="SiloPlayerLanding">
+        <value condition="!String.IsEmpty(Player.SeekNumeric)">$INFO[Player.SeekNumeric]</value>
+        <value condition="Integer.IsGreater(Player.SeekTime(h),0)">$INFO[Player.SeekTime(h:mm:ss)]</value>
+        <value condition="!String.IsEmpty(Player.SeekTime)">$INFO[Player.SeekTime(mm:ss)]</value>
+    </variable>
+    <variable name="SiloPlayerSkip">
+        <value condition="Player.Seeking + !String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,00:10)">+10 s</value>
+        <value condition="Player.Seeking + String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,00:10)">−10 s</value>
+        <value condition="Player.Seeking + !String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,00:30)">+30 s</value>
+        <value condition="Player.Seeking + String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,00:30)">−30 s</value>
+        <value condition="Player.Seeking + !String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,01:00)">+1 min</value>
+        <value condition="Player.Seeking + String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,01:00)">−1 min</value>
+        <value condition="Player.Seeking + !String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,03:00)">+3 min</value>
+        <value condition="Player.Seeking + String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,03:00)">−3 min</value>
+        <value condition="Player.Seeking + !String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,05:00)">+5 min</value>
+        <value condition="Player.Seeking + String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,05:00)">−5 min</value>
+        <value condition="Player.Seeking + !String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,10:00)">+10 min</value>
+        <value condition="Player.Seeking + String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,10:00)">−10 min</value>
+        <value condition="Player.Seeking + !String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,30:00)">+30 min</value>
+        <value condition="Player.Seeking + String.StartsWith(Player.SeekStepSize,-) + String.EndsWith(Player.SeekStepSize,30:00)">−30 min</value>
+        <value condition="Player.Seeking">$INFO[Player.SeekStepSize]</value>
+        <value>$INFO[Player.SeekOffset]</value>
     </variable>
     <variable name="SiloShowcaseName">
         <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]</value>
@@ -12862,10 +12892,11 @@
         <value condition="Integer.IsGreater(VideoPlayer.Duration(m),0)">$INFO[VideoPlayer.Duration(m)] min</value>
     </variable>
     <variable name="SiloShowcaseFacts">
-        <value condition="PVR.IsPlayingEpgTag">Catch up$INFO[VideoPlayer.ChannelName, · ,]$INFO[VideoPlayer.StartTime, · ,]$INFO[VideoPlayer.EndTime, – ,]$VAR[SiloPlayerLength, · ,]</value>
+        <value condition="PVR.IsPlayingEpgTag">$VAR[SiloPlayerLength]</value>
         <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(Window(Home).Property(silokodi.playing.air_date))">$INFO[Window(Home).Property(silokodi.playing.air_date)]$VAR[SiloPlayerLength, · ,]</value>
-        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[Player.Art(siloaired)]$VAR[SiloPlayerLength, · ,]</value>
-        <value>$INFO[VideoPlayer.Year]$VAR[SiloPlayerLength, · ,]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(Player.Art(siloaired))">$INFO[Player.Art(siloaired)]$VAR[SiloPlayerLength, · ,]</value>
+        <value condition="String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(VideoPlayer.Year)">$INFO[VideoPlayer.Year]$VAR[SiloPlayerLength, · ,]</value>
+        <value>$VAR[SiloPlayerLength]</value>
     </variable>
     <variable name="SiloOSDPlayIcon">
         <value condition="Player.Playing">silo/osd_pause.png</value>
@@ -12904,7 +12935,7 @@
         <value condition="Control.HasFocus(70053)">Cast</value>
         <value condition="Control.HasFocus(70050) + !String.IsEmpty(Window(Home).Property(silokodi.playing.next_label))">Next episode  ·  $INFO[Window(Home).Property(silokodi.playing.next_label)]</value>
         <value condition="Control.HasFocus(70050)">Next episode</value>
-        <value condition="Control.HasFocus(70046)">Subtitles</value>
+        <value condition="Control.HasFocus(70046)">Audio and subtitles</value>
         <value condition="Control.HasFocus(70052) + String.IsEqual(Window(Home).Property(plugin.video.youtube.live),1)">Live chat</value>
         <value condition="Control.HasFocus(70052)">Comments</value>
         <value condition="Control.HasFocus(70066) + String.IsEqual(Window(Home).Property(plugin.video.youtube.like_status),LIKE)">Liked  ·  press again to remove</value>
@@ -12919,6 +12950,8 @@
         <value condition="Control.HasFocus(70047)">3D</value>
     </variable>
     <expression name="SiloPauseScreen">!Skin.HasSetting(SkylineSiloOSD) + $EXP[SiloVideoPlayer] + Player.Paused + !Window.IsActive(videoosd) + [System.IdleTime(10) | !String.IsEmpty(Window(Home).Property(silo.pause.clear))]</expression>
+    <expression name="SiloPlayerFull">[Window.IsVisible(videoosd) | Player.Paused | $EXP[SiloShowInfo] | Window.IsActive(fullscreeninfo) | Player.ShowTime | Window.IsActive(playerprocessinfo)]</expression>
+    <expression name="SiloPlayerMoving">[[Player.Seeking | Player.HasPerformedSeek(2) | Player.HasPerformedSeek(3) + !$EXP[SiloPlayerFull]] | [Player.Forwarding | Player.Rewinding] | !String.IsEmpty(Player.SeekNumeric)]</expression>
     <expression name="SiloShowInfo">[Player.ShowInfo + !PVR.IsPlayingEpgTag]</expression>
     
     <variable name="SkylinePlayerStyle">

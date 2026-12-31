@@ -327,13 +327,18 @@ def switches(width=112, height=56):
     write_png('switch_off.png', width, height, off)
 
 
+# A gradient stretched across the screen is at least this wide: Kodi pads a texture's width to a multiple of 16 with
+# clear pixels, so a 4 px one faded out over the last eighth of the screen (seen over a white picture).
+STRETCHED_W = 16
+
+
 def scrim(height=256):
     """Vertical black scrim, opaque at the bottom, for text over artwork."""
-    write_png('scrim_bottom.png', 4, height, lambda x, y: smoothstep(y / float(height)) * 0.9, rgb=(0, 0, 0))
+    write_png('scrim_bottom.png', STRETCHED_W, height, lambda x, y: smoothstep(y / float(height)) * 0.9, rgb=(0, 0, 0))
     # The same in white, for a colour of the skin's choosing (colordiffuse
     # multiplies: a black texture stays black): the OK screen's, in the
     # playing programme's tint (build_tv.py SiloLiveTint).
-    write_png('scrim_bottom_white.png', 4, height, lambda x, y: smoothstep(y / float(height)) * 0.9, rgb=(255, 255, 255))
+    write_png('scrim_bottom_white.png', STRETCHED_W, height, lambda x, y: smoothstep(y / float(height)) * 0.9, rgb=(255, 255, 255))
     # The Live TV quick guide's edge: solid at the left fading to clear (white, so colordiffuse colours it).
     write_png('scrim_side.png', height, 4, lambda x, y: 1 - smoothstep(x / float(height)))
 
@@ -358,6 +363,15 @@ def sports_stripes(name='sports_stripes.png', width=480, height=270, stripe=20, 
     assert all(int(alpha_at(x + 0.5, y + 0.5) * 255 + 0.5) == 0
                for x in list(range(left + 1)) + list(range(right - 1, width)) for y in range(height)), 'stripes cut'
     write_png(name, right - left, height, lambda x, y: alpha_at(x + left, y))
+
+
+def corner_shade(size=256):
+    """More darkness in one corner of a playing picture, the bottom left (flipped for the others), for the text there
+    over a white scene: the rest of the picture stays bright (build_showcase.py)."""
+    def alpha(x, y):
+        x, y = x / size, 1 - y / size
+        return 0.9 * smoothstep(1 - (x * x + y * y) ** 0.5)
+    write_png('corner_shade.png', size, size, alpha, rgb=(0, 0, 0))
 
 
 def card_scrim(height=256):
@@ -646,6 +660,7 @@ if __name__ == '__main__':
     pills()
     switches()
     scrim()
+    corner_shade()
     # Cast photos: a round mask.
     card_mask('person_mask.png', 172, 172, 86)
     # A YouTube channel's round picture in a row (216 px; build_youtube.py): its focus ring, 6 px outside it.

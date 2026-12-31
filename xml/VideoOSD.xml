@@ -3,6 +3,7 @@
 	<onload condition="!Player.PauseEnabled">SetFocus(603)</onload>
 	<onunload>ClearProperty(silo.osd.episodes,home)</onunload>
 	<onunload>ClearProperty(silo.osd.cast,home)</onunload>
+	<onunload>ClearProperty(silo.osd.tracks,home)</onunload>
 	<defaultcontrol always="true">602</defaultcontrol>
 	<depth>DepthOSD</depth>
 	<controls>
@@ -18,7 +19,10 @@
 		</control>
 		<include condition="Skin.HasSetting(touchmode)">TouchBackOSDButton</include>
 		<control type="group">
-			<include>Animation_BottomSlide</include>
+			<!-- Showcase: the play button comes in with the bar, the named buttons last (201, 203). -->
+			<include content="Animation_BottomSlideWhen">
+				<param name="when" value="!$EXP[ShowcaseOSD]" />
+			</include>
 			<bottom>0</bottom>
 			<height>180</height>
 			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(1110) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(osdcmssettings) | Window.IsVisible(PVROSDChannels) | Window.IsVisible(pvrchannelguide)]</visible>
@@ -36,10 +40,12 @@
 				<visible>!$EXP[SiloVideoPlayer]</visible>
 			</control>
 			<control type="group" id="200">
-				<include>Animation_BottomSlide</include>
-				<!-- Under the Episodes or Cast strip: gone from sight, there to go back to. -->
-				<animation effect="fade" start="100" end="0" time="150" condition="!String.IsEmpty(Window(Home).Property(silo.osd.episodes)) | !String.IsEmpty(Window(Home).Property(silo.osd.cast))">Conditional</animation>
+				<!-- Under the Episodes, Cast or tracks strip: up and gone from sight, there to go back to. -->
+				<animation effect="fade" start="100" end="0" time="150" condition="!String.IsEmpty(Window(Home).Property(silo.osd.episodes)) | !String.IsEmpty(Window(Home).Property(silo.osd.cast)) | !String.IsEmpty(Window(Home).Property(silo.osd.tracks))">Conditional</animation>
+				<animation effect="slide" end="0,-50" time="180" tween="cubic" easing="out" condition="!String.IsEmpty(Window(Home).Property(silo.osd.episodes)) | !String.IsEmpty(Window(Home).Property(silo.osd.cast)) | !String.IsEmpty(Window(Home).Property(silo.osd.tracks))">Conditional</animation>
 				<control type="grouplist" id="201">
+					<animation type="WindowOpen" reversible="false" condition="$EXP[ShowcaseOSD]"><effect type="fade" start="0" end="100" time="180" delay="0" /><effect type="slide" start="0,34" end="0,0" time="300" delay="0" tween="cubic" easing="out" /></animation>
+					<animation type="WindowClose" reversible="false" condition="$EXP[ShowcaseOSD]"><effect type="fade" start="100" end="0" time="160" /><effect type="slide" start="0,0" end="0,20" time="160" tween="cubic" easing="out" /></animation>
 					<left>20</left>
 					<top>90</top>
 					<animation effect="slide" end="76,-40" time="0" condition="$EXP[SiloVideoPlayer]">Conditional</animation>
@@ -381,7 +387,11 @@
 						<include content="OSDButton">
 							<param name="texture" value="silo/osd_subtitles.png"/>
 						</include>
-						<onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+						<onclick condition="!$EXP[SiloVideoPlayer]">ActivateWindow(osdsubtitlesettings)</onclick>
+						<onclick condition="$EXP[SiloVideoPlayer]">NotifyAll(silokodi,tracks.refresh)</onclick>
+						<onclick condition="$EXP[SiloVideoPlayer]">SetProperty(silo.osd.tracks,1,home)</onclick>
+						<onclick condition="$EXP[SiloVideoPlayer] + String.IsEmpty(Window(Home).Property(silo.tracks.sub.row))">SetFocus(7121)</onclick>
+						<onclick condition="$EXP[SiloVideoPlayer] + !String.IsEmpty(Window(Home).Property(silo.tracks.sub.row))">SetFocus(7121,$INFO[Window(Home).Property(silo.tracks.sub.row)],absolute)</onclick>
 						<visible>!VideoPlayer.Content(LiveTV) | VideoPlayer.HasSubtitles</visible>
 					</control>
 					<!-- A YouTube video's comments (and related videos, live chat): the YouTube
@@ -459,6 +469,8 @@
 				<!-- Silo Skyline, Showcase: the buttons named in pills under the bar,
 				     as Netflix's; no Close, since Back stops the video. -->
 				<control type="grouplist" id="203">
+					<animation type="WindowOpen" reversible="false" condition="$EXP[ShowcaseOSD]"><effect type="fade" start="0" end="100" time="200" delay="110" /><effect type="slide" start="0,40" end="0,0" time="320" delay="110" tween="cubic" easing="out" /></animation>
+					<animation type="WindowClose" reversible="false" condition="$EXP[ShowcaseOSD]"><effect type="fade" start="100" end="0" time="160" /><effect type="slide" start="0,0" end="0,20" time="160" tween="cubic" easing="out" /></animation>
 					<left>96</left>
 					<top>62</top>
 					<width>1728</width>
@@ -471,6 +483,7 @@
 					<onright>noop</onright>
 					<visible>$EXP[ShowcaseOSD]</visible>
 					<control type="radiobutton" id="70061">
+						<animation effect="zoom" start="93" end="100" time="300" tween="back" easing="out" center="auto" reversible="false">Focus</animation>
 						<width>220</width><height>60</height>
 						<label>Episodes</label>
 						<font>silo_card_title</font>
@@ -494,6 +507,7 @@
 						<visible>$EXP[ShowcaseOSD] + !String.IsEmpty(Window(Home).Property(silokodi.playing.season_path))</visible>
 					</control>
 					<control type="radiobutton" id="70062">
+						<animation effect="zoom" start="93" end="100" time="300" tween="back" easing="out" center="auto" reversible="false">Focus</animation>
 						<width>280</width><height>60</height>
 						<label>Next episode</label>
 						<font>silo_card_title</font>
@@ -516,13 +530,14 @@
 						<visible>$EXP[ShowcaseOSD] + [$EXP[QueueHasNext] | !String.IsEmpty(Window(Home).Property(silokodi.playing.next))]</visible>
 					</control>
 					<control type="radiobutton" id="70063">
-						<width>230</width><height>60</height>
-						<label>Subtitles</label>
+						<animation effect="zoom" start="93" end="100" time="300" tween="back" easing="out" center="auto" reversible="false">Focus</animation>
+						<width>332</width><height>60</height>
+						<label>Audio &amp; subtitles</label>
 						<font>silo_card_title</font>
 						<textcolor>FFEDEDED</textcolor>
 						<focusedcolor>SkylineFocusText</focusedcolor>
 						<textoffsetx>72</textoffsetx>
-						<textwidth>142</textwidth>
+						<textwidth>244</textwidth>
 						<aligny>center</aligny>
 						<texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
 						<texturenofocus border="30" colordiffuse="26FFFFFF">silo/pill.png</texturenofocus>
@@ -533,12 +548,16 @@
 						<radioposx>14</radioposx><radioposy>2</radioposy>
 						<radiowidth>56</radiowidth><radioheight>56</radioheight>
 						<pulseonselect>false</pulseonselect>
-						<onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+						<onclick>NotifyAll(silokodi,tracks.refresh)</onclick>
+						<onclick>SetProperty(silo.osd.tracks,1,home)</onclick>
+						<onclick condition="String.IsEmpty(Window(Home).Property(silo.tracks.sub.row))">SetFocus(7121)</onclick>
+						<onclick condition="!String.IsEmpty(Window(Home).Property(silo.tracks.sub.row))">SetFocus(7121,$INFO[Window(Home).Property(silo.tracks.sub.row)],absolute)</onclick>
 						<visible>$EXP[ShowcaseOSD]</visible>
 					</control>
 					<!-- Cast: who's in it, over the buttons (KodiConnectForSilo's
 					     silokodi.playing.cast_file; an episode's is its show's). -->
 					<control type="radiobutton" id="70060">
+						<animation effect="zoom" start="93" end="100" time="300" tween="back" easing="out" center="auto" reversible="false">Focus</animation>
 						<width>164</width><height>60</height>
 						<label>Cast</label>
 						<font>silo_card_title</font>
@@ -563,6 +582,7 @@
 					</control>
 					<!-- A YouTube video's comments, or a live stream's chat (the YouTube add-on's overlay), as 70052. -->
 					<control type="radiobutton" id="70065">
+						<animation effect="zoom" start="93" end="100" time="300" tween="back" easing="out" center="auto" reversible="false">Focus</animation>
 						<width>250</width><height>60</height>
 						<label>$VAR[SiloOSDYouTubeTalk]</label>
 						<font>silo_card_title</font>
@@ -587,6 +607,7 @@
 					</control>
 					<!-- Like and Dislike (YouTube), as 70066 and 70067. -->
 					<control type="radiobutton" id="70068">
+						<animation effect="zoom" start="93" end="100" time="300" tween="back" easing="out" center="auto" reversible="false">Focus</animation>
 						<width>170</width><height>60</height>
 						<label>Like</label>
 						<font>silo_card_title</font>
@@ -609,6 +630,7 @@
 						<visible>$EXP[ShowcaseOSD] + !String.IsEmpty(Window(Home).Property(plugin.video.youtube.like_status))</visible>
 					</control>
 					<control type="radiobutton" id="70069">
+						<animation effect="zoom" start="93" end="100" time="300" tween="back" easing="out" center="auto" reversible="false">Focus</animation>
 						<width>210</width><height>60</height>
 						<label>Dislike</label>
 						<font>silo_card_title</font>
@@ -633,6 +655,7 @@
 					<!-- The round row's disc menu, teletext and 3D (804, 70045, 70047), which would
 					     sit over the end time. Its playlist isn't here: Episodes and Next episode are. -->
 					<control type="radiobutton" id="70071">
+						<animation effect="zoom" start="93" end="100" time="300" tween="back" easing="out" center="auto" reversible="false">Focus</animation>
 						<width>243</width><height>60</height>
 						<label>Disc menu</label>
 						<font>silo_card_title</font>
@@ -654,6 +677,7 @@
 						<visible>$EXP[ShowcaseOSD] + VideoPlayer.HasMenu</visible>
 					</control>
 					<control type="radiobutton" id="70072">
+						<animation effect="zoom" start="93" end="100" time="300" tween="back" easing="out" center="auto" reversible="false">Focus</animation>
 						<width>220</width><height>60</height>
 						<label>Teletext</label>
 						<font>silo_card_title</font>
@@ -676,6 +700,7 @@
 						<visible>$EXP[ShowcaseOSD] + VideoPlayer.HasTeletext</visible>
 					</control>
 					<control type="radiobutton" id="70073">
+						<animation effect="zoom" start="93" end="100" time="300" tween="back" easing="out" center="auto" reversible="false">Focus</animation>
 						<width>138</width><height>60</height>
 						<label>3D</label>
 						<font>silo_card_title</font>
@@ -699,6 +724,7 @@
 						<visible>$EXP[ShowcaseOSD] + VideoPlayer.IsStereoscopic</visible>
 					</control>
 					<control type="radiobutton" id="70064">
+						<animation effect="zoom" start="93" end="100" time="300" tween="back" easing="out" center="auto" reversible="false">Focus</animation>
 						<width>210</width><height>60</height>
 						<label>Options</label>
 						<font>silo_card_title</font>
@@ -823,22 +849,506 @@
 			<label>$VAR[SiloOSDRightName]</label>
 			<visible>$EXP[SiloVideoPlayer] + [Control.HasFocus(70051) | Control.HasFocus(70053) | Control.HasFocus(70050) | Control.HasFocus(70046) | Control.HasFocus(70052) | Control.HasFocus(70066) | Control.HasFocus(70067) | Control.HasFocus(70048) | Control.HasFocus(70049) | Control.HasFocus(804) | Control.HasFocus(70042) | Control.HasFocus(70045) | Control.HasFocus(70047)]</visible>
 		</control>
+		<!-- Silo Skyline tracks panel (tools/build_showcase.py) -->
+		<control type="group">
+			<visible>$EXP[SiloVideoPlayer] + !String.IsEmpty(Window(Home).Property(silo.osd.tracks))</visible>
+			<include>PlayerStrip</include>
+			<control type="label">
+				<left>96</left><top>560</top><width>800</width><height>50</height>
+				<font>silo_row</font>
+				<textcolor>FFEDEDED</textcolor>
+				<label>Audio</label>
+			</control>
+			<control type="list" id="7120">
+				<left>86</left><top>624</top><width>800</width><height>392</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<onleft>noop</onleft>
+				<onright>7121</onright>
+				<onup>noop</onup>
+				<ondown>ClearProperty(silo.osd.tracks,home)</ondown>
+				<ondown condition="!$EXP[ShowcaseOSD]">70046</ondown>
+				<ondown condition="$EXP[ShowcaseOSD]">70063</ondown>
+				<onback>ClearProperty(silo.osd.tracks,home)</onback>
+				<onback condition="!$EXP[ShowcaseOSD]">70046</onback>
+				<onback condition="$EXP[ShowcaseOSD]">70063</onback>
+				<itemlayout width="800" height="56">
+						<control type="image">
+							<left>22</left><top>14</top><width>28</width><height>28</height>
+							<texture colordiffuse="FFEDEDED">OverlayWatched.png</texture>
+							<visible>String.IsEqual(ListItem.Property(place),Window(Home).Property(silo.tracks.audio.place))</visible>
+						</control>
+						<control type="label">
+							<left>64</left><width>250</width><height>56</height>
+							<aligny>center</aligny>
+							<font>silo_card_title</font>
+							<textcolor>FFEDEDED</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>324</left><width>448</width><height>56</height>
+							<align>right</align><aligny>center</aligny>
+							<font>silo_detail</font>
+							<textcolor>99EDEDED</textcolor>
+							<label>$INFO[ListItem.Label2]</label>
+						</control>
+				</itemlayout>
+				<focusedlayout width="800" height="56">
+						<control type="image">
+							<width>800</width><height>56</height>
+							<texture border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texture>
+							<visible>Control.HasFocus(7120)</visible>
+						</control>
+						<control type="image">
+							<left>22</left><top>14</top><width>28</width><height>28</height>
+							<texture colordiffuse="SkylineFocusText">OverlayWatched.png</texture>
+							<visible>String.IsEqual(ListItem.Property(place),Window(Home).Property(silo.tracks.audio.place)) + Control.HasFocus(7120)</visible>
+						</control>
+						<control type="label">
+							<left>64</left><width>250</width><height>56</height>
+							<aligny>center</aligny>
+							<font>silo_card_title</font>
+							<textcolor>SkylineFocusText</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>Control.HasFocus(7120)</visible>
+						</control>
+						<control type="label">
+							<left>324</left><width>448</width><height>56</height>
+							<align>right</align><aligny>center</aligny>
+							<font>silo_detail</font>
+							<textcolor>SkylineFocusTextDim</textcolor>
+							<label>$INFO[ListItem.Label2]</label>
+							<visible>Control.HasFocus(7120)</visible>
+						</control>
+						<control type="image">
+							<left>22</left><top>14</top><width>28</width><height>28</height>
+							<texture colordiffuse="FFEDEDED">OverlayWatched.png</texture>
+							<visible>String.IsEqual(ListItem.Property(place),Window(Home).Property(silo.tracks.audio.place)) + !Control.HasFocus(7120)</visible>
+						</control>
+						<control type="label">
+							<left>64</left><width>250</width><height>56</height>
+							<aligny>center</aligny>
+							<font>silo_card_title</font>
+							<textcolor>FFEDEDED</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>!Control.HasFocus(7120)</visible>
+						</control>
+						<control type="label">
+							<left>324</left><width>448</width><height>56</height>
+							<align>right</align><aligny>center</aligny>
+							<font>silo_detail</font>
+							<textcolor>99EDEDED</textcolor>
+							<label>$INFO[ListItem.Label2]</label>
+							<visible>!Control.HasFocus(7120)</visible>
+						</control>
+				</focusedlayout>
+				<content>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.audio.1.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.audio.1.detail)]</label2>
+						<property name="place">row0</property>
+						<onclick>NotifyAll(silokodi,tracks.audio.$INFO[Window(Home).Property(silo.tracks.audio.1.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.audio.1.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.audio.2.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.audio.2.detail)]</label2>
+						<property name="place">row1</property>
+						<onclick>NotifyAll(silokodi,tracks.audio.$INFO[Window(Home).Property(silo.tracks.audio.2.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.audio.2.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.audio.3.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.audio.3.detail)]</label2>
+						<property name="place">row2</property>
+						<onclick>NotifyAll(silokodi,tracks.audio.$INFO[Window(Home).Property(silo.tracks.audio.3.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.audio.3.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.audio.4.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.audio.4.detail)]</label2>
+						<property name="place">row3</property>
+						<onclick>NotifyAll(silokodi,tracks.audio.$INFO[Window(Home).Property(silo.tracks.audio.4.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.audio.4.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.audio.5.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.audio.5.detail)]</label2>
+						<property name="place">row4</property>
+						<onclick>NotifyAll(silokodi,tracks.audio.$INFO[Window(Home).Property(silo.tracks.audio.5.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.audio.5.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.audio.6.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.audio.6.detail)]</label2>
+						<property name="place">row5</property>
+						<onclick>NotifyAll(silokodi,tracks.audio.$INFO[Window(Home).Property(silo.tracks.audio.6.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.audio.6.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.audio.7.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.audio.7.detail)]</label2>
+						<property name="place">row6</property>
+						<onclick>NotifyAll(silokodi,tracks.audio.$INFO[Window(Home).Property(silo.tracks.audio.7.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.audio.7.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.audio.8.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.audio.8.detail)]</label2>
+						<property name="place">row7</property>
+						<onclick>NotifyAll(silokodi,tracks.audio.$INFO[Window(Home).Property(silo.tracks.audio.8.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.audio.8.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.audio.9.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.audio.9.detail)]</label2>
+						<property name="place">row8</property>
+						<onclick>NotifyAll(silokodi,tracks.audio.$INFO[Window(Home).Property(silo.tracks.audio.9.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.audio.9.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.audio.10.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.audio.10.detail)]</label2>
+						<property name="place">row9</property>
+						<onclick>NotifyAll(silokodi,tracks.audio.$INFO[Window(Home).Property(silo.tracks.audio.10.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.audio.10.label))</visible>
+					</item>
+					<item>
+						<label>Audio settings</label>
+						<label2></label2>
+						<property name="place">row99</property>
+						<onclick>ClearProperty(silo.osd.tracks,home)</onclick>
+						<onclick condition="!$EXP[ShowcaseOSD]">SetFocus(70046)</onclick>
+						<onclick condition="$EXP[ShowcaseOSD]">SetFocus(70063)</onclick>
+						<onclick>ActivateWindow(osdaudiosettings)</onclick>
+					</item>
+				</content>
+			</control>
+			<control type="label">
+				<left>956</left><top>560</top><width>800</width><height>50</height>
+				<font>silo_row</font>
+				<textcolor>FFEDEDED</textcolor>
+				<label>Subtitles</label>
+			</control>
+			<control type="list" id="7121">
+				<left>946</left><top>624</top><width>800</width><height>392</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<onleft>7120</onleft>
+				<onright>noop</onright>
+				<onup>noop</onup>
+				<ondown>ClearProperty(silo.osd.tracks,home)</ondown>
+				<ondown condition="!$EXP[ShowcaseOSD]">70046</ondown>
+				<ondown condition="$EXP[ShowcaseOSD]">70063</ondown>
+				<onback>ClearProperty(silo.osd.tracks,home)</onback>
+				<onback condition="!$EXP[ShowcaseOSD]">70046</onback>
+				<onback condition="$EXP[ShowcaseOSD]">70063</onback>
+				<itemlayout width="800" height="56">
+						<control type="image">
+							<left>22</left><top>14</top><width>28</width><height>28</height>
+							<texture colordiffuse="FFEDEDED">OverlayWatched.png</texture>
+							<visible>String.IsEqual(ListItem.Property(place),Window(Home).Property(silo.tracks.sub.place))</visible>
+						</control>
+						<control type="label">
+							<left>64</left><width>250</width><height>56</height>
+							<aligny>center</aligny>
+							<font>silo_card_title</font>
+							<textcolor>FFEDEDED</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>324</left><width>448</width><height>56</height>
+							<align>right</align><aligny>center</aligny>
+							<font>silo_detail</font>
+							<textcolor>99EDEDED</textcolor>
+							<label>$INFO[ListItem.Label2]</label>
+						</control>
+				</itemlayout>
+				<focusedlayout width="800" height="56">
+						<control type="image">
+							<width>800</width><height>56</height>
+							<texture border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texture>
+							<visible>Control.HasFocus(7121)</visible>
+						</control>
+						<control type="image">
+							<left>22</left><top>14</top><width>28</width><height>28</height>
+							<texture colordiffuse="SkylineFocusText">OverlayWatched.png</texture>
+							<visible>String.IsEqual(ListItem.Property(place),Window(Home).Property(silo.tracks.sub.place)) + Control.HasFocus(7121)</visible>
+						</control>
+						<control type="label">
+							<left>64</left><width>250</width><height>56</height>
+							<aligny>center</aligny>
+							<font>silo_card_title</font>
+							<textcolor>SkylineFocusText</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>Control.HasFocus(7121)</visible>
+						</control>
+						<control type="label">
+							<left>324</left><width>448</width><height>56</height>
+							<align>right</align><aligny>center</aligny>
+							<font>silo_detail</font>
+							<textcolor>SkylineFocusTextDim</textcolor>
+							<label>$INFO[ListItem.Label2]</label>
+							<visible>Control.HasFocus(7121)</visible>
+						</control>
+						<control type="image">
+							<left>22</left><top>14</top><width>28</width><height>28</height>
+							<texture colordiffuse="FFEDEDED">OverlayWatched.png</texture>
+							<visible>String.IsEqual(ListItem.Property(place),Window(Home).Property(silo.tracks.sub.place)) + !Control.HasFocus(7121)</visible>
+						</control>
+						<control type="label">
+							<left>64</left><width>250</width><height>56</height>
+							<aligny>center</aligny>
+							<font>silo_card_title</font>
+							<textcolor>FFEDEDED</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>!Control.HasFocus(7121)</visible>
+						</control>
+						<control type="label">
+							<left>324</left><width>448</width><height>56</height>
+							<align>right</align><aligny>center</aligny>
+							<font>silo_detail</font>
+							<textcolor>99EDEDED</textcolor>
+							<label>$INFO[ListItem.Label2]</label>
+							<visible>!Control.HasFocus(7121)</visible>
+						</control>
+				</focusedlayout>
+				<content>
+					<item>
+						<label>Off</label>
+						<label2></label2>
+						<property name="place">row0</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.off)</onclick>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.1.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.1.detail)]</label2>
+						<property name="place">row1</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.1.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.1.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.2.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.2.detail)]</label2>
+						<property name="place">row2</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.2.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.2.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.3.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.3.detail)]</label2>
+						<property name="place">row3</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.3.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.3.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.4.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.4.detail)]</label2>
+						<property name="place">row4</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.4.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.4.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.5.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.5.detail)]</label2>
+						<property name="place">row5</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.5.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.5.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.6.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.6.detail)]</label2>
+						<property name="place">row6</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.6.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.6.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.7.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.7.detail)]</label2>
+						<property name="place">row7</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.7.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.7.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.8.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.8.detail)]</label2>
+						<property name="place">row8</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.8.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.8.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.9.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.9.detail)]</label2>
+						<property name="place">row9</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.9.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.9.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.10.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.10.detail)]</label2>
+						<property name="place">row10</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.10.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.10.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.11.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.11.detail)]</label2>
+						<property name="place">row11</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.11.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.11.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.12.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.12.detail)]</label2>
+						<property name="place">row12</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.12.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.12.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.13.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.13.detail)]</label2>
+						<property name="place">row13</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.13.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.13.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.14.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.14.detail)]</label2>
+						<property name="place">row14</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.14.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.14.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.15.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.15.detail)]</label2>
+						<property name="place">row15</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.15.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.15.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.16.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.16.detail)]</label2>
+						<property name="place">row16</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.16.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.16.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.17.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.17.detail)]</label2>
+						<property name="place">row17</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.17.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.17.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.18.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.18.detail)]</label2>
+						<property name="place">row18</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.18.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.18.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.19.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.19.detail)]</label2>
+						<property name="place">row19</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.19.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.19.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.20.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.20.detail)]</label2>
+						<property name="place">row20</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.20.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.20.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.21.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.21.detail)]</label2>
+						<property name="place">row21</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.21.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.21.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.22.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.22.detail)]</label2>
+						<property name="place">row22</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.22.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.22.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.23.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.23.detail)]</label2>
+						<property name="place">row23</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.23.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.23.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.24.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.24.detail)]</label2>
+						<property name="place">row24</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.24.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.24.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.25.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.25.detail)]</label2>
+						<property name="place">row25</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.25.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.25.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.26.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.26.detail)]</label2>
+						<property name="place">row26</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.26.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.26.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.27.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.27.detail)]</label2>
+						<property name="place">row27</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.27.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.27.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.28.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.28.detail)]</label2>
+						<property name="place">row28</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.28.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.28.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.29.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.29.detail)]</label2>
+						<property name="place">row29</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.29.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.29.label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(silo.tracks.sub.30.label)]</label>
+						<label2>$INFO[Window(Home).Property(silo.tracks.sub.30.detail)]</label2>
+						<property name="place">row30</property>
+						<onclick>NotifyAll(silokodi,tracks.sub.$INFO[Window(Home).Property(silo.tracks.sub.30.index)])</onclick>
+						<visible>!String.IsEmpty(Window(Home).Property(silo.tracks.sub.30.label))</visible>
+					</item>
+					<item>
+						<label>Subtitle settings</label>
+						<label2></label2>
+						<property name="place">row99</property>
+						<onclick>ClearProperty(silo.osd.tracks,home)</onclick>
+						<onclick condition="!$EXP[ShowcaseOSD]">SetFocus(70046)</onclick>
+						<onclick condition="$EXP[ShowcaseOSD]">SetFocus(70063)</onclick>
+						<onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+					</item>
+				</content>
+			</control>
+		</control>
+		<!-- end Silo Skyline tracks panel -->
 		<!-- Silo Skyline: Episodes, the playing season over the buttons; OK plays
 		     one, Down or Back goes back to the buttons. Its list loads only
 		     while it shows. -->
 		<control type="group">
 			<visible>$EXP[SiloVideoPlayer] + !String.IsEmpty(Window(Home).Property(silo.osd.episodes))</visible>
-			<animation effect="fade" start="0" end="100" time="200">Visible</animation>
-			<animation effect="slide" start="0,60" end="0,0" time="200" tween="cubic" easing="out">Visible</animation>
-			<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
-			<control type="image">
-				<left>0</left><top>420</top><width>1920</width><height>660</height>
-				<texture>silo/scrim_bottom.png</texture>
-			</control>
-			<control type="image">
-				<left>0</left><top>600</top><width>1920</width><height>480</height>
-				<texture>silo/scrim_bottom.png</texture>
-			</control>
+			<include>PlayerStrip</include>
 			<control type="label">
 				<left>96</left><top>560</top><width>1200</width><height>50</height>
 				<font>silo_row</font>
@@ -855,8 +1365,9 @@
 				<ondown condition="!$EXP[ShowcaseOSD]">SetFocus(70051)</ondown>
 				<ondown condition="$EXP[ShowcaseOSD]">SetFocus(70061)</ondown>
 				<onback>ClearProperty(silo.osd.episodes,home)</onback>
-				<onback condition="!$EXP[ShowcaseOSD]">SetFocus(70051)</onback>
-				<onback condition="$EXP[ShowcaseOSD]">SetFocus(70061)</onback>
+				<!-- A control's number, not SetFocus: with commands alone Kodi closes the window as well. -->
+				<onback condition="!$EXP[ShowcaseOSD]">70051</onback>
+				<onback condition="$EXP[ShowcaseOSD]">70061</onback>
 				<onup>noop</onup>
 				<onclick>ClearProperty(silo.osd.episodes,home)</onclick>
 				<onclick condition="!ListItem.IsPlaying">PlayMedia($INFO[ListItem.FileNameAndPath])</onclick>
@@ -995,20 +1506,10 @@
 		</control>
 		<!-- Silo Skyline: Cast, who's in it over the buttons, and what else of yours the
 		     highlighted one is in (named beside the heading). OK opens their
-		     page (window 1195), the film waiting; Down goes back to the buttons, Back to the film. -->
+		     page (window 1195), the film waiting; Down or Back goes back to the buttons. -->
 		<control type="group">
 			<visible>$EXP[SiloVideoPlayer] + !String.IsEmpty(Window(Home).Property(silo.osd.cast))</visible>
-			<animation effect="fade" start="0" end="100" time="200">Visible</animation>
-			<animation effect="slide" start="0,60" end="0,0" time="200" tween="cubic" easing="out">Visible</animation>
-			<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
-			<control type="image">
-				<left>0</left><top>420</top><width>1920</width><height>660</height>
-				<texture>silo/scrim_bottom.png</texture>
-			</control>
-			<control type="image">
-				<left>0</left><top>600</top><width>1920</width><height>480</height>
-				<texture>silo/scrim_bottom.png</texture>
-			</control>
+			<include>PlayerStrip</include>
 			<control type="label">
 				<left>96</left><top>560</top><width>200</width><height>50</height>
 				<font>silo_row</font>
@@ -1029,6 +1530,9 @@
 				<ondown>ClearProperty(silo.osd.cast,home)</ondown>
 				<ondown condition="!$EXP[ShowcaseOSD]">SetFocus(70053)</ondown>
 				<ondown condition="$EXP[ShowcaseOSD]">SetFocus(70060)</ondown>
+				<onback>ClearProperty(silo.osd.cast,home)</onback>
+				<onback condition="!$EXP[ShowcaseOSD]">70053</onback>
+				<onback condition="$EXP[ShowcaseOSD]">70060</onback>
 				<onup>noop</onup>
 				<onclick>RunPlugin($INFO[ListItem.FileNameAndPath])</onclick>
 				<content>$INFO[Window(Home).Property(silokodi.playing.cast_file)]</content>
