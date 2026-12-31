@@ -1023,13 +1023,10 @@ def build():
                 </control>%(details_rows)s
             </control>
         </control>
-        <!-- An episode row still to be put on the page's episode, as "<row>,<number>":
-             KodiConnectForSilo moves it as soon as it's in (its pagerow.py), sooner than
-             the timers can. -->
-        <control type="label" id="%(row_move)d">
-            <left>-3000</left><top>0</top><width>10</width><height>10</height>
-            <label>$VAR[SiloRowMove]</label>
-        </control>
+        <!-- Shown while the episode row is still to be put on the page's episode, one for each
+             page's: KodiConnectForSilo moves it as soon as it's in (its pagerow.py), sooner
+             than the timers can. Not a label with a $VAR: an add-on that asks for one while
+             the page is drawn can crash Kodi. -->%(row_moves)s
         <!-- Asks whether the season listed has missing or upcoming episodes, once its row is
              in: last here, as Kodi loads only a few lists at a time. -->
         <control type="label" id="%(gaps_path)d">
@@ -1152,7 +1149,7 @@ def build():
        'episode_season': season(False, 65), 'episode_season_focused': season(True, 65),
        'season_card': episode_card(False, 64), 'season_card_focused': episode_card(True, 64, CURRENT),
        'request': '!String.IsEmpty(ListItem.Property(silo.request.tmdb))', 'episode': episode, 'show': SHOW, 'has_next': HAS_NEXT, 'next_path': NEXT_EPISODE, 'lower_top': LOWER_TOP, 'lower_h': SECTION_H,
-       'episodes_h': SECTION_H, 'episode_h': EPISODE_H, 'show_row': SHOW_ROW, 'episode_row': EPISODE_ROW, 'row_move': ROW_MOVE, 'gaps_path': GAPS_PATH, 'gaps_list': GAPS_LIST, 'show_folder': SHOW_FOLDER, 'episode_folder': EPISODE_FOLDER,
+       'episodes_h': SECTION_H, 'episode_h': EPISODE_H, 'show_row': SHOW_ROW, 'episode_row': EPISODE_ROW, 'row_moves': row_moves(), 'gaps_path': GAPS_PATH, 'gaps_list': GAPS_LIST, 'show_folder': SHOW_FOLDER, 'episode_folder': EPISODE_FOLDER,
        'moving_61': moving(61), 'moving_64': moving(64), 'gap': GAP, 'episode_item': EPISODE_ITEM, 'cast_h': SECTION_H,
        'season': season(False), 'season_focused': season(True),
        'episode_card': episode_card(False), 'episode_card_focused': episode_card(True)}
@@ -2093,7 +2090,7 @@ MAX_SEASONS, MAX_EPISODES = 40, 60
 
 SHOW_FOLDER, EPISODE_FOLDER = 6210, 6211  # the labels holding the season each row lists
 SHOW_ROW, EPISODE_ROW = 6212, 6213  # the labels holding its path
-ROW_MOVE = 6216  # the label asking the add-on to move a row
+ROW_MOVES = {64: 6217, 61: 6218}  # each episode row, and the control asking the add-on to move it
 GAPS_PATH, GAPS_LIST = 6214, 6215  # the list asking for its missing and upcoming episodes, and its path
 # A page's season pills and the season it opens on: a show's next episode's, an episode's own.
 PAGE_SEASON = {60: NEXT + '.Season', 65: 'Window(movieinformation).Property(silo.episode_season)'}
@@ -2166,18 +2163,22 @@ def folder_variables():
     </variable>
 ''' % (name, PAGE_IS % kind, LAST_ROW % kind, LAST_ROW % kind, folder, SEASON_ROW, folder, folder, folder, NOTHING)
                for name, kind, folder in (('SiloShowRow', 'tvshow', SHOW_FOLDER), ('SiloEpisodeRow', 'episode', EPISODE_FOLDER)))
-       + '''    <variable name="SiloRowMove">
-        <value condition="%s">64,$INFO[Window(movieinformation).Property(silo.episode_number)]</value>
-        <value condition="%s">61,$INFO[%s.Episode]</value>
-        <value></value>
-    </variable>
-''' % (moving(64), moving(61), NEXT) + '''    <variable name="SiloSeasonGaps">
+       + '''    <variable name="SiloSeasonGaps">
 %s        <value>%s</value>
     </variable>
 ''' % (''.join('''        <value condition="%s + %s + !String.IsEqual(Window(home).Property(silokodi.gaps_in),Control.GetLabel(%d))">%s$INFO[Control.GetLabel(%d)]</value>
 ''' % (PAGE_IS % kind, holds(row), folder, SEASON_GAPS, folder) for kind, row, folder in (('tvshow', 61, SHOW_FOLDER), ('episode', 64, EPISODE_FOLDER))), NOTHING),
        'show': PAGE_IS % 'tvshow', 'episode': PAGE_IS % 'episode', 'early': unplaced(60), 'next': holds(62), 'seasons': holds(60), 'id': show_id,
        'season': PAGE_SEASON[60], 'jump': JUMP, 'page_show': PAGE_SHOW, 'pill': chosen % 60, 'episode_pill': chosen % 65, 'own': SEASON_FOLDER}
+
+
+def row_moves():
+    return ''.join('''
+        <control type="label" id="%d">
+            <left>-3000</left><top>0</top><width>10</width><height>10</height>
+            <visible>%s</visible>
+            <label></label>
+        </control>''' % (control, moving(row)) for row, control in ROW_MOVES.items())
 
 
 PAGE_IS = 'String.IsEqual(Window(movieinformation).Property(silo.page_type),%s)'

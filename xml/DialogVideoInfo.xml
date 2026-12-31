@@ -3060,12 +3060,19 @@
                 </control>
             </control>
         </control>
-        <!-- An episode row still to be put on the page's episode, as "<row>,<number>":
-             KodiConnectForSilo moves it as soon as it's in (its pagerow.py), sooner than
-             the timers can. -->
-        <control type="label" id="6216">
+        <!-- Shown while the episode row is still to be put on the page's episode, one for each
+             page's: KodiConnectForSilo moves it as soon as it's in (its pagerow.py), sooner
+             than the timers can. Not a label with a $VAR: an add-on that asks for one while
+             the page is drawn can crash Kodi. -->
+        <control type="label" id="6217">
             <left>-3000</left><top>0</top><width>10</width><height>10</height>
-            <label>$VAR[SiloRowMove]</label>
+            <visible>Control.HasFocus(308) + String.IsEmpty(Window(movieinformation).Property(silo.jump_row)) + Integer.IsGreater(Container(64).NumItems,0) + !Container(64).IsUpdating + String.IsEqual(Container(64).ListItem.TVShowTitle,Window(movieinformation).Property(silo.page_show)) + String.IsEqual(Container(64).ListItemAbsolute(0).Season,Window(movieinformation).Property(silo.episode_season)) + !String.IsEqual(Container(64).ListItemPosition(0).DBID,Window(movieinformation).Property(silo.episode_id)) + !String.IsEqual(Container(64).ListItemPosition(1).DBID,Window(movieinformation).Property(silo.episode_id)) + !String.IsEqual(Container(64).ListItemPosition(2).DBID,Window(movieinformation).Property(silo.episode_id))</visible>
+            <label></label>
+        </control>
+        <control type="label" id="6218">
+            <left>-3000</left><top>0</top><width>10</width><height>10</height>
+            <visible>Control.HasFocus(300) + String.IsEmpty(Window(movieinformation).Property(silo.jump_row)) + Integer.IsGreater(Container(62).NumItems,0) + !Container(62).IsUpdating + String.IsEqual(Container(62).ListItem.TVShowTitle,Window(movieinformation).Property(silo.page_show)) + Integer.IsGreater(Container(61).NumItems,0) + !Container(61).IsUpdating + String.IsEqual(Container(61).ListItem.TVShowTitle,Window(movieinformation).Property(silo.page_show)) + String.IsEqual(Container(61).ListItemAbsolute(0).Season,Container(62).ListItem.Season) + !String.IsEqual(Container(61).ListItemPosition(0).DBID,Container(62).ListItem.DBID) + !String.IsEqual(Container(61).ListItemPosition(1).DBID,Container(62).ListItem.DBID) + !String.IsEqual(Container(61).ListItemPosition(2).DBID,Container(62).ListItem.DBID)</visible>
+            <label></label>
         </control>
         <!-- Asks whether the season listed has missing or upcoming episodes, once its row is
              in: last here, as Kodi loads only a few lists at a time. -->
