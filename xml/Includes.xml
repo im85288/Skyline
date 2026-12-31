@@ -3,6 +3,7 @@
 	<include file="Defaults.xml" />
 	<include file="Includes_Home.xml" />
 	<include file="Includes_SiloCards.xml" />
+	<include file="Includes_SiloBar.xml" />
 	<include file="Includes_SiloFrame.xml" />
 	<include file="Includes_SiloLibrary.xml" />
 	<include file="Includes_Animations.xml" />

@@ -38,7 +38,7 @@ WIDGETS = 6
 CUSTOM_ICON_W = 58
 CUSTOM_IDS = list(range(9031, 9031 + CUSTOM_SLOTS))
 TV_TAB = 9006  # Live TV's page (the fifth tab), when Kodi has TV channels
-assert TV_TAB == 9002 + TABBED.index('tv')  # the bar's order (BAR_ORDER) names it
+assert TV_TAB == 9002 + TABBED.index('tv')
 # Recents (Sky OS 2.0's): what you were watching (catch-up, kept highlights,
 # Silo titles), your channels and the places you opened (KodiConnectForSilo's
 # recents.py), when the add-on has it. An icon left of Home, as Sky's tab:
@@ -52,10 +52,9 @@ HIDE_MUSIC = 'SkylineHideMusicTab'
 MUSIC_THERE = '!String.IsEmpty(Window(Home).Property(silo.music.there))'
 MUSIC_SHOWN = MUSIC_THERE + ' + !Skin.HasSetting(%s)' % HIDE_MUSIC
 TAB_ICONS = {'recents': 'silo/menu_history.png', 'music': 'silo/bar_music.png'}  # tabs drawn as an icon, not their label
-# The bar's tabs from left to right: Recents before Home, as Sky's.
-BAR_TABS = ('recents', 'home', 'movies', 'series', 'requests', 'tv')
 # Tabs the viewer can hide in Skyline's settings, giving their room to the custom items.
 HIDE_TV, HIDE_REQUESTS = 'SkylineHideTvTab', 'SkylineHideRequestsTab'
+HIDE_MOVIES, HIDE_SHOWS = 'SkylineHideMoviesTab', 'SkylineHideShowsTab'
 # YouTube: a bar button, not a page. It opens the YouTube add-on's own TV
 # interface (version 8+, laid out like the YouTube TV app), when the add-on is on.
 YOUTUBE_TAB = 9013  # after the tabs' ids (9002 + TABBED's index)
@@ -65,11 +64,23 @@ YOUTUBE_SHOWN = YOUTUBE_TV + ' + !Skin.HasSetting(%s)' % HIDE_YOUTUBE
 # Cameras: an icon button beside Settings (build_cameras.py's page, 1185), when
 # KodiConnectForSilo has a camera server's cameras.
 CAMERAS_TAB = 9014
-CAMERAS_SHOWN = '!String.IsEmpty(Window(Home).Property(silokodi.cam.count))'
+HIDE_CAMERAS = 'SkylineHideCamerasTab'
+CAMERAS_THERE = '!String.IsEmpty(Window(Home).Property(silokodi.cam.count))'
+CAMERAS_SHOWN = CAMERAS_THERE + ' + !Skin.HasSetting(%s)' % HIDE_CAMERAS
 # Home: an icon button beside Cameras (build_house.py's panel, 1178), when
 # KodiConnectForSilo's camera server answers with the house's values.
 HOUSE_TAB = 9012
-HOUSE_SHOWN = '!String.IsEmpty(Window(Home).Property(silokodi.house.on))'
+HIDE_HOUSE = 'SkylineHideHouseTab'
+HOUSE_THERE = '!String.IsEmpty(Window(Home).Property(silokodi.house.on))'
+HOUSE_SHOWN = HOUSE_THERE + ' + !Skin.HasSetting(%s)' % HIDE_HOUSE
+# The bar's buttons that can be moved (the Customise menu page), in their usual order: Recents before Home, as Sky's; the
+# viewer's own items (own1, own2) after YouTube. KodiConnectForSilo's barorder.py has the same list.
+BAR_USUAL = ('recents', 'home', 'movies', 'series', 'requests', 'tv', 'youtube') + tuple(
+    'own%d' % (slot + 1) for slot in range(CUSTOM_SLOTS)) + ('music', 'cameras', 'house')
+BAR_IDS = dict([(page, 9002 + TABBED.index(page)) for page in TABBED] + [('own%d' % (slot + 1), CUSTOM_IDS[slot]) for slot in range(CUSTOM_SLOTS)],
+               youtube=YOUTUBE_TAB, cameras=CAMERAS_TAB, house=HOUSE_TAB)
+BAR_PLACE = 9100  # the group in each place of the bar: +1 to 12, whichever button it holds; +0 Search's, then Settings' and Power's
+BAR_KEPT_PLACES = {9001: BAR_PLACE, 9009: BAR_PLACE + len(BAR_USUAL) + 1, 9010: BAR_PLACE + len(BAR_USUAL) + 2}
 HOME_CARDS = 20   # cards in a published row (KodiConnectForSilo rows.CARDS): each adds ~9 ms to Home's load
 # Pages whose rows are KodiConnectForSilo's published cards.
 PUBLISHED_PAGES = ('home', 'movies', 'series', 'requests', 'tv', 'recents', 'music')
@@ -1201,15 +1212,39 @@ def row(page, page_index, slot, landscape):
 BAR_TEXT = 'EBEDEDED'  # its names and icons: 92%
 BAR_CURRENT = '40FFFFFF'  # the pill of the page showing: 25%
 SHADE_H = 230  # the shade's height (make_textures.bar_shade)
-# Search, the tabs (Recents, Home... TV), YouTube, custom items, Music, Cameras, Home, Settings, Power, profile.
-BAR_ORDER = ([9001] + [9002 + TABBED.index(page) for page in BAR_TABS] + [YOUTUBE_TAB] + CUSTOM_IDS
-             + [MUSIC_TAB, CAMERAS_TAB, HOUSE_TAB, 9009, 9010, 9011])
+# Every button of the bar: Search, those that can be moved, Settings, Power, profile.
+BAR_BUTTONS = [9001] + [BAR_IDS[name] for name in BAR_USUAL] + [9009, 9010, 9011]
+
+
+def in_place(n, name):
+    """Whether the bar's nth place (from 1) holds the button. The skin setting SkylineBar<n> names the one there; one not
+    set is its usual button's. A moved button keeps its id, so what names a tab (its rows' Up, Back, a sub menu) finds it."""
+    held = 'Skin.String(SkylineBar%d,%s)' % (n, name)
+    return '[%s | !Skin.String(SkylineBar%d)]' % (held, n) if BAR_USUAL[n - 1] == name else held
+
+
+# The includes of the bar's movable buttons, each with the button's name after it: on Home, on the YouTube screen, and
+# their room alone (custom_chevron).
+BAR_ON_HOME, BAR_ON_YOUTUBE, BAR_SPACES = 'SiloBar', 'SiloBarYouTube', 'SiloBarRoom'
+
+
+def bar_places(kind, indent=12):
+    """The bar's movable buttons in the viewer's order: each place takes, of every button's include (bar_includes),
+    the one whose condition holds. Kodi settles that as the window loads, so the rest cost nothing after; and it loads
+    the window again when it's next opened with a condition changed, so a move on the Customise menu page shows then."""
+    out, pad = '', '\n' + ' ' * indent
+    for n in range(1, len(BAR_USUAL) + 1):
+        for name in BAR_USUAL:
+            out += pad + '<include content="%s_%s" condition="%s">' % (kind, name, in_place(n, name))
+            if kind != BAR_SPACES:
+                out += ''.join(pad + '    <param name="%s" value="%d" />' % pair for pair in (
+                    ('place', BAR_PLACE + n), ('left', BAR_PLACE + n - 1), ('right', BAR_PLACE + n + 1)))
+            out += pad + '</include>'
+    return out
 
 
 def bar_moves(control_id, down=None, menu=None):
-    """Left, right and down for a bar button. Movies and Series can be
-    hidden, so each direction takes the nearest visible button. down: the
-    button's own Down (a tab's sub-menu), in place of the rows."""
+    """Left, right and down for a bar button. down: the button's own Down (a tab's sub-menu), in place of the rows."""
     # Leaving a button opens its dropdown again next time (Back closed it).
     clear = 'ClearProperty(silo.drop.closed,home)'
     out = ''.join('\n                    <%s>%s</%s>' % (a, clear, a) for a in ('onleft', 'onright'))
@@ -1225,13 +1260,14 @@ def bar_moves(control_id, down=None, menu=None):
     # Kodi checks every condition of a key's actions before it runs any of
     # them, so this can go anywhere: the moves above still see Back's close.
     out += '\n                    <ondown>%s</ondown>' % clear
-    index = BAR_ORDER.index(control_id)
-    for action, neighbours in (('onright', BAR_ORDER[index + 1:]), ('onleft', BAR_ORDER[:index][::-1])):
-        skipped = []
-        for target in neighbours:
-            condition = ' + '.join(['Control.IsVisible(%d)' % target] + ['!Control.IsVisible(%d)' % k for k in skipped])
-            out += '\n                    <%s condition="%s">SetFocus(%d)</%s>' % (action, condition, target, action)
-            skipped.append(target)
+    # Numbers, not SetFocus: from a hidden control Kodi goes on to that one's own neighbour (a group's, which the bar gives
+    # it by id, so each has one), and hidden buttons are passed.
+    # Those that can be moved name the places beside them (bar_places), whichever button is there.
+    last = BAR_PLACE + len(BAR_USUAL)
+    left, right = {9001: (None, BAR_PLACE + 1), 9009: (last, 9010), 9010: (9009, 9011), 9011: (9010, None)}.get(
+        control_id, ('$PARAM[left]', '$PARAM[right]'))
+    for action, target in (('onleft', left), ('onright', right)):
+        out += '\n                    <%s>%s</%s>' % (action, target, action) if target else ''
     return out
 
 
@@ -1848,8 +1884,12 @@ def tab_shown(page):
         return RECENTS_SHOWN
     if page == 'music':
         return MUSIC_SHOWN
-    return 'String.Contains(%s,%s)%s' % (prop('silo.pages'), page,
-                                         ' + !Skin.HasSetting(%s)' % HIDE_REQUESTS if page == 'requests' else '')
+    return '%s + !Skin.HasSetting(%s)' % (page_there(page), {'movies': HIDE_MOVIES, 'series': HIDE_SHOWS, 'requests': HIDE_REQUESTS}[page])
+
+
+def page_there(page):
+    """Whether Silo has the page (KodiConnectForSilo), its tab hidden or not."""
+    return 'String.Contains(%s,%s)' % (prop('silo.pages'), page)
 
 
 def tab(control_id, page, page_index):
@@ -1863,10 +1903,9 @@ def tab(control_id, page, page_index):
                     <visible>%sControl.HasFocus(%d)</visible>
                 </control>''' % (colour, TAB_ICONS[page], focus, control_id)
                    for colour, focus in (('FF000000', ''), (BAR_TEXT, '!'))) if page in TAB_ICONS else ''
-    # The group has an id (the button's + 300) so the grouplist can point the
-    # custom buttons beside it here.
+    # The group's id is its place's: Left and Right go by those (bar_moves).
     return '''
-            <control type="group" id="%(group)d">
+            <control type="group" id="$PARAM[place]">
                 <top>%(room)d</top><width>%(width)d</width><height>60</height>%(visible)s
                 <control type="image">
                     <width>%(width)d</width><height>60</height>
@@ -1890,7 +1929,7 @@ def tab(control_id, page, page_index):
                             # Its sub menu, and the chevron that says so.
                             'sub': '\n                    <onup>SetFocus(%d)</onup>' % (sub_id(page_index) * 10) if page in SUB_PAGES else '',
                             'chevron': chevron((tab_width(page) - CHEVRON_W) // 2, 2 - CHEVRON_ROOM, 'Control.HasFocus(%d)' % control_id)
-                            if page in SUB_PAGES else '', 'visible': visible, 'group': control_id + 300, 'icon': icon,
+                            if page in SUB_PAGES else '', 'visible': visible, 'icon': icon,
                             'selected': page_visible(page), 'id': control_id,
                             'label': '' if page in TAB_ICONS else TAB_LABELS[page],
                             'dim': BAR_TEXT, 'text': TEXT, 'page': page, 'current': BAR_CURRENT,
@@ -1915,7 +1954,7 @@ def youtube_tab():
     """YouTube: OK opens the YouTube add-on's TV interface, its own window
     (Back returns here). A Live TV preview behind the TV page is stopped first."""
     return '''
-            <control type="group" id="%(group)d">
+            <control type="group" id="$PARAM[place]">
                 <top>%(room)d</top><width>%(width)d</width><height>60</height>
                 <visible>%(shown)s</visible>
                 <control type="button" id="%(id)d">
@@ -1934,7 +1973,7 @@ def youtube_tab():
                     <onclick>ClearProperty(%(returned)s,home)</onclick>
                     <onclick>RunPlugin(plugin://plugin.video.youtube/tv/)</onclick>%(moves)s
                 </control>
-            </control>''' % {'room': CHEVRON_ROOM, 'group': YOUTUBE_TAB + 300, 'id': YOUTUBE_TAB, 'width': YOUTUBE_WIDTH,
+            </control>''' % {'room': CHEVRON_ROOM, 'id': YOUTUBE_TAB, 'width': YOUTUBE_WIDTH,
                             'shown': YOUTUBE_SHOWN, 'label': YOUTUBE_LABEL, 'dim': BAR_TEXT, 'text': TEXT,
                             'previewing': TV_PREVIEWING, 'moves': bar_moves(YOUTUBE_TAB),
                             'leave': YOUTUBE_LEAVE, 'leaving': YOUTUBE_LEAVING, 'returned': YOUTUBE_RETURNED}
@@ -1978,7 +2017,7 @@ def youtube_return():
     its page already (youtube_bar), so that lands on the page's first row. youtube_return_timer checks."""
     leave = prop(YOUTUBE_LEAVE)
     out = ''
-    for control_id in BAR_ORDER:
+    for control_id in BAR_BUTTONS:
         if control_id == YOUTUBE_TAB:
             continue
         chosen = 'String.IsEqual(%s,%d)' % (leave, control_id)
@@ -2000,7 +2039,7 @@ def youtube_return_timer():
     blank cards. Timers run about twice a second, so the <onload> press does the work, not this."""
     returned = prop(YOUTUBE_RETURNED)
     actions = ''
-    for control_id in BAR_ORDER:
+    for control_id in BAR_BUTTONS:
         index = youtube_page_of(control_id)
         if index is None:
             continue
@@ -2053,9 +2092,9 @@ def youtube_leave_timers():
             '    </timer>\n' % (YOUTUBE_RAIL, leave, leaving, YOUTUBE_LEAVING, leaving, YOUTUBE_RETRY, YOUTUBE_LEAVING))
 
 
-def youtube_bar():
-    """Home's bar for the YouTube screen: the same buttons where Home has them, YouTube's lit. OK on
-    another closes the YouTube screen and presses it on Home; Down goes to the rows."""
+def youtube_button(name):
+    """One of the bar's buttons on the YouTube screen, YouTube's lit; or Search, Settings, Power and the profile, by id.
+    OK on another closes the YouTube screen and presses it on Home; Down goes to the rows."""
     def moves(control_id):
         kept = [line for line in bar_moves(control_id).split('\n')
                 if line.strip() and '<ondown' not in line and '<onback' not in line]
@@ -2081,7 +2120,7 @@ def youtube_bar():
 
     def text_tab(control_id, label, width, visible, lit, page=None):
         return '''
-            <control type="group" id="%(group)d">
+            <control type="group" id="$PARAM[place]">
                 <width>%(width)d</width><height>60</height>%(visible)s
                 <control type="image">
                     <width>%(width)d</width><height>60</height>
@@ -2098,7 +2137,7 @@ def youtube_bar():
                     <texturefocus border="30" colordiffuse="%(text)s">silo/pill.png</texturefocus>
                     <texturenofocus />%(clicks)s%(moves)s
                 </control>
-            </control>''' % {'group': control_id + 300, 'id': control_id, 'width': width, 'label': label,
+            </control>''' % {'id': control_id, 'width': width, 'label': label,
                               'visible': '\n                <visible>%s</visible>' % visible if visible else '',
                               'lit': 'true' if lit else 'false', 'current': BAR_CURRENT, 'dim': BAR_TEXT, 'text': TEXT,
                               'clicks': '\n                    <onclick>SetFocus(%d)</onclick>' % YOUTUBE_ROW if lit
@@ -2109,27 +2148,33 @@ def youtube_bar():
                       icon_tab(control_id, texture, 'noop'), flags=re.S).replace(
             '<texturenofocus />', '<texturenofocus />%s%s' % (leave(control_id, page), moves(control_id)))
 
-    buttons = icon(9001, 'icons/search.png')
-    for page in BAR_TABS:
-        index = TABBED.index(page)
-        visible = tab_shown(page)
-        if page in TAB_ICONS:
-            button = icon(9002 + index, TAB_ICONS[page], page)
-            buttons += only_shown(button, visible) if visible else button
-        else:
-            buttons += text_tab(9002 + index, TAB_LABELS[page], tab_width(page), visible, False, page)
-    buttons += text_tab(YOUTUBE_TAB, YOUTUBE_LABEL, YOUTUBE_WIDTH, YOUTUBE_SHOWN, True)
-    for slot, control_id in enumerate(CUSTOM_IDS):
-        buttons += custom_buttons(slot, leave(control_id), moves(control_id),
-                                  '\n                <ondown>SetFocus(%d)</ondown>%s' % (YOUTUBE_ROW, close_back()), 0)
-    buttons += only_shown(icon(MUSIC_TAB, TAB_ICONS['music'], 'music'), MUSIC_SHOWN)
-    buttons += only_shown(icon(CAMERAS_TAB, 'silo/camera_icon.png'), CAMERAS_SHOWN)
-    buttons += only_shown(icon(HOUSE_TAB, 'silo/house_icon.png'), HOUSE_SHOWN)
-    buttons += icon(9009, 'icons/settings.png') + icon(9010, 'icons/power.png')
-    profile = avatar()
-    profile = re.sub(r'<onclick>SetFocus\(%d,0,absolute\)</onclick>.*?(\n\s*</control>)' % AVATAR_MENU,
-                     lambda m: leave(9011).lstrip() + moves(9011) + m.group(1), profile, count=1, flags=re.S)
-    profile = re.sub(r'\n\s*<!-- Its card has focus.*?</control>', '', profile, count=1, flags=re.S)
+    kept = {control_id: texture for control_id, texture, _ in BAR_KEPT}
+    if name in kept:
+        return icon(name, kept[name])
+    if name == 'youtube':
+        return text_tab(YOUTUBE_TAB, YOUTUBE_LABEL, YOUTUBE_WIDTH, YOUTUBE_SHOWN, True)
+    if name in TABBED:
+        visible = tab_shown(name)
+        if name not in TAB_ICONS:
+            return text_tab(BAR_IDS[name], TAB_LABELS[name], tab_width(name), visible, False, name)
+        button = icon(BAR_IDS[name], TAB_ICONS[name], name)
+        return only_shown(button, visible) if visible else button
+    if name in ('cameras', 'house'):
+        texture, shown = {'cameras': ('silo/camera_icon.png', CAMERAS_SHOWN), 'house': ('silo/house_icon.png', HOUSE_SHOWN)}[name]
+        return only_shown(icon(BAR_IDS[name], texture), shown)
+    if name == 9011:
+        profile = avatar()
+        profile = re.sub(r'<onclick>SetFocus\(%d,0,absolute\)</onclick>.*?(\n\s*</control>)' % AVATAR_MENU,
+                         lambda m: leave(9011).lstrip() + moves(9011) + m.group(1), profile, count=1, flags=re.S)
+        return re.sub(r'\n\s*<!-- Its card has focus.*?</control>', '', profile, count=1, flags=re.S)
+    return custom_buttons(CUSTOM_IDS.index(BAR_IDS[name]), leave(BAR_IDS[name]), moves(BAR_IDS[name]),
+                          '\n                <ondown>SetFocus(%d)</ondown>%s' % (YOUTUBE_ROW, close_back()), 0)
+
+
+def youtube_bar():
+    """Home's bar for the YouTube screen: the same buttons where Home has them."""
+    buttons = youtube_button(9001) + bar_places(BAR_ON_YOUTUBE) + youtube_button(9009) + youtube_button(9010)
+    profile = youtube_button(9011)
     return '''
         <!-- Skyline's bar (tools/build_home.py, youtube_bar), YouTube's tab lit. -->
         <control type="grouplist" id="9000">
@@ -2512,7 +2557,7 @@ def hero_buttons():
 
 def icon_tab(control_id, icon, action):
     return '''
-            <control type="group" id="%(group)d">
+            <control type="group" id="%(group)s">
                 <top>%(room)d</top>
                 <width>60</width><height>60</height>
                 <control type="button" id="%(id)d">
@@ -2534,7 +2579,8 @@ def icon_tab(control_id, icon, action):
                     <texture colordiffuse="%(dim)s">%(icon)s</texture>
                     <visible>!Control.HasFocus(%(id)d)</visible>
                 </control>
-            </control>''' % {'room': CHEVRON_ROOM, 'id': control_id, 'group': control_id + 300, 'text': TEXT, 'action': action, 'icon': icon, 'dim': BAR_TEXT,
+            </control>''' % {'room': CHEVRON_ROOM, 'id': control_id, 'text': TEXT, 'action': action,
+                            'group': BAR_KEPT_PLACES.get(control_id, '$PARAM[place]'), 'icon': icon, 'dim': BAR_TEXT,
                             'moves': bar_moves(control_id)}
 
 
@@ -2622,7 +2668,7 @@ def custom_buttons(slot, clicks, icon_moves, name_moves, top, icon_chevron='', n
     control_id = CUSTOM_IDS[slot]
     icon = custom_prop(slot, 'icon')
     top = '<top>%d</top>' % top if top else ''
-    values = {'id': control_id, 'group': control_id + 300, 'w': CUSTOM_ICON_W, 'top': top, 'dim': BAR_TEXT, 'text': TEXT,
+    values = {'id': control_id, 'w': CUSTOM_ICON_W, 'top': top, 'dim': BAR_TEXT, 'text': TEXT,
               'name': custom_label(slot), 'max_w': custom_width(), 'clicks': clicks,
               'as_name': '%s + String.IsEmpty(%s)' % (custom_shown(slot), icon),
               'as_icon': '%s + !String.IsEmpty(%s)' % (custom_shown(slot), icon),
@@ -2638,7 +2684,7 @@ def custom_buttons(slot, clicks, icon_moves, name_moves, top, icon_chevron='', n
                 </control>''' % ((CUSTOM_ICON_W - 32) // 2, colour, icon, focus, control_id)
                                  for colour, focus in (('FF000000', ''), (BAR_TEXT, '!')))
     return '''
-            <control type="group" id="%(group)d">
+            <control type="group" id="$PARAM[place]">
                 %(top)s<width>%(w)d</width><height>60</height>
                 <visible>%(as_icon)s</visible>
                 <control type="button" id="%(id)d">
@@ -2667,41 +2713,36 @@ def custom_buttons(slot, clicks, icon_moves, name_moves, top, icon_chevron='', n
 CUSTOM_ROW_FIELDS = ('title', 'path', 'native', 'cached', 'style', 'target')
 
 
-def custom_items():
-    """The viewer's own items, as tabs after YouTube. One with rows opens them (the 'custom' page); one that is only
+def custom_item(slot):
+    """One of the viewer's own items, as a tab. One with rows opens them (the 'custom' page); one that is only
     a submenu opens that, as Up does for any with one; else it runs what was chosen for it."""
-    buttons = ''
-    for slot, control_id in enumerate(CUSTOM_IDS):
-        rows, entries = ('!String.IsEmpty(%s)' % custom_prop(slot, field) for field in ('rows', 'entries'))
-        action = custom_prop(slot, 'action')
-        clicks = [('!%s + !%s + !String.IsEmpty(%s)' % (rows, entries, action), '$INFO[%s]' % action),
-                  ('!%s + %s' % (rows, entries), 'SetFocus(%d)' % (custom_sub_id(slot) * 10)),
-                  ('%s + %s' % (rows, TV_PREVIEWING), 'PlayerControl(Stop)'),
-                  (rows, 'SetProperty(silo.page,custom,home)'), (rows, 'ClearProperty(silo.row,home)'),
-                  (rows, 'SetProperty(silo.custom.button,%d,home)' % control_id)]
-        # The page's rows, read from the item opened. $ESCINFO: a path may hold a comma or a quote.
-        clicks += [(rows, 'SetProperty(silo.custom.%d.%s,$ESCINFO[%s],home)' % (
-            n, field, custom_prop(slot, 'row.%d.%s' % (n, field)))) for n in range(1, WIDGETS + 1) for field in CUSTOM_ROW_FIELDS]
-        # Until each row has loaded or found nothing (KodiConnectForSilo's service clears it): SiloRow's rules.
-        clicks.append((rows, 'SetProperty(silo.custom.loading,1,home)'))
-        clicks = ''.join('\n                    <onclick condition="%s">%s</onclick>' % click for click in clicks)
-        clicks += '\n                    <onup condition="%s">SetFocus(%d)</onup>' % (entries, custom_sub_id(slot) * 10)
-        buttons += custom_buttons(slot, clicks, bar_moves(control_id), bar_down('                    '), CHEVRON_ROOM,
-                                  chevron((CUSTOM_ICON_W - CHEVRON_W) // 2, 2 - CHEVRON_ROOM,
-                                          'Control.HasFocus(%d) + %s' % (control_id, entries)),
-                                  '$VAR[SiloCustomTab%d]' % control_id)
-    return buttons
+    control_id = CUSTOM_IDS[slot]
+    rows, entries = ('!String.IsEmpty(%s)' % custom_prop(slot, field) for field in ('rows', 'entries'))
+    action = custom_prop(slot, 'action')
+    clicks = [('!%s + !%s + !String.IsEmpty(%s)' % (rows, entries, action), '$INFO[%s]' % action),
+              ('!%s + %s' % (rows, entries), 'SetFocus(%d)' % (custom_sub_id(slot) * 10)),
+              ('%s + %s' % (rows, TV_PREVIEWING), 'PlayerControl(Stop)'),
+              (rows, 'SetProperty(silo.page,custom,home)'), (rows, 'ClearProperty(silo.row,home)'),
+              (rows, 'SetProperty(silo.custom.button,%d,home)' % control_id)]
+    # The page's rows, read from the item opened. $ESCINFO: a path may hold a comma or a quote.
+    clicks += [(rows, 'SetProperty(silo.custom.%d.%s,$ESCINFO[%s],home)' % (
+        n, field, custom_prop(slot, 'row.%d.%s' % (n, field)))) for n in range(1, WIDGETS + 1) for field in CUSTOM_ROW_FIELDS]
+    # Until each row has loaded or found nothing (KodiConnectForSilo's service clears it): SiloRow's rules.
+    clicks.append((rows, 'SetProperty(silo.custom.loading,1,home)'))
+    clicks = ''.join('\n                    <onclick condition="%s">%s</onclick>' % click for click in clicks)
+    clicks += '\n                    <onup condition="%s">SetFocus(%d)</onup>' % (entries, custom_sub_id(slot) * 10)
+    return custom_buttons(slot, clicks, bar_moves(control_id), bar_down('                    '), CHEVRON_ROOM,
+                              chevron((CUSTOM_ICON_W - CHEVRON_W) // 2, 2 - CHEVRON_ROOM,
+                                      'Control.HasFocus(%d) + %s' % (control_id, entries)),
+                              '$VAR[SiloCustomTab%d]' % control_id)
 
 
-def custom_chevron(tabs):
-    """The chevron over an item with a submenu shown by its name: it's as wide as that, which only Kodi knows, so
-    nothing can be centred in it. But the bar is centred, so the item's middle depends on its neighbours' widths
-    alone: this is the bar again, unseen, with the chevron in the focused item's place. Right while the bar's buttons
-    fit its room (one too full for it scrolls instead)."""
+def bar_room(tabs):
+    """The width of each button, unseen, with the chevron in an own item's place while that has focus."""
     out = ''
     for child in ElementTree.fromstring('<tabs>%s</tabs>' % tabs):
-        control_id = int(child.get('id'))
         shown = [visible.text for visible in child.findall('visible')]
+        control_id = next(int(button.get('id')) for button in child.iter('control') if button.get('type') == 'button')
         if control_id not in CUSTOM_IDS:
             out += '''
             <control type="group"><width>%s</width><height>%d</height>%s</control>''' % (
@@ -2722,6 +2763,55 @@ def custom_chevron(tabs):
                 <enable>false</enable>
             </control>''' % (escape(when), has_chevron, child.find('width').get('max'),
                               CHEVRON_H, custom_label(slot))
+    return out
+
+
+BAR_KEPT = (9001, 'icons/search.png', 'ActivateWindow(1190)'), (9009, 'icons/settings.png', 'ActivateWindow(Settings)'), (
+    # Estuary keeps the power menu on its home screen; this replaces it.
+    9010, 'icons/power.png', 'ActivateWindow(ShutdownMenu)')  # always in the bar, where they are
+
+
+def bar_button(name):
+    """One of the bar's movable buttons on Home."""
+    if name in TABBED:
+        return tab(BAR_IDS[name], name, TABBED.index(name))
+    if name == 'youtube':
+        return youtube_tab()
+    if name == 'cameras':
+        return only_shown(icon_tab(CAMERAS_TAB, 'silo/camera_icon.png', 'ActivateWindow(1185)'), CAMERAS_SHOWN)
+    if name == 'house':
+        return only_shown(icon_tab(HOUSE_TAB, 'silo/house_icon.png', 'ActivateWindow(1178)'), HOUSE_SHOWN)
+    return custom_item(CUSTOM_IDS.index(BAR_IDS[name]))
+
+
+def bar_includes():
+    """xml/Includes_SiloBar.xml: every movable button, for bar_places to put in its place."""
+    out = '''<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated by tools/build_home.py: edit that, not this. -->
+<includes>
+    <!-- The bar's buttons that can be moved, each for whichever place it's in (bar_places). -->'''
+    for name in BAR_USUAL:
+        button = bar_button(name)
+        for kind, body in ((BAR_ON_HOME, button), (BAR_ON_YOUTUBE, youtube_button(name)), (BAR_SPACES, bar_room(button))):
+            params = '' if kind == BAR_SPACES else '''
+        <param name="place">0</param>
+        <param name="left">0</param>
+        <param name="right">0</param>'''
+            out += '''
+    <include name="%s_%s">%s
+        <definition>%s
+        </definition>
+    </include>''' % (kind, name, params, body)
+    return out + '\n</includes>\n'
+
+
+def custom_chevron():
+    """The chevron over an item with a submenu shown by its name: it's as wide as that, which only Kodi knows, so
+    nothing can be centred in it. But the bar is centred, so the item's middle depends on its neighbours' widths
+    alone: this is the bar again, unseen, with the chevron in the focused item's place. Right while the bar's buttons
+    fit its room (one too full for it scrolls instead)."""
+    search, settings, power = (bar_room(icon_tab(*kept)) for kept in BAR_KEPT)
+    out = search + bar_places(BAR_SPACES) + settings + power
     return '''
         <!-- A custom item's chevron, over its middle: the bar's widths again, unseen (custom_chevron). -->
         <control type="grouplist">
@@ -2917,16 +3007,8 @@ def build():
                    for slot in range(1, rows_of(page) + 1)
                    for landscape in styles(page)) + \
         ''.join(collection_row(page, index) for index, page in enumerate(PAGES) if page in COLLECTION_PAGES)
-    tabs = icon_tab(9001, 'icons/search.png', 'ActivateWindow(1190)')
-    tabs += ''.join(tab(9002 + TABBED.index(page), page, TABBED.index(page)) for page in BAR_TABS)
-    tabs += youtube_tab()
-    tabs += custom_items()
-    tabs += tab(MUSIC_TAB, 'music', TABBED.index('music'))
-    tabs += only_shown(icon_tab(CAMERAS_TAB, 'silo/camera_icon.png', 'ActivateWindow(1185)'), CAMERAS_SHOWN)
-    tabs += only_shown(icon_tab(HOUSE_TAB, 'silo/house_icon.png', 'ActivateWindow(1178)'), HOUSE_SHOWN)
-    tabs += icon_tab(9009, 'icons/settings.png', 'ActivateWindow(Settings)')
-    # Estuary keeps the power menu on its home screen; this replaces it.
-    tabs += icon_tab(9010, 'icons/power.png', 'ActivateWindow(ShutdownMenu)')
+    search, settings, power = (icon_tab(*kept) for kept in BAR_KEPT)
+    tabs = search + bar_places(BAR_ON_HOME) + settings + power
     # Silo's pages only: the TV page's and Recents' rows are the add-on's own, signed in or not.
     no_rows = no_silo_rows()
     return '''<?xml version="1.0" encoding="UTF-8"?>
@@ -3239,7 +3321,7 @@ def build():
                                caption='Loading Silo…'),
        'page_moves': ''.join(arrives(page_visible(page)) for page in PAGES), 'rows': rows, 'tabs_top': BAR_TOP + 2 - CHEVRON_ROOM, 'tabs_h': 60 + CHEVRON_ROOM, 'tabs': tabs,
        'sub_open': SUB_OPEN, 'sub_slide': SUB_SLIDE, 'sub_menus': sub_menus(),
-       'custom_chevron': custom_chevron(tabs),
+       'custom_chevron': custom_chevron(),
        'youtube_return': youtube_return(), 'menu_return': menu_onload(),
        'bar_down': bar_down(), 'avatar': playing_pill() + avatar(), 'preload': preload(),
        'bar_left': BAR_LEFT, 'bar_w': BAR_RIGHT - BAR_LEFT, 'sections': sections, 'drop_dim': dropdown_dim(),
@@ -3908,8 +3990,10 @@ if __name__ == '__main__':
     write_card_includes()
     with open(os.path.join(ROOT, 'xml', 'Home.xml'), 'w', encoding='utf-8') as handle:
         handle.write(build())
+    with open(os.path.join(ROOT, 'xml', 'Includes_SiloBar.xml'), 'w', encoding='utf-8') as handle:
+        handle.write(bar_includes())
     add_variables()
     add_fonts()
     add_timer()
-    print('Wrote xml/Home.xml, the Silo variables in xml/Variables.xml, its fonts in xml/Font.xml and its '
+    print('Wrote xml/Home.xml, its bar in xml/Includes_SiloBar.xml, the Silo variables in xml/Variables.xml, its fonts in xml/Font.xml and its '
           'start-up focus timer in xml/Timers.xml')

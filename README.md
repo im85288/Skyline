@@ -63,11 +63,14 @@ Community project: not made or endorsed by the Silo team.
 ## Your own menu items
 
 **Settings -> Interface -> Skin -> Configure skin -> Home -> Customise menu** shows Home's bar as it will look, and
-changes it: which of Skyline's tabs it has (Recents, Requests, TV, YouTube, Music), and up to two items of your own beside
-them, each shown by its name or by an icon. While every tab is in the bar a long name is cut short; two icons fit.
+changes it: which of Skyline's tabs it has, up to two items of your own beside them, each shown by its name or by an
+icon, and the order they're all in. While every tab is in the bar a long name is cut short; two icons fit.
 
+- **The order:** Right on a line reaches its arrows, and OK moves that button along the bar; the bar at the top of the
+  page follows. **Put the order back** undoes it all. Search stays first, and Settings and Power last.
+- **On or off:** OK on a tab's line hides it or shows it again. Home is always there.
 - **What an item opens:** a page of Kodi's, an add-on or any folder in it, a playlist, a channel, a favourite, a
-  setting. Rename it, move it, hide it or delete it with the arrows and switches on the page.
+  setting. Rename it, hide it or delete it on the page.
 - **Rows:** give an item up to six and it opens them as a page of its own, like Home's. Each row's cards are posters,
   wide or square, or chosen for you.
 - **A submenu:** Up on the item opens it in the bar's place, as on Movies and Shows.
@@ -129,8 +132,8 @@ everything in the order that works and checks that every `xml/*.xml` parses:
 python3 tools/build_all.py
 ```
 
-- `build_home.py`: Home (`xml/Home.xml`), the shared card includes (`xml/Includes_SiloCards.xml`), Inter in
-  `xml/Font.xml`, and Home's blocks in `xml/Variables.xml` and `xml/Timers.xml`.
+- `build_home.py`: Home (`xml/Home.xml`), the shared card includes (`xml/Includes_SiloCards.xml`), its bar in any order
+  (`xml/Includes_SiloBar.xml`), Inter in `xml/Font.xml`, and Home's blocks in `xml/Variables.xml` and `xml/Timers.xml`.
 - `build_frame.py`: the frame every other screen shares: menus, dialogs, settings, the top bar.
 - `build_info.py`: the detail page (`xml/DialogVideoInfo.xml`).
 - `build_library.py`: Browse (`xml/Custom_1191_SiloLibrary.xml`, and its copy 1193 for a collection's or a
@@ -142,7 +145,7 @@ python3 tools/build_all.py
 - `build_tv.py`: Live TV's guide and programme information.
 - `build_power.py`: the power menu (`xml/DialogButtonMenu.xml`); KodiConnectForSilo's `powermenu.py` keeps what's in it.
 - `build_menu.py`: the Customise menu page (`xml/Custom_1174_SiloMenu.xml`); KodiConnectForSilo's `menu.py` keeps
-  the menu and publishes it as Home's properties.
+  the menu and publishes it as Home's properties, and its `barorder.py` moves the bar's buttons.
 - `build_colours.py` runs last: it turns the colours a theme changes into the names `colors/defaults.xml`,
   `Zephyr.xml`, `OLED.xml` and `Material.xml` define. `make_theme_page.py` draws Material's page.
 - `make_textures.py` draws the masks, focus rings, pills and badges in `media/silo/`; `make_bar_icons.py` the icons an
