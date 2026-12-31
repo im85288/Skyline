@@ -197,11 +197,13 @@
 		<value condition="Integer.IsEqual(Container(50).NumItems,1)">1 event</value>
 		<value>$INFO[Container(50).NumItems,, events]</value>
 	</variable>
-	<!-- Silo's page colour behind a screen that has artwork of its own. -->
+	<!-- Silo's page colour behind a screen that has artwork of its own. Leaving for a Home that has to load again
+	     for its bar, it keeps the page a moment, for that message to show first (build_working.py). -->
 	<include name="SiloPageColour">
 		<control type="image">
 			<left>0</left><top>0</top><width>1920</width><height>1080</height>
 			<texture colordiffuse="SkylineBackground">colors/white.png</texture>
+			<animation effect="fade" start="100" end="100" time="500" condition="[$EXP[SiloBarMoved]] + Window.Next(home)">WindowClose</animation>
 		</control>
 	</include>
 	<!-- And behind one without (settings, search, the menu editor): the Material theme has a picture there

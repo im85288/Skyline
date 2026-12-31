@@ -22,7 +22,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import (BACKGROUND, CLOCK_W, CLOCK_X, PAGE_CLOCK_Y, ROOT, SAFE_X, TEXT, TEXT_DIM,  # noqa: E402
+from skyline_common import (BACKGROUND, BAR_WAIT, BAR_WAITS, CLOCK_W, CLOCK_X, PAGE_CLOCK_Y, ROOT, SAFE_X, TEXT, TEXT_DIM,  # noqa: E402
                             empty_message, write_section)
 from build_music import NOW_Y, now_playing  # noqa: E402
 from glass import popup_panel, side_panel  # noqa: E402
@@ -176,11 +176,13 @@ def includes():
 		<value condition="Integer.IsEqual(Container(50).NumItems,1)">1 event</value>
 		<value>$INFO[Container(50).NumItems,, events]</value>
 	</variable>
-	<!-- Silo's page colour behind a screen that has artwork of its own. -->
+	<!-- Silo's page colour behind a screen that has artwork of its own. Leaving for a Home that has to load again
+	     for its bar, it keeps the page a moment, for that message to show first (build_working.py). -->
 	<include name="SiloPageColour">
 		<control type="image">
 			<left>0</left><top>0</top><width>1920</width><height>1080</height>
 			<texture colordiffuse="%(bg)s">colors/white.png</texture>
+			<animation effect="fade" start="100" end="100" time="%(wait)d" condition="%(waits)s">WindowClose</animation>
 		</control>
 	</include>
 	<!-- And behind one without (settings, search, the menu editor): the Material theme has a picture there
@@ -197,7 +199,8 @@ def includes():
 ''' % {'facts': FACTS, 'x': SAFE_X, 'tx': SAFE_X + 82, 'text': TEXT, 'dim': TEXT_DIM,
        'playing': now_playing(1920 - SAFE_X - 120, NOW_Y, indent=12),
        'clock_x': CLOCK_X, 'clock_y': PAGE_CLOCK_Y, 'clock_w': CLOCK_W, 'px': PANEL_X, 'py': PANEL_Y,
-       'pw': PANEL_W, 'ph': PANEL_H, 'card': CARD, 'bg': BACKGROUND, 'addon_states': addon_states()}
+       'pw': PANEL_W, 'ph': PANEL_H, 'card': CARD, 'bg': BACKGROUND, 'addon_states': addon_states(),
+       'wait': BAR_WAIT, 'waits': BAR_WAITS}
 
 
 def top_bar():

@@ -12,6 +12,18 @@
     <!-- Kodi starting: the first-row timer may take focus from the bar for a while. -->
     <onload condition="String.IsEmpty(Window(Home).Property(silo.home.count))">SetProperty(silo.startup,1,home)</onload>
     <onload condition="String.IsEmpty(Window(Home).Property(silo.home.count))">AlarmClock(silostartup,ClearProperty(silo.startup,home),00:20,silent)</onload>
+    <onload>SetProperty(silo.bar.1,$INFO[Skin.String(SkylineBar1)],home)</onload>
+    <onload>SetProperty(silo.bar.2,$INFO[Skin.String(SkylineBar2)],home)</onload>
+    <onload>SetProperty(silo.bar.3,$INFO[Skin.String(SkylineBar3)],home)</onload>
+    <onload>SetProperty(silo.bar.4,$INFO[Skin.String(SkylineBar4)],home)</onload>
+    <onload>SetProperty(silo.bar.5,$INFO[Skin.String(SkylineBar5)],home)</onload>
+    <onload>SetProperty(silo.bar.6,$INFO[Skin.String(SkylineBar6)],home)</onload>
+    <onload>SetProperty(silo.bar.7,$INFO[Skin.String(SkylineBar7)],home)</onload>
+    <onload>SetProperty(silo.bar.8,$INFO[Skin.String(SkylineBar8)],home)</onload>
+    <onload>SetProperty(silo.bar.9,$INFO[Skin.String(SkylineBar9)],home)</onload>
+    <onload>SetProperty(silo.bar.10,$INFO[Skin.String(SkylineBar10)],home)</onload>
+    <onload>SetProperty(silo.bar.11,$INFO[Skin.String(SkylineBar11)],home)</onload>
+    <onload>SetProperty(silo.bar.12,$INFO[Skin.String(SkylineBar12)],home)</onload>
     <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9001)">SetFocus(9001)</onload>
     <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9001)">Action(Select,10000)</onload>
     <onload condition="String.IsEqual(Window(Home).Property(silo.youtube.leave),9007)">SetFocus(9007)</onload>

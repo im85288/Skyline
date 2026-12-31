@@ -36,6 +36,11 @@ BACKGROUND = 'FF0D0F12'     # Silo's near-black page
 YOUTUBE_TV = ('System.AddonIsEnabled(plugin.video.youtube) + '
               '!String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)')
 
+# Off to a Home that loads again, a button in its bar having been moved (build_home.py bar_moved): the page left stays
+# BAR_WAIT ms for build_working.py's message to show, since nothing is drawn while Home loads.
+BAR_WAITS = '[$EXP[SiloBarMoved]] + Window.Next(home)'
+BAR_WAIT = 500
+
 # The clock (Includes_SiloFrame.xml's SiloTime): the one size, no date, its right edge on the margin. PAGE_CLOCK_Y is
 # level with Home's bar, CLOCK_Y nearer the top, over a picture and on the sports pages. 48 high, centred.
 CLOCK_W = 160
