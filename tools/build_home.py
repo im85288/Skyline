@@ -884,11 +884,14 @@ def cover_body(focused, control_id='$PARAM[id]'):
 
 # OK on Music's card. A page opens with its cover, name and colour there at once (build_music.py's PAGE_KNOWN),
 # while the add-on lists its songs. $ESCINFO: a name may hold a comma or a quote.
-MUSIC_CLICKS = ''.join('\n                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.%s))">%s</onclick>' % click for click in [
+# A station started over a queue would stop with the queue's song: Kodi, so that goes first.
+MUSIC_CLICKS = ''.join('\n                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.%s))%s">%s</onclick>' % (
+    kind, ' + Player.HasAudio' if 'Stop' in action else '', action) for kind, action in [
     ('path', 'SetProperty(silokodi.music.page.%s,$ESCINFO[ListItem.Property(home.%s)],home)' % pair) for pair in (
         ('path', 'music.path'), ('title', 'hero.title'), ('artist', 'card.sub'), ('art', 'art.poster'), ('tint', 'tint'), ('sub', 'none'))] + [
     ('path', 'ActivateWindow(music,$ESCINFO[ListItem.Property(home.music.path)],return)'),
-    ('play', 'SetProperty(silokodi.music.open,1,home)'),
+    ('play', 'SetProperty(silokodi.music.open,$ESCINFO[ListItem.Property(home.music.play)],home)'),
+    ('play', 'PlayerControl(Stop)'),
     ('play', 'PlayMedia($ESCINFO[ListItem.Property(home.music.play)])')])
 
 

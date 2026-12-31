@@ -44,14 +44,15 @@
             </control>
         </control>
         <control type="group">
-            <visible>!String.IsEmpty(Player.Art(fanart)) + !String.IsEqual(Player.Art(fanart),MusicPlayer.Cover)</visible>
-            <animation effect="fade" start="80" end="24" time="400" condition="!String.IsEmpty(Window(Home).Property(silokodi.music.lyrics)) | !String.IsEmpty(Window(Home).Property(silo.music.queue))">Conditional</animation>
+            <visible>!String.IsEmpty(Window(Home).Property(silokodi.music.artist))</visible>
+            <animation effect="fade" start="80" end="40" time="400" condition="!String.IsEmpty(Window(Home).Property(silokodi.music.lyrics)) | !String.IsEmpty(MusicPlayer.offset(1).Title) | !String.IsEmpty(Window(Home).Property(silo.music.queue))">Conditional</animation>
+            <animation effect="fade" start="100" end="60" time="400" condition="!String.IsEmpty(Window(Home).Property(silo.music.queue))">Conditional</animation>
             <animation effect="fade" start="0" end="80" time="500">WindowOpen</animation>
             <control type="image">
                 <left>0</left><top>0</top><width>1920</width><height>1080</height>
                 <aspectratio align="right" aligny="top">keep</aspectratio>
                 <fadetime>500</fadetime>
-                <texture background="true" diffuse="silo/artist_fade.png">$INFO[Player.Art(fanart)]</texture>
+                <texture background="true" diffuse="silo/artist_fade.png">$INFO[Window(Home).Property(silokodi.music.artist)]</texture>
             </control>
         </control>
         <control type="group">
@@ -103,7 +104,7 @@
                 <itemlayout height="116" width="903">
                     <control type="textbox">
                         <width>903</width><height>116</height><aligny>center</aligny>
-                        <font>silo_lyric</font><textcolor>73EDEDED</textcolor>
+                        <font>silo_lyric</font><textcolor>A6EDEDED</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                         <visible>String.IsEqual(Window(Home).Property(silokodi.music.lyrics),timed)</visible>
                     </control>

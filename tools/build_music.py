@@ -38,9 +38,9 @@ QUEUE = 'Window(Home).Property(silo.music.queue)'  # set while the queue shows
 QUEUE_OPEN = '!String.IsEmpty(%s)' % QUEUE
 TIMED = 'String.IsEqual(%s,timed)' % prop('lyrics')
 HAS_LYRICS = '!String.IsEmpty(%s)' % prop('lyrics')
-# The artist's picture, where the song has one: some add-ons give its cover again.
-ARTIST = 'Player.Art(fanart)'
-HAS_ARTIST = '!String.IsEmpty(%s) + !String.IsEqual(%s,MusicPlayer.Cover)' % (ARTIST, ARTIST)
+ARTIST = prop('artist')  # their picture, where the song has one
+HAS_ARTIST = '!String.IsEmpty(%s)' % ARTIST
+HAS_NEXT = '!String.IsEmpty(MusicPlayer.offset(1).Title)'
 
 # The playing song in a list: its mark and its title, and the mark on the focused row's white.
 MARK, MARK_TITLE, MARK_FOCUS = 'FF5DCAA5', 'FF9FE1CB', 'FF0F6E56'
@@ -134,11 +134,13 @@ def tints():
 
 
 def artist():
-    """The artist behind the words, at their own shape: dim under lyrics or the queue, clearer with neither."""
+    """The artist behind the words, at their own shape: dim under the lyrics or what's next, more so under the
+    queue's smaller text, clearer with none of them."""
     picture = image(0, 0, 1920, 1080, '$INFO[%s]' % ARTIST, ' background="true" diffuse="silo/artist_fade.png"', fade=500,
                     aspect=' align="right" aligny="top">keep', indent=12)
-    return group(picture, HAS_ARTIST, '\n            <animation effect="fade" start="80" end="24" time="400" condition="%s | %s">Conditional</animation>'
-                 '\n            <animation effect="fade" start="0" end="80" time="500">WindowOpen</animation>' % (HAS_LYRICS, QUEUE_OPEN))
+    return group(picture, HAS_ARTIST, '\n            <animation effect="fade" start="80" end="40" time="400" condition="%s | %s | %s">Conditional</animation>'
+                 '\n            <animation effect="fade" start="100" end="60" time="400" condition="%s">Conditional</animation>'
+                 '\n            <animation effect="fade" start="0" end="80" time="500">WindowOpen</animation>' % (HAS_LYRICS, HAS_NEXT, QUEUE_OPEN, QUEUE_OPEN))
 
 
 def song():
@@ -179,7 +181,7 @@ def lyrics():
                 <focusedlayout height="%(line)d" width="%(w)d">%(sung)s
                 </focusedlayout>
             </control>''' % {'id': LYRICS, 'x': WORDS_X, 'y': WORDS_Y, 'w': WORDS_W, 'h': LINES * LINE_H, 'at': LINE_AT, 'line': LINE_H,
-                             'rest': line('silo_lyric', '73EDEDED', 'BFEDEDED'), 'sung': line('silo_lyric_sung', 'FFFFFFFF', 'BFEDEDED')}
+                             'rest': line('silo_lyric', 'A6EDEDED', 'BFEDEDED'), 'sung': line('silo_lyric_sung', 'FFFFFFFF', 'BFEDEDED')}
     return group(words, '%s + !%s' % (HAS_LYRICS, QUEUE_OPEN), fades(350, 200) + comes_in(2))
 
 
@@ -211,7 +213,7 @@ def next_up():
                      + label(104, 2, WORDS_W - 104, 40, 'silo_meta', TEXT, '$INFO[MusicPlayer.offset(%d).Title]' % n, indent=16)
                      + label(104, 42, WORDS_W - 104, 34, 'silo_detail', TEXT_DIM, '$INFO[MusicPlayer.offset(%d).Artist]' % n, indent=16),
                      there, place='<left>%d</left><top>%d</top><width>%d</width><height>80</height>' % (WORDS_X, y, WORDS_W), indent=12)
-    return group(out, '!%s + !%s + !String.IsEmpty(MusicPlayer.offset(1).Title)' % (HAS_LYRICS, QUEUE_OPEN), fades(350, 200) + comes_in(2),
+    return group(out, '!%s + !%s + %s' % (HAS_LYRICS, QUEUE_OPEN, HAS_NEXT), fades(350, 200) + comes_in(2),
                  place='<top>%d</top>' % (COVER_Y + 20))
 
 

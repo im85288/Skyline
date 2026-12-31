@@ -186,9 +186,11 @@ def tint_wash(width=192, height=108):
 
 def artist_fade(width=192, height=108):
     """An artist's picture on the music playing view (build_music.py): it comes in from its left edge, all there
-    halfway across, and goes again towards the bottom, where the progress bar and the controls are."""
+    halfway across, and goes again towards the bottom, where the progress bar and the controls are. Nothing is
+    left at its last row: a shallow picture ends there, in the middle of the screen."""
     def alpha(x, y):
-        return smoothstep(x / width / 0.5) * (1 - 0.75 * smoothstep((y / height - 0.55) / 0.4))
+        down = y / (height - 1)
+        return smoothstep(x / width / 0.5) * (1 - 0.75 * smoothstep((down - 0.55) / 0.4)) * (1 - smoothstep((down - 0.86) / 0.14))
     write_png('artist_fade.png', width, height, alpha)
 
 

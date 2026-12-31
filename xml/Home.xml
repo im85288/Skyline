@@ -6775,7 +6775,8 @@
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">SetProperty(silokodi.music.page.tint,$ESCINFO[ListItem.Property(home.tint)],home)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">SetProperty(silokodi.music.page.sub,$ESCINFO[ListItem.Property(home.none)],home)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">ActivateWindow(music,$ESCINFO[ListItem.Property(home.music.path)],return)</onclick>
-                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">SetProperty(silokodi.music.open,1,home)</onclick>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">SetProperty(silokodi.music.open,$ESCINFO[ListItem.Property(home.music.play)],home)</onclick>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play)) + Player.HasAudio">PlayerControl(Stop)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">PlayMedia($ESCINFO[ListItem.Property(home.music.play)])</onclick>
                     <onfocus>SetProperty(silo.row,5601,home)</onfocus>
                     <ondown condition="$EXP[SiloRow5602]">SetFocus(5602)</ondown>
@@ -6840,7 +6841,8 @@
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">SetProperty(silokodi.music.page.tint,$ESCINFO[ListItem.Property(home.tint)],home)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">SetProperty(silokodi.music.page.sub,$ESCINFO[ListItem.Property(home.none)],home)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">ActivateWindow(music,$ESCINFO[ListItem.Property(home.music.path)],return)</onclick>
-                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">SetProperty(silokodi.music.open,1,home)</onclick>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">SetProperty(silokodi.music.open,$ESCINFO[ListItem.Property(home.music.play)],home)</onclick>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play)) + Player.HasAudio">PlayerControl(Stop)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">PlayMedia($ESCINFO[ListItem.Property(home.music.play)])</onclick>
                     <onfocus>SetProperty(silo.row,5602,home)</onfocus>
                     <ondown condition="$EXP[SiloRow5603]">SetFocus(5603)</ondown>
@@ -6906,7 +6908,8 @@
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">SetProperty(silokodi.music.page.tint,$ESCINFO[ListItem.Property(home.tint)],home)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">SetProperty(silokodi.music.page.sub,$ESCINFO[ListItem.Property(home.none)],home)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">ActivateWindow(music,$ESCINFO[ListItem.Property(home.music.path)],return)</onclick>
-                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">SetProperty(silokodi.music.open,1,home)</onclick>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">SetProperty(silokodi.music.open,$ESCINFO[ListItem.Property(home.music.play)],home)</onclick>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play)) + Player.HasAudio">PlayerControl(Stop)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">PlayMedia($ESCINFO[ListItem.Property(home.music.play)])</onclick>
                     <onfocus>SetProperty(silo.row,5603,home)</onfocus>
                     <ondown condition="$EXP[SiloRow5604]">SetFocus(5604)</ondown>
@@ -6973,7 +6976,8 @@
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">SetProperty(silokodi.music.page.tint,$ESCINFO[ListItem.Property(home.tint)],home)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">SetProperty(silokodi.music.page.sub,$ESCINFO[ListItem.Property(home.none)],home)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">ActivateWindow(music,$ESCINFO[ListItem.Property(home.music.path)],return)</onclick>
-                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">SetProperty(silokodi.music.open,1,home)</onclick>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">SetProperty(silokodi.music.open,$ESCINFO[ListItem.Property(home.music.play)],home)</onclick>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play)) + Player.HasAudio">PlayerControl(Stop)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">PlayMedia($ESCINFO[ListItem.Property(home.music.play)])</onclick>
                     <onfocus>SetProperty(silo.row,5604,home)</onfocus>
                     <ondown condition="$EXP[SiloRow5605]">SetFocus(5605)</ondown>
@@ -7040,7 +7044,8 @@
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">SetProperty(silokodi.music.page.tint,$ESCINFO[ListItem.Property(home.tint)],home)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">SetProperty(silokodi.music.page.sub,$ESCINFO[ListItem.Property(home.none)],home)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">ActivateWindow(music,$ESCINFO[ListItem.Property(home.music.path)],return)</onclick>
-                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">SetProperty(silokodi.music.open,1,home)</onclick>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">SetProperty(silokodi.music.open,$ESCINFO[ListItem.Property(home.music.play)],home)</onclick>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play)) + Player.HasAudio">PlayerControl(Stop)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">PlayMedia($ESCINFO[ListItem.Property(home.music.play)])</onclick>
                     <onfocus>SetProperty(silo.row,5605,home)</onfocus>
                     <ondown condition="$EXP[SiloRow5606]">SetFocus(5606)</ondown>
@@ -7106,7 +7111,8 @@
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">SetProperty(silokodi.music.page.tint,$ESCINFO[ListItem.Property(home.tint)],home)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">SetProperty(silokodi.music.page.sub,$ESCINFO[ListItem.Property(home.none)],home)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">ActivateWindow(music,$ESCINFO[ListItem.Property(home.music.path)],return)</onclick>
-                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">SetProperty(silokodi.music.open,1,home)</onclick>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">SetProperty(silokodi.music.open,$ESCINFO[ListItem.Property(home.music.play)],home)</onclick>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play)) + Player.HasAudio">PlayerControl(Stop)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">PlayMedia($ESCINFO[ListItem.Property(home.music.play)])</onclick>
                     <onfocus>SetProperty(silo.row,5606,home)</onfocus>
                     <ondown condition="$EXP[SiloRow5607]">SetFocus(5607)</ondown>
@@ -7171,7 +7177,8 @@
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">SetProperty(silokodi.music.page.tint,$ESCINFO[ListItem.Property(home.tint)],home)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">SetProperty(silokodi.music.page.sub,$ESCINFO[ListItem.Property(home.none)],home)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.path))">ActivateWindow(music,$ESCINFO[ListItem.Property(home.music.path)],return)</onclick>
-                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">SetProperty(silokodi.music.open,1,home)</onclick>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">SetProperty(silokodi.music.open,$ESCINFO[ListItem.Property(home.music.play)],home)</onclick>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play)) + Player.HasAudio">PlayerControl(Stop)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(home.music.play))">PlayMedia($ESCINFO[ListItem.Property(home.music.play)])</onclick>
                     <onfocus>SetProperty(silo.row,5607,home)</onfocus>
                     <onup condition="$EXP[SiloRow5606]">SetFocus(5606)</onup>
