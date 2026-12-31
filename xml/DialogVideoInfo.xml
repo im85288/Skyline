@@ -343,7 +343,6 @@
             <left>576</left><top>0</top>
             <width>1344</width><height>756</height>
             <aspectratio>stretch</aspectratio>
-            <fadetime>240</fadetime>
             <!-- As big as the first view's while that is shown over it. -->
             <animation effect="zoom" start="100" end="142.857" center="1920,0" time="360" tween="cubic" easing="inout" condition="![ControlGroup(7000).HasFocus + !Control.HasFocus(7001)] + String.IsEmpty(Window(movieinformation).Property(silo.page_plain))">Conditional</animation>
             <animation type="WindowOpen" condition="!Skin.HasSetting(no_slide_animations) + String.IsEmpty(Window(Home).Property(silo.from_full))"><effect type="zoom" start="83.333" end="100" center="1920,0" time="360" tween="cubic" easing="inout" /></animation>
@@ -358,7 +357,6 @@
                 <animation effect="zoom" start="100" end="70" center="1920,0" time="360" tween="cubic" easing="inout" condition="![![ControlGroup(7000).HasFocus + !Control.HasFocus(7001)] + String.IsEmpty(Window(movieinformation).Property(silo.page_plain))]">Conditional</animation>
                 <animation type="WindowOpen" condition="!Skin.HasSetting(no_slide_animations) + String.IsEmpty(Window(Home).Property(silo.from_full))"><effect type="zoom" start="83.333" end="100" center="1920,0" time="360" tween="cubic" easing="inout" /><effect type="fade" start="0" end="100" delay="200" time="240" tween="quadratic" easing="in" /></animation>
                 <aspectratio>scale</aspectratio>
-                <fadetime>240</fadetime>
                 <texture background="true">$VAR[SiloDetailArt]</texture>
             </control>
             <control type="group">

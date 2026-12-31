@@ -52,7 +52,8 @@ COMES = '<effect type="fade" start="0" end="100" %s />' % (FULL_LATE % FULL_LATE
 REST_GROWS, REST_COMES, REST_BOTH = ('<animation type="WindowOpen" condition="%s + String.IsEmpty(%s)">%s</animation>'
                                      % (MOVES, FROM_FULL, effects) for effects in (GROWS, COMES, GROWS + COMES))
 # What's behind the page goes a moment after the artwork has started to come in, so a title's picture there carries
-# on into the page's.
+# on into the page's. The page's pictures have no fadetime for the same reason: Kodi would fade each new title's
+# in from nothing over what's behind the page, a dark flash the first time a title is opened.
 PAGE_COMES = '<animation effect="fade" start="0" end="100" delay="30" time="150" condition="%s">WindowOpen</animation>' % MOVES
 
 
@@ -77,7 +78,6 @@ def rest_view():
                 %(shrinks)s
                 %(opens)s
                 <aspectratio>scale</aspectratio>
-                <fadetime>240</fadetime>
                 <texture background="true">$VAR[SiloDetailArt]</texture>
             </control>
             <control type="group">
@@ -312,7 +312,6 @@ def build():
             <left>576</left><top>0</top>
             <width>1344</width><height>756</height>
             <aspectratio>stretch</aspectratio>
-            <fadetime>240</fadetime>
             <!-- As big as the first view's while that is shown over it. -->
             %(rest_art)s
             %(rest_grows)s
