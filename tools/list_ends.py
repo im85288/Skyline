@@ -3,7 +3,8 @@
 takes Down on the last title of one without an <ondown> back to its first:
 some screens did, some didn't. Runs after the builders in build_all.py, over
 generated and hand-written files alike. A list with an <ondown> of its own
-keeps it, and a wraplist is meant to go round.
+keeps it (an add-on's lists go round: build_browse.py), and a wraplist is
+meant to go round.
 
     python3 tools/list_ends.py
 """

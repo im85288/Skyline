@@ -1493,4 +1493,213 @@
 			</focusedlayout>
 		</definition>
 	</include>
+	<!-- Silo Skyline: the volume (DialogVolumeBar.xml). -->
+	<include name="SiloVolumePanel">
+		<control type="group">
+			<width>520</width>
+			<height>84</height>
+			<!-- Silo glass: volume -->
+			<control type="image">
+				<left>0</left><top>0</top><width>520</width><height>84</height>
+				<texture border="28" colordiffuse="SkylineGlass">silo/menu_panel.png</texture>
+				<visible>![Window.IsActive(fullscreenvideo) + [VideoPlayer.Content(LiveTV) | !String.IsEmpty(Window(Home).Property(silokodi.cmu.state))]]</visible>
+			</control>
+			<control type="group">
+			    <visible>Window.IsActive(fullscreenvideo) + [VideoPlayer.Content(LiveTV) | !String.IsEmpty(Window(Home).Property(silokodi.cmu.state))]</visible>
+			    <left>0</left><top>0</top>
+			    <control type="image">
+			        <left>-2</left><top>-2</top><width>524</width><height>88</height>
+			        <texture border="8" colordiffuse="8C000000">silo/guide_rim.png</texture>
+			    </control>
+			    <control type="image">
+			        <width>520</width><height>84</height>
+			        <texture border="8" colordiffuse="SkylineLiveGlassText">silo/guide_cell.png</texture>
+			    </control>
+			    <control type="image">
+			        <left>3</left><top>3</top><width>514</width><height>40</height>
+			        <texture flipy="true" colordiffuse="1AFFFFFF">silo/scrim_bottom_white.png</texture>
+			    </control>
+			    <control type="image">
+			        <width>520</width><height>84</height>
+			        <texture border="8" colordiffuse="B3E6EEFF">silo/guide_rim.png</texture>
+			    </control>
+			</control>
+			<!-- end Silo glass: volume -->
+			<control type="image">
+				<left>28</left>
+				<top>22</top>
+				<width>40</width>
+				<height>40</height>
+				<texture colordiffuse="white">$VAR[VolumeIconVar]</texture>
+			</control>
+			<control type="group">
+				<animation effect="fade" start="100" end="35" time="150" condition="Player.Muted">Conditional</animation>
+				<control type="progress">
+					<left>92</left>
+					<top>38</top>
+					<width>288</width>
+					<height>8</height>
+					<info>Player.Volume</info>
+					<texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+					<midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
+				</control>
+				<control type="label">
+					<left>388</left>
+					<top>22</top>
+					<width>108</width>
+					<height>40</height>
+					<align>right</align>
+					<aligny>center</aligny>
+					<font>silo_badge</font>
+					<textcolor>FFEDEDED</textcolor>
+					<label>$INFO[Player.Volume]</label>
+				</control>
+			</control>
+		</control>
+	</include>
+	<!-- Silo Skyline settings dialogs (tools/build_frame.py) -->
+	<include name="SiloSettingsRows">
+		<param name="rows_left">29</param>
+		<param name="rows_top">100</param>
+		<param name="rows_width">1160</param>
+		<param name="rows_height">750</param>
+		<param name="slider_text">800</param>
+		<param name="buttons_left">1210</param>
+		<param name="buttons_top">92</param>
+		<param name="bar_left">1189</param>
+		<definition>
+			<control type="grouplist" id="5">
+				<description>control area</description>
+				<left>$PARAM[rows_left]</left>
+				<top>$PARAM[rows_top]</top>
+				<width>$PARAM[rows_width]</width>
+				<height>$PARAM[rows_height]</height>
+				<pagecontrol>60</pagecontrol>
+				<onleft>9000</onleft>
+				<onright>60</onright>
+				<onup>5</onup>
+				<ondown>5</ondown>
+			</control>
+			<control type="button" id="7">
+				<description>Default Button</description>
+				<include>DefaultSettingButton</include>
+			</control>
+			<control type="radiobutton" id="8">
+				<description>Default RadioButton</description>
+				<include>DefaultSettingButton</include>
+			</control>
+			<control type="spincontrolex" id="9">
+				<description>Default SpinControlex</description>
+				<include>DefaultSettingButton</include>
+			</control>
+			<control type="image" id="11">
+				<description>separator image</description>
+				<height>3</height>
+				<texture colordiffuse="14FFFFFF">colors/white.png</texture>
+			</control>
+			<control type="edit" id="12">
+				<include>DefaultSettingButton</include>
+			</control>
+			<control type="sliderex" id="13">
+				<description>Default Slider</description>
+				<include>DefaultSettingButton</include>
+				<textwidth>$PARAM[slider_text]</textwidth>
+			</control>
+			<control type="label" id="14">
+				<description>Default Label</description>
+				<include>DefaultSettingLabel</include>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>$PARAM[buttons_left]</left>
+				<top>$PARAM[buttons_top]</top>
+				<orientation>vertical</orientation>
+				<width>300</width>
+				<height>280</height>
+				<itemgap>-10</itemgap>
+				<onleft>5</onleft>
+				<onright>5</onright>
+				<include content="DefaultDialogButton">
+					<param name="id" value="28" />
+					<param name="label" value="" />
+				</include>
+				<include content="DefaultDialogButton">
+					<param name="id" value="29" />
+					<param name="label" value="" />
+				</include>
+				<include content="DefaultDialogButton">
+					<param name="id" value="30" />
+					<param name="label" value="" />
+				</include>
+			</control>
+			<control type="scrollbar" id="60">
+				<left>$PARAM[bar_left]</left>
+				<top>$PARAM[rows_top]</top>
+				<width>12</width>
+				<height>$PARAM[rows_height]</height>
+				<orientation>vertical</orientation>
+				<onleft>5</onleft>
+				<onright>9000</onright>
+				<animation effect="fade" start="0" end="100" delay="300" time="320">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+			</control>
+		</definition>
+	</include>
+	<include name="SiloSettingsMiddle">
+		<control type="group">
+			<top>105</top>
+			<centerleft>50%</centerleft>
+			<width>1520</width>
+			<include>Animation_DialogPopupVisible</include>
+			<visible>!Window.IsVisible(sliderdialog)</visible>
+			<include content="DialogBackgroundCommons">
+				<param name="width" value="1520" />
+				<param name="height" value="870" />
+				<param name="header_label" value="" />
+				<param name="header_id" value="2" />
+			</include>
+			<include>SiloSettingsRows</include>
+		</control>
+	</include>
+	<include name="SiloSettingsSide">
+		<control type="group">
+			<left>1080</left><top>0</top><width>840</width><height>1080</height>
+			<animation effect="slide" start="840,0" end="0,0" time="260" tween="cubic" easing="out">WindowOpen</animation>
+			<animation effect="slide" start="0,0" end="840,0" time="200" tween="cubic" easing="in">WindowClose</animation>
+			<!-- The sound's or subtitles' delay has a bar of its own (DialogSlider.xml): the picture meanwhile. -->
+			<animation effect="fade" time="160">VisibleChange</animation>
+			<visible>!Window.IsVisible(sliderdialog)</visible>
+			<control type="button">
+				<left>-1080</left><top>0</top><width>1920</width><height>1080</height>
+				<texturefocus /><texturenofocus />
+				<onclick>Action(close)</onclick>
+			</control>
+			<control type="image">
+				<width>840</width><height>1080</height>
+				<texture colordiffuse="SkylineGlass">silo/menu_panel_flat.png</texture>
+				<visible>![Window.IsActive(fullscreenvideo) + [VideoPlayer.Content(LiveTV) | !String.IsEmpty(Window(Home).Property(silokodi.cmu.state))]]</visible>
+			</control>
+			<control type="image">
+				<width>840</width><height>1080</height>
+				<texture colordiffuse="SkylineLiveGlassText">colors/white.png</texture>
+				<visible>Window.IsActive(fullscreenvideo) + [VideoPlayer.Content(LiveTV) | !String.IsEmpty(Window(Home).Property(silokodi.cmu.state))]</visible>
+			</control>
+			<control type="label" id="2">
+				<left>52</left><top>48</top><width>700</width><height>56</height>
+				<aligny>center</aligny>
+				<font>silo_row</font>
+				<textcolor>FFEDEDED</textcolor>
+			</control>
+			<include content="SiloSettingsRows">
+				<param name="rows_left" value="28" />
+				<param name="rows_top" value="124" />
+				<param name="rows_width" value="748" />
+				<param name="rows_height" value="770" />
+				<param name="slider_text" value="400" />
+				<param name="buttons_left" value="24" />
+				<param name="buttons_top" value="940" />
+				<param name="bar_left" value="792" />
+			</include>
+		</control>
+	</include>
+	<!-- end Silo Skyline settings dialogs -->
 </includes>

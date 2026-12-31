@@ -23,7 +23,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from skyline_common import (BACKGROUND, CLOCK_W, CLOCK_X, PAGE_CLOCK_Y, ROOT, SAFE_X, TEXT, TEXT_DIM,  # noqa: E402
-                            empty_message)
+                            empty_message, write_section)
+from glass import LIVE_OR_CLIPS, popup_panel  # noqa: E402
 
 CARD = 'F21C1F24'
 FACTS = 'Window(Home).Property(silo.library.facts)'
@@ -1158,6 +1159,104 @@ def silo_dialog(text):
     return text
 
 
+# The player's own settings (audio, subtitles, video and its colours): Kodi draws every small settings page from
+# DialogSettings.xml, and only these are used with a film to look at behind them.
+PLAYER_SETTINGS_OPEN = '[%s]' % ' | '.join('Window.IsActive(osd%ssettings)' % name for name in ('audio', 'video', 'subtitle', 'cms'))
+# Where the rows, their scrollbar and the buttons go: in the middle of the screen (Kodi's own places), and at the side.
+SETTINGS_MIDDLE = {'rows_left': 29, 'rows_top': 100, 'rows_width': 1160, 'rows_height': 750, 'slider_text': 800,
+                   'buttons_left': 1210, 'buttons_top': 92, 'bar_left': 1189}
+SETTINGS_SIDE = {'rows_left': 28, 'rows_top': 124, 'rows_width': 748, 'rows_height': 770, 'slider_text': 400,
+                 'buttons_left': 24, 'buttons_top': 940, 'bar_left': 792}
+SIDE_X = 1080
+SETTINGS_START, SETTINGS_END = ('<!-- Silo Skyline settings dialogs (tools/build_frame.py) -->',
+                                '<!-- end Silo Skyline settings dialogs -->')
+
+
+def settings_dialogs(text):
+    """DialogSettings.xml in two places: the middle of the screen, and for the player's own settings a panel down the
+    right side, as Live TV's options, so what a setting does to the picture shows. Kodi reads which as the dialog
+    opens. Returns the window, and the includes it is made of (for Includes.xml)."""
+    start = text.index('\t\t\t<control type="grouplist" id="5">')
+    end = text.rindex('\t\t</control>\n\t</controls>')
+    rows = text[start:end]
+    for old, new in (('<left>29</left>', 'rows_left'), ('<width>1160</width>', 'rows_width'),
+                     ('<textwidth>800</textwidth>', 'slider_text'), ('<left>1210</left>', 'buttons_left'),
+                     ('<top>92</top>', 'buttons_top'), ('<left>1189</left>', 'bar_left'),
+                     ('<top>100</top>', 'rows_top'), ('<height>750</height>', 'rows_height')):
+        both = new in ('rows_top', 'rows_height')  # the rows' and the scrollbar's
+        assert rows.count(old) == (2 if both else 1), 'DialogSettings: %s moved in tools/source' % old
+        rows = rows.replace(old, re.sub(r'>\d+<', '>$PARAM[%s]<' % new, old))
+    middle = text[text.index('\t\t<control type="group">'):start] + '\t\t\t<include>SiloSettingsRows</include>\n\t\t</control>\n'
+    side = '''		<control type="group">
+			<left>%(x)d</left><top>0</top><width>%(w)d</width><height>1080</height>
+			<animation effect="slide" start="%(w)d,0" end="0,0" time="260" tween="cubic" easing="out">WindowOpen</animation>
+			<animation effect="slide" start="0,0" end="%(w)d,0" time="200" tween="cubic" easing="in">WindowClose</animation>
+			<!-- The sound's or subtitles' delay has a bar of its own (DialogSlider.xml): the picture meanwhile. -->
+			<animation effect="fade" time="160">VisibleChange</animation>
+			<visible>!Window.IsVisible(sliderdialog)</visible>
+			<control type="button">
+				<left>-%(x)d</left><top>0</top><width>1920</width><height>1080</height>
+				<texturefocus /><texturenofocus />
+				<onclick>Action(close)</onclick>
+			</control>
+			<control type="image">
+				<width>%(w)d</width><height>1080</height>
+				<texture colordiffuse="SkylineGlass">silo/menu_panel_flat.png</texture>
+				<visible>![%(live)s]</visible>
+			</control>
+			<control type="image">
+				<width>%(w)d</width><height>1080</height>
+				<texture colordiffuse="SkylineLiveGlassText">colors/white.png</texture>
+				<visible>%(live)s</visible>
+			</control>
+			<control type="label" id="2">
+				<left>52</left><top>48</top><width>700</width><height>56</height>
+				<aligny>center</aligny>
+				<font>silo_row</font>
+				<textcolor>%(text)s</textcolor>
+			</control>
+			<include content="SiloSettingsRows">
+%(places)s
+			</include>
+		</control>
+''' % {'x': SIDE_X, 'w': 1920 - SIDE_X, 'live': LIVE_OR_CLIPS, 'text': TEXT,
+       'places': '\n'.join('\t\t\t\t<param name="%s" value="%d" />' % place for place in SETTINGS_SIDE.items())}
+    defaults = ''.join('\t\t<param name="%s">%d</param>\n' % place for place in SETTINGS_MIDDLE.items())
+    includes = ('\t%s\n\t<include name="SiloSettingsRows">\n%s\t\t<definition>\n%s\t\t</definition>\n\t</include>\n'
+                '\t<include name="SiloSettingsMiddle">\n%s\t</include>\n\t<include name="SiloSettingsSide">\n%s\t</include>\n\t%s\n'
+                % (SETTINGS_START, defaults, rows, middle, side, SETTINGS_END))
+    window = '''<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated by tools/build_frame.py: edit that, not this. -->
+<window>
+	<defaultcontrol>5</defaultcontrol>
+	<include condition="!%(player)s">Animation_DialogPopupOpenClose</include>
+	<controls>
+		<include condition="!%(player)s">SiloSettingsMiddle</include>
+		<include condition="%(player)s">SiloSettingsSide</include>
+	</controls>
+</window>
+''' % {'player': PLAYER_SETTINGS_OPEN}
+    return window, includes
+
+
+def slider_panel(text):
+    """The delay bar (sound, subtitles) down from the screen's top edge, on the small pop-ups' panel; its dot in the
+    theme's highlight (Kodi's focus grey, for a white row, can't be seen on the panel)."""
+    old = '''			<top>20</top>
+			<centerleft>50%</centerleft>
+			<width>840</width>
+'''
+    assert old in text, 'DialogSlider: its place moved in tools/source'
+    text = text.replace(old, '\t\t\t<left>560</left>\n\t\t\t<top>78</top>\n\t\t\t<width>800</width>\n')
+    edge = '\t\t\t\t<onright>11</onright>\n'
+    assert text.count(edge) == 1, 'DialogSlider: its slider moved in tools/source'
+    text = text.replace(edge, edge + ''.join('\t\t\t\t<%s colordiffuse="SkylineFocus">buttons/slider-nib.png</%s>\n' % (t, t)
+                                             for t in ('textureslidernib', 'textureslidernibfocus')))
+    start = text.index('\t\t\t<control type="image">\n\t\t\t\t<left>-20</left>')
+    end = text.index('</control>\n', start) + len('</control>\n')
+    return text[:start] + popup_panel(-20, -30, 840, 140)[1:] + '\n' + text[end:]
+
+
 def numeric_message(text):
     """The number pad's message (control 1) in a smaller font with room for
     four lines. CoreELEC's "dangerous" settings put the code to type back
@@ -1737,6 +1836,11 @@ def main():
             text = silo_dialog(open(source, encoding='utf-8').read())
             if name == 'DialogNumeric':
                 text = numeric_message(text)
+            elif name == 'DialogSlider':
+                text = slider_panel(text)
+            elif name == 'DialogSettings':
+                text, pieces = settings_dialogs(text)
+                write_section(xml_path('Includes.xml'), SETTINGS_START, SETTINGS_END, pieces, '</includes>', last=True)
             handle.write(text)
     with open(xml_path('LoginScreen.xml'), 'w', encoding='utf-8') as handle:
         handle.write(login_screen_window())

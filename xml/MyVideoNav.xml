@@ -37,9 +37,11 @@
             <left>88</left><top>200</top>
             <width>1110</width><height>880</height>
             <orientation>vertical</orientation>
-            <ondown>noop</ondown>
             <pagecontrol>501</pagecontrol>
             <onright>501</onright>
+            <!-- Round to the first, as Up on the first goes to the last (list_ends.py
+                 would stop it): an add-on's lists are long, with no A-Z. -->
+            <ondown>50</ondown>
             <scrolltime tween="cubic" easing="out">240</scrolltime>
             <viewtype label="List">list</viewtype>
             <visible>!$EXP[SiloBrowseGrid] + !$EXP[SiloBrowseEpisodes] + !$EXP[SiloBrowseFans] + !$EXP[SiloBrowseChips] + !$EXP[SiloBrowseAddonVideos]</visible>
@@ -1362,9 +1364,9 @@
             <left>82</left><top>528</top>
             <width>1756</width><height>552</height>
             <orientation>vertical</orientation>
-            <ondown>noop</ondown>
             <pagecontrol>571</pagecontrol>
             <onright>571</onright>
+            <ondown>57</ondown>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <viewtype label="Videos">panel</viewtype>
             <onleft>9000</onleft>
@@ -2006,9 +2008,9 @@
             <left>82</left><top>200</top>
             <width>1756</width><height>880</height>
             <orientation>vertical</orientation>
-            <ondown>noop</ondown>
             <pagecontrol>521</pagecontrol>
             <onright>521</onright>
+            <ondown>52</ondown>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <viewtype label="Episodes">list</viewtype>
             <visible>$EXP[SiloBrowseEpisodes]</visible>
@@ -2230,7 +2232,7 @@
             <left>768</left><top>200</top>
             <width>1064</width><height>856</height>
             <orientation>vertical</orientation>
-            <ondown>noop</ondown>
+            <ondown>58</ondown>
             <scrolltime tween="cubic" easing="out">200</scrolltime>
             <viewtype label="Extra Info">biginfo</viewtype>
             <visible>$EXP[SiloBrowseExtra]</visible>

@@ -1,53 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Silo Skyline: Kodi's messages, questions and progress. The buttons are as wide as their
+     names (a long one ran past its button), with room under them. -->
 <window>
 	<include>Animation_DialogPopupOpenClose</include>
 	<depth>DepthDialog+</depth>
 	<controls>
 		<control type="group">
-			<height>400</height>
+			<height>404</height>
 			<centertop>50%</centertop>
 			<centerleft>50%</centerleft>
 			<width>915</width>
 			<include content="DialogBackgroundCommons">
 				<param name="width" value="915" />
-				<param name="height" value="380" />
+				<param name="height" value="404" />
 				<param name="header_label" value="" />
 				<param name="header_id" value="1" />
 			</include>
 			<control type="textbox" id="9">
-				<left>30</left>
-				<top>82</top>
-				<width>855</width>
-				<height>165</height>
+				<left>40</left>
+				<top>80</top>
+				<width>835</width>
+				<height>178</height>
 				<font>silo_plot</font>
 				<textcolor>D9EDEDED</textcolor>
 				<label></label>
 				<autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
 			</control>
 			<control type="progress" id="20">
-				<left>30</left>
-				<top>262</top>
-				<width>855</width>
-				<height>24</height>
+				<left>40</left>
+				<top>258</top>
+				<width>835</width>
+				<height>8</height>
 				<info>System.Progressbar</info>
+				<texturebg colordiffuse="33FFFFFF">colors/white.png</texturebg>
+				<midtexture colordiffuse="FFEDEDED">colors/white.png</midtexture>
 			</control>
 			<control type="grouplist" id="9000">
 				<orientation>horizontal</orientation>
 				<left>0</left>
-				<top>290</top>
+				<top>280</top>
 				<width>915</width>
 				<align>center</align>
 				<include content="DefaultDialogButton">
 					<param name="id" value="11" />
 					<param name="label" value="" />
+					<param name="width" value="auto" />
+					<param name="minwidth" value="280" />
+					<param name="maxwidth" value="440" />
+					<param name="textoffsetx" value="40" />
 				</include>
 				<include content="DefaultDialogButton">
 					<param name="id" value="10" />
 					<param name="label" value="" />
+					<param name="width" value="auto" />
+					<param name="minwidth" value="280" />
+					<param name="maxwidth" value="440" />
+					<param name="textoffsetx" value="40" />
 				</include>
 				<include content="DefaultDialogButton">
 					<param name="id" value="12" />
 					<param name="label" value="" />
+					<param name="width" value="auto" />
+					<param name="minwidth" value="280" />
+					<param name="maxwidth" value="440" />
+					<param name="textoffsetx" value="40" />
 				</include>
 			</control>
 		</control>

@@ -39,3 +39,16 @@ def raised_glass(x, y, w, h, fill=GLASS, visible=None, indent='        '):
 %(p)s</control>'''
     return out % {'p': p, 'x': x, 'y': y, 'w': w, 'h': h, 'w4': w + 4, 'h4': h + 4, 'w6': w - 6, 'fill': fill,
                   'visible': '\n%s    <visible>%s</visible>' % (p, visible) if visible else ''}
+
+
+def popup_panel(x, y, w, h, indent='\t\t\t'):
+    """The panel of a small pop-up: the skin's usual one, or over live TV (or a
+    match's clips before it) the raised glass."""
+    p = indent
+    return '''
+%(p)s<control type="image">
+%(p)s	<left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
+%(p)s	<texture border="28" colordiffuse="SkylineGlass">silo/menu_panel.png</texture>
+%(p)s	<visible>![%(live)s]</visible>
+%(p)s</control>''' % {'p': p, 'x': x, 'y': y, 'w': w, 'h': h, 'live': LIVE_OR_CLIPS} + raised_glass(
+        x, y, w, h, GLASS_TEXT, LIVE_OR_CLIPS, indent=indent)

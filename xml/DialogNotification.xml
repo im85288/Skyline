@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Silo Skyline: a notice as Silo's TV apps draw one, a rounded panel in the
      player's Smoke colour with an icon and the message, top right under the
-     menu bar. Kodi fills 400 (icon), 401 (heading) and 402 (message). -->
+     menu bar. Kodi fills 400 (icon), 401 (heading) and 402 (message). The
+     message has two lines (a longer one scrolls through them); with one, it
+     and the heading stay centred. -->
 <window>
 	<zorder>3</zorder>
 	<controls>
@@ -10,27 +12,26 @@
 			<top>136</top>
 			<right>96</right>
 			<width>640</width>
-			<height>128</height>
+			<height>136</height>
 			<animation effect="fade" start="0" end="100" time="240">WindowOpen</animation>
 			<animation effect="slide" start="40,0" end="0,0" time="240" tween="cubic" easing="out">WindowOpen</animation>
 			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
 			<visible>String.IsEmpty(Window(Home).Property(script.cinemavision.running))</visible>
+			<!-- Silo glass: notice -->
 			<control type="image">
-				<width>640</width>
-				<height>128</height>
+				<left>0</left><top>0</top><width>640</width><height>136</height>
 				<texture border="28" colordiffuse="SkylineGlass">silo/menu_panel.png</texture>
 				<visible>![Window.IsActive(fullscreenvideo) + [VideoPlayer.Content(LiveTV) | !String.IsEmpty(Window(Home).Property(silokodi.cmu.state))]]</visible>
 			</control>
-			<!-- Silo glass: notice -->
 			<control type="group">
 			    <visible>Window.IsActive(fullscreenvideo) + [VideoPlayer.Content(LiveTV) | !String.IsEmpty(Window(Home).Property(silokodi.cmu.state))]</visible>
 			    <left>0</left><top>0</top>
 			    <control type="image">
-			        <left>-2</left><top>-2</top><width>644</width><height>132</height>
+			        <left>-2</left><top>-2</top><width>644</width><height>140</height>
 			        <texture border="8" colordiffuse="8C000000">silo/guide_rim.png</texture>
 			    </control>
 			    <control type="image">
-			        <width>640</width><height>128</height>
+			        <width>640</width><height>136</height>
 			        <texture border="8" colordiffuse="SkylineLiveGlassText">silo/guide_cell.png</texture>
 			    </control>
 			    <control type="image">
@@ -38,14 +39,14 @@
 			        <texture flipy="true" colordiffuse="1AFFFFFF">silo/scrim_bottom_white.png</texture>
 			    </control>
 			    <control type="image">
-			        <width>640</width><height>128</height>
+			        <width>640</width><height>136</height>
 			        <texture border="8" colordiffuse="B3E6EEFF">silo/guide_rim.png</texture>
 			    </control>
 			</control>
 			<!-- end Silo glass: notice -->
 			<control type="image">
 				<left>24</left>
-				<top>24</top>
+				<top>28</top>
 				<width>80</width>
 				<height>80</height>
 				<texture border="14" colordiffuse="1AFFFFFF">silo/card_landscape_mask.png</texture>
@@ -53,34 +54,37 @@
 			<control type="image" id="400">
 				<description>icon</description>
 				<left>36</left>
-				<top>36</top>
+				<top>40</top>
 				<width>56</width>
 				<height>56</height>
 				<aspectratio>keep</aspectratio>
 			</control>
-			<control type="fadelabel" id="401">
-				<description>heading</description>
+			<control type="grouplist">
 				<left>124</left>
-				<top>24</top>
+				<top>0</top>
 				<width>492</width>
-				<height>40</height>
-				<font>silo_meta</font>
-				<textcolor>FFEDEDED</textcolor>
-				<aligny>center</aligny>
-				<scrollout>false</scrollout>
-				<pauseatend>2000</pauseatend>
-			</control>
-			<control type="fadelabel" id="402">
-				<description>message</description>
-				<left>124</left>
-				<top>64</top>
-				<width>492</width>
-				<height>40</height>
-				<font>silo_detail</font>
-				<textcolor>99EDEDED</textcolor>
-				<aligny>center</aligny>
-				<scrollout>false</scrollout>
-				<pauseatend>2000</pauseatend>
+				<height>136</height>
+				<orientation>vertical</orientation>
+				<align>center</align>
+				<itemgap>0</itemgap>
+				<control type="fadelabel" id="401">
+					<description>heading</description>
+					<width>492</width>
+					<height>40</height>
+					<font>silo_meta</font>
+					<textcolor>FFEDEDED</textcolor>
+					<aligny>center</aligny>
+					<scrollout>false</scrollout>
+					<pauseatend>2000</pauseatend>
+				</control>
+				<control type="textbox" id="402">
+					<description>message</description>
+					<width>492</width>
+					<height min="30" max="66">auto</height>
+					<font>silo_detail</font>
+					<textcolor>BFEDEDED</textcolor>
+					<autoscroll delay="2500" time="1200" repeat="4000">true</autoscroll>
+				</control>
 			</control>
 		</control>
 	</controls>

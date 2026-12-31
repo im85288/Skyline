@@ -127,13 +127,17 @@
 		<param name="onclick"></param>
 		<param name="visible">true</param>
 		<param name="enable">true</param>
+		<!-- With width auto: as wide as its name, from minwidth to maxwidth. -->
+		<param name="minwidth">0</param>
+		<param name="maxwidth">0</param>
+		<param name="textoffsetx">20</param>
 		<definition>
 			<control type="button" id="$PARAM[id]">
-				<width>$PARAM[width]</width>
+				<width min="$PARAM[minwidth]" max="$PARAM[maxwidth]">$PARAM[width]</width>
 				<height>$PARAM[height]</height>
 				<label>$PARAM[label]</label>
 				<font>$PARAM[font]</font>
-				<textoffsetx>20</textoffsetx>
+				<textoffsetx>$PARAM[textoffsetx]</textoffsetx>
 				<onclick>$PARAM[onclick]</onclick>
 				<wrapmultiline>$PARAM[wrapmultiline]</wrapmultiline>
 				<align>center</align>

@@ -359,6 +359,7 @@ def addon_videos_view():
             <left>%(gx)d</left><top>%(top)d</top>
             <width>%(gw)d</width><height>%(gh)d</height>
             <orientation>vertical</orientation>
+            <ondown>%(id)d</ondown>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <viewtype label="Videos">panel</viewtype>
             <onleft>%(menu)d</onleft>
@@ -472,6 +473,7 @@ def extra_view():
             <left>%(lx)d</left><top>%(top)d</top>
             <width>%(lw)d</width><height>%(lh)d</height>
             <orientation>vertical</orientation>
+            <ondown>%(id)d</ondown>
             <scrolltime tween="cubic" easing="out">200</scrolltime>
             <viewtype label="Extra Info">biginfo</viewtype>
             <visible>$EXP[SiloBrowseExtra]</visible>
@@ -921,6 +923,9 @@ def build():
             <left>%(lx)d</left><top>%(views_top)d</top>
             <width>1110</width><height>%(views_h)d</height>
             <orientation>vertical</orientation>
+            <!-- Round to the first, as Up on the first goes to the last (list_ends.py
+                 would stop it): an add-on's lists are long, with no A-Z. -->
+            <ondown>50</ondown>
             <scrolltime tween="cubic" easing="out">240</scrolltime>
             <viewtype label="List">list</viewtype>
             <visible>!$EXP[SiloBrowseGrid] + !$EXP[SiloBrowseEpisodes] + !$EXP[SiloBrowseFans] + !$EXP[SiloBrowseChips] + !$EXP[SiloBrowseAddonVideos]</visible>
@@ -1005,6 +1010,7 @@ def build():
             <left>%(gx)d</left><top>%(views_top)d</top>
             <width>%(ew)d</width><height>%(views_h)d</height>
             <orientation>vertical</orientation>
+            <ondown>52</ondown>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <viewtype label="Episodes">list</viewtype>
             <visible>$EXP[SiloBrowseEpisodes]</visible>

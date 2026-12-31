@@ -160,6 +160,12 @@ def variables():
          '$INFO[VideoPlayer.Season,S,]$INFO[VideoPlayer.Episode, E,]$INFO[VideoPlayer.Title, · ,]'),
         (None, '$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Genre, · ,]')])
     # The same on the pause screen, where a film's year is with its length below.
+    # What's next in the playlist (the Info view).
+    after = 'VideoPlayer.offset(1).%s'
+    out += variable('SiloInfoNext', [
+        ('!String.IsEmpty(%s)' % after % 'TVShowTitle', 'Next: $INFO[%s]$INFO[%s, · S,]$INFO[%s, E,]$INFO[%s, · ,]' % tuple(
+            after % field for field in ('TVShowTitle', 'Season', 'Episode', 'Title'))),
+        (None, '$INFO[%s,Next: ,]' % after % 'Title')])
     out += variable('SiloPauseLine', [
         ('PVR.IsPlayingEpgTag | !String.IsEmpty(VideoPlayer.TVShowTitle)', '$VAR[SiloShowcaseLine]'),
         (None, '$INFO[VideoPlayer.Genre]')])
@@ -302,24 +308,22 @@ def ratings(indent='\t\t\t\t\t'):
     return out
 
 
-def logo(left, top, width, height, font, name_width=None, logo_moves='', name_moves=''):
+def logo(left, top, width, height, font, name_width=None, logo_moves='', name_moves='', name_narrow=None):
     """The clearlogo, or the name in its place: up to two lines, from the
     bottom up (a long catch-up programme's name was cut off on one), as wide
     as name_width (the clearlogo's box keeps width). Each may have its own
-    movement."""
-    return '''
-			<control type="image">%(logo_moves)s
-				<left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
-				<aspectratio align="left" aligny="bottom">keep</aspectratio>
-				<texture>$VAR[PlayerClearLogoVar]</texture>
-			</control>
+    movement. name_narrow: (condition, width), the name's width while it holds."""
+    names = [(name_width or width, '')]
+    if name_narrow:
+        names = [(name_width or width, ' + ![%s]' % name_narrow[0]), (name_narrow[1], ' + ' + name_narrow[0])]
+    name = '''
 			<!-- A list with one text box: a label can't be aligned to the bottom in Kodi 21. -->
 			<control type="grouplist">%(name_moves)s
 				<left>%(x)d</left><top>%(y)d</top><width>%(nw)d</width><height>%(h)d</height>
 				<orientation>vertical</orientation>
 				<align>bottom</align>
 				<itemgap>0</itemgap>
-				<visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
+				<visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))%(when)s</visible>
 				<control type="textbox">
 					<width>%(nw)d</width><height min="20" max="%(h)d">auto</height>
 					<font>%(font)s</font>
@@ -327,8 +331,15 @@ def logo(left, top, width, height, font, name_width=None, logo_moves='', name_mo
 					<label>$VAR[SiloShowcaseName]</label>
 					<shadowcolor>99000000</shadowcolor>
 				</control>
-			</control>''' % {'x': left, 'y': top, 'w': width, 'h': height, 'nw': name_width or width, 'font': font,
-                       'text': TEXT, 'logo_moves': logo_moves, 'name_moves': name_moves}
+			</control>'''
+    return '''
+			<control type="image">%(logo_moves)s
+				<left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<texture>$VAR[PlayerClearLogoVar]</texture>
+			</control>''' % {'x': left, 'y': top, 'w': width, 'h': height, 'logo_moves': logo_moves} + ''.join(
+        name % {'x': left, 'y': top, 'h': height, 'nw': wide, 'when': when, 'font': font, 'text': TEXT,
+                'name_moves': name_moves} for wide, when in names)
 
 
 # Catch-up's channel logo (KodiConnectForSilo publishes it while a programme
@@ -370,6 +381,88 @@ def shade():
         'bar': image(0, 540, 1920, 540, 'scrim_bottom.png')}
 
 
+# The remote's Info key over a video: what it's about, beside Showcase's title, or over the Silo style's.
+INFO = '[$EXP[SiloShowInfo] | Window.IsActive(fullscreeninfo)] + !Window.IsActive(playerprocessinfo)'
+INFO_X = 900
+
+
+def info_text(left, top, width, height, plot, align='left', indent=4):
+    """The tagline, the plot (a long one scrolls) and what's next in the playlist, as many as there are."""
+    out = '''
+<control type="grouplist">
+	<left>%(x)d</left><top>%(y)d</top><width>%(w)d</width><height>%(h)d</height>
+	<orientation>vertical</orientation>
+	<align>%(align)s</align>
+	<itemgap>4</itemgap>
+	<control type="label">
+		<width>%(w)d</width><height>40</height>
+		<aligny>center</aligny>
+		<font>silo_meta</font>
+		<textcolor>%(text)s</textcolor>
+		<label>[B]$INFO[VideoPlayer.Tagline][/B]</label>
+		<shadowcolor>99000000</shadowcolor>
+		<visible>!String.IsEmpty(VideoPlayer.Tagline)</visible>
+	</control>
+	<control type="textbox">
+		<width>%(w)d</width><height min="34" max="%(plot)d">auto</height>
+		<font>silo_plot</font>
+		<textcolor>%(text)s</textcolor>
+		<label fallback="10005">$INFO[VideoPlayer.Plot]</label>
+		<shadowcolor>99000000</shadowcolor>
+		<autoscroll delay="5000" time="2000" repeat="7500">true</autoscroll>
+	</control>
+	<control type="label">
+		<width>%(w)d</width><height>34</height>
+		<aligny>center</aligny>
+		<font>silo_detail</font>
+		<textcolor>%(dim)s</textcolor>
+		<label>$VAR[SiloInfoNext]</label>
+		<shadowcolor>99000000</shadowcolor>
+		<visible>!String.IsEmpty(VideoPlayer.offset(1).Title)</visible>
+	</control>
+</control>''' % {'x': left, 'y': top, 'w': width, 'h': height, 'plot': plot, 'align': align, 'text': TEXT, 'dim': TEXT_DIM}
+    return out.replace('\n', '\n' + '\t' * indent)
+
+
+def info_shade():
+    """The Silo style's title and Info's text over it, over a bright picture: under them both."""
+    return '''
+			<control type="group">
+				<visible>Skin.HasSetting(%s) + %s</visible>
+				<animation effect="fade" time="200">VisibleChange</animation>
+				<control type="image">
+					<left>0</left><top>240</top><width>1920</width><height>840</height>
+					<texture>silo/scrim_bottom.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left><top>0</top><width>1920</width><height>1080</height>
+					<texture>silo/corner_shade.png</texture>
+				</control>
+			</control>''' % (SETTING, INFO)
+
+
+def info():
+    """What Info adds to the player: in Showcase to the right of the title, whose own lines keep to their half
+    meanwhile (overlay); in the Silo style above its title, which is the screen's width."""
+    return '''
+			<control type="group">
+				<visible>%(shown)s</visible>%(moves)s
+				<control type="image">
+					<left>0</left><top>0</top><width>1920</width><height>1080</height>
+					<texture flipx="true">silo/corner_shade.png</texture>
+				</control>%(beside)s
+			</control>
+			<control type="group">
+				<visible>Skin.HasSetting(%(setting)s) + %(info)s + %(still)s</visible>
+				<animation effect="fade" time="200">VisibleChange</animation>
+%(over)s
+			</control>''' % {
+        'shown': '%s + %s + !$EXP[SiloPlayerMoving]' % (SHOWN, INFO), 'moves': moves(240, 26, 340, 70, drop=0),
+        'setting': SETTING, 'info': INFO, 'still': NO_STRIP,
+        'beside': info_text(INFO_X, TITLE_PLACE[1], 1824 - INFO_X, 260, 178),
+        'over': info_text(96, 404, 1200, 260, 178, align='bottom')}
+
+
 def overlay():
     """Screen 1, over Silo's bar: logo, line and badges; a clock. The logo leaves at once for the pause screen, whose
     own glides on from its place."""
@@ -385,7 +478,16 @@ def overlay():
 					<textcolor>%(text)s</textcolor>
 					<label>$VAR[SiloShowcaseLine]</label>
 					<shadowcolor>99000000</shadowcolor>
-					<visible>String.IsEmpty(%(chlogo)s)</visible>
+					<visible>String.IsEmpty(%(chlogo)s) + ![%(info)s]</visible>
+				</control>
+				<!-- With Info's text beside it. -->
+				<control type="label">
+					<left>96</left><top>720</top><width>%(half)d</width><height>44</height>
+					<font>silo_meta</font>
+					<textcolor>%(text)s</textcolor>
+					<label>$VAR[SiloShowcaseLine]</label>
+					<shadowcolor>99000000</shadowcolor>
+					<visible>String.IsEmpty(%(chlogo)s) + %(info)s</visible>
 				</control>
 				<!-- Catch-up: the channel's logo first (KodiConnectForSilo's tv.catchup_logo;
 				     Kodi's icon for it is the programme's picture), the line after it. -->
@@ -402,7 +504,15 @@ def overlay():
 					<textcolor>%(text)s</textcolor>
 					<label>$VAR[SiloShowcaseLine]</label>
 					<shadowcolor>99000000</shadowcolor>
-					<visible>!String.IsEmpty(%(chlogo)s)</visible>
+					<visible>!String.IsEmpty(%(chlogo)s) + ![%(info)s]</visible>
+				</control>
+				<control type="label">
+					<left>%(after_logo)d</left><top>720</top><width>%(after_logo_half)d</width><height>44</height>
+					<font>silo_meta</font>
+					<textcolor>%(text)s</textcolor>
+					<label>$VAR[SiloShowcaseLine]</label>
+					<shadowcolor>99000000</shadowcolor>
+					<visible>!String.IsEmpty(%(chlogo)s) + %(info)s</visible>
 				</control>
 				<control type="grouplist">
 					<left>96</left><top>776</top><width>1728</width><height>40</height>
@@ -419,8 +529,9 @@ def overlay():
         'shown': '%s + $EXP[SiloPlayerFull] + !$EXP[SiloPlayerMoving]' % SHOWN, 'clock_shown': '%s + $EXP[SiloPlayerFull]' % SHOWN,
         'logo_moves': moves(240, 26, 340, 70, drop=0, hidden='!$EXP[SiloPauseScreen]'), 'moves': moves(240, 26, 340, 70, drop=0),
         'clock_moves': moves(240, 0, 0, 70, drop=0, leave=120),
+        'info': INFO, 'half': INFO_X - 96 - 24, 'after_logo_half': INFO_X - CATCHUP_LINE_X - 24,
         'text': TEXT, 'clock': clock(1824 - CLOCK_W, indent=16), 'chlogo': CATCHUP_LOGO, 'after_logo': CATCHUP_LINE_X, 'after_logo_w': 1596 - CATCHUP_LINE_X,
-        'logo': logo(*TITLE_PLACE, font='silo_osd_title', name_width=1200).replace('\n\t\t\t', '\n\t\t\t\t'),
+        'logo': logo(*TITLE_PLACE, font='silo_osd_title', name_width=1200, name_narrow=(INFO, INFO_X - 96 - 24)).replace('\n\t\t\t', '\n\t\t\t\t'),
         # KodiConnectForSilo's badges for what's playing, else Kodi's player's own.
         'badges': badge('$VAR[SiloShowcaseMpaa]', '[!String.IsEmpty(%s) | !String.IsEmpty(VideoPlayer.mpaa)]' % PLAYING % 'mpaa')
         + ''.join(badge('$VAR[SiloShowcaseBadge%d]' % n, '!String.IsEmpty(%s)' % PLAYING % ('badge%d' % n))
@@ -912,7 +1023,9 @@ def main():
                           lambda m: label + '\n\t\t\t\t<visible>Skin.HasSetting(%s)</visible>' % SETTING, text, count=1)
         # Before the bar's track; the shade first, under the rest.
         text = put(text, 'Showcase overlay', overlay() + '\n\t\t\t', '\t\t\t<!-- The bar: track, buffered, played. -->')
-        text = put(text, 'Showcase shade', shade() + '\n\t\t\t', '\t\t\t' + block('Showcase overlay')[0])
+        text = put(text, 'Info shade', info_shade() + '\n\t\t\t', '\t\t\t<control type="label">\n\t\t\t\t<left>96</left><top>684</top>')
+        text = put(text, 'Info', info() + '\n\t\t\t', '\t\t\t' + block('Showcase overlay')[0])
+        text = put(text, 'Showcase shade', shade() + '\n\t\t\t', '\t\t\t' + block('Info')[0])
         return put(text, 'Showcase bar', bar(), "\t\t\t<!-- Showcase's bar. -->", before=False)
 
     edit('DialogSeekBar.xml', seekbar)

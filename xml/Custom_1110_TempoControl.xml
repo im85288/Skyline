@@ -1,62 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Silo Skyline: the play speed, on the sound delay's panel (DialogSlider.xml). -->
 <window id="1110" type="dialog">
 	<defaultcontrol>11</defaultcontrol>
 	<include>Animation_DialogPopupOpenClose</include>
 	<depth>DepthOSD+</depth>
 	<controls>
 		<control type="group">
-			<top>20</top>
-			<centerleft>50%</centerleft>
+			<left>540</left>
+			<top>48</top>
 			<width>840</width>
+			<height>84</height>
+			<!-- Silo glass: play speed -->
 			<control type="image">
-				<left>-20</left>
-				<top>-30</top>
-				<width>840</width>
-				<height>100</height>
-				<texture>dialogs/dialog-bg-nobo.png</texture>
-				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
-				<bordersize>20</bordersize>
+				<left>0</left><top>0</top><width>840</width><height>84</height>
+				<texture border="28" colordiffuse="SkylineGlass">silo/menu_panel.png</texture>
+				<visible>![Window.IsActive(fullscreenvideo) + [VideoPlayer.Content(LiveTV) | !String.IsEmpty(Window(Home).Property(silokodi.cmu.state))]]</visible>
 			</control>
+			<control type="group">
+			    <visible>Window.IsActive(fullscreenvideo) + [VideoPlayer.Content(LiveTV) | !String.IsEmpty(Window(Home).Property(silokodi.cmu.state))]</visible>
+			    <left>0</left><top>0</top>
+			    <control type="image">
+			        <left>-2</left><top>-2</top><width>844</width><height>88</height>
+			        <texture border="8" colordiffuse="8C000000">silo/guide_rim.png</texture>
+			    </control>
+			    <control type="image">
+			        <width>840</width><height>84</height>
+			        <texture border="8" colordiffuse="SkylineLiveGlassText">silo/guide_cell.png</texture>
+			    </control>
+			    <control type="image">
+			        <left>3</left><top>3</top><width>834</width><height>40</height>
+			        <texture flipy="true" colordiffuse="1AFFFFFF">silo/scrim_bottom_white.png</texture>
+			    </control>
+			    <control type="image">
+			        <width>840</width><height>84</height>
+			        <texture border="8" colordiffuse="B3E6EEFF">silo/guide_rim.png</texture>
+			    </control>
+			</control>
+			<!-- end Silo glass: play speed -->
 			<control type="label">
 				<description>Dialog header</description>
-				<left>40</left>
-				<top>10</top>
-				<width>550</width>
-				<height>20</height>
+				<left>60</left>
+				<top>22</top>
+				<width>440</width>
+				<height>40</height>
 				<aligny>center</aligny>
-				<font>font14</font>
+				<font>silo_meta</font>
+				<textcolor>BFEDEDED</textcolor>
 				<label>$LOCALIZE[31142]</label>
 			</control>
 			<control type="label">
-				<left>120</left>
-				<top>10</top>
-				<width>550</width>
-				<height>20</height>
+				<left>500</left>
+				<top>22</top>
+				<width>190</width>
+				<height>40</height>
 				<align>right</align>
 				<aligny>center</aligny>
-				<font>font14</font>
+				<font>silo_meta</font>
+				<textcolor>FFEDEDED</textcolor>
 				<label>$INFO[Player.playspeed]</label>
 			</control>
 			<control type="button" id="11">
-				<left>690</left>
-				<top>10</top>
+				<left>712</left>
+				<top>32</top>
 				<width>28</width>
 				<height>20</height>
 				<onleft>12</onleft>
 				<onright>12</onright>
-				<texturefocus colordiffuse="button_focus">overlays/arrowdown.png</texturefocus>
-				<texturenofocus>overlays/arrowdown.png</texturenofocus>
+				<texturefocus colordiffuse="FFEDEDED">overlays/arrowdown.png</texturefocus>
+				<texturenofocus colordiffuse="66EDEDED">overlays/arrowdown.png</texturenofocus>
 				<onclick>PlayerControl(TempoDown)</onclick>
 			</control>
 			<control type="button" id="12">
-				<left>730</left>
-				<top>10</top>
+				<left>752</left>
+				<top>32</top>
 				<width>28</width>
 				<height>20</height>
 				<onleft>11</onleft>
 				<onright>11</onright>
-				<texturefocus flipy="true" colordiffuse="button_focus">overlays/arrowdown.png</texturefocus>
-				<texturenofocus flipy="true">overlays/arrowdown.png</texturenofocus>
+				<texturefocus flipy="true" colordiffuse="FFEDEDED">overlays/arrowdown.png</texturefocus>
+				<texturenofocus flipy="true" colordiffuse="66EDEDED">overlays/arrowdown.png</texturenofocus>
 				<onclick>PlayerControl(TempoUp)</onclick>
 			</control>
 		</control>

@@ -12755,6 +12755,10 @@
         <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.Season,S,]$INFO[VideoPlayer.Episode, E,]$INFO[VideoPlayer.Title, · ,]</value>
         <value>$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Genre, · ,]</value>
     </variable>
+    <variable name="SiloInfoNext">
+        <value condition="!String.IsEmpty(VideoPlayer.offset(1).TVShowTitle)">Next: $INFO[VideoPlayer.offset(1).TVShowTitle]$INFO[VideoPlayer.offset(1).Season, · S,]$INFO[VideoPlayer.offset(1).Episode, E,]$INFO[VideoPlayer.offset(1).Title, · ,]</value>
+        <value>$INFO[VideoPlayer.offset(1).Title,Next: ,]</value>
+    </variable>
     <variable name="SiloPauseLine">
         <value condition="PVR.IsPlayingEpgTag | !String.IsEmpty(VideoPlayer.TVShowTitle)">$VAR[SiloShowcaseLine]</value>
         <value>$INFO[VideoPlayer.Genre]</value>

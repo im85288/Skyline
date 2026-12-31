@@ -5,17 +5,33 @@
 	<depth>DepthOSD+</depth>
 	<controls>
 		<control type="group">
-			<top>20</top>
-			<centerleft>50%</centerleft>
-			<width>840</width>
+			<left>560</left>
+			<top>78</top>
+			<width>800</width>
 			<control type="image">
-				<left>-20</left>
-				<top>-30</top>
-				<width>840</width>
-				<height>155</height>
-				<texture>dialogs/dialog-bg-nobo.png</texture>
-				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
-				<bordersize>20</bordersize>
+				<left>-20</left><top>-30</top><width>840</width><height>140</height>
+				<texture border="28" colordiffuse="SkylineGlass">silo/menu_panel.png</texture>
+				<visible>![Window.IsActive(fullscreenvideo) + [VideoPlayer.Content(LiveTV) | !String.IsEmpty(Window(Home).Property(silokodi.cmu.state))]]</visible>
+			</control>
+			<control type="group">
+			    <visible>Window.IsActive(fullscreenvideo) + [VideoPlayer.Content(LiveTV) | !String.IsEmpty(Window(Home).Property(silokodi.cmu.state))]</visible>
+			    <left>-20</left><top>-30</top>
+			    <control type="image">
+			        <left>-2</left><top>-2</top><width>844</width><height>144</height>
+			        <texture border="8" colordiffuse="8C000000">silo/guide_rim.png</texture>
+			    </control>
+			    <control type="image">
+			        <width>840</width><height>140</height>
+			        <texture border="8" colordiffuse="SkylineLiveGlassText">silo/guide_cell.png</texture>
+			    </control>
+			    <control type="image">
+			        <left>3</left><top>3</top><width>834</width><height>40</height>
+			        <texture flipy="true" colordiffuse="1AFFFFFF">silo/scrim_bottom_white.png</texture>
+			    </control>
+			    <control type="image">
+			        <width>840</width><height>140</height>
+			        <texture border="8" colordiffuse="B3E6EEFF">silo/guide_rim.png</texture>
+			    </control>
 			</control>
 			<control type="label" id="10">
 				<description>Dialog header</description>
@@ -47,6 +63,8 @@
 				<ondown>11</ondown>
 				<onleft>11</onleft>
 				<onright>11</onright>
+				<textureslidernib colordiffuse="SkylineFocus">buttons/slider-nib.png</textureslidernib>
+				<textureslidernibfocus colordiffuse="SkylineFocus">buttons/slider-nib.png</textureslidernibfocus>
 			</control>
 			<control type="group">
 				<visible>!System.GetBool(input.enablemouse)</visible>
