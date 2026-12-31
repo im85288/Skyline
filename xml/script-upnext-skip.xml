@@ -3,7 +3,8 @@
      button as Silo's skip pill, bottom right above where the player's
      controls sit: dark glass with a faint outline, white outline and text
      with focus. The glass is pill_48.png, the outline's own shape: it reaches
-     the outline all round. Control 3010 is the button. -->
+     the outline all round. Before a skip that comes by itself it fills from left
+     to right (skip_fill). Control 3010 is the button. -->
 <window>
     <defaultcontrol always="true">3010</defaultcontrol>
     <zorder>1</zorder>
@@ -26,6 +27,62 @@
                 <texturefocus border="48" colordiffuse="A6000000">silo/pill_48.png</texturefocus>
                 <texturenofocus border="48" colordiffuse="A6000000">silo/pill_48.png</texturenofocus>
                 <pulseonselect>false</pulseonselect>
+            </control>
+            <control type="label" id="3021"><width>1</width><height>1</height><visible>false</visible><label>$ADDON[service.upnext 30062]</label></control>
+            <control type="label" id="3022"><width>1</width><height>1</height><visible>false</visible><label>$ADDON[service.upnext 30063]</label></control>
+            <control type="image">
+                <left>0</left><width>12</width><height>96</height>
+                <texture colordiffuse="47FFFFFF">silo/pill_slice_1.png</texture>
+                <visible>!String.IsEmpty(Window.Property(label)) + [String.IsEqual(Window.Property(label),Control.GetLabel(3021)) | String.IsEqual(Window.Property(label),Control.GetLabel(3022))]</visible>
+                <animation effect="zoom" start="0,100" end="100,100" center="0,0" time="91" delay="0">Visible</animation>
+            </control>
+            <control type="image">
+                <left>12</left><width>12</width><height>96</height>
+                <texture colordiffuse="47FFFFFF">silo/pill_slice_2.png</texture>
+                <visible>!String.IsEmpty(Window.Property(label)) + [String.IsEqual(Window.Property(label),Control.GetLabel(3021)) | String.IsEqual(Window.Property(label),Control.GetLabel(3022))]</visible>
+                <animation effect="zoom" start="0,100" end="100,100" center="12,0" time="92" delay="91">Visible</animation>
+            </control>
+            <control type="image">
+                <left>24</left><width>12</width><height>96</height>
+                <texture colordiffuse="47FFFFFF">silo/pill_slice_3.png</texture>
+                <visible>!String.IsEmpty(Window.Property(label)) + [String.IsEqual(Window.Property(label),Control.GetLabel(3021)) | String.IsEqual(Window.Property(label),Control.GetLabel(3022))]</visible>
+                <animation effect="zoom" start="0,100" end="100,100" center="24,0" time="91" delay="183">Visible</animation>
+            </control>
+            <control type="image">
+                <left>36</left><width>12</width><height>96</height>
+                <texture colordiffuse="47FFFFFF">silo/pill_slice_4.png</texture>
+                <visible>!String.IsEmpty(Window.Property(label)) + [String.IsEqual(Window.Property(label),Control.GetLabel(3021)) | String.IsEqual(Window.Property(label),Control.GetLabel(3022))]</visible>
+                <animation effect="zoom" start="0,100" end="100,100" center="36,0" time="92" delay="274">Visible</animation>
+            </control>
+            <control type="image">
+                <left>48</left><width>284</width><height>96</height>
+                <texture colordiffuse="47FFFFFF">colors/white.png</texture>
+                <visible>!String.IsEmpty(Window.Property(label)) + [String.IsEqual(Window.Property(label),Control.GetLabel(3021)) | String.IsEqual(Window.Property(label),Control.GetLabel(3022))]</visible>
+                <animation effect="zoom" start="0,100" end="100,100" center="48,0" time="2167" delay="366">Visible</animation>
+            </control>
+            <control type="image">
+                <left>332</left><width>12</width><height>96</height>
+                <texture flipx="true" colordiffuse="47FFFFFF">silo/pill_slice_4.png</texture>
+                <visible>!String.IsEmpty(Window.Property(label)) + [String.IsEqual(Window.Property(label),Control.GetLabel(3021)) | String.IsEqual(Window.Property(label),Control.GetLabel(3022))]</visible>
+                <animation effect="zoom" start="0,100" end="100,100" center="332,0" time="92" delay="2533">Visible</animation>
+            </control>
+            <control type="image">
+                <left>344</left><width>12</width><height>96</height>
+                <texture flipx="true" colordiffuse="47FFFFFF">silo/pill_slice_3.png</texture>
+                <visible>!String.IsEmpty(Window.Property(label)) + [String.IsEqual(Window.Property(label),Control.GetLabel(3021)) | String.IsEqual(Window.Property(label),Control.GetLabel(3022))]</visible>
+                <animation effect="zoom" start="0,100" end="100,100" center="344,0" time="91" delay="2625">Visible</animation>
+            </control>
+            <control type="image">
+                <left>356</left><width>12</width><height>96</height>
+                <texture flipx="true" colordiffuse="47FFFFFF">silo/pill_slice_2.png</texture>
+                <visible>!String.IsEmpty(Window.Property(label)) + [String.IsEqual(Window.Property(label),Control.GetLabel(3021)) | String.IsEqual(Window.Property(label),Control.GetLabel(3022))]</visible>
+                <animation effect="zoom" start="0,100" end="100,100" center="356,0" time="92" delay="2716">Visible</animation>
+            </control>
+            <control type="image">
+                <left>368</left><width>12</width><height>96</height>
+                <texture flipx="true" colordiffuse="47FFFFFF">silo/pill_slice_1.png</texture>
+                <visible>!String.IsEmpty(Window.Property(label)) + [String.IsEqual(Window.Property(label),Control.GetLabel(3021)) | String.IsEqual(Window.Property(label),Control.GetLabel(3022))]</visible>
+                <animation effect="zoom" start="0,100" end="100,100" center="368,0" time="92" delay="2808">Visible</animation>
             </control>
             <control type="image">
                 <width>380</width><height>96</height>

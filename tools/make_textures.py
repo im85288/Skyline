@@ -321,6 +321,16 @@ def pill_ends(radius=28, straight=8):
                   lambda x, y, s=shift: rounded_rect_coverage(x + s, y, width + radius, height, radius))
 
 
+def pill_slices(radius=48, count=4, scale=2):
+    """A pill's round start in upright strips, at twice its size on screen: grown one after the other they fill it from
+    the left without leaving its outline (build_upnext.py's skip_fill). Its end is the same, turned round."""
+    width, height = radius // count, 2 * radius
+    for n in range(count):
+        write_png('pill_slice_%d.png' % (n + 1), width * scale, height * scale,
+                  lambda x, y, s=n * width * scale: rounded_rect_coverage(x + s, y, 3 * radius * scale, height * scale,
+                                                                         radius * scale))
+
+
 def pills():
     for radius in PILL_SIZES:
         width, height = 2 * radius + 4, 2 * radius
@@ -711,6 +721,7 @@ if __name__ == '__main__':
     pill()
     pills()
     pill_ends()
+    pill_slices()
     switches()
     settings_sliders()
     write_png('swatch.png', 40, 40, lambda x, y: rounded_rect_coverage(x, y, 40, 40, 14))  # the colour picker's
