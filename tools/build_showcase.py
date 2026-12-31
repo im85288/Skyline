@@ -584,8 +584,8 @@ def bubble():
 						</control>
 						<control type="group">
 							<left>%(skip_x)d</left><top>%(skip_y)d</top>
-							<!-- Not over YouTube's picture of the place (tools/build_youtube.py). -->
-							<visible>%(skipped)s + [Player.Seeking + String.IsEmpty(Window(Home).Property(plugin.video.youtube.seek_preview)) | !Player.Seeking + !String.IsEmpty(Player.SeekOffset)]</visible>
+							<!-- Not over a picture of the place (tools/build_youtube.py). -->
+							<visible>%(skipped)s + [Player.Seeking + String.IsEmpty(Window(Home).Property(plugin.video.youtube.seek_preview)) + String.IsEmpty(Window(Home).Property(silokodi.seek.picture)) | !Player.Seeking + !String.IsEmpty(Player.SeekOffset)]</visible>
 							<control type="image">
 								<width>%(sw)d</width><height>%(sh)d</height>
 								<texture border="18" colordiffuse="A6000000">silo/pill_18.png</texture>
