@@ -1,3 +1,7 @@
+[B]0.86.1[/B]
+• Fixes a rare Kodi crash as a show's or an episode's page opened
+• Needs KodiConnectForSilo 0.91.2
+
 [B]0.86.0[/B]
 • Up from the first row on Home, Movies and Shows fills the screen with the title's artwork, with Play and More info under its logo. Left and Right go through the row's titles, and Down brings the rows back
 • A title's page grows out of the artwork you opened it from, in the same colour, with no dark flash
