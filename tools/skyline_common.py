@@ -97,6 +97,14 @@ def list_arrives(list_id, indent=12):
     return arrives(indent=indent) + arrives('Integer.IsGreater(Container(%d).NumItems,0)' % list_id, indent=indent)
 
 
+# A title's artwork over the whole screen: its page's first view (build_info.py), and Home's with Up from its top row
+# (build_home.py). Both take the same time, with the text the same way down, so that one follows on from the other.
+FULL_TIME, FULL_DROP = 360, 376
+# The picture grows with a fade mask on it, and comes in without one when it's nearly there: its edges never show.
+FULL_LATE = 'delay="%d" time="240" tween="quadratic" easing="in"'
+FULL_LATE_WAIT = 200
+
+
 # Focus as Silo's Apple TV app shows it: the card grows, with no ring. It goes a hair past its size and settles.
 FOCUS_ZOOM = 110
 

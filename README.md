@@ -14,7 +14,8 @@ Community project: not made or endorsed by the Silo team.
 - **Silo's home layout.** The focused title's artwork sits crisp in the top right, drifting slowly, and fades
   into the page; its clear logo, facts (age rating, year or episode, runtime, genre, IMDb, TMDB and Rotten Tomatoes
   ratings), tagline (an episode's is its show's; without one, the cast) and quality badges (4K, Dolby Vision or HDR10, audio) sit at the left;
-  rows of titles run underneath.
+  rows of titles run underneath. Up from a page's first row and the artwork grows to the whole screen, with Play and
+  More info; Down brings the rows back.
 - **Sub menus out of the way.** A small chevron over Movies or Shows says there is more: Up brings Browse,
   Recently Added, Genres and the rest in the menu bar's place, and Down brings the bar back.
 - **Pages from Silo.** Home, Movies and Series with the rows Silo shows for each, in Silo's order:
@@ -34,7 +35,7 @@ Community project: not made or endorsed by the Silo team.
 - **Detail, person and Requests pages** as Silo's Apple TV app: Play / Resume, trailers, watchlist, season
   pills and episode rails, More Like This, cast to their person pages with a More with row (what else of yours the
   highlighted person is in), and Silo's Requests: yours on
-  the way, Silo's Discover rows, then yours you can watch. A title's page opens on its artwork, full screen, with the
+  the way, Silo's Discover rows, then yours you can watch. A title's page opens on its artwork, which grows to the whole screen, with the
   main details at its foot; Down brings the episodes, cast and other rows. It says when the title came out, how long it runs and
   when it would end if you played it now, and a show's whether it is Returning, Ended or Upcoming.
   A Rate button gives a title one to five stars, and a show's theme tune plays while its page is open.

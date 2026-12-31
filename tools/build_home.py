@@ -16,7 +16,7 @@ import re
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
-from skyline_common import (arrives, has_tagline, length_values, held, drift, BACKGROUND, BADGE_OUTLINE, CAST, CLOCK_W, HERO_META, HINT_DIM, PAGE_CLOCK_Y, PLOT, clock, RATING_SHOWN, ROOT, RT_MARKS,
+from skyline_common import (FULL_DROP, FULL_LATE, FULL_LATE_WAIT, FULL_TIME, arrives, has_tagline, length_values, held, drift, BACKGROUND, BADGE_OUTLINE, CAST, CLOCK_W, HERO_META, HINT_DIM, PAGE_CLOCK_Y, PLOT, clock, RATING_SHOWN, ROOT, RT_MARKS,
                             SAFE_X, SUB_DIM, TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values,
                             empty_message, episodes_left, focus_sheen, focus_zoom, outlined_badge, spinner, watched_disc,
                             watched_veil, write_section,
@@ -1196,11 +1196,12 @@ def custom_width():
 
 def bar_shade():
     """The page's colour over the artwork's top, fading out below the bar: its names read over a bright picture
-    with no edge to see. Behind the page's text."""
+    with no edge to see. Behind the page's text. Wider than the screen: its outermost columns, stretched this far,
+    blend into nothing, which left a dark square in the corner of a bright picture."""
     return '''
         <!-- The shade behind the bar (bar_shade). -->
         <control type="image">
-            <left>0</left><top>0</top><width>1920</width><height>%d</height>
+            <left>-280</left><top>0</top><width>2480</width><height>%d</height>
             <texture colordiffuse="%s">silo/bar_shade.png</texture>
         </control>''' % (SHADE_H, BACKGROUND)
 
@@ -1213,6 +1214,15 @@ HERO_BUTTONS, HERO_PLAY, HERO_INFO = 4800, 4801, 4802
 TV_BUTTONS, TV_WATCH = 4820, 4810  # the TV page's Watch (what's playing, full screen) and Guide
 # Recents' Resume (or the card's Watch, Open), From the beginning and Remove (recents_hero).
 RECENTS_BUTTONS, RECENTS_PLAY, RECENTS_START, RECENTS_REMOVE = 4830, 4831, 4832, 4833
+# With them focused, a film's or show's artwork fills the screen, as its own page opens on it (build_info.py): the
+# rows go down out of the way, the text by FULL_DROP, and the buttons come up under the badges, FULL_BUTTONS lower
+# than in their place, level with that page's. A moment later (FULL_WAIT, in ms): two presses, to the tabs, pass it by.
+FULL = '$EXP[IsSiloHeroFull]'
+FULL_WAIT, FULL_BUTTONS = 150, 62
+FULL_ART = 4806  # the label that holds the artwork's address: with none there's nothing to fill the screen with
+# Home's property telling a title's page that its artwork fills the screen already (More info).
+FROM_FULL_NAME = 'silo.from_full'
+FROM_FULL = 'Window(Home).Property(%s)' % FROM_FULL_NAME
 # The pages whose top row has them above it, and whose hero has no plot: the artwork speaks, and a title's page has
 # the rest. A film's or show's card on Recents has none either; its channels and places, with no page of their own,
 # do (IsSiloArtHero).
@@ -2225,16 +2235,16 @@ def recents_hero():
                            % (start, RECENTS_START, start, RECENTS_PLAY)))
     return """
         <!-- Recents' Resume, From the beginning and Remove (Up from its top row), as Home's Play and
-             More info: in the badges' place while they have focus, 16 px under the cast line. That is higher for a
-             Silo title, which has no plot: where Home's are. -->
+             More info: in the badges' place while they have focus, 16 px under the cast line. A Silo title has no
+             plot: they are where Home's are, under its full-screen artwork. -->
         <control type="grouplist" id="%(id)d">
             <left>%(x)d</left><top>%(top)d</top>
             <width>1300</width><height>56</height>
             <animation effect="slide" end="0,%(up)d" time="0" condition="$EXP[IsSiloRecentsTitle]">Conditional</animation>
             <orientation>horizontal</orientation>
             <itemgap>14</itemgap>
-            <visible allowhiddenfocus="true">ControlGroup(%(id)d).HasFocus()</visible>%(play)s%(again)s%(remove)s
-        </control>""" % {'id': RECENTS_BUTTONS, 'x': SAFE_X, 'top': RECENTS_BUTTONS_TOP, 'up': HERO_BUTTONS_TOP - RECENTS_BUTTONS_TOP, 'play': play, 'again': again, 'remove': remove}
+            %(drop)s%(shown)s%(play)s%(again)s%(remove)s
+        </control>""" % {'drop': full_move('slide', '0,0', '0,%d' % FULL_DROP), 'shown': full_buttons(RECENTS_BUTTONS, 12), 'id': RECENTS_BUTTONS, 'x': SAFE_X, 'top': RECENTS_BUTTONS_TOP, 'up': HERO_BUTTONS_TOP - RECENTS_BUTTONS_TOP, 'play': play, 'again': again, 'remove': remove}
 
 
 def recents_empty():
@@ -2270,6 +2280,23 @@ def recents_variables():
 # first choice there).
 HOUSE_SKY = 'Window(Home).Property(silokodi.house.sky)'
 HOUSE_HERO = ('$EXP[IsSiloHouseHero] + !String.IsEmpty(%s)' % HOUSE_SKY, '$INFO[%s,silo/sky/,.jpg]' % HOUSE_SKY)
+
+
+def full_move(effect, start, end, easing='inout'):
+    """An animation on the way to the full-screen artwork (FULL), played backwards as it's left. All take the same
+    time, as the title page's (build_info.rest_move)."""
+    return ('<animation effect="%s" start="%s" end="%s"%s delay="%d" time="%d" tween="cubic" easing="%s" condition="%s">Conditional</animation>'
+            % (effect, start, end, ' center="1920,0"' if effect == 'zoom' else '', FULL_WAIT, FULL_TIME, easing, FULL))
+
+
+def full_buttons(group_id, pad=16):
+    """A hero's buttons: there while they have focus. With the full-screen artwork they come in under the badges:
+    lower before they show, and until they've gone, so never across the badges."""
+    return ('\n%(p)s<animation effect="slide" start="0,0" end="0,%(low)d" time="%(wait)d" tween="cubic" easing="out" condition="%(full)s">Conditional</animation>'
+            '\n%(p)s<animation effect="fade" start="0" end="100" delay="%(wait)d" time="240" condition="%(full)s">Visible</animation>'
+            '\n%(p)s<animation effect="fade" start="100" end="0" time="120">Hidden</animation>'
+            '\n%(p)s<visible allowhiddenfocus="true">ControlGroup(%(id)d).HasFocus()</visible>') % {
+                'p': ' ' * pad, 'low': FULL_BUTTONS, 'wait': FULL_WAIT, 'full': FULL, 'id': group_id}
 
 
 def hero_buttons():
@@ -2333,19 +2360,20 @@ def hero_buttons():
                                      'action': action, 'row': row, 'icon': icon, 'label': label, 'lit': lit,
                                      'left': sides[control_id][0], 'right': sides[control_id][1], 'ups': ups}
     return '''
-            <!-- The hero's Play and More info (Up from the top row of Home, Movies or Series), in the badges' place,
-                 clear of the rows. -->
+            <!-- The hero's Play and More info (Up from the top row of Home, Movies or Series), under the badges
+                 (in their place for a title with no artwork: the rows stay then). -->
             <control type="grouplist" id="%(id)d">
                 <top>%(top)d</top>
                 <width>1000</width><height>56</height>
                 <orientation>horizontal</orientation>
-                <itemgap>14</itemgap>
-                <visible allowhiddenfocus="true">ControlGroup(%(id)d).HasFocus()</visible>%(play)s%(info)s
-            </control>''' % {'id': HERO_BUTTONS, 'top': HERO_BUTTONS_TOP,
+                <itemgap>14</itemgap>%(shown)s%(play)s%(info)s
+            </control>''' % {'id': HERO_BUTTONS, 'top': HERO_BUTTONS_TOP, 'shown': full_buttons(HERO_BUTTONS),
                          'play': button(HERO_PLAY, '$VAR[SiloHeroPlayLabel]', 'silo/icon_play.png',
                                         'RunPlugin(%s?mode=playitem&amp;%s)' % (plugin, item), 200),  # fits Resume
                          'info': button(HERO_INFO, 'More info', 'silo/icon_info.png',
-                                        'RunPlugin(%s?mode=info&amp;%s)' % (plugin, item), 230)}
+                                        'RunPlugin(%s?mode=info&amp;%s)' % (plugin, item), 230).replace(
+                                            '<onclick>', '<onclick condition="%s">SetProperty(%s,1,home)</onclick>'
+                                            '\n                        <onclick>' % (FULL, FROM_FULL_NAME), 1)}
 
 
 def icon_tab(control_id, icon, action):
@@ -2684,20 +2712,57 @@ def hero_art():
     """The focused title's artwork, crisp at the top right, fading left and down: further across beside a plot
     (home_mask) than on the pages without one (home_open_mask). A mask can't change on a control that shows, so
     there is one for each; Kodi loads nothing for the hidden one. By page, not by card: changing from one to the
-    other dims the picture for a moment, so all of Recents has the first, its films and shows too."""
-    return ''.join('''
-        <control type="image">
-            <!-- 16:9 like the artwork, so Kodi draws it whole: cropped to fit,
-                 the fade mask no longer lines up and the left edge shows. -->
-            <left>%d</left><top>0</top>
-            <width>%d</width><height>%d</height>
-            <aspectratio>stretch</aspectratio>
-            <fadetime>240</fadetime>
-            <texture background="true" diffuse="silo/%s">$VAR[SiloHeroArt]</texture>
-            <!-- Held while the row scrolls; then a slow drift, which comes to rest. -->
-%s%s        </control>''' % (1920 - ART_W, ART_W, ART_H, mask, held(12, shown),
-                         drift(12, 'ListItem.CurrentItem', 'System.CurrentControlID'))
-                   for mask, shown in (('home_open_mask.png', '$EXP[IsSiloArtPage]'), ('home_mask.png', '!$EXP[IsSiloArtPage]')))
+    other dims the picture for a moment, so all of Recents has the first, its films and shows too.
+
+    With the hero's buttons focused (FULL) it grows to the whole screen, as a title's own page opens: the picture
+    without a mask comes in over the same one with (FULL_LATE), and the page's colour where the text is (info_shade)."""
+    def art(diffuse, shown, pad):
+        return """
+%(p)s<control type="image">
+%(p)s    <!-- 16:9 like the artwork, so Kodi draws it whole: cropped to fit,
+%(p)s         the fade mask no longer lines up and the left edge shows. -->
+%(p)s    <left>%(x)d</left><top>0</top>
+%(p)s    <width>%(w)d</width><height>%(h)d</height>
+%(p)s    <aspectratio>stretch</aspectratio>
+%(p)s    <fadetime>240</fadetime>
+%(p)s    <texture background="true"%(diffuse)s>$VAR[SiloHeroArt]</texture>
+%(p)s    <!-- Held while the row scrolls. -->
+%(held)s%(p)s</control>""" % {'p': ' ' * pad, 'x': 1920 - ART_W, 'w': ART_W, 'h': ART_H, 'held': held(pad + 4, shown),
+                            'diffuse': ' diffuse="silo/%s"' % diffuse if diffuse else ''}
+    return """
+        <control type="group">
+            <!-- A slow drift, which comes to rest; and the way to the whole screen. -->
+%(drift)s            %(grows)s%(masked)s
+            <control type="group">
+                %(comes)s%(whole)s
+            </control>
+        </control>
+        <control type="label" id="%(art)d">
+            <width>1</width><height>1</height>
+            <label>$VAR[SiloHeroArt]</label>
+            <visible>false</visible>
+        </control>
+        <control type="group">
+            <visible>%(full)s</visible>
+            <animation effect="fade" start="0" end="100" delay="%(wait)d" time="%(time)d">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="%(time)d">Hidden</animation>
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                <texture colordiffuse="%(background)s">silo/info_shade.png</texture>
+            </control>
+            <!-- More behind the bar's first names, over the picture now: at 60%%, the page's own reads at 3.8:1
+                 or better over a white picture. -->
+            <control type="group">
+                <animation effect="fade" start="60" end="60" time="0" condition="true">Conditional</animation>%(bar)s
+            </control>%(chevron)s
+        </control>""" % {'bar': bar_shade(),
+            'drift': drift(12, 'ListItem.CurrentItem', 'System.CurrentControlID'),
+            'grows': full_move('zoom', 100, '%.3f' % (100 * 1920.0 / ART_W)), 'comes': '<animation effect="fade" start="0" end="100" %s condition="%s">Conditional</animation>' % (FULL_LATE % (FULL_WAIT + FULL_LATE_WAIT), FULL),
+            'masked': ''.join(art(mask, shown, 12) for mask, shown in (('home_open_mask.png', '$EXP[IsSiloArtPage]'),
+                                                                       ('home_mask.png', '!$EXP[IsSiloArtPage]'))),
+            'whole': art('', FULL, 16), 'art': FULL_ART, 'full': FULL, 'wait': FULL_WAIT, 'time': FULL_TIME, 'background': BACKGROUND,
+            # The rows are below.
+            'chevron': chevron(960 - CHEVRON_W // 2, 1080 - 18 - CHEVRON_H, 'true', up=False)}
 
 
 def build():
@@ -2766,7 +2831,9 @@ def build():
         <control type="group">
             <left>%(x)d</left>
             <visible>!String.IsEmpty(%(row_prop)s) | [[String.IsEqual(Window(Home).Property(silo.page),home) | String.IsEmpty(Window(Home).Property(silo.page))] + [Integer.IsGreater(Window(Home).Property(silo.home.1.cards),0) | Integer.IsGreater(Window(Home).Property(silo.home.2.cards),0)]] | %(waiting)s | [%(tv_playing)s]</visible>
-            <animation effect="fade" start="0" end="100" time="240">Visible</animation>%(logo)s
+            <animation effect="fade" start="0" end="100" time="240">Visible</animation>
+            <!-- Down to where a title's own page has its text, over the full-screen artwork. -->
+            %(text_drop)s%(logo)s
             <!-- Under the larger logo of the pages without a plot. -->
             <control type="group">
             <animation effect="slide" end="0,%(logo_more)d" time="0" condition="$EXP[IsSiloArtHero]">Conditional</animation>
@@ -2963,7 +3030,7 @@ def build():
                     <textcolor>%(text)s</textcolor>
                     <label>$VAR[SiloHeroReason]</label>
                 </control>
-                <visible>!ControlGroup(%(hero_buttons)d).HasFocus() + !ControlGroup(%(recents_buttons)d).HasFocus()</visible>
+                <visible>[!ControlGroup(%(hero_buttons)d).HasFocus() + !ControlGroup(%(recents_buttons)d).HasFocus()] | %(full)s</visible>
             </control>
             </control>%(hero_buttons_xml)s
         </control>%(tv_hero)s
@@ -2976,6 +3043,9 @@ def build():
             <itemgap>%(row_overlap)d</itemgap>
             <scrolltime tween="cubic" easing="out">300</scrolltime>
             <!-- A page's rows move in as it is chosen. -->%(page_moves)s
+            <!-- Out of the way of the full-screen artwork. -->
+            %(rows_drop)s
+            %(rows_go)s
             <!-- Room for Recents' buttons while they have focus, under a card's plot. -->
             <animation effect="slide" end="0,%(hero_room)d" time="300" tween="cubic" easing="out" condition="ControlGroup(%(recents_buttons)d).HasFocus() + !$EXP[IsSiloRecentsTitle]">Conditional</animation>
             <onup>9000</onup>%(rows)s
@@ -3026,6 +3096,8 @@ def build():
        # The age rating as Silo draws it: the quality badges' size, centred on the info line.
        'splash': splash(), 'mpaa_badge': hero_badge('$VAR[SiloMpaa]', 34).replace(
            '<width>auto</width><height>34</height>', '<top>3</top><width>auto</width><height>34</height>', 1),
+       'full': FULL, 'text_drop': full_move('slide', '0,0', '0,%d' % FULL_DROP),
+       'rows_drop': full_move('slide', '0,0', '0,%d' % (1080 - ROWS_TOP)), 'rows_go': full_move('fade', 100, 0, 'out'),
        'hero_buttons': HERO_BUTTONS, 'hero_buttons_xml': hero_buttons(), 'tv_hero': tv_hero() + recents_hero(),
        'tv_playing': TV_PLAYING, 'tv_page': TV_LOOK, 'tv_only': TV_PAGE, 'recents_page': RECENTS_PAGE, 'recents_buttons': RECENTS_BUTTONS,
        'quality_badges': ''.join(hero_badge('$VAR[SiloBadge%d]' % n, 36) for n in (1, 2, 3))}
@@ -3358,7 +3430,10 @@ def variables():
     waiting = waiting_rows()
     out = ('\n    <!-- Silo Skyline (tools/build_home.py) -->' + CARDS + custom_tab_variables() + DROP_ICON
            + '    <expression name="IsSiloArtPage">[%s]</expression>\n' % ' | '.join(page_visible(page) for page in HERO_PAGES)
-           + '    <expression name="IsSiloArtHero">$EXP[IsSiloArtPage] | $EXP[IsSiloRecentsTitle]</expression>\n')
+           + '    <expression name="IsSiloArtHero">$EXP[IsSiloArtPage] | $EXP[IsSiloRecentsTitle]</expression>\n'
+           + '    <expression name="IsSiloHeroFull">[[ControlGroup(%d).HasFocus() + $EXP[IsSiloArtPage]] | '
+             '[ControlGroup(%d).HasFocus() + $EXP[IsSiloRecentsTitle]]] + !String.IsEmpty(Control.GetLabel(%d))</expression>\n'
+           % (HERO_BUTTONS, RECENTS_BUTTONS, FULL_ART))
     for index, page in enumerate(PAGES):
         for slot in range(1, rows_of(page) + 1):
             for landscape in styles(page):

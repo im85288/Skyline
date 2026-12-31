@@ -34,7 +34,7 @@
             </control>
         <!-- The shade behind the bar (bar_shade). -->
         <control type="image">
-            <left>0</left><top>0</top><width>1920</width><height>230</height>
+            <left>-280</left><top>0</top><width>2480</width><height>230</height>
             <texture colordiffuse="SkylineBackground">silo/bar_shade.png</texture>
         </control>
             <!-- Two lines at most: a textbox shows only the lines its box holds (with aligny it showed a third).

@@ -72,39 +72,88 @@
             <visible>Window.IsVisible(1181) + !String.IsEmpty(Window(Home).Property(silokodi.opt.tint))</visible>
         </control>
         <!-- The focused title's artwork (hero_art). -->
-        <control type="image">
-            <!-- 16:9 like the artwork, so Kodi draws it whole: cropped to fit,
-                 the fade mask no longer lines up and the left edge shows. -->
-            <left>320</left><top>0</top>
-            <width>1600</width><height>900</height>
-            <aspectratio>stretch</aspectratio>
-            <fadetime>240</fadetime>
-            <texture background="true" diffuse="silo/home_open_mask.png">$VAR[SiloHeroArt]</texture>
-            <!-- Held while the row scrolls; then a slow drift, which comes to rest. -->
-            <visible>$EXP[IsSiloArtPage] + !Container.Scrolling</visible>
-            <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
-            <animation effect="fade" start="0" end="100" time="320">Visible</animation>
+        <control type="group">
+            <!-- A slow drift, which comes to rest; and the way to the whole screen. -->
             <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
                        condition="!Skin.HasSetting(SkylineNoDrift) + [[Integer.IsEven(ListItem.CurrentItem) + Integer.IsEven(System.CurrentControlID)] | [Integer.IsOdd(ListItem.CurrentItem) + Integer.IsOdd(System.CurrentControlID)]]">Conditional</animation>
+            <animation effect="zoom" start="100" end="120.000" center="1920,0" delay="150" time="360" tween="cubic" easing="inout" condition="$EXP[IsSiloHeroFull]">Conditional</animation>
+            <control type="image">
+                <!-- 16:9 like the artwork, so Kodi draws it whole: cropped to fit,
+                     the fade mask no longer lines up and the left edge shows. -->
+                <left>320</left><top>0</top>
+                <width>1600</width><height>900</height>
+                <aspectratio>stretch</aspectratio>
+                <fadetime>240</fadetime>
+                <texture background="true" diffuse="silo/home_open_mask.png">$VAR[SiloHeroArt]</texture>
+                <!-- Held while the row scrolls. -->
+                <visible>$EXP[IsSiloArtPage] + !Container.Scrolling</visible>
+                <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
+                <animation effect="fade" start="0" end="100" time="320">Visible</animation>
+            </control>
+            <control type="image">
+                <!-- 16:9 like the artwork, so Kodi draws it whole: cropped to fit,
+                     the fade mask no longer lines up and the left edge shows. -->
+                <left>320</left><top>0</top>
+                <width>1600</width><height>900</height>
+                <aspectratio>stretch</aspectratio>
+                <fadetime>240</fadetime>
+                <texture background="true" diffuse="silo/home_mask.png">$VAR[SiloHeroArt]</texture>
+                <!-- Held while the row scrolls. -->
+                <visible>!$EXP[IsSiloArtPage] + !Container.Scrolling</visible>
+                <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
+                <animation effect="fade" start="0" end="100" time="320">Visible</animation>
+            </control>
+            <control type="group">
+                <animation effect="fade" start="0" end="100" delay="350" time="240" tween="quadratic" easing="in" condition="$EXP[IsSiloHeroFull]">Conditional</animation>
+                <control type="image">
+                    <!-- 16:9 like the artwork, so Kodi draws it whole: cropped to fit,
+                         the fade mask no longer lines up and the left edge shows. -->
+                    <left>320</left><top>0</top>
+                    <width>1600</width><height>900</height>
+                    <aspectratio>stretch</aspectratio>
+                    <fadetime>240</fadetime>
+                    <texture background="true">$VAR[SiloHeroArt]</texture>
+                    <!-- Held while the row scrolls. -->
+                    <visible>$EXP[IsSiloHeroFull] + !Container.Scrolling</visible>
+                    <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
+                    <animation effect="fade" start="0" end="100" time="320">Visible</animation>
+                </control>
+            </control>
         </control>
+        <control type="label" id="4806">
+            <width>1</width><height>1</height>
+            <label>$VAR[SiloHeroArt]</label>
+            <visible>false</visible>
+        </control>
+        <control type="group">
+            <visible>$EXP[IsSiloHeroFull]</visible>
+            <animation effect="fade" start="0" end="100" delay="150" time="360">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="360">Hidden</animation>
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                <texture colordiffuse="SkylineBackground">silo/info_shade.png</texture>
+            </control>
+            <!-- More behind the bar's first names, over the picture now: at 60%, the page's own reads at 3.8:1
+                 or better over a white picture. -->
+            <control type="group">
+                <animation effect="fade" start="60" end="60" time="0" condition="true">Conditional</animation>
+        <!-- The shade behind the bar (bar_shade). -->
         <control type="image">
-            <!-- 16:9 like the artwork, so Kodi draws it whole: cropped to fit,
-                 the fade mask no longer lines up and the left edge shows. -->
-            <left>320</left><top>0</top>
-            <width>1600</width><height>900</height>
-            <aspectratio>stretch</aspectratio>
-            <fadetime>240</fadetime>
-            <texture background="true" diffuse="silo/home_mask.png">$VAR[SiloHeroArt]</texture>
-            <!-- Held while the row scrolls; then a slow drift, which comes to rest. -->
-            <visible>!$EXP[IsSiloArtPage] + !Container.Scrolling</visible>
-            <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
-            <animation effect="fade" start="0" end="100" time="320">Visible</animation>
-            <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
-                       condition="!Skin.HasSetting(SkylineNoDrift) + [[Integer.IsEven(ListItem.CurrentItem) + Integer.IsEven(System.CurrentControlID)] | [Integer.IsOdd(ListItem.CurrentItem) + Integer.IsOdd(System.CurrentControlID)]]">Conditional</animation>
+            <left>-280</left><top>0</top><width>2480</width><height>230</height>
+            <texture colordiffuse="SkylineBackground">silo/bar_shade.png</texture>
+        </control>
+            </control>
+                <control type="image">
+                    <left>940</left><top>1038</top>
+                    <width>40</width><height>24</height>
+                    <texture flipy="true" colordiffuse="EBEDEDED">silo/chevron_up.png</texture>
+                    <visible>true</visible>
+                    <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                </control>
         </control>
         <!-- The shade behind the bar (bar_shade). -->
         <control type="image">
-            <left>0</left><top>0</top><width>1920</width><height>230</height>
+            <left>-280</left><top>0</top><width>2480</width><height>230</height>
             <texture colordiffuse="SkylineBackground">silo/bar_shade.png</texture>
         </control>
 
@@ -114,6 +163,8 @@
             <left>88</left>
             <visible>!String.IsEmpty(Window(Home).Property(silo.row)) | [[String.IsEqual(Window(Home).Property(silo.page),home) | String.IsEmpty(Window(Home).Property(silo.page))] + [Integer.IsGreater(Window(Home).Property(silo.home.1.cards),0) | Integer.IsGreater(Window(Home).Property(silo.home.2.cards),0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),movies) + $EXP[SiloRow5102] + Integer.IsGreater(Container(5102).NumItems,0) + ![$EXP[SiloRow5101] + Integer.IsGreater(Container(5101).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),series) + $EXP[SiloRow5202] + Integer.IsGreater(Container(5202).NumItems,0) + ![$EXP[SiloRow5201] + Integer.IsGreater(Container(5201).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),requests) + $EXP[SiloRow5302] + Integer.IsGreater(Container(5302).NumItems,0) + ![$EXP[SiloRow5301] + Integer.IsGreater(Container(5301).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),tv) + $EXP[SiloRow5401] + Integer.IsGreater(Container(5401).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),tv) + $EXP[SiloRow5402] + Integer.IsGreater(Container(5402).NumItems,0) + ![$EXP[SiloRow5401] + Integer.IsGreater(Container(5401).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),recents) + $EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),recents) + $EXP[SiloRow5502] + Integer.IsGreater(Container(5502).NumItems,0) + ![$EXP[SiloRow5501] + Integer.IsGreater(Container(5501).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5651] + Integer.IsGreater(Container(5651).NumItems,0) + ![$EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5602] + Integer.IsGreater(Container(5602).NumItems,0) + ![$EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)] + ![$EXP[SiloRow5651] + Integer.IsGreater(Container(5651).NumItems,0)]] | [String.IsEmpty(Window(Home).Property(silo.row)) + String.IsEqual(Window(Home).Property(silo.page),custom) + $EXP[SiloRow5652] + Integer.IsGreater(Container(5652).NumItems,0) + ![$EXP[SiloRow5601] + Integer.IsGreater(Container(5601).NumItems,0)] + ![$EXP[SiloRow5651] + Integer.IsGreater(Container(5651).NumItems,0)] + ![$EXP[SiloRow5602] + Integer.IsGreater(Container(5602).NumItems,0)]] | [String.IsEqual(Window(Home).Property(silo.page),tv) + Player.HasVideo]</visible>
             <animation effect="fade" start="0" end="100" time="240">Visible</animation>
+            <!-- Down to where a title's own page has its text, over the full-screen artwork. -->
+            <animation effect="slide" start="0,0" end="0,376" delay="150" time="360" tween="cubic" easing="inout" condition="$EXP[IsSiloHeroFull]">Conditional</animation>
             <control type="image">
                 <top>145</top>
                 <width>900</width><height>255</height>
@@ -378,16 +429,19 @@
                     <textcolor>FFEDEDED</textcolor>
                     <label>$VAR[SiloHeroReason]</label>
                 </control>
-                <visible>!ControlGroup(4800).HasFocus() + !ControlGroup(4830).HasFocus()</visible>
+                <visible>[!ControlGroup(4800).HasFocus() + !ControlGroup(4830).HasFocus()] | $EXP[IsSiloHeroFull]</visible>
             </control>
             </control>
-            <!-- The hero's Play and More info (Up from the top row of Home, Movies or Series), in the badges' place,
-                 clear of the rows. -->
+            <!-- The hero's Play and More info (Up from the top row of Home, Movies or Series), under the badges
+                 (in their place for a title with no artwork: the rows stay then). -->
             <control type="grouplist" id="4800">
                 <top>512</top>
                 <width>1000</width><height>56</height>
                 <orientation>horizontal</orientation>
                 <itemgap>14</itemgap>
+                <animation effect="slide" start="0,0" end="0,62" time="150" tween="cubic" easing="out" condition="$EXP[IsSiloHeroFull]">Conditional</animation>
+                <animation effect="fade" start="0" end="100" delay="150" time="240" condition="$EXP[IsSiloHeroFull]">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="120">Hidden</animation>
                 <visible allowhiddenfocus="true">ControlGroup(4800).HasFocus()</visible>
                 <control type="group" id="4901">
                     <width>200</width><height>56</height>
@@ -438,6 +492,7 @@
                         <label />
                         <texturefocus border="28" colordiffuse="SkylineFocus">silo/pill_28.png</texturefocus>
                         <texturenofocus border="28" colordiffuse="33FFFFFF">silo/pill_28.png</texturenofocus>
+                        <onclick condition="$EXP[IsSiloHeroFull]">SetProperty(silo.from_full,1,home)</onclick>
                         <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=info&amp;type=$VAR[SiloHeroType]&amp;dbid=$VAR[SiloHeroDbid])</onclick>
                         <onup condition="[String.IsEmpty(Window(Home).Property(silo.page)) | String.IsEqual(Window(Home).Property(silo.page),home)]">SetFocus(9002)</onup>
                         <onup condition="String.IsEqual(Window(Home).Property(silo.page),movies)">SetFocus(9003)</onup>
@@ -773,14 +828,18 @@
                 </control>
         </control>
         <!-- Recents' Resume, From the beginning and Remove (Up from its top row), as Home's Play and
-             More info: in the badges' place while they have focus, 16 px under the cast line. That is higher for a
-             Silo title, which has no plot: where Home's are. -->
+             More info: in the badges' place while they have focus, 16 px under the cast line. A Silo title has no
+             plot: they are where Home's are, under its full-screen artwork. -->
         <control type="grouplist" id="4830">
             <left>88</left><top>554</top>
             <width>1300</width><height>56</height>
             <animation effect="slide" end="0,-42" time="0" condition="$EXP[IsSiloRecentsTitle]">Conditional</animation>
             <orientation>horizontal</orientation>
             <itemgap>14</itemgap>
+            <animation effect="slide" start="0,0" end="0,376" delay="150" time="360" tween="cubic" easing="inout" condition="$EXP[IsSiloHeroFull]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,62" time="150" tween="cubic" easing="out" condition="$EXP[IsSiloHeroFull]">Conditional</animation>
+            <animation effect="fade" start="0" end="100" delay="150" time="240" condition="$EXP[IsSiloHeroFull]">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="120">Hidden</animation>
             <visible allowhiddenfocus="true">ControlGroup(4830).HasFocus()</visible>
                 <control type="group">
                     <width>190</width><height>56</height>
@@ -964,6 +1023,9 @@
                 <effect type="fade" start="0" end="100" time="200" />
                 <effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
             </animation>
+            <!-- Out of the way of the full-screen artwork. -->
+            <animation effect="slide" start="0,0" end="0,488" delay="150" time="360" tween="cubic" easing="inout" condition="$EXP[IsSiloHeroFull]">Conditional</animation>
+            <animation effect="fade" start="100" end="0" delay="150" time="360" tween="cubic" easing="out" condition="$EXP[IsSiloHeroFull]">Conditional</animation>
             <!-- Room for Recents' buttons while they have focus, under a card's plot. -->
             <animation effect="slide" end="0,80" time="300" tween="cubic" easing="out" condition="ControlGroup(4830).HasFocus() + !$EXP[IsSiloRecentsTitle]">Conditional</animation>
             <onup>9000</onup>
