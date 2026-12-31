@@ -225,8 +225,6 @@ def preview():
                      tab_shown(page), when)
     when = lit(TAB_LINES + 4 + 100)
     out += piece(YOUTUBE_WIDTH, name(YOUTUBE_WIDTH, YOUTUBE_LABEL, when), YOUTUBE_SHOWN, when)
-    when = lit(TAB_LINES + 5 + 100)
-    out += piece(60, picture(60, TAB_ICONS['music'], when), MUSIC_SHOWN, when)
     for slot in range(CUSTOM_SLOTS):
         when, icon = item_lit(slot + 1), custom_prop(slot, 'icon')
         out += piece(CUSTOM_ICON_W, picture(CUSTOM_ICON_W, '$INFO[%s]' % icon, when),
@@ -245,6 +243,8 @@ def preview():
                     <texturefocus />
                     <texturenofocus border="30" colordiffuse="$VAR[SiloMenuPill%d]">silo/pill.png</texturenofocus>
                 </control>''' % (custom_shown(slot), icon, custom_width(), custom_label(slot), slot + 1, slot + 1)
+    when = lit(TAB_LINES + 5 + 100)
+    out += piece(60, picture(60, TAB_ICONS['music'], when), MUSIC_SHOWN, when)
     out += piece(60, picture(60, 'silo/camera_icon.png'), CAMERAS_SHOWN, None)
     out += piece(60, picture(60, 'silo/house_icon.png'), HOUSE_SHOWN, None)
     when = '[%s | %s]' % (lit(POWER_LINE + 100), lit(POWER_PANE))

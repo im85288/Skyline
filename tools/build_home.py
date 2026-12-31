@@ -46,7 +46,7 @@ assert TV_TAB == 9002 + TABBED.index('tv')  # the bar's order (BAR_ORDER) names 
 RECENTS_TAB = 9002 + TABBED.index('recents')
 HIDE_RECENTS = 'SkylineHideRecentsTab'
 RECENTS_SHOWN = '!String.IsEmpty(Window(Home).Property(silo.recents.1.path)) + !Skin.HasSetting(%s)' % HIDE_RECENTS
-# Music: the music add-on's rows (KodiConnectForSilo's musicrows.py), when it's installed. An icon after YouTube.
+# Music: the music add-on's rows (KodiConnectForSilo's musicrows.py), when it's installed. An icon after the custom items, beside Cameras.
 MUSIC_TAB = 9002 + TABBED.index('music')
 HIDE_MUSIC = 'SkylineHideMusicTab'
 MUSIC_THERE = '!String.IsEmpty(Window(Home).Property(silo.music.there))'
@@ -1201,9 +1201,9 @@ def row(page, page_index, slot, landscape):
 BAR_TEXT = 'EBEDEDED'  # its names and icons: 92%
 BAR_CURRENT = '40FFFFFF'  # the pill of the page showing: 25%
 SHADE_H = 230  # the shade's height (make_textures.bar_shade)
-# Search, the tabs (Recents, Home... TV), YouTube, custom items, Cameras, Home, Settings, Power, profile.
-BAR_ORDER = ([9001] + [9002 + TABBED.index(page) for page in BAR_TABS] + [YOUTUBE_TAB, MUSIC_TAB] + CUSTOM_IDS
-             + [CAMERAS_TAB, HOUSE_TAB, 9009, 9010, 9011])
+# Search, the tabs (Recents, Home... TV), YouTube, custom items, Music, Cameras, Home, Settings, Power, profile.
+BAR_ORDER = ([9001] + [9002 + TABBED.index(page) for page in BAR_TABS] + [YOUTUBE_TAB] + CUSTOM_IDS
+             + [MUSIC_TAB, CAMERAS_TAB, HOUSE_TAB, 9009, 9010, 9011])
 
 
 def bar_moves(control_id, down=None, menu=None):
@@ -2119,10 +2119,10 @@ def youtube_bar():
         else:
             buttons += text_tab(9002 + index, TAB_LABELS[page], tab_width(page), visible, False, page)
     buttons += text_tab(YOUTUBE_TAB, YOUTUBE_LABEL, YOUTUBE_WIDTH, YOUTUBE_SHOWN, True)
-    buttons += only_shown(icon(MUSIC_TAB, TAB_ICONS['music'], 'music'), MUSIC_SHOWN)
     for slot, control_id in enumerate(CUSTOM_IDS):
         buttons += custom_buttons(slot, leave(control_id), moves(control_id),
                                   '\n                <ondown>SetFocus(%d)</ondown>%s' % (YOUTUBE_ROW, close_back()), 0)
+    buttons += only_shown(icon(MUSIC_TAB, TAB_ICONS['music'], 'music'), MUSIC_SHOWN)
     buttons += only_shown(icon(CAMERAS_TAB, 'silo/camera_icon.png'), CAMERAS_SHOWN)
     buttons += only_shown(icon(HOUSE_TAB, 'silo/house_icon.png'), HOUSE_SHOWN)
     buttons += icon(9009, 'icons/settings.png') + icon(9010, 'icons/power.png')
@@ -2920,8 +2920,8 @@ def build():
     tabs = icon_tab(9001, 'icons/search.png', 'ActivateWindow(1190)')
     tabs += ''.join(tab(9002 + TABBED.index(page), page, TABBED.index(page)) for page in BAR_TABS)
     tabs += youtube_tab()
-    tabs += tab(MUSIC_TAB, 'music', TABBED.index('music'))
     tabs += custom_items()
+    tabs += tab(MUSIC_TAB, 'music', TABBED.index('music'))
     tabs += only_shown(icon_tab(CAMERAS_TAB, 'silo/camera_icon.png', 'ActivateWindow(1185)'), CAMERAS_SHOWN)
     tabs += only_shown(icon_tab(HOUSE_TAB, 'silo/house_icon.png', 'ActivateWindow(1178)'), HOUSE_SHOWN)
     tabs += icon_tab(9009, 'icons/settings.png', 'ActivateWindow(Settings)')
