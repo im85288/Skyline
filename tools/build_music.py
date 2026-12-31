@@ -683,7 +683,7 @@ VARIABLES = '''
         <value>$VAR[SiloMusicName]</value>
     </variable>
     <variable name="SiloMusicArtist">
-        <value condition="!String.IsEmpty(MusicPlayer.Artist) + !String.IsEmpty(MusicPlayer.Album) + !String.IsEqual(MusicPlayer.Album,MusicPlayer.Title)">$INFO[MusicPlayer.Artist]  ·  $INFO[MusicPlayer.Album]</value>
+        <value condition="%(named)s + !String.IsEmpty(MusicPlayer.Artist) + !String.IsEmpty(%(album)s)">$INFO[MusicPlayer.Artist]  ·  $INFO[%(album)s]</value>
         <value condition="!String.IsEmpty(MusicPlayer.Artist)">$INFO[MusicPlayer.Artist]</value>
         <value>$INFO[MusicPlayer.Album]</value>
     </variable>
@@ -712,7 +712,7 @@ VARIABLES = '''
         <value condition="Integer.IsGreater(MusicPlayer.PlaylistLength,1)">$INFO[MusicPlayer.PlaylistPosition] of $INFO[MusicPlayer.PlaylistLength]</value>
     </variable>
 ''' % {'named': '!String.IsEmpty(%s) + String.IsEqual(%s,MusicPlayer.Title)' % (prop('song'), prop('song')), 'two_lines': prop('title'), 'name': prop('name'),
-       'by': prop('by'), 'now': NOW, 'dim': 'BFEDEDED', 'page_name': prop('page.name'), 'page_named': prop('page.named'), 'known': PAGE_KNOWN, 'title': prop('page.title'), 'art': prop('page.art'), 'songs': SONGS}
+       'by': prop('by'), 'album': prop('album'), 'now': NOW, 'dim': 'BFEDEDED', 'page_name': prop('page.name'), 'page_named': prop('page.named'), 'known': PAGE_KNOWN, 'title': prop('page.title'), 'art': prop('page.art'), 'songs': SONGS}
 
 TIMERS = '''
     <timer>
