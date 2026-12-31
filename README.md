@@ -51,6 +51,9 @@ Community project: not made or endorsed by the Silo team.
   the places you opened (Match centre, Sports, YouTube). A Silo title's hero is Home's (its colour, logo, age rating,
   cast and quality badges); the others' say when they were last watched or opened. Up from the top row brings
   Resume, From the beginning and Remove, as Home's Play and More info.
+- **Music:** a playing view with the cover, the lyrics as they're sung and the artist's picture, in the cover's colour;
+  album and playlist pages with Play and Shuffle; and what's playing at the top right of every page. With Kodi's Apple
+  Music add-on, a Music page (the headphones in the bar) has its mixes, your playlists and what you played lately as rows.
 - Silo-style menus, dialogs, keyboard, notifications and settings; **Inter** throughout, as the Silo apps use.
 
 | Movies | Series | Film |
@@ -60,7 +63,7 @@ Community project: not made or endorsed by the Silo team.
 ## Your own menu items
 
 **Settings -> Interface -> Skin -> Configure skin -> Home -> Customise menu** shows Home's bar as it will look, and
-changes it: which of Skyline's tabs it has (Recents, Requests, TV, YouTube), and up to two items of your own beside
+changes it: which of Skyline's tabs it has (Recents, Requests, TV, YouTube, Music), and up to two items of your own beside
 them, each shown by its name or by an icon. While every tab is in the bar a long name is cut short; two icons fit.
 
 - **What an item opens:** a page of Kodi's, an add-on or any folder in it, a playlist, a channel, a favourite, a
@@ -95,7 +98,7 @@ Each setting explains itself in the line under the tab's name when it has focus.
   Clear logo and the delay before it starts; Sharp pictures for 4K menus; Reset Skyline's options.
 - **Home:** Customise menu (the bar's tabs, the power menu and your own items, above); **Top 10 rows**, which opens
   KodiConnectForSilo's choice of Home rows to number; Episode pictures on Home (an episode's own picture instead of
-  its show's artwork); the TV page's teams, and whether it plays on opening.
+  its show's artwork); the TV page's teams, and whether it plays on opening; whether a song you start opens the playing view.
 - **Titles:** IMDb, TMDB and Rotten Tomatoes ratings, each shown or hidden everywhere (all on by default);
   Dolby Vision profile on badges (DOLBY VISION 7.6, on by default); Theme music on show pages and its volume; Hide spoilers for
   unwatched episodes (Kodi's own setting, switched through KodiConnectForSilo).

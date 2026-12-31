@@ -1,3 +1,11 @@
+[B]0.89.0[/B]
+• Music has a playing view: the cover, the lyrics as they're sung, the artist's picture behind them, and the page in the cover's colour. The controls have Stop, Shuffle, Repeat and the queue. A song you start opens it, and Settings > Home has a switch for that
+• Albums and playlists have a page with their cover, Play and Shuffle beside the songs, and covers on a wall match the rest of the skin
+• With the Apple Music add-on, the bar has a Music page: its mixes, your playlists and what you played lately. Customise menu can hide it
+• What's playing shows at the top right of every page. On Home and the music pages, OK on it opens the playing view
+• The TV tab no longer stops your music
+• Needs KodiConnectForSilo 0.93.0
+
 [B]0.88.0[/B]
 • The remote's Info key shows a video's tagline and plot beside its title, in place of the old box over the picture
 • Audio, video and subtitle settings open down the right side while something plays, so you can see what they change. The subtitle search is there too
