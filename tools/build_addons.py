@@ -428,15 +428,6 @@ VARIABLES = '''
         <value condition="Control.HasFocus(%(list)d)">99000000</value>
         <value>%(dim)s</value>
     </variable>
-    <!-- The file browser's lists (FileBrowser.xml): dark on the white focus pill. -->
-    <variable name="SiloFileRowText450">
-        <value condition="Control.HasFocus(450)">%(dark)s</value>
-        <value>%(text)s</value>
-    </variable>
-    <variable name="SiloFileRowText451">
-        <value condition="Control.HasFocus(451)">%(dark)s</value>
-        <value>%(text)s</value>
-    </variable>
     <!-- A word at a row's right when the add-on needs attention. -->
     <variable name="SiloAddonFlag">
         <value condition="ListItem.Property(addon.downloading)">INSTALLING</value>

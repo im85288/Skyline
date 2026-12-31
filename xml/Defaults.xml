@@ -129,9 +129,10 @@
 		<pulseonselect>no</pulseonselect>
 	</default>
 	<default type="scrollbar">
-		<texturesliderbackground colordiffuse="29FFFFFF">colors/white.png</texturesliderbackground>
+		<!-- Silo Skyline: no track, as on every page of its own. -->
+		<texturesliderbackground />
 		<texturesliderbar colordiffuse="FFAAAAAA">colors/white.png</texturesliderbar>
-		<texturesliderbarfocus colordiffuse="button_focus">colors/white.png</texturesliderbarfocus>
+		<texturesliderbarfocus colordiffuse="SkylineFocus">colors/white.png</texturesliderbarfocus>
 		<textureslidernib></textureslidernib>
 		<textureslidernibfocus></textureslidernibfocus>
 		<showonepage>false</showonepage>
@@ -142,10 +143,11 @@
 		<align>left</align>
 	</default>
 	<default type="slider">
-		<texturesliderbar border="10">buttons/slider-back.png</texturesliderbar>
-		<texturesliderbardisabled colordiffuse="disabled">buttons/slider-back.png</texturesliderbardisabled>
-		<textureslidernib>buttons/slider-nib.png</textureslidernib>
-		<textureslidernibfocus colordiffuse="button_focus">buttons/slider-nib.png</textureslidernibfocus>
+		<!-- Silo Skyline (tools/make_textures.py): a slim track and a round dot, one style with the switches. -->
+		<texturesliderbar border="8,0,8,0" colordiffuse="FF8E9196">buttons/slider-back.png</texturesliderbar>
+		<texturesliderbardisabled border="8,0,8,0" colordiffuse="disabled">buttons/slider-back.png</texturesliderbardisabled>
+		<textureslidernib colordiffuse="FFEDEDED">buttons/slider-nib.png</textureslidernib>
+		<textureslidernibfocus colordiffuse="SkylineFocus">buttons/slider-nib.png</textureslidernibfocus>
 		<textureslidernibdisabled colordiffuse="disabled">buttons/slider-nib.png</textureslidernibdisabled>
 		<orientation>horizontal</orientation>
 	</default>
@@ -156,14 +158,17 @@
 		<texturenofocus border="40">buttons/button-nofo.png</texturenofocus>
 		<sliderwidth>150</sliderwidth>
 		<sliderheight>28</sliderheight>
-		<texturesliderbar>buttons/slider-back.png</texturesliderbar>
+		<!-- Silo Skyline: Kodi has one track for a row with focus and without, so a grey that shows on
+		     the focused row's white and on the panel (it was white, lost on the white). -->
+		<texturesliderbar colordiffuse="FF8E9196">buttons/slider-back.png</texturesliderbar>
 		<texturesliderbardisabled colordiffuse="disabled">buttons/slider-back.png</texturesliderbardisabled>
-		<textureslidernib>buttons/slider-nib.png</textureslidernib>
+		<textureslidernib colordiffuse="FFEDEDED">buttons/slider-nib.png</textureslidernib>
 		<textureslidernibfocus colordiffuse="button_focus">buttons/slider-nib.png</textureslidernibfocus>
 		<textureslidernibdisabled colordiffuse="disabled">buttons/slider-nib.png</textureslidernibdisabled>
 		<font>font13</font>
 		<textcolor>white</textcolor>
 		<disabledcolor>disabled</disabledcolor>
+		<pulseonselect>no</pulseonselect>
 	</default>
 	<default type="mover">
 		<texturefocus border="40" colordiffuse="button_focus">buttons/button-fo.png</texturefocus>

@@ -111,14 +111,14 @@
 		<value condition="!String.IsEmpty(ListItem.PlotOutline)">$INFO[ListItem.PlotOutline]</value>
 		<value>$INFO[ListItem.Plot]</value>
 	</variable>
+	<!-- Silo Skyline: in the label's own colour (Estuary's highlight, a dark grey here, could not be read), the page only where there is more than one. -->
 	<variable name="SelectLabel">
-		<value condition="Control.IsVisible(50)">[COLOR=button_focus]$INFO[Container(50).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR=button_focus]$INFO[Container(50).CurrentPage]/$INFO[Container(50).NumPages][/COLOR]</value>
-		<value condition="Control.IsVisible(3)">[COLOR=button_focus]$INFO[Container(3).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR=button_focus]$INFO[Container(3).CurrentPage]/$INFO[Container(3).NumPages][/COLOR]</value>
-		<value>[COLOR=button_focus]$INFO[Container(6).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR=button_focus]$INFO[Container(6).CurrentPage]/$INFO[Container(6).NumPages][/COLOR]</value>
-	</variable>
-	<variable name="FileBrowserSelectLabel">
-		<value condition="Control.IsVisible(450)">[COLOR=button_focus]$INFO[Container(450).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR=button_focus]$INFO[Container(450).CurrentPage]/$INFO[Container(450).NumPages][/COLOR]</value>
-		<value>[COLOR=button_focus]$INFO[Container(451).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR=button_focus]$INFO[Container(451).CurrentPage]/$INFO[Container(451).NumPages][/COLOR]</value>
+		<value condition="Control.IsVisible(50) + Integer.IsGreater(Container(50).NumPages,1)">$INFO[Container(50).NumItems] $LOCALIZE[31036]  ·  $INFO[Container(50).CurrentPage] / $INFO[Container(50).NumPages]</value>
+		<value condition="Control.IsVisible(50)">$INFO[Container(50).NumItems] $LOCALIZE[31036]</value>
+		<value condition="Control.IsVisible(3) + Integer.IsGreater(Container(3).NumPages,1)">$INFO[Container(3).NumItems] $LOCALIZE[31036]  ·  $INFO[Container(3).CurrentPage] / $INFO[Container(3).NumPages]</value>
+		<value condition="Control.IsVisible(3)">$INFO[Container(3).NumItems] $LOCALIZE[31036]</value>
+		<value condition="Integer.IsGreater(Container(6).NumPages,1)">$INFO[Container(6).NumItems] $LOCALIZE[31036]  ·  $INFO[Container(6).CurrentPage] / $INFO[Container(6).NumPages]</value>
+		<value>$INFO[Container(6).NumItems] $LOCALIZE[31036]</value>
 	</variable>
 	<variable name="ListBoxInfoVar">
 		<value condition="String.IsEqual(Container.FolderPath,addons://outdated/) + !String.IsEmpty(ListItem.Addonnews)">$INFO[ListItem.Addonnews]</value>
@@ -12979,15 +12979,6 @@
         <value condition="Control.HasFocus(50)">99000000</value>
         <value>BFEDEDED</value>
     </variable>
-    <!-- The file browser's lists (FileBrowser.xml): dark on the white focus pill. -->
-    <variable name="SiloFileRowText450">
-        <value condition="Control.HasFocus(450)">FF000000</value>
-        <value>FFEDEDED</value>
-    </variable>
-    <variable name="SiloFileRowText451">
-        <value condition="Control.HasFocus(451)">FF000000</value>
-        <value>FFEDEDED</value>
-    </variable>
     <!-- A word at a row's right when the add-on needs attention. -->
     <variable name="SiloAddonFlag">
         <value condition="ListItem.Property(addon.downloading)">INSTALLING</value>
@@ -13288,4 +13279,34 @@
     <expression name="SiloPower23">!String.IsEmpty(Window(Home).Property(silokodi.power.23.is)) + ![String.IsEqual(Window(Home).Property(silokodi.power.23.is),user) + ![[System.HasLoginScreen | Integer.IsGreater(System.ProfileCount,1)] + System.Loggedon]] + ![String.IsEqual(Window(Home).Property(silokodi.power.23.is),master) + ![System.HasLocks]] + ![String.IsEqual(Window(Home).Property(silokodi.power.23.is),idle) + ![System.HasShutdown]]</expression>
     <expression name="SiloPower24">!String.IsEmpty(Window(Home).Property(silokodi.power.24.is)) + ![String.IsEqual(Window(Home).Property(silokodi.power.24.is),user) + ![[System.HasLoginScreen | Integer.IsGreater(System.ProfileCount,1)] + System.Loggedon]] + ![String.IsEqual(Window(Home).Property(silokodi.power.24.is),master) + ![System.HasLocks]] + ![String.IsEqual(Window(Home).Property(silokodi.power.24.is),idle) + ![System.HasShutdown]]</expression>
     <!-- end Silo Skyline power menu -->
+	<!-- Silo Skyline dialogs (tools/build_dialogs.py) -->
+	<variable name="SiloBrowseHighlight">
+		<value condition="Control.HasFocus(450)">SkylineFocus</value>
+		<value>26FFFFFF</value>
+	</variable>
+	<variable name="SiloBrowseRow">
+		<value condition="Control.HasFocus(450)">SkylineFocusText</value>
+		<value>FFEDEDED</value>
+	</variable>
+	<variable name="SiloBrowseIcon">
+		<value condition="Control.HasFocus(450) + String.StartsWith(ListItem.Icon,Default)">SkylineFocusText</value>
+		<value>FFFFFFFF</value>
+	</variable>
+	<variable name="SiloSubsService">
+		<value condition="Control.HasFocus(150)">SkylineFocusText</value>
+		<value>FFEDEDED</value>
+	</variable>
+	<variable name="SiloSubsHighlight">
+		<value condition="Control.HasFocus(120)">SkylineFocus</value>
+		<value>14FFFFFF</value>
+	</variable>
+	<variable name="SiloSubsRow">
+		<value condition="Control.HasFocus(120)">SkylineFocusText</value>
+		<value>FFEDEDED</value>
+	</variable>
+	<variable name="SiloSubsRowDim">
+		<value condition="Control.HasFocus(120)">SkylineFocusTextDim</value>
+		<value>99EDEDED</value>
+	</variable>
+	<!-- end Silo Skyline dialogs -->
 </includes>

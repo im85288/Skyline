@@ -325,6 +325,24 @@ def switches(width=112, height=56):
         return max(ring, dot)
     write_png('switch_on.png', width, height, on)
     write_png('switch_off.png', width, height, off)
+    # The same switch for Kodi's own settings rows (xml/Defaults.xml), in the middle of the 120x75 those give it.
+    room_x, room_y = (240 - width) / 2.0, (150 - height) / 2.0
+    write_png('../buttons/radio-button-on.png', 240, 150, lambda x, y: on(x - room_x, y - room_y))
+    write_png('../buttons/radio-button-off.png', 240, 150, lambda x, y: off(x - room_x, y - room_y))
+
+
+def settings_sliders():
+    """A settings row's slider (150x28 on screen, drawn at twice that): a slim track, as every progress bar, and a round
+    dot as the switches' knob; and a colour setting's chip, the switch's height with rounded corners."""
+    write_png('../buttons/slider-back.png', 300, 56, lambda x, y: rounded_rect_coverage(x, y - 22, 300, 12, 6))
+    def dot(x, y):
+        # White with a grey rim, so it shows on the white of the row with focus too: Kodi gives the dot its focus
+        # colour only once OK has taken hold of the slider.
+        rim, face = (rounded_rect_coverage(x - edge, y - edge, 56 - 2 * edge, 56 - 2 * edge, 28 - edge) for edge in (6, 10))
+        grey = int(0x8E + (255 - 0x8E) * face + 0.5)
+        return rim, (grey, grey, grey)
+    write_png('../buttons/slider-nib.png', 56, 56, dot)
+    write_png('../buttons/color-button-box.png', 300, 152, lambda x, y: rounded_rect_coverage(x - 78, y - 48, 144, 56, 16))
 
 
 # A gradient stretched across the screen is at least this wide: Kodi pads a texture's width to a multiple of 16 with
@@ -668,6 +686,8 @@ if __name__ == '__main__':
     pill()
     pills()
     switches()
+    settings_sliders()
+    write_png('swatch.png', 40, 40, lambda x, y: rounded_rect_coverage(x, y, 40, 40, 14))  # the colour picker's
     scrim()
     corner_shade()
     pause_shade()

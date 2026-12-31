@@ -289,7 +289,16 @@
 					<top>4</top>
 					<bottom>4</bottom>
 					<texture border="20" colordiffuse="SkylineFocus">silo/card_landscape_mask.png</texture>
-					<animation effect="fade" start="100" end="15" time="0">UnFocus</animation>
+					<visible>Control.HasFocus($PARAM[list_id])</visible>
+				</control>
+				<!-- An UnFocus animation drew it white, its light text lost, in a list not focused yet. -->
+				<control type="image">
+					<left>4</left>
+					<right>4</right>
+					<top>4</top>
+					<bottom>4</bottom>
+					<texture border="20" colordiffuse="26FFFFFF">silo/card_landscape_mask.png</texture>
+					<visible>!Control.HasFocus($PARAM[list_id])</visible>
 				</control>
 				<control type="group">
 					<visible>ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)</visible>
@@ -1634,7 +1643,7 @@
 			<control type="scrollbar" id="60">
 				<left>$PARAM[bar_left]</left>
 				<top>$PARAM[rows_top]</top>
-				<width>12</width>
+				<width>8</width>
 				<height>$PARAM[rows_height]</height>
 				<orientation>vertical</orientation>
 				<onleft>5</onleft>

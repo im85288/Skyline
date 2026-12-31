@@ -52,3 +52,27 @@ def popup_panel(x, y, w, h, indent='\t\t\t'):
 %(p)s	<visible>![%(live)s]</visible>
 %(p)s</control>''' % {'p': p, 'x': x, 'y': y, 'w': w, 'h': h, 'live': LIVE_OR_CLIPS} + raised_glass(
         x, y, w, h, GLASS_TEXT, LIVE_OR_CLIPS, indent=indent)
+
+
+def side_panel(x, w, extra=''):
+    """The panel down the screen's right side, as Live TV's options, so the picture shows beside it: its slide, a
+    click outside it closing the window, and its glass. For the start of a group; extra: more of the group's own tags."""
+    return '''			<left>%(x)d</left><top>0</top><width>%(w)d</width><height>1080</height>
+			<animation effect="slide" start="%(w)d,0" end="0,0" time="260" tween="cubic" easing="out">WindowOpen</animation>
+			<animation effect="slide" start="0,0" end="%(w)d,0" time="200" tween="cubic" easing="in">WindowClose</animation>%(extra)s
+			<control type="button">
+				<left>-%(x)d</left><top>0</top><width>1920</width><height>1080</height>
+				<texturefocus /><texturenofocus />
+				<onclick>Action(close)</onclick>
+			</control>
+			<control type="image">
+				<width>%(w)d</width><height>1080</height>
+				<texture colordiffuse="SkylineGlass">silo/menu_panel_flat.png</texture>
+				<visible>![%(live)s]</visible>
+			</control>
+			<control type="image">
+				<width>%(w)d</width><height>1080</height>
+				<texture colordiffuse="SkylineLiveGlassText">colors/white.png</texture>
+				<visible>%(live)s</visible>
+			</control>
+''' % {'x': x, 'w': w, 'live': LIVE_OR_CLIPS, 'extra': extra}

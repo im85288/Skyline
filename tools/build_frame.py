@@ -24,7 +24,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from skyline_common import (BACKGROUND, CLOCK_W, CLOCK_X, PAGE_CLOCK_Y, ROOT, SAFE_X, TEXT, TEXT_DIM,  # noqa: E402
                             empty_message, write_section)
-from glass import LIVE_OR_CLIPS, popup_panel  # noqa: E402
+from glass import popup_panel, side_panel  # noqa: E402
 
 CARD = 'F21C1F24'
 FACTS = 'Window(Home).Property(silo.library.facts)'
@@ -1125,7 +1125,7 @@ def system_info_window():
        'cpu_label': small % {'w': right_w, 'dim': TEXT_DIM, 'visible': cpu, 'label': '$LOCALIZE[13271] $INFO[System.CPUUsage]'},
        'cpu_bar': bar % {'w': 720, 'text': TEXT, 'info': 'System.CPUUsage', 'visible': cpu}}
 
-DIALOGS = ('DialogAddonSettings', 'DialogSettings', 'DialogSlider', 'DialogTextViewer', 'DialogNumeric')
+DIALOGS = ('DialogAddonSettings', 'DialogSettings', 'DialogSlider', 'DialogTextViewer')
 FONTS = {'font10': 'silo_detail', 'font12': 'silo_detail', 'font13': 'silo_meta', 'font14': 'silo_meta',
          'font25_title': 'silo_meta', 'font27': 'silo_meta', 'font37': 'silo_row'}
 
@@ -1188,28 +1188,7 @@ def settings_dialogs(text):
         rows = rows.replace(old, re.sub(r'>\d+<', '>$PARAM[%s]<' % new, old))
     middle = text[text.index('\t\t<control type="group">'):start] + '\t\t\t<include>SiloSettingsRows</include>\n\t\t</control>\n'
     side = '''		<control type="group">
-			<left>%(x)d</left><top>0</top><width>%(w)d</width><height>1080</height>
-			<animation effect="slide" start="%(w)d,0" end="0,0" time="260" tween="cubic" easing="out">WindowOpen</animation>
-			<animation effect="slide" start="0,0" end="%(w)d,0" time="200" tween="cubic" easing="in">WindowClose</animation>
-			<!-- The sound's or subtitles' delay has a bar of its own (DialogSlider.xml): the picture meanwhile. -->
-			<animation effect="fade" time="160">VisibleChange</animation>
-			<visible>!Window.IsVisible(sliderdialog)</visible>
-			<control type="button">
-				<left>-%(x)d</left><top>0</top><width>1920</width><height>1080</height>
-				<texturefocus /><texturenofocus />
-				<onclick>Action(close)</onclick>
-			</control>
-			<control type="image">
-				<width>%(w)d</width><height>1080</height>
-				<texture colordiffuse="SkylineGlass">silo/menu_panel_flat.png</texture>
-				<visible>![%(live)s]</visible>
-			</control>
-			<control type="image">
-				<width>%(w)d</width><height>1080</height>
-				<texture colordiffuse="SkylineLiveGlassText">colors/white.png</texture>
-				<visible>%(live)s</visible>
-			</control>
-			<control type="label" id="2">
+%(panel)s			<control type="label" id="2">
 				<left>52</left><top>48</top><width>700</width><height>56</height>
 				<aligny>center</aligny>
 				<font>silo_row</font>
@@ -1219,7 +1198,10 @@ def settings_dialogs(text):
 %(places)s
 			</include>
 		</control>
-''' % {'x': SIDE_X, 'w': 1920 - SIDE_X, 'live': LIVE_OR_CLIPS, 'text': TEXT,
+''' % {'text': TEXT, 'panel': side_panel(SIDE_X, 1920 - SIDE_X, '''
+			<!-- The sound's or subtitles' delay has a bar of its own (DialogSlider.xml): the picture meanwhile. -->
+			<animation effect="fade" time="160">VisibleChange</animation>
+			<visible>!Window.IsVisible(sliderdialog)</visible>'''),
        'places': '\n'.join('\t\t\t\t<param name="%s" value="%d" />' % place for place in SETTINGS_SIDE.items())}
     defaults = ''.join('\t\t<param name="%s">%d</param>\n' % place for place in SETTINGS_MIDDLE.items())
     includes = ('\t%s\n\t<include name="SiloSettingsRows">\n%s\t\t<definition>\n%s\t\t</definition>\n\t</include>\n'
@@ -1255,19 +1237,6 @@ def slider_panel(text):
     start = text.index('\t\t\t<control type="image">\n\t\t\t\t<left>-20</left>')
     end = text.index('</control>\n', start) + len('</control>\n')
     return text[:start] + popup_panel(-20, -30, 840, 140)[1:] + '\n' + text[end:]
-
-
-def numeric_message(text):
-    """The number pad's message (control 1) in a smaller font with room for
-    four lines. CoreELEC's "dangerous" settings put the code to type back
-    on the second of two lines; Inter wraps the first, and in Estuary's
-    90 px at font13 the code fell out of sight."""
-    old = ('<control type="textbox" id="1">\n\t\t\t\t<left>20</left>\n\t\t\t\t<top>80</top>\n'
-           '\t\t\t\t<width>505</width>\n\t\t\t\t<height>90</height>\n')
-    assert old in text, 'DialogNumeric: the message box moved in tools/source'
-    return text.replace(old, '<control type="textbox" id="1">\n\t\t\t\t<left>20</left>\n\t\t\t\t<top>66</top>\n'
-                             '\t\t\t\t<width>505</width>\n\t\t\t\t<height>108</height>\n'
-                             '\t\t\t\t<font>silo_detail</font>\n')
 
 
 INFO_BUTTON_W = 230  # seven to a row with gaps between, as Silo's cards
@@ -1834,9 +1803,7 @@ def main():
         source = os.path.join(ROOT, 'tools', 'source', name + '.xml')
         with open(xml_path(name + '.xml'), 'w', encoding='utf-8') as handle:
             text = silo_dialog(open(source, encoding='utf-8').read())
-            if name == 'DialogNumeric':
-                text = numeric_message(text)
-            elif name == 'DialogSlider':
+            if name == 'DialogSlider':
                 text = slider_panel(text)
             elif name == 'DialogSettings':
                 text, pieces = settings_dialogs(text)

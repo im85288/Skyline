@@ -69,7 +69,7 @@
 				<control type="scrollbar" id="60">
 					<left>900</left>
 					<top>20</top>
-					<width>12</width>
+					<width>8</width>
 					<height>625</height>
 					<onleft>50</onleft>
 					<onright>101</onright>
