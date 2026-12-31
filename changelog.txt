@@ -1,3 +1,13 @@
+[B]0.88.0[/B]
+• The remote's Info key shows a video's tagline and plot beside its title, in place of the old box over the picture
+• Audio, video and subtitle settings open down the right side while something plays, so you can see what they change. The subtitle search is there too
+• The number pad, colour picker, file browser and playlist editor match the rest of the skin
+• Switches, sliders and scroll bars look the same everywhere, and a slider can be seen on the highlighted row
+• Messages have more room and buttons as wide as their names, and a notice shows two lines
+• Muting shows on the screen, and the sound delay's dot can be seen
+• Down on the last row of an add-on's list goes back to the first again
+• Needs KodiConnectForSilo 0.92.0
+
 [B]0.87.0[/B]
 • The Showcase player has a new pause screen: the title glides up from the controls over the stopped picture, which has a light shade of the title's own colour behind the text and stays clear to the right
 • A skip shows only the bar, with the time you'll land on and how far you've gone
