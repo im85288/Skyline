@@ -27,7 +27,7 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline_common import list_arrives, has_tagline, length_variable, held, drift, HINT_DIM, LIST_PROBLEM, art_badge_variables, focus_sheen, focus_zoom, outlined_badge, rating_marks, title_art, title_name, watched_mark, BACKGROUND, CAST, PLOT, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, count_values, count_variable, empty_message, empty_or_problem, spinner, write_section  # noqa: E402
+from skyline_common import list_arrives, has_tagline, length_variable, held, HINT_DIM, LIST_PROBLEM, art_badge_variables, focus_sheen, focus_zoom, outlined_badge, rating_marks, title_art, title_name, watched_mark, BACKGROUND, CAST, PLOT, ROOT, SAFE_X, TEXT, TEXT_DIM, TITLE_DIM, SUB_DIM, GRID_BACKDROP, count_values, count_variable, empty_message, empty_or_problem, spinner, write_section  # noqa: E402
 from build_home import ART_H, ART_W, BADGES_TOP, BAR_TEXT, CHEVRON_H, CHEVRON_W, LOGO_FOOT, LOGO_MORE, OPEN_LOGO_W, PLOT_ROOM, POSTER, bar_shade  # noqa: E402
 
 WINDOW_ID = 1191
@@ -813,15 +813,14 @@ def facts_label(item, left=0):
 
 def view_art(view, picture, mask):
     """A view's artwork, as Home's (build_home.hero_art): at full strength from the top right corner, held while the
-    titles scroll, then a slow drift. 16:9 like the picture, so that Kodi draws it whole."""
+    titles scroll. 16:9 like the picture, so that Kodi draws it whole."""
     return """
             <control type="image">
                 <left>%d</left><top>0</top><width>%d</width><height>%d</height>
                 <aspectratio>stretch</aspectratio>
                 <fadetime>240</fadetime>
                 <texture background="true" diffuse="silo/%s">$VAR[%s]</texture>
-%s%s            </control>""" % (1920 - ART_W, ART_W, ART_H, mask, picture, held(16, view_is(view)),
-                                 drift(16, 'Container(%d).CurrentItem' % dict((v, c) for _, v, c in VIEWS)[view]))
+%s            </control>""" % (1920 - ART_W, ART_W, ART_H, mask, picture, held(16, view_is(view)))
 
 
 def view_backdrops():
@@ -1086,16 +1085,15 @@ def collection_hero(is_one):
                 <fadetime>240</fadetime>
                 <!-- The focused poster's (the last focused while Shuffle has focus). -->
                 <texture background="true" diffuse="silo/hero_mask.png">$INFO[Container(%(grid)d).ListItem.Art(fanart)]</texture>
-                <!-- Held while the grid scrolls; then a slow drift, which comes to rest. -->
-%(held)s%(drift)s            </control>
+                <!-- Held while the grid scrolls. -->
+%(held)s            </control>
             <control type="image">
                 <left>0</left><top>0</top><width>1920</width><height>320</height>
                 <texture flipy="true" colordiffuse="CCFFFFFF">silo/scrim_bottom.png</texture>
             </control>
         </control>
         <!-- END HERO BACKDROP -->
-''' % {'shown': shown, 'grid': COLLECTION_ID, 'in': COLLECTION_IN, 'held': held(16),
-       'drift': drift(16, 'Container(%d).CurrentItem' % COLLECTION_ID)}
+''' % {'shown': shown, 'grid': COLLECTION_ID, 'in': COLLECTION_IN, 'held': held(16)}
     pill = ''
     for lit in (True, False):
         state = ('' if lit else '!') + 'Control.HasFocus(%d)' % COLLECTION_SHUFFLE_ID
@@ -1302,7 +1300,7 @@ def box_sets_page():
                 <aspectratio>stretch</aspectratio>
                 <fadetime>240</fadetime>
                 <texture background="true" diffuse="silo/home_open_mask.png">$INFO[%s.Art(fanart)]</texture>
-%s%s            </control>""" % (1920 - ART_W, ART_W, ART_H, source, held(16, shown), drift(16, source.replace('.ListItem', '.CurrentItem')))
+%s            </control>""" % (1920 - ART_W, ART_W, ART_H, source, held(16, shown))
     def row(control_id, top, width, height, content, clicks, moves):
         return """        <control type="list" id="%(id)d">
             <left>%(x)d</left><top>%(top)d</top><width>%(w)d</width><height>%(h)d</height>

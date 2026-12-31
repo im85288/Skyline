@@ -16,7 +16,7 @@ import re
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
-from skyline_common import (FULL_DROP, FULL_LATE, FULL_LATE_WAIT, FULL_TIME, arrives, has_tagline, length_values, held, drift, BACKGROUND, BADGE_OUTLINE, CAST, CLOCK_W, HERO_META, HINT_DIM, PAGE_CLOCK_Y, PLOT, clock, RATING_SHOWN, ROOT, RT_MARKS,
+from skyline_common import (FULL_DROP, FULL_LATE, FULL_LATE_WAIT, FULL_TIME, arrives, has_tagline, length_values, held, BACKGROUND, BADGE_OUTLINE, CAST, CLOCK_W, HERO_META, HINT_DIM, PAGE_CLOCK_Y, PLOT, clock, RATING_SHOWN, ROOT, RT_MARKS,
                             SAFE_X, SUB_DIM, TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values,
                             empty_message, episodes_left, focus_sheen, focus_zoom, outlined_badge, spinner, watched_disc,
                             watched_veil, write_section,
@@ -2731,8 +2731,8 @@ def hero_art():
                             'diffuse': ' diffuse="silo/%s"' % diffuse if diffuse else ''}
     return """
         <control type="group">
-            <!-- A slow drift, which comes to rest; and the way to the whole screen. -->
-%(drift)s            %(grows)s%(masked)s
+            <!-- The way to the whole screen. -->
+            %(grows)s%(masked)s
             <control type="group">
                 %(comes)s%(whole)s
             </control>
@@ -2756,7 +2756,6 @@ def hero_art():
                 <animation effect="fade" start="60" end="60" time="0" condition="true">Conditional</animation>%(bar)s
             </control>%(chevron)s
         </control>""" % {'bar': bar_shade(),
-            'drift': drift(12, 'ListItem.CurrentItem', 'System.CurrentControlID'),
             'grows': full_move('zoom', 100, '%.3f' % (100 * 1920.0 / ART_W)), 'comes': '<animation effect="fade" start="0" end="100" %s condition="%s">Conditional</animation>' % (FULL_LATE % (FULL_WAIT + FULL_LATE_WAIT), FULL),
             'masked': ''.join(art(mask, shown, 12) for mask, shown in (('home_open_mask.png', '$EXP[IsSiloArtPage]'),
                                                                        ('home_mask.png', '!$EXP[IsSiloArtPage]'))),

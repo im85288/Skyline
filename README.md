@@ -11,7 +11,7 @@ Community project: not made or endorsed by the Silo team.
 
 ## What it does
 
-- **Silo's home layout.** The focused title's artwork sits crisp in the top right, drifting slowly, and fades
+- **Silo's home layout.** The focused title's artwork sits crisp in the top right and fades
   into the page; its clear logo, facts (age rating, year or episode, runtime, genre, IMDb, TMDB and Rotten Tomatoes
   ratings), tagline (an episode's is its show's; without one, the cast) and quality badges (4K, Dolby Vision or HDR10, audio) sit at the left;
   rows of titles run underneath. Up from a page's first row and the artwork grows to the whole screen, with Play and

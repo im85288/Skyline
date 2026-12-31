@@ -73,9 +73,7 @@
         </control>
         <!-- The focused title's artwork (hero_art). -->
         <control type="group">
-            <!-- A slow drift, which comes to rest; and the way to the whole screen. -->
-            <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
-                       condition="!Skin.HasSetting(SkylineNoDrift) + [[Integer.IsEven(ListItem.CurrentItem) + Integer.IsEven(System.CurrentControlID)] | [Integer.IsOdd(ListItem.CurrentItem) + Integer.IsOdd(System.CurrentControlID)]]">Conditional</animation>
+            <!-- The way to the whole screen. -->
             <animation effect="zoom" start="100" end="120.000" center="1920,0" delay="150" time="360" tween="cubic" easing="inout" condition="$EXP[IsSiloHeroFull]">Conditional</animation>
             <control type="image">
                 <!-- 16:9 like the artwork, so Kodi draws it whole: cropped to fit,

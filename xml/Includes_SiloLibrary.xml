@@ -23,8 +23,6 @@
                 <visible>[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),hero)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),hero)]] + !Container.Scrolling</visible>
                 <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
                 <animation effect="fade" start="0" end="100" time="320">Visible</animation>
-                <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
-                           condition="!Skin.HasSetting(SkylineNoDrift) + Integer.IsEven(Container(57).CurrentItem)">Conditional</animation>
             </control>
             <control type="image">
                 <left>320</left><top>0</top><width>1600</width><height>900</height>
@@ -34,8 +32,6 @@
                 <visible>[[String.IsEqual(Window(Home).Property(silo.browse.type),movies) + String.IsEqual(Skin.String(silo.view.movies),list)] | [String.IsEqual(Window(Home).Property(silo.browse.type),tvshows) + String.IsEqual(Skin.String(silo.view.tvshows),list)]] + !Container.Scrolling</visible>
                 <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
                 <animation effect="fade" start="0" end="100" time="320">Visible</animation>
-                <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
-                           condition="!Skin.HasSetting(SkylineNoDrift) + Integer.IsEven(Container(58).CurrentItem)">Conditional</animation>
             </control>
             <!-- The shade behind the bar (bar_shade). -->
             <control type="image">
@@ -53,8 +49,6 @@
                 <visible>!Control.HasFocus(63) + !Container.Scrolling</visible>
                 <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
                 <animation effect="fade" start="0" end="100" time="320">Visible</animation>
-                <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
-                           condition="!Skin.HasSetting(SkylineNoDrift) + Integer.IsEven(Container(62).CurrentItem)">Conditional</animation>
             </control>
             <control type="image">
                 <left>320</left><top>0</top><width>1600</width><height>900</height>
@@ -64,8 +58,6 @@
                 <visible>Control.HasFocus(63) + !Container.Scrolling</visible>
                 <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
                 <animation effect="fade" start="0" end="100" time="320">Visible</animation>
-                <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
-                           condition="!Skin.HasSetting(SkylineNoDrift) + Integer.IsEven(Container(63).CurrentItem)">Conditional</animation>
             </control>
             <!-- The shade behind the bar (bar_shade). -->
             <control type="image">
@@ -83,12 +75,10 @@
                 <fadetime>240</fadetime>
                 <!-- The focused poster's (the last focused while Shuffle has focus). -->
                 <texture background="true" diffuse="silo/hero_mask.png">$INFO[Container(55).ListItem.Art(fanart)]</texture>
-                <!-- Held while the grid scrolls; then a slow drift, which comes to rest. -->
+                <!-- Held while the grid scrolls. -->
                 <visible>!Container.Scrolling</visible>
                 <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
                 <animation effect="fade" start="0" end="100" time="320">Visible</animation>
-                <animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"
-                           condition="!Skin.HasSetting(SkylineNoDrift) + Integer.IsEven(Container(55).CurrentItem)">Conditional</animation>
             </control>
             <control type="image">
                 <left>0</left><top>0</top><width>1920</width><height>320</height>

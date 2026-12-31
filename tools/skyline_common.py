@@ -285,22 +285,6 @@ def held(indent=12, also=''):
                 'p': pad, 'also': also + ' + ' if also else ''}
 
 
-def drift(indent, place, row=''):
-    """Apple TV's slow drift on a big picture: a gentle zoom from the top right,
-    in on one title and out on the next, then still (off with Look > Background
-    drift). It used to go back and forth for good, and Kodi drew the whole
-    screen again for every frame of it: two thirds of what Home asked of a TV
-    box's processor. place: an info with the title's number in its list (one
-    without a number reads as even); row: one with its row's, where there are
-    several. In while both are even or both odd: a step along the row turns it,
-    one to another row does when that row's place is of the same kind."""
-    even, odd = 'Integer.IsEven(%s)', 'Integer.IsOdd(%s)'
-    way = '[[%s + %s] | [%s + %s]]' % (even % place, even % row, odd % place, odd % row) if row else even % place
-    return ('%(p)s<animation effect="zoom" start="100" end="106" time="18000" center="1920,0" tween="sine" easing="inout"\n'
-            '%(p)s           condition="!Skin.HasSetting(SkylineNoDrift) + %(way)s">Conditional</animation>\n') % {
-                'p': ' ' * indent, 'way': way}
-
-
 def spinner(visible, cx=960, cy=540, caption='', indent=8, size=64):
     """A list still loading: Skyline's arc turning, centred on (cx, cy), with
     an optional line under it (silo_detail, HINT_DIM). One look on every page."""

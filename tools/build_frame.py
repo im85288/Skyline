@@ -707,9 +707,6 @@ TV = 'PVR.HasTVChannels + ' + SILO
 LOOK_SETTINGS = (
     setting('radiobutton', 789, 'Clock', 'Skin.ToggleSetting(SkylineNoClock)',
             selected='!Skin.HasSetting(SkylineNoClock)')
-    # The backdrop's slow zoom on Home and on a collection's page, for 18 s after each title stopped at.
-    + setting('radiobutton', 791, 'Background drift', 'Skin.ToggleSetting(SkylineNoDrift)',
-              selected='!Skin.HasSetting(SkylineNoDrift)')
     + setting('radiobutton', 783, 'Silo screensaver', SILO_OPTION % 'screensaver',
             selected='Skin.HasSetting(SkylineSiloScreensaver)', visible=SILO)
     + setting('radiobutton', 784, '- Clear logo', 'Skin.ToggleSetting(SkylineScreensaverNoLogo)',
