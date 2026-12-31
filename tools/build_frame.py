@@ -24,6 +24,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from skyline_common import (BACKGROUND, CLOCK_W, CLOCK_X, PAGE_CLOCK_Y, ROOT, SAFE_X, TEXT, TEXT_DIM,  # noqa: E402
                             empty_message, write_section)
+from build_music import now_playing  # noqa: E402
 from glass import popup_panel, side_panel  # noqa: E402
 
 CARD = 'F21C1F24'
@@ -112,7 +113,7 @@ def includes():
 		<control type="group">
 			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
 			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
-			<include>SiloTime</include>
+			<include>SiloTime</include>%(playing)s
 		</control>
 	</include>
 	<!-- The rounded panel a screen's content sits in. -->
@@ -194,6 +195,7 @@ def includes():
 	</include>
 </includes>
 ''' % {'facts': FACTS, 'x': SAFE_X, 'tx': SAFE_X + 82, 'text': TEXT, 'dim': TEXT_DIM,
+       'playing': now_playing(1920 - SAFE_X - 120, PAGE_CLOCK_Y - 4, indent=12),
        'clock_x': CLOCK_X, 'clock_y': PAGE_CLOCK_Y, 'clock_w': CLOCK_W, 'px': PANEL_X, 'py': PANEL_Y,
        'pw': PANEL_W, 'ph': PANEL_H, 'card': CARD, 'bg': BACKGROUND, 'addon_states': addon_states()}
 
@@ -736,6 +738,9 @@ HOME_SETTINGS = (
               'Skin.SelectBool(31900,31901|SkylineTvAutoplayLast,'
               '31902|SkylineTvAutoplayWatch,31903|SkylineTvAutoplayOff)',
               label2='$VAR[SkylineTvAutoplay]', enable='!Skin.HasSetting(SkylineHideTvTab)', visible=TV)
+    # Off: a song starts and the page stays (KodiConnectForSilo's music.py).
+    + setting('radiobutton', 776, 'Songs open the playing view', 'Skin.ToggleSetting(SkylineMusicStays)',
+              selected='!Skin.HasSetting(SkylineMusicStays)', visible=SILO)
     + setting('radiobutton', 786, 'Episode pictures on Home', 'Skin.ToggleSetting(SkylineEpisodeStills)',
               selected='Skin.HasSetting(SkylineEpisodeStills)', visible=SILO))
 # Titles: what a film's or show's badges and ratings say, and its page's theme tune.

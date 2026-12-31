@@ -222,6 +222,16 @@
 			<size>40</size>
 		</font>
 		<font>
+			<name>silo_lyric</name>
+			<filename>Inter-SemiBold.ttf</filename>
+			<size>38</size>
+		</font>
+		<font>
+			<name>silo_lyric_sung</name>
+			<filename>Inter-Bold.ttf</filename>
+			<size>46</size>
+		</font>
+		<font>
 			<name>silo_rank</name>
 			<filename>Inter-Bold.ttf</filename>
 			<size>96</size>
@@ -530,6 +540,16 @@
 			<name>silo_key</name>
 			<filename>Inter-Medium.ttf</filename>
 			<size>40</size>
+		</font>
+		<font>
+			<name>silo_lyric</name>
+			<filename>Inter-SemiBold.ttf</filename>
+			<size>38</size>
+		</font>
+		<font>
+			<name>silo_lyric_sung</name>
+			<filename>Inter-Bold.ttf</filename>
+			<size>46</size>
 		</font>
 		<font>
 			<name>silo_rank</name>

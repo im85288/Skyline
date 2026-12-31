@@ -135,6 +135,13 @@
 					<enable>!Skin.HasSetting(SkylineHideTvTab)</enable>
 					<visible>PVR.HasTVChannels + System.HasAddon(plugin.video.kodiconnectforsilo)</visible>
 				</control>
+				<control type="radiobutton" id="776">
+					<label>Songs open the playing view</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(SkylineMusicStays)</selected>
+					<onclick>Skin.ToggleSetting(SkylineMusicStays)</onclick>
+					<visible>System.HasAddon(plugin.video.kodiconnectforsilo)</visible>
+				</control>
 				<control type="radiobutton" id="786">
 					<label>Episode pictures on Home</label>
 					<include>DefaultSettingButton</include>

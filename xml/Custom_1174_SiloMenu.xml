@@ -61,9 +61,9 @@
                     </control>
                 </control>
                 <control type="group">
-                    <width>128</width><height>60</height>
+                    <width>116</width><height>60</height>
                     <control type="label">
-                        <left>0</left><top>0</top><width>128</width><height>60</height>
+                        <left>0</left><top>0</top><width>116</width><height>60</height>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_tab</font>
                         <textcolor>EBEDEDED</textcolor>
@@ -71,10 +71,10 @@
                     </control>
                 </control>
                 <control type="group">
-                    <width>162</width><height>60</height>
+                    <width>150</width><height>60</height>
                     <visible>String.Contains(Window(Home).Property(silo.pages),movies)</visible>
                     <control type="label">
-                        <left>0</left><top>0</top><width>162</width><height>60</height>
+                        <left>0</left><top>0</top><width>150</width><height>60</height>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_tab</font>
                         <textcolor>EBEDEDED</textcolor>
@@ -82,10 +82,10 @@
                     </control>
                 </control>
                 <control type="group">
-                    <width>145</width><height>60</height>
+                    <width>133</width><height>60</height>
                     <visible>String.Contains(Window(Home).Property(silo.pages),series)</visible>
                     <control type="label">
-                        <left>0</left><top>0</top><width>145</width><height>60</height>
+                        <left>0</left><top>0</top><width>133</width><height>60</height>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_tab</font>
                         <textcolor>EBEDEDED</textcolor>
@@ -93,16 +93,16 @@
                     </control>
                 </control>
                 <control type="group">
-                    <width>196</width><height>60</height>
+                    <width>184</width><height>60</height>
                     <visible>String.Contains(Window(Home).Property(silo.pages),requests) + !Skin.HasSetting(SkylineHideRequestsTab)</visible>
                     <control type="image">
-                        <left>0</left><top>0</top><width>196</width><height>60</height>
+                        <left>0</left><top>0</top><width>184</width><height>60</height>
                         <aspectratio>stretch</aspectratio>
                         <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
                         <visible>ControlGroup(11832).HasFocus()</visible>
                     </control>
                     <control type="label">
-                        <left>0</left><top>0</top><width>196</width><height>60</height>
+                        <left>0</left><top>0</top><width>184</width><height>60</height>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_tab</font>
                         <textcolor>SkylineFocusText</textcolor>
@@ -110,7 +110,7 @@
                         <visible>ControlGroup(11832).HasFocus()</visible>
                     </control>
                     <control type="label">
-                        <left>0</left><top>0</top><width>196</width><height>60</height>
+                        <left>0</left><top>0</top><width>184</width><height>60</height>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_tab</font>
                         <textcolor>EBEDEDED</textcolor>
@@ -119,16 +119,16 @@
                     </control>
                 </control>
                 <control type="group">
-                    <width>94</width><height>60</height>
+                    <width>82</width><height>60</height>
                     <visible>PVR.HasTVChannels + !Skin.HasSetting(SkylineHideTvTab)</visible>
                     <control type="image">
-                        <left>0</left><top>0</top><width>94</width><height>60</height>
+                        <left>0</left><top>0</top><width>82</width><height>60</height>
                         <aspectratio>stretch</aspectratio>
                         <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
                         <visible>ControlGroup(11833).HasFocus()</visible>
                     </control>
                     <control type="label">
-                        <left>0</left><top>0</top><width>94</width><height>60</height>
+                        <left>0</left><top>0</top><width>82</width><height>60</height>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_tab</font>
                         <textcolor>SkylineFocusText</textcolor>
@@ -136,7 +136,7 @@
                         <visible>ControlGroup(11833).HasFocus()</visible>
                     </control>
                     <control type="label">
-                        <left>0</left><top>0</top><width>94</width><height>60</height>
+                        <left>0</left><top>0</top><width>82</width><height>60</height>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_tab</font>
                         <textcolor>EBEDEDED</textcolor>
@@ -145,16 +145,16 @@
                     </control>
                 </control>
                 <control type="group">
-                    <width>179</width><height>60</height>
+                    <width>167</width><height>60</height>
                     <visible>System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.) + !Skin.HasSetting(SkylineHideYouTubeTab)</visible>
                     <control type="image">
-                        <left>0</left><top>0</top><width>179</width><height>60</height>
+                        <left>0</left><top>0</top><width>167</width><height>60</height>
                         <aspectratio>stretch</aspectratio>
                         <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
                         <visible>ControlGroup(11834).HasFocus()</visible>
                     </control>
                     <control type="label">
-                        <left>0</left><top>0</top><width>179</width><height>60</height>
+                        <left>0</left><top>0</top><width>167</width><height>60</height>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_tab</font>
                         <textcolor>SkylineFocusText</textcolor>
@@ -162,12 +162,34 @@
                         <visible>ControlGroup(11834).HasFocus()</visible>
                     </control>
                     <control type="label">
-                        <left>0</left><top>0</top><width>179</width><height>60</height>
+                        <left>0</left><top>0</top><width>167</width><height>60</height>
                         <align>center</align><aligny>center</aligny>
                         <font>silo_tab</font>
                         <textcolor>EBEDEDED</textcolor>
                         <label>YouTube</label>
                         <visible>!ControlGroup(11834).HasFocus()</visible>
+                    </control>
+                </control>
+                <control type="group">
+                    <width>60</width><height>60</height>
+                    <visible>!String.IsEmpty(Window(Home).Property(silo.music.there)) + !Skin.HasSetting(SkylineHideMusicTab)</visible>
+                    <control type="image">
+                        <left>0</left><top>0</top><width>60</width><height>60</height>
+                        <aspectratio>stretch</aspectratio>
+                        <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
+                        <visible>ControlGroup(11835).HasFocus()</visible>
+                    </control>
+                    <control type="image">
+                        <left>14</left><top>14</top><width>32</width><height>32</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="SkylineFocusText">silo/bar_music.png</texture>
+                        <visible>ControlGroup(11835).HasFocus()</visible>
+                    </control>
+                    <control type="image">
+                        <left>14</left><top>14</top><width>32</width><height>32</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="EBEDEDED">silo/bar_music.png</texture>
+                        <visible>!ControlGroup(11835).HasFocus()</visible>
                     </control>
                 </control>
                 <control type="group">
@@ -194,7 +216,7 @@
                 </control>
                 <control type="button">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.menu.1.name)) + String.IsEmpty(Window(Home).Property(silokodi.menu.1.hidden)) + String.IsEmpty(Window(Home).Property(silokodi.menu.1.icon))</visible>
-                    <width max="311">auto</width><height>60</height>
+                    <width max="303">auto</width><height>60</height>
                     <enable>false</enable>
                     <label>$VAR[SiloCustomName9031]</label>
                     <font>silo_tab</font>
@@ -228,7 +250,7 @@
                 </control>
                 <control type="button">
                     <visible>!String.IsEmpty(Window(Home).Property(silokodi.menu.2.name)) + String.IsEmpty(Window(Home).Property(silokodi.menu.2.hidden)) + String.IsEmpty(Window(Home).Property(silokodi.menu.2.icon))</visible>
-                    <width max="311">auto</width><height>60</height>
+                    <width max="303">auto</width><height>60</height>
                     <enable>false</enable>
                     <label>$VAR[SiloCustomName9032]</label>
                     <font>silo_tab</font>
@@ -367,10 +389,11 @@
                         <ondown condition="System.HasAddon(plugin.video.kodiconnectforsilo)">SetFocus(11732)</ondown>
                         <ondown condition="![System.HasAddon(plugin.video.kodiconnectforsilo)] + PVR.HasTVChannels">SetFocus(11733)</ondown>
                         <ondown condition="![System.HasAddon(plugin.video.kodiconnectforsilo)] + ![PVR.HasTVChannels] + System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)">SetFocus(11734)</ondown>
-                        <ondown condition="![System.HasAddon(plugin.video.kodiconnectforsilo)] + ![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(11741)</ondown>
-                        <ondown condition="![System.HasAddon(plugin.video.kodiconnectforsilo)] + ![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(11742)</ondown>
-                        <ondown condition="![System.HasAddon(plugin.video.kodiconnectforsilo)] + ![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))">SetFocus(11749)</ondown>
-                        <ondown condition="![System.HasAddon(plugin.video.kodiconnectforsilo)] + ![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + !String.IsEmpty(Window(Home).Property(silokodi.power.on))">SetFocus(11760)</ondown>
+                        <ondown condition="![System.HasAddon(plugin.video.kodiconnectforsilo)] + ![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + !String.IsEmpty(Window(Home).Property(silo.music.there))">SetFocus(11735)</ondown>
+                        <ondown condition="![System.HasAddon(plugin.video.kodiconnectforsilo)] + ![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(11741)</ondown>
+                        <ondown condition="![System.HasAddon(plugin.video.kodiconnectforsilo)] + ![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(11742)</ondown>
+                        <ondown condition="![System.HasAddon(plugin.video.kodiconnectforsilo)] + ![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))">SetFocus(11749)</ondown>
+                        <ondown condition="![System.HasAddon(plugin.video.kodiconnectforsilo)] + ![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + !String.IsEmpty(Window(Home).Property(silokodi.power.on))">SetFocus(11760)</ondown>
                         <onright condition="String.IsEqual(Window(Home).Property(silokodi.menu.item),power)">SetFocus(30999)</onright>
                         <onright condition="String.IsEqual(Window(Home).Property(silokodi.menu.item),1) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(10501)</onright>
                         <onright condition="String.IsEqual(Window(Home).Property(silokodi.menu.item),2) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(20501)</onright>
@@ -446,10 +469,11 @@
                         <onup condition="!String.IsEmpty(Window(Home).Property(silo.recents.1.path))">SetFocus(11731)</onup>
                         <ondown condition="PVR.HasTVChannels">SetFocus(11733)</ondown>
                         <ondown condition="![PVR.HasTVChannels] + System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)">SetFocus(11734)</ondown>
-                        <ondown condition="![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(11741)</ondown>
-                        <ondown condition="![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(11742)</ondown>
-                        <ondown condition="![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))">SetFocus(11749)</ondown>
-                        <ondown condition="![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + !String.IsEmpty(Window(Home).Property(silokodi.power.on))">SetFocus(11760)</ondown>
+                        <ondown condition="![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + !String.IsEmpty(Window(Home).Property(silo.music.there))">SetFocus(11735)</ondown>
+                        <ondown condition="![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(11741)</ondown>
+                        <ondown condition="![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(11742)</ondown>
+                        <ondown condition="![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))">SetFocus(11749)</ondown>
+                        <ondown condition="![PVR.HasTVChannels] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + !String.IsEmpty(Window(Home).Property(silokodi.power.on))">SetFocus(11760)</ondown>
                         <onright condition="String.IsEqual(Window(Home).Property(silokodi.menu.item),power)">SetFocus(30999)</onright>
                         <onright condition="String.IsEqual(Window(Home).Property(silokodi.menu.item),1) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(10501)</onright>
                         <onright condition="String.IsEqual(Window(Home).Property(silokodi.menu.item),2) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(20501)</onright>
@@ -525,10 +549,11 @@
                         <onup condition="System.HasAddon(plugin.video.kodiconnectforsilo)">SetFocus(11732)</onup>
                         <onup condition="![System.HasAddon(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silo.recents.1.path))">SetFocus(11731)</onup>
                         <ondown condition="System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)">SetFocus(11734)</ondown>
-                        <ondown condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(11741)</ondown>
-                        <ondown condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(11742)</ondown>
-                        <ondown condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))">SetFocus(11749)</ondown>
-                        <ondown condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + !String.IsEmpty(Window(Home).Property(silokodi.power.on))">SetFocus(11760)</ondown>
+                        <ondown condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + !String.IsEmpty(Window(Home).Property(silo.music.there))">SetFocus(11735)</ondown>
+                        <ondown condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(11741)</ondown>
+                        <ondown condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(11742)</ondown>
+                        <ondown condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))">SetFocus(11749)</ondown>
+                        <ondown condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + !String.IsEmpty(Window(Home).Property(silokodi.power.on))">SetFocus(11760)</ondown>
                         <onright condition="String.IsEqual(Window(Home).Property(silokodi.menu.item),power)">SetFocus(30999)</onright>
                         <onright condition="String.IsEqual(Window(Home).Property(silokodi.menu.item),1) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(10501)</onright>
                         <onright condition="String.IsEqual(Window(Home).Property(silokodi.menu.item),2) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(20501)</onright>
@@ -604,6 +629,87 @@
                         <onup condition="PVR.HasTVChannels">SetFocus(11733)</onup>
                         <onup condition="![PVR.HasTVChannels] + System.HasAddon(plugin.video.kodiconnectforsilo)">SetFocus(11732)</onup>
                         <onup condition="![PVR.HasTVChannels] + ![System.HasAddon(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silo.recents.1.path))">SetFocus(11731)</onup>
+                        <ondown condition="!String.IsEmpty(Window(Home).Property(silo.music.there))">SetFocus(11735)</ondown>
+                        <ondown condition="![!String.IsEmpty(Window(Home).Property(silo.music.there))] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(11741)</ondown>
+                        <ondown condition="![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(11742)</ondown>
+                        <ondown condition="![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))">SetFocus(11749)</ondown>
+                        <ondown condition="![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + !String.IsEmpty(Window(Home).Property(silokodi.power.on))">SetFocus(11760)</ondown>
+                        <onright condition="String.IsEqual(Window(Home).Property(silokodi.menu.item),power)">SetFocus(30999)</onright>
+                        <onright condition="String.IsEqual(Window(Home).Property(silokodi.menu.item),1) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(10501)</onright>
+                        <onright condition="String.IsEqual(Window(Home).Property(silokodi.menu.item),2) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(20501)</onright>
+                    </control>
+                </control>
+                <control type="group" id="11835">
+                    <width>532</width><height>60</height>
+                    <visible>!String.IsEmpty(Window(Home).Property(silo.music.there))</visible>
+                    <control type="image">
+                        <left>0</left><top>0</top><width>532</width><height>60</height>
+                        <aspectratio>stretch</aspectratio>
+                        <texture border="30" colordiffuse="SkylineFocus">silo/pill.png</texture>
+                        <visible>Control.HasFocus(11735)</visible>
+                    </control>
+                    <control type="image">
+                        <left>28</left><top>14</top><width>32</width><height>32</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="SkylineFocusText">silo/bar_music.png</texture>
+                        <visible>Control.HasFocus(11735)</visible>
+                    </control>
+                    <control type="label">
+                        <left>80</left><top>0</top><width>300</width><height>60</height>
+                        <align>left</align><aligny>center</aligny>
+                        <font>silo_meta</font>
+                        <textcolor>SkylineFocusText</textcolor>
+                        <label>Music</label>
+                        <visible>Control.HasFocus(11735)</visible>
+                    </control>
+                    <control type="image">
+                        <left>28</left><top>14</top><width>32</width><height>32</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="FFEDEDED">silo/bar_music.png</texture>
+                        <visible>!Control.HasFocus(11735)</visible>
+                    </control>
+                    <control type="label">
+                        <left>80</left><top>0</top><width>300</width><height>60</height>
+                        <align>left</align><aligny>center</aligny>
+                        <font>silo_meta</font>
+                        <textcolor>FFEDEDED</textcolor>
+                        <label>Music</label>
+                        <visible>!Control.HasFocus(11735)</visible>
+                    </control>
+                    <control type="image">
+                        <left>446</left><top>15</top><width>58</width><height>29</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="SkylineFocusText">silo/switch_on.png</texture>
+                        <visible>Control.HasFocus(11735) + !Skin.HasSetting(SkylineHideMusicTab)</visible>
+                    </control>
+                    <control type="image">
+                        <left>446</left><top>15</top><width>58</width><height>29</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="SkylineFocusText">silo/switch_off.png</texture>
+                        <visible>Control.HasFocus(11735) + ![!Skin.HasSetting(SkylineHideMusicTab)]</visible>
+                    </control>
+                    <control type="image">
+                        <left>446</left><top>15</top><width>58</width><height>29</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="FFEDEDED">silo/switch_on.png</texture>
+                        <visible>!Control.HasFocus(11735) + !Skin.HasSetting(SkylineHideMusicTab)</visible>
+                    </control>
+                    <control type="image">
+                        <left>446</left><top>15</top><width>58</width><height>29</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="FFEDEDED">silo/switch_off.png</texture>
+                        <visible>!Control.HasFocus(11735) + ![!Skin.HasSetting(SkylineHideMusicTab)]</visible>
+                    </control>
+                    <control type="button" id="11735">
+                        <left>0</left><top>0</top><width>532</width><height>60</height>
+                        <label />
+                        <texturefocus />
+                        <texturenofocus />
+                        <onclick>Skin.ToggleSetting(SkylineHideMusicTab)</onclick>
+                        <onup condition="System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)">SetFocus(11734)</onup>
+                        <onup condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + PVR.HasTVChannels">SetFocus(11733)</onup>
+                        <onup condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + System.HasAddon(plugin.video.kodiconnectforsilo)">SetFocus(11732)</onup>
+                        <onup condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + ![System.HasAddon(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silo.recents.1.path))">SetFocus(11731)</onup>
                         <ondown condition="Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(11741)</ondown>
                         <ondown condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(11742)</ondown>
                         <ondown condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))">SetFocus(11749)</ondown>
@@ -690,10 +796,11 @@
                         <texturefocus />
                         <texturenofocus />
                         <onclick>SetFocus(10501)</onclick>
-                        <onup condition="System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)">SetFocus(11734)</onup>
-                        <onup condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + PVR.HasTVChannels">SetFocus(11733)</onup>
-                        <onup condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + System.HasAddon(plugin.video.kodiconnectforsilo)">SetFocus(11732)</onup>
-                        <onup condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + ![System.HasAddon(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silo.recents.1.path))">SetFocus(11731)</onup>
+                        <onup condition="!String.IsEmpty(Window(Home).Property(silo.music.there))">SetFocus(11735)</onup>
+                        <onup condition="![!String.IsEmpty(Window(Home).Property(silo.music.there))] + System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)">SetFocus(11734)</onup>
+                        <onup condition="![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + PVR.HasTVChannels">SetFocus(11733)</onup>
+                        <onup condition="![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + System.HasAddon(plugin.video.kodiconnectforsilo)">SetFocus(11732)</onup>
+                        <onup condition="![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + ![System.HasAddon(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silo.recents.1.path))">SetFocus(11731)</onup>
                         <ondown condition="Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(11742)</ondown>
                         <ondown condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))">SetFocus(11749)</ondown>
                         <ondown condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + !String.IsEmpty(Window(Home).Property(silokodi.power.on))">SetFocus(11760)</ondown>
@@ -715,10 +822,11 @@
                         <texturenofocus />
                         <visible>Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)</visible>
                         <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=menu&amp;do=move&amp;item=1&amp;by=down)</onclick>
-                        <onup condition="System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)">SetFocus(11734)</onup>
-                        <onup condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + PVR.HasTVChannels">SetFocus(11733)</onup>
-                        <onup condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + System.HasAddon(plugin.video.kodiconnectforsilo)">SetFocus(11732)</onup>
-                        <onup condition="![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + ![System.HasAddon(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silo.recents.1.path))">SetFocus(11731)</onup>
+                        <onup condition="!String.IsEmpty(Window(Home).Property(silo.music.there))">SetFocus(11735)</onup>
+                        <onup condition="![!String.IsEmpty(Window(Home).Property(silo.music.there))] + System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)">SetFocus(11734)</onup>
+                        <onup condition="![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + PVR.HasTVChannels">SetFocus(11733)</onup>
+                        <onup condition="![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + System.HasAddon(plugin.video.kodiconnectforsilo)">SetFocus(11732)</onup>
+                        <onup condition="![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + ![System.HasAddon(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silo.recents.1.path))">SetFocus(11731)</onup>
                         <ondown condition="Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(11742)</ondown>
                         <ondown condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))">SetFocus(11749)</ondown>
                         <ondown condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + !String.IsEmpty(Window(Home).Property(silokodi.power.on))">SetFocus(11760)</ondown>
@@ -810,10 +918,11 @@
                         <texturenofocus />
                         <onclick>SetFocus(20501)</onclick>
                         <onup condition="Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(11741)</onup>
-                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)">SetFocus(11734)</onup>
-                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + PVR.HasTVChannels">SetFocus(11733)</onup>
-                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + System.HasAddon(plugin.video.kodiconnectforsilo)">SetFocus(11732)</onup>
-                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + ![System.HasAddon(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silo.recents.1.path))">SetFocus(11731)</onup>
+                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + !String.IsEmpty(Window(Home).Property(silo.music.there))">SetFocus(11735)</onup>
+                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)">SetFocus(11734)</onup>
+                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + PVR.HasTVChannels">SetFocus(11733)</onup>
+                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + System.HasAddon(plugin.video.kodiconnectforsilo)">SetFocus(11732)</onup>
+                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + ![System.HasAddon(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silo.recents.1.path))">SetFocus(11731)</onup>
                         <ondown condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))">SetFocus(11749)</ondown>
                         <ondown condition="![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + !String.IsEmpty(Window(Home).Property(silokodi.power.on))">SetFocus(11760)</ondown>
                         <onright condition="Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(11752)</onright>
@@ -829,10 +938,11 @@
                         <visible>Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)</visible>
                         <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=menu&amp;do=move&amp;item=2&amp;by=up)</onclick>
                         <onup condition="Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(11741)</onup>
-                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)">SetFocus(11734)</onup>
-                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + PVR.HasTVChannels">SetFocus(11733)</onup>
-                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + System.HasAddon(plugin.video.kodiconnectforsilo)">SetFocus(11732)</onup>
-                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + ![System.HasAddon(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silo.recents.1.path))">SetFocus(11731)</onup>
+                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + !String.IsEmpty(Window(Home).Property(silo.music.there))">SetFocus(11735)</onup>
+                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)">SetFocus(11734)</onup>
+                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + PVR.HasTVChannels">SetFocus(11733)</onup>
+                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + System.HasAddon(plugin.video.kodiconnectforsilo)">SetFocus(11732)</onup>
+                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + ![System.HasAddon(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silo.recents.1.path))">SetFocus(11731)</onup>
                         <ondown condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))">SetFocus(11749)</ondown>
                         <ondown condition="![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + !String.IsEmpty(Window(Home).Property(silokodi.power.on))">SetFocus(11760)</ondown>
                         <onleft>SetFocus(11742)</onleft>
@@ -908,10 +1018,11 @@
                         <onclick>RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=menu&amp;do=add)</onclick>
                         <onup condition="Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(11742)</onup>
                         <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(11741)</onup>
-                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)">SetFocus(11734)</onup>
-                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + PVR.HasTVChannels">SetFocus(11733)</onup>
-                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + System.HasAddon(plugin.video.kodiconnectforsilo)">SetFocus(11732)</onup>
-                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + ![System.HasAddon(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silo.recents.1.path))">SetFocus(11731)</onup>
+                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + !String.IsEmpty(Window(Home).Property(silo.music.there))">SetFocus(11735)</onup>
+                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)">SetFocus(11734)</onup>
+                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + PVR.HasTVChannels">SetFocus(11733)</onup>
+                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + System.HasAddon(plugin.video.kodiconnectforsilo)">SetFocus(11732)</onup>
+                        <onup condition="![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + ![System.HasAddon(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silo.recents.1.path))">SetFocus(11731)</onup>
                         <ondown condition="!String.IsEmpty(Window(Home).Property(silokodi.power.on))">SetFocus(11760)</ondown>
                         <onright condition="String.IsEqual(Window(Home).Property(silokodi.menu.item),power)">SetFocus(30999)</onright>
                         <onright condition="String.IsEqual(Window(Home).Property(silokodi.menu.item),1) + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(10501)</onright>
@@ -1003,10 +1114,11 @@
                         <onup condition="System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))">SetFocus(11749)</onup>
                         <onup condition="![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)">SetFocus(11742)</onup>
                         <onup condition="![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)">SetFocus(11741)</onup>
-                        <onup condition="![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)">SetFocus(11734)</onup>
-                        <onup condition="![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + PVR.HasTVChannels">SetFocus(11733)</onup>
-                        <onup condition="![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + System.HasAddon(plugin.video.kodiconnectforsilo)">SetFocus(11732)</onup>
-                        <onup condition="![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + ![System.HasAddon(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silo.recents.1.path))">SetFocus(11731)</onup>
+                        <onup condition="![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + !String.IsEmpty(Window(Home).Property(silo.music.there))">SetFocus(11735)</onup>
+                        <onup condition="![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)">SetFocus(11734)</onup>
+                        <onup condition="![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + PVR.HasTVChannels">SetFocus(11733)</onup>
+                        <onup condition="![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + System.HasAddon(plugin.video.kodiconnectforsilo)">SetFocus(11732)</onup>
+                        <onup condition="![System.AddonIsEnabled(plugin.video.kodiconnectforsilo) + String.IsEmpty(Window(Home).Property(silokodi.menu.full))] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),2)] + ![Integer.IsGreaterOrEqual(Window(Home).Property(silokodi.menu.count),1)] + ![!String.IsEmpty(Window(Home).Property(silo.music.there))] + ![System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.)] + ![PVR.HasTVChannels] + ![System.HasAddon(plugin.video.kodiconnectforsilo)] + !String.IsEmpty(Window(Home).Property(silo.recents.1.path))">SetFocus(11731)</onup>
                         <onright>SetFocus(30999)</onright>
                         <onfocus>SetProperty(silokodi.menu.item,power,home)</onfocus>
                         <onfocus>ClearProperty(silokodi.menu.view,home)</onfocus>

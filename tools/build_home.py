@@ -16,6 +16,7 @@ import re
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
+from build_music import IS_PLAYING, PILL, now_playing
 from skyline_common import (FULL_DROP, FULL_LATE, FULL_LATE_WAIT, FULL_TIME, arrives, has_tagline, length_values, held, BACKGROUND, BADGE_OUTLINE, CAST, CLOCK_W, HERO_META, HINT_DIM, PAGE_CLOCK_Y, PLOT, clock, RATING_SHOWN, ROOT, RT_MARKS,
                             SAFE_X, SUB_DIM, TEXT, TEXT_DIM, TITLE_DIM, art_badge_values, dv_values,
                             empty_message, episodes_left, focus_sheen, focus_zoom, outlined_badge, spinner, watched_disc,
@@ -23,10 +24,10 @@ from skyline_common import (FULL_DROP, FULL_LATE, FULL_LATE_WAIT, FULL_TIME, arr
                             YOUTUBE_TV)
 
 # Pages with a tab in the bar, then 'custom': the rows of an item of the viewer's own.
-TABBED = ('home', 'movies', 'series', 'requests', 'tv', 'recents')
+TABBED = ('home', 'movies', 'series', 'requests', 'tv', 'recents', 'music')
 PAGES = TABBED + ('custom',)
 TAB_LABELS = {'home': 'Home', 'movies': 'Movies', 'series': 'Shows', 'requests': 'Requests', 'tv': 'TV',
-              'recents': 'Recents'}
+              'recents': 'Recents', 'music': 'Music'}
 MAX_ROWS = 12
 # The viewer's own items in the bar (KodiConnectForSilo's menu.py, edited on build_menu.py's page): how many, and
 # rows on an item's page. The bar's room beside the built-in buttons fits one shown by its name (custom_button_max:
@@ -45,7 +46,12 @@ assert TV_TAB == 9002 + TABBED.index('tv')  # the bar's order (BAR_ORDER) names 
 RECENTS_TAB = 9002 + TABBED.index('recents')
 HIDE_RECENTS = 'SkylineHideRecentsTab'
 RECENTS_SHOWN = '!String.IsEmpty(Window(Home).Property(silo.recents.1.path)) + !Skin.HasSetting(%s)' % HIDE_RECENTS
-TAB_ICONS = {'recents': 'silo/menu_history.png'}  # tabs drawn as an icon, not their label
+# Music: the music add-on's rows (KodiConnectForSilo's musicrows.py), when it's installed. An icon after YouTube.
+MUSIC_TAB = 9002 + TABBED.index('music')
+HIDE_MUSIC = 'SkylineHideMusicTab'
+MUSIC_THERE = '!String.IsEmpty(Window(Home).Property(silo.music.there))'
+MUSIC_SHOWN = MUSIC_THERE + ' + !Skin.HasSetting(%s)' % HIDE_MUSIC
+TAB_ICONS = {'recents': 'silo/menu_history.png', 'music': 'silo/bar_music.png'}  # tabs drawn as an icon, not their label
 # The bar's tabs from left to right: Recents before Home, as Sky's.
 BAR_TABS = ('recents', 'home', 'movies', 'series', 'requests', 'tv')
 # Tabs the viewer can hide in Skyline's settings, giving their room to the custom items.
@@ -58,7 +64,7 @@ YOUTUBE_LABEL = 'YouTube'
 YOUTUBE_SHOWN = YOUTUBE_TV + ' + !Skin.HasSetting(%s)' % HIDE_YOUTUBE
 # Cameras: an icon button beside Settings (build_cameras.py's page, 1185), when
 # KodiConnectForSilo has a camera server's cameras.
-CAMERAS_TAB = 9008
+CAMERAS_TAB = 9014
 CAMERAS_SHOWN = '!String.IsEmpty(Window(Home).Property(silokodi.cam.count))'
 # Home: an icon button beside Cameras (build_house.py's panel, 1178), when
 # KodiConnectForSilo's camera server answers with the house's values.
@@ -66,7 +72,7 @@ HOUSE_TAB = 9012
 HOUSE_SHOWN = '!String.IsEmpty(Window(Home).Property(silokodi.house.on))'
 HOME_CARDS = 20   # cards in a published row (KodiConnectForSilo rows.CARDS): each adds ~9 ms to Home's load
 # Pages whose rows are KodiConnectForSilo's published cards.
-PUBLISHED_PAGES = ('home', 'movies', 'series', 'requests', 'tv', 'recents')
+PUBLISHED_PAGES = ('home', 'movies', 'series', 'requests', 'tv', 'recents', 'music')
 # Home's, Movies' and Series' first rows are published cards written into
 # Home.xml (at hand the moment the page opens); the rest are playlist files
 # KodiConnectForSilo writes (row()), which Kodi lists in a few ms. Published
@@ -129,6 +135,8 @@ PAGE_FIELDS['recents'] = ('type', 'dbid', 'dismiss', 'card.title', 'card.sub', '
                           # A place's own preview (recents.py place_preview, place_previews here), and
                           # hero.kind 'house': the Home page's sky as the hero's picture (HOUSE_HERO).
                           'place.kind', 'place.badge1', 'place.badge2', 'place.score', 'hero.kind')
+# Music's cards: a cover, what OK opens (music.path, a page of the add-on's) or plays (music.play), and the page's colour.
+PAGE_FIELDS['music'] = ('type', 'card.title', 'card.sub', 'hero.title', 'hero.facts', 'art.poster', 'tint', 'music.path', 'music.play')
 # Pages drawn as the TV page: its cards (LANDSCAPE_TV), the channel's logo
 # above a smaller title, and their own buttons under the hero.
 TV_LOOK_PAGES = ('tv', 'recents')
@@ -139,7 +147,7 @@ TV_LOOK_PAGES = ('tv', 'recents')
 # TV: KodiConnectForSilo's Recent channels, up to six guide groups (Freeview and Match day
 # both fit on a match day), Coming up live, Catch up and My teams. Recents: Pick Up Where
 # You Left Off, Channels and Places.
-PAGE_ROWS = {'home': HOME_ROWS, 'movies': 8, 'series': 8, 'requests': 12, 'tv': 15, 'recents': 3, 'custom': WIDGETS}
+PAGE_ROWS = {'home': HOME_ROWS, 'movies': 8, 'series': 8, 'requests': 12, 'tv': 15, 'recents': 3, 'music': 7, 'custom': WIDGETS}
 
 
 def published(page, slot):
@@ -197,6 +205,8 @@ LANDSCAPE = {'name': 'Landscape', 'width': 360, 'height': 202, 'gap': 40, 'mask'
 # A TV card is always a published card, so it has no New Episode tab or
 # Kodi resume bar either.
 LANDSCAPE_TV = dict(LANDSCAPE, name='LandscapeTv', tv=True)
+# Music's: a square cover, as tall as a poster.
+COVER = {'name': 'Cover', 'width': 264, 'height': 264, 'gap': 32, 'mask': 'silo/card_square_mask.png', 'rim': 'silo/card_square_rim.png'}
 # A grid's poster (the request browse page): six to a row, as Browse's.
 GRID_POSTER = dict(POSTER, name='GridPoster', width=256, height=384)
 # A ranked row's card (Netflix's Top 10): a numeral, then the poster.
@@ -284,6 +294,8 @@ FONTS = [  # name, file, size, and line spacing when not Kodi's
     ('silo_wordmark', 'Inter-Bold.ttf', 44),
     ('silo_mono', 'NotoMono-Regular.ttf', 21),  # System info's columns (build_frame.py)
     ('silo_key', 'Inter-Medium.ttf', 40),
+    ('silo_lyric', 'Inter-SemiBold.ttf', 38),  # a song's words (build_music.py), and the line being sung
+    ('silo_lyric_sung', 'Inter-Bold.ttf', 46),
     ('silo_rank', 'Inter-Bold.ttf', 96),  # a Top 10 row's numerals (Netflix)
     # The YouTube add-on's own windows (version 8: its TV interface and its player
     # overlay) take a skin's font named youtube_<role> for each of their roles, else
@@ -403,7 +415,17 @@ def write_card_includes():
         <param name="id" />
         <definition>%s
         </definition>
-    </include>''' % (brand_body(False), brand_body(True))
+    </include>
+    <include name="SiloCardCover">
+        <param name="near" default="true" />
+        <definition>%s
+        </definition>
+    </include>
+    <include name="SiloCardFocusedCover">
+        <param name="id" />
+        <definition>%s
+        </definition>
+    </include>''' % (brand_body(False), brand_body(True), cover_body(False), cover_body(True))
     with open(os.path.join(ROOT, 'xml', 'Includes_SiloCards.xml'), 'w') as handle:
         handle.write('<?xml version="1.0" encoding="UTF-8"?>\n<!-- Generated by tools/build_home.py: Silo\'s cards, '
                      'shared by every row. -->\n<includes>%s\n</includes>\n' % includes)
@@ -802,6 +824,73 @@ def brand_body(focused, control_id='$PARAM[id]'):
                                     if focused else ''}
 
 
+def cover_body(focused, control_id='$PARAM[id]'):
+    """Music's card: the cover with its name and artist under it, or a coloured tile with its name on it (Search,
+    Charts...: the add-on gives them no picture)."""
+    card, lit = COVER, 'Control.HasFocus(%s)' % control_id
+    picture = 'ListItem.Property(home.art.poster)'
+
+    def words(top, height, font, colour, field, when):
+        return '''
+                        <control type="label">
+                            <left>6</left><top>%d</top>
+                            <width>%d</width><height>%d</height>
+                            <font>%s</font>
+                            <textcolor>%s</textcolor>
+                            <label>$INFO[ListItem.Property(home.%s)]</label>
+                            <visible>%s</visible>
+                        </control>''' % (top, card['width'], height, font, colour, field, ' + '.join(
+                            c for c in (when, '!String.IsEmpty(%s)' % picture) if c))
+    captions = ''.join(words(card['height'] + 20, 34, 'silo_card_title', title, 'card.title', when)
+                       + words(card['height'] + 54, 32, 'silo_card_sub', sub, 'card.sub', when)
+                       for title, sub, when in (((TITLE_DIM, SUB_DIM, '!' + lit), (TEXT, TEXT, lit)) if focused
+                                                else ((TITLE_DIM, SUB_DIM, ''),)))
+    return '''
+                    <control type="group">%(zoom)s
+                        <control type="image">
+                            <left>6</left><top>6</top>
+                            <width>%(w)d</width><height>%(h)d</height>
+                            <texture diffuse="%(mask)s" colordiffuse="$INFO[ListItem.Property(home.tint)]">colors/white.png</texture>
+                            <visible>String.IsEmpty(%(picture)s)</visible>
+                        </control>
+                        <control type="image">
+                            <left>6</left><top>6</top>
+                            <width>%(w)d</width><height>%(h)d</height>
+                            <texture diffuse="%(mask)s" colordiffuse="1AFFFFFF">colors/white.png</texture>
+                        </control>
+                        <control type="image">
+                            <left>6</left><top>6</top>
+                            <width>%(w)d</width><height>%(h)d</height>
+                            <aspectratio>scale</aspectratio>
+                            <texture background="true" diffuse="%(mask)s">$INFO[%(picture)s]</texture>%(near)s
+                        </control>
+                        <control type="label">
+                            <left>22</left><top>6</top>
+                            <width>%(tw)d</width><height>%(h)d</height>
+                            <align>center</align><aligny>center</aligny>
+                            <wrapmultiline>true</wrapmultiline>
+                            <font>silo_tab</font>
+                            <textcolor>%(text)s</textcolor>
+                            <label>$INFO[ListItem.Property(home.card.title)]</label>
+                            <visible>String.IsEmpty(%(picture)s)</visible>
+                        </control>%(sheen)s%(captions)s
+                    </control>''' % {'zoom': focus_zoom(lit) if focused else '', 'w': card['width'], 'h': card['height'],
+                                    'tw': card['width'] - 32, 'mask': card['mask'], 'text': TEXT, 'picture': picture, 'captions': captions,
+                                    'near': '' if focused else '\n                            <visible>$PARAM[near]</visible>',
+                                    'sheen': focus_sheen(card['width'], card['height'], card['mask'], card['rim'], lit)
+                                    if focused else ''}
+
+
+# OK on Music's card. A page opens with its cover, name and colour there at once (build_music.py's PAGE_KNOWN),
+# while the add-on lists its songs. $ESCINFO: a name may hold a comma or a quote.
+MUSIC_CLICKS = ''.join('\n                    <onclick condition="!String.IsEmpty(ListItem.Property(home.music.%s))">%s</onclick>' % click for click in [
+    ('path', 'SetProperty(silokodi.music.page.%s,$ESCINFO[ListItem.Property(home.%s)],home)' % pair) for pair in (
+        ('path', 'music.path'), ('title', 'hero.title'), ('artist', 'card.sub'), ('art', 'art.poster'), ('tint', 'tint'), ('sub', 'none'))] + [
+    ('path', 'ActivateWindow(music,$ESCINFO[ListItem.Property(home.music.path)],return)'),
+    ('play', 'SetProperty(silokodi.music.open,1,home)'),
+    ('play', 'PlayMedia($ESCINFO[ListItem.Property(home.music.play)])')])
+
+
 def no_art_card(card):
     """A poster with no art at all: Silo's card colour with the title on it,
     in place of the grey a missing picture leaves."""
@@ -897,6 +986,10 @@ def moves(page_index, slot):
     elif PAGES[page_index] == 'recents':
         # Resume, From the beginning and Remove (recents_hero), then the tab.
         ups = [(above, '%d' % RECENTS_PLAY)]
+    elif PAGES[page_index] == 'music':
+        # What's playing (music_pill), then the tab above it.
+        ups = [(' + '.join(c for c in (above, IS_PLAYING) if c), '%d' % PILL),
+               (' + '.join(c for c in (above, '![%s]' % IS_PLAYING) if c), target)]
     else:
         ups = [(above, target)]
     for condition, to in ups:
@@ -1035,6 +1128,9 @@ def row(page, page_index, slot, landscape):
         brand = 'String.IsEqual(%s,brand)' % prop(key + '.style')
         item_layouts = layouts(BRAND, brand) + layouts(POSTER, '!' + brand)
         item_h = max(c['height'] for c in (POSTER, BRAND)) + 12 + CAPTION_H
+    elif page == 'music':
+        item_layouts = layouts(COVER)
+        item_h = COVER['height'] + 12 + CAPTION_H
     elif page in TV_LOOK_PAGES:
         # Every TV row is landscape (KodiConnectForSilo's sync.py), of the TV
         # page's own cards (Recents' too); the list keeps the height it had with both styles.
@@ -1093,7 +1189,7 @@ def row(page, page_index, slot, landscape):
         'moves': moves(page_index, slot), 'content': content, 'layouts': item_layouts,
         # A custom item's widgets are any Kodi list: OK does what Kodi does
         # (plays an item, opens a folder). Silo's rows open details.
-        'clicks': '' if page == 'custom' else ROW_CLICKS}
+        'clicks': '' if page == 'custom' else MUSIC_CLICKS if page == 'music' else ROW_CLICKS}
 
 
 # The bar over any picture: near-white names on a soft shade (bar_shade), and no dimming while focus is in the
@@ -1102,7 +1198,7 @@ BAR_TEXT = 'EBEDEDED'  # its names and icons: 92%
 BAR_CURRENT = '40FFFFFF'  # the pill of the page showing: 25%
 SHADE_H = 230  # the shade's height (make_textures.bar_shade)
 # Search, the tabs (Recents, Home... TV), YouTube, custom items, Cameras, Home, Settings, Power, profile.
-BAR_ORDER = ([9001] + [9002 + TABBED.index(page) for page in BAR_TABS] + [YOUTUBE_TAB] + CUSTOM_IDS
+BAR_ORDER = ([9001] + [9002 + TABBED.index(page) for page in BAR_TABS] + [YOUTUBE_TAB, MUSIC_TAB] + CUSTOM_IDS
              + [CAMERAS_TAB, HOUSE_TAB, 9009, 9010, 9011])
 
 
@@ -1167,10 +1263,14 @@ BAR_GAP = 8
 
 
 def tab_width(page):
-    return 60 if page in TAB_ICONS else 60 + 17 * len(TAB_LABELS[page])
+    return 60 if page in TAB_ICONS else name_width(TAB_LABELS[page])
 
 
-YOUTUBE_WIDTH = 60 + 17 * len(YOUTUBE_LABEL)
+def name_width(name):
+    return 48 + 17 * len(name)
+
+
+YOUTUBE_WIDTH = name_width(YOUTUBE_LABEL)
 
 
 # The bar's span: from just after the mark to just before the clock (left of
@@ -1742,6 +1842,8 @@ def tab_shown(page):
         return 'PVR.HasTVChannels + !Skin.HasSetting(%s)' % HIDE_TV
     if page == 'recents':  # KodiConnectForSilo's page, not one of Silo's
         return RECENTS_SHOWN
+    if page == 'music':
+        return MUSIC_SHOWN
     return 'String.Contains(%s,%s)%s' % (prop('silo.pages'), page,
                                          ' + !Skin.HasSetting(%s)' % HIDE_REQUESTS if page == 'requests' else '')
 
@@ -1800,7 +1902,7 @@ def tab(control_id, page, page_index):
                             'preview_off': '' if page == 'tv' else
                             '                    <onclick condition="%s">PlayerControl(Stop)</onclick>\n' % TV_PREVIEWING,
                             # Unless Settings > Plays on opening says otherwise (TV_AUTOPLAY_LAST).
-                            'preview_on': '\n                    <onclick condition="!Player.HasVideo + %s">'
+                            'preview_on': '\n                    <onclick condition="!Player.HasMedia + %s">'
                             'RunPlugin(plugin://plugin.video.kodiconnectforsilo/?mode=tv_preview)</onclick>' % TV_AUTOPLAY_LAST
                             if page == 'tv' else ''}
 
@@ -2013,6 +2115,7 @@ def youtube_bar():
         else:
             buttons += text_tab(9002 + index, TAB_LABELS[page], tab_width(page), visible, False, page)
     buttons += text_tab(YOUTUBE_TAB, YOUTUBE_LABEL, YOUTUBE_WIDTH, YOUTUBE_SHOWN, True)
+    buttons += only_shown(icon(MUSIC_TAB, TAB_ICONS['music'], 'music'), MUSIC_SHOWN)
     for slot, control_id in enumerate(CUSTOM_IDS):
         buttons += custom_buttons(slot, leave(control_id), moves(control_id),
                                   '\n                <ondown>SetFocus(%d)</ondown>%s' % (YOUTUBE_ROW, close_back()), 0)
@@ -2265,6 +2368,22 @@ def recents_empty():
             + spinner('%s + String.IsEmpty(%s)' % (RECENTS_PAGE, counts[0]), cy=ROWS_TOP + 160))
 
 
+def music_empty():
+    """Music before its rows have come for the first time: a spinner. (Signed out, there's a card that says so.)"""
+    return spinner('%s + !Integer.IsGreater(%s,0)' % (page_visible('music'), prop('silo.music.1.cards')), cy=ROWS_TOP + 160)
+
+
+def music_pill():
+    """What's playing, under the avatar: Right from the avatar, or on Music's page Up from its top row."""
+    on_music = page_visible('music')
+    moves = ''.join('\n                <%s%s>%s</%s>' % move for move in [
+        (key, ' condition="%s%s"' % (no, on_music), 'SetFocus(%d)' % target, key)
+        for key in ('onup', 'onback') for no, target in (('', MUSIC_TAB), ('!', 9011))])
+    return ('\n        <!-- What is playing (build_music.py). -->' + now_playing(
+        1920 - SAFE_X, BAR_TOP + 76, PILL, moves + bar_down('                '), [(on_music, MUSIC_TAB), ('!' + on_music, 9011)],
+        'Control.HasFocus(9011) | Control.HasFocus(%d)' % AVATAR_MENU))
+
+
 def recents_variables():
     """Recents' first hero button's label (the card's Resume, Watch or
     Open), when it would end, and whether its From the beginning shows."""
@@ -2438,6 +2557,7 @@ def avatar():
                 <texturefocus />
                 <texturenofocus />
                 <onclick>SetFocus(%(menu)d,0,absolute)</onclick>%(moves)s
+                <onright condition="%(playing)s">SetFocus(%(pill)d)</onright>
             </control>
             <control type="image">
                 <left>4</left><top>4</top>
@@ -2475,7 +2595,7 @@ def avatar():
         </control>
         <!-- The time, left of the avatar (Skin settings' Look > Clock, on unless switched off). -->
         <control type="group">%(clock)s
-        </control>''' % {'left': 1920 - SAFE_X - 64, 'top': BAR_TOP, 'name': prop('silo.profile_name'),
+        </control>''' % {'playing': IS_PLAYING, 'pill': PILL, 'left': 1920 - SAFE_X - 64, 'top': BAR_TOP, 'name': prop('silo.profile_name'),
                          'clock': clock(1920 - SAFE_X - 64 - 20 - CLOCK_W, PAGE_CLOCK_Y),
                          'moves': bar_moves(9011, 'SetFocus(%d,0,absolute)' % AVATAR_MENU, AVATAR_MENU), 'menu': AVATAR_MENU, 'has_picture': has_picture, 'text': TEXT,
                          'initial': prop('silo.profile_initial'), 'picture': prop('silo.avatar')}
@@ -2796,6 +2916,7 @@ def build():
     tabs = icon_tab(9001, 'icons/search.png', 'ActivateWindow(1190)')
     tabs += ''.join(tab(9002 + TABBED.index(page), page, TABBED.index(page)) for page in BAR_TABS)
     tabs += youtube_tab()
+    tabs += tab(MUSIC_TAB, 'music', TABBED.index('music'))
     tabs += custom_items()
     tabs += only_shown(icon_tab(CAMERAS_TAB, 'silo/camera_icon.png', 'ActivateWindow(1185)'), CAMERAS_SHOWN)
     tabs += only_shown(icon_tab(HOUSE_TAB, 'silo/house_icon.png', 'ActivateWindow(1178)'), HOUSE_SHOWN)
@@ -2832,6 +2953,13 @@ def build():
                  flash). No fade back in after Silo's card menu: its own wash, the
                  same colour, hands straight back (silokodi.opt.tint set). -->
             <animation effect="fade" start="0" end="100" time="400" condition="String.IsEmpty(Window(Home).Property(silokodi.opt.tint))">Visible</animation>
+        </control>
+        <!-- Music's page takes the cover's colour all over, as an album's own does. -->
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="$VAR[SiloHeroTint]">colors/white.png</texture>
+            <visible>%(music_page)s + $EXP[HasSiloTint] + !System.HasActiveModalDialog + !Window.IsVisible(shutdownmenu) + !Window.IsVisible(contextmenu) + !Window.IsVisible(1181)</visible>
+            <animation effect="fade" start="40" end="40" time="0" condition="true">Conditional</animation>
         </control>
         <!-- The same wash under the side panel (1181: Silo's card menu, the TV page's), in the colour
              KodiConnectForSilo read from the card as it opened it: without it
@@ -3102,16 +3230,16 @@ def build():
 ''' % {'hero_art': hero_art(), 'shade': bar_shade(), 'logo_more': LOGO_MORE, 'badges_up': PLOT_ROOM - LOGO_MORE, 'badges_top': BADGES_TOP, 'logo': hero_logo(), 'outline': BADGE_OUTLINE, 'x': SAFE_X, 'text': TEXT, 'meta': HERO_META, 'plot': PLOT, 'cast': CAST, 'rows_top': ROWS_TOP, 'rows_h': BAND_H, 'hero_room': HERO_ROOM,
        'row_overlap': ROW_PITCH - BAND_H,
        'empty_home': empty_message(SAFE_X, ROWS_TOP, 1600, '$VAR[SiloEmptyHome]', '$VAR[SiloEmptyHomeHint]',
-                                   '%s + [%s | %s | %s]' % (no_rows, NO_ADDON, SIGNED_OUT, HOME_PROBLEM)) + sign_in() + recents_empty(),
+                                   '%s + [%s | %s | %s]' % (no_rows, NO_ADDON, SIGNED_OUT, HOME_PROBLEM)) + sign_in() + recents_empty() + music_empty(),
        'loading_home': spinner('%s + !%s + !%s + !%s' % (no_rows, NO_ADDON, SIGNED_OUT, HOME_PROBLEM), cy=ROWS_TOP + 160,
                                caption='Loading Silo…'),
        'page_moves': ''.join(arrives(page_visible(page)) for page in PAGES), 'rows': rows, 'tabs_top': BAR_TOP + 2 - CHEVRON_ROOM, 'tabs_h': 60 + CHEVRON_ROOM, 'tabs': tabs,
        'sub_open': SUB_OPEN, 'sub_slide': SUB_SLIDE, 'sub_menus': sub_menus(),
        'custom_chevron': custom_chevron(tabs),
        'youtube_return': youtube_return(), 'menu_return': menu_onload(),
-       'bar_down': bar_down(), 'avatar': avatar(), 'preload': preload(),
+       'bar_down': bar_down(), 'avatar': music_pill() + avatar(), 'preload': preload(),
        'bar_left': BAR_LEFT, 'bar_w': BAR_RIGHT - BAR_LEFT, 'sections': sections, 'drop_dim': dropdown_dim(),
-       'row_prop': prop('silo.row'), 'wordmark': wordmark(SAFE_X, BAR_TOP), 'waiting': ' | '.join('[%s]' % c for c, _ in waiting_rows()), 'background': BACKGROUND, 'splash_max': SPLASH_MAX,
+       'music_page': page_visible('music'), 'row_prop': prop('silo.row'), 'wordmark': wordmark(SAFE_X, BAR_TOP), 'waiting': ' | '.join('[%s]' % c for c, _ in waiting_rows()), 'background': BACKGROUND, 'splash_max': SPLASH_MAX,
        # The age rating as Silo draws it: the quality badges' size, centred on the info line.
        'splash': splash(), 'mpaa_badge': hero_badge('$VAR[SiloMpaa]', 34).replace(
            '<width>auto</width><height>34</height>', '<top>3</top><width>auto</width><height>34</height>', 1),
@@ -3318,7 +3446,7 @@ SIGN_IN = 9290  # the message's button
 def no_silo_rows():
     """Nothing from Silo to show, on a page that shows nothing else (Live TV, Recents and the user's own items do)."""
     return 'String.IsEmpty(%s) + %s' % (prop('silo.home.count'),
-                                        ' + '.join('!' + page_visible(page) for page in ('tv', 'recents', 'custom')))
+                                        ' + '.join('!' + page_visible(page) for page in ('tv', 'recents', 'music', 'custom')))
 
 
 def sign_in_shown():
@@ -3389,12 +3517,12 @@ def tv_rows():
 
 def drop_tv(field, rows, waiting):
     """rows and waiting ([(condition, row id)], waiting_rows()) without the
-    TV rows, and Recents', where that page's cards lack Home-card field
+    TV rows, Recents' and Music's, where that page's cards lack Home-card field
     `field` (None: keep them). Their cards have no silo.* properties, art,
     ratings or library fields either, so without the field all their
     entries come out empty."""
     dropped = set()
-    for page in TV_LOOK_PAGES:
+    for page in TV_LOOK_PAGES + ('music',):
         if field is not None and field not in PAGE_FIELDS[page]:
             dropped.update(page_rows(PAGES.index(page), range(1, rows_of(page) + 1)))
     return ([row_id for row_id in rows if row_id not in dropped],

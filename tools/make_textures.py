@@ -184,6 +184,14 @@ def tint_wash(width=192, height=108):
     write_png('tint_wash.png', width, height, alpha)
 
 
+def artist_fade(width=192, height=108):
+    """An artist's picture on the music playing view (build_music.py): it comes in from its left edge, all there
+    halfway across, and goes again towards the bottom, where the progress bar and the controls are."""
+    def alpha(x, y):
+        return smoothstep(x / width / 0.5) * (1 - 0.75 * smoothstep((y / height - 0.55) / 0.4))
+    write_png('artist_fade.png', width, height, alpha)
+
+
 def club_colours(width=192, height=108):
     """The Sports page behind a match that's on (build_sports.py), each in
     white for the skin to colour as the club: the home side's from the left
@@ -300,6 +308,15 @@ def pill(size=60):
 # whose curve has that radius (pill.png's is 30: a smaller border cut its
 # curve and stretched the cut, a lumpy end, as Live TV's "OK to watch").
 PILL_SIZES = [18, 20, 24, 26, 28, 29, 32, 34, 36, 48]
+
+
+def pill_ends(radius=28, straight=8):
+    """A pill's two halves, round on one side only, for one as wide as its text with a picture at its start
+    (build_music.py's now_playing): the start's square at its right, the end's at its left."""
+    width, height = radius + straight, 2 * radius
+    for name, shift in (('start', 0), ('end', radius)):
+        write_png('pill_%s_%d.png' % (name, radius), width, height,
+                  lambda x, y, s=shift: rounded_rect_coverage(x + s, y, width + radius, height, radius))
 
 
 def pills():
@@ -655,6 +672,12 @@ if __name__ == '__main__':
     card_mask('card_landscape_mask.png', 360, 202, 20)
     card_corners()
     place_tile()
+    # Music (build_music.py): the playing view's cover, a page's cover, a row's square card and a song's small cover.
+    card_mask('cover_mask.png', 556, 556, 24)
+    card_mask('card_square_mask.png', 264, 264, 18)
+    focus_ring('card_square_rim.png', 264, 264, 18, 1)
+    card_mask('cover_small_mask.png', 72, 72, 10)
+    artist_fade()
     # Up Next's hairline round the next episode's still (build_upnext.py), only
     # ever stretched with border="24": the 20 px corners and a little straight
     # edge, so the one-pixel middle stretches clean (49x49: 9.6 KB loaded, not
@@ -685,6 +708,7 @@ if __name__ == '__main__':
     card_mask('chip.png', 44, 40, 20)
     pill()
     pills()
+    pill_ends()
     switches()
     settings_sliders()
     write_png('swatch.png', 40, 40, lambda x, y: rounded_rect_coverage(x, y, 40, 40, 14))  # the colour picker's

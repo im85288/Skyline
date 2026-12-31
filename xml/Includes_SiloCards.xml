@@ -2018,4 +2018,134 @@
                     </control>
         </definition>
     </include>
+    <include name="SiloCardCover">
+        <param name="near" default="true" />
+        <definition>
+                    <control type="group">
+                        <control type="image">
+                            <left>6</left><top>6</top>
+                            <width>264</width><height>264</height>
+                            <texture diffuse="silo/card_square_mask.png" colordiffuse="$INFO[ListItem.Property(home.tint)]">colors/white.png</texture>
+                            <visible>String.IsEmpty(ListItem.Property(home.art.poster))</visible>
+                        </control>
+                        <control type="image">
+                            <left>6</left><top>6</top>
+                            <width>264</width><height>264</height>
+                            <texture diffuse="silo/card_square_mask.png" colordiffuse="1AFFFFFF">colors/white.png</texture>
+                        </control>
+                        <control type="image">
+                            <left>6</left><top>6</top>
+                            <width>264</width><height>264</height>
+                            <aspectratio>scale</aspectratio>
+                            <texture background="true" diffuse="silo/card_square_mask.png">$INFO[ListItem.Property(home.art.poster)]</texture>
+                            <visible>$PARAM[near]</visible>
+                        </control>
+                        <control type="label">
+                            <left>22</left><top>6</top>
+                            <width>232</width><height>264</height>
+                            <align>center</align><aligny>center</aligny>
+                            <wrapmultiline>true</wrapmultiline>
+                            <font>silo_tab</font>
+                            <textcolor>FFEDEDED</textcolor>
+                            <label>$INFO[ListItem.Property(home.card.title)]</label>
+                            <visible>String.IsEmpty(ListItem.Property(home.art.poster))</visible>
+                        </control>
+                        <control type="label">
+                            <left>6</left><top>284</top>
+                            <width>264</width><height>34</height>
+                            <font>silo_card_title</font>
+                            <textcolor>99EDEDED</textcolor>
+                            <label>$INFO[ListItem.Property(home.card.title)]</label>
+                            <visible>!String.IsEmpty(ListItem.Property(home.art.poster))</visible>
+                        </control>
+                        <control type="label">
+                            <left>6</left><top>318</top>
+                            <width>264</width><height>32</height>
+                            <font>silo_card_sub</font>
+                            <textcolor>80EDEDED</textcolor>
+                            <label>$INFO[ListItem.Property(home.card.sub)]</label>
+                            <visible>!String.IsEmpty(ListItem.Property(home.art.poster))</visible>
+                        </control>
+                    </control>
+        </definition>
+    </include>
+    <include name="SiloCardFocusedCover">
+        <param name="id" />
+        <definition>
+                    <control type="group">
+                        <animation effect="zoom" start="100" end="110" time="240" tween="back" easing="out" center="auto" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+                        <control type="image">
+                            <left>6</left><top>6</top>
+                            <width>264</width><height>264</height>
+                            <texture diffuse="silo/card_square_mask.png" colordiffuse="$INFO[ListItem.Property(home.tint)]">colors/white.png</texture>
+                            <visible>String.IsEmpty(ListItem.Property(home.art.poster))</visible>
+                        </control>
+                        <control type="image">
+                            <left>6</left><top>6</top>
+                            <width>264</width><height>264</height>
+                            <texture diffuse="silo/card_square_mask.png" colordiffuse="1AFFFFFF">colors/white.png</texture>
+                        </control>
+                        <control type="image">
+                            <left>6</left><top>6</top>
+                            <width>264</width><height>264</height>
+                            <aspectratio>scale</aspectratio>
+                            <texture background="true" diffuse="silo/card_square_mask.png">$INFO[ListItem.Property(home.art.poster)]</texture>
+                        </control>
+                        <control type="label">
+                            <left>22</left><top>6</top>
+                            <width>232</width><height>264</height>
+                            <align>center</align><aligny>center</aligny>
+                            <wrapmultiline>true</wrapmultiline>
+                            <font>silo_tab</font>
+                            <textcolor>FFEDEDED</textcolor>
+                            <label>$INFO[ListItem.Property(home.card.title)]</label>
+                            <visible>String.IsEmpty(ListItem.Property(home.art.poster))</visible>
+                        </control>
+                        <control type="group">
+                            <left>6</left><top>6</top>
+                            <visible>Control.HasFocus($PARAM[id])</visible>
+                            <control type="image">
+                                <width>264</width><height>264</height>
+                                <texture diffuse="silo/card_square_mask.png" colordiffuse="0FFFFFFF">colors/white.png</texture>
+                            </control>
+                            <control type="image">
+                                <width>264</width><height>264</height>
+                                <texture colordiffuse="33FFFFFF">silo/card_square_rim.png</texture>
+                            </control>
+                        </control>
+                        <control type="label">
+                            <left>6</left><top>284</top>
+                            <width>264</width><height>34</height>
+                            <font>silo_card_title</font>
+                            <textcolor>99EDEDED</textcolor>
+                            <label>$INFO[ListItem.Property(home.card.title)]</label>
+                            <visible>!Control.HasFocus($PARAM[id]) + !String.IsEmpty(ListItem.Property(home.art.poster))</visible>
+                        </control>
+                        <control type="label">
+                            <left>6</left><top>318</top>
+                            <width>264</width><height>32</height>
+                            <font>silo_card_sub</font>
+                            <textcolor>80EDEDED</textcolor>
+                            <label>$INFO[ListItem.Property(home.card.sub)]</label>
+                            <visible>!Control.HasFocus($PARAM[id]) + !String.IsEmpty(ListItem.Property(home.art.poster))</visible>
+                        </control>
+                        <control type="label">
+                            <left>6</left><top>284</top>
+                            <width>264</width><height>34</height>
+                            <font>silo_card_title</font>
+                            <textcolor>FFEDEDED</textcolor>
+                            <label>$INFO[ListItem.Property(home.card.title)]</label>
+                            <visible>Control.HasFocus($PARAM[id]) + !String.IsEmpty(ListItem.Property(home.art.poster))</visible>
+                        </control>
+                        <control type="label">
+                            <left>6</left><top>318</top>
+                            <width>264</width><height>32</height>
+                            <font>silo_card_sub</font>
+                            <textcolor>FFEDEDED</textcolor>
+                            <label>$INFO[ListItem.Property(home.card.sub)]</label>
+                            <visible>Control.HasFocus($PARAM[id]) + !String.IsEmpty(ListItem.Property(home.art.poster))</visible>
+                        </control>
+                    </control>
+        </definition>
+    </include>
 </includes>

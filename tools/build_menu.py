@@ -22,8 +22,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_home import (BAR_GAP, BAR_LEFT, BAR_RIGHT, BAR_TABS, BAR_TEXT, CAMERAS_SHOWN, CUSTOM_ICON_W, CUSTOM_SLOTS,  # noqa: E402
-                        CUSTOM_SUB_MAX, HIDE_RECENTS, HIDE_REQUESTS, HIDE_TV, HIDE_YOUTUBE, HOUSE_SHOWN, MENU_BACK, TAB_ICONS,
+from build_home import (MUSIC_SHOWN, MUSIC_THERE, BAR_GAP, BAR_LEFT, BAR_RIGHT, BAR_TABS, BAR_TEXT, CAMERAS_SHOWN, CUSTOM_ICON_W, CUSTOM_SLOTS,  # noqa: E402
+                        CUSTOM_SUB_MAX, HIDE_RECENTS, HIDE_REQUESTS, HIDE_TV, HIDE_MUSIC, HIDE_YOUTUBE, HOUSE_SHOWN, MENU_BACK, TAB_ICONS,
                         TAB_LABELS, WIDGETS, YOUTUBE_LABEL, YOUTUBE_SHOWN, YOUTUBE_WIDTH, custom_label, custom_prop,
                         custom_shown, custom_width, prop, tab_shown, tab_width)
 from build_power import SLOTS, is_entry, power_prop, there as entry_there  # noqa: E402
@@ -50,7 +50,7 @@ CAPTION_H = 44  # a caption over a line, part of the line below it: it scrolls i
 PART = 44  # an arrow or a cross on a line, and its room
 
 PREVIEW, TABS_LIST = 11700, 11720
-TAB_LINES = 11730  # +1 to 4
+TAB_LINES = 11730  # +1 to 5
 ITEM_LINES, ADD_ITEM = 11740, 11749  # +1 to 2 (menu.EDITOR * 10)
 ITEM_ARROWS = 11750  # +1 and 2: the first item's Down, the second's Up
 WAY_BACK = 11770  # +1 and 2 (way_back)
@@ -225,6 +225,8 @@ def preview():
                      tab_shown(page), when)
     when = lit(TAB_LINES + 4 + 100)
     out += piece(YOUTUBE_WIDTH, name(YOUTUBE_WIDTH, YOUTUBE_LABEL, when), YOUTUBE_SHOWN, when)
+    when = lit(TAB_LINES + 5 + 100)
+    out += piece(60, picture(60, TAB_ICONS['music'], when), MUSIC_SHOWN, when)
     for slot in range(CUSTOM_SLOTS):
         when, icon = item_lit(slot + 1), custom_prop(slot, 'icon')
         out += piece(CUSTOM_ICON_W, picture(CUSTOM_ICON_W, '$INFO[%s]' % icon, when),
@@ -263,7 +265,8 @@ def preview():
 TABS = (('recents', 'Recents', TAB_ICONS['recents'], HIDE_RECENTS, '!String.IsEmpty(%s)' % prop('silo.recents.1.path')),
         ('requests', 'Requests', 'silo/bar_sparkle.png', HIDE_REQUESTS, 'System.HasAddon(plugin.video.kodiconnectforsilo)'),
         ('tv', 'TV', 'silo/bar_tv.png', HIDE_TV, 'PVR.HasTVChannels'),
-        ('youtube', YOUTUBE_LABEL, 'silo/bar_play.png', HIDE_YOUTUBE, YOUTUBE_TV))
+        ('youtube', YOUTUBE_LABEL, 'silo/bar_play.png', HIDE_YOUTUBE, YOUTUBE_TV),
+        ('music', 'Music', TAB_ICONS['music'], HIDE_MUSIC, MUSIC_THERE))
 
 
 def item_there(place):
@@ -670,6 +673,7 @@ def help_values():
         (has(TAB_LINES + 2), 'Find and request movies and shows through Silo.'),
         (has(TAB_LINES + 3), 'Live channels, the guide and catch-up.'),
         (has(TAB_LINES + 4), "Opens the YouTube add-on's own TV screen."),
+        (has(TAB_LINES + 5), "Your music add-on's rows, and what's playing."),
         (has(ADD_ITEM), 'A page, an add-on, a folder, a playlist, a channel: anything Kodi can open.'),
         (has(*[ITEM_LINES + p for p in places]) + ' + ' + item_there(2), 'OK changes it. Right moves it along the bar.'),
         (has(*[ITEM_LINES + p for p in places]), 'OK changes it.'),

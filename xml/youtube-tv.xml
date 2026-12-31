@@ -718,13 +718,14 @@
                     <onright condition="Control.IsVisible(9005) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004)">SetFocus(9005)</onright>
                     <onright condition="Control.IsVisible(9006) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005)">SetFocus(9006)</onright>
                     <onright condition="Control.IsVisible(9013) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006)">SetFocus(9013)</onright>
-                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013)">SetFocus(9031)</onright>
-                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
-                    <onright condition="Control.IsVisible(9008) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9008)</onright>
-                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008)">SetFocus(9012)</onright>
-                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
-                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
-                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onright condition="Control.IsVisible(9008) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013)">SetFocus(9008)</onright>
+                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008)">SetFocus(9031)</onright>
+                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
+                    <onright condition="Control.IsVisible(9014) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9014)</onright>
+                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014)">SetFocus(9012)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9007) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
                     <ondown>SetFocus(200)</ondown>
                     <onback>SetFocus(100)</onback>
                 </control>
@@ -762,13 +763,14 @@
                     <onright condition="Control.IsVisible(9005) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004)">SetFocus(9005)</onright>
                     <onright condition="Control.IsVisible(9006) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005)">SetFocus(9006)</onright>
                     <onright condition="Control.IsVisible(9013) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006)">SetFocus(9013)</onright>
-                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013)">SetFocus(9031)</onright>
-                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
-                    <onright condition="Control.IsVisible(9008) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9008)</onright>
-                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008)">SetFocus(9012)</onright>
-                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
-                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
-                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onright condition="Control.IsVisible(9008) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013)">SetFocus(9008)</onright>
+                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008)">SetFocus(9031)</onright>
+                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
+                    <onright condition="Control.IsVisible(9014) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9014)</onright>
+                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014)">SetFocus(9012)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9002) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
                     <onleft condition="Control.IsVisible(9001)">SetFocus(9001)</onleft>
                     <ondown>SetFocus(200)</ondown>
                     <onback>SetFocus(100)</onback>
@@ -787,14 +789,14 @@
                 </control>
             </control>
             <control type="group" id="9302">
-                <width>128</width><height>60</height>
+                <width>116</width><height>60</height>
                 <control type="image">
-                    <width>128</width><height>60</height>
+                    <width>116</width><height>60</height>
                     <texture border="30" colordiffuse="40FFFFFF">silo/pill.png</texture>
                     <visible>false + !Control.HasFocus(9002)</visible>
                 </control>
                 <control type="button" id="9002">
-                    <width>128</width><height>60</height>
+                    <width>116</width><height>60</height>
                     <label>Home</label>
                     <font>silo_tab</font>
                     <align>center</align><aligny>center</aligny>
@@ -812,13 +814,14 @@
                     <onright condition="Control.IsVisible(9005) + !Control.IsVisible(9003) + !Control.IsVisible(9004)">SetFocus(9005)</onright>
                     <onright condition="Control.IsVisible(9006) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005)">SetFocus(9006)</onright>
                     <onright condition="Control.IsVisible(9013) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006)">SetFocus(9013)</onright>
-                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013)">SetFocus(9031)</onright>
-                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
-                    <onright condition="Control.IsVisible(9008) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9008)</onright>
-                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008)">SetFocus(9012)</onright>
-                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
-                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
-                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onright condition="Control.IsVisible(9008) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013)">SetFocus(9008)</onright>
+                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008)">SetFocus(9031)</onright>
+                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
+                    <onright condition="Control.IsVisible(9014) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9014)</onright>
+                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014)">SetFocus(9012)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9003) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
                     <onleft condition="Control.IsVisible(9007)">SetFocus(9007)</onleft>
                     <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
                     <ondown>SetFocus(200)</ondown>
@@ -826,16 +829,16 @@
                 </control>
             </control>
             <control type="group" id="9303">
-                <width>162</width><height>60</height>
+                <width>150</width><height>60</height>
                 <visible>String.Contains(Window(Home).Property(silo.pages),movies)</visible>
                 <control type="image">
-                    <width>162</width><height>60</height>
+                    <width>150</width><height>60</height>
                     <texture border="30" colordiffuse="40FFFFFF">silo/pill.png</texture>
                     <visible>false + !Control.HasFocus(9003)</visible>
                 </control>
                 <control type="button" id="9003">
                 <visible>String.Contains(Window(Home).Property(silo.pages),movies)</visible>
-                    <width>162</width><height>60</height>
+                    <width>150</width><height>60</height>
                     <label>Movies</label>
                     <font>silo_tab</font>
                     <align>center</align><aligny>center</aligny>
@@ -852,13 +855,14 @@
                     <onright condition="Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9005)</onright>
                     <onright condition="Control.IsVisible(9006) + !Control.IsVisible(9004) + !Control.IsVisible(9005)">SetFocus(9006)</onright>
                     <onright condition="Control.IsVisible(9013) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006)">SetFocus(9013)</onright>
-                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013)">SetFocus(9031)</onright>
-                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
-                    <onright condition="Control.IsVisible(9008) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9008)</onright>
-                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008)">SetFocus(9012)</onright>
-                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
-                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
-                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onright condition="Control.IsVisible(9008) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013)">SetFocus(9008)</onright>
+                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008)">SetFocus(9031)</onright>
+                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
+                    <onright condition="Control.IsVisible(9014) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9014)</onright>
+                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014)">SetFocus(9012)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9004) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
                     <onleft condition="Control.IsVisible(9002)">SetFocus(9002)</onleft>
                     <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
                     <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
@@ -867,16 +871,16 @@
                 </control>
             </control>
             <control type="group" id="9304">
-                <width>145</width><height>60</height>
+                <width>133</width><height>60</height>
                 <visible>String.Contains(Window(Home).Property(silo.pages),series)</visible>
                 <control type="image">
-                    <width>145</width><height>60</height>
+                    <width>133</width><height>60</height>
                     <texture border="30" colordiffuse="40FFFFFF">silo/pill.png</texture>
                     <visible>false + !Control.HasFocus(9004)</visible>
                 </control>
                 <control type="button" id="9004">
                 <visible>String.Contains(Window(Home).Property(silo.pages),series)</visible>
-                    <width>145</width><height>60</height>
+                    <width>133</width><height>60</height>
                     <label>Shows</label>
                     <font>silo_tab</font>
                     <align>center</align><aligny>center</aligny>
@@ -892,13 +896,14 @@
                     <onright condition="Control.IsVisible(9005)">SetFocus(9005)</onright>
                     <onright condition="Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9006)</onright>
                     <onright condition="Control.IsVisible(9013) + !Control.IsVisible(9005) + !Control.IsVisible(9006)">SetFocus(9013)</onright>
-                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013)">SetFocus(9031)</onright>
-                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
-                    <onright condition="Control.IsVisible(9008) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9008)</onright>
-                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008)">SetFocus(9012)</onright>
-                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
-                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
-                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onright condition="Control.IsVisible(9008) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013)">SetFocus(9008)</onright>
+                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008)">SetFocus(9031)</onright>
+                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
+                    <onright condition="Control.IsVisible(9014) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9014)</onright>
+                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014)">SetFocus(9012)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9005) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
                     <onleft condition="Control.IsVisible(9003)">SetFocus(9003)</onleft>
                     <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
                     <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
@@ -908,16 +913,16 @@
                 </control>
             </control>
             <control type="group" id="9305">
-                <width>196</width><height>60</height>
+                <width>184</width><height>60</height>
                 <visible>String.Contains(Window(Home).Property(silo.pages),requests) + !Skin.HasSetting(SkylineHideRequestsTab)</visible>
                 <control type="image">
-                    <width>196</width><height>60</height>
+                    <width>184</width><height>60</height>
                     <texture border="30" colordiffuse="40FFFFFF">silo/pill.png</texture>
                     <visible>false + !Control.HasFocus(9005)</visible>
                 </control>
                 <control type="button" id="9005">
                 <visible>String.Contains(Window(Home).Property(silo.pages),requests) + !Skin.HasSetting(SkylineHideRequestsTab)</visible>
-                    <width>196</width><height>60</height>
+                    <width>184</width><height>60</height>
                     <label>Requests</label>
                     <font>silo_tab</font>
                     <align>center</align><aligny>center</aligny>
@@ -932,13 +937,14 @@
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
                     <onright condition="Control.IsVisible(9006)">SetFocus(9006)</onright>
                     <onright condition="Control.IsVisible(9013) + !Control.IsVisible(9006)">SetFocus(9013)</onright>
-                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9006) + !Control.IsVisible(9013)">SetFocus(9031)</onright>
-                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
-                    <onright condition="Control.IsVisible(9008) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9008)</onright>
-                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008)">SetFocus(9012)</onright>
-                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
-                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
-                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onright condition="Control.IsVisible(9008) + !Control.IsVisible(9006) + !Control.IsVisible(9013)">SetFocus(9008)</onright>
+                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008)">SetFocus(9031)</onright>
+                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
+                    <onright condition="Control.IsVisible(9014) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9014)</onright>
+                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014)">SetFocus(9012)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9006) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
                     <onleft condition="Control.IsVisible(9004)">SetFocus(9004)</onleft>
                     <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
                     <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
@@ -949,16 +955,16 @@
                 </control>
             </control>
             <control type="group" id="9306">
-                <width>94</width><height>60</height>
+                <width>82</width><height>60</height>
                 <visible>PVR.HasTVChannels + !Skin.HasSetting(SkylineHideTvTab)</visible>
                 <control type="image">
-                    <width>94</width><height>60</height>
+                    <width>82</width><height>60</height>
                     <texture border="30" colordiffuse="40FFFFFF">silo/pill.png</texture>
                     <visible>false + !Control.HasFocus(9006)</visible>
                 </control>
                 <control type="button" id="9006">
                 <visible>PVR.HasTVChannels + !Skin.HasSetting(SkylineHideTvTab)</visible>
-                    <width>94</width><height>60</height>
+                    <width>82</width><height>60</height>
                     <label>TV</label>
                     <font>silo_tab</font>
                     <align>center</align><aligny>center</aligny>
@@ -972,13 +978,14 @@
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
                     <onright condition="Control.IsVisible(9013)">SetFocus(9013)</onright>
-                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9013)">SetFocus(9031)</onright>
-                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9013) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
-                    <onright condition="Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9008)</onright>
-                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008)">SetFocus(9012)</onright>
-                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
-                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
-                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onright condition="Control.IsVisible(9008) + !Control.IsVisible(9013)">SetFocus(9008)</onright>
+                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9008)">SetFocus(9031)</onright>
+                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
+                    <onright condition="Control.IsVisible(9014) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9014)</onright>
+                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014)">SetFocus(9012)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
                     <onleft condition="Control.IsVisible(9005)">SetFocus(9005)</onleft>
                     <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
                     <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
@@ -990,16 +997,16 @@
                 </control>
             </control>
             <control type="group" id="9313">
-                <width>179</width><height>60</height>
+                <width>167</width><height>60</height>
                 <visible>System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.) + !Skin.HasSetting(SkylineHideYouTubeTab)</visible>
                 <control type="image">
-                    <width>179</width><height>60</height>
+                    <width>167</width><height>60</height>
                     <texture border="30" colordiffuse="40FFFFFF">silo/pill.png</texture>
                     <visible>true + !Control.HasFocus(9013)</visible>
                 </control>
                 <control type="button" id="9013">
                 <visible>System.AddonIsEnabled(plugin.video.youtube) + !String.StartsWith(System.AddonVersion(plugin.video.youtube),7.) + !Skin.HasSetting(SkylineHideYouTubeTab)</visible>
-                    <width>179</width><height>60</height>
+                    <width>167</width><height>60</height>
                     <label>YouTube</label>
                     <font>silo_tab</font>
                     <align>center</align><aligny>center</aligny>
@@ -1010,13 +1017,14 @@
                     <onclick>SetFocus(200)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
-                    <onright condition="Control.IsVisible(9031)">SetFocus(9031)</onright>
-                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
-                    <onright condition="Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9008)</onright>
-                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008)">SetFocus(9012)</onright>
-                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
-                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
-                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onright condition="Control.IsVisible(9008)">SetFocus(9008)</onright>
+                    <onright condition="Control.IsVisible(9031) + !Control.IsVisible(9008)">SetFocus(9031)</onright>
+                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
+                    <onright condition="Control.IsVisible(9014) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9014)</onright>
+                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014)">SetFocus(9012)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9008) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
                     <onleft condition="Control.IsVisible(9006)">SetFocus(9006)</onleft>
                     <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
                     <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
@@ -1026,6 +1034,52 @@
                     <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
                     <ondown>SetFocus(200)</ondown>
                     <onback>SetFocus(100)</onback>
+                </control>
+            </control>
+            <control type="group" id="9308">
+                <top>32</top>
+                <width>60</width><height>60</height>
+                <visible>!String.IsEmpty(Window(Home).Property(silo.music.there)) + !Skin.HasSetting(SkylineHideMusicTab)</visible>
+                <control type="button" id="9008">
+                    <width>60</width><height>60</height>
+                <visible>!String.IsEmpty(Window(Home).Property(silo.music.there)) + !Skin.HasSetting(SkylineHideMusicTab)</visible>
+                    <label />
+                    <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
+                    <texturenofocus />
+                    <onclick>SetProperty(silo.page,music,home)</onclick>
+                    <onclick>SetProperty(silo.youtube.leave,9008,home)</onclick>
+                    <onclick>SetFocus(100)</onclick>
+                    <onleft>ClearProperty(silo.drop.closed,home)</onleft>
+                    <onright>ClearProperty(silo.drop.closed,home)</onright>
+                    <onright condition="Control.IsVisible(9031)">SetFocus(9031)</onright>
+                    <onright condition="Control.IsVisible(9032) + !Control.IsVisible(9031)">SetFocus(9032)</onright>
+                    <onright condition="Control.IsVisible(9014) + !Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9014)</onright>
+                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014)">SetFocus(9012)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9031) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onleft condition="Control.IsVisible(9013)">SetFocus(9013)</onleft>
+                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9013)">SetFocus(9006)</onleft>
+                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9013) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
+                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
+                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
+                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
+                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
+                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
+                    <ondown>SetFocus(200)</ondown>
+                    <onback>SetFocus(100)</onback>
+                </control>
+                <control type="image">
+                    <left>14</left><top>14</top>
+                    <width>32</width><height>32</height>
+                    <texture colordiffuse="SkylineFocusText">silo/bar_music.png</texture>
+                    <visible>Control.HasFocus(9008)</visible>
+                </control>
+                <control type="image">
+                    <left>14</left><top>14</top>
+                    <width>32</width><height>32</height>
+                    <texture colordiffuse="EBEDEDED">silo/bar_music.png</texture>
+                    <visible>!Control.HasFocus(9008)</visible>
                 </control>
             </control>
             <control type="group" id="9331">
@@ -1042,19 +1096,20 @@
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
                     <onright condition="Control.IsVisible(9032)">SetFocus(9032)</onright>
-                    <onright condition="Control.IsVisible(9008) + !Control.IsVisible(9032)">SetFocus(9008)</onright>
-                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9032) + !Control.IsVisible(9008)">SetFocus(9012)</onright>
-                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
-                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
-                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9032) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
-                    <onleft condition="Control.IsVisible(9013)">SetFocus(9013)</onleft>
-                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9013)">SetFocus(9006)</onleft>
-                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9013) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
-                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
-                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
-                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
-                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
-                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
+                    <onright condition="Control.IsVisible(9014) + !Control.IsVisible(9032)">SetFocus(9014)</onright>
+                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9032) + !Control.IsVisible(9014)">SetFocus(9012)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9032) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onleft condition="Control.IsVisible(9008)">SetFocus(9008)</onleft>
+                    <onleft condition="Control.IsVisible(9013) + !Control.IsVisible(9008)">SetFocus(9013)</onleft>
+                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9008) + !Control.IsVisible(9013)">SetFocus(9006)</onleft>
+                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
+                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
+                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
+                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
+                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
+                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
                     <ondown>SetFocus(200)</ondown>
                     <onback>SetFocus(100)</onback>
                 </control>
@@ -1073,7 +1128,7 @@
             </control>
             <control type="button" id="9031">
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.menu.1.name)) + String.IsEmpty(Window(Home).Property(silokodi.menu.1.hidden)) + String.IsEmpty(Window(Home).Property(silokodi.menu.1.icon))</visible>
-                <width max="311">auto</width><height>60</height>
+                <width max="303">auto</width><height>60</height>
                 <label>$VAR[SiloCustomName9031]</label>
                 <font>silo_tab</font>
                 <textoffsetx>24</textoffsetx>
@@ -1100,20 +1155,21 @@
                     <onclick>SetFocus(100)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
-                    <onright condition="Control.IsVisible(9008)">SetFocus(9008)</onright>
-                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9008)">SetFocus(9012)</onright>
-                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9008) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
-                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
-                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
+                    <onright condition="Control.IsVisible(9014)">SetFocus(9014)</onright>
+                    <onright condition="Control.IsVisible(9012) + !Control.IsVisible(9014)">SetFocus(9012)</onright>
+                    <onright condition="Control.IsVisible(9009) + !Control.IsVisible(9014) + !Control.IsVisible(9012)">SetFocus(9009)</onright>
+                    <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
+                    <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9014) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
                     <onleft condition="Control.IsVisible(9031)">SetFocus(9031)</onleft>
-                    <onleft condition="Control.IsVisible(9013) + !Control.IsVisible(9031)">SetFocus(9013)</onleft>
-                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9031) + !Control.IsVisible(9013)">SetFocus(9006)</onleft>
-                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
-                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
-                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
-                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
-                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
-                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
+                    <onleft condition="Control.IsVisible(9008) + !Control.IsVisible(9031)">SetFocus(9008)</onleft>
+                    <onleft condition="Control.IsVisible(9013) + !Control.IsVisible(9031) + !Control.IsVisible(9008)">SetFocus(9013)</onleft>
+                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013)">SetFocus(9006)</onleft>
+                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
+                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
+                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
+                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
+                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
+                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
                     <ondown>SetFocus(200)</ondown>
                     <onback>SetFocus(100)</onback>
                 </control>
@@ -1132,7 +1188,7 @@
             </control>
             <control type="button" id="9032">
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.menu.2.name)) + String.IsEmpty(Window(Home).Property(silokodi.menu.2.hidden)) + String.IsEmpty(Window(Home).Property(silokodi.menu.2.icon))</visible>
-                <width max="311">auto</width><height>60</height>
+                <width max="303">auto</width><height>60</height>
                 <label>$VAR[SiloCustomName9032]</label>
                 <font>silo_tab</font>
                 <textoffsetx>24</textoffsetx>
@@ -1146,17 +1202,17 @@
                 <ondown>SetFocus(200)</ondown>
                     <onback>SetFocus(100)</onback>
             </control>
-            <control type="group" id="9308">
+            <control type="group" id="9314">
                 <top>32</top>
                 <width>60</width><height>60</height>
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.count))</visible>
-                <control type="button" id="9008">
+                <control type="button" id="9014">
                     <width>60</width><height>60</height>
                 <visible>!String.IsEmpty(Window(Home).Property(silokodi.cam.count))</visible>
                     <label />
                     <texturefocus border="30" colordiffuse="SkylineFocus">silo/pill.png</texturefocus>
                     <texturenofocus />
-                    <onclick>SetProperty(silo.youtube.leave,9008,home)</onclick>
+                    <onclick>SetProperty(silo.youtube.leave,9014,home)</onclick>
                     <onclick>SetFocus(100)</onclick>
                     <onleft>ClearProperty(silo.drop.closed,home)</onleft>
                     <onright>ClearProperty(silo.drop.closed,home)</onright>
@@ -1166,14 +1222,15 @@
                     <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9012) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
                     <onleft condition="Control.IsVisible(9032)">SetFocus(9032)</onleft>
                     <onleft condition="Control.IsVisible(9031) + !Control.IsVisible(9032)">SetFocus(9031)</onleft>
-                    <onleft condition="Control.IsVisible(9013) + !Control.IsVisible(9032) + !Control.IsVisible(9031)">SetFocus(9013)</onleft>
-                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013)">SetFocus(9006)</onleft>
-                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
-                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
-                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
-                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
-                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
-                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
+                    <onleft condition="Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031)">SetFocus(9008)</onleft>
+                    <onleft condition="Control.IsVisible(9013) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008)">SetFocus(9013)</onleft>
+                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013)">SetFocus(9006)</onleft>
+                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
+                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
+                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
+                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
+                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
+                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
                     <ondown>SetFocus(200)</ondown>
                     <onback>SetFocus(100)</onback>
                 </control>
@@ -1181,13 +1238,13 @@
                     <left>14</left><top>14</top>
                     <width>32</width><height>32</height>
                     <texture colordiffuse="SkylineFocusText">silo/camera_icon.png</texture>
-                    <visible>Control.HasFocus(9008)</visible>
+                    <visible>Control.HasFocus(9014)</visible>
                 </control>
                 <control type="image">
                     <left>14</left><top>14</top>
                     <width>32</width><height>32</height>
                     <texture colordiffuse="EBEDEDED">silo/camera_icon.png</texture>
-                    <visible>!Control.HasFocus(9008)</visible>
+                    <visible>!Control.HasFocus(9014)</visible>
                 </control>
             </control>
             <control type="group" id="9312">
@@ -1207,17 +1264,18 @@
                     <onright condition="Control.IsVisible(9009)">SetFocus(9009)</onright>
                     <onright condition="Control.IsVisible(9010) + !Control.IsVisible(9009)">SetFocus(9010)</onright>
                     <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
-                    <onleft condition="Control.IsVisible(9008)">SetFocus(9008)</onleft>
-                    <onleft condition="Control.IsVisible(9032) + !Control.IsVisible(9008)">SetFocus(9032)</onleft>
-                    <onleft condition="Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9032)">SetFocus(9031)</onleft>
-                    <onleft condition="Control.IsVisible(9013) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031)">SetFocus(9013)</onleft>
-                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013)">SetFocus(9006)</onleft>
-                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
-                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
-                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
-                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
-                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
-                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
+                    <onleft condition="Control.IsVisible(9014)">SetFocus(9014)</onleft>
+                    <onleft condition="Control.IsVisible(9032) + !Control.IsVisible(9014)">SetFocus(9032)</onleft>
+                    <onleft condition="Control.IsVisible(9031) + !Control.IsVisible(9014) + !Control.IsVisible(9032)">SetFocus(9031)</onleft>
+                    <onleft condition="Control.IsVisible(9008) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031)">SetFocus(9008)</onleft>
+                    <onleft condition="Control.IsVisible(9013) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008)">SetFocus(9013)</onleft>
+                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013)">SetFocus(9006)</onleft>
+                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
+                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
+                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
+                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
+                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
+                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
                     <ondown>SetFocus(200)</ondown>
                     <onback>SetFocus(100)</onback>
                 </control>
@@ -1249,17 +1307,18 @@
                     <onright condition="Control.IsVisible(9010)">SetFocus(9010)</onright>
                     <onright condition="Control.IsVisible(9011) + !Control.IsVisible(9010)">SetFocus(9011)</onright>
                     <onleft condition="Control.IsVisible(9012)">SetFocus(9012)</onleft>
-                    <onleft condition="Control.IsVisible(9008) + !Control.IsVisible(9012)">SetFocus(9008)</onleft>
-                    <onleft condition="Control.IsVisible(9032) + !Control.IsVisible(9012) + !Control.IsVisible(9008)">SetFocus(9032)</onleft>
-                    <onleft condition="Control.IsVisible(9031) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032)">SetFocus(9031)</onleft>
-                    <onleft condition="Control.IsVisible(9013) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031)">SetFocus(9013)</onleft>
-                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013)">SetFocus(9006)</onleft>
-                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
-                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
-                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
-                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
-                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
-                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
+                    <onleft condition="Control.IsVisible(9014) + !Control.IsVisible(9012)">SetFocus(9014)</onleft>
+                    <onleft condition="Control.IsVisible(9032) + !Control.IsVisible(9012) + !Control.IsVisible(9014)">SetFocus(9032)</onleft>
+                    <onleft condition="Control.IsVisible(9031) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032)">SetFocus(9031)</onleft>
+                    <onleft condition="Control.IsVisible(9008) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031)">SetFocus(9008)</onleft>
+                    <onleft condition="Control.IsVisible(9013) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008)">SetFocus(9013)</onleft>
+                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013)">SetFocus(9006)</onleft>
+                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
+                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
+                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
+                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
+                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
+                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
                     <ondown>SetFocus(200)</ondown>
                     <onback>SetFocus(100)</onback>
                 </control>
@@ -1291,17 +1350,18 @@
                     <onright condition="Control.IsVisible(9011)">SetFocus(9011)</onright>
                     <onleft condition="Control.IsVisible(9009)">SetFocus(9009)</onleft>
                     <onleft condition="Control.IsVisible(9012) + !Control.IsVisible(9009)">SetFocus(9012)</onleft>
-                    <onleft condition="Control.IsVisible(9008) + !Control.IsVisible(9009) + !Control.IsVisible(9012)">SetFocus(9008)</onleft>
-                    <onleft condition="Control.IsVisible(9032) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008)">SetFocus(9032)</onleft>
-                    <onleft condition="Control.IsVisible(9031) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032)">SetFocus(9031)</onleft>
-                    <onleft condition="Control.IsVisible(9013) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031)">SetFocus(9013)</onleft>
-                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013)">SetFocus(9006)</onleft>
-                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
-                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
-                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
-                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
-                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
-                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
+                    <onleft condition="Control.IsVisible(9014) + !Control.IsVisible(9009) + !Control.IsVisible(9012)">SetFocus(9014)</onleft>
+                    <onleft condition="Control.IsVisible(9032) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014)">SetFocus(9032)</onleft>
+                    <onleft condition="Control.IsVisible(9031) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032)">SetFocus(9031)</onleft>
+                    <onleft condition="Control.IsVisible(9008) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031)">SetFocus(9008)</onleft>
+                    <onleft condition="Control.IsVisible(9013) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008)">SetFocus(9013)</onleft>
+                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013)">SetFocus(9006)</onleft>
+                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
+                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
+                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
+                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
+                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
+                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
                     <ondown>SetFocus(200)</ondown>
                     <onback>SetFocus(100)</onback>
                 </control>
@@ -1336,17 +1396,18 @@
                     <onleft condition="Control.IsVisible(9010)">SetFocus(9010)</onleft>
                     <onleft condition="Control.IsVisible(9009) + !Control.IsVisible(9010)">SetFocus(9009)</onleft>
                     <onleft condition="Control.IsVisible(9012) + !Control.IsVisible(9010) + !Control.IsVisible(9009)">SetFocus(9012)</onleft>
-                    <onleft condition="Control.IsVisible(9008) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012)">SetFocus(9008)</onleft>
-                    <onleft condition="Control.IsVisible(9032) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008)">SetFocus(9032)</onleft>
-                    <onleft condition="Control.IsVisible(9031) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032)">SetFocus(9031)</onleft>
-                    <onleft condition="Control.IsVisible(9013) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031)">SetFocus(9013)</onleft>
-                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013)">SetFocus(9006)</onleft>
-                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
-                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
-                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
-                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
-                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
-                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9008) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
+                    <onleft condition="Control.IsVisible(9014) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012)">SetFocus(9014)</onleft>
+                    <onleft condition="Control.IsVisible(9032) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014)">SetFocus(9032)</onleft>
+                    <onleft condition="Control.IsVisible(9031) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032)">SetFocus(9031)</onleft>
+                    <onleft condition="Control.IsVisible(9008) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031)">SetFocus(9008)</onleft>
+                    <onleft condition="Control.IsVisible(9013) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008)">SetFocus(9013)</onleft>
+                    <onleft condition="Control.IsVisible(9006) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013)">SetFocus(9006)</onleft>
+                    <onleft condition="Control.IsVisible(9005) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006)">SetFocus(9005)</onleft>
+                    <onleft condition="Control.IsVisible(9004) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005)">SetFocus(9004)</onleft>
+                    <onleft condition="Control.IsVisible(9003) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004)">SetFocus(9003)</onleft>
+                    <onleft condition="Control.IsVisible(9002) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003)">SetFocus(9002)</onleft>
+                    <onleft condition="Control.IsVisible(9007) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002)">SetFocus(9007)</onleft>
+                    <onleft condition="Control.IsVisible(9001) + !Control.IsVisible(9010) + !Control.IsVisible(9009) + !Control.IsVisible(9012) + !Control.IsVisible(9014) + !Control.IsVisible(9032) + !Control.IsVisible(9031) + !Control.IsVisible(9008) + !Control.IsVisible(9013) + !Control.IsVisible(9006) + !Control.IsVisible(9005) + !Control.IsVisible(9004) + !Control.IsVisible(9003) + !Control.IsVisible(9002) + !Control.IsVisible(9007)">SetFocus(9001)</onleft>
                     <ondown>SetFocus(200)</ondown>
                     <onback>SetFocus(100)</onback>
             </control>
